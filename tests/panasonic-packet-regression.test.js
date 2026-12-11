@@ -64,3 +64,18 @@ assert.ok(net[0].readyAt>net[0].t+.299);
 const rejected=[detectNetLossCandidates(netRows),detectNetLossCandidates(netRows.slice(0,-1),[],active),detectNetLossCandidates([...netRows.slice(0,4),netAnchor(.28,-.4,.4),netRows.at(-1)],[],active),detectNetLossCandidates(netRows.filter(r=>r.t!==.24),[],active),detectNetLossCandidates(netRows.map(r=>r.t===.20?{...r,status:'ambiguous'}:r),[],active),detectNetLossCandidates(netRows.map(r=>r.observed?{...r,position:[r.position[0],0,r.position[2]+.6]}:r),[],active),detectNetLossCandidates(netRows.map(r=>r.t===.20?{...r,trackId:'other'}:r),[],active)];
 assert.ok(rejected.every(x=>x.length===0));
 console.log('Net-loss candidate regression passed');
+
+// A downward mono ray bounds height, not depth or the final score.
+const {monoUpperHeight,detectNetReversalCandidates}=require('../engine/integration/optical-replay.js');
+const reversalMono=(t,z=-.95)=>({t,trackId:'a',observed:false,evidenceMode:'mono',rayEvidence:[{camera:'c',side:1,origin:[-.045,0,.76],direction:[1,0,z],angularSigma:.0005}]});
+const reversalRows=[netAnchor(0,.68,.85),netAnchor(.06,.24,.79),netAnchor(.12,.43,.72),reversalMono(.16)];
+const reversal=detectNetReversalCandidates(reversalRows,active);
+assert.equal(reversal.length,1);
+assert.equal(reversal[0].winnerSide,-1);
+assert.equal(reversal[0].confirmed,false);
+assert.equal(reversal[0].status,'requires_followup');
+assert.equal(reversal[0].readyAt,.16);
+assert.ok(monoUpperHeight(reversalRows[3].rayEvidence[0],1)<.70);
+const badReversal=[detectNetReversalCandidates(reversalRows),detectNetReversalCandidates(reversalRows.slice(0,-1),active),detectNetReversalCandidates([...reversalRows.slice(0,-1),reversalMono(.16,.1)],active),detectNetReversalCandidates([reversalRows[0],reversalRows[1],netAnchor(.12,.1,.72),reversalRows[3]],active),detectNetReversalCandidates([reversalRows[0],reversalRows[1],netAnchor(.12,-.43,.72),reversalRows[3]],active),detectNetReversalCandidates([reversalRows[0],reversalRows[1],netAnchor(.12,.43,.72,'b'),reversalRows[3]],active),detectNetReversalCandidates([...reversalRows.slice(0,3),{t:.14,observed:false,evidenceMode:'unresolved-multi'},reversalRows[3]],active)];
+assert.ok(badReversal.every(x=>x.length===0));
+console.log('Pending net reversal regression passed');
