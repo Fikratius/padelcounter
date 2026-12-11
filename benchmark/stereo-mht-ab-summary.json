@@ -1,0 +1,191 @@
+{
+  "method": "Executed Python/OpenCV calibrated stereo pairing and actual Node v22.16.0 MHT V2; local tracker git blob matches a6bac66a2594e1765c160c2a22c27e3379a29550. Five modes on identical 132 development anchors; predictions selected without reading labels in generator; archived camera offsets fixed. Mark hit <=15px on original source pixel coordinate, not 3D truth.",
+  "rows": [
+    {
+      "mode": "archive",
+      "marks": 132,
+      "oracle15": 21,
+      "selected15": 3,
+      "wrong": 5,
+      "missing": 124,
+      "checks": 2076,
+      "frames": 159,
+      "decisions": 30,
+      "ms": 2.71131452,
+      "byClip": [
+        [
+          12,
+          3,
+          0
+        ],
+        [
+          10,
+          0,
+          3
+        ],
+        [
+          17,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "mode": "geometry8",
+      "marks": 132,
+      "oracle15": 49,
+      "selected15": 4,
+      "wrong": 12,
+      "missing": 116,
+      "checks": 9779,
+      "frames": 382,
+      "decisions": 51,
+      "ms": 5.03555671,
+      "byClip": [
+        [
+          12,
+          4,
+          1
+        ],
+        [
+          10,
+          0,
+          3
+        ],
+        [
+          17,
+          0,
+          4
+        ],
+        [
+          20,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "mode": "geometry1",
+      "marks": 132,
+      "oracle15": 26,
+      "selected15": 7,
+      "wrong": 13,
+      "missing": 112,
+      "checks": 1995,
+      "frames": 382,
+      "decisions": 61,
+      "ms": 2.52254256,
+      "byClip": [
+        [
+          12,
+          7,
+          1
+        ],
+        [
+          10,
+          0,
+          2
+        ],
+        [
+          17,
+          0,
+          3
+        ],
+        [
+          20,
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "mode": "motion8",
+      "marks": 132,
+      "oracle15": 50,
+      "selected15": 10,
+      "wrong": 4,
+      "missing": 118,
+      "checks": 9779,
+      "frames": 382,
+      "decisions": 50,
+      "ms": 4.25624664,
+      "byClip": [
+        [
+          12,
+          8,
+          0
+        ],
+        [
+          10,
+          2,
+          1
+        ],
+        [
+          17,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "mode": "motion1",
+      "marks": 132,
+      "oracle15": 36,
+      "selected15": 11,
+      "wrong": 10,
+      "missing": 111,
+      "checks": 2008,
+      "frames": 382,
+      "decisions": 53,
+      "ms": 2.67097805,
+      "byClip": [
+        [
+          12,
+          11,
+          0
+        ],
+        [
+          10,
+          0,
+          1
+        ],
+        [
+          17,
+          0,
+          3
+        ],
+        [
+          20,
+          0,
+          6
+        ]
+      ]
+    }
+  ],
+  "byClipSchema": [
+    "clip",
+    "correct",
+    "wrong"
+  ],
+  "limitations": [
+    "No neural image inference or new video frames; archive source detections only",
+    "Motion support uses three future frames per camera; offline preprocessing and delay not accounted for in MHT readyAt",
+    "Compatibility smooth=2 bypasses old smoothness gate; ranking score not calibrated probability",
+    "Source and MHT evaluation use same development clips; manual marks may be correlated across cameras",
+    "Archive sparse frame list differs from dense new inputs; comparison measures whole pipeline, not isolated ranking effect",
+    "Geometry8 oracle 49 differs from previous 50 because stricter z>=-.05 gate",
+    "MHT runtime only, excludes stereo and motion preprocessing; max candidate output 8 but upstream all-pairs and temporal scan not bounded for device",
+    "Original source pixel proximity does not prove correct 3D trajectory or full match score",
+    "No production integration or new confirmed points; native benchmark run, full repository suite not run"
+  ]
+}
