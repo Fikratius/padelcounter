@@ -1,0 +1,38 @@
+{
+  "runId": 48845317715,
+  "source": "https://zenodo.org/records/17020011",
+  "archiveMd5": "8f8e6ab3fd520c7bbeae9eff9b396265",
+  "checksumVerified": true,
+  "rows": [
+    {
+      "match": "F",
+      "images": 45934,
+      "positiveFrames": 37904,
+      "ballAnnotations": 37905,
+      "duplicateBallFrames": 1,
+      "duplicateImages": 0,
+      "unknownAnnotationFrames": 0,
+      "sha256": "e2de44abd3de0c3056ce1e8783fde1f067440aa6d20e9bce4d3729ba3f1cafc6"
+    },
+    {
+      "match": "M",
+      "images": 53888,
+      "positiveFrames": 19320,
+      "ballAnnotations": 19386,
+      "duplicateBallFrames": 61,
+      "duplicateImages": 0,
+      "unknownAnnotationFrames": 0,
+      "sha256": "069bccb3e87cd53ffc0c2ea598f7e9513a65c19b861ffb3f6fb12d45d22d7f92"
+    }
+  ],
+  "totalImages": 99822,
+  "publishedVideoFrames": 99887,
+  "missingVsPublished": 65,
+  "multiBallFrames": 62,
+  "notes": [
+    "Actual downloaded V2 label inventory, not detector performance",
+    "Frame filenames start at zero but image IDs start at one",
+    "Missing annotations not treated as verified negative frames",
+    "V1 video archive job separate"
+  ]
+}
