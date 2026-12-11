@@ -20,9 +20,11 @@ jobs:
       - run: python3 tools/build.py --v2
       - run: node tests/v2-ui.test.js dist/SWOOSH-v2.html
       - run: node benchmark/run-unified.js dist/panasonic-unified.json
+      - run: node benchmark/evaluate-panasonic.js dist/panasonic-unified.json benchmark/panasonic-coverage.json benchmark/panasonic-reference.partial.json dist/panasonic-match-benchmark.json
       - uses: actions/upload-artifact@v4
         with:
           name: SWOOSH-v2
           path: |
             dist/SWOOSH-v2.html
             dist/panasonic-unified.json
+            dist/panasonic-match-benchmark*.json
