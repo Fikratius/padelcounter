@@ -13,4 +13,6 @@ assert.equal(evaluateMatch(full,{...full,complete:false}).score.predicted,null);
 assert.equal(evaluateMatch(full,{...full,rules:{...rules,format:'golden'}}).fullMatchPass,false);
 assert.throws(()=>scoreJournal([...points,{team:0}],rules));
 const tie=[];for(let i=0;i<12;i++)for(let j=0;j<4;j++)tie.push({team:i%2});for(let i=0;i<7;i++)tie.push({team:1});assert.deepEqual(scoreJournal(tie,rules).setScores,[[6,7]]);
+assert.equal(evaluateMatch({...full,rules:undefined},{...full,rules:undefined}).fullMatchEligible,false);
+const overrun=evaluateMatch(full,{...full,points:[...points,{t:25,team:0}]});assert.equal(overrun.counts.extra,1);assert.equal(overrun.score.predicted.status,'invalid');assert.equal(overrun.fullMatchPass,false);
 console.log('Match Benchmark: point matching, missing/extra, partial coverage and score checks passed');
