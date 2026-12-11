@@ -1,0 +1,25 @@
+name: SWOOSH PadelTracker100 labels
+on:
+  push:
+    branches: [swoosh/rally-serve-engine]
+    paths:
+      - '.github/workflows/padeltracker-labels.yml'
+      - 'benchmark/padeltracker-inventory.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p dist/padeltracker
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 240 --max-filesize 100000000 'https://zenodo.org/records/17020011/files/labels.zip?download=1' -o /tmp/padeltracker-labels.zip
+          echo '8f8e6ab3fd520c7bbeae9eff9b396265  /tmp/padeltracker-labels.zip' | md5sum -c -
+          python3 benchmark/padeltracker-inventory.py /tmp/padeltracker-labels.zip dist/padeltracker/labels-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PadelTracker100-labels-inventory
+          path: dist/padeltracker/labels-inventory.json
