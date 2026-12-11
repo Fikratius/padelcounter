@@ -8,8 +8,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/engine.test.js
-      - run: node tests/serve-detector.test.js
+      - name: Component regressions
+        run: |
+          for test in tests/*.test.js; do
+            case "$test" in tests/stand.test.js|tests/v2-ui.test.js) continue ;; esac
+            node "$test" || exit 1
+          done
+      - run: python3 -m unittest discover -s benchmark -p 'test_*.py'
       - run: sh tools/test.sh
       - run: node benchmark/run.js
       - run: python3 tools/build.py --v2
