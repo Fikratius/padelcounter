@@ -1,0 +1,31 @@
+{
+  "rows": 17208,
+  "clips": 54,
+  "sourceCounts": {
+    "detected": 1581,
+    "author": 1497,
+    "interpolated": 14130
+  },
+  "endTime": 1052.16,
+  "results": [
+    {
+      "allowAuthor": false,
+      "moving": 122,
+      "quiet": 0,
+      "clips": 34
+    },
+    {
+      "allowAuthor": true,
+      "moving": 125,
+      "quiet": 0,
+      "clips": 36
+    }
+  ],
+  "limitations": [
+    "Local Node run using copied detector function; repository runner not yet run in full checkout",
+    "Only detected/author samples passed; gaps greater than 250ms reset state",
+    "Player slots are not verified persistent identities",
+    "No racket or joint coordinates in archived CSV; no end-of-rally labels or new confirmed points",
+    "Original Dropbox MP4 inaccessible from runtime due to DNS failure"
+  ]
+}
