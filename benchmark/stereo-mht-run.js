@@ -1,0 +1,2 @@
+const fs=require('node:fs'),{performance}=require('node:perf_hooks'),{trackHypothesesV2}=require('../engine/vision/mht-v2');
+const frames=JSON.parse(fs.readFileSync(0,'utf8'));const q=trackHypothesesV2(frames);for(let i=0;i<20;i++)trackHypothesesV2(frames);const start=performance.now();for(let i=0;i<100;i++)trackHypothesesV2(frames);console.log(JSON.stringify({...q,ms:(performance.now()-start)/100}));
