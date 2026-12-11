@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict");
+const {detectServeAttempts}=require("../engine/vision/serve-detector");
+const pause=[{t:0,rallyActive:false},{t:.8,rallyActive:false}];
+const prep={t:1,side:-1,playerId:"A",behindServiceLine:true,receiverDiagonal:true,underhandPrep:true};
+const hit={t:1.9,side:-1,playerId:"A",racketContact:true};
+assert.equal(detectServeAttempts([...pause,prep,hit]).length,1);
+assert.equal(detectServeAttempts([...pause,prep,{...hit,racketContact:false,ballDeparture:true}]).length,1);
+assert.equal(detectServeAttempts([...pause,prep,{...hit,side:1}]).length,0);
+assert.equal(detectServeAttempts([...pause,prep,{...hit,playerId:"B"}]).length,0);
+assert.equal(detectServeAttempts([...pause,prep,{...hit,t:4}]).length,0);
+assert.equal(detectServeAttempts([...pause,{...prep,receiverDiagonal:false},hit]).length,0);
+assert.equal(detectServeAttempts([...pause,prep,hit,{...hit,t:2.1}]).length,1);
+assert.equal(detectServeAttempts([{t:0,rallyActive:true},prep,hit]).length,0);
+assert.equal(detectServeAttempts([...pause,prep]).length,0);
+assert.throws(()=>detectServeAttempts([prep,prep]));
+console.log("Serve context: 10 checks passed");
