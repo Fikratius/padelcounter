@@ -1,0 +1,90 @@
+{
+  "method": "Executed Python 3.13 and OpenCV audit on local archived real13 raw candidates, calibration and manual anchors. Labels only used for evaluation, not prediction; clips previously used for development.",
+  "marks": 132,
+  "thresholdPx": 15,
+  "rows": [
+    {
+      "id": 10,
+      "marks": 18,
+      "rawFramePresent": 18,
+      "rawOracle": 15,
+      "oldStereoOracle": 3,
+      "largestBlob": 10,
+      "motion": 5,
+      "geometryAll": 7,
+      "geometryTop8": 6,
+      "geometryTop1": 2
+    },
+    {
+      "id": 12,
+      "marks": 51,
+      "rawFramePresent": 51,
+      "rawOracle": 50,
+      "oldStereoOracle": 18,
+      "largestBlob": 25,
+      "motion": 25,
+      "geometryAll": 41,
+      "geometryTop8": 41,
+      "geometryTop1": 24
+    },
+    {
+      "id": 17,
+      "marks": 19,
+      "rawFramePresent": 19,
+      "rawOracle": 0,
+      "oldStereoOracle": 0,
+      "largestBlob": 0,
+      "motion": 0,
+      "geometryAll": 0,
+      "geometryTop8": 0,
+      "geometryTop1": 0
+    },
+    {
+      "id": 20,
+      "marks": 44,
+      "rawFramePresent": 32,
+      "rawOracle": 32,
+      "oldStereoOracle": 0,
+      "largestBlob": 9,
+      "motion": 10,
+      "geometryAll": 6,
+      "geometryTop8": 3,
+      "geometryTop1": 0
+    }
+  ],
+  "total": {
+    "rawOracle": 97,
+    "oldStereoOracle": 21,
+    "largestBlob": 44,
+    "motion": 40,
+    "geometryAll": 54,
+    "geometryTop8": 50,
+    "geometryTop1": 26
+  },
+  "wptContactArchive": {
+    "source": "PadelTracker100 FinalF, external contact annotation credit Léo Martin (as stated in archive metadata)",
+    "count": 961,
+    "types": {
+      "racket": 477,
+      "floor": 304,
+      "glass": 163,
+      "net": 13,
+      "fence": 4
+    },
+    "frameRange": [
+      5020,
+      44784
+    ],
+    "duplicateFrames": 0,
+    "sha256": "f49ea71ea113abd3e299810fbc47f7a11b2b7b8fdd38cc3cbb690e58fa1acde5",
+    "status": "Reference only; no pixels or model predictions; completeness and alignment not independently verified"
+  },
+  "limitations": [
+    "Two camera observations of same instant are not independent samples",
+    "Oracle availability is not detector accuracy or validated stereo pairing",
+    "Geometric top8 is retention only; MHT integration not tested",
+    "No full match, no new confirmed points, no original video or weights",
+    "Zenodo DNS resolution failed in execution environment; cannot train or test neural network on images",
+    "Scripts transcribed from executed local files; no full branch checkout tests"
+  ]
+}
