@@ -103,3 +103,17 @@ console.log('Pending net reversal regression passed');
  assert.ok(bad.every(x=>x.length===0));
  console.log('Player movement context regression passed');
 }
+
+// Camera calibration can vary between physical sensors without changing
+// the scoring engine or the historical 1280x800 default.
+{
+ const {trackOpticalFrames}=require('../engine/integration/optical-replay.js');
+ const c={id:'a',s:1,position:{x:0,y:0,z:.76}};
+ const f=[{t:0,observations:[{id:'a',u:1800,v:1000}]}];
+ const opts={triangulate:()=>null,createTracker:()=>({step:()=>({observed:false})}),ray:()=>({x:1,y:0,z:0})};
+ assert.equal(trackOpticalFrames(f,[c],opts)[0].evidenceMode,'none');
+ assert.equal(trackOpticalFrames(f,[c],{...opts,imageWidth:2560,imageHeight:1600})[0].evidenceMode,'mono');
+ assert.equal(trackOpticalFrames(f,[{...c,imageWidth:1920,imageHeight:1080,angularSigma:.002}],opts)[0].rayEvidence[0].angularSigma,.002);
+ assert.equal(trackOpticalFrames(f,[{...c,imageWidth:1920,imageHeight:1080}],{...opts,ray:()=>({x:0,y:0,z:0})})[0].evidenceMode,'none');
+ console.log('Configurable optical calibration regression passed');
+}
