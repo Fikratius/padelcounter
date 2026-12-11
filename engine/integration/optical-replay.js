@@ -13,8 +13,11 @@ function trackOpticalFrames(frames,cameras,{triangulate,createTracker,ray,angula
 function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[]}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
- const contextual=typeof detectServeAttempts==='function'?detectServeAttempts(contextSamples):[];
- annotations.push(...contextual);
+ // Contextual attempts are advisory; never manufacture a confirmed serve.
+ const detector=typeof detectServeAttempts==='function'?detectServeAttempts:
+   (typeof module!=='undefined'&&module.exports&&typeof require==='function'?require('../vision/serve-detector.js').detectServeAttempts:null);
+ const contextual=detector?detector(contextSamples):[];
+ annotations.push(...contextual.map(e=>({...e,readyAt:e.readyAt??e.t})));
  const add=(event,readyAt)=>events.push({event:{...event,id:"opt-"+(events.length+1),confirmed:true},readyAt});
  // Player identity and service order are supplied only in the labelled synthetic lab.
  // Real clips contain no verified initial match state or persistent identities.
