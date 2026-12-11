@@ -1,0 +1,65 @@
+{
+  "test": "Panasonic optical regression",
+  "scope": "45 archived trajectory clips per configuration; no original MP4 decode",
+  "baseline": "benchmark/panasonic-optics-ab.json",
+  "verifiedIdenticalLegacyRows": true,
+  "configurations": [
+    {
+      "yaw": 25,
+      "fov": 110,
+      "frames": 12109,
+      "rebuilt": 442,
+      "monoFrames": 162,
+      "unknownOcclusionFrames": 176,
+      "unknownOcclusionRays": 282,
+      "correctReferencePoints": 1,
+      "referencePoints": 5,
+      "knownWrong": 0
+    },
+    {
+      "yaw": 14,
+      "fov": 150,
+      "frames": 12109,
+      "rebuilt": 519,
+      "monoFrames": 82,
+      "unknownOcclusionFrames": 178,
+      "unknownOcclusionRays": 314,
+      "correctReferencePoints": 1,
+      "referencePoints": 5,
+      "knownWrong": 0
+    }
+  ],
+  "referenceDiagnostics": [
+    {
+      "id": 2,
+      "unknownFrames": 0,
+      "unknownRays": 0,
+      "monoFrames": 5
+    },
+    {
+      "id": 10,
+      "unknownFrames": 1,
+      "unknownRays": 2,
+      "monoFrames": 0
+    },
+    {
+      "id": 12,
+      "unknownFrames": 9,
+      "unknownRays": 12,
+      "monoFrames": 4
+    },
+    {
+      "id": 17,
+      "unknownFrames": 1,
+      "unknownRays": 2,
+      "monoFrames": 1
+    },
+    {
+      "id": 20,
+      "unknownFrames": 12,
+      "unknownRays": 23,
+      "monoFrames": 2
+    }
+  ],
+  "limitations": "Local archived optical replay patched with equivalent diagnostic generator. New V2 replay ray fusion is not implemented or evaluated on Panasonic; unknown occlusion candidates do not enter referee. Partial reference cannot establish overall precision."
+}
