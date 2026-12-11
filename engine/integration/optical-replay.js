@@ -15,6 +15,40 @@ function trackOpticalFrames(frames,cameras,{triangulate,createTracker,ray,angula
  return out;
 }
 
+// Offline, bounded, ray-constrained ballistic bridge. Never referee evidence.
+// Delayed availability is explicit: the future stereo anchor must have arrived.
+function fuseOpticalGaps(rows,{maxSpan=.12,maxResidual=.06,maxSpeed=45,maxAnchorSigma=.20}={}){
+ const out=[];
+ const norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+ const vector=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
+ const anchor=a=>a?.observed===true&&a.evidenceMode==='stereo'&&vector(a.position)&&Number.isFinite(a.sigma)&&a.sigma>0&&a.sigma<=maxAnchorSigma&&a.trackId!=null;
+ let left=-1;
+ for(let right=0;right<rows.length;right++){
+  if(!anchor(rows[right]))continue;
+  const a=rows[left],b=rows[right];left=right;
+  if(!anchor(a)||a.trackId!==b.trackId)continue;
+  const dt=b.t-a.t;
+  if(!(dt>0&&dt<=maxSpan+1e-9)||Math.sign(a.position[0])!==Math.sign(b.position[0])||norm(sub(b.position,a.position))/dt>maxSpeed)continue;
+  const candidates=[];let rejected=false;
+  for(let i=right-1;i>=0&&rows[i].t>a.t;i--){
+   const f=rows[i];
+   // A conflicting stereo observation or ambiguous multiview breaks the bridge.
+   if(f.observed||f.status==='ambiguous'||f.evidenceMode==='unresolved-multi'){rejected=true;break;}
+   if(f.evidenceMode!=='mono'||f.rayEvidence?.length!==1)continue;
+   const ray=f.rayEvidence[0],elapsed=f.t-a.t,k=elapsed/dt;
+   if(!vector(ray.origin)||!vector(ray.direction)||norm(ray.direction)<1e-9||!(ray.angularSigma>0&&Number.isFinite(ray.angularSigma))){rejected=true;break;}
+   const predicted=a.position.map((x,j)=>x+(b.position[j]-x)*k+(j===2?4.905*elapsed*(dt-elapsed):0));
+   const u=ray.direction.map(x=>x/norm(ray.direction)),depth=dot(sub(predicted,ray.origin),u);
+   const p=ray.origin.map((x,j)=>x+u[j]*depth),residual=norm(sub(predicted,p));
+   // Do not bridge impacts, cross-half handoffs or out-of-court geometry.
+   if(depth<=0||Math.sign(p[0])!==ray.side||Math.sign(p[0])!==Math.sign(a.position[0])||Math.abs(p[0])>=9.96||Math.abs(p[1])>=4.96||p[2]<=.065||p[2]>12||residual>maxResidual){rejected=true;break;}
+   candidates.push({t:f.t,readyAt:b.t,position:p,observed:false,confirmed:false,kind:'mono_bridge',trackId:a.trackId,camera:ray.camera,residual,anchorTimes:[a.t,b.t]});
+  }
+  if(!rejected)out.push(...candidates.reverse());
+ }
+ return out;
+}
+
 function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[]}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
@@ -49,7 +83,7 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSampl
  for(const e of legacy.events??[])annotations.push({t:e.t,readyAt:e.confirmedAt,kind:e.type,side:e.side});
  if(legacy.decision)annotations.push({t:legacy.decision.t,readyAt:legacy.decision.readyAt,kind:"optical-terminal",side:legacy.decision.winnerSide,detail:legacy.decision.reason});
  annotations.sort((a,b)=>a.readyAt-b.readyAt);
- return {tracked,events,annotations,legacy,stereo,initial,contextual};
+ return {tracked,events,annotations,legacy,stereo,initial,contextual,fused:fuseOpticalGaps(tracked)};
 }
 
 function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
@@ -59,7 +93,7 @@ function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
  const d=replay.legacy.decision,localDecision=d&&d.readyAt<=t?d:null;
  const localServe=confirmed.filter(e=>e.kind==="serve").at(-1)??null;
  const phase=localDecision?"local_end":localServe?(localServe.detail==="valid"?"rally":localServe.detail==="blank"?"unknown":"serve_review"):rallyPhase(replay.stereo,t)?"rally_observed":"unknown";
- return {state:m?.snapshot()??null,journal:m?.journal()??[],localDecision,localServe,phase,current,confirmed,observedCount:visible.filter(e=>e.observed).length,packets:visible.length};
+ return {state:m?.snapshot()??null,journal:m?.journal()??[],localDecision,localServe,phase,current,confirmed,observedCount:visible.filter(e=>e.observed).length,packets:visible.length,fused:(replay.fused??[]).filter(e=>e.readyAt<=t)};
 }
 function semanticControl(initial){
  const events=[],annotations=[],tracked=[];
@@ -80,4 +114,4 @@ function semanticControl(initial){
  add("terminal",20,{ballId:"c4",winnerSide:1,reason:"control",proof:["synthetic"]});
  return {initial,events,annotations,tracked,legacy:{decision:null},stereo:[]};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
+if(typeof module!=='undefined'&&module.exports)module.exports={fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
