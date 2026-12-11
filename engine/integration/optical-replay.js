@@ -116,13 +116,49 @@ function detectNetReversalCandidates(rows,{rallyActiveAt=()=>false,maxGap=.12}={
  return out;
 }
 
-function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[],rallyActiveAt=()=>false}){
+// Advisory racket contact: measured velocity discontinuity plus uniquely
+// localized observed racket. Player proximity alone is not contact proof.
+function detectRacketContacts(rows,racketSamples=[],{maxGap=.12,maxSync=.04,maxDistance=.25,minImpulse=5}={}){
+ const measured=r=>r?.observed===true&&r.evidenceMode==='stereo'&&Array.isArray(r.position)&&r.position.length===3&&r.position.every(Number.isFinite)&&r.sigma>0&&r.sigma<=.12;
+ const obs=rows.filter(measured),out=[];
+ const norm=v=>Math.hypot(...v),sub=(a,b)=>a.map((x,i)=>x-b[i]);
+ for(let i=1;i+1<obs.length;i++){
+  const a=obs[i-1],b=obs[i],c=obs[i+1],id=b.trackId,dt=b.t-a.t,dt2=c.t-b.t;
+  if(id==null||a.trackId!==id||c.trackId!==id||!(dt>0&&dt<=maxGap+1e-9&&dt2>0&&dt2<=maxGap+1e-9))continue;
+  const side=Math.sign(b.position[0]);
+  // Conservative surface exclusion. Sparse samples cannot resolve a nearby
+  // wall impact reliably; a real racket hit in this zone is also deferred.
+  const margin=.30+3*Math.max(a.sigma,b.sigma,c.sigma);
+  if(!side||[a,b,c].some(p=>Math.sign(p.position[0])!==side||Math.abs(p.position[0])<margin||Math.abs(p.position[0])>10-margin||Math.abs(p.position[1])>5-margin||p.position[2]<margin))continue;
+  if(rows.some(p=>p.t>=a.t&&p.t<=c.t&&(p.status==='ambiguous'||p.evidenceMode==='unresolved-multi'||(p.observed&&!measured(p)))))continue;
+  const v1=sub(b.position,a.position).map(x=>x/dt),v2=sub(c.position,b.position).map(x=>x/dt2);
+  const delta=sub(v2,v1);delta[2]+=4.905*(dt+dt2);
+  const impulse=norm(delta);
+  const noise=3*Math.hypot(a.sigma/dt,b.sigma*(1/dt+1/dt2),c.sigma/dt2);
+  if(impulse<Math.max(minImpulse,noise)||norm(v1)>60||norm(v2)>60)continue;
+  const near=new Map();
+  for(const p of racketSamples){
+   if(p.observed!==true||p.playerId==null||p.side!==side||!Number.isFinite(p.t)||Math.abs(p.t-b.t)>maxSync+1e-9||p.t>c.t||!Array.isArray(p.position)||p.position.length!==3||!p.position.every(Number.isFinite)||!(p.sigma>0&&p.sigma<=.10))continue;
+   const distance=norm(sub(p.position,b.position));
+   if(distance>maxDistance+2*Math.hypot(p.sigma,b.sigma))continue;
+   if(!near.has(p.playerId)||distance<near.get(p.playerId).distance)near.set(p.playerId,{...p,distance});
+  }
+  if(near.size!==1)continue;
+  const p=[...near.values()][0];
+  if(out.some(q=>q.trackId===id&&Math.abs(q.t-b.t)<.12))continue;
+  out.push({kind:'racket_contact_candidate',t:b.t,readyAt:c.t,side,playerId:p.playerId,trackId:id,confirmed:false,detail:'Measured velocity change near uniquely observed racket',evidence:{ballTimes:[a.t,b.t,c.t],racketTime:p.t,distance:p.distance,impulse}});
+ }
+ return out;
+}
+
+function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[],rallyActiveAt=()=>false,racketSamples=[]}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
  const fused=fuseOpticalGaps(tracked);
  const netCandidates=detectNetLossCandidates(tracked,fused,{rallyActiveAt});
  const netReversalCandidates=detectNetReversalCandidates(tracked,{rallyActiveAt});
- annotations.push(...netCandidates,...netReversalCandidates);
+ const racketContacts=detectRacketContacts(tracked,racketSamples);
+ annotations.push(...netCandidates,...netReversalCandidates,...racketContacts);
  // Contextual attempts are advisory; never manufacture a confirmed serve.
  const detector=typeof detectServeAttempts==='function'?detectServeAttempts:
    (typeof module!=='undefined'&&module.exports&&typeof require==='function'?require('../vision/serve-detector.js').detectServeAttempts:null);
@@ -154,7 +190,7 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSampl
  for(const e of legacy.events??[])annotations.push({t:e.t,readyAt:e.confirmedAt,kind:e.type,side:e.side});
  if(legacy.decision)annotations.push({t:legacy.decision.t,readyAt:legacy.decision.readyAt,kind:"optical-terminal",side:legacy.decision.winnerSide,detail:legacy.decision.reason});
  annotations.sort((a,b)=>a.readyAt-b.readyAt);
- return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates,netReversalCandidates};
+ return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates,netReversalCandidates,racketContacts};
 }
 
 function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
@@ -185,4 +221,4 @@ function semanticControl(initial){
  add("terminal",20,{ballId:"c4",winnerSide:1,reason:"control",proof:["synthetic"]});
  return {initial,events,annotations,tracked,legacy:{decision:null},stereo:[]};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={monoUpperHeight,detectNetReversalCandidates,detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
+if(typeof module!=='undefined'&&module.exports)module.exports={detectRacketContacts,monoUpperHeight,detectNetReversalCandidates,detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
