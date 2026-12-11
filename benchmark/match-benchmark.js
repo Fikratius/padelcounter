@@ -32,8 +32,9 @@ function evaluateMatch(ref,pred,{tolerance=.75}={}){
   return {reference:r,prediction:p,status:!p?'missed':p[key]===r[key]?'correct':'wrong_winner',timeError:p?Math.abs(p.t-r.t):null,decisionDelay:p?.readyAt!=null?p.readyAt-p.t:null,diagnostic:diag};
  });
  const unmatched=b.filter((_,i)=>!used.has(i)),correct=rows.filter(x=>x.status==='correct').length,wrong=rows.filter(x=>x.status==='wrong_winner').length,missed=n-correct-wrong;
- const complete=ref.complete===true,eligible=complete&&pred.complete===true&&team&&ref.rules?.format===pred.rules?.format&&ref.rules?.setsToWin===pred.rules?.setsToWin;
- const score=(journal,doc)=>team&&doc.rules?scoreJournal(journal,doc.rules):null;
+ const rulesValid=rules=>!!rules&&['advantage','golden'].includes(rules.format)&&[1,2,3].includes(rules.setsToWin);
+ const complete=ref.complete===true,eligible=complete&&pred.complete===true&&team&&rulesValid(ref.rules)&&rulesValid(pred.rules)&&ref.rules.format===pred.rules.format&&ref.rules.setsToWin===pred.rules.setsToWin;
+ const score=(journal,doc)=>{if(!team||!rulesValid(doc.rules))return null;try{return scoreJournal(journal,doc.rules);}catch(e){return {status:'invalid',reason:e.message,finished:false};}};
  const refScore=complete?score(a,ref):null,predScore=pred.complete===true?score(b,pred):null;
  const scoreEqual=eligible&&refScore?.finished&&predScore?.finished?JSON.stringify(refScore.setScores)===JSON.stringify(predScore.setScores):null;
  return {matchId:ref.matchId,clockId:ref.clockId,coordinateSystem:ref.coordinateSystem,channel:pred.channel??'unspecified',referenceComplete:complete,predictionComplete:pred.complete===true,fullMatchEligible:eligible,fullMatchPass:eligible&&scoreEqual===true&&wrong===0&&missed===0&&unmatched.length===0,counts:{reference:n,predicted:m,correct,wrong,missed,unmatched:unmatched.length,extra:complete?unmatched.length:null},metrics:{winnerRecall:n?correct/n:null,winnerPrecision:complete&&m?correct/m:null,matchedWinnerAccuracy:correct+wrong?correct/(correct+wrong):null,meanTimeError:correct+wrong?rows.reduce((s,r)=>s+(r.timeError??0),0)/(correct+wrong):null},score:{reference:refScore,predicted:predScore,equal:scoreEqual},coverage:pred.coverage??null,rows,unmatchedPredictions:unmatched.map(p=>({point:p,status:complete?'extra':'unlabelled'}))};
