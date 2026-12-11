@@ -1,0 +1,209 @@
+{
+  "method": "Native Node v22 replay of archive with locally transcribed relevant branch algorithms; combined runner checked for syntax but not executed from branch checkout. Original MP4 not decoded. No reference labels used as detector input; reference windows only computed after selection. No serve or racket input available.",
+  "baseCommit": "856ed5c22fefebbda7ee3cf339d2201df8928b7d",
+  "configurations": [
+    {
+      "yaw": 25,
+      "fov": 110,
+      "clips": 45,
+      "frames": 12109,
+      "source": 964,
+      "visible": 619,
+      "stereoPackets": 457,
+      "legacy3D": 442,
+      "accepted": 318,
+      "active": 28,
+      "fused": 0,
+      "motion": 120,
+      "net": 0,
+      "reversal": 0,
+      "game": 0,
+      "legacyCorrect": 1
+    },
+    {
+      "yaw": 14,
+      "fov": 150,
+      "clips": 45,
+      "frames": 12109,
+      "source": 964,
+      "visible": 621,
+      "stereoPackets": 539,
+      "legacy3D": 519,
+      "accepted": 363,
+      "active": 29,
+      "fused": 0,
+      "motion": 120,
+      "net": 0,
+      "reversal": 1,
+      "game": 1,
+      "legacyCorrect": 1
+    }
+  ],
+  "referenceWindowSeconds": 0.5,
+  "reference": [
+    {
+      "id": 2,
+      "t": 36.9,
+      "winner": 1,
+      "source": 12,
+      "withPlayers": 12,
+      "stereo25": 9,
+      "stereo14": 10,
+      "accepted25": 9,
+      "accepted14": 10,
+      "lastSource": 37,
+      "end": 37.02
+    },
+    {
+      "id": 10,
+      "t": 157.2,
+      "winner": 1,
+      "source": 0,
+      "withPlayers": 0,
+      "stereo25": 0,
+      "stereo14": 0,
+      "accepted25": 0,
+      "accepted14": 0,
+      "lastSource": 154.76,
+      "end": 157.26,
+      "rawFrames": 26,
+      "rawCandidates": 33
+    },
+    {
+      "id": 12,
+      "t": 196.1,
+      "winner": 1,
+      "source": 2,
+      "withPlayers": 0,
+      "stereo25": 0,
+      "stereo14": 0,
+      "accepted25": 0,
+      "accepted14": 0,
+      "lastSource": 196.16,
+      "end": 196.16,
+      "rawFrames": 33,
+      "rawCandidates": 49
+    },
+    {
+      "id": 17,
+      "t": 304.76,
+      "winner": -1,
+      "source": 0,
+      "withPlayers": 0,
+      "stereo25": 0,
+      "stereo14": 0,
+      "accepted25": 0,
+      "accepted14": 0,
+      "lastSource": 300.44,
+      "end": 305,
+      "rawFrames": 12,
+      "rawCandidates": 13
+    },
+    {
+      "id": 20,
+      "t": 356.64,
+      "winner": 1,
+      "source": 8,
+      "withPlayers": 4,
+      "stereo25": 0,
+      "stereo14": 2,
+      "accepted25": 0,
+      "accepted14": 0,
+      "lastSource": 356.68,
+      "end": 356.76,
+      "rawFrames": 42,
+      "rawCandidates": 156
+    }
+  ],
+  "gameCandidate": {
+    "id": 2,
+    "t": 36.93049118904542,
+    "readyAt": 37,
+    "winnerSide": 1,
+    "confirmed": false,
+    "status": "missing_contact",
+    "serveContext": null
+  },
+  "recovery": [
+    {
+      "id": 10,
+      "rawFrames": 57,
+      "selected": 15,
+      "rejected": {
+        "unsupported": 30,
+        "ambiguous": 4,
+        "empty": 8
+      },
+      "nearSelected": 1,
+      "nearWithPlayers": 0,
+      "nearVisible": 0,
+      "nearStereo": 0,
+      "nearAccepted": 0,
+      "geometryAny": 1,
+      "geometryBoth": 1
+    },
+    {
+      "id": 12,
+      "rawFrames": 43,
+      "selected": 9,
+      "rejected": {
+        "unsupported": 24,
+        "ambiguous": 0,
+        "empty": 10
+      },
+      "nearSelected": 9,
+      "nearWithPlayers": 2,
+      "nearVisible": 2,
+      "nearStereo": 0,
+      "nearAccepted": 0,
+      "geometryAny": 9,
+      "geometryBoth": 3
+    },
+    {
+      "id": 17,
+      "rawFrames": 17,
+      "selected": 0,
+      "rejected": {
+        "unsupported": 15,
+        "ambiguous": 0,
+        "empty": 2
+      },
+      "nearSelected": 0,
+      "nearWithPlayers": 0,
+      "nearVisible": 0,
+      "nearStereo": 0,
+      "nearAccepted": 0,
+      "geometryAny": 0,
+      "geometryBoth": 0
+    },
+    {
+      "id": 20,
+      "rawFrames": 42,
+      "selected": 6,
+      "rejected": {
+        "unsupported": 4,
+        "ambiguous": 32,
+        "empty": 0
+      },
+      "nearSelected": 6,
+      "nearWithPlayers": 1,
+      "nearVisible": 1,
+      "nearStereo": 0,
+      "nearAccepted": 0,
+      "geometryAny": 6,
+      "geometryBoth": 5
+    }
+  ],
+  "tests": {
+    "nativeSourceCandidateChecks": 6
+  },
+  "additionalConfirmedPoints": 0,
+  "limitations": [
+    "Only five partial reference labels; no full match precision or score accuracy",
+    "Legacy rally context heuristic is not serve legality",
+    "Source recovery is an offline audit on previously selected development clips; candidate tracks are not independently validated, and not passed to referee",
+    "Geometry-only visibility ignores player occlusion, so remains diagnostic",
+    "No real racket samples or confirmed match roster",
+    "No full native repository test suite; direct branch runner not executed"
+  ]
+}
