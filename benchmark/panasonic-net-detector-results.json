@@ -1,0 +1,93 @@
+{
+  "scope": "45 archived Panasonic episodes per optical configuration, 90 replays; original MP4 not decoded",
+  "baseline": "benchmark/panasonic-optics-ab.json",
+  "newDetectorCommit": "2098e0964e07c040625c536cb96533504083a18d",
+  "method": "Recreated virtual packets from archived 3D source and player positions; local transcription of current V2 tracker and net detector; legacy rallyPhaseBefore9 as context; forced-active ablation. Fused support omitted because current detector uses it only for annotation, not acceptance.",
+  "configurations": [
+    {
+      "yaw": 25,
+      "fov": 110,
+      "clips": 45,
+      "legacy3D": 442,
+      "v2Accepted": 318,
+      "v2ActiveContext": 28,
+      "netCandidates": 0,
+      "forcedActiveNetCandidates": 0,
+      "legacyCorrectReference": 1,
+      "referenceCount": 5
+    },
+    {
+      "yaw": 14,
+      "fov": 150,
+      "clips": 45,
+      "legacy3D": 519,
+      "v2Accepted": 363,
+      "v2ActiveContext": 29,
+      "netCandidates": 0,
+      "forcedActiveNetCandidates": 0,
+      "legacyCorrectReference": 1,
+      "referenceCount": 5
+    }
+  ],
+  "reference": [
+    {
+      "id": 2,
+      "accepted25": 47,
+      "accepted14": 47
+    },
+    {
+      "id": 10,
+      "accepted25": 0,
+      "accepted14": 1
+    },
+    {
+      "id": 12,
+      "accepted25": 20,
+      "accepted14": 22
+    },
+    {
+      "id": 17,
+      "accepted25": 2,
+      "accepted14": 2
+    },
+    {
+      "id": 20,
+      "accepted25": 4,
+      "accepted14": 4
+    }
+  ],
+  "knownNetClip2": {
+    "end": 37.02,
+    "observations": [
+      {
+        "t": 36.82,
+        "x": -1.14,
+        "z": 0.94
+      },
+      {
+        "t": 36.84,
+        "x": -0.66,
+        "z": 0.84
+      },
+      {
+        "t": 36.9,
+        "x": -0.24,
+        "z": 0.79
+      },
+      {
+        "t": 36.96,
+        "x": -0.43,
+        "z": 0.72
+      },
+      {
+        "t": 37,
+        "mode": "mono"
+      }
+    ],
+    "limitations": [
+      "Clip stops before delayed veto window; insufficient measured descent samples",
+      "No subsequent source trajectory within next second in original archived track for clips 2 and 20; clips 10,12,17 have some later source samples but lack synchronized player positions",
+      "No claim of improvement or full match accuracy; new candidate remains advisory"
+    ]
+  }
+}
