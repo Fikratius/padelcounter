@@ -1,0 +1,31 @@
+name: SWOOSH external video probe
+on:
+  push:
+    branches: [swoosh/rally-serve-engine]
+    paths:
+      - 'benchmark/video-catalog.json'
+      - 'benchmark/external-video-probe.py'
+      - 'benchmark/external-video-gate.js'
+      - '.github/workflows/external-video-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check opencv-python-headless numpy
+      - run: python benchmark/external-video-probe.py dist/external-video
+      - run: node benchmark/external-video-gate.js dist/external-video
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SWOOSH-external-video-probe
+          path: dist/external-video/*.json
