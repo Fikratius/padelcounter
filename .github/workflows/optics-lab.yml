@@ -22,6 +22,12 @@ jobs:
           node research/optics-lab/sweep.js dist/optics-lab/geometry.json
           node research/optics-lab/score-ab.js dist/optics-lab/score.json
       - run: node research/optics-lab/check-results.js dist/optics-lab/geometry.json dist/optics-lab/score.json
+      - run: |
+          node research/optics-lab/asymmetric.js dist/optics-lab/asymmetric.json
+          node research/optics-lab/noise-ab.js dist/optics-lab/noise.json
+          node research/optics-lab/camera-model-ab.js dist/optics-lab/cameras.json
+          node research/optics-lab/native-fps.js dist/optics-lab/native-fps.json
+      - run: node -e "const a=require('./dist/optics-lab/cameras.json'),b=require('./dist/optics-lab/native-fps.json');if(a.search.rows.length!==576||a.validation.length!==64||b.rows.length!==12)throw Error('camera sweep incomplete')"
       - uses: actions/upload-artifact@v4
         with:
           name: SWOOSH-optics-lab
