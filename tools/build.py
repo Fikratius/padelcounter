@@ -24,7 +24,7 @@ if a.v2:
  if s.count('<main>')!=1 or s.count('</body></html>')!=1:raise ValueError('Unexpected template')
  s=s.replace('<main>','<main>'+panel,1)
  sources=[]
- for path in ['engine/rally/match.js','engine/vision/tracker.js','engine/integration/optical-replay.js','research/padelvic-pilot/real14/layout.js','src/v2/panel.js']:
+ for path in ['engine/rally/match.js','engine/vision/tracker.js','engine/vision/serve-detector.js','engine/integration/optical-replay.js','research/padelvic-pilot/real14/layout.js','src/v2/panel.js']:
   js=(root/path).read_text(encoding='utf-8')
   js=re.sub(r'^module\.exports=.*$', '', js, flags=re.M)
   sources.append(js)
