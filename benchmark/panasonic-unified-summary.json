@@ -1,0 +1,52 @@
+{
+  "validatedCommit": "82b88b43799fcb9f83612df28e6a5d5f5a84bdcf",
+  "workflowRun": 48835568724,
+  "workflowJob": 150161261559,
+  "artifact": {
+    "id": 16552136282,
+    "name": "SWOOSH-v2",
+    "sha256Html": "3bb4192e05142768d8f4d52f2d036da1e26fe87f7c887bdcfe5d067439491f25"
+  },
+  "ci": "success",
+  "uiChecks": 17,
+  "pythonTests": 12,
+  "totals": {
+    "clips": 59,
+    "frames": 14217,
+    "modes": {
+      "v2": {
+        "observed3D": 341,
+        "mono": 172,
+        "fused": 0,
+        "mht": 50,
+        "contacts": 2,
+        "netCandidates": 0,
+        "checks": 633,
+        "ms": 158.25624,
+        "peak": 8,
+        "legacyDecisions": 1,
+        "fipConfirmed": 0
+      },
+      "adaptive": {
+        "observed3D": 341,
+        "mono": 172,
+        "fused": 0,
+        "mht": 51,
+        "contacts": 2,
+        "netCandidates": 0,
+        "checks": 650,
+        "ms": 132.74422600000008,
+        "peak": 8,
+        "legacyDecisions": 1,
+        "fipConfirmed": 0
+      }
+    }
+  },
+  "limitations": [
+    "Source: actual native Node GitHub Actions log, embedded archive packets only; 59 clip entries, some overlapping source time.",
+    "Both modes preserve archived legacy decisions and readiness times; no complete point reference or real-time sensor witness generation.",
+    "FIP verdict is not yet automatically connected to live match scoring; archive intentionally abstains.",
+    "Offline source stereo export/import supported but original video and source reconstruction are not rerun by this CI benchmark.",
+    "Timing is one batch per mode, excludes image inference and target hardware; no speedup conclusion."
+  ]
+}
