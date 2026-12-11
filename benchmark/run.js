@@ -1,1 +1,13 @@
-const fs=require("node:fs"),path=require("node:path");const {coverageIndex,partialReference,regressionReport}=require("./coverage");const root=path.resolve(__dirname,"..");const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));const a=read("src/blocks/07-sw11Data.json"),b=read("src/blocks/11-sw14Data.json");const index=coverageIndex(a,b),reference=partialReference(a,b);const events=a.rows.flatMap(r=>{const d=r.modes["0.12"].verdict?.decision;return d?[{t:d.readyAt,winnerSide:d.winnerSide,clipId:r.id}]:[]});console.log(JSON.stringify({coverage:{duration:index.duration,coveredSeconds:index.coveredSeconds,uncoveredSeconds:index.uncoveredSeconds,clips:index.clips.length,gaps:index.gaps.length},regression:regressionReport(index,reference,events)},null,2));if(process.argv.includes("--require-complete")&&!index.complete)process.exitCode=2;
+const fs=require("node:fs"),path=require("node:path");
+const {coverageIndex,partialReference,regressionReport}=require("./coverage");
+const {replay}=require("./replay-legacy");
+const root=path.resolve(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8"),json=p=>JSON.parse(read(p));
+const a=json("src/blocks/07-sw11Data.json"),b=json("src/blocks/11-sw14Data.json");
+const index=coverageIndex(a,b),reference=partialReference(a,b);
+const run=replay(read("src/blocks/01-runtime.js"),read("src/blocks/08-runtime.js"),read("research/padelvic-pilot/real14/layout.js"),a,b);
+const events=run.decisions.map(r=>({t:r.t,winnerSide:r.observed,clipId:r.id}));
+const regression=regressionReport(index,reference,events);
+console.log(JSON.stringify({coverage:{duration:index.duration,coveredSeconds:index.coveredSeconds,uncoveredSeconds:index.uncoveredSeconds,clips:index.clips.length,gaps:index.gaps.length},replay:{clips:run.clips,frames:run.frames,decisions:run.decisions,differences:run.differences},regression},null,2));
+if(run.differences.length)process.exitCode=1;
+else if(process.argv.includes("--require-complete")&&!regression.fullMatchPass)process.exitCode=2;
