@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {replayVerifiedPoint}=require('../engine/integration/mht-fip');
+const frames=Array.from({length:17},(_,j)=>{const u=j*.02-.2;return {t:j*.02,frame:j,candidates:[{xyz:[5,8+3*u,.0325+Math.abs(u)*3],sep:.02,score:.95,smooth:3}]};});
+const w={kind:'ground',side:-1,t:.2,readyAt:.32,xyz:[5,8,.0325],ballId:'b',confirmed:true,source:'independent_verified_sensor'};
+const base={frames,witnesses:[w],lastHitter:-1,ballId:'b',coverageComplete:true};
+const run=extra=>replayVerifiedPoint({...base,...extra}).decision;
+assert.equal(run({}).winnerSide,1);
+for(const extra of [{coverageComplete:false},{witnesses:[]},{witnesses:[{...w,confirmed:false}]},{witnesses:[{...w,source:'mht_v2_candidate'}]},{witnesses:[{...w,ballId:'other'}]},{witnesses:[{...w,side:1}]},{witnesses:[{...w,xyz:[5,8,1]}]},{witnesses:[{...w,readyAt:.2}]},{frames:[]},{service:{confirmed:false}},{witnesses:[{...w,xyz:[1,8,.0325]}]}])assert.equal(run(extra).status,'review');
+console.log('12 MHT/FIP integration checks passed');
