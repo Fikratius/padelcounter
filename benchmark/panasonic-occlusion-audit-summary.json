@@ -1,0 +1,61 @@
+{
+  "method": "Native Node replay using archived Panasonic source candidate recovery, detected player CSV and virtual camera geometry 14 degree yaw / 150 degree horizontal FOV. Only frames missing complete player positions audited.",
+  "parameters": {
+    "maxAge": 0.25,
+    "maxSpeed": 8,
+    "positionError": 0.15,
+    "bodyRadius": 0.35,
+    "ballRadius": 0.0325
+  },
+  "rows": [
+    {
+      "id": 10,
+      "missingFrames": 1,
+      "geometryRays": 2,
+      "conditionalRays": 0,
+      "conditionalFrames": 0,
+      "conditionalPairs": 0,
+      "unknownMissing": 2,
+      "unknownPossible": 0
+    },
+    {
+      "id": 12,
+      "missingFrames": 7,
+      "geometryRays": 10,
+      "conditionalRays": 4,
+      "conditionalFrames": 4,
+      "conditionalPairs": 0,
+      "unknownMissing": 6,
+      "unknownPossible": 0
+    },
+    {
+      "id": 17,
+      "missingFrames": 0,
+      "geometryRays": 0,
+      "conditionalRays": 0,
+      "conditionalFrames": 0,
+      "conditionalPairs": 0,
+      "unknownMissing": 0,
+      "unknownPossible": 0
+    },
+    {
+      "id": 20,
+      "missingFrames": 5,
+      "geometryRays": 10,
+      "conditionalRays": 2,
+      "conditionalFrames": 1,
+      "conditionalPairs": 1,
+      "unknownMissing": 0,
+      "unknownPossible": 8
+    }
+  ],
+  "tests": 6,
+  "additionalConfirmedPoints": 0,
+  "limitations": [
+    "Conditional bounds rely on assumed speed, body radius, position error and stable player slots; not calibrated",
+    "Offline nearest observations may be in future; not causal",
+    "Source candidates remain unverified ball identities",
+    "No actual visibility or score improvement established",
+    "Only audit module, not referee integration"
+  ]
+}
