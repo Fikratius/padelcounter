@@ -4,9 +4,10 @@ const {judgeRally}=require('../rally/fip-rally');
 const {judgeService}=require('../rally/fip-service');
 // V3 evidence adapter, not a new physics solver. The upstream sensor must
 // establish event identity, legality and coverage independently of MHT.
-function replayVerifiedPoint({frames=[],witnesses=[],lastHitter,ballId,coverageComplete=false,outsideAuthorized=null,service=null},{maxTimeError=.08,maxPositionError=.25}={}){
- const tracker=createMHT(),points=[];
- for(const f of frames){const p=tracker.step(f);if(p)points.push(p);}
+function replayVerifiedPoint({frames=[],witnesses=[],lastHitter,ballId,coverageComplete=false,outsideAuthorized=null,service=null},{maxTimeError=.08,maxPositionError=.25,trackerFactory=createMHT,sourceDelay=0}={}){
+ if(!(Number.isFinite(sourceDelay)&&sourceDelay>=0))throw Error('invalid source delay');
+ const tracker=trackerFactory(),points=[];
+ for(const f of frames){const p=tracker.step(f);if(p)points.push({...p,readyAt:p.readyAt+sourceDelay});}
  const review=reason=>({status:'review',winnerSide:null,reason});
  let decision=review('missing_verified_coverage'),accepted=0;
  const known=['cross_net','ground','wall','fence','net_ball','racket'];
