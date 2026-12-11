@@ -9,6 +9,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/engine.test.js
+      - run: node tests/serve-detector.test.js
       - run: sh tools/test.sh
       - run: node benchmark/run.js
       - run: python3 tools/build.py --v2
