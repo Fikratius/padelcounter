@@ -19,3 +19,14 @@ assert.equal(replay.contextual.length,1);
 assert.equal(replay.annotations[0].readyAt,1);
 assert.equal(replay.events.length,0);
 console.log('Packet isolation and contextual replay regression checks passed');
+
+// Monocular evidence must not be promoted to observed 3D.
+const {trackOpticalFrames}=require('../engine/integration/optical-replay.js');
+const {triangulate,createTracker}=require('../engine/vision/tracker.js');
+const cams=[{id:'a',s:1,position:{x:0,y:-.06,z:.76}},{id:'b',s:1,position:{x:0,y:.06,z:.76}}];
+const obs=id=>({id,u:640,v:400});
+const tracked=trackOpticalFrames([{t:0,observations:[obs('a')]},{t:.04,observations:[obs('a'),obs('b')]},{t:.08,observations:[{...obs('a'),occlusion:'unknown'}]},{t:.12,observations:[]}],cams,{triangulate,createTracker,ray:c=>({x:3,y:-c.position.y,z:.24})});
+assert.deepEqual(tracked.map(x=>x.evidenceMode),['mono','stereo','none','none']);
+assert.deepEqual(tracked.map(x=>x.observed),[false,true,false,false]);
+assert.deepEqual(tracked.map(x=>x.rayEvidence.length),[1,2,0,0]);
+console.log('Monocular evidence regression passed');
