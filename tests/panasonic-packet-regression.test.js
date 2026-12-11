@@ -30,3 +30,23 @@ assert.deepEqual(tracked.map(x=>x.evidenceMode),['mono','stereo','none','none'])
 assert.deepEqual(tracked.map(x=>x.observed),[false,true,false,false]);
 assert.deepEqual(tracked.map(x=>x.rayEvidence.length),[1,2,0,0]);
 console.log('Monocular evidence regression passed');
+
+// Delayed mono bridge must remain advisory and reject conflicting evidence.
+const {fuseOpticalGaps,opticalStateAt}=require('../engine/integration/optical-replay.js');
+const anchor=(t,x,z,id='a')=>({t,position:[x,0,z],sigma:.02,trackId:id,observed:true,evidenceMode:'stereo'});
+const mono=(t,x,z)=>({t,observed:false,evidenceMode:'mono',rayEvidence:[{camera:'c',side:1,origin:[0,0,.76],direction:[x,0,z-.76],angularSigma:.0005}]});
+const left=anchor(0,2,1),right=anchor(.08,2.8,1),mid=mono(.04,2.4,1+4.905*.04*.04);
+const fused=fuseOpticalGaps([left,mid,right]);
+assert.equal(fused.length,1);
+assert.equal(fused[0].observed,false);
+assert.equal(fused[0].confirmed,false);
+assert.ok(Math.abs(fused[0].position[2]-1.007848)<1e-8);
+assert.equal(fuseOpticalGaps([left,mono(.04,2.4,2),right]).length,0);
+assert.equal(fuseOpticalGaps([left,mid,anchor(.08,2.8,1,'b')]).length,0);
+assert.equal(fuseOpticalGaps([left,mid,anchor(.2,3,1)]).length,0);
+assert.equal(fuseOpticalGaps([left,{...mid,evidenceMode:'none'},right]).length,0);
+assert.equal(fuseOpticalGaps([left,mid,{...right,position:[-2.8,0,1]}]).length,0);
+const delayed={annotations:[],tracked:[],legacy:{decision:null},stereo:[],fused};
+assert.equal(opticalStateAt(delayed,.07,{rallyPhase:()=>false}).fused.length,0);
+assert.equal(opticalStateAt(delayed,.08,{rallyPhase:()=>false}).fused.length,1);
+console.log('Delayed monocular fusion regression passed');
