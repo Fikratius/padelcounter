@@ -6,7 +6,7 @@ import argparse,hashlib,json,math,re,shutil,time,zipfile
 from pathlib import Path
 import cv2 as cv
 import numpy as np
-from ball_metrics import evaluate
+from padeltracker_compare import evaluate_video
 
 def run_video(video,limit,step,yolo=None):
     cap=cv.VideoCapture(str(video))
@@ -45,26 +45,6 @@ def run_video(video,limit,step,yolo=None):
             if limit>0 and len(sampled)>=limit:break
     finally:cap.release()
     return {'decodedFrames':n,'sampled':sampled,'fps':fps,'width':width,'height':height,'wallSeconds':time.perf_counter()-start,'baselineSeconds':base_time,'yoloSeconds':yolo_time,'predictions':{'color_motion':baseline,**({'yolov8n_coco':neural} if yolo is not None else {})}}
-
-def evaluate_video(labels,result,match_id,expected_frames):
-    imgs=labels['images'];by_index={}
-    for i in imgs:
-        m=re.fullmatch(r'frame_(\d+)\.png',Path(i['file_name']).name,re.I)
-        if not m:raise ValueError('unrecognized frame naming convention')
-        k=int(m[1])
-        if k in by_index:raise ValueError('duplicate frame index')
-        by_index[k]=i['id']
-    # Accept only a complete contiguous sequence; zero or one-based numbering
-    # follows the original extracted filename sequence. No fit to predictions.
-    first=min(by_index)
-    if first not in (0,1) or set(by_index)!=set(range(first,first+expected_frames)):raise ValueError('unverified video/label clock')
-    sample_ids={by_index[k+first] for k in result['sampled']}
-    sub={**labels,'images':[i for i in imgs if i['id'] in sample_ids],'annotations':[a for a in labels['annotations'] if a['image_id'] in sample_ids]}
-    rows={}
-    for name,p in result['predictions'].items():
-        pred={'matchId':match_id,'clockId':'v1-frame-index','frames':[{'image_id':by_index[q['frame']+first],'x':q['x'],'y':q['y']} for q in p]}
-        rows[name]=[evaluate(sub,pred,match_id=match_id,clock_id='v1-frame-index',tolerance=t,complete_labels=False) for t in (5,10,15)]
-    return {'frameNumberOffset':first,'clockBasis':'contiguous original frame filenames; needs visual spot check','metrics':rows}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('archive',type=Path);p.add_argument('output',type=Path);p.add_argument('--limit',type=int,default=300);p.add_argument('--step',type=int,default=30);p.add_argument('--yolo',action='store_true');a=p.parse_args()
