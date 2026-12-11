@@ -1,0 +1,102 @@
+{
+  "method": "Native Node v22.16.0 on archived real13 source candidates; 100 repeated runs per clip. Local equivalent module. Reference used only to count output within +/-0.5 seconds after tracking.",
+  "parameters": {
+    "beam": 8,
+    "history": 12,
+    "maxCandidates": 8,
+    "lag": 0.06,
+    "maxGap": 0.12,
+    "margin": 0.35,
+    "minSupport": 3
+  },
+  "rows": [
+    {
+      "id": 10,
+      "frames": 57,
+      "checks": 567,
+      "peak": 8,
+      "overflow": 0,
+      "retained": 18,
+      "near": 4,
+      "v1Near": 0,
+      "ms": 0.74774875,
+      "modes": {
+        "initial": 81,
+        "flight": 8,
+        "floor": 0,
+        "net": 0,
+        "wall": 0,
+        "possible_racket": 143
+      }
+    },
+    {
+      "id": 12,
+      "frames": 43,
+      "checks": 278,
+      "peak": 8,
+      "overflow": 0,
+      "retained": 0,
+      "near": 7,
+      "v1Near": 0,
+      "ms": 0.33560008,
+      "modes": {
+        "initial": 50,
+        "flight": 8,
+        "floor": 5,
+        "net": 8,
+        "wall": 0,
+        "possible_racket": 75
+      }
+    },
+    {
+      "id": 17,
+      "frames": 17,
+      "checks": 59,
+      "peak": 8,
+      "overflow": 0,
+      "retained": 16,
+      "near": 1,
+      "v1Near": 0,
+      "ms": 0.05407629,
+      "modes": {
+        "initial": 27,
+        "flight": 0,
+        "floor": 0,
+        "net": 0,
+        "wall": 0,
+        "possible_racket": 31
+      }
+    },
+    {
+      "id": 20,
+      "frames": 42,
+      "checks": 1172,
+      "peak": 8,
+      "overflow": 0,
+      "retained": 22,
+      "near": 6,
+      "v1Near": 1,
+      "ms": 0.89392145,
+      "modes": {
+        "initial": 149,
+        "flight": 4,
+        "floor": 0,
+        "net": 0,
+        "wall": 148,
+        "possible_racket": 257
+      }
+    }
+  ],
+  "nativeTests": "passed; streaming 10000 frames, ambiguity, delay, overflow, mode generation",
+  "additionalConfirmedPoints": 0,
+  "limitations": [
+    "V2 changes several thresholds including support and delay; gains cannot be attributed solely to physical modes",
+    "No independent ball identity labels; candidates may be false",
+    "Floor branch generated but not selected in synthetic bounce test",
+    "Mode counts are evaluated transitions, not measured impacts",
+    "Possible racket mode is permissive and unverified",
+    "Retained path entries bounded at 96, temporary allocations and raw input scan not included; batch wrapper accumulates output",
+    "No end-of-stream flush or guaranteed continuous output path",
+    "No embedded hardware measurements, no referee integration, full native repository suite not run"
+  ]
+}
