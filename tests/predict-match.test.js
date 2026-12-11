@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),{predictMatch}=require('../benchmark/predict-match');
+const frames=Array.from({length:17},(_,j)=>{const u=j*.02-.2;return {t:j*.02,frame:j,candidates:[{xyz:[5,8+3*u,.0325+Math.abs(u)*3],sep:.02,score:.95,smooth:3}]};});
+const w={kind:'ground',side:-1,t:.2,readyAt:.32,xyz:[5,8,.0325],ballId:'b',confirmed:true,source:'independent_verified_sensor'};
+const verified={lastHitter:-1,ballId:'b',coverageComplete:true,witnesses:[w]};
+const seg={id:1,start:0,end:.32,frames,verified,nearTeam:0};
+const base={matchId:'m',clockId:'s',coordinateSystem:'stable-team',duration:1,segments:[seg]};
+const a=predictMatch(base);assert.equal(a.points.length,1);assert.equal(a.points[0].team,1);assert.equal(a.points[0].readyAt,.32);assert.equal(a.complete,false);assert.equal(a.coverage.uncoveredSeconds,.68);
+assert.equal(predictMatch({...base,segments:[{...seg,verified:null}]}).points.length,0);
+assert.equal(predictMatch({...base,segments:[{...seg,nearTeam:null}]}).diagnostics[0].reason,'unknown_team_mapping');
+assert.throws(()=>predictMatch({...base,points:[]}));assert.throws(()=>predictMatch({...base,segments:[seg,seg]}));
+assert.equal(predictMatch({...base,segments:[{...seg,sourceDelay:1}]}).points.length,0);
+console.log('Prepared observation inference and reference separation checks passed');
