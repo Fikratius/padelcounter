@@ -117,3 +117,10 @@ console.log('Pending net reversal regression passed');
  assert.equal(trackOpticalFrames(f,[{...c,imageWidth:1920,imageHeight:1080}],{...opts,ray:()=>({x:0,y:0,z:0})})[0].evidenceMode,'none');
  console.log('Configurable optical calibration regression passed');
 }
+
+{
+const {fuseGameContext}=require('../engine/integration/optical-replay.js');
+const hit={kind:'racket_contact_candidate',t:1,readyAt:1.1,side:-1,playerId:'A1'},net={kind:'net_loss_candidate',t:1.5,readyAt:1.8,side:-1,winnerSide:1},serve={kind:'serve_candidate',t:.5,readyAt:.6,side:1},quiet={kind:'players_quiet',t:1.2,readyAt:1.3};const good=fuseGameContext({serves:[serve],contacts:[hit],net:[net]})[0];const conflict=fuseGameContext({contacts:[{...hit,side:1}],net:[net]})[0];const late=fuseGameContext({contacts:[{...hit,readyAt:2}],net:[net]})[0];const pause=fuseGameContext({contacts:[hit],motion:[quiet],net:[net]});const future=fuseGameContext({contacts:[{...hit,t:1.6,readyAt:1.7}],net:[net]})[0];
+assert.equal(good.playerId,'A1');assert.equal(good.confirmed,false);assert.equal(conflict.winnerSide,null);assert.equal(late.playerId,null);assert.equal(pause[1].playerId,null);assert.equal(future.playerId,null);
+console.log('Advisory game context regression passed');
+}
