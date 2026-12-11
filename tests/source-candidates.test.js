@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),{recoverSourceCandidates}=require('../engine/vision/source-candidates.js');
+const p=(x,z=1)=>({xyz:[x,5,z],sep:.02,score:1,smooth:3});const frame=(t,...candidates)=>({t,frame:Math.round(t*50),candidates});
+const path=[frame(0,p(1)),frame(.04,p(1.4)),frame(.08,p(1.8))];
+let r=recoverSourceCandidates(path);assert.equal(r.selected.length,1);assert.equal(r.selected[0].confirmed,false);assert.equal(r.selected[0].readyAt,.08);
+assert.equal(recoverSourceCandidates(path.map((f,i)=>({...f,candidates:[...f.candidates,p(3+i*.4)]}))).selected.length,0);
+assert.equal(recoverSourceCandidates([frame(0,p(1)),frame(.04,p(2.4)),frame(.08,p(1.8))]).selected.length,0);
+assert.equal(recoverSourceCandidates([frame(0,p(1)),frame(.04,p(1.4)),frame(.3,p(1.8))]).selected.length,0);
+assert.equal(recoverSourceCandidates(path.map(f=>({...f,candidates:f.candidates.map(c=>({...c,sep:.2}))}))).selected.length,0);
+assert.throws(()=>recoverSourceCandidates([path[1],path[0]]));
+console.log('6 source candidate checks passed');
