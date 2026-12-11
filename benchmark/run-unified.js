@@ -26,7 +26,7 @@ function check(id,layout,frames,cameras,baseline){
   assert.ok(q.mht.every(p=>p.confirmed===false&&p.readyAt>=p.t));
   assert.ok(q.contacts.every(p=>p.confirmed===false));
   if(q.mht.length)assert.equal(unifiedStateAt(q,q.mht[0].readyAt-1e-6).count,0);
-  row.modes[mode]={observed3D:q.replay.tracked.filter(r=>r.observed).length,mono:q.replay.tracked.filter(r=>r.evidenceMode==='mono').length,fused:q.replay.fused.length,mht:q.mht.length,contacts:q.contacts.length,netCandidates:q.replay.netCandidates.length+q.replay.netReversalCandidates.length,legacy:d?{winnerSide:d.winnerSide,readyAt:d.readyAt}:null,fip:q.fip.status,checks:q.stats.checks,peak:q.stats.peak,ms};
+  row.modes[mode]={observed3D:q.replay.tracked.filter(r=>r.observed).length,mono:q.replay.tracked.filter(r=>r.evidenceMode==='mono').length,fused:q.replay.fused.length,mht:q.mht.length,contacts:q.contacts.length,netCandidates:q.replay.netCandidates.length+q.replay.netReversalCandidates.length,legacy:d?{winnerSide:d.winnerSide,t:d.t??d.readyAt,readyAt:d.readyAt}:null,fip:q.fip.status,fipReason:q.fip.reason??null,checks:q.stats.checks,peak:q.stats.peak,ms};
  }
  rows.push(row);
 }
