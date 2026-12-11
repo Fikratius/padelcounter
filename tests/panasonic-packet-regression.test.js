@@ -50,3 +50,17 @@ const delayed={annotations:[],tracked:[],legacy:{decision:null},stereo:[],fused}
 assert.equal(opticalStateAt(delayed,.07,{rallyPhase:()=>false}).fused.length,0);
 assert.equal(opticalStateAt(delayed,.08,{rallyPhase:()=>false}).fused.length,1);
 console.log('Delayed monocular fusion regression passed');
+
+// Net loss: delayed candidate, never a confirmed score.
+const {detectNetLossCandidates}=require('../engine/integration/optical-replay.js');
+const netAnchor=(t,x,z,id='a')=>({t,position:[x,0,z],sigma:.02,trackId:id,observed:true,evidenceMode:'stereo'});
+const netRows=[netAnchor(0,.8,.65),netAnchor(.08,.4,.65),netAnchor(.20,.18,.40),netAnchor(.24,.20,.27),{t:.48,observed:false,evidenceMode:'none'}];
+const active={rallyActiveAt:()=>true};
+const net=detectNetLossCandidates(netRows,[],active);
+assert.equal(net.length,1);
+assert.equal(net[0].winnerSide,-1);
+assert.equal(net[0].confirmed,false);
+assert.ok(net[0].readyAt>net[0].t+.299);
+const rejected=[detectNetLossCandidates(netRows),detectNetLossCandidates(netRows.slice(0,-1),[],active),detectNetLossCandidates([...netRows.slice(0,4),netAnchor(.28,-.4,.4),netRows.at(-1)],[],active),detectNetLossCandidates(netRows.filter(r=>r.t!==.24),[],active),detectNetLossCandidates(netRows.map(r=>r.t===.20?{...r,status:'ambiguous'}:r),[],active),detectNetLossCandidates(netRows.map(r=>r.observed?{...r,position:[r.position[0],0,r.position[2]+.6]}:r),[],active),detectNetLossCandidates(netRows.map(r=>r.t===.20?{...r,trackId:'other'}:r),[],active)];
+assert.ok(rejected.every(x=>x.length===0));
+console.log('Net-loss candidate regression passed');
