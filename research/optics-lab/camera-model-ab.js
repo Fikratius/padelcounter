@@ -51,7 +51,7 @@ function run(runtime,catalog){
  }
  return {search:{seed:42,fps:20,rows},validation,limitations:['Actual manufacturer resolution and nominal full-frame rate (validation capped at 120 fps), but not physical camera measurements.','Square-pixel ideal rectilinear optics; VFOV derived from aspect ratio. 90/110/130 H are hypothetical lens options, availability and lens image circle not verified. Stock B0224 110H/90V is NOT reproduced in this square-pixel model.','Same synthetic game generator; one held seed; no images, SNR, MTF, Bayer, distortion, heat, trigger jitter, or compression modeled.','Noise is injected in 2D coordinates, not image noise. True center is known at sensor simulation boundary; no detector false positives.','No MHT or scoring in this camera sweep. 25 cm localization is not score accuracy.','Raw bandwidth is four-camera Mono8 equivalent; actual output may differ. No physical enclosure fit certification.']};
 }
-module.exports={run};
+module.exports={run,geometry,noisy,lensFor};
 if(require.main===module){
  const fs=require('node:fs'),path=require('node:path');
  const result=run(fs.readFileSync(path.resolve(__dirname,'../../src/blocks/01-runtime.js'),'utf8'),JSON.parse(fs.readFileSync(path.join(__dirname,'camera-catalog.json'),'utf8')));
