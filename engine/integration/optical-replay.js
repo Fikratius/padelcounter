@@ -10,9 +10,11 @@ function trackOpticalFrames(frames,cameras,{triangulate,createTracker,ray,angula
  return out;
 }
 
-function makeOpticalReplay({frames,cameras,optics,core,initial=null}){
+function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[]}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
+ const contextual=typeof detectServeAttempts==='function'?detectServeAttempts(contextSamples):[];
+ annotations.push(...contextual);
  const add=(event,readyAt)=>events.push({event:{...event,id:"opt-"+(events.length+1),confirmed:true},readyAt});
  // Player identity and service order are supplied only in the labelled synthetic lab.
  // Real clips contain no verified initial match state or persistent identities.
@@ -39,7 +41,7 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null}){
  for(const e of legacy.events??[])annotations.push({t:e.t,readyAt:e.confirmedAt,kind:e.type,side:e.side});
  if(legacy.decision)annotations.push({t:legacy.decision.t,readyAt:legacy.decision.readyAt,kind:"optical-terminal",side:legacy.decision.winnerSide,detail:legacy.decision.reason});
  annotations.sort((a,b)=>a.readyAt-b.readyAt);
- return {tracked,events,annotations,legacy,stereo,initial};
+ return {tracked,events,annotations,legacy,stereo,initial,contextual};
 }
 
 function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
