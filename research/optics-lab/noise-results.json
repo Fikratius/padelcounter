@@ -1,0 +1,720 @@
+{
+  "rows": [
+    {
+      "id": "0.12/1280/110/25/1280/110/25",
+      "config": {
+        "baseline": 0.12,
+        "a": {
+          "width": 1280,
+          "fov": 110,
+          "yaw": 25
+        },
+        "b": {
+          "width": 1280,
+          "fov": 110,
+          "yaw": 25
+        }
+      },
+      "noiseBoundPx": 0.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 6669,
+        "within10cm": 5586,
+        "within25cm": 6634,
+        "nearWithin25cm": 387,
+        "farWithin25cm": 0,
+        "endWithin25cm": 3,
+        "acceptancePct": 15.327510917030567,
+        "within25Pct": 15.24706963916341,
+        "near25Pct": 9.473684210526315,
+        "far25Pct": 0,
+        "end25Pct": 0.6550218340611353,
+        "p50m": 0.03244483908163245,
+        "p95m": 0.16844404453825368
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 46,
+        "within10cm": 46,
+        "within25cm": 46,
+        "nearWithin25cm": 15,
+        "farWithin25cm": 0,
+        "endWithin25cm": 0,
+        "acceptancePct": 0.10572282233969202,
+        "within25Pct": 0.10572282233969202,
+        "near25Pct": 0.3671970624235006,
+        "far25Pct": 0,
+        "end25Pct": 0,
+        "p50m": 0.0061314070372748735,
+        "p95m": 0.019639296598300954
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.12/1280/110/25/1280/110/25",
+      "config": {
+        "baseline": 0.12,
+        "a": {
+          "width": 1280,
+          "fov": 110,
+          "yaw": 25
+        },
+        "b": {
+          "width": 1280,
+          "fov": 110,
+          "yaw": 25
+        }
+      },
+      "noiseBoundPx": 1.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 4199,
+        "within10cm": 2818,
+        "within25cm": 3920,
+        "nearWithin25cm": 387,
+        "farWithin25cm": 0,
+        "endWithin25cm": 0,
+        "acceptancePct": 9.65065502183406,
+        "within25Pct": 9.009423121121582,
+        "near25Pct": 9.473684210526315,
+        "far25Pct": 0,
+        "end25Pct": 0,
+        "p50m": 0.05798964736426339,
+        "p95m": 0.2764954563007843
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 5,
+        "within10cm": 5,
+        "within25cm": 5,
+        "nearWithin25cm": 3,
+        "farWithin25cm": 0,
+        "endWithin25cm": 0,
+        "acceptancePct": 0.011491611123879569,
+        "within25Pct": 0.011491611123879569,
+        "near25Pct": 0.07343941248470012,
+        "far25Pct": 0,
+        "end25Pct": 0,
+        "p50m": 0.004549506420026759,
+        "p95m": 0.011128481451885731
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/2560/110/0/2560/110/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 2560,
+          "fov": 110,
+          "yaw": 0
+        },
+        "b": {
+          "width": 2560,
+          "fov": 110,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 0.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 32961,
+        "within10cm": 28080,
+        "within25cm": 32846,
+        "nearWithin25cm": 950,
+        "farWithin25cm": 11576,
+        "endWithin25cm": 293,
+        "acceptancePct": 75.75499885083889,
+        "within25Pct": 75.49069179498966,
+        "near25Pct": 23.25581395348837,
+        "far25Pct": 78.66802582398913,
+        "end25Pct": 63.97379912663755,
+        "p50m": 0.028297574332691696,
+        "p95m": 0.15559668525894416
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 1156,
+        "within10cm": 1150,
+        "within25cm": 1156,
+        "nearWithin25cm": 192,
+        "farWithin25cm": 13,
+        "endWithin25cm": 0,
+        "acceptancePct": 2.656860491840956,
+        "within25Pct": 2.656860491840956,
+        "near25Pct": 4.700122399020808,
+        "far25Pct": 0.08834522595990486,
+        "end25Pct": 0,
+        "p50m": 0.003010517642257913,
+        "p95m": 0.021279614456897345
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/2560/110/0/2560/110/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 2560,
+          "fov": 110,
+          "yaw": 0
+        },
+        "b": {
+          "width": 2560,
+          "fov": 110,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 1.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 23719,
+        "within10cm": 15369,
+        "within25cm": 21112,
+        "nearWithin25cm": 949,
+        "farWithin25cm": 1471,
+        "endWithin25cm": 10,
+        "acceptancePct": 54.51390484945989,
+        "within25Pct": 48.52217880946909,
+        "near25Pct": 23.231334149326806,
+        "far25Pct": 9.99660210669385,
+        "end25Pct": 2.183406113537118,
+        "p50m": 0.05723838561107423,
+        "p95m": 0.3458032833108291
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 263,
+        "within10cm": 250,
+        "within25cm": 256,
+        "nearWithin25cm": 90,
+        "farWithin25cm": 6,
+        "endWithin25cm": 0,
+        "acceptancePct": 0.6044587451160652,
+        "within25Pct": 0.5883704895426338,
+        "near25Pct": 2.2031823745410035,
+        "far25Pct": 0.040774719673802244,
+        "end25Pct": 0,
+        "p50m": 0.004368392508031249,
+        "p95m": 0.04437413504688793
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/2560/110/0/2560/90/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 2560,
+          "fov": 110,
+          "yaw": 0
+        },
+        "b": {
+          "width": 2560,
+          "fov": 90,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 0.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 32211,
+        "within10cm": 28526,
+        "within25cm": 32196,
+        "nearWithin25cm": 811,
+        "farWithin25cm": 11676,
+        "endWithin25cm": 307,
+        "acceptancePct": 74.03125718225695,
+        "within25Pct": 73.99678234888532,
+        "near25Pct": 19.8531211750306,
+        "far25Pct": 79.34760448521916,
+        "end25Pct": 67.03056768558952,
+        "p50m": 0.026870823386716505,
+        "p95m": 0.1357161057914056
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 1115,
+        "within10cm": 1114,
+        "within25cm": 1115,
+        "nearWithin25cm": 164,
+        "farWithin25cm": 18,
+        "endWithin25cm": 0,
+        "acceptancePct": 2.562629280625144,
+        "within25Pct": 2.562629280625144,
+        "near25Pct": 4.01468788249694,
+        "far25Pct": 0.12232415902140673,
+        "end25Pct": 0,
+        "p50m": 0.002994795104699088,
+        "p95m": 0.022919773510487025
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/2560/110/0/2560/90/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 2560,
+          "fov": 110,
+          "yaw": 0
+        },
+        "b": {
+          "width": 2560,
+          "fov": 90,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 1.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 22876,
+        "within10cm": 15425,
+        "within25cm": 21063,
+        "nearWithin25cm": 811,
+        "farWithin25cm": 1644,
+        "endWithin25cm": 10,
+        "acceptancePct": 52.5764192139738,
+        "within25Pct": 48.409561020455065,
+        "near25Pct": 19.8531211750306,
+        "far25Pct": 11.172273190621814,
+        "end25Pct": 2.183406113537118,
+        "p50m": 0.054076993626273245,
+        "p95m": 0.29779246214157423
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 309,
+        "within10cm": 295,
+        "within25cm": 303,
+        "nearWithin25cm": 102,
+        "farWithin25cm": 6,
+        "endWithin25cm": 0,
+        "acceptancePct": 0.7101815674557573,
+        "within25Pct": 0.6963916341071018,
+        "near25Pct": 2.4969400244798043,
+        "far25Pct": 0.040774719673802244,
+        "end25Pct": 0,
+        "p50m": 0.004540404603008554,
+        "p95m": 0.06604691685074074
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/3840/130/0/3840/130/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 3840,
+          "fov": 130,
+          "yaw": 0
+        },
+        "b": {
+          "width": 3840,
+          "fov": 130,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 0.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 33956,
+        "within10cm": 29058,
+        "within25cm": 33843,
+        "nearWithin25cm": 1354,
+        "farWithin25cm": 11603,
+        "endWithin25cm": 295,
+        "acceptancePct": 78.04182946449092,
+        "within25Pct": 77.78211905309125,
+        "near25Pct": 33.145654834761324,
+        "far25Pct": 78.85151206252124,
+        "end25Pct": 64.41048034934498,
+        "p50m": 0.02681345856935898,
+        "p95m": 0.15519077208709986
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 1485,
+        "within10cm": 1478,
+        "within25cm": 1485,
+        "nearWithin25cm": 278,
+        "farWithin25cm": 19,
+        "endWithin25cm": 1,
+        "acceptancePct": 3.4130085037922315,
+        "within25Pct": 3.4130085037922315,
+        "near25Pct": 6.805385556915545,
+        "far25Pct": 0.1291199456337071,
+        "end25Pct": 0.2183406113537118,
+        "p50m": 0.002930932817922043,
+        "p95m": 0.025094525796204675
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/3840/130/0/3840/130/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 3840,
+          "fov": 130,
+          "yaw": 0
+        },
+        "b": {
+          "width": 3840,
+          "fov": 130,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 1.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 29123,
+        "within10cm": 17841,
+        "within25cm": 25164,
+        "nearWithin25cm": 1354,
+        "farWithin25cm": 4349,
+        "endWithin25cm": 11,
+        "acceptancePct": 66.93403815214893,
+        "within25Pct": 57.834980464261086,
+        "near25Pct": 33.145654834761324,
+        "far25Pct": 29.554875976894326,
+        "end25Pct": 2.4017467248908297,
+        "p50m": 0.06457336952073334,
+        "p95m": 0.37833808530725915
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 353,
+        "within10cm": 333,
+        "within25cm": 346,
+        "nearWithin25cm": 118,
+        "farWithin25cm": 19,
+        "endWithin25cm": 0,
+        "acceptancePct": 0.8113077453458974,
+        "within25Pct": 0.7952194897724661,
+        "near25Pct": 2.8886168910648715,
+        "far25Pct": 0.1291199456337071,
+        "end25Pct": 0,
+        "p50m": 0.0048851444336625,
+        "p95m": 0.10846617942040619
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/3840/130/0/3840/110/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 3840,
+          "fov": 130,
+          "yaw": 0
+        },
+        "b": {
+          "width": 3840,
+          "fov": 110,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 0.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 33270,
+        "within10cm": 29709,
+        "within25cm": 33259,
+        "nearWithin25cm": 1089,
+        "farWithin25cm": 11706,
+        "endWithin25cm": 309,
+        "acceptancePct": 76.46518041829465,
+        "within25Pct": 76.43989887382212,
+        "near25Pct": 26.658506731946144,
+        "far25Pct": 79.55147808358818,
+        "end25Pct": 67.46724890829694,
+        "p50m": 0.025295520249288276,
+        "p95m": 0.13199364510769426
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 1476,
+        "within10cm": 1473,
+        "within25cm": 1476,
+        "nearWithin25cm": 233,
+        "farWithin25cm": 15,
+        "endWithin25cm": 1,
+        "acceptancePct": 3.3923236037692486,
+        "within25Pct": 3.3923236037692486,
+        "near25Pct": 5.703794369645043,
+        "far25Pct": 0.1019367991845056,
+        "end25Pct": 0.2183406113537118,
+        "p50m": 0.002988688447478229,
+        "p95m": 0.02180572361103267
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/3840/130/0/3840/110/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 3840,
+          "fov": 130,
+          "yaw": 0
+        },
+        "b": {
+          "width": 3840,
+          "fov": 110,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 1.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 30981,
+        "within10cm": 18687,
+        "within25cm": 26998,
+        "nearWithin25cm": 1088,
+        "farWithin25cm": 6248,
+        "endWithin25cm": 66,
+        "acceptancePct": 71.20432084578258,
+        "within25Pct": 62.050103424500115,
+        "near25Pct": 26.63402692778458,
+        "far25Pct": 42.460074753652734,
+        "end25Pct": 14.410480349344978,
+        "p50m": 0.06889852777013407,
+        "p95m": 0.3591589136366486
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 454,
+        "within10cm": 448,
+        "within25cm": 451,
+        "nearWithin25cm": 151,
+        "farWithin25cm": 7,
+        "endWithin25cm": 0,
+        "acceptancePct": 1.0434382900482648,
+        "within25Pct": 1.036543323373937,
+        "near25Pct": 3.696450428396573,
+        "far25Pct": 0.04757050628610262,
+        "end25Pct": 0,
+        "p50m": 0.004239695393103396,
+        "p95m": 0.03287482614691357
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/1280/110/0/3840/110/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 1280,
+          "fov": 110,
+          "yaw": 0
+        },
+        "b": {
+          "width": 3840,
+          "fov": 110,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 0.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 19507,
+        "within10cm": 17784,
+        "within25cm": 19507,
+        "nearWithin25cm": 950,
+        "farWithin25cm": 0,
+        "endWithin25cm": 10,
+        "acceptancePct": 44.833371638703746,
+        "within25Pct": 44.833371638703746,
+        "near25Pct": 23.25581395348837,
+        "far25Pct": 0,
+        "end25Pct": 2.183406113537118,
+        "p50m": 0.024248979382005348,
+        "p95m": 0.11896679300111399
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 757,
+        "within10cm": 756,
+        "within25cm": 757,
+        "nearWithin25cm": 138,
+        "farWithin25cm": 0,
+        "endWithin25cm": 0,
+        "acceptancePct": 1.7398299241553665,
+        "within25Pct": 1.7398299241553665,
+        "near25Pct": 3.3782129742962055,
+        "far25Pct": 0,
+        "end25Pct": 0,
+        "p50m": 0.004029386969941503,
+        "p95m": 0.0237239218953894
+      },
+      "peak": 8
+    },
+    {
+      "id": "0.3/1280/110/0/3840/110/0",
+      "config": {
+        "baseline": 0.3,
+        "a": {
+          "width": 1280,
+          "fov": 110,
+          "yaw": 0
+        },
+        "b": {
+          "width": 3840,
+          "fov": 110,
+          "yaw": 0
+        }
+      },
+      "noiseBoundPx": 1.5,
+      "seed": 137,
+      "fps": 120,
+      "points": 76,
+      "raw": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 16698,
+        "within10cm": 10848,
+        "within25cm": 15302,
+        "nearWithin25cm": 949,
+        "farWithin25cm": 0,
+        "endWithin25cm": 9,
+        "acceptancePct": 38.37738450930821,
+        "within25Pct": 35.16892668352103,
+        "near25Pct": 23.231334149326806,
+        "far25Pct": 0,
+        "end25Pct": 1.965065502183406,
+        "p50m": 0.05898531091048679,
+        "p95m": 0.29669284971536874
+      },
+      "mht": {
+        "total": 43510,
+        "nearTotal": 4085,
+        "farTotal": 14715,
+        "endTotal": 458,
+        "accepted": 101,
+        "within10cm": 91,
+        "within25cm": 96,
+        "nearWithin25cm": 39,
+        "farWithin25cm": 0,
+        "endWithin25cm": 0,
+        "acceptancePct": 0.23213054470236727,
+        "within25Pct": 0.2206389335784877,
+        "near25Pct": 0.9547123623011016,
+        "far25Pct": 0,
+        "end25Pct": 0,
+        "p50m": 0.007242207706025545,
+        "p95m": 0.23048632428821741
+      },
+      "peak": 8
+    }
+  ],
+  "limitations": [
+    "Synthetic positions and occlusion, no image detector; each camera emits at most one true-center observation plus bounded pixel noise. No false candidates.",
+    "Actual current triangulate and MHT V2 modules; nominal pixel sigma max(.5,noiseBound/sqrt(3)), default maxSigma=.35m.",
+    "Synthetic same-side sensor selection from truth at generation boundary; reconstructed point must agree with camera-side sign (not reference coordinate).",
+    "MHT gets constant .95 score, smooth=2 compatibility gate; does not consume covariance. MHT outputs measured delayed candidates, not filtered/interpolated positions.",
+    "All visible-ball frame timestamps are denominator, including no observations and end-of-clip delay. Error quantiles conditional on returned positions, not all frames.",
+    "One previously used synthetic match, no full FIP scoring or real hardware verification."
+  ]
+}
