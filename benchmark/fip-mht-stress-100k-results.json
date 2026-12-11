@@ -1,0 +1,705 @@
+{
+  "seed": 873211,
+  "formal": {
+    "rally/own_ground/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/net_own/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/net_over/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/direct_glass/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/glass_after_bounce/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/own_glass/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/own_fence/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/double_bounce/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/return/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/player_net/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "rally/own_ground/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/net_own/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/net_over/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/direct_glass/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/glass_after_bounce/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_glass/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_fence/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/double_bounce/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/return/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/player_net/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_ground/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/net_own/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/net_over/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/direct_glass/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/glass_after_bounce/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_glass/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_fence/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/double_bounce/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/return/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/player_net/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_ground/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/net_own/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/net_over/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/direct_glass/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/glass_after_bounce/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_glass/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/own_fence/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/double_bounce/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/return/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "rally/player_net/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/legal/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/feet/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/height/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/bounce/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/net/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/fence/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/not_ready/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/receiver_contact/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/net_fence/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/prebounce/0": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 0,
+      "wrong": 0,
+      "expectedReview": 0,
+      "unexpectedReview": 0
+    },
+    "service/legal/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/feet/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/height/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/bounce/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/net/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/fence/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/not_ready/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/receiver_contact/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/net_fence/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/prebounce/1": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/legal/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/feet/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/height/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/bounce/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/net/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/fence/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/not_ready/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/receiver_contact/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/net_fence/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/prebounce/2": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/legal/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/feet/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/height/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/bounce/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/net/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/fence/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/not_ready/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/receiver_contact/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/net_fence/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    },
+    "service/prebounce/3": {
+      "cases": 1000,
+      "correct": 1000,
+      "review": 1000,
+      "wrong": 0,
+      "expectedReview": 1000,
+      "unexpectedReview": 0
+    }
+  },
+  "pipeline": {
+    "clean": {
+      "cases": 5000,
+      "correct": 5000,
+      "review": 250,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 0,
+      "frames": 85000,
+      "checks": 575000,
+      "peak": 8,
+      "retained": 96
+    },
+    "noise_dropout": {
+      "cases": 5000,
+      "correct": 4538,
+      "review": 712,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 462,
+      "frames": 85000,
+      "checks": 559404,
+      "peak": 8,
+      "retained": 73
+    },
+    "burst_occlusion": {
+      "cases": 5000,
+      "correct": 1029,
+      "review": 4221,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 3971,
+      "frames": 85000,
+      "checks": 358741,
+      "peak": 8,
+      "retained": 30
+    },
+    "clock_bias": {
+      "cases": 5000,
+      "correct": 4557,
+      "review": 693,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 443,
+      "frames": 85000,
+      "checks": 599972,
+      "peak": 8,
+      "retained": 82
+    }
+  },
+  "total": 100000,
+  "elapsedMs": 11053,
+  "timingEnvironment": "JavaScript tool runtime, whole benchmark wall clock, not target hardware",
+  "limitations": [
+    "80k formal tests repeat 20 templates with mirrored sides, time variation and evidence faults",
+    "20k coordinate tests cover two ground scenarios only, verified witness supplied by generator",
+    "No raw camera images, real physical occlusion, or new Panasonic replay",
+    "Review expected for 5% missing coverage; unexpected review counts separately",
+    "No independent generalization or full rules conformance claim"
+  ]
+}
