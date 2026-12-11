@@ -179,6 +179,27 @@ function detectPlayerMotion(samples,{maxGap=.25,minDuration=.6,movingSpeed=.8,qu
  return out;
 }
 
+// Fuse advisory context, without assuming that movement means a live rally.
+function fuseGameContext({serves=[],contacts=[],motion=[],net=[],maxContactAge=2}={}){
+ const timeline=[...serves,...contacts,...motion,...net].filter(e=>Number.isFinite(e.t)&&Number.isFinite(e.readyAt)&&e.readyAt>=e.t).sort((a,b)=>a.readyAt-b.readyAt||a.t-b.t);
+ const out=[];let lastServe=null,lastHit=null;
+ for(const e of timeline){
+  if(e.kind==='serve_candidate'){lastServe=e;lastHit=null;}
+  if(e.kind==='racket_contact_candidate'&&(!lastHit||e.t>=lastHit.t))lastHit=e;
+  if(e.kind==='players_quiet'){
+   lastHit=null;lastServe=null;
+   out.push({kind:'pause_candidate',t:e.t,readyAt:e.readyAt,confirmed:false,detail:'Quiet movement context; no terminal proof'});
+  }
+  if(e.kind==='net_loss_candidate'||e.kind==='net_reversal_candidate'){
+   const hit=lastHit&&lastHit.t<=e.t&&e.t-lastHit.t<=maxContactAge?lastHit:null;
+   const compatible=hit&&hit.side===e.side;
+   const conflict=hit&&!compatible;
+   out.push({kind:'point_review_candidate',t:e.t,readyAt:e.readyAt,confirmed:false,side:e.side,winnerSide:conflict?null:e.winnerSide,playerId:compatible?hit.playerId:null,status:conflict?'conflicting_contact':compatible?'contact_supported':'missing_contact',serveContext:lastServe&&lastServe.t<=e.t?lastServe.t:null,detail:'Advisory fusion; neither serve legality nor terminal outcome confirmed'});
+  }
+ }
+ return out;
+}
+
 function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[],rallyActiveAt=()=>false,racketSamples=[],playerSamples=[]}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,...(optics.calibration??{}),ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
@@ -193,6 +214,8 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSampl
    (typeof module!=='undefined'&&module.exports&&typeof require==='function'?require('../vision/serve-detector.js').detectServeAttempts:null);
  const contextual=detector?detector(contextSamples):[];
  annotations.push(...contextual.map(e=>({...e,readyAt:e.readyAt??e.t})));
+ const gameContext=fuseGameContext({serves:contextual,contacts:racketContacts,motion:playerMotion,net:[...netCandidates,...netReversalCandidates]});
+ annotations.push(...gameContext);
  const add=(event,readyAt)=>events.push({event:{...event,id:"opt-"+(events.length+1),confirmed:true},readyAt});
  // Player identity and service order are supplied only in the labelled synthetic lab.
  // Real clips contain no verified initial match state or persistent identities.
@@ -219,7 +242,7 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSampl
  for(const e of legacy.events??[])annotations.push({t:e.t,readyAt:e.confirmedAt,kind:e.type,side:e.side});
  if(legacy.decision)annotations.push({t:legacy.decision.t,readyAt:legacy.decision.readyAt,kind:"optical-terminal",side:legacy.decision.winnerSide,detail:legacy.decision.reason});
  annotations.sort((a,b)=>a.readyAt-b.readyAt);
- return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates,netReversalCandidates,racketContacts,playerMotion};
+ return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates,netReversalCandidates,racketContacts,playerMotion,gameContext};
 }
 
 function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
@@ -250,4 +273,4 @@ function semanticControl(initial){
  add("terminal",20,{ballId:"c4",winnerSide:1,reason:"control",proof:["synthetic"]});
  return {initial,events,annotations,tracked,legacy:{decision:null},stereo:[]};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={detectPlayerMotion,detectRacketContacts,monoUpperHeight,detectNetReversalCandidates,detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
+if(typeof module!=='undefined'&&module.exports)module.exports={fuseGameContext,detectPlayerMotion,detectRacketContacts,monoUpperHeight,detectNetReversalCandidates,detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
