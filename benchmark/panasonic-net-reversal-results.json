@@ -1,0 +1,52 @@
+{
+  "scope": "45 archived Panasonic episodes per optical configuration, 90 replays",
+  "method": "Local Node replay from archived virtual camera packets using a transcription of the current tracker and both net detector functions. The new runner imports branch modules directly for subsequent reproducibility; runner not yet executed in a complete branch checkout.",
+  "commit": "effb1987b306bc9171ed422251b99887367de940",
+  "configs": [
+    {
+      "yaw": 25,
+      "fov": 110,
+      "clips": 45,
+      "netLossCandidates": 0,
+      "netReversalCandidates": 0,
+      "forcedActiveReversalCandidates": 0
+    },
+    {
+      "yaw": 14,
+      "fov": 150,
+      "clips": 45,
+      "netLossCandidates": 0,
+      "netReversalCandidates": 1,
+      "forcedActiveReversalCandidates": 1
+    }
+  ],
+  "candidate": {
+    "id": 2,
+    "t": 36.93049118904541,
+    "readyAt": 37,
+    "referenceT": 36.9,
+    "side": -1,
+    "winnerSide": 1,
+    "referenceWinnerSide": 1,
+    "confirmed": false,
+    "status": "requires_followup",
+    "evidence": {
+      "approach": [
+        36.84,
+        36.9
+      ],
+      "reversal": 36.96,
+      "mono": 37,
+      "upperHeight": 0.6875922722664828
+    }
+  },
+  "additionalConfirmedPoints": 0,
+  "limitations": [
+    "Existing known point, not a newly recovered missed point",
+    "No independent held-out validation; development fixture overlaps Panasonic evaluation",
+    "Conditional upper height bound assumes ball center remains at least one radius inside its half and the ray belongs to the same ball",
+    "Partial annotations cannot establish false-positive rate",
+    "Original video not decoded again; post-event source samples missing",
+    "Regression tests executed in JS harness; full native Node suite not run"
+  ]
+}
