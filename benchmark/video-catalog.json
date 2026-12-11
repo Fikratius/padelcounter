@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "wpt-2022-final-f",
+      "dataset": "PadelTracker100",
+      "datasetUrl": "https://zenodo.org/records/17020011",
+      "videoArchive": "https://zenodo.org/records/14653706/files/padel-data-labels.zip?download=1",
+      "clock": "2022_BCN_FinalF_1",
+      "fps": 30,
+      "frames": 45934,
+      "sourceType": "single-view edited",
+      "pointReference": "not provided",
+      "status": "selected; not processed"
+    },
+    {
+      "id": "wpt-2022-final-m",
+      "dataset": "PadelTracker100",
+      "datasetUrl": "https://zenodo.org/records/17020011",
+      "videoArchive": "https://zenodo.org/records/14653706/files/padel-data-labels.zip?download=1",
+      "clock": "2022_BCN_FinalM_1",
+      "fps": 30,
+      "frames": 53953,
+      "sourceType": "single-view edited",
+      "pointReference": "not provided",
+      "status": "selected; not processed"
+    },
+    {
+      "id": "padelvic-game2-sample",
+      "dataset": "PADELVIC",
+      "datasetUrl": "https://github.com/UPC-ViRVIG/PadelVic",
+      "videoUrl": "https://www.dropbox.com/scl/fi/oelg2ildoat14ttf4asv0/game2_vic_panasonic.mp4?dl=1&rlkey=snv6msx10usvaq6nnl47v4cij",
+      "sourceType": "derived player-tracking video, same amateur match, research only",
+      "pointReference": "not provided",
+      "status": "selected for decode smoke test"
+    }
+  ]
+}
