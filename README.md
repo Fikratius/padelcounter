@@ -40,3 +40,6 @@ python3 tools/build.py --verify   # проверяет точное совпад
 - Независимую проверку реального устройства ещё не проходили. Нужна запись четырёх камер 2+2 и независимый поочковый журнал той же игры со связанными шкалами времени.
 
 Подробнее: [архитектура и ограничения](docs/ARCHITECTURE.md), [данные и исследовательские скрипты](docs/DATA.md).
+
+## SWOOSH V2 (experimental)
+`python3 tools/build.py --v2` builds `dist/SWOOSH-v2.html` with the new integrated panel; the original build and `--verify` remain unchanged. See [ENGINE-V2](docs/ENGINE-V2.md).

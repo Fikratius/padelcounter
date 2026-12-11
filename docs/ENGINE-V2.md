@@ -15,3 +15,6 @@ Next: full original acquisition and PTS validation, independent rally/serve/poin
 
 ## Replayed partial baseline
 59 windows, 14,217 timestamped observation packets, one award at 37.00 s (clip 2), no changed awards or award timestamps. `--require-complete` exits nonzero while coverage or independent reference remains incomplete. The original source is not stored in GitHub; acquisition is an external prerequisite.
+
+## Integrated HTML
+Run `python3 tools/build.py --v2` then open `dist/SWOOSH-v2.html`. New panel replays all 59 archived windows, shows new ray-based tracker, per-frame uncertainty proxy and time-gated optical decisions. Real match state remains unverified (no confirmed starting roster/order/side mapping); no manual labels reach scorer. Synthetic service lab supplies only starting roster/order, uses old optical serve detector for attempts, and freezes if insufficient evidence. Existing legacy panels are preserved. No new full-video processing.

@@ -1,0 +1,8 @@
+<section id="swooshV2" class="panel">
+<div class="sectionHead"><h2>SWOOSH V2 · единая модель игры</h2><span class="pill">Оптика → 3D → события → состояние → счёт</span></div>
+<p class="note">Panasonic: независимые отрезки, без непрерывного счёта. Лаборатория: известная начальная расстановка; решения поступают только из оптических наблюдений. Ни одна ручная метка победителя не используется.</p>
+<div class="controls"><label>Режим <select id="v2Mode"><option value="real">Panasonic (2+2, 12 см)</option><option value="lab">Синтетическая подача (2+2, 22 см)</option></select></label><label>Эпизод <select id="v2Clip"></select></label><button class="primary" id="v2Run" type="button">Прогнать</button><button id="v2Play" type="button">Играть / пауза</button></div>
+<div class="timeline"><input id="v2Time" type="range" min="0" max="0" value="0" aria-label="Время эпизода"><b id="v2Clock" class="mono"></b></div>
+<div class="cards"><div class="panel"><h2>Уровни 1–3 · наблюдение</h2><canvas id="v2Court" width="640" height="320" aria-label="Положение мяча по новому трекеру"></canvas><p id="v2Track"></p><p id="v2Coverage" class="note"></p></div><div class="panel"><h2>Уровни 4–6 · судейство</h2><p id="v2Phase"></p><p id="v2Server"></p><p id="v2Receiving"></p><p id="v2Score" style="font-size:27px;font-weight:750;color:var(--lime)"></p><p id="v2Tempo"></p><p id="v2Optical"></p><p id="v2Caution" class="note"></p></div></div>
+<div class="tableWrap"><table><thead><tr><th>Время подтверждения</th><th>Событие</th><th>Сторона / источник</th></tr></thead><tbody id="v2Events"></tbody></table></div>
+</section>

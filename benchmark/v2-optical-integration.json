@@ -1,0 +1,503 @@
+{
+  "real": [
+    {
+      "id": 1,
+      "packets": 643,
+      "observed": 21,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 2,
+      "packets": 702,
+      "observed": 47,
+      "opticalWinner": 1,
+      "serves": 0
+    },
+    {
+      "id": 3,
+      "packets": 280,
+      "observed": 3,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 4,
+      "packets": 16,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 5,
+      "packets": 143,
+      "observed": 6,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 6,
+      "packets": 301,
+      "observed": 11,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 7,
+      "packets": 15,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 8,
+      "packets": 86,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 9,
+      "packets": 211,
+      "observed": 18,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 10,
+      "packets": 276,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 11,
+      "packets": 160,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 12,
+      "packets": 458,
+      "observed": 20,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 13,
+      "packets": 268,
+      "observed": 12,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 14,
+      "packets": 217,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 15,
+      "packets": 88,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 16,
+      "packets": 277,
+      "observed": 6,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 17,
+      "packets": 252,
+      "observed": 2,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 18,
+      "packets": 277,
+      "observed": 15,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 20,
+      "packets": 221,
+      "observed": 4,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 22,
+      "packets": 515,
+      "observed": 13,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 24,
+      "packets": 648,
+      "observed": 9,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 25,
+      "packets": 46,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 27,
+      "packets": 33,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 28,
+      "packets": 503,
+      "observed": 16,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 29,
+      "packets": 58,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 30,
+      "packets": 54,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 31,
+      "packets": 1044,
+      "observed": 30,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 32,
+      "packets": 135,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 33,
+      "packets": 274,
+      "observed": 10,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 34,
+      "packets": 114,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 35,
+      "packets": 82,
+      "observed": 4,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 37,
+      "packets": 71,
+      "observed": 5,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 38,
+      "packets": 31,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 39,
+      "packets": 367,
+      "observed": 3,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 40,
+      "packets": 259,
+      "observed": 5,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 41,
+      "packets": 221,
+      "observed": 3,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 42,
+      "packets": 284,
+      "observed": 15,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 43,
+      "packets": 301,
+      "observed": 3,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 44,
+      "packets": 230,
+      "observed": 6,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 45,
+      "packets": 111,
+      "observed": 5,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 48,
+      "packets": 473,
+      "observed": 5,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 49,
+      "packets": 17,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 50,
+      "packets": 545,
+      "observed": 8,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 52,
+      "packets": 715,
+      "observed": 13,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 54,
+      "packets": 87,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 101,
+      "packets": 151,
+      "observed": 1,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 102,
+      "packets": 151,
+      "observed": 4,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 103,
+      "packets": 151,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 104,
+      "packets": 150,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 105,
+      "packets": 151,
+      "observed": 6,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 106,
+      "packets": 150,
+      "observed": 10,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 107,
+      "packets": 150,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 201,
+      "packets": 151,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 202,
+      "packets": 150,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 203,
+      "packets": 151,
+      "observed": 1,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 204,
+      "packets": 150,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 205,
+      "packets": 150,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 206,
+      "packets": 151,
+      "observed": 1,
+      "opticalWinner": null,
+      "serves": 0
+    },
+    {
+      "id": 207,
+      "packets": 151,
+      "observed": 0,
+      "opticalWinner": null,
+      "serves": 0
+    }
+  ],
+  "synthetic": [
+    {
+      "id": "fault",
+      "phase": "review",
+      "attempt": 1,
+      "points": [
+        0,
+        0
+      ],
+      "serves": [
+        "blank"
+      ],
+      "events": [
+        "serve",
+        "unresolved_end"
+      ]
+    },
+    {
+      "id": "let",
+      "phase": "review",
+      "attempt": 1,
+      "points": [
+        0,
+        0
+      ],
+      "serves": [
+        "blank"
+      ],
+      "events": [
+        "serve",
+        "unresolved_end"
+      ]
+    },
+    {
+      "id": "double",
+      "phase": "review",
+      "attempt": 1,
+      "points": [
+        0,
+        0
+      ],
+      "serves": [
+        "blank",
+        "blank"
+      ],
+      "events": [
+        "serve",
+        "unresolved_end"
+      ]
+    },
+    {
+      "id": "secondLet",
+      "phase": "review",
+      "attempt": 1,
+      "points": [
+        0,
+        0
+      ],
+      "serves": [
+        "blank",
+        "blank",
+        "blank"
+      ],
+      "events": [
+        "serve",
+        "unresolved_end"
+      ]
+    },
+    {
+      "id": "serveWin",
+      "phase": "review",
+      "attempt": 1,
+      "points": [
+        0,
+        0
+      ],
+      "serves": [
+        "blank"
+      ],
+      "events": [
+        "serve",
+        "unresolved_end"
+      ]
+    }
+  ],
+  "limitations": "Archived virtual packets; identity unknown on real clips; synthetic roster initial only; sigma proxy unvalidated"
+}
