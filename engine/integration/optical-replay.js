@@ -80,12 +80,49 @@ function detectNetLossCandidates(rows,fused=[],{rallyActiveAt=()=>false,maxGap=.
  return out;
 }
 
+// The ball center is at least one radius inside its half. A downward ray
+// gives a conservative upper height bound without guessing its depth.
+// The component margin approximates a three-sigma angular envelope.
+function monoUpperHeight(ray,side,radius=.0325){
+ if(!ray||ray.side!==side||![-1,1].includes(side)||!Array.isArray(ray.origin)||!Array.isArray(ray.direction)||ray.origin.length!==3||ray.direction.length!==3||![...ray.origin,...ray.direction,ray.angularSigma].every(Number.isFinite)||ray.angularSigma<=0)return null;
+ const n=Math.hypot(...ray.direction);if(n<1e-9)return null;
+ const u=ray.direction.map(x=>x/n),e=3*ray.angularSigma,dx=side*u[0],dz=u[2],distance=radius-side*ray.origin[0];
+ if(distance<0||dx<=e||dz+e>=0)return null;
+ return ray.origin[2]+distance*(dz+e)/(dx+e);
+}
+// Pending candidate, not an impact or terminal event. Independent of a
+// complete post-contact window; useful for locating truncated replay clips.
+function detectNetReversalCandidates(rows,{rallyActiveAt=()=>false,maxGap=.12}={}){
+ const measured=r=>r?.observed===true&&r.evidenceMode==='stereo'&&Array.isArray(r.position)&&r.position.length===3&&r.position.every(Number.isFinite)&&r.sigma>0&&r.sigma<=.20;
+ const obs=rows.filter(measured),out=[],seen=new Set();
+ for(let i=1;i+1<obs.length;i++){
+  const a=obs[i-1],b=obs[i],c=obs[i+1],side=Math.sign(b.position[0]),id=b.trackId,dt=b.t-a.t,dt2=c.t-b.t;
+  if(!side||id==null||a.trackId!==id||c.trackId!==id||seen.has(id)||Math.sign(a.position[0])!==side||Math.sign(c.position[0])!==side||!(dt>0&&dt<=maxGap+1e-9&&dt2>0&&dt2<=maxGap+1e-9))continue;
+  const incoming=side*(a.position[0]-b.position[0])/dt,outgoing=side*(c.position[0]-b.position[0])/dt2;
+  if(incoming<3||incoming>45||outgoing<.8||outgoing>45||Math.abs(b.position[0])>.45||Math.abs(c.position[0])>.85||Math.abs(b.position[1])>4.8||b.position[2]>.93||b.position[2]<.10||c.position[2]>=b.position[2]-.035||!rallyActiveAt(a.t))continue;
+  const hitDt=(Math.abs(b.position[0])-.0325)/incoming;
+  if(hitDt<0||hitDt>dt2)continue;
+  for(const m of rows){
+   if(m.t<=c.t||m.t-c.t>maxGap+1e-9||m.trackId!==id||m.evidenceMode!=='mono'||m.rayEvidence?.length!==1)continue;
+   const upper=monoUpperHeight(m.rayEvidence[0],side);
+   if(upper===null||upper<.0325||upper>c.position[2]-.015)continue;
+   const window=rows.filter(p=>p.t>=a.t&&p.t<=m.t);
+   if(window.some(p=>p.status==='ambiguous'||p.evidenceMode==='unresolved-multi'||(p.observed&&(!measured(p)||Math.sign(p.position[0])!==side||p.trackId!==id))||p.rayEvidence?.some(ray=>ray.side===-side)))continue;
+   seen.add(id);
+   out.push({kind:'net_reversal_candidate',t:b.t+hitDt,readyAt:m.t,side,winnerSide:-side,confirmed:false,status:'requires_followup',detail:'Stereo reversal and monocular height bound; contact and point unresolved',evidence:{approach:[a.t,b.t],reversal:c.t,mono:m.t,upperHeight:upper}});
+   break;
+  }
+ }
+ return out;
+}
+
 function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[],rallyActiveAt=()=>false}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
  const fused=fuseOpticalGaps(tracked);
  const netCandidates=detectNetLossCandidates(tracked,fused,{rallyActiveAt});
- annotations.push(...netCandidates);
+ const netReversalCandidates=detectNetReversalCandidates(tracked,{rallyActiveAt});
+ annotations.push(...netCandidates,...netReversalCandidates);
  // Contextual attempts are advisory; never manufacture a confirmed serve.
  const detector=typeof detectServeAttempts==='function'?detectServeAttempts:
    (typeof module!=='undefined'&&module.exports&&typeof require==='function'?require('../vision/serve-detector.js').detectServeAttempts:null);
@@ -117,7 +154,7 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSampl
  for(const e of legacy.events??[])annotations.push({t:e.t,readyAt:e.confirmedAt,kind:e.type,side:e.side});
  if(legacy.decision)annotations.push({t:legacy.decision.t,readyAt:legacy.decision.readyAt,kind:"optical-terminal",side:legacy.decision.winnerSide,detail:legacy.decision.reason});
  annotations.sort((a,b)=>a.readyAt-b.readyAt);
- return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates};
+ return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates,netReversalCandidates};
 }
 
 function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
@@ -148,4 +185,4 @@ function semanticControl(initial){
  add("terminal",20,{ballId:"c4",winnerSide:1,reason:"control",proof:["synthetic"]});
  return {initial,events,annotations,tracked,legacy:{decision:null},stereo:[]};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
+if(typeof module!=='undefined'&&module.exports)module.exports={monoUpperHeight,detectNetReversalCandidates,detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
