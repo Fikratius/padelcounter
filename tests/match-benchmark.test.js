@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict'),{evaluateMatch,scoreJournal}=require('../benchmark/match-benchmark');
+const base={matchId:'m',clockId:'seconds',coordinateSystem:'physical-side-not-team',complete:false};
+const r={...base,points:[{t:1,winnerSide:1},{t:2,winnerSide:-1},{t:3,winnerSide:1}]};
+const p={...base,points:[{t:1.1,winnerSide:1},{t:2.1,winnerSide:1},{t:5,winnerSide:-1}]};
+let q=evaluateMatch(r,p);assert.deepEqual(q.counts,{reference:3,predicted:3,correct:1,wrong:1,missed:1,unmatched:1,extra:null});assert.equal(q.metrics.winnerPrecision,null);assert.equal(q.fullMatchPass,false);assert.equal(q.unmatchedPredictions[0].status,'unlabelled');
+q=evaluateMatch({...r,complete:true},p);assert.equal(q.counts.extra,1);assert.equal(q.metrics.winnerPrecision,1/3);
+assert.throws(()=>evaluateMatch(r,{...p,clockId:'other'}));assert.throws(()=>evaluateMatch(r,{...p,points:[p.points[0],p.points[0]]}));
+assert.equal(evaluateMatch({...r,points:[{t:1,winnerSide:1},{t:1.6,winnerSide:1}]},{...p,points:[{t:.6,winnerSide:1},{t:1.1,winnerSide:1}]},{tolerance:.5}).counts.correct,2);
+const points=Array.from({length:24},(_,i)=>({t:i+1,team:0})),rules={format:'advantage',setsToWin:1},full={...base,coordinateSystem:'stable-team',complete:true,rules,points};
+assert.deepEqual(scoreJournal(points,rules).setScores,[[6,0]]);assert.equal(evaluateMatch(full,full).fullMatchPass,true);
+assert.equal(evaluateMatch(full,{...full,complete:false}).score.predicted,null);
+assert.equal(evaluateMatch(full,{...full,rules:{...rules,format:'golden'}}).fullMatchPass,false);
+assert.throws(()=>scoreJournal([...points,{team:0}],rules));
+const tie=[];for(let i=0;i<12;i++)for(let j=0;j<4;j++)tie.push({team:i%2});for(let i=0;i<7;i++)tie.push({team:1});assert.deepEqual(scoreJournal(tie,rules).setScores,[[6,7]]);
+console.log('Match Benchmark: point matching, missing/extra, partial coverage and score checks passed');
