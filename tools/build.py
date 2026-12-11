@@ -23,11 +23,20 @@ if a.v2:
  panel=(root/'src/v2/panel.html').read_text(encoding='utf-8')
  if s.count('<main>')!=1 or s.count('</body></html>')!=1:raise ValueError('Unexpected template')
  s=s.replace('<main>','<main>'+panel,1)
- sources=[]
- for path in ['engine/rally/match.js','engine/vision/tracker.js','engine/vision/serve-detector.js','engine/integration/optical-replay.js','research/padelvic-pilot/real14/layout.js','src/v2/panel.js']:
-  js=(root/path).read_text(encoding='utf-8')
-  js=re.sub(r'^module\.exports=.*$', '', js, flags=re.M)
-  sources.append(js)
+ # Scope CommonJS modules: both MHT implementations export createMHT.
+ module_paths=sorted((root/'engine').rglob('*.js'))
+ factories=[]
+ for path in module_paths:
+  key=path.relative_to(root).as_posix()
+  js=path.read_text(encoding='utf-8')
+  factories.append(json.dumps(key)+':function(require,module,exports){\n'+js+'\n}')
+ loader="""(function(){const factories={"""+',\n'.join(factories)+"""},cache={};
+ function load(id){if(!id.endsWith('.js'))id+='.js';if(cache[id])return cache[id].exports;
+ if(!factories[id])throw Error('Missing engine module '+id);const m={exports:{}};cache[id]=m;
+ factories[id](q=>{if(!q.startsWith('.'))throw Error('External dependency '+q);const parts=id.split('/').slice(0,-1);
+ for(const p of q.split('/')){if(p==='..')parts.pop();else if(p!=='.')parts.push(p);}return load(parts.join('/'));},m,m.exports);return m.exports;}
+ globalThis.SWOOSHCore=load('engine/index.js');})();"""
+ sources=[loader]+[(root/path).read_text(encoding='utf-8') for path in ['research/padelvic-pilot/real14/layout.js','src/v2/panel.js']]
  s=s.replace('</body></html>','<script>'+'\n'.join(sources)+'</script></body></html>')
 out=s.encode('utf-8');sha=hashlib.sha256(out).hexdigest()
 if a.verify and sha!=cfg['original_sha256']:raise SystemExit('Reconstructed app differs from the archived release')
