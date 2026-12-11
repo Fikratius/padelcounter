@@ -1,0 +1,1306 @@
+{
+  "geometryCompatibleFrames": 13645,
+  "geometryObservedFrames": 2619,
+  "trackCount": 8477,
+  "positions": 17208,
+  "referenceApproximate": [
+    64,
+    67,
+    104,
+    112
+  ],
+  "referenceTolerance": 1.5,
+  "results": {
+    "ball": {
+      "candidates": 75,
+      "manualMatches": [
+        {
+          "reference": 64,
+          "candidate": {
+            "t": 63.72,
+            "side": -1,
+            "kind": "serve_candidate",
+            "departure": 63.84,
+            "xyz": [
+              3.952,
+              1.962,
+              0.568
+            ],
+            "context": null
+          }
+        },
+        {
+          "reference": 67,
+          "candidate": {
+            "t": 66.56,
+            "side": -1,
+            "kind": "serve_candidate",
+            "departure": 66.68,
+            "xyz": [
+              4.173,
+              2.554,
+              0.343
+            ],
+            "context": null
+          }
+        },
+        {
+          "reference": 104,
+          "candidate": null
+        },
+        {
+          "reference": 112,
+          "candidate": null
+        }
+      ]
+    },
+    "fusion": {
+      "candidates": 0,
+      "manualMatches": [
+        {
+          "reference": 64,
+          "candidate": null
+        },
+        {
+          "reference": 67,
+          "candidate": null
+        },
+        {
+          "reference": 104,
+          "candidate": null
+        },
+        {
+          "reference": 112,
+          "candidate": null
+        }
+      ]
+    },
+    "strict": {
+      "candidates": 0,
+      "manualMatches": [
+        {
+          "reference": 64,
+          "candidate": null
+        },
+        {
+          "reference": 67,
+          "candidate": null
+        },
+        {
+          "reference": 104,
+          "candidate": null
+        },
+        {
+          "reference": 112,
+          "candidate": null
+        }
+      ]
+    },
+    "retro": {
+      "candidates": 5,
+      "manualMatches": [
+        {
+          "reference": 64,
+          "candidate": {
+            "t": 63.72,
+            "side": -1,
+            "kind": "serve_candidate",
+            "departure": 63.84,
+            "xyz": [
+              3.952,
+              1.962,
+              0.568
+            ],
+            "context": {
+              "player": "near2",
+              "side": -1,
+              "source": "author",
+              "positionTime": 64.02,
+              "distance": 0.558
+            }
+          }
+        },
+        {
+          "reference": 67,
+          "candidate": {
+            "t": 66.56,
+            "side": -1,
+            "kind": "serve_candidate",
+            "departure": 66.68,
+            "xyz": [
+              4.173,
+              2.554,
+              0.343
+            ],
+            "context": {
+              "player": "near2",
+              "side": -1,
+              "source": "author",
+              "positionTime": 66.92,
+              "distance": 0.214
+            }
+          }
+        },
+        {
+          "reference": 104,
+          "candidate": null
+        },
+        {
+          "reference": 112,
+          "candidate": null
+        }
+      ]
+    },
+    "retro-strict": {
+      "candidates": 5,
+      "manualMatches": [
+        {
+          "reference": 64,
+          "candidate": {
+            "t": 63.72,
+            "side": -1,
+            "kind": "serve_candidate",
+            "departure": 63.84,
+            "xyz": [
+              3.952,
+              1.962,
+              0.568
+            ],
+            "context": {
+              "player": "near2",
+              "side": -1,
+              "source": "author",
+              "positionTime": 64.02,
+              "distance": 0.558
+            }
+          }
+        },
+        {
+          "reference": 67,
+          "candidate": {
+            "t": 66.56,
+            "side": -1,
+            "kind": "serve_candidate",
+            "departure": 66.68,
+            "xyz": [
+              4.173,
+              2.554,
+              0.343
+            ],
+            "context": {
+              "player": "near2",
+              "side": -1,
+              "source": "author",
+              "positionTime": 66.92,
+              "distance": 0.214
+            }
+          }
+        },
+        {
+          "reference": 104,
+          "candidate": null
+        },
+        {
+          "reference": 112,
+          "candidate": null
+        }
+      ]
+    }
+  },
+  "events": {
+    "ball": [
+      {
+        "t": 18.6,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 18.76,
+        "xyz": [
+          3.625,
+          1.078,
+          1.035
+        ],
+        "context": null
+      },
+      {
+        "t": 20.2,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 20.28,
+        "xyz": [
+          4.239,
+          2.411,
+          0.64
+        ],
+        "context": null
+      },
+      {
+        "t": 21.72,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 21.88,
+        "xyz": [
+          4.336,
+          3.002,
+          1.134
+        ],
+        "context": null
+      },
+      {
+        "t": 25,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 25.28,
+        "xyz": [
+          5.093,
+          16.713,
+          1.093
+        ],
+        "context": null
+      },
+      {
+        "t": 36.04,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 36.48,
+        "xyz": [
+          3.781,
+          1.484,
+          1.074
+        ],
+        "context": null
+      },
+      {
+        "t": 59.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 59.68,
+        "xyz": [
+          5.526,
+          3.232,
+          0.82
+        ],
+        "context": null
+      },
+      {
+        "t": 61.12,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 61.24,
+        "xyz": [
+          4.776,
+          3.186,
+          0.55
+        ],
+        "context": null
+      },
+      {
+        "t": 63.72,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 63.84,
+        "xyz": [
+          3.952,
+          1.962,
+          0.568
+        ],
+        "context": null
+      },
+      {
+        "t": 66.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 66.68,
+        "xyz": [
+          4.173,
+          2.554,
+          0.343
+        ],
+        "context": null
+      },
+      {
+        "t": 79.4,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 79.84,
+        "xyz": [
+          7.241,
+          2.361,
+          0.889
+        ],
+        "context": null
+      },
+      {
+        "t": 99.12,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 99.52,
+        "xyz": [
+          4.913,
+          3.149,
+          0.377
+        ],
+        "context": null
+      },
+      {
+        "t": 102.16,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 102.28,
+        "xyz": [
+          4.516,
+          3.097,
+          0.76
+        ],
+        "context": null
+      },
+      {
+        "t": 124.8,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 124.96,
+        "xyz": [
+          4.343,
+          3.142,
+          0.707
+        ],
+        "context": null
+      },
+      {
+        "t": 318.8,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 318.96,
+        "xyz": [
+          4.473,
+          2.987,
+          0.461
+        ],
+        "context": null
+      },
+      {
+        "t": 385.28,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 385.52,
+        "xyz": [
+          6.467,
+          1.986,
+          1.096
+        ],
+        "context": null
+      },
+      {
+        "t": 410,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 410.16,
+        "xyz": [
+          8.956,
+          0.798,
+          0.175
+        ],
+        "context": null
+      },
+      {
+        "t": 453.48,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 453.92,
+        "xyz": [
+          8.317,
+          3.24,
+          0.535
+        ],
+        "context": null
+      },
+      {
+        "t": 501.36,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 501.68,
+        "xyz": [
+          5.766,
+          2.871,
+          0.334
+        ],
+        "context": null
+      },
+      {
+        "t": 543.16,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 543.28,
+        "xyz": [
+          9.3,
+          0.513,
+          1.106
+        ],
+        "context": null
+      },
+      {
+        "t": 625.6,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 625.72,
+        "xyz": [
+          4.469,
+          0.243,
+          0.826
+        ],
+        "context": null
+      },
+      {
+        "t": 652.48,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 652.72,
+        "xyz": [
+          4.428,
+          2.339,
+          0.524
+        ],
+        "context": null
+      },
+      {
+        "t": 658.96,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 659.12,
+        "xyz": [
+          6.548,
+          2.785,
+          0.703
+        ],
+        "context": null
+      },
+      {
+        "t": 686.6,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 686.76,
+        "xyz": [
+          5.208,
+          2.579,
+          0.325
+        ],
+        "context": null
+      },
+      {
+        "t": 688.28,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 688.4,
+        "xyz": [
+          3.986,
+          2.696,
+          1.242
+        ],
+        "context": null
+      },
+      {
+        "t": 689.88,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 689.96,
+        "xyz": [
+          3.711,
+          1.993,
+          0.428
+        ],
+        "context": null
+      },
+      {
+        "t": 753.36,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 753.68,
+        "xyz": [
+          7.863,
+          3.278,
+          0.472
+        ],
+        "context": null
+      },
+      {
+        "t": 784.4,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 784.6,
+        "xyz": [
+          4.51,
+          1.543,
+          0.812
+        ],
+        "context": null
+      },
+      {
+        "t": 855.36,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 855.68,
+        "xyz": [
+          9.198,
+          1.01,
+          0.202
+        ],
+        "context": null
+      },
+      {
+        "t": 857.16,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 857.6,
+        "xyz": [
+          8.967,
+          0.255,
+          0.247
+        ],
+        "context": null
+      },
+      {
+        "t": 900.88,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 901.04,
+        "xyz": [
+          4.312,
+          3.144,
+          0.767
+        ],
+        "context": null
+      },
+      {
+        "t": 909.76,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 909.84,
+        "xyz": [
+          6.215,
+          17.565,
+          1.09
+        ],
+        "context": null
+      },
+      {
+        "t": 1074.56,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 1074.64,
+        "xyz": [
+          4.688,
+          17.231,
+          1.185
+        ],
+        "context": null
+      },
+      {
+        "t": 1079.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1079.72,
+        "xyz": [
+          6.781,
+          2.2,
+          0.2
+        ],
+        "context": null
+      },
+      {
+        "t": 1081.96,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1082.32,
+        "xyz": [
+          6.817,
+          2.433,
+          0.724
+        ],
+        "context": null
+      },
+      {
+        "t": 1085.96,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1086.08,
+        "xyz": [
+          0.695,
+          0.158,
+          0.926
+        ],
+        "context": null
+      },
+      {
+        "t": 1299.8,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 1299.88,
+        "xyz": [
+          7.686,
+          17.546,
+          1.129
+        ],
+        "context": null
+      },
+      {
+        "t": 1310.76,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 1311,
+        "xyz": [
+          5.076,
+          16.989,
+          1.224
+        ],
+        "context": null
+      },
+      {
+        "t": 1313.52,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 1313.76,
+        "xyz": [
+          7.085,
+          16.84,
+          1.18
+        ],
+        "context": null
+      },
+      {
+        "t": 1327.48,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1327.6,
+        "xyz": [
+          6.606,
+          3.224,
+          0.623
+        ],
+        "context": null
+      },
+      {
+        "t": 1493.44,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1493.76,
+        "xyz": [
+          4.501,
+          3.244,
+          1.248
+        ],
+        "context": null
+      },
+      {
+        "t": 1505.84,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 1505.96,
+        "xyz": [
+          8.33,
+          17.223,
+          1.097
+        ],
+        "context": null
+      },
+      {
+        "t": 1524.72,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 1524.84,
+        "xyz": [
+          3.736,
+          17.07,
+          1.144
+        ],
+        "context": null
+      },
+      {
+        "t": 1576.88,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1577.12,
+        "xyz": [
+          4.875,
+          1.184,
+          0.506
+        ],
+        "context": null
+      },
+      {
+        "t": 1602.12,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1602.28,
+        "xyz": [
+          0.226,
+          1.086,
+          0.624
+        ],
+        "context": null
+      },
+      {
+        "t": 1787,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 1787.12,
+        "xyz": [
+          3.233,
+          17.466,
+          0.892
+        ],
+        "context": null
+      },
+      {
+        "t": 1826.52,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1826.96,
+        "xyz": [
+          8.834,
+          1.519,
+          0.413
+        ],
+        "context": null
+      },
+      {
+        "t": 1931.12,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 1931.48,
+        "xyz": [
+          0.368,
+          1.719,
+          1.117
+        ],
+        "context": null
+      },
+      {
+        "t": 2037.56,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 2037.68,
+        "xyz": [
+          6.375,
+          17.663,
+          0.81
+        ],
+        "context": null
+      },
+      {
+        "t": 2496.32,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 2496.48,
+        "xyz": [
+          8.223,
+          17.101,
+          1.117
+        ],
+        "context": null
+      },
+      {
+        "t": 2568.52,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 2568.72,
+        "xyz": [
+          4.547,
+          2.114,
+          0.32
+        ],
+        "context": null
+      },
+      {
+        "t": 2586.12,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 2586.24,
+        "xyz": [
+          1.402,
+          0.261,
+          0.654
+        ],
+        "context": null
+      },
+      {
+        "t": 2684.72,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 2684.88,
+        "xyz": [
+          4.35,
+          1.602,
+          0.652
+        ],
+        "context": null
+      },
+      {
+        "t": 2767.72,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 2767.96,
+        "xyz": [
+          5.577,
+          18.313,
+          0.76
+        ],
+        "context": null
+      },
+      {
+        "t": 2830.28,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 2830.56,
+        "xyz": [
+          8.266,
+          17.265,
+          1.187
+        ],
+        "context": null
+      },
+      {
+        "t": 2920.4,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 2920.84,
+        "xyz": [
+          4.754,
+          3.288,
+          0.426
+        ],
+        "context": null
+      },
+      {
+        "t": 2956.8,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 2956.96,
+        "xyz": [
+          8.618,
+          18.971,
+          1.171
+        ],
+        "context": null
+      },
+      {
+        "t": 3118.32,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3118.76,
+        "xyz": [
+          4.893,
+          3.111,
+          0.548
+        ],
+        "context": null
+      },
+      {
+        "t": 3206.76,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3207.16,
+        "xyz": [
+          9.462,
+          2.362,
+          0.393
+        ],
+        "context": null
+      },
+      {
+        "t": 3263.68,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3263.92,
+        "xyz": [
+          4.766,
+          1.277,
+          1.125
+        ],
+        "context": null
+      },
+      {
+        "t": 3459.24,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 3459.4,
+        "xyz": [
+          8.987,
+          16.94,
+          1.036
+        ],
+        "context": null
+      },
+      {
+        "t": 3483.64,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3484.08,
+        "xyz": [
+          4.521,
+          2.291,
+          1.204
+        ],
+        "context": null
+      },
+      {
+        "t": 3572.4,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3572.52,
+        "xyz": [
+          9.136,
+          0.237,
+          0.558
+        ],
+        "context": null
+      },
+      {
+        "t": 3584.08,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 3584.28,
+        "xyz": [
+          4.805,
+          16.945,
+          0.991
+        ],
+        "context": null
+      },
+      {
+        "t": 3603.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3604,
+        "xyz": [
+          6.51,
+          3.047,
+          0.152
+        ],
+        "context": null
+      },
+      {
+        "t": 3713.64,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 3713.84,
+        "xyz": [
+          8.586,
+          18.305,
+          1.089
+        ],
+        "context": null
+      },
+      {
+        "t": 3730.84,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3731,
+        "xyz": [
+          5.593,
+          1.967,
+          0.699
+        ],
+        "context": null
+      },
+      {
+        "t": 3882.28,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 3882.72,
+        "xyz": [
+          4.618,
+          3.277,
+          0.258
+        ],
+        "context": null
+      },
+      {
+        "t": 4022.6,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 4022.92,
+        "xyz": [
+          6.077,
+          17.067,
+          1.225
+        ],
+        "context": null
+      },
+      {
+        "t": 4024.24,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 4024.44,
+        "xyz": [
+          4.289,
+          2.177,
+          0.378
+        ],
+        "context": null
+      },
+      {
+        "t": 4035.92,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 4036.28,
+        "xyz": [
+          0.144,
+          3.268,
+          0.504
+        ],
+        "context": null
+      },
+      {
+        "t": 4170,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 4170.4,
+        "xyz": [
+          9.622,
+          3.255,
+          0.495
+        ],
+        "context": null
+      },
+      {
+        "t": 4247.16,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 4247.44,
+        "xyz": [
+          4.926,
+          2.443,
+          0.356
+        ],
+        "context": null
+      },
+      {
+        "t": 4263,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 4263.12,
+        "xyz": [
+          4.021,
+          16.99,
+          1.188
+        ],
+        "context": null
+      },
+      {
+        "t": 4282.04,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 4282.48,
+        "xyz": [
+          4.698,
+          2.938,
+          0.407
+        ],
+        "context": null
+      },
+      {
+        "t": 4340.64,
+        "side": 1,
+        "kind": "serve_candidate",
+        "departure": 4340.84,
+        "xyz": [
+          4.43,
+          17.124,
+          1.052
+        ],
+        "context": null
+      }
+    ],
+    "fusion": [],
+    "strict": [],
+    "retro": [
+      {
+        "t": 22.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 22.8,
+        "xyz": [
+          4.225,
+          2.392,
+          0.45
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 23,
+          "distance": 0.144
+        }
+      },
+      {
+        "t": 63.72,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 63.84,
+        "xyz": [
+          3.952,
+          1.962,
+          0.568
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 64.02,
+          "distance": 0.558
+        }
+      },
+      {
+        "t": 66.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 66.68,
+        "xyz": [
+          4.173,
+          2.554,
+          0.343
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 66.92,
+          "distance": 0.214
+        }
+      },
+      {
+        "t": 79.4,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 79.84,
+        "xyz": [
+          7.241,
+          2.361,
+          0.889
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "detected",
+          "positionTime": 79.52,
+          "distance": 0.706
+        }
+      },
+      {
+        "t": 125.8,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 125.92,
+        "xyz": [
+          4.201,
+          2.195,
+          0.358
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 126.24,
+          "distance": 0.328
+        }
+      }
+    ],
+    "retro-strict": [
+      {
+        "t": 22.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 22.8,
+        "xyz": [
+          4.225,
+          2.392,
+          0.45
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 23,
+          "distance": 0.144
+        }
+      },
+      {
+        "t": 63.72,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 63.84,
+        "xyz": [
+          3.952,
+          1.962,
+          0.568
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 64.02,
+          "distance": 0.558
+        }
+      },
+      {
+        "t": 66.56,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 66.68,
+        "xyz": [
+          4.173,
+          2.554,
+          0.343
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 66.92,
+          "distance": 0.214
+        }
+      },
+      {
+        "t": 79.4,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 79.84,
+        "xyz": [
+          7.241,
+          2.361,
+          0.889
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "detected",
+          "positionTime": 79.52,
+          "distance": 0.706
+        }
+      },
+      {
+        "t": 125.8,
+        "side": -1,
+        "kind": "serve_candidate",
+        "departure": 125.92,
+        "xyz": [
+          4.201,
+          2.195,
+          0.358
+        ],
+        "context": {
+          "player": "near2",
+          "side": -1,
+          "source": "author",
+          "positionTime": 126.24,
+          "distance": 0.328
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "offline candidate tracks, not raw SWOOSH camera observations",
+    "incomplete manual serve reference",
+    "player positions sparse; strict excludes interpolated rows",
+    "no verified legality or point awards"
+  ]
+}
