@@ -1,0 +1,65 @@
+{
+  "method": "Executed same seeded 100000-case benchmark using only time-based miss retention modification, in JavaScript tool runtime",
+  "change": "replace three missing input frames limit with existing maxGap seconds limit; no increase in beam or history",
+  "pipeline": {
+    "clean": {
+      "cases": 5000,
+      "correct": 5000,
+      "review": 250,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 0,
+      "frames": 85000,
+      "checks": 575000,
+      "peak": 8,
+      "retained": 96
+    },
+    "noise_dropout": {
+      "cases": 5000,
+      "correct": 4481,
+      "review": 769,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 519,
+      "frames": 85000,
+      "checks": 562592,
+      "peak": 8,
+      "retained": 73
+    },
+    "burst_occlusion": {
+      "cases": 5000,
+      "correct": 3083,
+      "review": 2167,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 1917,
+      "frames": 85000,
+      "checks": 420146,
+      "peak": 8,
+      "retained": 53
+    },
+    "clock_bias": {
+      "cases": 5000,
+      "correct": 4557,
+      "review": 693,
+      "wrong": 0,
+      "expectedReview": 250,
+      "unexpectedReview": 443,
+      "frames": 85000,
+      "checks": 600325,
+      "peak": 8,
+      "retained": 82
+    }
+  },
+  "baseline": {
+    "clean": 5000,
+    "noise_dropout": 4538,
+    "burst_occlusion": 1029,
+    "clock_bias": 4557
+  },
+  "decision": "Do not replace V2 until improvement is assessed and independently validated.",
+  "limitations": [
+    "No physical camera data, no actual Panasonic replay",
+    "Single parameter ablation; not a new physics solver"
+  ]
+}
