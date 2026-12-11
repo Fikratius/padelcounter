@@ -51,4 +51,23 @@ function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
  const phase=localDecision?"local_end":localServe?(localServe.detail==="valid"?"rally":localServe.detail==="blank"?"unknown":"serve_review"):rallyPhase(replay.stereo,t)?"rally_observed":"unknown";
  return {state:m?.snapshot()??null,journal:m?.journal()??[],localDecision,localServe,phase,current,confirmed,observedCount:visible.filter(e=>e.observed).length,packets:visible.length};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={trackOpticalFrames,makeOpticalReplay,opticalStateAt};
+function semanticControl(initial){
+ const events=[],annotations=[],tracked=[];
+ function add(kind,t,extra={}){
+  events.push({readyAt:t,event:{id:"control-"+events.length,confirmed:true,t,kind,...extra}});
+  annotations.push({t,readyAt:t,kind,side:extra.winnerSide??extra.fromSide??null,detail:"синтетическое событие, не оптический детектор"});
+ }
+ add("serve",1,{playerId:"A1",court:"right",ballId:"c1"});
+ add("serve_fault",2,{ballId:"c1"});
+ add("serve",4,{playerId:"A1",court:"right",ballId:"c2"});
+ add("serve_let",5,{ballId:"c2"});
+ add("serve",7,{playerId:"A1",court:"right",ballId:"c3"});
+ add("serve_legal",8,{ballId:"c3"});
+ add("terminal",11,{ballId:"c3",winnerSide:-1,reason:"control",proof:["synthetic"]});
+ add("serve",16,{playerId:"A1",court:"left",ballId:"c4"});
+ add("serve_legal",17,{ballId:"c4"});
+ add("legal_return",18,{ballId:"c4",fromSide:1});
+ add("terminal",20,{ballId:"c4",winnerSide:1,reason:"control",proof:["synthetic"]});
+ return {initial,events,annotations,tracked,legacy:{decision:null},stereo:[]};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};

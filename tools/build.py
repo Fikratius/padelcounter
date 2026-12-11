@@ -20,21 +20,17 @@ def replace(m):
 s=re.sub(r'<!-- SWOOSH_BLOCK_\d+ -->',replace,s)
 if len(seen)!=len(blocks) or set(seen)!=set(blocks):raise ValueError('Missing or duplicated source blocks')
 if a.v2:
- panel=(root/'src/v2/panel.html').read_text()
+ panel=(root/'src/v2/panel.html').read_text(encoding='utf-8')
+ if s.count('<main>')!=1 or s.count('</body></html>')!=1:raise ValueError('Unexpected template')
  s=s.replace('<main>','<main>'+panel,1)
  sources=[]
  for path in ['engine/rally/match.js','engine/vision/tracker.js','engine/integration/optical-replay.js','research/padelvic-pilot/real14/layout.js','src/v2/panel.js']:
-  js=(root/path).read_text()
-  js=re.sub(r'^module\\.exports=.*hashlib.sha256(out).hexdigest()
-if a.verify and sha!=cfg['original_sha256']:raise SystemExit('Reconstructed app differs from the archived release')
-dest=a.output or root/('dist/SWOOSH-v2.html' if a.v2 else cfg['entry'])
-dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(out)
-print(f'{dest.name}: {len(out):,} bytes; sha256 {sha}')
-, '', js, flags=re.M)
+  js=(root/path).read_text(encoding='utf-8')
+  js=re.sub(r'^module\.exports=.*$', '', js, flags=re.M)
   sources.append(js)
- s=s.replace('</body></html>','<script>'+ '\\n'.join(sources)+'</script></body></html>')
+ s=s.replace('</body></html>','<script>'+'\n'.join(sources)+'</script></body></html>')
 out=s.encode('utf-8');sha=hashlib.sha256(out).hexdigest()
 if a.verify and sha!=cfg['original_sha256']:raise SystemExit('Reconstructed app differs from the archived release')
-dest=a.output or root/cfg['entry']
+dest=a.output or root/('dist/SWOOSH-v2.html' if a.v2 else cfg['entry'])
 dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(out)
 print(f'{dest.name}: {len(out):,} bytes; sha256 {sha}')

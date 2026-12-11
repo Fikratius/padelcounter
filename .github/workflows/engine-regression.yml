@@ -11,3 +11,9 @@ jobs:
       - run: node tests/engine.test.js
       - run: sh tools/test.sh
       - run: node benchmark/run.js
+      - run: python3 tools/build.py --v2
+      - run: node tests/v2-ui.test.js dist/SWOOSH-v2.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SWOOSH-v2
+          path: dist/SWOOSH-v2.html
