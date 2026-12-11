@@ -1,0 +1,110 @@
+{
+  "synthetic": {
+    "method": "Actual JavaScript execution of branch modules, seeded 4000 cases, two mirrored ground-contact scenarios; independent synthetic witness supplied by generator; missing witness sets coverage false. Not image-level testing.",
+    "rows": [
+      {
+        "name": "clean",
+        "cases": 1000,
+        "correct": 1000,
+        "wrong": 0,
+        "review": 0,
+        "correctTerminal": 500,
+        "expectedTerminal": 500,
+        "frames": 17000,
+        "checks": 115000,
+        "peak": 8,
+        "retained": 96
+      },
+      {
+        "name": "moderate",
+        "cases": 1000,
+        "correct": 905,
+        "wrong": 0,
+        "review": 95,
+        "correctTerminal": 451,
+        "expectedTerminal": 500,
+        "frames": 17000,
+        "checks": 113741,
+        "peak": 8,
+        "retained": 81
+      },
+      {
+        "name": "heavy",
+        "cases": 1000,
+        "correct": 668,
+        "wrong": 0,
+        "review": 332,
+        "correctTerminal": 334,
+        "expectedTerminal": 500,
+        "frames": 17000,
+        "checks": 111489,
+        "peak": 8,
+        "retained": 40
+      },
+      {
+        "name": "coverage_missing",
+        "cases": 1000,
+        "correct": 0,
+        "wrong": 0,
+        "review": 1000,
+        "correctTerminal": 0,
+        "expectedTerminal": 500,
+        "frames": 17000,
+        "checks": 115000,
+        "peak": 8,
+        "retained": 96
+      }
+    ]
+  },
+  "panasonic": {
+    "method": "Native Node v22.16.0, local copy of adapter and MHT V2, fail-loud FIP stubs (never called since coverage false), 50 warmup + 200 timed repeats; reference time used only after tracking.",
+    "rows": [
+      {
+        "id": 10,
+        "frames": 57,
+        "near": 4,
+        "accepted": 0,
+        "review": "missing_verified_coverage",
+        "meanMs": 0.38396073,
+        "meanUsPerFrame": 6.7361531579
+      },
+      {
+        "id": 12,
+        "frames": 43,
+        "near": 7,
+        "accepted": 0,
+        "review": "missing_verified_coverage",
+        "meanMs": 0.19267786,
+        "meanUsPerFrame": 4.4808804651
+      },
+      {
+        "id": 17,
+        "frames": 17,
+        "near": 1,
+        "accepted": 0,
+        "review": "missing_verified_coverage",
+        "meanMs": 0.03971705,
+        "meanUsPerFrame": 2.3362970588
+      },
+      {
+        "id": 20,
+        "frames": 42,
+        "near": 6,
+        "accepted": 0,
+        "review": "missing_verified_coverage",
+        "meanMs": 0.520418325,
+        "meanUsPerFrame": 12.3909125
+      }
+    ]
+  },
+  "integrationChecks": 12,
+  "additionalConfirmedPoints": 0,
+  "limitations": [
+    "V3 is evidence adapter around V2, not upgraded physics or a live camera detector",
+    "Witness trust and complete coverage supplied externally; no actual independent event sensor implemented",
+    "Ground scenarios only; no full match or service recognition benchmark",
+    "Synthetic noise is coordinate-level, dropout approximates occlusion",
+    "Timing excludes FIP decision path, image processing and target hardware; batch adapter accumulates points, not bounded total memory",
+    "No full native repository tests, no original video replay, no automatic match score integration"
+  ]
+}
