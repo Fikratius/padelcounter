@@ -1,0 +1,20 @@
+<section class="panel" id="swoosh11">
+  <div class="sectionHead"><h2>SWOOSH 2+2 · реальная игра PadelVic</h2><span class="pill" id="sw11Badge"></span></div>
+  <p>Один корпус по центру, оптика на 76 см от пола ниже белой ленты. Две камеры смотрят на ближнюю половину, две на дальнюю. Panasonic и GoPro дают только исходные кадры для реконструкции игры; счётчик получает только координаты мяча в четырёх виртуальных ракурсах.</p>
+  <div class="controls"><label>Игровой отрезок <select id="sw11Point"></select></label> <label>Расстояние между линзами пары <select id="sw11Baseline"><option value="0.12">12 см · компактный вариант</option><option value="0.22">22 см · предыдущая модель</option></select></label> <button type="button" id="sw11Run">Пересчитать по четырём камерам</button></div>
+  <h3 id="sw11Headline" role="status"></h3><p class="note" id="sw11Detail"></p><p class="note" id="sw11Ref"></p>
+  <div class="controls"><label>Кадр записи <input id="sw11Time" type="range" min="0" max="0" value="0"></label> <span id="sw11TimeLabel"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+    <div><b>Ближняя 1 · Л1</b><canvas id="sw11c0" width="320" height="200"></canvas></div>
+    <div><b>Ближняя 2 · Л2</b><canvas id="sw11c1" width="320" height="200"></canvas></div>
+    <div><b>Дальняя 1 · П1</b><canvas id="sw11c2" width="320" height="200"></canvas></div>
+    <div><b>Дальняя 2 · П2</b><canvas id="sw11c3" width="320" height="200"></canvas></div>
+  </div>
+  <div style="max-width:510px;margin-top:12px"><b>Игроки · вид сверху</b><canvas id="sw11Court" width="500" height="250"></canvas></div>
+  <p class="note" id="sw11Handoff"></p>
+  <p class="note">На кадрах показаны входные координаты, а не сгенерированное видео. Пустой кадр может означать слепую зону, перекрытие или отсутствие исходной точки мяча. Перелёт через слепую зону проверяется после повторного появления мяча; прогноз не считается доказательством отскока, касания или очка.</p>
+  <details><summary>Протокол по всем 54 размеченным отрезкам</summary>
+   <div class="tableWrap"><table aria-label="Результаты SWOOSH 2+2"><thead><tr><th>Отрезок</th><th>SWOOSH 2+2</th><th>Кадры с мячом в обеих камерах пары</th><th>Ручная сверка</th></tr></thead><tbody id="sw11Rows"></tbody></table></div>
+  </details>
+  <p class="note">Координаты CSV в метрах: X поперёк (0–10), Y от ближнего стекла (0–20), сетка Y = 10. Номера внутри пары не являются подтверждёнными идентификаторами игроков.</p><p class="note">Дополнительные координаты получены из записи Panasonic. Короткие разрывы между наблюдениями заполнены интерполяцией; длинные пропуски оставлены пустыми. По отрезкам с покрытием ниже 45% результат не выводится. Частота источника 25–50 кадр/с, не 120; проверка геометрии, а не качество детекции промышленными камерами. Итоговый счёт матча не восстановлен.</p>
+</section>

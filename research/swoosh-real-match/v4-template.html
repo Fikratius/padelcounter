@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWOOSH // Виртуальный корт</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1320;--card:#111d2d;--line:#25354b;--text:#edf5ff;--dim:#a6bad1;--lime:#d8f859;--blue:#77dce8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0%,#1b2b42 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:26px 22px 40px}.eyebrow,.small{font-size:12px;font-weight:650;letter-spacing:.07em;color:var(--dim)}.eyebrow{color:var(--blue)}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.055em;line-height:1.04;margin:7px 0 11px}h2{font-size:16px;margin-bottom:8px}.lede{color:var(--dim);max-width:760px;margin-bottom:17px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.controls label{display:grid;gap:3px}input,select,button{font:inherit;color:inherit}button,select{border:1px solid #405876;border-radius:8px;background:#1a2b43;padding:7px 10px;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button.primary{color:#152000;background:var(--lime);font-weight:750;border-color:transparent}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.check{margin-left:auto;white-space:nowrap}.timeline{display:flex;gap:12px;align-items:center;margin-top:12px}.timeline input{flex:1;min-width:80px;accent-color:var(--lime)}.mono{font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:1fr 1.14fr;gap:12px}.layout .panel{min-width:0;margin:0}.cameras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.view{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#0a1119}.view figcaption{padding:4px 7px;font-size:12px;display:flex;justify-content:space-between;gap:5px}.view span{color:var(--dim);white-space:nowrap}.court{width:100%;height:auto;display:block;border-radius:8px;background:#071723}.view canvas{width:100%;height:auto;display:block}.note{font-size:13px;color:var(--dim);margin-top:7px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{padding:12px 13px}.result b{font-size:16px;color:var(--lime);display:block}.result:nth-child(2) b{color:var(--blue)}.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--dim)}details{font-size:13px;color:var(--dim)}summary{cursor:pointer;color:var(--text)}details p{margin:7px 0}.pill{font-size:12px;padding:3px 7px;border-radius:6px;border:1px solid var(--line);color:var(--blue)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.court{max-height:370px;object-fit:contain}}@media(max-width:450px){main{padding:16px 10px}.panel{padding:9px}.cards{grid-template-columns:1fr;gap:0}.controls{gap:7px}.controls label{max-width:100%}.check{margin-left:0}.view figcaption{font-size:11px}}
+[hidden]{display:none!important}.match-settings{border-top:1px solid var(--line);margin-top:11px;padding-top:11px}.match-settings input{width:9ch;background:#1a2b43;border:1px solid #405876;border-radius:8px;padding:7px}.navigation{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.navigation button{font-size:13px;padding:4px 8px}.navigation:empty{display:none}.match-board{display:grid;grid-template-columns:1fr minmax(270px,.68fr);gap:10px;align-items:center}.match-board table{width:100%;margin:0}.match-board h2{margin:4px 0}.team0{color:#61d9ec}.team1{color:#ffa080}@media(max-width:650px){.match-board{grid-template-columns:1fr}.timeline output{white-space:nowrap}}.source-board{display:grid;grid-template-columns:1fr minmax(210px,305px);align-items:start;gap:14px}.source-board a{color:var(--blue)}.source-board canvas{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}.broadcast h2{margin-bottom:4px}.source-board h2{margin-top:5px}@media(max-width:680px){.source-board{grid-template-columns:1fr}}.geometry-panel th:first-child{color:var(--text);font-weight:700}.geometry-panel tbody tr:last-child{background:#243c40;color:#e3fba4}.height-control input{accent-color:#ffb653}.height-control output{color:#ffcb85;white-space:nowrap}a{color:var(--blue)}</style></head>
+<body><main>
+<div class="eyebrow">SWOOSH / VIRTUAL BENCH 0.4 · OFFLINE</div>
+<h1>SWOOSH: мяч и видимость</h1>
+<p class="lede">Один корпус посередине сетки, целиком под белой лентой. Две камеры смотрят на каждую половину. Реальные игроки и метки мяча из финала WPT. Сверху можно увидеть оценку движения мяча, а ниже проверить, как его видят виртуальные камеры при разных предполагаемых высотах.</p>
+<div class="panel">
+<div class="controls">
+<label><span class="small">ЭПИЗОД</span><select id="scene"><option value="real">Реальная игра · WPT 2022</option><option value="match">Полный матч · синтетика</option>
+<option value="lob">Свеча к заднему стеклу</option><option value="volley">Воллей у сетки</option><option value="floor">Пол → стекло</option><option value="glass">Стекло до пола</option><option value="block">Контакт закрыт игроком</option>
+</select></label>
+<label><span class="small">ПОЛОЖЕНИЕ ЛИНЗ</span><select id="mount"><option value="mesh">В углублении, через ячейки</option><option value="face">На гранях корпуса</option></select></label>
+<label><span class="small">ВИД НА ЭКРАНЕ</span><select id="mode"><option value="60">A · 60 кадр/с</option><option value="120">B · 120 кадр/с</option></select></label>
+<label><span class="small">СКОРОСТЬ</span><select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option><option value="4">4×</option><option value="16">16×</option><option value="40">40×</option></select></label>
+<button id="play" class="primary" type="button">▶ Пуск</button><button id="restart" type="button">↺ В начало</button><button id="contact" type="button">К контакту</button>
+<label class="check"><span><input id="marker" type="checkbox" checked> Маркер мяча</span></label>
+</div>
+<div class="controls match-settings" id="matchSettings">
+<label><span class="small">ФОРМАТ</span><select id="format"><option value="3">До двух выигранных сетов</option><option value="1">Один сет</option></select></label>
+<label><span class="small">ПРИ РАВНО</span><select id="rule"><option value="advantage">Преимущество</option><option value="golden">Golden Point</option></select></label>
+<label><span class="small">НОМЕР СИМУЛЯЦИИ</span><input id="seed" type="number" min="0" max="2147483647" value="42" aria-label="Номер симуляции"></label>
+<button id="newMatch" type="button">Другой матч</button>
+</div>
+<div class="navigation"><button id="prevPoint" type="button">← Очко</button><button id="nextPoint" type="button">Очко →</button><button id="nextGame" type="button">Следующий гейм</button><button id="endMatch" type="button">Финал матча</button><button id="prevShot" type="button" hidden>← Предыдущая подача</button><button id="nextShot" type="button" hidden>Следующая подача →</button></div>
+<div class="timeline height-control" id="heightControl"><label for="height" class="small">ГИПОТЕЗА ВЫСОТЫ МЯЧА</label><input id="height" type="range" min="0.03" max="6.00" value="1.20" step="0.01"><output id="heightLabel">1,20 м</output></div>
+<div class="timeline"><span class="small">ВРЕМЯ</span><input id="scrub" aria-label="Время эпизода" type="range" min="0" max="3" step=".001" value="0"><output id="time" class="mono">0.00 с</output></div>
+</div>
+<section class="panel match-board" id="matchBoard"><div><div class="small">ТАБЛО СИМУЛЯЦИИ · НЕ ПО КАМЕРАМ</div><h2 id="progress"></h2><p id="server"></p><p class="note" id="setHistory"></p></div><table aria-label="Счёт матча"><thead><tr><th>Команда</th><th>Сеты</th><th>Геймы</th><th>Очки</th></tr></thead><tbody id="scoreRows"></tbody></table></section>
+<section class="panel source-board" id="realBoard"><div><div class="eyebrow">РЕАЛЬНЫЕ ДАННЫЕ · ВИРТУАЛЬНЫЕ РАКУРСЫ</div><h2 id="realSourceInfo"></h2><p id="realFrame"></p><p class="note"><span id="realRate"></span>. Время по нарезке датасета (есть монтажные склейки), не по полной трансляции. T1–T4 — короткие анонимные треки. Метки переназначаются при разрывах, цвета не означают команды.</p><p class="note"><a href="https://doi.org/10.5281/zenodo.17020011">PadelTracker100 v2</a>, Bada-Nerín et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Адаптация: координаты игроков сдвинуты и развёрнуты в систему корта SWOOSH, округлены до сантиметра; видео не включено.</p></div><div class="broadcast"><h2>Мяч в координатах трансляции</h2><canvas id="sourceBall" width="320" height="180" aria-label="Траектория мяча в плоскости исходной камеры"></canvas><p class="note" id="ballCoords"></p></div></section>
+<section class="layout">
+<article class="panel"><div class="sectionHead"><h2>Корт сверху</h2><span class="pill" id="event">Эпизод</span></div><canvas class="court" id="court" width="650" height="375" aria-label="Вид корта сверху"></canvas><p class="note" id="realBallStatus" hidden></p><p class="note" id="courtLegend">Корпус в центре, игроки условного размера. П / Л: правая и левая половины. В синтетике зелёным показан мяч симуляции.</p></article>
+<article class="panel"><div class="sectionHead"><h2>Четыре проекции</h2><span class="pill">OV9281 · 110° H × 90° V</span></div>
+<div class="cameras">
+<figure class="view"><figcaption><b>П1</b><span id="v0"></span></figcaption><canvas id="cam0" width="400" height="250" aria-label="Камера П1, правая половина"></canvas></figure>
+<figure class="view"><figcaption><b>П2</b><span id="v1"></span></figcaption><canvas id="cam1" width="400" height="250" aria-label="Камера П2, правая половина"></canvas></figure>
+<figure class="view"><figcaption><b>Л1</b><span id="v2"></span></figcaption><canvas id="cam2" width="400" height="250" aria-label="Камера Л1, левая половина"></canvas></figure>
+<figure class="view"><figcaption><b>Л2</b><span id="v3"></span></figcaption><canvas id="cam3" width="400" height="250" aria-label="Камера Л2, левая половина"></canvas></figure>
+</div><p class="note">Это геометрические проекции, а не видео камер на сетке. Пунктирный маркер мяча доступен в синтетических эпизодах.</p></article>
+</section>
+<section class="panel geometry-panel" id="geometryPanel"><div class="sectionHead"><h2>Сколько кадров увидела бы каждая камера</h2><span class="pill" id="geometrySummary"></span></div>
+<div class="tableWrap"><table aria-label="Геометрическая видимость камер"><thead><tr><th>Камера</th><th>При всех высотах-пробах</th><th>Хотя бы при одной</th><th>Ни при одной</th></tr></thead><tbody id="geometryRows"></tbody></table></div>
+<p class="note">На кадр с меткой взяты 13 проб вдоль луча при возможной высоте от 0,033 до 6 м. Модель учитывает поле зрения, нити сетки и силуэты игроков, но не распознавание мяча, объектив, освещение или поток видео. Эти числа не замер реальных камер.</p>
+<p class="note" id="geometryExclusions"></p></section>
+<div class="cards">
+<section class="panel result"><div class="small" id="truthLabel">ИСТИНА СЦЕНАРИЯ</div><b id="truth">Ожидание конца эпизода</b><p class="note" id="desc"></p></section>
+<section class="panel result"><div class="small" id="camLabel">ПО КАМЕРАМ</div><b id="cameraScore">Очко не присуждается</b><p class="note" id="cameraInfo"></p></section>
+</div>
+<section class="panel"><div class="sectionHead"><h2 id="metricsTitle">60 и 120: один розыгрыш, разные частоты</h2><button id="download" type="button">Скачать JSON-отчёт</button></div><div id="metricsGroup"><div class="tableWrap"><table><thead><tr><th>Вид</th><th>A: видимые кадры</th><th>B: видимые кадры</th><th>Контакт A / B</th></tr></thead><tbody id="metrics"></tbody></table></div><p class="note">Видимый кадр: хотя бы один тестовый луч до мяча не перекрыт, центр внутри кадра. Контакт: число видимых кадров в окне ±25 мс. Это не метрика точности детектора.</p></div><p class="note" id="realLimits" hidden>JSON содержит реальные координаты игроков, 2D-метки мяча, предположения о 3D, статистику видимости и внешний итог финала. Распознанных SWOOSH очков нет.</p></section>
+<details class="panel"><summary>Что моделируется и где границы</summary>
+<p>Модель корта 20×10 м, высота сетки в центре 0,88 м. Условная лента 5,5 см, линзы на 0,76 м, разнос внутри корпуса 22 см между линзами пары. Размер ячеек и положение линз относительно сетки заданы для виртуального стенда, не измерены на твоём корте.</p>
+<p>Траектории детерминированы и заданы контрольными точками с дугой между ними. Это не решатель столкновений. В матче счёт идёт по заданным исходам розыгрышей: гейм, сет, стандартный тай-брейк до 7 с разницей два, подача и смена сторон; при равном счёте можно выбрать преимущество или Golden Point. В режиме эпизода показано одно очко. Это не полная реализация правил FIP: без Star Point, судейства фолов ног, игры за пределами корта и смешанных ограничений. В стенде нет детектора мяча, оптической калибровки, отражений, компрессии, Wi‑Fi или теста реального FPS на Raspberry Pi.</p>
+<p>В реальном режиме положение мяча на одной фотографии задаёт луч, а не точку в 3D. Луч получен из гомографии кадра и приближённой позиции камеры трансляции: по авторам, 7,6 м над полом и 15,5 м за стеклом; центр по ширине принят как гипотеза. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12926558/">Методика PadelTracker100</a>. Проекции SWOOSH аппроксимируют углы B0224, без измеренной дисторсии. Сетка и препятствия проверяются геометрически. Пользуйся результатом как сравнением ракурсов, не прогнозом точности на корте.</p>
+<p id="tests">Проверки ещё не запущены.</p></details>
+</main><script>
+"use strict";
+const W=1280,H=800,R=.0325, G=9.81, TAPE=.88, TAPE_LOW=.825, OPTIC_Z=.76;
+const RAD=Math.PI/180, TANH=Math.tan(55*RAD), TANV=Math.tan(45*RAD);
+const eventWindow=.025, eps=.000001;
+const V=(x,y,z)=>({x,y,z}), add=(a,b)=>V(a.x+b.x,a.y+b.y,a.z+b.z), sub=(a,b)=>V(a.x-b.x,a.y-b.y,a.z-b.z), mul=(a,k)=>V(a.x*k,a.y*k,a.z*k), dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z;
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b)), lerp=(a,b,t)=>a+(b-a)*t;
+const P=(t,x,y,z)=>({t,p:V(x,y,z)});
+const scenarios={
+lob:{title:"Свеча",who:"Л",desc:"Мяч проходит высоко над сеткой и дважды касается пола у задней стенки.",p:[P(0,-6,1,1.42),P(.55,-3,.7,3.8),P(1.05,0,.4,4.6),P(1.55,4,0,3.8),P(2.42,8.25,-.6,R),P(2.73,9.0,-.8,.33),P(3.12,9.7,-1,R)],e:[{t:0,k:"Удар"},{t:2.42,k:"Первый отскок"},{t:3.12,k:"Второй отскок"}],hit:3.12},
+volley:{title:"Воллей",who:"П",desc:"Воллей идёт поперёк широкой зоны у сетки. Мяч дважды отскакивает на дальней половине.",p:[P(0,1.85,-3.0,1.46),P(.18,.15,-3.65,1.27),P(.41,-2.8,-4.24,R),P(.54,-3.85,-4.35,.27),P(.81,-5.7,-4.6,R)],e:[{t:0,k:"Воллей"},{t:.41,k:"Первый отскок"},{t:.81,k:"Второй отскок"}],hit:.81},
+floor:{title:"Пол → стекло",who:"П",desc:"Первое касание пола в корте, затем контакт со стеклом. Розыгрыш заканчивается вторым отскоком.",p:[P(0,1.5,-1.7,1.23),P(.23,-3.2,-.4,1.35),P(.72,-8.8,.93,R),P(.86,-9.965,1.10,.32),P(1.11,-8.25,1.41,.4),P(1.32,-7.3,1.55,R)],e:[{t:0,k:"Удар"},{t:.72,k:"Первый отскок"},{t:.86,k:"Стекло после пола"},{t:1.32,k:"Второй отскок"}],hit:.86},
+glass:{title:"Стекло до пола",who:"П",desc:"Прямое попадание в дальнее стекло без отскока в корте. Две ситуации со стеклом разведены в разные эпизоды.",p:[P(0,-2.3,-1.65,1.05),P(.32,1.70,-1.1,1.36),P(.68,7.3,-.4,1.10),P(.94,9.965,0,.63),P(1.13,8.6,.24,.14)],e:[{t:0,k:"Удар"},{t:.94,k:"Стекло до пола"}],hit:.94,finish:.94},
+block:{title:"Перекрытие",who:"П",desc:"В момент второго отскока одна фигура закрывает лучи от обеих камер нужной стороны.",p:[P(0,4,.9,1.49),P(.26,.65,.41,1.20),P(.55,-4,.08,R),P(.73,-5,-.05,.29),P(1.06,-6.8,0,R)],e:[{t:0,k:"Удар"},{t:.55,k:"Первый отскок"},{t:1.06,k:"Второй отскок, за игроком"}],hit:1.06}
+};
+for(const s of Object.values(scenarios)){s.duration=s.p.at(-1).t;s.end=s.finish??s.duration;}
+
+const teamName=i=>i===0?"A":"B";
+const rand=seed=>()=>{seed=(seed+0x6D2B79F5)|0;let x=Math.imul(seed^(seed>>>15),1|seed);x^=x+Math.imul(x^(x>>>7),61|x);return ((x^(x>>>14))>>>0)/4294967296;};
+const roster=[{name:"A1",team:0,slot:0},{name:"B1",team:1,slot:0},{name:"A2",team:0,slot:1},{name:"B2",team:1,slot:1}];
+const sum=a=>a[0]+a[1];
+function newScore(target,rule){
+ return {target,rule,sets:[0,0],games:[0,0],points:[0,0],history:[],tb:false,tbStart:null,first:0,right:0,winner:null,gameId:1,assigned:0};
+}
+function snapshot(s){
+ return {...s,sets:[...s.sets],games:[...s.games],points:[...s.points],history:s.history.map(e=>({games:[...e.games],tb:e.tb?[...e.tb]:null}))};
+}
+function currentServer(s){
+ return (s.first+(s.tb?Math.floor((sum(s.points)+1)/2):0))%4;
+}
+function applyPoint(s,w){
+ if(s.winner!==null)throw Error("Match is already complete");
+ s.points[w]++;s.assigned++;
+ const other=1-w, lead=s.points[w]-s.points[other];
+ let wonGame=false,wonSet=false,tiePoints=null;
+ if(s.tb){
+  if(sum(s.points)%6===0)s.right=1-s.right;
+  wonGame=s.points[w]>=7&&lead>=2;
+  if(wonGame)tiePoints=[...s.points];
+ }else wonGame=s.points[w]>=4&&lead>=(s.rule==="golden"?1:2);
+ if(wonGame){
+  s.games[w]++;s.gameId++;
+  if(sum(s.games)%2===1)s.right=1-s.right;
+  if(s.tb) s.first=(s.tbStart+1)%4;
+  else s.first=(s.first+1)%4;
+  s.points=[0,0];s.tb=false;s.tbStart=null;
+  wonSet=s.games[w]>=6&&(s.games[w]-s.games[other]>=2||s.games[w]===7);
+  if(wonSet){
+   s.history.push({games:[...s.games],tb:tiePoints});
+   s.sets[w]++;
+   if(s.sets[w]===s.target)s.winner=w;
+   s.games=[0,0];
+  }else if(s.games[0]===6&&s.games[1]===6){s.tb=true;s.tbStart=s.first;}
+ }
+ return {game:wonGame,set:wonSet,winner:s.winner};
+}
+const patterns=[
+ {id:"exchange",label:"Обмен с задней линии"},
+ {id:"lob",label:"Свеча"},
+ {id:"volley",label:"Воллей"},
+ {id:"bounceGlass",label:"Пол → стекло → удар"},
+ {id:"firstFault",label:"Ошибка первой подачи"},
+ {id:"let",label:"Переигровка подачи (let)"},
+ {id:"wallOut",label:"Стекло до пола"},
+ {id:"double",label:"Двойная ошибка"},
+ {id:"exchange",label:"Длинный розыгрыш"},
+ {id:"volley",label:"Выход к сетке"},
+ {id:"bounceGlass",label:"Защита после стекла"},
+ {id:"exchange",label:"Косой обмен"}
+];
+function generatedRally(rng,pat,before,serverIndex,winner){
+ const server=roster[serverIndex], sid=server.team===before.right?1:-1;
+ const opts=pat.id, serveY=(before.rule==="golden"&&!before.tb&&before.points[0]===3&&before.points[1]===3?(rng()<.5?-1:1):(sum(before.points)%2?1:-1))*sid;
+ const receiverIndex=roster.findIndex(q=>q.team!==server.team&&q.slot===((-serveY)===(sid)?0:1));
+ const points=[],events=[],hidden=[],strikes=[];
+ let t=0;
+ function addP(dt,x,y,z,label,who){t+=dt;points.push(P(t,x,y,z));if(label)events.push({t,k:label,player:who??null});return t;}
+ function strike(who,label,dt,x,y,z){addP(dt,x,y,z,label,roster[who].name);strikes.push({t,x,y,who});}
+ function serve(attempt,kind){
+  const x=sid*(7.75+rng()*.16),y=serveY*(1.9+rng()*.75);
+  if(points.length){const a=t+.001;t+=.40;hidden.push([a,t]);}
+  addP(0,x,y,1.08,null);
+  addP(.38,x,y,R,"Мяч подброшен от пола");
+  strike(serverIndex,attempt===1?"Первая подача":"Вторая подача",.22,x,y,.69);
+  const targetY=-serveY*(1.8+rng()*1.7), targetX=-sid*(4.4+rng()*1.3);
+  if(kind==="let"){
+    addP(.33,0,lerp(y,targetY,.60),.90,"Касание верхней ленты");
+    addP(.25,targetX,targetY,R,"Let: та же подача повторяется");
+  }else{
+    addP(.32,0,lerp(y,targetY,.61),1.20,null);
+    addP(.24,targetX,kind==="fault"?serveY*(.22+rng()*.72):targetY,R,kind==="fault"?"Ошибка подачи: не та диагональ":"Подача в правильный квадрат");
+  }
+  return {x:targetX,y:targetY};
+ }
+ if(opts==="double"){
+  serve(1,"fault");serve(2,"fault");
+  events.at(-1).k="Двойная ошибка: очко принимающим";
+  return {p:points,e:events,hidden,strikes,title:pat.label,duration:t,end:t,hit:t,who:teamName(winner),winner,server:server.name,serverIndex,right:before.right,serveY,receiverIndex,pattern:opts,desc:"Обе подачи ошибочны. Очко получает принимающая команда."};
+ }
+ if(opts==="let")serve(1,"let");
+ if(opts==="firstFault")serve(1,"fault");
+ const served=serve(opts==="firstFault"?2:1,"valid");
+ const receiver=roster[receiverIndex];
+ strike(receiverIndex,"Приём",.23,-sid*(Math.abs(served.x)+1.2),served.y*(1.05),.55);
+ let hitter=receiver.team;
+ const terminalShooter=opts==="wallOut"?1-winner:winner;
+ function drawStroke(team,kind){
+  const s=team===before.right?1:-1,target=-s, prev=points.at(-1).p;
+  const ty=(rng()-.5)*7.8, ny=(prev.y+ty)*.5;
+  const lob=kind==="lob",volley=kind==="volley",afterGlass=kind==="bounceGlass";
+  if(lob)addP(.51,0,ny,3.8+rng()*1.25,"Свеча");
+  else addP(.21,0,ny,1.12+rng()*.27,null);
+  let tx=target*(4.4+rng()*3.05);
+  if(volley)tx=target*(1.4+rng()*1.25);
+  if(afterGlass)tx=target*(8.25+rng()*.8);
+  const next=roster.findIndex(z=>z.team!==team&&z.slot===(ty<0?0:1));
+  if(!volley)addP(lob?.51:.29,tx,ty,R,"Отскок от корта");
+  if(afterGlass){addP(.17,target*(10-R),ty*.94,.48,"Стекло после пола");strike(next,"Удар после стекла",.22,target*8.15,ty*.83,.65);}
+  else if(volley)strike(next,"Воллей: до отскока",.27,tx,ty,1.07);
+  else strike(next,"Ответный удар",.22,target*Math.min(9.4,Math.abs(tx)+.99),ty*.86,.64);
+  return 1-team;
+ }
+ if(["lob","volley","bounceGlass"].includes(opts))hitter=drawStroke(hitter,opts);
+ let exchanges=opts==="exchange"?2+Math.floor(rng()*4):1+Math.floor(rng()*2);
+ while(exchanges-->0)hitter=drawStroke(hitter,"exchange");
+ if(hitter!==terminalShooter)hitter=drawStroke(hitter,"exchange");
+ const s=hitter===before.right?1:-1, target=-s,last=points.at(-1).p,ty=(rng()-.5)*7.6,ny=(last.y+ty)*.5;
+ if(opts==="wallOut"){
+   addP(.27,0,ny,1.55,null);
+   addP(.36,target*(10-R),ty,.81,"Сначала стекло: ошибка удара");
+ }else{
+   addP(.24,0,ny,1.22,null);
+   addP(.34,target*(5.6+rng()*1.6),ty,R,"Первый отскок");
+   addP(.26,target*7.65,ty*.93,.36,null);
+   addP(.29,target*8.90,ty*.87,R,"Второй отскок: очко");
+ }
+ return {p:points,e:events,hidden,strikes,title:pat.label,duration:t,end:t,hit:t,who:teamName(winner),winner,server:server.name,serverIndex,right:before.right,serveY,receiverIndex,pattern:opts,desc:"Подающий: "+server.name+". Тип эпизода: "+pat.label.toLowerCase()+"."};
+}
+function matchPeople(f,t){
+ return roster.map((r,i)=>{
+  const side=r.team===f.right?1:-1;
+  let bx=side*(r.slot===0?6.7:4.7),by=(r.slot===0?-1:1)*2.65;
+  if(i===f.receiverIndex){bx=side*6.35;by=-f.serveY*2.35;}
+  if(i===f.serverIndex){bx=side*7.87;by=f.serveY*2.38;}
+  const track=f.strikes.filter(x=>x.who===i),prev=track.filter(x=>x.t<=t).at(-1),next=track.find(x=>x.t>t);
+  const pos=s=>({x:side*clamp(Math.abs(s.x)+.20,.5,9.85),y:clamp(s.y+(s.y>=0?.31:-.31),-4.85,4.85)});
+  if(prev){
+    const p=pos(prev),fader=clamp((t-prev.t)/1.2,0,1)*.52;bx=lerp(p.x,bx,fader);by=lerp(p.y,by,fader);
+  }
+  if(next){
+    const p=pos(next),q=clamp(1-(next.t-t)/.91,0,1),ease=q*q*(3-2*q);bx=lerp(bx,p.x,ease);by=lerp(by,p.y,ease);
+  }
+  return {x:bx+Math.sin(t*2.11+i)*Math.min(.10,t*.15),y:by+Math.cos(t*2.27+i)*Math.min(.12,t*.14),z:0,r:.25,h:1.75,tag:r.name,team:r.team};
+ });
+}
+function makeMatch(seed,format,rule){
+ const rng=rand(seed),state=newScore(format===1?1:2,rule),fixtures=[];
+ let t=0;
+ while(state.winner===null&&fixtures.length<2500){
+  const pattern=patterns[fixtures.length%patterns.length],before=snapshot(state),si=currentServer(state),team=roster[si].team;
+  const winner=pattern.id==="double"?1-team:rng()<.54?team:1-team;
+  const row=generatedRally(rng,pattern,before,si,winner);
+  const change=applyPoint(state,winner);
+  fixtures.push({...row,start:t,before,after:snapshot(state),change,n:fixtures.length+1});
+  t+=row.duration+(change.game ? .75 : .34);
+ }
+ if(state.winner===null)throw Error("Match generation guard");
+ return {fixtures,duration:t,endScore:snapshot(state),seed,format,rule};
+}
+function currentFixture(match,at){
+ let lo=0,hi=match.fixtures.length-1;
+ while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(match.fixtures[mid].start<=at+eps)lo=mid;else hi=mid-1;}
+ return match.fixtures[lo];
+}
+function pointText(s){
+ if(s.winner!==null)return ["—","—"];
+ if(s.tb)return s.points.map(String);
+ const [a,b]=s.points;
+ if(a>=3&&b>=3){
+  if(a===b)return ["40","40"];
+  return a>b?["AD","40"]:["40","AD"];
+ }
+ return s.points.map(x=>["0","15","30","40"][x]??"40");
+}
+
+function ballAt(scene,t){
+ if(scene.noBall)return {...V(0,0,0),hidden:true};
+ const a=scene.p;t=clamp(t,0,scene.duration);
+ if(scene.hidden?.some(([lo,hi])=>t>=lo&&t<hi))return {...V(0,0,0),hidden:true};
+ for(let i=1;i<a.length;i++){if(t<=a[i].t+eps){
+   const u=a[i-1],v=a[i],d=v.t-u.t,f=clamp((t-u.t)/d,0,1);
+   return V(lerp(u.p.x,v.p.x,f),lerp(u.p.y,v.p.y,f),lerp(u.p.z,v.p.z,f)+.5*G*d*d*f*(1-f));
+ }}
+ return a.at(-1).p;
+}
+function makeCameras(mount){
+ return [[1,-1,"П1"],[1,1,"П2"],[-1,-1,"Л1"],[-1,1,"Л2"]].map(([s,y,id])=>{
+ const position=V(s*(mount==="mesh"?-.045:.065),y*.11,OPTIC_Z), a=25*RAD;
+ const forward=V(s*Math.cos(a),y*Math.sin(a),0),right=V(-forward.y,forward.x,0);
+ return {id,s,position,forward,right};
+ });
+}
+function players(key,t){
+ const base=[V(-3.8,-2.05,0),V(-7.3,2.4,0),V(3.8,2.5,0),V(7.5,-2.4,0)];
+ if(key==="block")base[0]=V(-4,0,0);
+ if(key==="volley")base[2]=V(1.75,-2.51,0);
+ return base.map((p,i)=>({x:p.x,y:p.y+(key==="block"&&i===0?0:Math.sin(t*1.7+i)*.15),z:0,r:key==="block"&&i===0?.37:.25,h:1.75}));
+}
+function project(c,p){
+ const v=sub(p,c.position),d=dot(v,c.forward);
+ if(d<=.045)return null;
+ return {u:.5+dot(v,c.right)/(2*d*TANH),v:.5-v.z/(2*d*TANV),d};
+}
+function hitsMesh(c,p){
+ const o=c.position,d=p.x-o.x;if(Math.abs(d)<eps)return false;
+ const k=-o.x/d;if(k<=0||k>=1)return false;
+ const y=lerp(o.y,p.y,k),z=lerp(o.z,p.z,k);
+ if(Math.abs(y)>5||z<0||z>TAPE)return false;
+ if(z>=TAPE_LOW)return true;
+ const pitch=.047, wire=.0032;
+ return Math.abs(y/pitch-Math.round(y/pitch))*pitch<wire*.5 || Math.abs(z/pitch-Math.round(z/pitch))*pitch<wire*.5;
+}
+function hitsPlayer(c,p,list){
+ const D=sub(p,c.position),a=D.x*D.x+D.y*D.y;
+ if(a<eps)return false;
+ for(const h of list){
+   const x=c.position.x-h.x,y=c.position.y-h.y,b=2*(x*D.x+y*D.y),q=x*x+y*y-h.r*h.r,disc=b*b-4*a*q;
+   if(disc<0)continue;
+   const root=Math.sqrt(disc),lo=Math.max(.006,(-b-root)/(2*a)),hi=Math.min(.99,(-b+root)/(2*a));
+   if(lo>hi)continue;
+   const zLo=c.position.z+D.z*lo,zHi=c.position.z+D.z*hi;
+   if(Math.min(zLo,zHi)<=h.h&&Math.max(zLo,zHi)>=0)return true;
+ }
+ return false;
+}
+function observe(c,p,people){
+ if(p.hidden)return {ok:false,why:"между подачами",fraction:0,px:0,q:null};
+ const q=project(c,p);
+ if(!q||q.u<0||q.u>1||q.v<0||q.v>1)return {ok:false,why:"вне кадра",fraction:0,px:0,q};
+ let v=0,net=0,body=0;
+ const r=mul(c.right,R*.69),up=V(0,0,R*.69);
+ for(const x of [p,add(p,r),sub(p,r),add(p,up),sub(p,up)]){
+   if(hitsMesh(c,x))net++;else if(hitsPlayer(c,x,people))body++;else v++;
+ }
+ return {ok:v>0,why:v===5?"виден":v?"частично":net>=body?"сетка":"игрок",fraction:v/5,px:R*W/(q.d*TANH),q};
+}
+function measure(key,mount,fps){
+ const s=typeof key==="string"?scenarios[key]:key, cams=makeCameras(mount),max=Math.floor(s.duration*fps+eps);
+ const rows=cams.map(c=>({id:c.id,visible:0,frameCount:max+1,eventVisible:0,eventCount:0,byReason:{},pxAtEvent:null}));
+ let any=0, contactAny=0, contactTicks=0;
+ for(let i=0;i<=max;i++){
+   const t=i/fps,p=ballAt(s,t),people=typeof key==="string"?players(key,t):matchPeople(s,t),isEvent=Math.abs(t-s.hit)<eventWindow+eps;
+   let visible=false;
+   for(let j=0;j<cams.length;j++){
+     const x=observe(cams[j],p,people),row=rows[j];
+     row.byReason[x.why]=(row.byReason[x.why]??0)+1;
+     if(isEvent){row.eventCount++;if(x.ok)row.eventVisible++;}
+     if(x.ok){row.visible++;visible=true;}
+   }
+   if(visible)any++;
+   if(isEvent){contactTicks++;if(visible)contactAny++;}
+ }
+ const p=ballAt(s,s.hit), ps=typeof key==="string"?players(key,s.hit):matchPeople(s,s.hit);
+ for(let j=0;j<cams.length;j++){
+   const x=observe(cams[j],p,ps);
+   rows[j].pxAtEvent=x.ok?Math.round(x.px*10)/10:null;
+ }
+ return {fps,frameCount:max+1,visibleAny:any,contactAny,contactTicks,cameras:rows};
+}
+const el=id=>document.getElementById(id);
+const court=el("court"), overview=court.getContext("2d"),views=[0,1,2,3].map(i=>el("cam"+i).getContext("2d"));
+const drawLine=(ctx,x,y,X,Y)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();};
+function circle(ctx,x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);}
+function drawCourt(s,t,people,cams){
+ const ctx=overview, w=court.width,h=court.height,pad=34,sx=(w-pad*2)/20,sy=(h-pad*2)/10,
+  x=a=>w/2+a*sx,y=a=>h/2+a*sy;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#091722";ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#18485b";ctx.fillRect(x(-10),y(-5),20*sx,10*sy);ctx.fillStyle="#1d5265";ctx.fillRect(x(0),y(-5),10*sx,10*sy);
+ for(const c of cams){
+  ctx.fillStyle=c.s===1?"#6ed3f018":"#a4aaff15";ctx.beginPath();ctx.moveTo(x(c.position.x),y(c.position.y));
+  for(let i=0;i<=24;i++){const ang=Math.atan2(c.forward.y,c.forward.x)+(-55+i*110/24)*RAD, X=clamp(c.position.x+Math.cos(ang)*14,-10,10),Y=clamp(c.position.y+Math.sin(ang)*14,-5,5);ctx.lineTo(x(X),y(Y));}
+  ctx.closePath();ctx.fill();
+ }
+ ctx.strokeStyle="#c1d9e8";ctx.lineWidth=1.5;ctx.strokeRect(x(-10),y(-5),20*sx,10*sy);
+ for(const q of [-6.95,6.95])drawLine(ctx,x(q),y(-5),x(q),y(5));
+ drawLine(ctx,x(-6.95),y(0),x(6.95),y(0));ctx.lineWidth=3;drawLine(ctx,x(0),y(-5),x(0),y(5));
+ ctx.fillStyle="#acc7d7";ctx.font="bold 14px system-ui";ctx.fillText("ЛЕВАЯ",x(-9.8),22);ctx.fillText("ПРАВАЯ",x(7.65),22);
+ const timeMax=Math.min(t,s.duration);ctx.strokeStyle="#d8f859b0";ctx.lineWidth=1.7;ctx.beginPath();
+ let pen=false;for(let i=0;!s.noBall&&i<=100;i++){const p=ballAt(s,timeMax*i/100);if(p.hidden){pen=false;continue;}if(!pen)ctx.moveTo(x(p.x),y(p.y));else ctx.lineTo(x(p.x),y(p.y));pen=true;}ctx.stroke();
+ for(const h of people){ctx.fillStyle=h.tint??(h.tag?(h.team===0?"#61d9ec":"#ffa080"):(h.r>.3?"#ff9379":"#90bad0"));circle(ctx,x(h.x),y(h.y),h.r*sy);ctx.fill();if(h.tag){ctx.font="bold 11px system-ui";ctx.fillText(h.tag,x(h.x)+10,y(h.y)-8);}}
+ ctx.fillStyle="#0d1925";ctx.strokeStyle="#d6e5f4";ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x(0)-7,y(0)-12,14,24,3);ctx.fill();ctx.stroke();
+ ctx.fillStyle="#d8f859";const p=ballAt(s,t);if(!p.hidden){circle(ctx,x(p.x),y(p.y),5);ctx.fill();ctx.fillText("z "+p.z.toFixed(2)+" м",clamp(x(p.x)+10,6,w-82),clamp(y(p.y)-9,15,h-5));}
+}
+const staticLines=[];
+function addLine(a,b,c){staticLines.push({a,b,c});}
+for(const s of [-1,1]){
+ const z0=.001,tint="#82a7bd",wall="#456886";
+ for(const y of [-5,5]){addLine(V(0,y,z0),V(10*s,y,z0),tint);addLine(V(0,y,3),V(10*s,y,3),wall);}
+ for(const q of [10,6.95])addLine(V(s*q,-5,z0),V(s*q,5,z0),tint);
+ addLine(V(0,0,z0),V(s*6.95,0,z0),tint);
+ addLine(V(s*10,-5,3),V(s*10,5,3),wall);
+ for(const y of [-5,-2.5,0,2.5,5])addLine(V(s*10,y,0),V(s*10,y,3),wall);
+}
+function line3(ctx,c,a,b,color,width=.6){
+ let qa=project(c,a),qb=project(c,b);
+ if(!qa&&!qb)return;
+ if(!qa||!qb){
+   const da=dot(sub(a,c.position),c.forward),db=dot(sub(b,c.position),c.forward);
+   const p=add(a,mul(sub(b,a),(.047-da)/(db-da)));
+   if(!qa)qa=project(c,p);else qb=project(c,p);
+ }
+ if(!qa||!qb)return;
+ ctx.strokeStyle=color;ctx.lineWidth=width;drawLine(ctx,qa.u*400,qa.v*250,qb.u*400,qb.v*250);
+}
+function drawCamera(ctx,c,p,people,diagnostic,mount){
+ const sky=ctx.createLinearGradient(0,0,0,250);sky.addColorStop(0,"#111f2a");sky.addColorStop(.51,"#263747");sky.addColorStop(.514,"#1e2d36");sky.addColorStop(1,"#17242b");ctx.fillStyle=sky;ctx.fillRect(0,0,400,250);
+ for(const {a,b,c:color} of staticLines)line3(ctx,c,a,b,color,1);
+ if(mount==="mesh"){
+  const pitch=.047,zStart=Math.max(0,c.position.z-.08);
+  for(let i=-5;i<=5;i++){const Y=(Math.round(c.position.y/pitch)+i)*pitch;line3(ctx,c,V(0,Y,zStart),V(0,Y,TAPE_LOW),"#8c99a61d",1);}
+  for(let j=0;j<4;j++){const Z=(Math.round(c.position.z/pitch)+j-2)*pitch;if(Z>=TAPE_LOW)break;line3(ctx,c,V(0,c.position.y-.28,Z),V(0,c.position.y+.28,Z),"#8c99a61d",1);}
+ }
+ for(const h of people){
+   const a=project(c,V(h.x,h.y,.03)),b=project(c,V(h.x,h.y,h.h));
+   if(!a||!b)continue;
+   const thick=clamp(400*h.r/(b.d*TANH),1,120);
+   ctx.strokeStyle=h.tint??(h.r>.3?"#b67e72":"#64819a");ctx.lineWidth=thick;ctx.lineCap="round";
+   drawLine(ctx,a.u*400,clamp(a.v*250,0,275),b.u*400,clamp(b.v*250+thick*.3,-20,250));ctx.lineCap="butt";
+ }
+ const o=observe(c,p,people);
+ if(o.ok){
+   const x=o.q.u*400,y=o.q.v*250,r=clamp(o.px*400/W*.5,.34,50);
+   ctx.fillStyle="rgba(231,245,192,"+(.3+.7*o.fraction)+")";circle(ctx,x,y,r);ctx.fill();
+   if(diagnostic){ctx.strokeStyle="#d8f859";ctx.lineWidth=1;ctx.setLineDash([2,2]);circle(ctx,x,y,Math.max(7,r+4));ctx.stroke();ctx.setLineDash([]);}
+ }
+ return o;
+}
+
+let key="real",mount=el("mount").value,fps=60,clock=0,playing=false,stamp=null,request=0,A,B,cams,match=null,metricKey="",latestFixture=null;
+
+const realData = __REAL_DATA_PLACEHOLDER__;
+__GEOMETRY_FINAL_JS__
+const realRate = realData.fps;
+const realFrames = realData.frames;
+const realScene={noBall:true,duration:(realFrames.length-1)/realRate,p:[P(0,0,0,0)],e:[]};
+const realBallContext=el("sourceBall").getContext("2d");
+const shotLabels={serve:"Подача",forehand:"Форхенд",backhand:"Бэкхенд",smash:"Смеш",dropshot:"Укороченный",other:"Другой удар"};
+function realIndex(t){return clamp(Math.floor(t*realRate+eps),0,realFrames.length-1);}
+function realPeople(idx){
+ const row=realFrames[idx];
+ if(!row)return [];
+ const found=[];
+ for(let i=0;i<realData.ids.length;i++){
+   const x=row[2*i],y=row[2*i+1];
+   if(x===null||y===null||!Number.isFinite(x)||!Number.isFinite(y))continue;
+   found.push({x:x*.01,y:y*.01,z:0,r:.25,h:1.75,tag:"T"+realData.ids[i],team:i%2,tint:["#73dbea","#ffaf91","#b4c6ff","#d8f859"][i%4]});
+ }
+ return found;
+}
+function realBall(idx){
+ const row=realFrames[idx],off=2*realData.ids.length;
+ if(!row||!Number.isFinite(row[off])||!Number.isFinite(row[off+1]))return null;
+ return [row[off],row[off+1]];
+}
+function drawSourceBall(idx){
+ const ctx=realBallContext,w=320,h=180,b=realBall(idx),sx=w/realData.width,sy=h/realData.height;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#101b29";ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle="#263b53";ctx.lineWidth=1;
+ for(let i=1;i<4;i++){drawLine(ctx,w*i/4,0,w*i/4,h);drawLine(ctx,0,h*i/4,w,h*i/4);}
+ if(b){
+   ctx.strokeStyle="#e1fa7199";ctx.lineWidth=1;ctx.beginPath();
+   let path=false;
+   for(let j=Math.max(0,idx-18);j<=idx;j++){
+     const now=realBall(j);
+     if(!now){path=false;continue;}
+     if(j>0 && realFrames[j].at(-1)!==realFrames[j-1].at(-1))path=false;
+     if(path)ctx.lineTo(now[0]*sx,now[1]*sy);else ctx.moveTo(now[0]*sx,now[1]*sy);
+     path=true;
+   }
+   ctx.stroke();ctx.fillStyle="#d8f859";circle(ctx,b[0]*sx,b[1]*sy,4);ctx.fill();
+ }
+ const frame=realData.startFrame+idx;
+ el("ballCoords").textContent=b?"Кадр "+frame+" · x "+b[0]+", y "+b[1]+" px":"Кадр "+frame+" · аннотации мяча нет";
+}
+function realShotAt(idx){
+ const step=2*realData.ids.length+2;
+ const code=realFrames[idx]?.[step];
+ if(!Number.isInteger(code)||code<1)return null;
+ const x=realData.shotTypes[code-1];
+ return shotLabels[x]??x;
+}
+
+const visibilityPrecomputed=__COVERAGE_JSON__;
+const actualFinal={
+ event:"WPT Barcelona Master Final 2022 · женский финал",
+ winner:"Хемма Триай / Алехандра Саласар",
+ opponent:"Ариана Санчес / Паула Хосемария",
+ sets:[[3,6],[6,4],[6,4]],
+ source:"https://www.europapress.es/deportes/padel-01129/noticia-lebron-galan-triay-salazar-maestros-maestras-world-padel-tour-20221218215317.html",
+ pointByPoint:null
+};
+let visibilityMount="";
+const ruN=n=>n.toLocaleString("ru-RU");
+const ruPct=(a,b)=>b?((100*a/b).toFixed(1).replace(".",",")+"%"):"—";
+function displayVisibility(){
+ if(visibilityMount===mount)return;
+ visibilityMount=mount;
+ const m=visibilityPrecomputed[mount];
+ const ratio=(n)=>ruN(n)+" · "+ruPct(n,m.usable);
+ el("geometrySummary").textContent="Геометрическая модель · "+ruN(m.usable)+" кадров · "+realRate+" кадр/с";
+ el("geometryRows").innerHTML=m.counts.map(c=>"<tr><th>"+c.id+"</th><td>"+ratio(c.all)+"</td><td>"+ratio(c.some)+"</td><td>"+ratio(c.none)+"</td></tr>").join("");
+ el("geometryExclusions").textContent="Исключено: "+ruN(m.withoutBallLabel)+" без метки мяча, "+ruN(m.noRay)+" без корректного луча, "+ruN(m.outsideModel)+" вне предполагаемого объёма, "+ruN(m.missingPlayerFrames)+" с неполной разметкой игроков.";
+}
+function estimatedBall(idx,preferred){
+ const ray=floorRayCM[idx],w=plausibleWindow(ray);
+ if(!w)return null;
+ const h=clamp(preferred,w[0],w[1]);
+ return {p:rayBall(ray,h),w,h,clipped:Math.abs(h-preferred)>.021,ray};
+}
+function overlayBallCourt(idx,preferred,estimate){
+ const w=court.width,h=court.height,pad=34,sx=(w-pad*2)/20,sy=(h-pad*2)/10,
+  x=a=>w/2+a*sx,y=a=>h/2+a*sy;
+ const ctx=overview;
+ ctx.save();
+ ctx.strokeStyle="#ffb553df";ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();
+ let pen=false;
+ for(let j=Math.max(0,idx-16);j<=idx;j++){
+   if(j===0||realFrames[j].at(-1)!==realFrames[j-1].at(-1))pen=false;
+   const e=estimatedBall(j,preferred);
+   if(!e){pen=false;continue;}
+   if(pen)ctx.lineTo(x(e.p.x),y(e.p.y));else ctx.moveTo(x(e.p.x),y(e.p.y));
+   pen=true;
+ }
+ ctx.stroke();
+ if(estimate){
+   const lo=rayBall(estimate.ray,estimate.w[0]),hi=rayBall(estimate.ray,estimate.w[1]);
+   ctx.strokeStyle="#ffe0a080";ctx.lineWidth=2;drawLine(ctx,x(lo.x),y(lo.y),x(hi.x),y(hi.y));
+   const u=x(estimate.p.x),v=y(estimate.p.y);
+   ctx.setLineDash([]);ctx.fillStyle="#ffb655";circle(ctx,u,v,5);ctx.fill();
+   ctx.strokeStyle="#ffe3a2";ctx.lineWidth=1;circle(ctx,u,v,8);ctx.stroke();
+   ctx.font="bold 12px system-ui";ctx.fillText("z≈"+estimate.h.toFixed(2)+" м",clamp(u+9,4,w-70),clamp(v-9,15,h-5));
+ }
+ ctx.restore();
+}
+function renderReal(){
+ const idx=realIndex(clock), people=realPeople(idx),preferred=Number(el("height").value);
+ const est=estimatedBall(idx,preferred), p=est?.p??{hidden:true};
+ drawCourt(realScene,clock,people,cams);
+ overlayBallCourt(idx,preferred,est);
+ for(let i=0;i<4;i++){
+   const o=drawCamera(views[i],cams[i],p,people,el("marker").checked,mount);
+   el("v"+i).textContent=!est?"нет оценки":o.ok?"модель: "+o.px.toFixed(1)+" px":"модель: "+o.why;
+ }
+ el("heightLabel").textContent=preferred.toFixed(2).replace(".",",")+" м";
+ el("realBallStatus").textContent=est?(est.clipped?"Выбранная высота вне пересечения с кортом. Показана ближайшая допустимая: "+est.h.toFixed(2).replace(".",",")+" м.":"Янтарная точка: положение при выбранной высоте. Пунктир по лучу: другие возможные положения."):(realBall(idx)?"Луч не пересекает заданный объём корта.":"Для этого кадра нет метки исходной камеры.");
+ el("time").textContent=humanTime(clock);el("scrub").value=clock;
+ const shot=realShotAt(idx);el("event").textContent=shot?"Разметка: "+shot:"Кадр "+(realData.startFrame+idx);
+ el("realFrame").textContent="Кадр "+(realData.startFrame+idx)+" · "+people.length+"/"+realData.ids.length+" игроков · участок "+realFrames[idx].at(-1);
+ el("realRate").textContent=realRate+" кадр/с · как в записи";
+ el("realSourceInfo").textContent=realData.series+" · "+realFrames.length.toLocaleString("ru-RU")+" кадров · "+humanTime(realScene.duration)+" исходной нарезки.";
+ el("truth").textContent="Триай / Саласар: 3:6, 6:4, 6:4";
+ el("desc").innerHTML="Победа над Санчес / Хосемария. Это <a href='"+actualFinal.source+"'>итог реального финала</a>, а не счёт по кадрам. В архиве нет победителей каждого очка.";
+ el("cameraScore").textContent="SWOOSH: счёт не вычислялся";
+ el("cameraInfo").textContent="Рассчитана только видимость в модели. Детектор и счёт по четырём потокам не запускались: точность и сравнение по очкам пока неизвестны.";
+ drawSourceBall(idx);displayVisibility();
+}
+function reportReal(){
+ const idx=realIndex(clock),preferred=Number(el("height").value),est=estimatedBall(idx,preferred);
+ return {benchVersion:"0.4.0",mode:"real-broadcast-annotations-and-geometry",source:{dataset:realData.dataset,doi:realData.doi,license:realData.license,series:realData.series,archiveDigest:realData.archiveDigest,sourcePaths:realData.sourcePaths},clip:{startFrame:realData.startFrame,endFrame:realData.startFrame+realFrames.length-1,sourceFps:realRate},current:{frame:realData.startFrame+idx,players:realPeople(idx).map(({tag,x,y})=>({id:tag,x_m:x,y_m:y})),ballBroadcast_px:realBall(idx),ball3DMeasurement:null,ball3DHypothesis:est?.p??null,preferredHeightM:preferred,admissibleHeightWindowM:est?.w??null,shot:realShotAt(idx)},frameLayout:realData.layout,playerIds:realData.ids,shotTypes:realData.shotTypes,frames:realFrames,floorIntersectionsCM:floorRayCM,geometry:{modelVolume,broadcastCenterM:modelCenter,votes:visibilityPrecomputed.orientationEvidence,aggregate:visibilityPrecomputed[mount]},mount,cameraPoses:cams,validatesVisibility:false,scoreComparison:{officialFinal:actualFinal,swooshScore:null,cvRun:false,pointAccuracy:null},observedWinner:null};
+}
+function setPlaying(v){
+ playing=v;el("play").textContent=v?"Ⅱ Пауза":"▶ Пуск";stamp=null;if(!v&&request){cancelAnimationFrame(request);request=0;}
+ if(v&&!request)request=requestAnimationFrame(tick);
+}
+function tick(now){
+ request=0;if(!playing)return;
+ if(stamp!==null)clock+=Math.min(.1,(now-stamp)/1000)*Number(el("speed").value);
+ stamp=now;const end=total();
+ if(clock>=end){clock=end;setPlaying(false);}
+ render();if(playing)request=requestAnimationFrame(tick);
+}
+function total(){return key==="real"?realScene.duration:key==="match"?match.duration:scenarios[key].duration;}
+const perc=(a,b)=>Math.round(100*a/b)+"%";
+function setup(regen){
+ key=el("scene").value;mount=el("mount").value;fps=Number(el("mode").value);cams=makeCameras(mount);
+ if(key==="match"&&(regen||!match)){
+  const s=Number(el("seed").value);
+  const seed=Number.isFinite(s)?clamp(Math.trunc(s),0,2147483647):42;
+  el("seed").value=seed;
+  match=makeMatch(seed,Number(el("format").value),el("rule").value);
+ }
+ el("matchSettings").hidden=key!=="match";
+ el("matchBoard").hidden=key!=="match";
+ const real=key==="real";
+ el("realBoard").hidden=!real;el("metricsGroup").hidden=real;el("realLimits").hidden=!real;
+ el("geometryPanel").hidden=!real;el("heightControl").hidden=!real;el("realBallStatus").hidden=!real;
+ el("truthLabel").textContent=real?"ФАКТ МАТЧА":"ИСТИНА СЦЕНАРИЯ";
+ el("camLabel").textContent=real?"РЕЗУЛЬТАТ SWOOSH":"ПО КАМЕРАМ";
+ if(!real)el("cameraScore").textContent="Очко не присуждается";
+ el("metricsTitle").textContent=real?"Экспорт реальной разметки":"60 и 120: один розыгрыш, разные частоты";
+ el("mode").disabled=real;el("contact").hidden=real;
+ el("prevShot").hidden=!real;el("nextShot").hidden=!real;
+ for(const id of ["prevPoint","nextPoint","nextGame","endMatch"])el(id).hidden=key!=="match";
+ el("scrub").max=total();clock=clamp(clock,0,total());metricKey="";render();
+}
+function updateMetrics(s){
+ const mkey=key+":"+mount+":"+(key==="match"?s.n+":seed"+match.seed+":"+(match.rule)+":"+match.format:"");
+ if(metricKey===mkey)return;
+ metricKey=mkey;
+ const q=key==="match"?s:key;
+ A=measure(q,mount,60);B=measure(q,mount,120);
+ const one=(a,b)=>a+" / "+b;el("metrics").innerHTML=A.cameras.map((a,i)=>{const b=B.cameras[i];return "<tr><td>"+a.id+"</td><td>"+perc(a.visible,a.frameCount)+" ("+one(a.visible,a.frameCount)+")</td><td>"+perc(b.visible,b.frameCount)+" ("+one(b.visible,b.frameCount)+")</td><td>"+one(a.eventVisible,b.eventVisible)+"</td></tr>";}).join("")+
+ "<tr><td>Хотя бы одна</td><td>"+perc(A.visibleAny,A.frameCount)+"</td><td>"+perc(B.visibleAny,B.frameCount)+"</td><td>"+one(A.contactAny,B.contactAny)+"</td></tr>";
+}
+function humanTime(t){
+ if(t<60)return t.toFixed(2)+" с";
+ return Math.floor(t/60)+":"+((t%60).toFixed(1)).padStart(4,"0");
+}
+function showMatchBoard(f,local){
+ const state=local>=f.end-eps?f.after:f.before,p=pointText(state), finished=state.winner!==null;
+ el("progress").textContent="Розыгрыш "+f.n+" / "+match.fixtures.length+" · "+(f.before.tb?"тай-брейк":("сет "+(sum(f.before.sets)+1)+", гейм "+(sum(f.before.games)+1)));
+ el("server").textContent=finished?"Матч завершён":"Подача: "+f.server+(f.before.tb?" · тай-брейк":"")+" · правая сторона корта: "+teamName(f.right);
+ el("scoreRows").innerHTML=[0,1].map(i=>"<tr><td><strong class='team"+i+"'>"+teamName(i)+"</strong></td><td>"+state.sets[i]+"</td><td>"+(finished?state.history.at(-1).games[i]:state.games[i])+"</td><td>"+p[i]+"</td></tr>").join("");
+ el("setHistory").textContent=state.history.length?"Сеты: "+state.history.map(e=>e.games.join(":")+(e.tb?" (ТБ "+e.tb.join(":")+")":"")).join(" · "):"Завершённых сетов пока нет.";
+ const started=local>=f.end-eps, winner=teamName(f.winner);
+ el("truth").textContent=finished?"Матч выиграла команда "+teamName(state.winner):started?"Очко: команда "+winner+(f.change.set?" · выигран сет":f.change.game?" · выигран гейм":""):"Розыгрыш продолжается";
+ if(!started&&f.e.filter(x=>x.t<=local+eps).at(-1)?.k.startsWith("Let:"))el("truth").textContent="Let: счёт не меняется";
+ el("desc").textContent=f.desc;
+}
+function render(){
+ if(key==="real"){renderReal();return;}
+ const s=key==="match"?currentFixture(match,clock):scenarios[key];latestFixture=s;
+ updateMetrics(s);
+ const t=key==="match"?clamp(clock-s.start,0,s.duration):clock,q=Math.floor((t+eps)*fps)/fps;
+ const current=ballAt(s,q),people=key==="match"?matchPeople(s,q):players(key,q),info=(fps===60?A:B);
+ drawCourt(s,t,key==="match"?matchPeople(s,t):players(key,t),cams);
+ for(let i=0;i<4;i++){const o=drawCamera(views[i],cams[i],current,people,el("marker").checked,mount);el("v"+i).textContent=o.ok?o.px.toFixed(1)+" px · "+o.why:o.why;}
+ el("time").textContent=humanTime(clock);el("scrub").value=clock;
+ const last=s.e.filter(z=>t+eps>=z.t).at(-1);el("event").textContent=last?.k??s.title;
+ if(key==="match"){showMatchBoard(s,t);}
+ else{el("truth").textContent=t>=s.end-eps?(s.who==="П"?"П 1 : 0 Л":"П 0 : 1 Л")+" · по разметке":"П 0 : 0 Л · в игре";el("desc").textContent=s.desc;}
+ el("cameraInfo").textContent=t<s.hit-eps?"Ключевой тестовый контакт ещё впереди.":(info.contactAny>0?"Ключевой контакт попал в поле хотя бы одной камеры: "+info.contactAny+" из "+info.contactTicks+" кадров окна.":"В окне ключевого контакта мяч не виден ни одной камерой.")+" Детектор и судейство не подключены.";
+}
+function seek(t){clock=clamp(t,0,total());setPlaying(false);render();}
+el("scene").addEventListener("change",()=>{clock=0;setPlaying(false);setup(false);});
+for(const id of ["format","rule","seed"])el(id).addEventListener("change",()=>{clock=0;setPlaying(false);setup(true);});
+el("newMatch").addEventListener("click",()=>{el("seed").value=(Number(el("seed").value)+1)%2147483647;clock=0;setPlaying(false);setup(true);});
+el("mount").addEventListener("change",()=>setup(false));el("mode").addEventListener("change",()=>setup(false));
+el("height").addEventListener("input",()=>{if(key==="real")renderReal();});
+el("marker").addEventListener("change",render);el("scrub").addEventListener("input",e=>seek(Number(e.target.value)));
+el("play").addEventListener("click",()=>{if(!playing&&clock>=total()-eps)clock=0;setPlaying(!playing);render();});
+el("restart").addEventListener("click",()=>seek(0));
+el("contact").addEventListener("click",()=>seek((latestFixture.start??0)+latestFixture.hit));
+el("prevPoint").addEventListener("click",()=>{if(key==="match")seek(match.fixtures[Math.max(0,latestFixture.n-2)].start);});
+el("nextPoint").addEventListener("click",()=>{if(key==="match")seek(match.fixtures[latestFixture.n]?.start??match.duration);});
+el("nextGame").addEventListener("click",()=>{if(key==="match"){const f=match.fixtures.find(x=>x.n>latestFixture.n&&x.before.gameId>latestFixture.before.gameId);seek(f?.start??match.duration);}});
+el("endMatch").addEventListener("click",()=>seek(total()));
+function seekServe(dir){
+ if(key!=="real")return;
+ let n=realIndex(clock)+dir;
+ while(n>0&&n<realFrames.length){if(realShotAt(n)==="Подача"&&realShotAt(n-1)!=="Подача"){seek(n/realRate);return;}n+=dir;}
+ seek(dir<0?0:total());
+}
+el("nextShot").addEventListener("click",()=>seekServe(1));
+el("prevShot").addEventListener("click",()=>seekServe(-1));
+el("download").addEventListener("click",()=>{
+ const s=latestFixture,data=key==="real"?reportReal():{benchVersion:"0.3.0",scene:key,mount,camera:{sensor:"OV9281",reference:"Arducam B0224",size:[W,H],fov:[110,90],lensCentreMeters:OPTIC_Z},cameraPoses:cams,truth:{winner:s.who,events:s.e,trajectoryControlPoints:s.p},observedWinner:null,observability:{method:"five geometric rays; no detector",eventWindowSeconds:eventWindow,contactTimeSeconds:s.hit,A,B}};
+ if(key==="match")data.match={seed:match.seed,format:match.format,rule:match.rule,referenceFinalScore:match.endScore,checkedPoint:s.n,points:match.fixtures.map(f=>({n:f.n,start:f.start,duration:f.duration,pattern:f.pattern,server:f.server,rightTeam:teamName(f.right),referenceWinner:teamName(f.winner),events:f.e,scoreBefore:f.before,scoreAfter:f.after,observedWinner:null}))};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="SWOOSH-"+key+"-report.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+function selfTests(){
+ const r=[];function test(label,fn){try{if(!fn())throw Error("false");r.push({label,ok:true});}catch(e){r.push({label,ok:false,error:String(e)});}}
+ test("4 камеры, 2 на сторону, под нижним краем ленты",()=>{const c=makeCameras("mesh");return c.length===4&&c.filter(x=>x.s===1).length===2&&c.filter(x=>x.s===-1).length===2&&c.every(x=>x.position.z<TAPE_LOW);});
+ test("Проекция оптической оси в центр",()=>makeCameras("face").every(c=>{const x=project(c,add(c.position,mul(c.forward,4)));return Math.abs(x.u-.5)<eps&&Math.abs(x.v-.5)<eps;}));
+ test("Сетка перекрывает заданный луч",()=>hitsMesh({position:V(-.05,0,.705)},V(1,0,.705)));
+ test("Игрок полностью закрывает ключевой отскок",()=>measure("block","face",120).contactAny===0);
+ test("A/B использует одну разметку и одинаковый запуск",()=>JSON.stringify(measure("lob","mesh",60))===JSON.stringify(measure("lob","mesh",60))&&measure("lob","mesh",120).frameCount>measure("lob","mesh",60).frameCount&&scenarios.glass.hit===scenarios.glass.end);
+ test("Пол и стекло помечены раздельно",()=>scenarios.floor.e[1].t<scenarios.floor.hit&&scenarios.glass.e[1].t===scenarios.glass.hit&&ballAt(scenarios.floor,.72).z<R+eps);
+ test("У видимых кадров не выходит счётчик за пределы выборки",()=>Object.keys(scenarios).every(k=>["mesh","face"].every(m=>[60,120].every(f=>{const x=measure(k,m,f);return x.visibleAny<=x.frameCount&&x.contactAny<=x.contactTicks&&x.cameras.every(a=>a.visible<=a.frameCount&&a.eventVisible<=a.eventCount);}))));
+ test("Матч детерминирован и заканчивается победой в двух сетах",()=>{const a=makeMatch(42,3,"advantage"),b=makeMatch(42,3,"advantage");return a.endScore.winner!==null&&a.endScore.sets[a.endScore.winner]===2&&JSON.stringify(a)===JSON.stringify(b);});
+ test("Две ошибки дают ровно одно очко; let повторяет подачу",()=>{const m=makeMatch(42,1,"golden"),d=m.fixtures.find(p=>p.pattern==="double"),l=m.fixtures.find(p=>p.pattern==="let");return d.winner!==roster[d.serverIndex].team&&d.after.assigned===d.before.assigned+1&&d.e.filter(e=>e.k.includes("подача")).length>=2&&l.e.some(e=>e.k.startsWith("Let:"))&&l.e.filter(e=>e.k==="Первая подача").length===2&&l.after.assigned===l.before.assigned+1;});
+ test("Golden: решающее очко; преимущество: разница два",()=>{const a=newScore(1,"golden"),b=newScore(1,"advantage");a.points=[3,3];b.points=[3,3];return applyPoint(a,0).game&&!applyPoint(b,0).game&&applyPoint(b,0).game;});
+ test("Тай-брейк: один, затем по два; смена сторон после шести",()=>{const s=newScore(2,"advantage");s.games=[6,6];s.tb=true;s.tbStart=0;const actual=[];for(const w of [0,1,1,0,0,1]){actual.push(currentServer(s));applyPoint(s,w);}return actual.join()==="0,1,1,2,2,3"&&s.right===1&&s.tb;});
+ test("Тай-брейк 8:6 закрывает сет 7:6; следующая подача у соперника",()=>{const s=newScore(2,"advantage");s.games=[6,6];s.tb=true;s.tbStart=2;s.first=2;s.points=[6,6];return !applyPoint(s,0).set&&applyPoint(s,0).set&&s.history[0].games.join()==="7,6"&&s.history[0].tb.join()==="8,6"&&s.first===3;});
+ test("Таймлайн матча, смена ракурса и четыре игрока",()=>{const m=makeMatch(11,1,"advantage"),f=m.fixtures[1];return currentFixture(m,f.start).n===2&&currentFixture(m,m.duration).after.winner!==null&&matchPeople(f,.2).length===4&&measure(f,"mesh",120).frameCount>0;});
+ return r;
+}
+setup(true);const tests=selfTests();el("tests").textContent="Самопроверка: "+tests.filter(x=>x.ok).length+"/"+tests.length+" — "+tests.map(x=>(x.ok?"✓ ":"✗ ")+x.label).join(" · ");
+window.SWOOSH={scenarios,measure,makeCameras,project,ballAt,selfTests,makeMatch,currentFixture,matchPeople,applyPoint,realData,realPeople,realBall,realShotAt,estimatedBall,plausibleWindow,rayBall,visibilityPrecomputed,modelCenter,actualFinal};
+</script></body></html>

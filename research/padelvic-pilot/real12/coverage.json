@@ -1,0 +1,385 @@
+{
+  "windows": {
+    "1": {
+      "author": 339,
+      "detected": 18,
+      "interpolated": 184,
+      "missing": 102,
+      "sample_frames": 65
+    },
+    "2": {
+      "author": 692,
+      "detected": 0,
+      "interpolated": 0,
+      "missing": 10,
+      "sample_frames": 71
+    },
+    "3": {
+      "author": 0,
+      "detected": 41,
+      "interpolated": 382,
+      "missing": 137,
+      "sample_frames": 56
+    },
+    "4": {
+      "author": 20,
+      "detected": 0,
+      "interpolated": 0,
+      "missing": 12,
+      "sample_frames": 4
+    },
+    "5": {
+      "author": 279,
+      "detected": 0,
+      "interpolated": 0,
+      "missing": 6,
+      "sample_frames": 29
+    },
+    "6": {
+      "author": 0,
+      "detected": 44,
+      "interpolated": 363,
+      "missing": 194,
+      "sample_frames": 61
+    },
+    "7": {
+      "author": 21,
+      "detected": 0,
+      "interpolated": 0,
+      "missing": 8,
+      "sample_frames": 3
+    },
+    "8": {
+      "author": 145,
+      "detected": 0,
+      "interpolated": 2,
+      "missing": 25,
+      "sample_frames": 18
+    },
+    "9": {
+      "author": 1,
+      "detected": 25,
+      "interpolated": 199,
+      "missing": 196,
+      "sample_frames": 43
+    },
+    "10": {
+      "author": 0,
+      "detected": 43,
+      "interpolated": 420,
+      "missing": 89,
+      "sample_frames": 56
+    },
+    "11": {
+      "author": 0,
+      "detected": 20,
+      "interpolated": 173,
+      "missing": 128,
+      "sample_frames": 33
+    },
+    "12": {
+      "author": 0,
+      "detected": 61,
+      "interpolated": 528,
+      "missing": 327,
+      "sample_frames": 92
+    },
+    "13": {
+      "author": 0,
+      "detected": 47,
+      "interpolated": 435,
+      "missing": 54,
+      "sample_frames": 54
+    },
+    "14": {
+      "author": 0,
+      "detected": 25,
+      "interpolated": 220,
+      "missing": 189,
+      "sample_frames": 44
+    },
+    "15": {
+      "author": 0,
+      "detected": 18,
+      "interpolated": 153,
+      "missing": 5,
+      "sample_frames": 18
+    },
+    "16": {
+      "author": 0,
+      "detected": 40,
+      "interpolated": 385,
+      "missing": 129,
+      "sample_frames": 56
+    },
+    "17": {
+      "author": 0,
+      "detected": 34,
+      "interpolated": 330,
+      "missing": 140,
+      "sample_frames": 51
+    },
+    "18": {
+      "author": 0,
+      "detected": 43,
+      "interpolated": 419,
+      "missing": 92,
+      "sample_frames": 56
+    },
+    "19": {
+      "author": 0,
+      "detected": 8,
+      "interpolated": 55,
+      "missing": 130,
+      "sample_frames": 20
+    },
+    "20": {
+      "author": 0,
+      "detected": 26,
+      "interpolated": 219,
+      "missing": 196,
+      "sample_frames": 45
+    },
+    "21": {
+      "author": 0,
+      "detected": 2,
+      "interpolated": 0,
+      "missing": 43,
+      "sample_frames": 5
+    },
+    "22": {
+      "author": 0,
+      "detected": 71,
+      "interpolated": 647,
+      "missing": 311,
+      "sample_frames": 103
+    },
+    "23": {
+      "author": 0,
+      "detected": 2,
+      "interpolated": 9,
+      "missing": 127,
+      "sample_frames": 14
+    },
+    "24": {
+      "author": 0,
+      "detected": 101,
+      "interpolated": 915,
+      "missing": 280,
+      "sample_frames": 130
+    },
+    "25": {
+      "author": 0,
+      "detected": 9,
+      "interpolated": 82,
+      "missing": 2,
+      "sample_frames": 10
+    },
+    "26": {
+      "author": 0,
+      "detected": 10,
+      "interpolated": 64,
+      "missing": 134,
+      "sample_frames": 21
+    },
+    "27": {
+      "author": 0,
+      "detected": 5,
+      "interpolated": 46,
+      "missing": 15,
+      "sample_frames": 7
+    },
+    "28": {
+      "author": 0,
+      "detected": 89,
+      "interpolated": 794,
+      "missing": 122,
+      "sample_frames": 101
+    },
+    "29": {
+      "author": 0,
+      "detected": 8,
+      "interpolated": 83,
+      "missing": 24,
+      "sample_frames": 12
+    },
+    "30": {
+      "author": 0,
+      "detected": 8,
+      "interpolated": 63,
+      "missing": 37,
+      "sample_frames": 11
+    },
+    "31": {
+      "author": 0,
+      "detected": 149,
+      "interpolated": 1322,
+      "missing": 617,
+      "sample_frames": 209
+    },
+    "32": {
+      "author": 0,
+      "detected": 20,
+      "interpolated": 173,
+      "missing": 78,
+      "sample_frames": 28
+    },
+    "33": {
+      "author": 0,
+      "detected": 50,
+      "interpolated": 481,
+      "missing": 16,
+      "sample_frames": 55
+    },
+    "34": {
+      "author": 0,
+      "detected": 12,
+      "interpolated": 102,
+      "missing": 114,
+      "sample_frames": 23
+    },
+    "35": {
+      "author": 0,
+      "detected": 9,
+      "interpolated": 83,
+      "missing": 71,
+      "sample_frames": 17
+    },
+    "36": {
+      "author": 0,
+      "detected": 38,
+      "interpolated": 303,
+      "missing": 478,
+      "sample_frames": 82
+    },
+    "37": {
+      "author": 0,
+      "detected": 8,
+      "interpolated": 63,
+      "missing": 72,
+      "sample_frames": 15
+    },
+    "38": {
+      "author": 0,
+      "detected": 3,
+      "interpolated": 38,
+      "missing": 21,
+      "sample_frames": 7
+    },
+    "39": {
+      "author": 0,
+      "detected": 37,
+      "interpolated": 310,
+      "missing": 388,
+      "sample_frames": 74
+    },
+    "40": {
+      "author": 0,
+      "detected": 38,
+      "interpolated": 344,
+      "missing": 137,
+      "sample_frames": 52
+    },
+    "41": {
+      "author": 0,
+      "detected": 37,
+      "interpolated": 326,
+      "missing": 79,
+      "sample_frames": 45
+    },
+    "42": {
+      "author": 0,
+      "detected": 48,
+      "interpolated": 463,
+      "missing": 57,
+      "sample_frames": 57
+    },
+    "43": {
+      "author": 0,
+      "detected": 42,
+      "interpolated": 392,
+      "missing": 167,
+      "sample_frames": 61
+    },
+    "44": {
+      "author": 0,
+      "detected": 30,
+      "interpolated": 311,
+      "missing": 118,
+      "sample_frames": 46
+    },
+    "45": {
+      "author": 0,
+      "detected": 18,
+      "interpolated": 193,
+      "missing": 11,
+      "sample_frames": 23
+    },
+    "46": {
+      "author": 0,
+      "detected": 3,
+      "interpolated": 0,
+      "missing": 100,
+      "sample_frames": 11
+    },
+    "47": {
+      "author": 0,
+      "detected": 1,
+      "interpolated": 0,
+      "missing": 62,
+      "sample_frames": 7
+    },
+    "48": {
+      "author": 0,
+      "detected": 53,
+      "interpolated": 454,
+      "missing": 439,
+      "sample_frames": 95
+    },
+    "49": {
+      "author": 0,
+      "detected": 4,
+      "interpolated": 27,
+      "missing": 4,
+      "sample_frames": 4
+    },
+    "50": {
+      "author": 0,
+      "detected": 62,
+      "interpolated": 488,
+      "missing": 540,
+      "sample_frames": 109
+    },
+    "51": {
+      "author": 0,
+      "detected": 12,
+      "interpolated": 81,
+      "missing": 196,
+      "sample_frames": 29
+    },
+    "52": {
+      "author": 0,
+      "detected": 99,
+      "interpolated": 912,
+      "missing": 419,
+      "sample_frames": 143
+    },
+    "53": {
+      "author": 0,
+      "detected": 3,
+      "interpolated": 19,
+      "missing": 169,
+      "sample_frames": 20
+    },
+    "54": {
+      "author": 0,
+      "detected": 7,
+      "interpolated": 75,
+      "missing": 92,
+      "sample_frames": 18
+    }
+  },
+  "reference_n": 360,
+  "median_delta_m": 0.2386889562003464,
+  "p90_delta_m": 0.566095600535812
+}

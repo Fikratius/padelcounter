@@ -1,0 +1,611 @@
+{
+  "padelvic": {
+    "matchId": "padelvic-amateur",
+    "officialAvailable": false,
+    "independentReview": "ручная сверка по двум исходным ракурсам, не официальный протокол",
+    "cases": [
+      {
+        "id": 22,
+        "reference": {
+          "id": 22,
+          "split": "new_review",
+          "winner": 1,
+          "contact": null,
+          "t": [
+            393.35,
+            393.82
+          ],
+          "quality": "winner_only",
+          "note": "Мяч прилетает к ближней паре, та его не возвращает и подбирает. Последний контакт пола/стекла по этим ракурсам не разделён."
+        },
+        "renderedOutcome": null,
+        "failure": "terminal_tracking",
+        "notes": "Нет непрерывной траектории и подтверждения решающего контакта",
+        "evidence": {
+          "source": 6,
+          "any": 6,
+          "both": 6,
+          "pairRange": [
+            2,
+            8
+          ],
+          "decisivePairRange": [
+            0,
+            4
+          ],
+          "floorEventVariants": 0
+        }
+      },
+      {
+        "id": 36,
+        "reference": {
+          "id": 36,
+          "split": "new_review",
+          "winner": 1,
+          "contact": "floor_twice_likely",
+          "t": [
+            677.29,
+            677.4
+          ],
+          "quality": "winner_only",
+          "note": "На ближней стороне виден второй низкий перелом траектории перед неудачным замахом. Победитель виден; два отскока вероятны, но калибровка высоты около пола неточна."
+        },
+        "renderedOutcome": null,
+        "failure": "depth_contact",
+        "notes": "Нет непрерывной траектории и подтверждения решающего контакта",
+        "evidence": {
+          "source": 27,
+          "any": 27,
+          "both": 27,
+          "pairRange": [
+            2,
+            27
+          ],
+          "decisivePairRange": [
+            0,
+            6
+          ],
+          "floorEventVariants": 1
+        }
+      },
+      {
+        "id": 52,
+        "reference": {
+          "id": 52,
+          "split": "new_review",
+          "winner": 1,
+          "contact": "net",
+          "t": [
+            1020.85,
+            1020.98
+          ],
+          "quality": "contact_and_winner",
+          "note": "Ближний игрок отвечает сверху, мяч останавливается у сетки и падает на ближней половине. Дальняя пара не получает перелёт."
+        },
+        "renderedOutcome": null,
+        "failure": "coverage_then_rule",
+        "notes": "Нет непрерывной траектории и подтверждения решающего контакта",
+        "evidence": {
+          "source": 41,
+          "any": 29,
+          "both": 16,
+          "pairRange": [
+            0,
+            17
+          ],
+          "decisivePairRange": [
+            0,
+            0
+          ],
+          "floorEventVariants": 0
+        }
+      },
+      {
+        "id": 42,
+        "reference": {
+          "id": 42,
+          "split": "uncertain",
+          "winner": null,
+          "contact": null,
+          "t": [
+            790.15,
+            791.5
+          ],
+          "quality": "unresolved",
+          "note": "Видна попытка низкого ответа у правой стороны; мяч и последний контакт рядом с игроком не выделяются уверенно."
+        },
+        "renderedOutcome": null,
+        "failure": "unresolved",
+        "notes": "Нет непрерывной траектории и подтверждения решающего контакта",
+        "evidence": {
+          "source": 37,
+          "any": 34,
+          "both": 24,
+          "pairRange": null,
+          "decisivePairRange": null,
+          "floorEventVariants": null
+        }
+      },
+      {
+        "id": 2,
+        "reference": {
+          "id": 2,
+          "split": "known_control",
+          "winner": 1,
+          "contact": "net",
+          "t": [
+            36.87,
+            36.93
+          ],
+          "quality": "contact_and_winner",
+          "note": "Известный положительный контроль: мяч падает на стороне ударившего."
+        },
+        "renderedOutcome": {
+          "winnerSide": 1,
+          "t": 36.914332322354255,
+          "readyAt": 37,
+          "reason": "Мяч дошёл до сетки и упал на стороне ударившего",
+          "method": "Стерео на подлёте, одна камера на падении",
+          "camera": "Л1",
+          "monoFrames": 3,
+          "approachFrames": 3,
+          "kind": "net",
+          "approachZ": 0.7773289177778382
+        },
+        "failure": "control_awarded",
+        "notes": null,
+        "evidence": {
+          "source": 96,
+          "any": 92,
+          "both": 85,
+          "pairRange": null,
+          "decisivePairRange": null,
+          "floorEventVariants": null
+        }
+      },
+      {
+        "id": 12,
+        "reference": {
+          "id": 12,
+          "split": "known_control",
+          "winner": 1,
+          "contact": "net",
+          "t": [
+            195.98,
+            196.17
+          ],
+          "quality": "contact_and_winner",
+          "note": "Известная ручная сверка: мяч попал в сетку; неподвижный второй мяч не засчитывается."
+        },
+        "renderedOutcome": null,
+        "failure": "coverage",
+        "notes": "Нет непрерывной траектории и подтверждения решающего контакта",
+        "evidence": {
+          "source": 10,
+          "any": 5,
+          "both": 0,
+          "pairRange": null,
+          "decisivePairRange": null,
+          "floorEventVariants": null
+        }
+      },
+      {
+        "id": 20,
+        "reference": {
+          "id": 20,
+          "split": "known_control",
+          "winner": 1,
+          "contact": "net",
+          "t": [
+            356.58,
+            356.74
+          ],
+          "quality": "contact_and_winner",
+          "note": "Известная ручная сверка: ближний удар к сетке и падение на ближней стороне. Точное положение около сетки чувствительно к синхронизации."
+        },
+        "renderedOutcome": null,
+        "failure": "coverage",
+        "notes": "Недостаточно кадров с двумя согласованными ракурсами",
+        "evidence": {
+          "source": 5,
+          "any": 3,
+          "both": 0,
+          "pairRange": null,
+          "decisivePairRange": null,
+          "floorEventVariants": null
+        }
+      },
+      {
+        "id": 201,
+        "reference": {
+          "id": 201,
+          "split": "negative_control",
+          "winner": null,
+          "contact": null,
+          "t": [
+            1225,
+            1231
+          ],
+          "quality": "no_point",
+          "note": "Игроки меняют позиции, активного розыгрыша нет."
+        },
+        "renderedOutcome": null,
+        "failure": "control_no_point",
+        "notes": "Недостаточно кадров с двумя согласованными ракурсами",
+        "evidence": {
+          "source": 11,
+          "any": 0,
+          "both": 0,
+          "pairRange": null,
+          "decisivePairRange": null,
+          "floorEventVariants": null
+        }
+      },
+      {
+        "id": 202,
+        "reference": {
+          "id": 202,
+          "split": "negative_control",
+          "winner": null,
+          "contact": null,
+          "t": [
+            1240.5,
+            1246.5
+          ],
+          "quality": "no_point",
+          "note": "Пауза/подготовка: игроки с вытянутыми руками, очко не играется."
+        },
+        "renderedOutcome": null,
+        "failure": "control_no_point",
+        "notes": "Недостаточно кадров с двумя согласованными ракурсами",
+        "evidence": {
+          "source": 12,
+          "any": 7,
+          "both": 5,
+          "pairRange": null,
+          "decisivePairRange": null,
+          "floorEventVariants": null
+        }
+      },
+      {
+        "id": 10,
+        "reference": {
+          "winner": 1,
+          "t": 157.2,
+          "reason": "ручная сверка: после верхнего удара дальней пары мяч остался на ближней половине, законного возврата не видно; точный решающий контакт не установлен"
+        },
+        "renderedOutcome": null,
+        "failure": "terminal_tracking",
+        "notes": "Граница исходного отрезка и неполная концовка",
+        "evidence": {
+          "source": 12,
+          "any": 2,
+          "both": 2,
+          "pairRange": null
+        }
+      },
+      {
+        "id": 17,
+        "reference": {
+          "winner": -1,
+          "t": 304.76,
+          "reason": "ручная сверка: после удара ближнего игрока дальние не вернули мяч, он остался на их стороне"
+        },
+        "renderedOutcome": null,
+        "failure": "terminal_tracking",
+        "notes": "Виден короткий пролёт, не подтверждён решающий контакт",
+        "evidence": {
+          "source": 7,
+          "any": 4,
+          "both": 4,
+          "pairRange": null
+        }
+      }
+    ]
+  },
+  "published": {
+    "matchId": "malaga-2025-w-final",
+    "sources": {
+      "results": "https://malagapremierpadel.com/wp-content/uploads/2025/07/WD_20250720.pdf",
+      "point_by_point": "https://livepadelscore.com/matches/ortega-icardo-fernandez-gonzalez-3122#point-by-point"
+    },
+    "score": [
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "pointsChecked": 105,
+    "completeGames": 14,
+    "prefix": 52,
+    "completeFeed": false,
+    "games": [
+      {
+        "set": 1,
+        "game": 1,
+        "checked": 14,
+        "feedGap": false
+      },
+      {
+        "set": 1,
+        "game": 2,
+        "checked": 6,
+        "feedGap": false
+      },
+      {
+        "set": 1,
+        "game": 3,
+        "checked": 10,
+        "feedGap": false
+      },
+      {
+        "set": 1,
+        "game": 4,
+        "checked": 8,
+        "feedGap": false
+      },
+      {
+        "set": 1,
+        "game": 5,
+        "checked": 6,
+        "feedGap": false
+      },
+      {
+        "set": 1,
+        "game": 6,
+        "checked": 8,
+        "feedGap": true
+      },
+      {
+        "set": 1,
+        "game": 7,
+        "checked": 8,
+        "feedGap": false
+      },
+      {
+        "set": 1,
+        "game": 8,
+        "checked": 4,
+        "feedGap": false
+      },
+      {
+        "set": 2,
+        "game": 1,
+        "checked": 5,
+        "feedGap": false
+      },
+      {
+        "set": 2,
+        "game": 2,
+        "checked": 4,
+        "feedGap": false
+      },
+      {
+        "set": 2,
+        "game": 3,
+        "checked": 6,
+        "feedGap": false
+      },
+      {
+        "set": 2,
+        "game": 4,
+        "checked": 6,
+        "feedGap": false
+      },
+      {
+        "set": 2,
+        "game": 5,
+        "checked": 5,
+        "feedGap": false
+      },
+      {
+        "set": 2,
+        "game": 6,
+        "checked": 10,
+        "feedGap": false
+      },
+      {
+        "set": 2,
+        "game": 7,
+        "checked": 5,
+        "feedGap": false
+      }
+    ],
+    "opticalReplayAvailable": false
+  },
+  "ledgerCheck": {
+    "matchId": "tests",
+    "rows": [
+      {
+        "id": "p1",
+        "closedAt": 6,
+        "status": "applied",
+        "assigned": true,
+        "team": 0,
+        "score": {
+          "target": 2,
+          "rule": "advantage",
+          "sets": [
+            0,
+            0
+          ],
+          "games": [
+            0,
+            0
+          ],
+          "points": [
+            1,
+            0
+          ],
+          "history": [],
+          "tb": false,
+          "tbStart": null,
+          "first": 0,
+          "right": 0,
+          "winner": null,
+          "gameId": 1,
+          "assigned": 1
+        }
+      },
+      {
+        "id": "p1",
+        "closedAt": 6,
+        "status": "duplicate",
+        "assigned": false,
+        "score": {
+          "target": 2,
+          "rule": "advantage",
+          "sets": [
+            0,
+            0
+          ],
+          "games": [
+            0,
+            0
+          ],
+          "points": [
+            1,
+            0
+          ],
+          "history": [],
+          "tb": false,
+          "tbStart": null,
+          "first": 0,
+          "right": 0,
+          "winner": null,
+          "gameId": 1,
+          "assigned": 1
+        }
+      },
+      {
+        "id": "gap",
+        "closedAt": 8,
+        "status": "review",
+        "assigned": false,
+        "team": null,
+        "score": {
+          "target": 2,
+          "rule": "advantage",
+          "sets": [
+            0,
+            0
+          ],
+          "games": [
+            0,
+            0
+          ],
+          "points": [
+            1,
+            0
+          ],
+          "history": [],
+          "tb": false,
+          "tbStart": null,
+          "first": 0,
+          "right": 0,
+          "winner": null,
+          "gameId": 1,
+          "assigned": 1
+        }
+      },
+      {
+        "id": "p2",
+        "closedAt": 12,
+        "status": "frozen",
+        "assigned": false,
+        "team": null,
+        "score": {
+          "target": 2,
+          "rule": "advantage",
+          "sets": [
+            0,
+            0
+          ],
+          "games": [
+            0,
+            0
+          ],
+          "points": [
+            1,
+            0
+          ],
+          "history": [],
+          "tb": false,
+          "tbStart": null,
+          "first": 0,
+          "right": 0,
+          "winner": null,
+          "gameId": 1,
+          "assigned": 1
+        }
+      },
+      {
+        "id": "p3",
+        "closedAt": 14,
+        "status": "frozen",
+        "assigned": false,
+        "team": null,
+        "score": {
+          "target": 2,
+          "rule": "advantage",
+          "sets": [
+            0,
+            0
+          ],
+          "games": [
+            0,
+            0
+          ],
+          "points": [
+            1,
+            0
+          ],
+          "history": [],
+          "tb": false,
+          "tbStart": null,
+          "first": 0,
+          "right": 0,
+          "winner": null,
+          "gameId": 1,
+          "assigned": 1
+        }
+      }
+    ],
+    "fault": "Пропущенное решение",
+    "score": {
+      "target": 2,
+      "rule": "advantage",
+      "sets": [
+        0,
+        0
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "points": [
+        1,
+        0
+      ],
+      "history": [],
+      "tb": false,
+      "tbStart": null,
+      "first": 0,
+      "right": 0,
+      "winner": null,
+      "gameId": 1,
+      "assigned": 1
+    }
+  },
+  "syntheticAuditCounts": {
+    "correct": 1,
+    "wrong": 1,
+    "missed": 1,
+    "ambiguous": 0,
+    "extra": 1
+  }
+}

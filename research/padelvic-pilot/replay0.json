@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "startframe": 60,
+    "endframe": 702,
+    "scenarios": {
+      "face": {
+        "candidates": 64,
+        "withPlayers": 49,
+        "any": 44,
+        "pairs": 37,
+        "lastCandidate": 659,
+        "lastPair": 397,
+        "decision": null,
+        "events": [
+          {
+            "type": "floor",
+            "side": -1,
+            "t": 4.76,
+            "confirmedAt": 4.82
+          }
+        ],
+        "hints": [],
+        "frames": 643,
+        "twoViewFrames": 37,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      },
+      "mesh": {
+        "candidates": 64,
+        "withPlayers": 49,
+        "any": 43,
+        "pairs": 34,
+        "lastCandidate": 659,
+        "lastPair": 397,
+        "decision": null,
+        "events": [
+          {
+            "type": "floor",
+            "side": -1,
+            "t": 4.76,
+            "confirmedAt": 4.82
+          }
+        ],
+        "hints": [],
+        "frames": 643,
+        "twoViewFrames": 34,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "startframe": 1150,
+    "endframe": 1851,
+    "scenarios": {
+      "face": {
+        "candidates": 100,
+        "withPlayers": 100,
+        "any": 94,
+        "pairs": 78,
+        "lastCandidate": 1849,
+        "lastPair": 1843,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 702,
+        "twoViewFrames": 78,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      },
+      "mesh": {
+        "candidates": 100,
+        "withPlayers": 100,
+        "any": 93,
+        "pairs": 77,
+        "lastCandidate": 1849,
+        "lastPair": 1842,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 702,
+        "twoViewFrames": 77,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  }
+]

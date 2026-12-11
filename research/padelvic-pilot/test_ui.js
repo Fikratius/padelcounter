@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm');
+const p='SWOOSH-PadelVic-v7.html';
+const scripts = [...fs.readFileSync(p,'utf8').matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
+const nodes = new Map(), noop=()=>{};
+const leaf = (name)=>({events:{},children:[],appendChild(v){this.children.push(v)},id:name,value:'',checked:false,style:{},dataset:{},addEventListener(k,v){this.events[k]=v},getContext:()=>new Proxy({}, {get:()=>noop}),querySelectorAll:()=>[],classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:800,height:480})});
+const doc={createElement:leaf,getElementById(name){if(!nodes.has(name)){const x=leaf(name);x.textContent=scripts.find(a=>a[1].includes('id="'+name+'"'))?.[2]||'';nodes.set(name,x);}return nodes.get(name)},querySelectorAll:()=>[],addEventListener:noop};
+const ctx=vm.createContext({document:doc,window:{},console,Math,performance,atob,Uint8Array,TextDecoder,requestAnimationFrame:()=>1,cancelAnimationFrame:noop,Intl,structuredClone,setTimeout,clearTimeout,DataView});
+for(const s of scripts)if(!s[1].includes('id='))vm.runInContext(s[2].replace(/setup\(true\);const tests=selfTests\(\);el\("tests"\)\.textContent=.*?;\nwindow.SWOOSH=/s,'window.SWOOSH='),ctx);
+
+const assert=require("node:assert/strict"); const n=x=>doc.getElementById(x);
+assert.equal(n('pvSelect').children.length,20);
+assert.match(n('pvStamp').textContent,/29.02/);
+n('pvNet').events.click(); assert.match(n('pvStamp').textContent,/36.90/);
+assert.match(n('pvDetail').textContent,/86 с 3D/);
+n('pvSelect').value='0'; n('pvSelect').events.change(); assert.match(n('pvStamp').textContent,/1.20/); assert.match(n('pvDetail').textContent,/35 с 3D/);
+n('pvSelect').value='19'; n('pvSelect').events.change(); assert.match(n('pvVerdict').textContent,/не оценён|Диагностика/);
+n('pvLob').events.click(); assert.equal(n('pvSelect').value,'1'); assert.match(n('pvStamp').textContent,/5.01 м/);
+n('pvPlay').events.click(); n('pvPlay').events.click();
+const old=ctx.window.SWOOSH.selfTests(); assert.equal(old.filter(t=>t.ok).length,16);
+console.log('PadelVic UI callbacks & data: passed; v6 engine regression: 16/16');

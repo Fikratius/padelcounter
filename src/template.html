@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWOOSH 2+2 · Реальный матч PadelVic</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1320;--card:#111d2d;--line:#25354b;--text:#edf5ff;--dim:#a6bad1;--lime:#d8f859;--blue:#77dce8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0%,#1b2b42 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:26px 22px 40px}.eyebrow,.small{font-size:12px;font-weight:650;letter-spacing:.07em;color:var(--dim)}.eyebrow{color:var(--blue)}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.055em;line-height:1.04;margin:7px 0 11px}h2{font-size:16px;margin-bottom:8px}.lede{color:var(--dim);max-width:760px;margin-bottom:17px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.controls label{display:grid;gap:3px}input,select,button{font:inherit;color:inherit}button,select{border:1px solid #405876;border-radius:8px;background:#1a2b43;padding:7px 10px;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button.primary{color:#152000;background:var(--lime);font-weight:750;border-color:transparent}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.check{margin-left:auto;white-space:nowrap}.timeline{display:flex;gap:12px;align-items:center;margin-top:12px}.timeline input{flex:1;min-width:80px;accent-color:var(--lime)}.mono{font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:1fr 1.14fr;gap:12px}.layout .panel{min-width:0;margin:0}.cameras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.view{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#0a1119}.view figcaption{padding:4px 7px;font-size:12px;display:flex;justify-content:space-between;gap:5px}.view span{color:var(--dim);white-space:nowrap}.court{width:100%;height:auto;display:block;border-radius:8px;background:#071723}.view canvas{width:100%;height:auto;display:block}.note{font-size:13px;color:var(--dim);margin-top:7px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{padding:12px 13px}.result b{font-size:16px;color:var(--lime);display:block}.result:nth-child(2) b{color:var(--blue)}.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--dim)}details{font-size:13px;color:var(--dim)}summary{cursor:pointer;color:var(--text)}details p{margin:7px 0}.pill{font-size:12px;padding:3px 7px;border-radius:6px;border:1px solid var(--line);color:var(--blue)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.court{max-height:370px;object-fit:contain}}@media(max-width:450px){main{padding:16px 10px}.panel{padding:9px}.cards{grid-template-columns:1fr;gap:0}.controls{gap:7px}.controls label{max-width:100%}.check{margin-left:0}.view figcaption{font-size:11px}}
+[hidden]{display:none!important}.match-settings{border-top:1px solid var(--line);margin-top:11px;padding-top:11px}.match-settings input{width:9ch;background:#1a2b43;border:1px solid #405876;border-radius:8px;padding:7px}.navigation{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.navigation button{font-size:13px;padding:4px 8px}.navigation:empty{display:none}.match-board{display:grid;grid-template-columns:1fr minmax(270px,.68fr);gap:10px;align-items:center}.match-board table{width:100%;margin:0}.match-board h2{margin:4px 0}.team0{color:#61d9ec}.team1{color:#ffa080}@media(max-width:650px){.match-board{grid-template-columns:1fr}.timeline output{white-space:nowrap}}.source-board{display:grid;grid-template-columns:1fr minmax(210px,305px);align-items:start;gap:14px}.source-board a{color:var(--blue)}.source-board canvas{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}.broadcast h2{margin-bottom:4px}.source-board h2{margin-top:5px}@media(max-width:680px){.source-board{grid-template-columns:1fr}}.geometry-panel th:first-child{color:var(--text);font-weight:700}.geometry-panel tbody tr:last-child{background:#243c40;color:#e3fba4}.height-control input{accent-color:#ffb653}.height-control output{color:#ffcb85;white-space:nowrap}a{color:var(--blue)}#refAuditPanel table tbody td:nth-child(3){font-weight:750;color:var(--lime)}#matchAuditArea{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}</style></head>
+<body><main><section id="sw22" class="panel">
+ <div class="sectionHead"><h2>SWOOSH · очко за неудачный возврат</h2><span class="pill">Без обязательного диагноза «сетка»</span></div>
+ <p><b>Засчитываем, когда видно, что тот же мяч закончил розыгрыш на стороне принимающей пары.</b> Например, мяч был в движении, опустился и остановился на полу, хотя сам удар о сетку не виден. Первый отскок, пауза в наблюдениях или исчезновение мяча не заканчивают розыгрыш.</p>
+ <p><label>Сцена <select id="sw22Case"></select></label> <button type="button" id="sw22Run">Прогнать</button></p><p id="sw22Result" role="status"></p><p id="sw22Detail" class="note"></p>
+ <p class="note">На №12 независимое видео указывает на очко дальней паре, но сохранённые наблюдения виртуального корпуса не подтверждают остановку мяча. Ручная оценка не подаётся в алгоритм. Приёмная сторона задана только для изолированной диагностики, чтобы проверить именно наличие конца розыгрыша.</p>
+</section><section id="sw21" class="panel">
+ <div class="sectionHead"><h2>SWOOSH · сетка без кадра падения</h2><span class="pill">Новая ветка · эксперимент</span></div>
+ <p>Если одна камера надёжно видит, что мяч <b>дошёл до сетки ниже ленты</b>, кадр падения не обязателен. Для оценки расстояния эта версия использует видимый размер мяча и неопределённость калибровки. Простое исчезновение мяча не даёт очко. Любое наблюдение с другой половины в проверочном окне требует исключить перелёт. Подача не превращается автоматически в выигранное очко.</p>
+ <p><label>Сцена <select id="sw21Case"></select></label> <button type="button" id="sw21Run">Прогнать</button></p>
+ <p id="sw21Result" role="status"></p><p id="sw21Detail" class="note"></p>
+ <p class="note">У синтетического мяча контур и оптика известны. В матче №12 сохранены положения центра в виртуальных камерах, но не измерен контур мяча, по которому одна камера могла бы подтвердить глубину. Размер синтетического мяча из реконструкции здесь не подставляется. Реальное решение о счёте не изменено.</p>
+</section><section id="sw20" class="panel">
+ <div class="sectionHead"><h2>№12 · 03:16: что произошло в разрыве</h2><span class="pill">Подхват между П2 и Л2</span></div>
+ <p><b>Два фрагмента не склеиваются в один свободный перелёт.</b> Отдельно проверили исходники: движущийся мяч остаётся ниже верхней ленты в кадрах, которые перекрывают стык.</p>
+ <p><label>Сдвиг между исходниками <select id="sw20Offset"></select></label><button type="button" id="sw20Run">Прогнать стык</button></p>
+ <p id="sw20Result" role="status"></p><p id="sw20Source" class="note"></p>
+ <div class="tableWrap"><table><thead><tr><th>Сдвиг</th><th>Камеры</th><th>Окно без наблюдений</th><th>Кадров до / после</th><th>Свободный перелёт</th><th>Без игроков (диагностика)</th></tr></thead><tbody id="sw20Rows"></tbody></table></div>
+ <p class="note">Свободная траектория проверена по лучам двух виртуальных камер в последовательные моменты, а не одновременной стереопарой. Отсутствие такой траектории не доказывает контакт: могли сработать шум реконструкции или неверная привязка. Исходные кадры подтверждают низкое положение в районе сетки, но не используются для начисления Свушем. Автоматический счёт не изменён.</p>
+ </section><section id="sw19" class="panel">
+<div class="sectionHead"><h2>SWOOSH · сетка по одной камере</h2><span class="pill">Экспериментальная проверка</span></div>
+<p><b>Одна камера может подтвердить сетку.</b> Нужна видимая цепочка «подлёт → перелом у сетки → падение на стороне удара». При простом исчезновении мяча, признаке возврата с другой стороны или неподтверждённой фазе розыгрыша очко не добавляется.</p>
+<p id="sw19Count"></p>
+<p><label>Концовка <select id="sw19Case"><option value="12">№12 · 03:16</option><option value="20">№20 · 05:57</option></select></label>
+<label>Сдвиг между исходниками <select id="sw19Delta"></select></label></p>
+<p id="sw19Text" role="status"></p><p id="sw19Geo" class="note"></p>
+<details><summary>По кадрам: какая камера получила наблюдение</summary><div class="tableWrap"><table><thead><tr><th>Таймкод Panasonic</th><th>До восстановления игроков</th><th>После восстановления игроков</th></tr></thead><tbody id="sw19Frames"></tbody></table></div></details>
+<p><button type="button" id="sw19Run">Прогнать 8 контрольных сцен</button></p><p id="sw19Test" role="status"></p>
+<p class="note">Реальный матч подаётся в виде синхронизированных реконструкций, спроецированных в виртуальные камеры 2+2. Оценка геометрии без игроков показывается отдельно, не идёт в счёт. Контрольные сцены синтетические; новый режим в матчевом прогоне проверяется в тени, прежний результат не заменяется.</p>
+</section><section class="panel" id="sw17">
+<div class="sectionHead"><h2>SWOOSH · один розыгрыш, две пары камер</h2><span class="pill">Аудит передачи мяча</span></div>
+<p id="sw17Total" role="status"></p>
+<p>Смена половины в данных не считается доказательством перелёта. Неподтверждённая связь не закрывает розыгрыш и не добавляет мнимых касаний. Это разбор существующих записей виртуальных камер, а не новая проверка железа.</p>
+<details open><summary>Посмотреть, где потерялся мяч</summary>
+<label>Отрезок PadelVic <select id="sw17Case"></select></label>
+<p id="sw17Decision"></p>
+<div class="tableWrap"><table><thead><tr><th>Направление</th><th>Временной интервал, с</th><th>Разрыв</th><th>Причина</th></tr></thead><tbody id="sw17Rows"></tbody></table></div>
+</details>
+<p class="note">Порядок проверки: (1) отметить фактические перелёты по боковому видео и сравнить подхват; (2) отдельно проверить решающие контакты на той же записи; (3) провести слепой прогон и сверить очки с независимым журналом. Для зачёта нужен один и тот же матч, одна шкала времени и ноль пропущенных, неверных, лишних или неоднозначно сопоставленных очков.</p>
+</section><section id="sw16" class="panel">
+ <div class="sectionHead"><h2>SWOOSH · независимая проверка счёта</h2><span class="pill">Сборка 2+2 без изменения оптики</span></div>
+ <p><b>Сквозной матч против официального протокола не подтверждён.</b> Для PadelVic есть ручная сверка по двум исходным видео, а не официальный журнал очков. Данные разных матчей не смешиваются.</p>
+ <p id="sw16Published" class="note"></p>
+ <div class="tableWrap"><table aria-label="Причины решений SWOOSH"><thead><tr><th>Отрезок</th><th>Ручная сверка</th><th>Решение SWOOSH</th><th>Причина / наблюдения</th></tr></thead><tbody id="sw16Rows"></tbody></table></div>
+ <details open><summary>Честное сравнение с поочковым журналом того же матча</summary>
+  <div class="controls">
+   <label>JSON с независимым счётом <input id="sw16Ref" type="file" accept=".json,application/json"></label>
+   <label>JSON с журналом SWOOSH <input id="sw16Opt" type="file" accept=".json,application/json"></label>
+   <button id="sw16Compare" type="button">Сверить очко за очком</button>
+  </div>
+  <p id="sw16Output" role="status">Нужны два независимых журнала одного матча с общей временной шкалой.</p>
+  <div class="tableWrap"><table aria-label="Расхождения в счёте"><thead><tr><th>Время</th><th>Официальная команда</th><th>Команда SWOOSH</th><th>Результат</th></tr></thead><tbody id="sw16Diff"></tbody></table></div>
+  <p class="note">Схема: оба файла указывают одинаковые matchId и clockId. Эталон: complete:true и points:[{t,team}]. SWOOSH: events:[{t,team}]. Время t в секундах, team: 0 или 1. Журнал судьи читается только после сохранения решений счётчика; он не изменяет счёт.</p>
+ </details>
+ <p class="note">Введена защита журнала: один розыгрыш начисляется один раз; абстенция, конфликт сигналов или неизвестная привязка половин к командам не обновляют подтверждённый счёт. Это не восстанавливает невидимый контакт.</p>
+ <button id="sw16Export" type="button">Скачать протокол диагностики</button>
+ </section><details class="panel"><summary>Предыдущие прогоны, видео и разметка концовок</summary><section id="sw15" class="panel">
+ <div class="sectionHead"><h2>SWOOSH 2+2 · ручная разметка концовок</h2><span class="pill" id="sw15Badge"></span></div>
+ <p>Победителя и контакт определял отдельно по Panasonic и GoPro. В виртуальный счётчик эти метки не передаются. Корпус по центру ниже ленты, четыре камеры, базовый разворот ±25°.</p>
+ <div class="tableWrap"><table aria-label="Сверка концовок"><thead><tr><th>Отрезок</th><th>Ручная сверка</th><th>Контакт</th><th>SWOOSH</th><th>Кадры в двух камерах пары</th></tr></thead><tbody id="sw15Rows"></tbody></table></div>
+ <div class="controls"><label>Эпизод <select id="sw15Pick"></select></label><label>Сдвиг GoPro <select id="sw15Offset"></select></label></div>
+ <p id="sw15Text" role="status"></p><p id="sw15Detail" class="note"></p>
+ <label>Кадр концовки <input id="sw15Time" type="range" min="0" max="0" value="0"> <span id="sw15Stamp"></span></label>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+  <div><b>Ближняя 1 · Л1</b><canvas id="sw15Cam0" width="320" height="200"></canvas></div><div><b>Ближняя 2 · Л2</b><canvas id="sw15Cam1" width="320" height="200"></canvas></div>
+  <div><b>Дальняя 1 · П1</b><canvas id="sw15Cam2" width="320" height="200"></canvas></div><div><b>Дальняя 2 · П2</b><canvas id="sw15Cam3" width="320" height="200"></canvas></div>
+ </div>
+ <p class="note">Здесь показываются восстановленные координаты, а не видео. 50 кадр/с относится к покадровому просмотру концовки; основной сквозной прогон сделан в 25 кадр/с, чтобы сравнить одинаковые условия. При сдвиге источников меняются и 3D-координаты; не следует подбирать сдвиг по результату счёта.</p>
+ <button id="sw15Export" type="button">Скачать разметку и протокол</button>
+ </section><details class="panel"><summary>Предыдущие тесты · длительная запись Panasonic</summary><section id="sw14" class="panel">
+ <div class="sectionHead"><h2>SWOOSH 2+2 · новая выборка Panasonic</h2><span id="sw14Badge" class="pill"></span></div>
+ <p>Продолжение одной реальной любительской записи после 17:32, не новые матчи. Panasonic и GoPro служат источником для восстановления, очки проверяются по виртуальным ракурсам корпуса под лентой.</p>
+ <p class="note" id="sw14Fit"></p>
+ <div class="controls"><label>Эпизод <select id="sw14Pick"></select></label> <label>Модель <select id="sw14Yaw"></select></label></div>
+ <p id="sw14Info" role="status"></p><p id="sw14Ref" class="note"></p>
+ <label>Кадр записи <input id="sw14Time" type="range" min="0" max="0" value="0"> <span id="sw14Stamp"></span></label>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+  <div><b>Ближняя 1 · Л1</b><canvas id="sw14Cam0" width="320" height="200"></canvas></div><div><b>Ближняя 2 · Л2</b><canvas id="sw14Cam1" width="320" height="200"></canvas></div>
+  <div><b>Дальняя 1 · П1</b><canvas id="sw14Cam2" width="320" height="200"></canvas></div><div><b>Дальняя 2 · П2</b><canvas id="sw14Cam3" width="320" height="200"></canvas></div>
+ </div>
+ <p class="note">Координаты отмечают кандидатов мяча, а не видео. Неоднозначные траектории не идут в зачёт. Паузы оставлены как отрицательный контроль. Один и тот же порядок действий применён к двум углам; проверочные отрезки не использовались для выбора угла.</p>
+ <details><summary>Протокол по всем новым отрезкам</summary><div class="tableWrap"><table aria-label="Новые отрезки"><thead><tr><th>Отрезок</th><th>Выборка</th><th>Чистых 3D-кандидатов / исходных</th><th>Два ракурса · базовый / пробный</th><th>Ручная сверка</th></tr></thead><tbody id="sw14Table"></tbody></table></div></details>
+ <button id="sw14Export" type="button">Скачать протокол новых эпизодов</button>
+ </section><details class="panel"><summary>Предыдущие прогоны и четыре спорные концовки</summary><section id="sw13" class="panel">
+ <div class="sectionHead"><h2>SWOOSH 2+2 · четыре спорные концовки</h2><span id="sw13Badge" class="pill"></span></div>
+ <p>Оригиналы Panasonic и GoPro дают только исходные точки. После ручной проверки мяч выделен на отдельных кадрах и заново спроецирован в четыре виртуальные камеры. Разметка победителя не передавалась алгоритму.</p>
+ <div class="tableWrap"><table aria-label="Повторный прогон"><thead><tr><th>Отрезок</th><th>Новые 3D-кадры (в окне аудита)</th><th>Видит хотя бы одна камера</th><th>Видят обе камеры пары</th><th>Счётчик</th></tr></thead><tbody id="sw13Rows"></tbody></table></div>
+ <div class="controls"><label>Эпизод <select id="sw13Select"></select></label> <label>Сдвиг GoPro <select id="sw13Shift"></select></label></div>
+ <p id="sw13Finding" class="note" role="status"></p><p id="sw13Sensitivity" class="note"></p>
+ <p class="note">Видимость посчитана на исходной частоте стенда 25 кадр/с и только там, где есть координаты игроков. Точки вне официальной границы отрезка сохранены для диагностики, но не начисляют очко. Сдвиг камер подобран по совпадению лучей, а не по счёту; точная аппаратная синхронизация не установлена. Положение мяча около плоскости сетки чувствительно к этой погрешности.</p>
+ <button id="sw13Export" type="button">Скачать протокол и 3D-точки</button>
+ </section><details class="panel"><summary>Предыдущий прогон 54 отрезков (до уточнения мяча)</summary><section class="panel" id="swoosh11">
+  <div class="sectionHead"><h2>SWOOSH 2+2 · реальная игра PadelVic</h2><span class="pill" id="sw11Badge"></span></div>
+  <p>Один корпус по центру, оптика на 76 см от пола ниже белой ленты. Две камеры смотрят на ближнюю половину, две на дальнюю. Panasonic и GoPro дают только исходные кадры для реконструкции игры; счётчик получает только координаты мяча в четырёх виртуальных ракурсах.</p>
+  <div class="controls"><label>Игровой отрезок <select id="sw11Point"></select></label> <label>Расстояние между линзами пары <select id="sw11Baseline"><option value="0.12">12 см · компактный вариант</option><option value="0.22">22 см · предыдущая модель</option></select></label> <button type="button" id="sw11Run">Пересчитать по четырём камерам</button></div>
+  <h3 id="sw11Headline" role="status"></h3><p class="note" id="sw11Detail"></p><p class="note" id="sw11Ref"></p>
+  <div class="controls"><label>Кадр записи <input id="sw11Time" type="range" min="0" max="0" value="0"></label> <span id="sw11TimeLabel"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+    <div><b>Ближняя 1 · Л1</b><canvas id="sw11c0" width="320" height="200"></canvas></div>
+    <div><b>Ближняя 2 · Л2</b><canvas id="sw11c1" width="320" height="200"></canvas></div>
+    <div><b>Дальняя 1 · П1</b><canvas id="sw11c2" width="320" height="200"></canvas></div>
+    <div><b>Дальняя 2 · П2</b><canvas id="sw11c3" width="320" height="200"></canvas></div>
+  </div>
+  <div style="max-width:510px;margin-top:12px"><b>Игроки · вид сверху</b><canvas id="sw11Court" width="500" height="250"></canvas></div>
+  <p class="note" id="sw11Handoff"></p>
+  <p class="note">На кадрах показаны входные координаты, а не сгенерированное видео. Пустой кадр может означать слепую зону, перекрытие или отсутствие исходной точки мяча. Перелёт через слепую зону проверяется после повторного появления мяча; прогноз не считается доказательством отскока, касания или очка.</p>
+  <details><summary>Протокол по всем 54 размеченным отрезкам</summary>
+   <div class="tableWrap"><table aria-label="Результаты SWOOSH 2+2"><thead><tr><th>Отрезок</th><th>SWOOSH 2+2</th><th>Кадры с мячом в обеих камерах пары</th><th>Ручная сверка</th></tr></thead><tbody id="sw11Rows"></tbody></table></div>
+  </details>
+  <p class="note">Координаты CSV в метрах: X поперёк (0–10), Y от ближнего стекла (0–20), сетка Y = 10. Номера внутри пары не являются подтверждёнными идентификаторами игроков.</p><p class="note">Дополнительные координаты получены из записи Panasonic. Короткие разрывы между наблюдениями заполнены интерполяцией; длинные пропуски оставлены пустыми. По отрезкам с покрытием ниже 45% результат не выводится. Частота источника 25–50 кадр/с, не 120; проверка геометрии, а не качество детекции промышленными камерами. Итоговый счёт матча не восстановлен.</p>
+</section>
+<details class="panel"><summary>Исходные видео и диагностика Panasonic + GoPro (не счёт SWOOSH)</summary><section id="real10" class="panel">
+  <div class="sectionHead"><h2>Реальный матч PadelVic: Panasonic + GoPro</h2><span class="pill" id="r10Badge"></span></div>
+  <p>Одна и та же любительская игра. Panasonic 50 кадр/с, GoPro ≈60. В таблице — только отрезки реального видео, без сгенерированных ударов и результатов.</p>
+  <div class="controls"><label>Игровой отрезок <select id="r10Point"></select></label> <button type="button" id="r10Verify">Пересчитать по реальным ракурсам</button> <button type="button" id="r10Seek">К концовке на видео</button> <button type="button" id="r10Export">Скачать протокол</button></div>
+  <p class="note" id="r10ManualSummary"></p><h3 id="r10Headline" role="status"></h3><div id="r10Detail" class="note"></div>
+  <p><a href="https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=0&amp;rlkey=vhj3rp9xbmxhemmx24bkfnu55" target="_blank" rel="noopener">Оригинал Panasonic</a> · <a href="https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=0&amp;rlkey=k3agl6p3ntigncx0dbu0jwu2e" target="_blank" rel="noopener">Оригинал GoPro</a> · <a href="https://github.com/UPC-ViRVIG/PadelVic" target="_blank" rel="noopener">Данные авторов</a></p>
+  <details>
+    <summary>Открыть исходные MP4 рядом</summary>
+    <p>Выбери один или оба скачанных оригинала. Браузер читает файлы с этого компьютера. Кнопка «К концовке» перематывает оба видео приблизительно к одному моменту. Новые видео этот HTML не анализирует.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem">
+      <div><label>Panasonic <input type="file" id="r10FileA" accept="video/mp4,video/*"></label><video id="r10VideoA" controls playsinline preload="metadata" style="width:100%"></video></div>
+      <div><label>GoPro <input type="file" id="r10FileB" accept="video/mp4,video/*"></label><video id="r10VideoB" controls playsinline preload="metadata" style="width:100%"></video></div>
+    </div>
+    <p class="note" id="r10VideoMsg"></p>
+  </details>
+  <div class="tableWrap"><table aria-label="Результаты по реальной записи"><thead><tr><th>Отрезок · Panasonic</th><th>По оригинальным двум ракурсам</th><th>Модель камер под лентой</th><th>Ручная сверка</th></tr></thead><tbody id="r10Rows"></tbody></table></div>
+  <details><summary>Чем исходные камеры отличаются от стенда</summary><p>В первом столбце вердиктов реальные пиксельные кандидаты из Panasonic и GoPro дают траекторию напрямую. Во втором та же траектория проецируется в четыре виртуальные камеры центрального SWOOSH. Это разные проверки, не съёмка серийным устройством.</p><p>Для чтения видео оригинальные файлы не вложены. Встроены координаты кандидатов и результаты диагностического теста. Часть отрезков может быть ошибкой или повтором подачи; отсутствующие победители и итоговый счёт матча не додумываются. Время решения — время кадра на записи, не задержка счётчика в реальной игре. На проверенной сетке вывод пропадал при сдвиге исходных видео на ±20 мс.</p></details>
+</section>
+
+</details><details class="panel"><summary>Предыдущий стенд и синтетические сценарии</summary><p><a href="#swoosh9">К проверке: SWOOSH v9 · подача и стекло ↓</a></p>
+<div class="eyebrow">SWOOSH / VIRTUAL BENCH 0.5 · OFFLINE</div>
+<h1>SWOOSH: виртуальный судья</h1>
+<p class="lede">Один корпус посередине сетки, целиком под белой лентой. Две камеры смотрят на каждую половину. Выбери «Пуск». В синтетике SWOOSH получает только двумерные точки из виртуальных камер и пытается присудить очко. Реальная игра из финала WPT осталась в меню, но там судейство ещё не оценивалось.</p>
+<div class="panel">
+<div class="controls">
+<label><span class="small">ЭПИЗОД</span><select id="scene"><option value="real" selected>Реальная игра · WPT 2022</option><option value="clear">Два наблюдаемых отскока</option><option value="match">Полный матч · синтетика</option>
+<option value="lob">Свеча к заднему стеклу</option><option value="volley">Воллей у сетки</option><option value="floor">Пол → стекло</option><option value="glass">Стекло до пола</option><option value="block">Контакт закрыт игроком</option>
+</select></label>
+<label><span class="small">ПОЛОЖЕНИЕ ЛИНЗ</span><select id="mount"><option value="mesh">В углублении, через ячейки</option><option value="face">На гранях корпуса</option></select></label>
+<label><span class="small">ВИД НА ЭКРАНЕ</span><select id="mode"><option value="60">A · 60 кадр/с</option><option value="120">B · 120 кадр/с</option></select></label>
+<label><span class="small">СКОРОСТЬ</span><select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option><option value="4">4×</option><option value="16">16×</option><option value="40">40×</option></select></label>
+<button id="play" class="primary" type="button">▶ Пуск</button><button id="restart" type="button">↺ В начало</button><button id="contact" type="button">К контакту</button><button id="refSeek" type="button">К вердикту SWOOSH</button>
+<label class="check"><span><input id="marker" type="checkbox" checked> Маркер мяча</span></label>
+</div>
+<div class="controls match-settings" id="matchSettings">
+<label><span class="small">ФОРМАТ</span><select id="format"><option value="3">До двух выигранных сетов</option><option value="1">Один сет</option></select></label>
+<label><span class="small">ПРИ РАВНО</span><select id="rule"><option value="advantage">Преимущество</option><option value="golden">Golden Point</option></select></label>
+<label><span class="small">НОМЕР СИМУЛЯЦИИ</span><input id="seed" type="number" min="0" max="2147483647" value="42" aria-label="Номер симуляции"></label>
+<button id="newMatch" type="button">Другой матч</button>
+</div>
+<div class="navigation"><button id="prevPoint" type="button">← Очко</button><button id="nextPoint" type="button">Очко →</button><button id="nextGame" type="button">Следующий гейм</button><button id="endMatch" type="button">Финал матча</button><button id="prevShot" type="button" hidden>← Предыдущая подача</button><button id="nextShot" type="button" hidden>Следующая подача →</button></div>
+<div class="timeline height-control" id="heightControl"><label for="height" class="small">ГИПОТЕЗА ВЫСОТЫ МЯЧА</label><input id="height" type="range" min="0.03" max="6.00" value="1.20" step="0.01"><output id="heightLabel">1,20 м</output></div>
+<div class="timeline"><span class="small">ВРЕМЯ</span><input id="scrub" aria-label="Время эпизода" type="range" min="0" max="3" step=".001" value="0"><output id="time" class="mono">0.00 с</output></div>
+</div>
+<section class="panel match-board" id="matchBoard"><div><div class="small">ТАБЛО СИМУЛЯЦИИ · НЕ ПО КАМЕРАМ</div><h2 id="progress"></h2><p id="server"></p><p class="note" id="setHistory"></p></div><table aria-label="Счёт матча"><thead><tr><th>Команда</th><th>Сеты</th><th>Геймы</th><th>Очки</th></tr></thead><tbody id="scoreRows"></tbody></table></section>
+<section class="panel source-board" id="realBoard"><div><div class="eyebrow">РЕАЛЬНЫЕ ДАННЫЕ · ВИРТУАЛЬНЫЕ РАКУРСЫ</div><h2 id="realSourceInfo"></h2><p id="realFrame"></p><p class="note"><span id="realRate"></span>. Время по нарезке датасета (есть монтажные склейки), не по полной трансляции. T1–T4 — короткие анонимные треки. Метки переназначаются при разрывах, цвета не означают команды.</p><p class="note"><a href="https://doi.org/10.5281/zenodo.17020011">PadelTracker100 v2</a>, Bada-Nerín et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Адаптация: координаты игроков сдвинуты и развёрнуты в систему корта SWOOSH, округлены до сантиметра; видео не включено.</p></div><div class="broadcast"><h2>Мяч в координатах трансляции</h2><canvas id="sourceBall" width="320" height="180" aria-label="Траектория мяча в плоскости исходной камеры"></canvas><p class="note" id="ballCoords"></p></div></section>
+<section class="layout">
+<article class="panel"><div class="sectionHead"><h2>Корт сверху</h2><span class="pill" id="event">Эпизод</span></div><canvas class="court" id="court" width="650" height="375" aria-label="Вид корта сверху"></canvas><p class="note" id="realBallStatus" hidden></p><p class="note" id="courtLegend">Корпус в центре, игроки условного размера. П / Л: правая и левая половины. В синтетике зелёным показан мяч симуляции.</p></article>
+<article class="panel"><div class="sectionHead"><h2>Четыре проекции</h2><span class="pill">OV9281 · 110° H × 90° V</span></div>
+<div class="cameras">
+<figure class="view"><figcaption><b>П1</b><span id="v0"></span></figcaption><canvas id="cam0" width="400" height="250" aria-label="Камера П1, правая половина"></canvas></figure>
+<figure class="view"><figcaption><b>П2</b><span id="v1"></span></figcaption><canvas id="cam1" width="400" height="250" aria-label="Камера П2, правая половина"></canvas></figure>
+<figure class="view"><figcaption><b>Л1</b><span id="v2"></span></figcaption><canvas id="cam2" width="400" height="250" aria-label="Камера Л1, левая половина"></canvas></figure>
+<figure class="view"><figcaption><b>Л2</b><span id="v3"></span></figcaption><canvas id="cam3" width="400" height="250" aria-label="Камера Л2, левая половина"></canvas></figure>
+</div><p class="note">Это геометрические проекции, а не видео камер на сетке. Пунктирный маркер мяча доступен в синтетических эпизодах.</p></article>
+</section>
+
+<section class="panel geometry-panel" id="realAuditPanel" hidden><div class="sectionHead"><h2>SWOOSH на реальной записи</h2><button id="realAuditRun" type="button">Проверить реальную запись</button></div>
+<p class="note">Разметка мяча из одной камеры трансляции (30 кадр/с) → три оценки 3D с гравитацией по 9, 11 и 13 соседним кадрам → виртуальные ракурсы SWOOSH → тот же судья, что в синтетике. Запись не снята камерами SWOOSH, и их пиксельный распознаватель не запускался.</p>
+<p class="note">Окна начинаются с метки подачи, но не равны официальным очкам: есть вторые подачи, пропуски и монтаж. Фиксированный ползунок высоты выше меняет только иллюстрацию. Если реконструкция не показывает решающий контакт, очко не выдаётся. Даже совпадение гипотез не сравнить с фактом без разметки победителей.</p>
+<p id="realAuditOutput" class="note" role="status">Нажмите «Проверить реальную запись» для отчёта.</p>
+<div class="tableWrap" style="max-height:30rem;overflow:auto"><table><thead><tr><th>Окно · время записи</th><th>Длительность, с</th><th>Кадров с лучом</th><th>Стерео¹</th><th>Решение</th><th>Гипотезы²</th></tr></thead><tbody id="realAuditRows"></tbody></table></div>
+<p class="note">¹ Максимальное число кадров в окне, где для одной из гипотез согласились хотя бы два виртуальных ракурса; не замер физических камер. ² 9/11/13 — длина окна реконструкции в кадрах, П/Л — правая/левая половина корта, «—» — нет решения.</p></section>
+
+<section class="panel geometry-panel" id="geometryPanel"><div class="sectionHead"><h2>Сколько кадров увидела бы каждая камера</h2><span class="pill" id="geometrySummary"></span></div>
+<div class="tableWrap"><table aria-label="Геометрическая видимость камер"><thead><tr><th>Камера</th><th>При всех высотах-пробах</th><th>Хотя бы при одной</th><th>Ни при одной</th></tr></thead><tbody id="geometryRows"></tbody></table></div>
+<p class="note">На кадр с меткой взяты 13 проб вдоль луча при возможной высоте от 0,033 до 6 м. Модель учитывает поле зрения, нити сетки и силуэты игроков, но не распознавание мяча, объектив, освещение или поток видео. Эти числа не замер реальных камер.</p>
+<p class="note" id="geometryExclusions"></p></section>
+<div class="cards">
+<section class="panel result"><div class="small" id="truthLabel">ИСТИНА СЦЕНАРИЯ</div><b id="truth">Ожидание конца эпизода</b><p class="note" id="desc"></p></section>
+<section class="panel result"><div class="small" id="camLabel">ПО КАМЕРАМ</div><b id="cameraScore">Очко не присуждается</b><p class="note" id="cameraInfo"></p></section>
+</div>
+<section class="panel" id="refAuditPanel">
+ <div class="sectionHead"><h2>Проверка судейства · 6 синтетических эпизодов</h2><span class="pill" id="auditSummary"></span></div>
+ <p class="note" id="refEventTimeline"></p>
+ <div class="tableWrap"><table aria-label="Сравнение решения SWOOSH с эталоном"><thead><tr><th>Эпизод</th><th>Эталон</th><th>Решение SWOOSH</th><th>Сверка</th><th>3D-кадры</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+ <p class="note">Вход судьи: синхронные идеализированные 2D-точки, округлённые до ⅛ пикселя, и параметры виртуальных камер. Пиксельный детектор и ошибки реальной калибровки здесь не моделируются.</p>
+ <div id="matchAuditArea" hidden><button id="auditMatch" type="button">Проверить весь синтетический матч</button><p class="note" id="matchAuditOutput"></p></div>
+</section>
+<section class="panel"><div class="sectionHead"><h2 id="metricsTitle">60 и 120: один розыгрыш, разные частоты</h2><button id="download" type="button">Скачать JSON-отчёт</button></div><div id="metricsGroup"><div class="tableWrap"><table><thead><tr><th>Вид</th><th>A: видимые кадры</th><th>B: видимые кадры</th><th>Контакт A / B</th></tr></thead><tbody id="metrics"></tbody></table></div><p class="note">Видимый кадр: хотя бы один тестовый луч до мяча не перекрыт, центр внутри кадра. Контакт: число видимых кадров в окне ±25 мс. Это не метрика точности детектора.</p></div><p class="note" id="realLimits" hidden>JSON содержит реальные координаты игроков, 2D-метки мяча, предположения о 3D, статистику видимости и внешний итог финала. JSON отчёт судьи появится после нажатия «Проверить реальную запись».</p></section>
+<details class="panel"><summary>Что моделируется и где границы</summary>
+<p>Модель корта 20×10 м, высота сетки в центре 0,88 м. Условная лента 5,5 см, линзы на 0,76 м, разнос внутри корпуса 22 см между линзами пары. Размер ячеек и положение линз относительно сетки заданы для виртуального стенда, не измерены на твоём корте.</p>
+<p>Траектории детерминированы и заданы контрольными точками с дугой между ними. Это не решатель столкновений. Судья восстанавливает 3D из двух согласованных ракурсов, проверяет направление мяча до и после контакта и оценивает только стекло до пола и два отскока. При скрытом контакте, пропуске траектории или неуверенном порядке событий он может отказаться, даже если исход есть в эталоне. В матче счёт идёт по заданным исходам розыгрышей: гейм, сет, стандартный тай-брейк до 7 с разницей два, подача и смена сторон; при равном счёте можно выбрать преимущество или Golden Point. В режиме эпизода показано одно очко. Это не полная реализация правил FIP: без Star Point, судейства фолов ног, игры за пределами корта и смешанных ограничений. В стенде нет детектора мяча, оптической калибровки, отражений, компрессии, Wi‑Fi или теста реального FPS на Raspberry Pi.</p>
+<p>В реальном режиме положение мяча на одной фотографии задаёт луч, а не точку в 3D. Луч получен из гомографии кадра и приближённой позиции камеры трансляции: по авторам, 7,6 м над полом и 15,5 м за стеклом; центр по ширине принят как гипотеза. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12926558/">Методика PadelTracker100</a>. Проекции SWOOSH аппроксимируют углы B0224, без измеренной дисторсии. Сетка и препятствия проверяются геометрически. Пользуйся результатом как сравнением ракурсов, не прогнозом точности на корте.</p>
+<p id="tests">Проверки ещё не запущены.</p></details>
+<section id="swoosh9" class="panel">
+  <div class="sectionHead"><h2>SWOOSH v9 · проверка подачи и стекла</h2><span class="pill">Виртуальные камеры · 120 кадр/с</span></div>
+  <div class="controls"><label>Эпизод <select id="v9Case"></select></label> <button type="button" id="v9Run">Прогнать в обеих схемах</button></div>
+  <p id="v9Gold" class="note"></p>
+  <div class="tableWrap"><table aria-label="Сравнение вердиктов SWOOSH"><thead><tr><th>Схема камер под лентой</th><th>Решение судьи</th><th>Подтверждённые события</th></tr></thead><tbody id="v9Rows"></tbody></table></div>
+  <p class="note">Здесь идут модельные координаты, а не работа с пикселями камер. В контрольных эпизодах стекла и двойного отскока задана фаза открытого розыгрыша, но не победитель. Для подачи фаза выводится из наблюдений. Метки «эталон» служат только для сверки.</p>
+  <p><a href="#padelvic">Проверить реальную запись PadelVic ↓</a></p>
+</section>
+
+<section id="padelvic" class="panel">
+  <div class="sectionHead"><h2>PadelVic · проверка реального розыгрыша в v9</h2><span class="pill">PadelVic · модель</span></div>
+  <p>Высота оценена по мячу на Panasonic и GoPro. Жёлтая точка означает кандидата 3D, не сплошную траекторию. Между кадрами с наблюдением не дорисовываем полёт или решающий контакт.</p>
+  <div class="controls"><label>Розыгрыш <select id="pvSelect" aria-label="Розыгрыш PadelVic"></select></label> <label>Камеры под лентой <select id="pvMount"><option value="mesh">Взгляд через сетку</option><option value="face">Линзы на сторонах корпуса</option></select></label> <button type="button" id="pvRun">Прогнать SWOOSH</button> <button type="button" id="pvPlay">Играть / пауза</button> <button type="button" id="pvLob">Показать высокий мяч</button> <button type="button" id="pvNet">Показать концовку у сетки</button> <button type="button" id="pvJson">Скачать данные</button></div>
+  <label for="pvTime">Кадр Panasonic <b id="pvStamp"></b></label><input id="pvTime" type="range" min="60" max="702" value="60" style="width:100%" />
+  <canvas id="pvCourt" width="1000" height="410" aria-label="Вид сверху и сбоку, оценка положения мяча на реальном розыгрыше"></canvas>
+  <p id="pvCounter" role="status" style="font-size:clamp(18px,3vw,26px);font-weight:750;color:#ffcf55"></p><p id="pvCamFrame" class="note"></p><p id="pvVerdict"></p><p class="note" id="pvDetail"></p>
+  <details><summary>Как правильно читать этот тест</summary>
+   <p>Оптика на середине сетки под лентой; по две виртуальные камеры на половину. График на 50 кадр/с по Panasonic; GoPro ≈59,94 кадр/с приведена к той же шкале. Офсет оценён по движению игроков, общей аппаратной синхронизации нет. Метры приблизительные. Фигуры по данным Positions, когда есть координаты всех четырёх.</p>
+   <p>Кандидат в кадре не равен обнаруженному мячу. Числа видимости означают геометрическую проекцию кандидатов, а не процент обнаружения камерой. Реальные видео не входят в файл. Победитель и причина окончания не поступают судье; одна концовка сверена вручную, полной таблицы победителей пока нет. В v7 не было решения ни в одном окне. В v9 сохраняется одно начисление в варианте «Взгляд через сетку». Это начисление за выбранный розыгрыш, не счёт всего матча. Дополнительная диагностика при 25 кадр/с не засчитывается: позиции игроков покрывают не все интервалы, победители для них не подтверждены. При сдвиге синхронизации Panasonic/GoPro на один кадр в любую сторону (±20 мс) этот эпизод остаётся без решения. Модель не считает простое исчезновение мяча ударом в сетку; фазу подачи не подменяет розыгрышем, если обмен ударами не наблюдался.</p>
+   <p><a href="https://github.com/UPC-ViRVIG/PadelVic">Данные и исходные видео PadelVic</a>. Исследовательский тест, не подтверждение серийного устройства.</p>
+  </details>
+</section>
+
+</details></details></details></details></details></main><script><!-- SWOOSH_BLOCK_001 --></script><script type="application/json" id="pvData"><!-- SWOOSH_BLOCK_002 --></script><script><!-- SWOOSH_BLOCK_003 --></script><script><!-- SWOOSH_BLOCK_004 --></script><script type="application/json" id="real10Data"><!-- SWOOSH_BLOCK_005 --></script><script><!-- SWOOSH_BLOCK_006 --></script><script type="application/json" id="sw11Data"><!-- SWOOSH_BLOCK_007 --></script><script><!-- SWOOSH_BLOCK_008 --></script><script type="application/json" id="sw13Data"><!-- SWOOSH_BLOCK_009 --></script><script><!-- SWOOSH_BLOCK_010 --></script><script type="application/json" id="sw14Data"><!-- SWOOSH_BLOCK_011 --></script><script><!-- SWOOSH_BLOCK_012 --></script><script type="application/json" id="sw15Data"><!-- SWOOSH_BLOCK_013 --></script><script><!-- SWOOSH_BLOCK_014 --></script><script type="application/json" id="sw16Data"><!-- SWOOSH_BLOCK_015 --></script><script><!-- SWOOSH_BLOCK_016 --></script><script type="application/json" id="sw17Data"><!-- SWOOSH_BLOCK_017 --></script><script><!-- SWOOSH_BLOCK_018 --></script><script type="application/json" id="sw19Data"><!-- SWOOSH_BLOCK_019 --></script><script><!-- SWOOSH_BLOCK_020 --></script><script type="application/json" id="sw20Data"><!-- SWOOSH_BLOCK_021 --></script><script><!-- SWOOSH_BLOCK_022 --></script><script type="application/json" id="sw21Data"><!-- SWOOSH_BLOCK_023 --></script><script><!-- SWOOSH_BLOCK_024 --></script><script type="application/json" id="sw22Data"><!-- SWOOSH_BLOCK_025 --></script><script><!-- SWOOSH_BLOCK_026 --></script></body></html>

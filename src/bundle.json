@@ -1,0 +1,110 @@
+{
+  "entry": "dist/SWOOSH-failed-return.html",
+  "blocks": [
+    {
+      "file": "src/blocks/01-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_001 -->"
+    },
+    {
+      "file": "src/blocks/02-pvData.json",
+      "marker": "<!-- SWOOSH_BLOCK_002 -->"
+    },
+    {
+      "file": "src/blocks/03-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_003 -->"
+    },
+    {
+      "file": "src/blocks/04-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_004 -->"
+    },
+    {
+      "file": "src/blocks/05-real10Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_005 -->"
+    },
+    {
+      "file": "src/blocks/06-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_006 -->"
+    },
+    {
+      "file": "src/blocks/07-sw11Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_007 -->"
+    },
+    {
+      "file": "src/blocks/08-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_008 -->"
+    },
+    {
+      "file": "src/blocks/09-sw13Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_009 -->"
+    },
+    {
+      "file": "src/blocks/10-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_010 -->"
+    },
+    {
+      "file": "src/blocks/11-sw14Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_011 -->"
+    },
+    {
+      "file": "src/blocks/12-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_012 -->"
+    },
+    {
+      "file": "src/blocks/13-sw15Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_013 -->"
+    },
+    {
+      "file": "src/blocks/14-runtime.js",
+      "marker": "<!-- SWOOSH_BLOCK_014 -->"
+    },
+    {
+      "file": "src/blocks/15-sw16Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_015 -->"
+    },
+    {
+      "file": "src/blocks/16-score-audit.js",
+      "marker": "<!-- SWOOSH_BLOCK_016 -->"
+    },
+    {
+      "file": "src/blocks/17-sw17Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_017 -->"
+    },
+    {
+      "file": "src/blocks/18-handoff-diagnostics.js",
+      "marker": "<!-- SWOOSH_BLOCK_018 -->"
+    },
+    {
+      "file": "src/blocks/19-sw19Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_019 -->"
+    },
+    {
+      "file": "src/blocks/20-one-camera-net.js",
+      "marker": "<!-- SWOOSH_BLOCK_020 -->"
+    },
+    {
+      "file": "src/blocks/21-sw20Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_021 -->"
+    },
+    {
+      "file": "src/blocks/22-cross-camera-bridge.js",
+      "marker": "<!-- SWOOSH_BLOCK_022 -->"
+    },
+    {
+      "file": "src/blocks/23-sw21Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_023 -->"
+    },
+    {
+      "file": "src/blocks/24-net-without-drop.js",
+      "marker": "<!-- SWOOSH_BLOCK_024 -->"
+    },
+    {
+      "file": "src/blocks/25-sw22Data.json",
+      "marker": "<!-- SWOOSH_BLOCK_025 -->"
+    },
+    {
+      "file": "src/blocks/26-failed-return.js",
+      "marker": "<!-- SWOOSH_BLOCK_026 -->"
+    }
+  ],
+  "original_sha256": "ec4406de44df016cd1e0dd3cfbd276eddd42487ee2150e0b2cb0f89184a56a80"
+}

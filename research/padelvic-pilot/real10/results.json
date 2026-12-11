@@ -1,0 +1,1339 @@
+[
+  {
+    "id": 1,
+    "startframe": 60,
+    "endframe": 702,
+    "positionFrameCount": 339,
+    "rate": 50,
+    "nativePoints": 68,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 643,
+      "twoViewFrames": 68,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {
+      "face": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 643,
+        "twoViewFrames": 35,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      },
+      "mesh": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 643,
+        "twoViewFrames": 35,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "startframe": 1150,
+    "endframe": 1851,
+    "positionFrameCount": 692,
+    "rate": 50,
+    "nativePoints": 96,
+    "native": {
+      "decision": {
+        "kind": "net",
+        "winnerSide": 1,
+        "t": 36.87910364959484,
+        "readyAt": 37,
+        "reason": "В двух исходных ракурсах: мяч подошёл к сетке и резко опустился на стороне ударившего",
+        "method": "Panasonic + GoPro, без камерной модели под лентой"
+      },
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [
+        {
+          "type": "net",
+          "side": -1,
+          "t": 36.87910364959484,
+          "confirmedAt": 37
+        }
+      ],
+      "hints": [
+        {
+          "t": 36.87910364959484,
+          "at": 37,
+          "label": "Падение на своей стороне после сетки",
+          "side": -1
+        }
+      ],
+      "frames": 702,
+      "twoViewFrames": 96,
+      "abstention": null
+    },
+    "virtual": {
+      "face": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 702,
+        "twoViewFrames": 86,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      },
+      "mesh": {
+        "decision": {
+          "winnerSide": 1,
+          "t": 36.8877420435624,
+          "readyAt": 37,
+          "reason": "Мяч дошёл до сетки и упал на стороне ударившего",
+          "method": "Стерео на подлёте, одна камера на падении",
+          "camera": "Л1",
+          "monoFrames": 3,
+          "approachFrames": 4,
+          "kind": "net",
+          "approachZ": 0.7439095687838985
+        },
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [
+          {
+            "type": "net",
+            "side": -1,
+            "t": 36.8877420435624,
+            "confirmedAt": 37
+          }
+        ],
+        "hints": [
+          {
+            "t": 36.8877420435624,
+            "at": 37,
+            "label": "Падение на своей стороне после сетки",
+            "side": -1
+          }
+        ],
+        "frames": 702,
+        "twoViewFrames": 84,
+        "abstention": null
+      }
+    }
+  },
+  {
+    "id": 3,
+    "startframe": 2361,
+    "endframe": 2920,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 17,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 280,
+      "twoViewFrames": 17,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 4,
+    "startframe": 3201,
+    "endframe": 3232,
+    "positionFrameCount": 20,
+    "rate": 25,
+    "nativePoints": 1,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 16,
+      "twoViewFrames": 1,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {
+      "face": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 16,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 16,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "startframe": 3346,
+    "endframe": 3630,
+    "positionFrameCount": 279,
+    "rate": 25,
+    "nativePoints": 17,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 143,
+      "twoViewFrames": 17,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {
+      "face": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 143,
+        "twoViewFrames": 7,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 143,
+        "twoViewFrames": 7,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "startframe": 3976,
+    "endframe": 4576,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 42,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 301,
+      "twoViewFrames": 42,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 7,
+    "startframe": 5204,
+    "endframe": 5232,
+    "positionFrameCount": 21,
+    "rate": 25,
+    "nativePoints": 0,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 15,
+      "twoViewFrames": 0,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {
+      "face": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 15,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 15,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "startframe": 5626,
+    "endframe": 5797,
+    "positionFrameCount": 145,
+    "rate": 25,
+    "nativePoints": 5,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 86,
+      "twoViewFrames": 5,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {
+      "face": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 86,
+        "twoViewFrames": 1,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "decision": null,
+        "serveLog": [],
+        "blockedPhase": false,
+        "blockedGlass": false,
+        "netPhaseUnconfirmed": false,
+        "events": [],
+        "hints": [],
+        "frames": 86,
+        "twoViewFrames": 1,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "startframe": 6312,
+    "endframe": 6732,
+    "positionFrameCount": 1,
+    "rate": 25,
+    "nativePoints": 29,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 211,
+      "twoViewFrames": 29,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 10,
+    "startframe": 7312,
+    "endframe": 7863,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 10,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 276,
+      "twoViewFrames": 10,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 11,
+    "startframe": 8287,
+    "endframe": 8607,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 3,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 160,
+      "twoViewFrames": 3,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 12,
+    "startframe": 8893,
+    "endframe": 9808,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 40,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 458,
+      "twoViewFrames": 40,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 13,
+    "startframe": 10653,
+    "endframe": 11188,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 19,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 268,
+      "twoViewFrames": 19,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 14,
+    "startframe": 11460,
+    "endframe": 11893,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 6,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 217,
+      "twoViewFrames": 6,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 15,
+    "startframe": 12325,
+    "endframe": 12500,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 1,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 88,
+      "twoViewFrames": 1,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 16,
+    "startframe": 13727,
+    "endframe": 14280,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 33,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 277,
+      "twoViewFrames": 33,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 17,
+    "startframe": 14747,
+    "endframe": 15250,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 5,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 252,
+      "twoViewFrames": 5,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 18,
+    "startframe": 16115,
+    "endframe": 16668,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 24,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 277,
+      "twoViewFrames": 24,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 19,
+    "startframe": 16990,
+    "endframe": 17182,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 10,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 97,
+      "twoViewFrames": 10,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 20,
+    "startframe": 17398,
+    "endframe": 17838,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 31,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 221,
+      "twoViewFrames": 31,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 21,
+    "startframe": 18357,
+    "endframe": 18401,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 0,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 22,
+      "twoViewFrames": 0,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 22,
+    "startframe": 18662,
+    "endframe": 19690,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 69,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 515,
+      "twoViewFrames": 69,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 23,
+    "startframe": 20223,
+    "endframe": 20360,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 0,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 69,
+      "twoViewFrames": 0,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 24,
+    "startframe": 20915,
+    "endframe": 22210,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 22,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 648,
+      "twoViewFrames": 22,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 25,
+    "startframe": 23327,
+    "endframe": 23419,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 2,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 46,
+      "twoViewFrames": 2,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 26,
+    "startframe": 23763,
+    "endframe": 23970,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 7,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 104,
+      "twoViewFrames": 7,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 27,
+    "startframe": 24350,
+    "endframe": 24415,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 0,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 33,
+      "twoViewFrames": 0,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 28,
+    "startframe": 24656,
+    "endframe": 25660,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 65,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 503,
+      "twoViewFrames": 65,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 29,
+    "startframe": 26120,
+    "endframe": 26234,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 2,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 58,
+      "twoViewFrames": 2,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 30,
+    "startframe": 26483,
+    "endframe": 26590,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 1,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 54,
+      "twoViewFrames": 1,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 31,
+    "startframe": 26820,
+    "endframe": 28907,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 71,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [
+        {
+          "type": "floor",
+          "side": -1,
+          "t": 552.24,
+          "confirmedAt": 552.32
+        }
+      ],
+      "hints": [],
+      "frames": 1044,
+      "twoViewFrames": 71,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 32,
+    "startframe": 29575,
+    "endframe": 29845,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 1,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 135,
+      "twoViewFrames": 1,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 33,
+    "startframe": 30368,
+    "endframe": 30914,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 19,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 274,
+      "twoViewFrames": 19,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 34,
+    "startframe": 32035,
+    "endframe": 32262,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 1,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 114,
+      "twoViewFrames": 1,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 35,
+    "startframe": 32650,
+    "endframe": 32812,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 8,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 82,
+      "twoViewFrames": 8,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 36,
+    "startframe": 33082,
+    "endframe": 33900,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 33,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 410,
+      "twoViewFrames": 33,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 37,
+    "startframe": 34515,
+    "endframe": 34657,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 12,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 71,
+      "twoViewFrames": 12,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 38,
+    "startframe": 35712,
+    "endframe": 35773,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 0,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 31,
+      "twoViewFrames": 0,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 39,
+    "startframe": 35881,
+    "endframe": 36615,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 13,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 367,
+      "twoViewFrames": 13,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 40,
+    "startframe": 37097,
+    "endframe": 37615,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 11,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 259,
+      "twoViewFrames": 11,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 41,
+    "startframe": 38171,
+    "endframe": 38612,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 14,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 221,
+      "twoViewFrames": 14,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 42,
+    "startframe": 38990,
+    "endframe": 39557,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 37,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 284,
+      "twoViewFrames": 37,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 43,
+    "startframe": 40630,
+    "endframe": 41230,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 22,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 301,
+      "twoViewFrames": 22,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 44,
+    "startframe": 41674,
+    "endframe": 42132,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 8,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 230,
+      "twoViewFrames": 8,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 45,
+    "startframe": 42481,
+    "endframe": 42702,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 6,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 111,
+      "twoViewFrames": 6,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 46,
+    "startframe": 43730,
+    "endframe": 43832,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 2,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 52,
+      "twoViewFrames": 2,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 47,
+    "startframe": 44209,
+    "endframe": 44271,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 0,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 31,
+      "twoViewFrames": 0,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 48,
+    "startframe": 44638,
+    "endframe": 45583,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 30,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 473,
+      "twoViewFrames": 30,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 49,
+    "startframe": 46461,
+    "endframe": 46495,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 0,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 17,
+      "twoViewFrames": 0,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 50,
+    "startframe": 46862,
+    "endframe": 47951,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 41,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 545,
+      "twoViewFrames": 41,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 51,
+    "startframe": 48894,
+    "endframe": 49182,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 16,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 145,
+      "twoViewFrames": 16,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 52,
+    "startframe": 49621,
+    "endframe": 51050,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 55,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 715,
+      "twoViewFrames": 55,
+      "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 53,
+    "startframe": 51509,
+    "endframe": 51699,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 5,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 95,
+      "twoViewFrames": 5,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  },
+  {
+    "id": 54,
+    "startframe": 52438,
+    "endframe": 52611,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "nativePoints": 7,
+    "native": {
+      "decision": null,
+      "serveLog": [],
+      "blockedPhase": false,
+      "blockedGlass": false,
+      "netPhaseUnconfirmed": false,
+      "events": [],
+      "hints": [],
+      "frames": 87,
+      "twoViewFrames": 7,
+      "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+    },
+    "virtual": {}
+  }
+]

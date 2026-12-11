@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "startframe": 60,
+    "endframe": 702,
+    "scenarios": {
+      "face": {
+        "candidates": 68,
+        "withPlayers": 43,
+        "any": 42,
+        "pairs": 40,
+        "lastCandidate": 672,
+        "lastPair": 385,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 643,
+        "twoViewFrames": 40,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      },
+      "mesh": {
+        "candidates": 68,
+        "withPlayers": 43,
+        "any": 42,
+        "pairs": 38,
+        "lastCandidate": 672,
+        "lastPair": 385,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 643,
+        "twoViewFrames": 38,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "startframe": 1150,
+    "endframe": 1851,
+    "scenarios": {
+      "face": {
+        "candidates": 84,
+        "withPlayers": 84,
+        "any": 80,
+        "pairs": 70,
+        "lastCandidate": 1844,
+        "lastPair": 1840,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 702,
+        "twoViewFrames": 70,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      },
+      "mesh": {
+        "candidates": 84,
+        "withPlayers": 84,
+        "any": 79,
+        "pairs": 65,
+        "lastCandidate": 1844,
+        "lastPair": 1840,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 702,
+        "twoViewFrames": 65,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  }
+]

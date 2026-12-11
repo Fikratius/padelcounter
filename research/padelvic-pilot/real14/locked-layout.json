@@ -1,0 +1,247 @@
+{
+  "picked": {
+    "yaw": 8,
+    "any": 610,
+    "both": 535,
+    "net": {
+      "n": 39,
+      "any": 10,
+      "both": 1
+    },
+    "far": {
+      "n": 1144,
+      "any": 1142,
+      "both": 1072
+    },
+    "awards": [
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "base": {
+    "yaw": 25,
+    "any": 619,
+    "both": 457,
+    "net": {
+      "n": 39,
+      "any": 29,
+      "both": 0
+    },
+    "far": {
+      "n": 1144,
+      "any": 1135,
+      "both": 1021
+    },
+    "awards": [
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "rules": [
+    {
+      "yaw": 0,
+      "any": 601,
+      "both": 546,
+      "net": {
+        "n": 39,
+        "any": 3,
+        "both": 2
+      },
+      "far": {
+        "n": 1144,
+        "any": 1142,
+        "both": 1072
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 8,
+      "any": 610,
+      "both": 535,
+      "net": {
+        "n": 39,
+        "any": 10,
+        "both": 1
+      },
+      "far": {
+        "n": 1144,
+        "any": 1142,
+        "both": 1072
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 12,
+      "any": 616,
+      "both": 530,
+      "net": {
+        "n": 39,
+        "any": 13,
+        "both": 1
+      },
+      "far": {
+        "n": 1144,
+        "any": 1142,
+        "both": 1072
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 16,
+      "any": 619,
+      "both": 515,
+      "net": {
+        "n": 39,
+        "any": 17,
+        "both": 0
+      },
+      "far": {
+        "n": 1144,
+        "any": 1142,
+        "both": 1066
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 20,
+      "any": 618,
+      "both": 496,
+      "net": {
+        "n": 39,
+        "any": 24,
+        "both": 0
+      },
+      "far": {
+        "n": 1144,
+        "any": 1135,
+        "both": 1057
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 25,
+      "any": 619,
+      "both": 457,
+      "net": {
+        "n": 39,
+        "any": 29,
+        "both": 0
+      },
+      "far": {
+        "n": 1144,
+        "any": 1135,
+        "both": 1021
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 30,
+      "any": 622,
+      "both": 413,
+      "net": {
+        "n": 39,
+        "any": 34,
+        "both": 0
+      },
+      "far": {
+        "n": 1144,
+        "any": 1135,
+        "both": 967
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 34,
+      "any": 621,
+      "both": 382,
+      "net": {
+        "n": 39,
+        "any": 39,
+        "both": 0
+      },
+      "far": {
+        "n": 1144,
+        "any": 1135,
+        "both": 938
+      },
+      "awards": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "yaw": 40,
+      "any": 618,
+      "both": 353,
+      "net": {
+        "n": 39,
+        "any": 39,
+        "both": 0
+      },
+      "far": {
+        "n": 1144,
+        "any": 1135,
+        "both": 902
+      },
+      "awards": []
+    },
+    {
+      "yaw": 45,
+      "any": 616,
+      "both": 261,
+      "net": {
+        "n": 39,
+        "any": 39,
+        "both": 0
+      },
+      "far": {
+        "n": 1144,
+        "any": 1135,
+        "both": 774
+      },
+      "awards": []
+    }
+  ],
+  "criterion": "Max paired visibility on development only, retain ≥98.5% single-or-better overall and far geometric coverage; no outcome used for tuning."
+}

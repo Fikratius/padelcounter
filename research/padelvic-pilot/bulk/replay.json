@@ -1,0 +1,490 @@
+[
+  {
+    "id": 3,
+    "startframe": 2361,
+    "endframe": 2920,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 17,
+        "withPlayers": 0,
+        "any": 10,
+        "pairs": 10,
+        "lastCandidate": 2920,
+        "lastPair": 2920,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 280,
+        "twoViewFrames": 10,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "startframe": 3201,
+    "endframe": 3232,
+    "positionFrameCount": 20,
+    "rate": 25,
+    "diagnostic": false,
+    "scenarios": {
+      "face": {
+        "candidates": 1,
+        "withPlayers": 1,
+        "any": 0,
+        "pairs": 0,
+        "lastCandidate": 3228,
+        "lastPair": -1,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 16,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "candidates": 1,
+        "withPlayers": 1,
+        "any": 0,
+        "pairs": 0,
+        "lastCandidate": 3228,
+        "lastPair": -1,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 16,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "startframe": 3346,
+    "endframe": 3630,
+    "positionFrameCount": 279,
+    "rate": 25,
+    "diagnostic": false,
+    "scenarios": {
+      "face": {
+        "candidates": 17,
+        "withPlayers": 17,
+        "any": 13,
+        "pairs": 7,
+        "lastCandidate": 3624,
+        "lastPair": 3622,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 143,
+        "twoViewFrames": 7,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "candidates": 17,
+        "withPlayers": 17,
+        "any": 11,
+        "pairs": 7,
+        "lastCandidate": 3624,
+        "lastPair": 3622,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 143,
+        "twoViewFrames": 7,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "startframe": 3976,
+    "endframe": 4576,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 42,
+        "withPlayers": 0,
+        "any": 30,
+        "pairs": 26,
+        "lastCandidate": 4532,
+        "lastPair": 4532,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 301,
+        "twoViewFrames": 26,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "startframe": 5204,
+    "endframe": 5232,
+    "positionFrameCount": 21,
+    "rate": 25,
+    "diagnostic": false,
+    "scenarios": {
+      "face": {
+        "candidates": 0,
+        "withPlayers": 0,
+        "any": 0,
+        "pairs": 0,
+        "lastCandidate": -1,
+        "lastPair": -1,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 15,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "candidates": 0,
+        "withPlayers": 0,
+        "any": 0,
+        "pairs": 0,
+        "lastCandidate": -1,
+        "lastPair": -1,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 15,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "startframe": 5626,
+    "endframe": 5797,
+    "positionFrameCount": 145,
+    "rate": 25,
+    "diagnostic": false,
+    "scenarios": {
+      "face": {
+        "candidates": 5,
+        "withPlayers": 5,
+        "any": 1,
+        "pairs": 1,
+        "lastCandidate": 5694,
+        "lastPair": 5678,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 86,
+        "twoViewFrames": 1,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      },
+      "mesh": {
+        "candidates": 5,
+        "withPlayers": 5,
+        "any": 1,
+        "pairs": 1,
+        "lastCandidate": 5694,
+        "lastPair": 5678,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 86,
+        "twoViewFrames": 1,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "startframe": 6312,
+    "endframe": 6732,
+    "positionFrameCount": 1,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 29,
+        "withPlayers": 0,
+        "any": 27,
+        "pairs": 23,
+        "lastCandidate": 6732,
+        "lastPair": 6732,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 211,
+        "twoViewFrames": 23,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "startframe": 7312,
+    "endframe": 7863,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 10,
+        "withPlayers": 0,
+        "any": 7,
+        "pairs": 6,
+        "lastCandidate": 7738,
+        "lastPair": 7738,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 276,
+        "twoViewFrames": 6,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "startframe": 8287,
+    "endframe": 8607,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 3,
+        "withPlayers": 0,
+        "any": 3,
+        "pairs": 2,
+        "lastCandidate": 8486,
+        "lastPair": 8486,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 160,
+        "twoViewFrames": 2,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "startframe": 8893,
+    "endframe": 9808,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 40,
+        "withPlayers": 0,
+        "any": 36,
+        "pairs": 27,
+        "lastCandidate": 9808,
+        "lastPair": 9770,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 458,
+        "twoViewFrames": 27,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "startframe": 10653,
+    "endframe": 11188,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 19,
+        "withPlayers": 0,
+        "any": 18,
+        "pairs": 16,
+        "lastCandidate": 11158,
+        "lastPair": 11158,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 268,
+        "twoViewFrames": 16,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "startframe": 11460,
+    "endframe": 11893,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 6,
+        "withPlayers": 0,
+        "any": 5,
+        "pairs": 4,
+        "lastCandidate": 11848,
+        "lastPair": 11516,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 217,
+        "twoViewFrames": 4,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "startframe": 12325,
+    "endframe": 12500,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 1,
+        "withPlayers": 0,
+        "any": 1,
+        "pairs": 0,
+        "lastCandidate": 12386,
+        "lastPair": -1,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 88,
+        "twoViewFrames": 0,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "startframe": 13727,
+    "endframe": 14280,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 33,
+        "withPlayers": 0,
+        "any": 21,
+        "pairs": 9,
+        "lastCandidate": 14248,
+        "lastPair": 14248,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 277,
+        "twoViewFrames": 9,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "startframe": 14747,
+    "endframe": 15250,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 5,
+        "withPlayers": 0,
+        "any": 4,
+        "pairs": 3,
+        "lastCandidate": 15022,
+        "lastPair": 14924,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 252,
+        "twoViewFrames": 3,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "startframe": 16115,
+    "endframe": 16668,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 24,
+        "withPlayers": 0,
+        "any": 24,
+        "pairs": 19,
+        "lastCandidate": 16646,
+        "lastPair": 16646,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 277,
+        "twoViewFrames": 19,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "startframe": 16990,
+    "endframe": 17182,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 10,
+        "withPlayers": 0,
+        "any": 9,
+        "pairs": 2,
+        "lastCandidate": 17156,
+        "lastPair": 17156,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 97,
+        "twoViewFrames": 2,
+        "abstention": "Недостаточно кадров с двумя согласованными ракурсами"
+      }
+    }
+  },
+  {
+    "id": 20,
+    "startframe": 17398,
+    "endframe": 17838,
+    "positionFrameCount": 0,
+    "rate": 25,
+    "diagnostic": true,
+    "scenarios": {
+      "noPlayer": {
+        "candidates": 31,
+        "withPlayers": 0,
+        "any": 22,
+        "pairs": 15,
+        "lastCandidate": 17834,
+        "lastPair": 17814,
+        "decision": null,
+        "events": [],
+        "hints": [],
+        "frames": 221,
+        "twoViewFrames": 15,
+        "abstention": "Нет непрерывной траектории и подтверждения решающего контакта"
+      }
+    }
+  }
+]

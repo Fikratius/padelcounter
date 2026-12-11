@@ -1,0 +1,35 @@
+const fs=require('fs'),vm=require('vm');
+const p='SWOOSH-PadelVic-real-match.html';
+const scripts = [...fs.readFileSync(p,'utf8').matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
+const nodes = new Map(), noop=()=>{};
+const leaf = (name)=>({events:{},children:[],appendChild(v){this.children.push(v)},id:name,value:'',checked:false,style:{},dataset:{},pause:noop,load:noop,addEventListener(k,v){this.events[k]=v},getContext:()=>new Proxy({}, {get:()=>noop}),querySelectorAll:()=>[],classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:800,height:480})});
+const doc={createElement:leaf,getElementById(name){if(!nodes.has(name)){const x=leaf(name);x.textContent=scripts.find(a=>a[1].includes('id="'+name+'"'))?.[2]||'';nodes.set(name,x);}return nodes.get(name)},querySelectorAll:()=>[],addEventListener:noop};
+const ctx=vm.createContext({document:doc,window:{},console,Math,performance,atob,Uint8Array,TextDecoder,requestAnimationFrame:()=>1,cancelAnimationFrame:noop,Intl,structuredClone,setTimeout,clearTimeout,DataView});
+for(const s of scripts)if(!s[1].includes('id='))vm.runInContext(s[2].replace(/setup\(true\);const tests=selfTests\(\);el\("tests"\)\.textContent=.*?;\nwindow.SWOOSH=/s,'window.SWOOSH='),ctx);
+
+const assert=require("node:assert/strict"); const n=x=>doc.getElementById(x);
+assert.equal(n('pvSelect').children.length,20);
+assert.match(n('pvStamp').textContent,/36.82/);
+assert.match(n('pvCounter').textContent,/пока не начислено/);
+n('pvRun').events.click(); assert.match(n('pvCounter').textContent,/\+1 дальней паре/); assert.match(n('pvVerdict').textContent,/решение в 37.00/); assert.match(n('pvDetail').textContent,/без очка с линзами на сторонах/);
+n('pvMount').value='face';n('pvMount').events.change();assert.match(n('pvCounter').textContent,/не присуждено/);
+n('pvMount').value='mesh';n('pvMount').events.change();assert.match(n('pvCounter').textContent,/\+1 дальней паре/);
+n('pvNet').events.click();assert.match(n('pvCounter').textContent,/пока не начислено/);
+n('pvLob').events.click();assert.match(n('pvStamp').textContent,/29.02/);
+n('pvSelect').value='19';n('pvSelect').events.change();n('pvRun').events.click();assert.match(n('pvDetail').textContent,/Диагностика, не зачёт/);
+const old=ctx.window.SWOOSH.selfTests();assert.equal(old.filter(t=>t.ok).length,16);
+console.log('V8 UI: live scoring, switch mounts, before event, replay and old tests 16/16');
+const rowText=()=>n('v9Rows').children.slice(-2).flatMap(tr=>tr.children.map(td=>td.textContent)).join(' ');
+assert.match(rowText(),/Без начисления/);
+function choose(id){n('v9Case').value=id;n('v9Run').events.click();return rowText();}
+assert.match(choose('fault'),/вторая подача · счёт не меняется/);
+assert.match(choose('let'),/повтор той же попытки · счёт не меняется/);
+assert.match(choose('double'),/Очко стороне \+X/);
+assert.match(choose('secondLet'),/Попытка 2: повтор той же попытки.*Попытка 2: двойная ошибка/);
+assert.match(choose('directGlass'),/Прямо в заднее стекло|прямо в заднее стекло/);
+console.log("v9 UI regressions passed, including live PadelVic and both mounts");
+assert.match(n('r10Headline').textContent,/\+1 дальней паре/); assert.match(n('r10Detail').textContent,/96/);
+n('r10Verify').events.click();assert.match(n('r10Headline').textContent,/\+1 дальней паре/);
+n('r10Point').value='17';n('r10Point').events.change();n('r10Verify').events.click();assert.match(n('r10Headline').textContent,/Без решения/);
+n('r10Seek').events.click();assert.match(n('r10VideoMsg').textContent,/Таймкод концовки/);
+console.log('Native audit UI makes no substitute match score and recomputes from real-track pixels: OK');

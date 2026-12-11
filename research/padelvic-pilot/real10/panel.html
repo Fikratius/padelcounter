@@ -1,0 +1,18 @@
+<section id="real10" class="panel">
+  <div class="sectionHead"><h2>Реальный матч PadelVic: Panasonic + GoPro</h2><span class="pill" id="r10Badge"></span></div>
+  <p>Одна и та же любительская игра. Panasonic 50 кадр/с, GoPro ≈60. В таблице — только отрезки реального видео, без сгенерированных ударов и результатов.</p>
+  <div class="controls"><label>Игровой отрезок <select id="r10Point"></select></label> <button type="button" id="r10Verify">Пересчитать по реальным ракурсам</button> <button type="button" id="r10Seek">К концовке на видео</button> <button type="button" id="r10Export">Скачать протокол</button></div>
+  <p class="note" id="r10ManualSummary"></p><h3 id="r10Headline" role="status"></h3><div id="r10Detail" class="note"></div>
+  <p><a href="https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=0&amp;rlkey=vhj3rp9xbmxhemmx24bkfnu55" target="_blank" rel="noopener">Оригинал Panasonic</a> · <a href="https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=0&amp;rlkey=k3agl6p3ntigncx0dbu0jwu2e" target="_blank" rel="noopener">Оригинал GoPro</a> · <a href="https://github.com/UPC-ViRVIG/PadelVic" target="_blank" rel="noopener">Данные авторов</a></p>
+  <details>
+    <summary>Открыть исходные MP4 рядом</summary>
+    <p>Выбери один или оба скачанных оригинала. Браузер читает файлы с этого компьютера. Кнопка «К концовке» перематывает оба видео приблизительно к одному моменту. Новые видео этот HTML не анализирует.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem">
+      <div><label>Panasonic <input type="file" id="r10FileA" accept="video/mp4,video/*"></label><video id="r10VideoA" controls playsinline preload="metadata" style="width:100%"></video></div>
+      <div><label>GoPro <input type="file" id="r10FileB" accept="video/mp4,video/*"></label><video id="r10VideoB" controls playsinline preload="metadata" style="width:100%"></video></div>
+    </div>
+    <p class="note" id="r10VideoMsg"></p>
+  </details>
+  <div class="tableWrap"><table aria-label="Результаты по реальной записи"><thead><tr><th>Отрезок · Panasonic</th><th>По оригинальным двум ракурсам</th><th>Модель камер под лентой</th><th>Ручная сверка</th></tr></thead><tbody id="r10Rows"></tbody></table></div>
+  <details><summary>Чем исходные камеры отличаются от стенда</summary><p>В первом столбце вердиктов реальные пиксельные кандидаты из Panasonic и GoPro дают траекторию напрямую. Во втором та же траектория проецируется в четыре виртуальные камеры центрального SWOOSH. Это разные проверки, не съёмка серийным устройством.</p><p>Для чтения видео оригинальные файлы не вложены. Встроены координаты кандидатов и результаты диагностического теста. Часть отрезков может быть ошибкой или повтором подачи; отсутствующие победители и итоговый счёт матча не додумываются. Время решения — время кадра на записи, не задержка счётчика в реальной игре. На проверенной сетке вывод пропадал при сдвиге исходных видео на ±20 мс.</p></details>
+</section>

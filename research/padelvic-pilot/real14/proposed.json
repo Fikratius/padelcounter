@@ -1,0 +1,106 @@
+[
+  {
+    "id": 101,
+    "start": 1057.0,
+    "end": 1063.0,
+    "marker": 1062.0,
+    "split": "development",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 102,
+    "start": 1089.25,
+    "end": 1095.25,
+    "marker": 1094.25,
+    "split": "development",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 103,
+    "start": 1109.75,
+    "end": 1115.75,
+    "marker": 1114.75,
+    "split": "development",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 104,
+    "start": 1134.25,
+    "end": 1140.25,
+    "marker": 1139.25,
+    "split": "development",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 105,
+    "start": 1157.25,
+    "end": 1163.25,
+    "marker": 1162.25,
+    "split": "development",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 106,
+    "start": 1168.0,
+    "end": 1174.0,
+    "marker": 1173.0,
+    "split": "development",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 107,
+    "start": 1225.0,
+    "end": 1231.0,
+    "marker": 1230.0,
+    "split": "holdout",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 108,
+    "start": 1240.5,
+    "end": 1246.5,
+    "marker": 1245.5,
+    "split": "holdout",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 109,
+    "start": 1266.5,
+    "end": 1272.5,
+    "marker": 1271.5,
+    "split": "holdout",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 110,
+    "start": 1281.25,
+    "end": 1287.25,
+    "marker": 1286.25,
+    "split": "holdout",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 111,
+    "start": 1312.25,
+    "end": 1318.25,
+    "marker": 1317.25,
+    "split": "holdout",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 112,
+    "start": 1327.0,
+    "end": 1333.0,
+    "marker": 1332.0,
+    "split": "holdout",
+    "selection": "player_motion_drop"
+  },
+  {
+    "id": 113,
+    "start": 1338.0,
+    "end": 1344.0,
+    "marker": 1343.0,
+    "split": "holdout",
+    "selection": "player_motion_drop"
+  }
+]

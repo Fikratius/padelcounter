@@ -1,0 +1,159 @@
+[
+  {
+    "id": "validServeUntouched",
+    "m": "mesh",
+    "expected": -1,
+    "decision": null,
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 1.4083333333333334,
+        "confirmedAt": 1.4583333333333333
+      }
+    ]
+  },
+  {
+    "id": "validServeUntouched",
+    "m": "face",
+    "expected": -1,
+    "decision": {
+      "winnerSide": -1,
+      "reason": "Два подтверждённых отскока на одной половине без наблюдаемого ответного удара",
+      "t": 1.4083333333333334,
+      "readyAt": 1.4583333333333333
+    },
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 0.9,
+        "confirmedAt": 0.95
+      },
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 1.4083333333333334,
+        "confirmedAt": 1.4583333333333333
+      }
+    ]
+  },
+  {
+    "id": "wrongDiagonalFirstServe",
+    "m": "mesh",
+    "expected": null,
+    "decision": null,
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 1.4083333333333334,
+        "confirmedAt": 1.4583333333333333
+      }
+    ]
+  },
+  {
+    "id": "wrongDiagonalFirstServe",
+    "m": "face",
+    "expected": null,
+    "decision": {
+      "winnerSide": -1,
+      "reason": "Два подтверждённых отскока на одной половине без наблюдаемого ответного удара",
+      "t": 1.4083333333333334,
+      "readyAt": 1.4583333333333333
+    },
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 0.9,
+        "confirmedAt": 0.95
+      },
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 1.4083333333333334,
+        "confirmedAt": 1.4583333333333333
+      }
+    ]
+  },
+  {
+    "id": "netLetWithValidLanding",
+    "m": "mesh",
+    "expected": null,
+    "decision": null,
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 1.4083333333333334,
+        "confirmedAt": 1.4583333333333333
+      }
+    ]
+  },
+  {
+    "id": "netLetWithValidLanding",
+    "m": "face",
+    "expected": null,
+    "decision": {
+      "winnerSide": -1,
+      "reason": "Два подтверждённых отскока на одной половине без наблюдаемого ответного удара",
+      "t": 1.4083333333333334,
+      "readyAt": 1.4583333333333333
+    },
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 0.9,
+        "confirmedAt": 0.95
+      },
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 1.4083333333333334,
+        "confirmedAt": 1.4583333333333333
+      }
+    ]
+  },
+  {
+    "id": "netCordInOpenPlayLegal",
+    "m": "mesh",
+    "expected": null,
+    "decision": null,
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 0.5,
+        "confirmedAt": 0.575
+      },
+      {
+        "type": "floor",
+        "side": -1,
+        "t": 1.525,
+        "confirmedAt": 1.575
+      }
+    ]
+  },
+  {
+    "id": "netCordInOpenPlayLegal",
+    "m": "face",
+    "expected": null,
+    "decision": null,
+    "events": [
+      {
+        "type": "floor",
+        "side": 1,
+        "t": 0.49166666666666664,
+        "confirmedAt": 0.5416666666666666
+      },
+      {
+        "type": "floor",
+        "side": -1,
+        "t": 1.525,
+        "confirmedAt": 1.575
+      }
+    ]
+  }
+]
