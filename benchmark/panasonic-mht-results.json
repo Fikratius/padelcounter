@@ -1,0 +1,67 @@
+{
+  "method": "Native Node v22.16.0, local equivalent module, 100 repeats per clip; archived real13 stereo candidates, not raw images. Timings host runtime, no embedded target measurement.",
+  "parameters": {
+    "beam": 8,
+    "maxCandidates": 8,
+    "history": 12,
+    "maxGap": 0.1,
+    "maxSpeed": 45,
+    "maxAcceleration": 35,
+    "margin": 0.75,
+    "minSupport": 4,
+    "mergeDistance": 0.12
+  },
+  "rows": [
+    {
+      "id": 10,
+      "frames": 57,
+      "checks": 555,
+      "peak": 8,
+      "overflow": 0,
+      "near": 0,
+      "ms": 0.59568932,
+      "priorLocalNear": 1
+    },
+    {
+      "id": 12,
+      "frames": 43,
+      "checks": 267,
+      "peak": 8,
+      "overflow": 0,
+      "near": 0,
+      "ms": 0.3281614,
+      "priorLocalNear": 9
+    },
+    {
+      "id": 17,
+      "frames": 17,
+      "checks": 55,
+      "peak": 8,
+      "overflow": 0,
+      "near": 0,
+      "ms": 0.13550505,
+      "priorLocalNear": 0
+    },
+    {
+      "id": 20,
+      "frames": 42,
+      "checks": 1163,
+      "peak": 8,
+      "overflow": 0,
+      "near": 1,
+      "ms": 0.79744419,
+      "priorLocalNear": 6
+    }
+  ],
+  "nativeAssertions": 8,
+  "additionalConfirmedPoints": 0,
+  "limitations": [
+    "Causal MHT vs offline local filter are not identical evaluation protocols; fewer output candidates do not prove lower accuracy",
+    "No independent ball identity ground truth",
+    "Beam pruning may discard correct hypothesis",
+    "Constant-acceleration gating excludes genuine impacts; accumulated score favors older tracks",
+    "Input filtering/sorting and output accumulation are not bounded by the beam; full streaming API not implemented",
+    "No camera image processing included in runtime",
+    "Advisory research module not integrated into scoring; full branch tests not run"
+  ]
+}
