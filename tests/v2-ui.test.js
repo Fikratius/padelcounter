@@ -31,6 +31,12 @@ function uiChecks(n,assert){
  assert(n("v2Score").textContent.startsWith("15 : 15"),"second point");
  assert(n("v2Tempo").textContent.includes("5.00 с"),"between point pause");
  assert(n("v2Caution").textContent.includes("искусственно"),"control source marked");
- return 13;
+ n("v2Mode").value="real";n("v2Mode").events.change();
+ assert(n("v2Mht").textContent.includes("MHT v2"),"unified tracker displayed");
+ assert(n("v2Fip").textContent.includes("недостаточно"),"FIP abstains without witnesses");
+ n("v2MhtMode").value="adaptive";n("v2MhtMode").events.change();
+ assert(n("v2Mht").textContent.includes("adaptive"),"experimental mode switch");
+ assert(n("v2Score").textContent.includes("не установлен"),"adaptive does not award");
+ return 17;
 }
 const assert=(x,msg)=>{if(!x)throw Error(msg)};console.log('V2 UI: '+uiChecks(id=>doc.getElementById(id),assert)+' checks passed');
