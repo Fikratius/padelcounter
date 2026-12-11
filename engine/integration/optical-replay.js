@@ -49,9 +49,43 @@ function fuseOpticalGaps(rows,{maxSpan=.12,maxResidual=.06,maxSpeed=45,maxAnchor
  return out;
 }
 
-function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[]}){
+// Advisory net-loss candidate. Measured approach and measured descent are
+// required; predicted contact alone never awards a point.
+function detectNetLossCandidates(rows,fused=[],{rallyActiveAt=()=>false,maxGap=.12}={}){
+ const out=[],seen=new Set();
+ const measured=r=>r.observed===true&&r.evidenceMode==='stereo'&&Array.isArray(r.position)&&r.position.length===3&&r.position.every(Number.isFinite)&&r.sigma>0&&r.sigma<=.20;
+ const obs=rows.filter(measured);
+ for(let i=1;i<obs.length;i++){
+  const a=obs[i-1],b=obs[i],side=Math.sign(b.position[0]),dt=b.t-a.t;
+  if(!side||a.trackId==null||a.trackId!==b.trackId||Math.sign(a.position[0])!==side||!(dt>0&&dt<=maxGap+1e-9))continue;
+  const speed=side*(a.position[0]-b.position[0])/dt;
+  if(speed<3||speed>45||Math.abs(b.position[0])<.08||Math.abs(b.position[0])>.65)continue;
+  const hitDt=(Math.abs(b.position[0])-.0325)/speed;
+  if(hitDt<0||hitDt>.12)continue;
+  const hit=b.t+hitDt, y=b.position[1]+(b.position[1]-a.position[1])/dt*hitDt;
+  const z=b.position[2]+((b.position[2]-a.position[2])/dt-4.905*dt)*hitDt-4.905*hitDt*hitDt;
+  if(Math.abs(y)>4.8||z<.10||z>.88+.04*Math.abs(y)/5+.0325||!rallyActiveAt(a.t))continue;
+  const after=obs.filter(p=>p.t>hit&&p.t<=hit+.30);
+  const c=after.find(p=>p.trackId===b.trackId&&Math.sign(p.position[0])===side&&Math.abs(p.position[0])<=.85&&p.position[2]<z-.12);
+  if(!c)continue;
+  const d=after.find(p=>p.t>c.t&&p.t-c.t<=maxGap+1e-9&&p.trackId===c.trackId&&Math.sign(p.position[0])===side&&Math.abs(p.position[0])<=.85&&p.position[2]<c.position[2]-.03);
+  if(!d||seen.has(b.trackId))continue;
+  const readyAt=hit+.30;
+  if((rows.at(-1)?.t??-Infinity)<readyAt)continue;
+  const window=rows.filter(p=>p.t>=a.t&&p.t<=readyAt);
+  if(window.some(p=>p.status==='ambiguous'||p.evidenceMode==='unresolved-multi'||(p.observed&&(!measured(p)||Math.sign(p.position[0])!==side||p.trackId!==b.trackId))||p.rayEvidence?.some(ray=>ray.side===-side)))continue;
+  const support=fused.filter(p=>p.trackId===b.trackId&&p.t>=a.t&&p.t<=b.t&&p.readyAt<=readyAt);
+  seen.add(b.trackId);out.push({kind:'net_loss_candidate',t:hit,readyAt,side,winnerSide:-side,confirmed:false,detail:'Measured approach and same-side descent; contact inferred',evidence:{approach:[a.t,b.t],descent:[c.t,d.t],fused:support.map(p=>p.t)}});
+ }
+ return out;
+}
+
+function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[],rallyActiveAt=()=>false}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
+ const fused=fuseOpticalGaps(tracked);
+ const netCandidates=detectNetLossCandidates(tracked,fused,{rallyActiveAt});
+ annotations.push(...netCandidates);
  // Contextual attempts are advisory; never manufacture a confirmed serve.
  const detector=typeof detectServeAttempts==='function'?detectServeAttempts:
    (typeof module!=='undefined'&&module.exports&&typeof require==='function'?require('../vision/serve-detector.js').detectServeAttempts:null);
@@ -83,7 +117,7 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSampl
  for(const e of legacy.events??[])annotations.push({t:e.t,readyAt:e.confirmedAt,kind:e.type,side:e.side});
  if(legacy.decision)annotations.push({t:legacy.decision.t,readyAt:legacy.decision.readyAt,kind:"optical-terminal",side:legacy.decision.winnerSide,detail:legacy.decision.reason});
  annotations.sort((a,b)=>a.readyAt-b.readyAt);
- return {tracked,events,annotations,legacy,stereo,initial,contextual,fused:fuseOpticalGaps(tracked)};
+ return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates};
 }
 
 function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
@@ -114,4 +148,4 @@ function semanticControl(initial){
  add("terminal",20,{ballId:"c4",winnerSide:1,reason:"control",proof:["synthetic"]});
  return {initial,events,annotations,tracked,legacy:{decision:null},stereo:[]};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
+if(typeof module!=='undefined'&&module.exports)module.exports={detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
