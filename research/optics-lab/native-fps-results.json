@@ -1,0 +1,441 @@
+{
+  "rows": [
+    {
+      "id": "basler537",
+      "baseline": 0.3,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 100.14357157504982,
+      "fps": 190,
+      "total": 68857,
+      "usablePct": 74.5879140828093,
+      "monoPct": 87.40723528472051,
+      "farPct": 75.15169772345828,
+      "nearPct": 24.786854751201364,
+      "endPct": 52.38095238095238,
+      "model": "Basler a2A2448-210cm",
+      "points": 76,
+      "rawMono8MBps": 3810.26304,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 76.08667237898834,
+          "correct25Pct": 75.74248079352861,
+          "farCorrect25Pct": 78.57296552911305,
+          "endCorrect25Pct": 64.7907647907648,
+          "p95m": 0.1627872580024103
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 59.70489565331049,
+          "correct25Pct": 51.64326067066529,
+          "farCorrect25Pct": 18.995567414037957,
+          "endCorrect25Pct": 1.5873015873015872,
+          "p95m": 0.3754540075709944
+        }
+      ]
+    },
+    {
+      "id": "basler537",
+      "baseline": 0.4,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 100.14357157504982,
+      "fps": 190,
+      "total": 68857,
+      "usablePct": 69.47441799671783,
+      "monoPct": 87.62943491584008,
+      "farPct": 65.56784438610836,
+      "nearPct": 23.391722213610294,
+      "endPct": 74.89177489177489,
+      "model": "Basler a2A2448-210cm",
+      "points": 76,
+      "rawMono8MBps": 3810.26304,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 69.47296571154712,
+          "correct25Pct": 69.45118143398638,
+          "farCorrect25Pct": 65.50329216336016,
+          "endCorrect25Pct": 74.74747474747475,
+          "p95m": 0.12027780094297609
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 66.75138330162511,
+          "correct25Pct": 59.508837155263805,
+          "farCorrect25Pct": 39.729741360760855,
+          "endCorrect25Pct": 31.31313131313131,
+          "p95m": 0.337197760757776
+        }
+      ]
+    },
+    {
+      "id": "basler536",
+      "baseline": 0.3,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 110,
+      "fps": 129,
+      "total": 46751,
+      "usablePct": 75.96201150777523,
+      "monoPct": 87.58957027657162,
+      "farPct": 79.03501551320205,
+      "nearPct": 25.488414357110404,
+      "endPct": 66.09071274298056,
+      "model": "Basler a2A2840-150g10m",
+      "points": 76,
+      "rawMono8MBps": 4185.329664,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 76.1502427755556,
+          "correct25Pct": 76.06040512502406,
+          "farCorrect25Pct": 79.32628379661875,
+          "endCorrect25Pct": 66.73866090712743,
+          "p95m": 0.13999882811105369
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 68.83061324891446,
+          "correct25Pct": 59.62439306111099,
+          "farCorrect25Pct": 37.38998290381815,
+          "endCorrect25Pct": 11.01511879049676,
+          "p95m": 0.37377675106349373
+        }
+      ]
+    },
+    {
+      "id": "basler536",
+      "baseline": 0.4,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 130,
+      "vfov": 130,
+      "fps": 129,
+      "total": 46751,
+      "usablePct": 71.06799854548566,
+      "monoPct": 89.45477102094073,
+      "farPct": 62.65434053061483,
+      "nearPct": 35.32485233984553,
+      "endPct": 66.95464362850971,
+      "model": "Basler a2A2840-150g10m",
+      "points": 76,
+      "rawMono8MBps": 4185.329664,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 72.02198883446343,
+          "correct25Pct": 71.73750294111356,
+          "farCorrect25Pct": 64.64256316089407,
+          "endCorrect25Pct": 72.57019438444924,
+          "p95m": 0.15210629238703374
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 59.50674851874826,
+          "correct25Pct": 52.604222369574984,
+          "farCorrect25Pct": 17.89400367251314,
+          "endCorrect25Pct": 2.591792656587473,
+          "p95m": 0.35184696233153007
+        }
+      ]
+    },
+    {
+      "id": "ximeaMX537",
+      "baseline": 0.3,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 100.03221630958333,
+      "fps": 133,
+      "total": 48209,
+      "usablePct": 74.65825883133854,
+      "monoPct": 87.3446866767616,
+      "farPct": 75.58339474330631,
+      "nearPct": 25.180802103879028,
+      "endPct": 54.50819672131148,
+      "model": "XIMEA MX051MG-SY-PG4-X2G2-HDR",
+      "points": 76,
+      "rawMono8MBps": 2714.374656,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 76.0210749030264,
+          "correct25Pct": 75.74104420336452,
+          "farCorrect25Pct": 78.78899533284205,
+          "endCorrect25Pct": 64.75409836065573,
+          "p95m": 0.16106361617104398
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 60.14229708145782,
+          "correct25Pct": 52.21846543176585,
+          "farCorrect25Pct": 20.283714075165808,
+          "endCorrect25Pct": 2.0491803278688523,
+          "p95m": 0.3707494853812767
+        }
+      ]
+    },
+    {
+      "id": "ximeaMX537",
+      "baseline": 0.4,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 100.03221630958333,
+      "fps": 133,
+      "total": 48209,
+      "usablePct": 69.45798502354332,
+      "monoPct": 87.55419112613828,
+      "farPct": 65.52444116924589,
+      "nearPct": 23.73438527284681,
+      "endPct": 75.20491803278688,
+      "model": "XIMEA MX051MG-SY-PG4-X2G2-HDR",
+      "points": 76,
+      "rawMono8MBps": 2714.374656,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 69.45798502354332,
+          "correct25Pct": 69.44761351614844,
+          "farCorrect25Pct": 65.49373618275608,
+          "endCorrect25Pct": 75.20491803278688,
+          "p95m": 0.1196062139606283
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 66.90866850588064,
+          "correct25Pct": 59.63824182206642,
+          "farCorrect25Pct": 40.18054532056006,
+          "endCorrect25Pct": 29.71311475409836,
+          "p95m": 0.33777909872478995
+        }
+      ]
+    },
+    {
+      "id": "ximeaMX252",
+      "baseline": 0.3,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 90,
+      "vfov": 73.59753396312767,
+      "fps": 218,
+      "total": 78999,
+      "usablePct": 72.98067064140052,
+      "monoPct": 83.6795402473449,
+      "farPct": 79.3016801680168,
+      "nearPct": 15.400134498991257,
+      "endPct": 67.5,
+      "model": "XIMEA MX031MG-SY-X2G2",
+      "points": 76,
+      "rawMono8MBps": 2778.903552,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 73.09965948936062,
+          "correct25Pct": 73.04396258180483,
+          "farCorrect25Pct": 79.48919891989199,
+          "endCorrect25Pct": 68.625,
+          "p95m": 0.13759607573569269
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 67.24009164672971,
+          "correct25Pct": 57.800731654831075,
+          "farCorrect25Pct": 40.642814281428144,
+          "endCorrect25Pct": 15.625,
+          "p95m": 0.3756226874214995
+        }
+      ]
+    },
+    {
+      "id": "ximeaMX252",
+      "baseline": 0.4,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 93.78501690422947,
+      "fps": 218,
+      "total": 78999,
+      "usablePct": 69.13378650362662,
+      "monoPct": 87.41503057000722,
+      "farPct": 64.81398139813982,
+      "nearPct": 22.93207800941493,
+      "endPct": 73.125,
+      "model": "XIMEA MX031MG-SY-X2G2",
+      "points": 76,
+      "rawMono8MBps": 2778.903552,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 69.39201762047621,
+          "correct25Pct": 69.26669957847568,
+          "farCorrect25Pct": 65.20777077707771,
+          "endCorrect25Pct": 74.25,
+          "p95m": 0.14355612735425372
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 61.37292877125027,
+          "correct25Pct": 53.63738781503563,
+          "farCorrect25Pct": 26.395139513951396,
+          "endCorrect25Pct": 8.5,
+          "p95m": 0.362160120333271
+        }
+      ]
+    },
+    {
+      "id": "ximeaMX250",
+      "baseline": 0.3,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 99.995992478906,
+      "fps": 165,
+      "total": 59799,
+      "usablePct": 74.60827104132176,
+      "monoPct": 87.33758089600161,
+      "farPct": 75.44554455445545,
+      "nearPct": 24.181720622428905,
+      "endPct": 53.46534653465346,
+      "model": "XIMEA MX050MG-SY-X2G2",
+      "points": 76,
+      "rawMono8MBps": 3343.54944,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 76.00963226809813,
+          "correct25Pct": 75.66347263332163,
+          "farCorrect25Pct": 78.57425742574257,
+          "endCorrect25Pct": 64.52145214521452,
+          "p95m": 0.1616736946238141
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 60.1063562935835,
+          "correct25Pct": 52.156390575093226,
+          "farCorrect25Pct": 20.212871287128714,
+          "endCorrect25Pct": 2.31023102310231,
+          "p95m": 0.3772092273969077
+        }
+      ]
+    },
+    {
+      "id": "ximeaMX250",
+      "baseline": 0.4,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 99.995992478906,
+      "fps": 165,
+      "total": 59799,
+      "usablePct": 69.43594374487867,
+      "monoPct": 87.57337079215371,
+      "farPct": 65.52475247524752,
+      "nearPct": 23.233768556608837,
+      "endPct": 75.41254125412541,
+      "model": "XIMEA MX050MG-SY-X2G2",
+      "points": 76,
+      "rawMono8MBps": 3343.54944,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 69.43594374487867,
+          "correct25Pct": 69.4142042509072,
+          "farCorrect25Pct": 65.46039603960396,
+          "endCorrect25Pct": 75.24752475247524,
+          "p95m": 0.11951272109956014
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 66.88907841268248,
+          "correct25Pct": 59.74012943360257,
+          "farCorrect25Pct": 40.53465346534654,
+          "endCorrect25Pct": 32.67326732673267,
+          "p95m": 0.3357005983660753
+        }
+      ]
+    },
+    {
+      "id": "lucid537",
+      "baseline": 0.3,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 100.14357157504982,
+      "fps": 200,
+      "total": 72532,
+      "usablePct": 74.47747201235318,
+      "monoPct": 87.37798488942812,
+      "farPct": 75.0448540205513,
+      "nearPct": 25.382485793384816,
+      "endPct": 52.853598014888334,
+      "model": "LUCID Triton10 TRX051S-MC",
+      "points": 76,
+      "rawMono8MBps": 4010.8032,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 76.01058842993437,
+          "correct25Pct": 75.68521480174267,
+          "farCorrect25Pct": 78.62094274995923,
+          "endCorrect25Pct": 64.1439205955335,
+          "p95m": 0.1627205186223636
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 59.56819059173882,
+          "correct25Pct": 51.795069762311805,
+          "farCorrect25Pct": 19.487033110422445,
+          "endCorrect25Pct": 2.4813895781637716,
+          "p95m": 0.3723757986662521
+        }
+      ]
+    },
+    {
+      "id": "lucid537",
+      "baseline": 0.4,
+      "mountHeight": 0.76,
+      "yaw": 0,
+      "hfov": 110,
+      "vfov": 100.14357157504982,
+      "fps": 200,
+      "total": 72532,
+      "usablePct": 69.47692053162741,
+      "monoPct": 87.62890861964374,
+      "farPct": 65.49502528135704,
+      "nearPct": 23.939967944047794,
+      "endPct": 75.06203473945409,
+      "model": "LUCID Triton10 TRX051S-MC",
+      "points": 76,
+      "rawMono8MBps": 4010.8032,
+      "noise": [
+        {
+          "noiseBoundPx": 0.5,
+          "acceptedPct": 69.47416312799868,
+          "correct25Pct": 69.46037610985496,
+          "farCorrect25Pct": 65.45017126080575,
+          "endCorrect25Pct": 74.81389578163771,
+          "p95m": 0.12029318602249577
+        },
+        {
+          "noiseBoundPx": 1.5,
+          "acceptedPct": 66.74571223735731,
+          "correct25Pct": 59.41101858490046,
+          "farCorrect25Pct": 39.63464361441853,
+          "endCorrect25Pct": 33.49875930521092,
+          "p95m": 0.33635683145815515
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual listed nominal full-frame fps, simulated timestamps only. Same optical conditions, no real sensor or bandwidth proof.",
+    "Per-frame accuracy and geometry not scoring accuracy; camera throughput and latency not simulated.",
+    "Previously selected geometry held fixed; compare against 120 fps rows in camera-model-results.json."
+  ]
+}
