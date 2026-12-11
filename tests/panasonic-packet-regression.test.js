@@ -79,3 +79,15 @@ assert.ok(monoUpperHeight(reversalRows[3].rayEvidence[0],1)<.70);
 const badReversal=[detectNetReversalCandidates(reversalRows),detectNetReversalCandidates(reversalRows.slice(0,-1),active),detectNetReversalCandidates([...reversalRows.slice(0,-1),reversalMono(.16,.1)],active),detectNetReversalCandidates([reversalRows[0],reversalRows[1],netAnchor(.12,.1,.72),reversalRows[3]],active),detectNetReversalCandidates([reversalRows[0],reversalRows[1],netAnchor(.12,-.43,.72),reversalRows[3]],active),detectNetReversalCandidates([reversalRows[0],reversalRows[1],netAnchor(.12,.43,.72,'b'),reversalRows[3]],active),detectNetReversalCandidates([...reversalRows.slice(0,3),{t:.14,observed:false,evidenceMode:'unresolved-multi'},reversalRows[3]],active)];
 assert.ok(badReversal.every(x=>x.length===0));
 console.log('Pending net reversal regression passed');
+
+// Racket contact candidate: no proximity-only attribution, no surface bounce.
+{
+ const {detectRacketContacts}=require('../engine/integration/optical-replay.js');
+ const A=(t,x,y=0,z=1)=>({t,position:[x,y,z],sigma:.01,trackId:'a',observed:true,evidenceMode:'stereo'});const rows=[A(0,3),A(.08,3.8),A(.16,2.8)];const racket={t:.08,position:[3.8,.1,1],sigma:.02,side:1,playerId:'P1',observed:true};const good=detectRacketContacts(rows,[racket]);const bad=[detectRacketContacts(rows),detectRacketContacts(rows,[racket,{...racket,playerId:'P2'}]),detectRacketContacts(rows,[{...racket,observed:false}]),detectRacketContacts(rows.map(x=>({...x,position:[x.position[0],0,.04]})),[{...racket,position:[3.8,0,.04]}]),detectRacketContacts(rows.map(x=>({...x,position:[x.position[0]+6,0,1]})),[{...racket,position:[9.8,0,1]}]),detectRacketContacts([A(0,3),A(.08,3.8),A(.16,4.6)],[racket]),detectRacketContacts(rows,[{...racket,t:.2}]),detectRacketContacts(rows.map(x=>({...x,position:[x.position[0],4.85,1]})),[{...racket,position:[3.8,4.85,1]}]),detectRacketContacts([A(0,3),A(.08,3.8),A(.16,4.0)].map(x=>({...x,sigma:.12})),[racket])];
+ assert.equal(good.length,1);
+ assert.equal(good[0].playerId,'P1');
+ assert.equal(good[0].confirmed,false);
+ assert.equal(good[0].readyAt,.16);
+ assert.ok(bad.every(x=>x.length===0));
+ console.log('Racket contact regression passed');
+}
