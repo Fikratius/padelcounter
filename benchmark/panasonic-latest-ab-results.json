@@ -1,0 +1,146 @@
+{
+  "method": "Actual native Node v22.16.0 replay of saved virtual camera packets and archived stereo candidate frames. MHT V2 and MHT-FIP file git hashes matched branch blobs a6bac66a2594e1765c160c2a22c27e3379a29550 and 66ee523a812888d191d54c9e3b80d6623f72fb4e. Local triangulate function extracted from previously copied equivalent implementation. FIP rule functions were fail-loud stubs and never called because coverage is explicitly false. Repo runner imports actual modules; full checkout runner not independently executed. Legacy decisions are archived, not recomputed in this run.",
+  "virtual": [
+    {
+      "yaw": 25,
+      "fov": 110,
+      "clips": 45,
+      "frames": 12109,
+      "input": 320,
+      "base": 50,
+      "adaptive": 51,
+      "baseChecks": 626,
+      "adaptiveChecks": 643,
+      "baseContacts": 2,
+      "adaptiveContacts": 2,
+      "referenceNear": [
+        {
+          "id": 2,
+          "base": 2,
+          "adaptive": 3
+        },
+        {
+          "id": 10,
+          "base": 0,
+          "adaptive": 0
+        },
+        {
+          "id": 12,
+          "base": 0,
+          "adaptive": 0
+        },
+        {
+          "id": 17,
+          "base": 0,
+          "adaptive": 0
+        },
+        {
+          "id": 20,
+          "base": 0,
+          "adaptive": 0
+        }
+      ],
+      "legacyCorrect": 1,
+      "fipConfirmed": 0
+    },
+    {
+      "yaw": 14,
+      "fov": 150,
+      "clips": 45,
+      "frames": 12109,
+      "input": 366,
+      "base": 61,
+      "adaptive": 59,
+      "baseChecks": 685,
+      "adaptiveChecks": 706,
+      "baseContacts": 2,
+      "adaptiveContacts": 2,
+      "referenceNear": [
+        {
+          "id": 2,
+          "base": 4,
+          "adaptive": 3
+        },
+        {
+          "id": 10,
+          "base": 0,
+          "adaptive": 0
+        },
+        {
+          "id": 12,
+          "base": 0,
+          "adaptive": 0
+        },
+        {
+          "id": 17,
+          "base": 0,
+          "adaptive": 0
+        },
+        {
+          "id": 20,
+          "base": 0,
+          "adaptive": 0
+        }
+      ],
+      "legacyCorrect": 1,
+      "fipConfirmed": 0
+    }
+  ],
+  "raw": [
+    {
+      "id": 10,
+      "frames": 57,
+      "baseNear": 4,
+      "adaptiveNear": 4,
+      "checks": 567,
+      "meanUsPerFrame": 4.632399824561404
+    },
+    {
+      "id": 12,
+      "frames": 43,
+      "baseNear": 7,
+      "adaptiveNear": 7,
+      "checks": 278,
+      "meanUsPerFrame": 4.152560813953491,
+      "contact": {
+        "kind": "possible_racket_candidate",
+        "t": 195.62,
+        "readyAt": 195.76,
+        "xyz": [
+          5.5202,
+          1.5174,
+          2.188
+        ],
+        "confirmed": false
+      }
+    },
+    {
+      "id": 17,
+      "frames": 17,
+      "baseNear": 1,
+      "adaptiveNear": 1,
+      "checks": 59,
+      "meanUsPerFrame": 4.0944
+    },
+    {
+      "id": 20,
+      "frames": 42,
+      "baseNear": 6,
+      "adaptiveNear": 6,
+      "checks": 1172,
+      "meanUsPerFrame": 12.44504214285714
+    }
+  ],
+  "baselineTimingWeightedUs": 6.508826886792454,
+  "tests": "6 native contact scenarios and adaptive budget fixture",
+  "additionalConfirmedPoints": 0,
+  "limitations": [
+    "No original MP4, only 45 archived clips per configuration; not full match",
+    "Virtual stereo inputs use constant score .95 and smooth 3 as adapter defaults, not measured detector confidence",
+    "Empty candidate frames are a proxy for loss of observation, not verified occlusion by a player",
+    "Contact candidates are provisional and may mix different track hypotheses; no independent racket/impact observations",
+    "No verified coverage, so FIP intentionally abstains; no claim of independent accuracy",
+    "Timing covers MHT and evidence gate early rejection on raw candidate frames, not image processing or complete FIP decision; no hardware timing",
+    "Experimental modules remain separate; full repository suite not run"
+  ]
+}
