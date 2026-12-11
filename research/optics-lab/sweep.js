@@ -92,7 +92,7 @@ function run(runtime){
  const short=samples(api,137,120,.0005),exposureCheck=configs.map(c=>({...sweep(api,short,[{baseline:c.baseline,mountHeight:c.mountHeight,yaw:c.yaw}],[lens(c.width,c.hfov)])[0],seed:137,fps:120,exposure:.0005}));
  return {search:{seed:s.seed,fps:s.fps,points:s.points,frames:s.rows.length,exposure:s.exposure,configurations:rows.length,baseline:base,bestByWidth,top10:rows.slice().sort(rank).slice(0,10),rows},validation,exposureCheck,limitations:['Synthetic stand trajectories and simplified player cylinders; no image inference or actual sensor data.','One same-side stereo pair only; net uses existing five-ray mesh approximation.','Rectilinear independent H/V FOV, vertical fixed 90 degrees; no fisheye, lens MTF, exposure noise or reflections.','4 px, 3/5 visible rays, blur <= diameter, angular sigma .5 pixel, stereo angle >=.015 rad and sigma <=.25 m are provisional thresholds.','Usable stereo is a physical proxy, not measured recall or scoring accuracy.','Search at 20 Hz and validation on different synthetic seed, not independent real match.','Terminal coverage counts sampled frames within 25 ms of generated end, not detected points.','Raw bandwidth assumes four 8-bit monochrome cameras, no transport overhead.']};
 }
-module.exports={run,lens,uncertainty,sinAngle,samples,sweep,standAPI};
+module.exports={run,lens,uncertainty,sinAngle,samples,sweep,standAPI,cameras,geom,classify};
 if(typeof require!=='undefined'&&require.main===module){
  const fs=require('node:fs'),path=require('node:path');
  const result=run(fs.readFileSync(path.resolve(__dirname,'../../src/blocks/01-runtime.js'),'utf8'));
