@@ -46,3 +46,6 @@ python3 tools/build.py --verify   # проверяет точное совпад
 
 ## Unified experimental engine
 Build with `python3 tools/build.py --v2`. See [unified engine and import instructions](docs/UNIFIED-ENGINE.md). MHT V2 is default; adaptive MHT is optional. The archive is not a complete scored match.
+
+## Match Benchmark
+Compare prepared observations and independent point journals: [instructions and limitations](docs/MATCH-BENCHMARK.md). CI includes a Panasonic partial-reference report.
