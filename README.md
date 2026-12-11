@@ -43,3 +43,6 @@ python3 tools/build.py --verify   # проверяет точное совпад
 
 ## SWOOSH V2 (experimental)
 `python3 tools/build.py --v2` builds `dist/SWOOSH-v2.html` with the new integrated panel; the original build and `--verify` remain unchanged. See [ENGINE-V2](docs/ENGINE-V2.md).
+
+## Unified experimental engine
+Build with `python3 tools/build.py --v2`. See [unified engine and import instructions](docs/UNIFIED-ENGINE.md). MHT V2 is default; adaptive MHT is optional. The archive is not a complete scored match.
