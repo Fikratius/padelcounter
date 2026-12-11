@@ -138,9 +138,106 @@
     "h": 3008,
     "fps": 84.5,
     "interface": "10GigE GVSP",
-    "size": null,
+    "size": [
+      29,
+      29,
+      68.1
+    ],
     "mount": "C",
     "source": "https://docs.baslerweb.com/a2a4096-98g10m",
-    "notes": "family GVSP 84.5 / GVRSP 98.6, verify mono model configuration before procurement"
+    "notes": "84.5 GVSP / 98.6 GVRSP verified on mono datasheet",
+    "powerW": 6.9
+  },
+  {
+    "id": "ximeaMU",
+    "name": "XIMEA MU051MG-SY",
+    "w": 2472,
+    "h": 2064,
+    "fps": 48,
+    "interface": "USB3",
+    "size": [
+      17,
+      17,
+      9.4
+    ],
+    "mount": "S",
+    "powerW": 0.96,
+    "source": "https://www.ximea.com/products/miniature-compact/ximu-smallest-industrial-usb-cameras/sony-imx568-usb3-mono-ximu-smallest-camera"
+  },
+  {
+    "id": "ximeaMX537",
+    "name": "XIMEA MX051MG-SY-PG4-X2G2-HDR",
+    "w": 2472,
+    "h": 2064,
+    "fps": 133,
+    "interface": "PCIe Gen2 x2",
+    "size": [
+      26.4,
+      26.4,
+      31
+    ],
+    "mount": "C",
+    "powerW": 4.01,
+    "source": "https://www.ximea.com/products/embedded-system/xix-embedded-vision-multiple-cameras/sony-imx537-pcie-hdr-mono-embedded-camera"
+  },
+  {
+    "id": "ximeaMX252",
+    "name": "XIMEA MX031MG-SY-X2G2",
+    "w": 2064,
+    "h": 1544,
+    "fps": 218,
+    "interface": "PCIe Gen2 x2",
+    "size": [
+      26.4,
+      26.4,
+      30.8
+    ],
+    "mount": "C",
+    "powerW": 3.64,
+    "source": "https://www.ximea.com/products/embedded-system/xix-embedded-vision-multiple-cameras/sony-imx252-pcie-mono-embedded-camera"
+  },
+  {
+    "id": "ximeaMX250",
+    "name": "XIMEA MX050MG-SY-X2G2",
+    "w": 2464,
+    "h": 2056,
+    "fps": 165,
+    "interface": "PCIe Gen2 x2",
+    "size": [
+      26.4,
+      26.4,
+      30.8
+    ],
+    "mount": "C",
+    "powerW": 3.64,
+    "source": "https://www.ximea.com/products/embedded-system/xix-embedded-vision-multiple-cameras/sony-imx250-pcie-mono-embedded-camera"
+  },
+  {
+    "id": "vc568",
+    "name": "Vision Components VC MIPI IMX568",
+    "w": 2472,
+    "h": 2064,
+    "fps": 96,
+    "interface": "MIPI CSI-2",
+    "size": null,
+    "mount": "custom",
+    "source": "https://www.vision-components.com/en/news/vision-components-at-laser-world-of-photonics-mipi-cameras-and-smart-embedded-vision-systems/"
+  },
+  {
+    "id": "lucid537",
+    "name": "LUCID Triton10 TRX051S-MC",
+    "w": 2448,
+    "h": 2048,
+    "fps": 200,
+    "interface": "10GigE",
+    "size": [
+      44,
+      44,
+      82
+    ],
+    "mount": "C",
+    "powerW": 8.3,
+    "source": "https://thinklucid.com/product/triton10-5-mp-imx537/",
+    "notes": "200 at 8-bit ADC, 201.3 at 10-bit ADC; IP67 only with specified tube/cables; too large for strict compact housing, external reference"
   }
 ]
