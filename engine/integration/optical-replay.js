@@ -151,14 +151,40 @@ function detectRacketContacts(rows,racketSamples=[],{maxGap=.12,maxSync=.04,maxD
  return out;
 }
 
-function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[],rallyActiveAt=()=>false,racketSamples=[]}){
+// Movement context only; quiet players do not prove a point has ended.
+function detectPlayerMotion(samples,{maxGap=.25,minDuration=.6,movingSpeed=.8,quietSpeed=.35,maxSpeed=8,allowAuthor=false}={}){
+ const out=[];let previous=null,run=null,last=-Infinity;
+ const valid=s=>s&&(s.source==='detected'||(allowAuthor&&s.source==='author'))&&Array.isArray(s.players)&&s.players.length===4&&new Set(s.players.map(p=>p.id)).size===4&&s.players.every(p=>p.id!=null&&Array.isArray(p.position)&&p.position.length===2&&p.position.every(Number.isFinite));
+ for(const s of samples){
+  if(!Number.isFinite(s.t)||s.t<=last)throw Error('Non-monotonic player samples');last=s.t;
+  if(!valid(s)){previous=null;run=null;continue;}
+  const a=previous;previous=s;
+  if(!a||s.clipId!==a.clipId||s.t-a.t>maxGap+1e-9){run=null;continue;}
+  const dt=s.t-a.t,old=new Map(a.players.map(p=>[p.id,p.position]));
+  if(s.players.some(p=>!old.has(p.id))){run=null;continue;}
+  const speeds=s.players.map(p=>Math.hypot(...p.position.map((x,i)=>x-old.get(p.id)[i]))/dt);
+  if(speeds.some(v=>v>maxSpeed)){run=null;continue;}
+  const kind=speeds.filter(v=>v>=movingSpeed).length>=2?'players_moving':speeds.every(v=>v<=quietSpeed)?'players_quiet':null;
+  if(!kind){run=null;continue;}
+  if(!run||run.kind!==kind)run={kind,start:a.t,count:0,emitted:false};
+  run.count++;
+  if(!run.emitted&&run.count>=3&&s.t-run.start>=minDuration-1e-9){
+   out.push({kind,t:run.start,readyAt:s.t,clipId:s.clipId,confirmed:false,detail:'Movement context only; rally state unresolved',intervals:run.count});
+   run.emitted=true;
+  }
+ }
+ return out;
+}
+
+function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSamples=[],rallyActiveAt=()=>false,racketSamples=[],playerSamples=[]}){
  const tracked=trackOpticalFrames(frames,cameras,{...core,ray:optics.ray}),legacy=optics.judge(frames,cameras),stereo=optics.stereo(frames,cameras);
  const events=[],annotations=[];
  const fused=fuseOpticalGaps(tracked);
  const netCandidates=detectNetLossCandidates(tracked,fused,{rallyActiveAt});
  const netReversalCandidates=detectNetReversalCandidates(tracked,{rallyActiveAt});
  const racketContacts=detectRacketContacts(tracked,racketSamples);
- annotations.push(...netCandidates,...netReversalCandidates,...racketContacts);
+ const playerMotion=detectPlayerMotion(playerSamples);
+ annotations.push(...netCandidates,...netReversalCandidates,...racketContacts,...playerMotion);
  // Contextual attempts are advisory; never manufacture a confirmed serve.
  const detector=typeof detectServeAttempts==='function'?detectServeAttempts:
    (typeof module!=='undefined'&&module.exports&&typeof require==='function'?require('../vision/serve-detector.js').detectServeAttempts:null);
@@ -190,7 +216,7 @@ function makeOpticalReplay({frames,cameras,optics,core,initial=null,contextSampl
  for(const e of legacy.events??[])annotations.push({t:e.t,readyAt:e.confirmedAt,kind:e.type,side:e.side});
  if(legacy.decision)annotations.push({t:legacy.decision.t,readyAt:legacy.decision.readyAt,kind:"optical-terminal",side:legacy.decision.winnerSide,detail:legacy.decision.reason});
  annotations.sort((a,b)=>a.readyAt-b.readyAt);
- return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates,netReversalCandidates,racketContacts};
+ return {tracked,events,annotations,legacy,stereo,initial,contextual,fused,netCandidates,netReversalCandidates,racketContacts,playerMotion};
 }
 
 function opticalStateAt(replay,t,{createMatchEngine,rallyPhase}){
@@ -221,4 +247,4 @@ function semanticControl(initial){
  add("terminal",20,{ballId:"c4",winnerSide:1,reason:"control",proof:["synthetic"]});
  return {initial,events,annotations,tracked,legacy:{decision:null},stereo:[]};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={detectRacketContacts,monoUpperHeight,detectNetReversalCandidates,detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
+if(typeof module!=='undefined'&&module.exports)module.exports={detectPlayerMotion,detectRacketContacts,monoUpperHeight,detectNetReversalCandidates,detectNetLossCandidates,fuseOpticalGaps,trackOpticalFrames,makeOpticalReplay,opticalStateAt,semanticControl};
