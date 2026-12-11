@@ -91,3 +91,15 @@ console.log('Pending net reversal regression passed');
  assert.ok(bad.every(x=>x.length===0));
  console.log('Racket contact regression passed');
 }
+
+// Movement is context, never a point-ending event.
+{
+ const {detectPlayerMotion}=require('../engine/integration/optical-replay.js');
+ const make=(speed,source='detected')=>Array.from({length:5},(_,i)=>({t:i*.2,clipId:1,source,players:[0,1,2,3].map(id=>({id,position:[id+(id<2?speed*i*.2:0),id]}))}));
+ const moving=detectPlayerMotion(make(1.5)),quiet=detectPlayerMotion(make(0));
+ assert.equal(moving.length,1);assert.equal(moving[0].kind,'players_moving');assert.equal(moving[0].confirmed,false);
+ assert.equal(quiet.length,1);assert.equal(quiet[0].kind,'players_quiet');
+ const bad=[detectPlayerMotion(make(1.5,'interpolated')),detectPlayerMotion(make(1.5,'author')),detectPlayerMotion(make(10)),detectPlayerMotion(make(1.5).map((s,i)=>({...s,clipId:i}))),detectPlayerMotion(make(1.5).filter((s,i)=>i!==2)),detectPlayerMotion(make(1.5).map((s,i)=>i===2?{...s,players:s.players.slice(0,3)}:s))];
+ assert.ok(bad.every(x=>x.length===0));
+ console.log('Player movement context regression passed');
+}
