@@ -46,16 +46,24 @@ function judgeSwoosh11(frames,cameras){
 }
 function packets11(data,r,baseline=.12){
  const cams=makeSwoosh11(baseline),step=50/r.rate,idx=new Map(data.tracks.map(o=>[o.frame,o]));
- const frames=[], counts=Object.fromEntries(cams.map(c=>[c.id,0]));
- let withPositions=0,source=0,sourceWithPositions=0,any=0,both=0,optAny=0,optBoth=0;
+ const frames=[], diagnosticFrames=[], counts=Object.fromEntries(cams.map(c=>[c.id,0]));
+ let withPositions=0,source=0,sourceWithPositions=0,any=0,both=0,optAny=0,optBoth=0,unknownOcclusionFrames=0,unknownOcclusionObservations=0;
  for(let f=r.startframe+(step===2?r.startframe%2:0);f<=r.endframe;f+=step){
-  const row=idx.get(f),p=data.positions[f],ob=[];
+  const row=idx.get(f),p=data.positions[f],ob=[],diagnostic=[];
   const valid=!!p&&p.length>=16&&p.slice(8,16).every(Number.isFinite);
   if(valid)withPositions++;
   if(row){
    source++;
    const q=V(row.xyz[1]-10,row.xyz[0]-5,row.xyz[2]),pair=cams.filter(c=>c.s===Math.sign(q.x));
-   const visible=pair.map(c=>observe(c,q,[])).filter(o=>o.ok).length;
+   const geometric=pair.map(c=>({c,o:observe(c,q,[])})).filter(({o})=>o.ok);
+   const visible=geometric.length;
+   if(!valid){
+    // Unknown occlusion is not evidence that the ball was actually visible.
+    // These hypothetical packets are segregated from referee input.
+    for(const {c,o} of geometric)diagnostic.push({id:c.id,u:Math.round(o.q.u*W*8)/8,v:Math.round(o.q.v*H*8)/8,occlusion:'unknown'});
+    if(diagnostic.length)unknownOcclusionFrames++;
+    unknownOcclusionObservations+=diagnostic.length;
+   }
    if(visible)optAny++;
    if(visible===2)optBoth++;
    if(valid){
@@ -72,6 +80,7 @@ function packets11(data,r,baseline=.12){
   if(ob.length)any++;
   if(ob.length===2)both++;
   frames.push({t:f/50,observations:ob});
+  diagnosticFrames.push({t:f/50,hypotheticalObservations:diagnostic});
  }
- return {cams,frames,withPositions,source,sourceWithPositions,any,both,counts,optAny,optBoth};
+ return {cams,frames,withPositions,source,sourceWithPositions,any,both,counts,optAny,optBoth,diagnosticFrames,unknownOcclusionFrames,unknownOcclusionObservations};
 }
