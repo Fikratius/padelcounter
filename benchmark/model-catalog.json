@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "dataset": "PadelTracker100",
+  "evaluation": {
+    "coordinateSystem": "original-1920x1080-pixels",
+    "tolerancesPx": [
+      5,
+      10,
+      15
+    ],
+    "predictionSchema": "{sampled:[zeroBasedFrame],predictions:{model:[{frame,x,y}]}}",
+    "development": "WPT male final",
+    "previouslyInspected": "WPT female final; do not claim independent held-out validation",
+    "independentTest": "additional match required",
+    "ambiguousReferencePolicy": "exclude and report multi-ball and missing image rows"
+  },
+  "models": [
+    {
+      "id": "color_motion",
+      "kind": "classical baseline",
+      "status": "implemented; full archive run requested"
+    },
+    {
+      "id": "yolov8n_coco",
+      "source": "https://github.com/ultralytics/ultralytics",
+      "checkpoint": "yolov8n.pt",
+      "trainingDomain": "COCO",
+      "status": "CPU probe configured; no measured result",
+      "licenseReview": "AGPL or enterprise terms; do not embed into commercial product without review"
+    },
+    {
+      "id": "tracknetv3",
+      "source": "https://github.com/qaz812345/TrackNetV3",
+      "checkpointSource": "https://drive.google.com/file/d/1CfzE87a0f6LhBp0kniSl1-89zaLCZ8cA/view",
+      "trainingDomain": "badminton shuttlecock",
+      "status": "registered; no checkpoint or inference verified",
+      "licenseReview": "upstream declares MIT for code and checkpoints"
+    },
+    {
+      "id": "wasb_tennis",
+      "source": "https://github.com/nttcom/WASB-SBDT",
+      "checkpointSource": "https://drive.google.com/file/d/14AeyIOCQ2UaQmbZLNQJa1H_eSwxUXk7z/view",
+      "trainingDomain": "tennis",
+      "status": "registered; no checkpoint or inference verified",
+      "licenseReview": "MIT code, verify specific weight terms"
+    }
+  ]
+}
