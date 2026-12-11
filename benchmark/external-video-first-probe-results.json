@@ -1,0 +1,39 @@
+{
+  "commit": "d7e1d438f2be89df4d4641174337f200e004d271",
+  "runId": 48841699208,
+  "artifactId": 16552633329,
+  "sources": [
+    {
+      "id": "wpt-2022-final-f",
+      "status": "not_downloaded"
+    },
+    {
+      "id": "wpt-2022-final-m",
+      "status": "not_downloaded"
+    },
+    {
+      "id": "padelvic-game2-sample",
+      "fps": 50,
+      "decodedFrames": 702,
+      "durationSeconds": 14.04,
+      "framesWith2dCandidates": 701,
+      "total2dCandidatesBeforeCap": 21072,
+      "processingSeconds": 14.674701506999998,
+      "status": "decoded_2d_unvalidated",
+      "sha256": "1b9311c5062f7a24767825e5684234de0c15fb1fcf83e61a0aa4ec64d0c3b1e2",
+      "standGate": {
+        "inputFrames": 702,
+        "points": 0,
+        "status": "review",
+        "reason": "uncalibrated_single_view",
+        "fullMatchEligible": false
+      }
+    }
+  ],
+  "limitations": [
+    "Actual decoded derived PADELVIC sample, same existing amateur match, not independent full match.",
+    "Color/motion candidates are not validated ball detections; overlays may introduce false candidates.",
+    "Stand gate received empty metric candidate arrays because 2D data cannot establish 3D without calibration. Not a real end-to-end tracking or scoring test.",
+    "No complete point reference. Raw video not uploaded."
+  ]
+}
