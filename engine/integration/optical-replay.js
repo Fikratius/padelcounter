@@ -1,11 +1,16 @@
+// A single ray constrains direction, not depth. Preserve it for later
+// evidence fusion, without promoting it to an observed 3D position.
+function opticalRayEvidence(rays){
+ return rays.map(r=>({camera:r.camera,side:r.side,origin:r.origin.slice(),direction:r.direction.slice(),angularSigma:r.angularSigma}));
+}
 function trackOpticalFrames(frames,cameras,{triangulate,createTracker,ray,angularSigma=.0005}){
  const xyz=v=>[v.x,v.y,v.z], by=new Map(cameras.map(c=>[c.id,c])),tracker=createTracker(),out=[];
  for(const f of frames){
-  const rays=f.observations.filter(o=>by.has(o.id)&&Number.isFinite(o.u)&&Number.isFinite(o.v)&&o.u>=0&&o.u<=1280&&o.v>=0&&o.v<=800).map(o=>{const c=by.get(o.id);return {camera:c.id,side:c.s,origin:xyz(c.position),direction:xyz(ray(c,o)),angularSigma}});
+  const rays=f.observations.filter(o=>o.occlusion!=='unknown'&&by.has(o.id)&&Number.isFinite(o.u)&&Number.isFinite(o.v)&&o.u>=0&&o.u<=1280&&o.v>=0&&o.v<=800).map(o=>{const c=by.get(o.id);return {camera:c.id,side:c.s,origin:xyz(c.position),direction:xyz(ray(c,o)),angularSigma}});
   const candidates=[];
   for(let i=0;i<rays.length;i++)for(let j=i+1;j<rays.length;j++){if(rays[i].side!==rays[j].side)continue;const p=triangulate([rays[i],rays[j]]);if(p&&Math.sign(p.position[0])===rays[i].side)candidates.push(p)}
   const step=tracker.step(f.t,candidates);
-  out.push({...step,observations:rays.map(r=>r.camera),candidateCount:candidates.length});
+  out.push({...step,observations:rays.map(r=>r.camera),candidateCount:candidates.length,rayEvidence:opticalRayEvidence(rays),evidenceMode:step.observed?'stereo':rays.length===1?'mono':rays.length>1?'unresolved-multi':'none'});
  }
  return out;
 }
