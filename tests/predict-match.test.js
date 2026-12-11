@@ -5,7 +5,7 @@ const w={kind:'ground',side:-1,t:.2,readyAt:.32,xyz:[5,8,.0325],ballId:'b',confi
 const verified={lastHitter:-1,ballId:'b',coverageComplete:true,witnesses:[w]};
 const seg={id:1,start:0,end:.32,frames,verified,nearTeam:0};
 const base={matchId:'m',clockId:'s',coordinateSystem:'stable-team',duration:1,segments:[seg]};
-const a=predictMatch(base);assert.equal(a.points.length,1);assert.equal(a.points[0].team,1);assert.equal(a.points[0].readyAt,.32);assert.equal(a.complete,false);assert.equal(a.coverage.uncoveredSeconds,.68);
+const a=predictMatch(base);assert.equal(a.points.length,1);assert.equal(a.points[0].team,1);assert.equal(a.points[0].readyAt,.32);assert.equal(a.complete,false);assert.ok(Math.abs(a.coverage.uncoveredSeconds-.68)<1e-9);
 assert.equal(predictMatch({...base,segments:[{...seg,verified:null}]}).points.length,0);
 assert.equal(predictMatch({...base,segments:[{...seg,nearTeam:null}]}).diagnostics[0].reason,'unknown_team_mapping');
 assert.throws(()=>predictMatch({...base,points:[]}));assert.throws(()=>predictMatch({...base,segments:[seg,seg]}));
