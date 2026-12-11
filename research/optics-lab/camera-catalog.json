@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ov9281",
+    "name": "Arducam B0224 / OV9281",
+    "w": 1280,
+    "h": 800,
+    "fps": 120,
+    "interface": "MIPI CSI-2",
+    "size": null,
+    "mount": "M12",
+    "source": "https://docs.arducam.com/Raspberry-Pi-Camera/Global-Shutter-Camera/Global-Shutter-Camera/",
+    "notes": "120 fps sensor mode; board/host driver throughput must be verified; stock 110H/90V modeled separately"
+  },
+  {
+    "id": "phytec120",
+    "name": "PHYTEC VM-120-M-M",
+    "w": 1920,
+    "h": 1200,
+    "fps": 120,
+    "interface": "MIPI CSI-2",
+    "size": [
+      18,
+      26
+    ],
+    "mount": "M12 optional",
+    "powerW": 0.828,
+    "source": "https://www.phytec.in/en/produkte/embedded-imaging/kameramodule/vm-120-phycam-m-mini/"
+  },
+  {
+    "id": "econ25",
+    "name": "e-con e-CAM25_CURBC",
+    "w": 1920,
+    "h": 1200,
+    "fps": 60,
+    "interface": "MIPI CSI-2 UYVY",
+    "size": [
+      30,
+      30
+    ],
+    "mount": "M12",
+    "powerW": 1.128,
+    "source": "https://www.e-consystems.com/raspberry-pi/ar0234-global-shutter-camera-raspberry-pi5-cm4.asp",
+    "notes": "120 fps at HD only; color; actual UYVY payload twice Mono8"
+  },
+  {
+    "id": "tis252",
+    "name": "The Imaging Source DMM 37UX252-ML",
+    "w": 2048,
+    "h": 1536,
+    "fps": 119,
+    "interface": "USB 3.1",
+    "size": [
+      36,
+      36,
+      15
+    ],
+    "mount": "M12 optional",
+    "source": "https://www.theimagingsource.com/en-us/product/board/37u/dmm37ux252ml/"
+  },
+  {
+    "id": "alvium321",
+    "name": "Allied Vision Alvium 1800 C-321",
+    "w": 2064,
+    "h": 1552,
+    "fps": 111,
+    "interface": "MIPI CSI-2",
+    "size": null,
+    "mount": "board configuration to verify",
+    "source": "https://www.alliedvision.com/en/products/area-scan-cameras/alvium/alvium-c/view/2442"
+  },
+  {
+    "id": "framos568",
+    "name": "FRAMOS FSM-IMX568M-01S-V1A",
+    "w": 2472,
+    "h": 2064,
+    "fps": 96.2,
+    "interface": "4-lane MIPI CSI-2",
+    "size": [
+      26.5,
+      26.5
+    ],
+    "mount": "M12",
+    "powerW": 0.71,
+    "source": "https://docs.framos.com/en/latest/FSMEcosystem/ProductDocumentation/FSM/IMX568.html",
+    "notes": "96.2fps platform dependent; 2 lanes 51.7fps"
+  },
+  {
+    "id": "basler537",
+    "name": "Basler a2A2448-210cm",
+    "w": 2448,
+    "h": 2048,
+    "fps": 190,
+    "interface": "CoaXPress CXP-12",
+    "size": [
+      29,
+      29,
+      50.2
+    ],
+    "mount": "C",
+    "powerW": 4.6,
+    "source": "https://docs.baslerweb.com/a2a2448-210cm",
+    "notes": "190 default; 212.2 lower exposure"
+  },
+  {
+    "id": "basler536",
+    "name": "Basler a2A2840-150g10m",
+    "w": 2848,
+    "h": 2848,
+    "fps": 129,
+    "interface": "10GigE GVSP",
+    "size": [
+      29,
+      29,
+      68.1
+    ],
+    "mount": "C",
+    "powerW": 6.5,
+    "source": "https://docs.baslerweb.com/a2a2840-150g10m",
+    "notes": "129 GVSP; 150.6 GVRSP/RDMA"
+  },
+  {
+    "id": "framos565",
+    "name": "FRAMOS FSM-IMX565M-000-V1A",
+    "w": 4128,
+    "h": 3008,
+    "fps": 42.6,
+    "interface": "4-lane MIPI CSI-2",
+    "size": null,
+    "mount": "custom C/CS integration",
+    "powerW": 1.105,
+    "source": "https://docs.framos.com/en/latest/FSMEcosystem/ProductDocumentation/FSM/IMX565.html",
+    "notes": "high resolution low FPS comparator"
+  },
+  {
+    "id": "basler535",
+    "name": "Basler a2A4096-98g10m",
+    "w": 4128,
+    "h": 3008,
+    "fps": 84.5,
+    "interface": "10GigE GVSP",
+    "size": null,
+    "mount": "C",
+    "source": "https://docs.baslerweb.com/a2a4096-98g10m",
+    "notes": "family GVSP 84.5 / GVRSP 98.6, verify mono model configuration before procurement"
+  }
+]
