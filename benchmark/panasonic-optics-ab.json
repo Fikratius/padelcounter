@@ -1,0 +1,1078 @@
+[
+  {
+    "yaw": 25,
+    "fov": 110,
+    "rows": [
+      {
+        "id": 1,
+        "frames": 643,
+        "source": 68,
+        "withPositions": 50,
+        "any": 46,
+        "both": 25,
+        "rebuilt": 25,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 2,
+        "frames": 702,
+        "source": 96,
+        "withPositions": 96,
+        "any": 92,
+        "both": 85,
+        "rebuilt": 85,
+        "decision": {
+          "winnerSide": 1,
+          "t": 36.914332322354255,
+          "readyAt": 37,
+          "reason": "Мяч дошёл до сетки и упал на стороне ударившего",
+          "method": "Стерео на подлёте, одна камера на падении",
+          "camera": "Л1",
+          "monoFrames": 3,
+          "approachFrames": 3,
+          "kind": "net",
+          "approachZ": 0.7773289177778382
+        },
+        "reference": {
+          "winner": 1,
+          "t": 36.9,
+          "reason": "ручная покадровая сверка: ближний игрок попал в сетку, мяч остался на его стороне"
+        }
+      },
+      {
+        "id": 3,
+        "frames": 280,
+        "source": 17,
+        "withPositions": 4,
+        "any": 3,
+        "both": 3,
+        "rebuilt": 3,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 4,
+        "frames": 16,
+        "source": 1,
+        "withPositions": 1,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 5,
+        "frames": 143,
+        "source": 17,
+        "withPositions": 17,
+        "any": 13,
+        "both": 7,
+        "rebuilt": 7,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 6,
+        "frames": 301,
+        "source": 42,
+        "withPositions": 26,
+        "any": 17,
+        "both": 11,
+        "rebuilt": 11,
+        "decision": null,
+        "reference": {
+          "t": 91.52,
+          "reason": "неясен порядок пола и стекла, победитель не размечен"
+        }
+      },
+      {
+        "id": 7,
+        "frames": 15,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 8,
+        "frames": 86,
+        "source": 5,
+        "withPositions": 5,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": {
+          "t": 115.94,
+          "reason": "неясен порядок пола и ограждения, победитель не размечен"
+        }
+      },
+      {
+        "id": 9,
+        "frames": 211,
+        "source": 29,
+        "withPositions": 24,
+        "any": 22,
+        "both": 19,
+        "rebuilt": 19,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 10,
+        "frames": 276,
+        "source": 10,
+        "withPositions": 7,
+        "any": 5,
+        "both": 4,
+        "rebuilt": 1,
+        "decision": null,
+        "reference": {
+          "winner": 1,
+          "t": 157.2,
+          "reason": "ручная сверка: после верхнего удара дальней пары мяч остался на ближней половине, законного возврата не видно; точный решающий контакт не установлен"
+        }
+      },
+      {
+        "id": 11,
+        "frames": 160,
+        "source": 3,
+        "withPositions": 2,
+        "any": 2,
+        "both": 1,
+        "rebuilt": 1,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 12,
+        "frames": 458,
+        "source": 40,
+        "withPositions": 28,
+        "any": 26,
+        "both": 20,
+        "rebuilt": 20,
+        "decision": null,
+        "reference": {
+          "winner": 1,
+          "t": 196.1,
+          "reason": "ручная сверка: удар ближнего в сетку; игровой мяч упал на ближней стороне"
+        }
+      },
+      {
+        "id": 13,
+        "frames": 268,
+        "source": 19,
+        "withPositions": 18,
+        "any": 15,
+        "both": 12,
+        "rebuilt": 12,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 14,
+        "frames": 217,
+        "source": 6,
+        "withPositions": 5,
+        "any": 5,
+        "both": 4,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 15,
+        "frames": 88,
+        "source": 1,
+        "withPositions": 1,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 16,
+        "frames": 277,
+        "source": 33,
+        "withPositions": 23,
+        "any": 11,
+        "both": 6,
+        "rebuilt": 6,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 17,
+        "frames": 252,
+        "source": 5,
+        "withPositions": 3,
+        "any": 3,
+        "both": 2,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": {
+          "winner": -1,
+          "t": 304.76,
+          "reason": "ручная сверка: после удара ближнего игрока дальние не вернули мяч, он остался на их стороне"
+        }
+      },
+      {
+        "id": 18,
+        "frames": 277,
+        "source": 24,
+        "withPositions": 24,
+        "any": 23,
+        "both": 18,
+        "rebuilt": 18,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 20,
+        "frames": 221,
+        "source": 31,
+        "withPositions": 19,
+        "any": 7,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": {
+          "winner": 1,
+          "t": 356.64,
+          "reason": "ручная сверка: удар ближнего игрока с правого угла в сетку, мяч остался на его стороне"
+        }
+      },
+      {
+        "id": 22,
+        "frames": 515,
+        "source": 69,
+        "withPositions": 43,
+        "any": 33,
+        "both": 26,
+        "rebuilt": 26,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 24,
+        "frames": 648,
+        "source": 22,
+        "withPositions": 17,
+        "any": 14,
+        "both": 9,
+        "rebuilt": 9,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 25,
+        "frames": 46,
+        "source": 2,
+        "withPositions": 2,
+        "any": 2,
+        "both": 2,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 27,
+        "frames": 33,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 28,
+        "frames": 503,
+        "source": 65,
+        "withPositions": 57,
+        "any": 44,
+        "both": 25,
+        "rebuilt": 21,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 29,
+        "frames": 58,
+        "source": 2,
+        "withPositions": 2,
+        "any": 2,
+        "both": 2,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 30,
+        "frames": 54,
+        "source": 1,
+        "withPositions": 1,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 31,
+        "frames": 1044,
+        "source": 71,
+        "withPositions": 60,
+        "any": 51,
+        "both": 38,
+        "rebuilt": 34,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 32,
+        "frames": 135,
+        "source": 1,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 33,
+        "frames": 274,
+        "source": 19,
+        "withPositions": 19,
+        "any": 16,
+        "both": 10,
+        "rebuilt": 10,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 34,
+        "frames": 114,
+        "source": 1,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 35,
+        "frames": 82,
+        "source": 8,
+        "withPositions": 6,
+        "any": 6,
+        "both": 4,
+        "rebuilt": 4,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 37,
+        "frames": 71,
+        "source": 12,
+        "withPositions": 12,
+        "any": 7,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 38,
+        "frames": 31,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 39,
+        "frames": 367,
+        "source": 13,
+        "withPositions": 7,
+        "any": 7,
+        "both": 6,
+        "rebuilt": 6,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 40,
+        "frames": 259,
+        "source": 11,
+        "withPositions": 8,
+        "any": 8,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 41,
+        "frames": 221,
+        "source": 14,
+        "withPositions": 12,
+        "any": 5,
+        "both": 3,
+        "rebuilt": 3,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 42,
+        "frames": 284,
+        "source": 37,
+        "withPositions": 35,
+        "any": 34,
+        "both": 24,
+        "rebuilt": 24,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 43,
+        "frames": 301,
+        "source": 22,
+        "withPositions": 16,
+        "any": 14,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 44,
+        "frames": 230,
+        "source": 8,
+        "withPositions": 7,
+        "any": 6,
+        "both": 6,
+        "rebuilt": 6,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 45,
+        "frames": 111,
+        "source": 6,
+        "withPositions": 5,
+        "any": 5,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 48,
+        "frames": 473,
+        "source": 30,
+        "withPositions": 16,
+        "any": 13,
+        "both": 13,
+        "rebuilt": 13,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 49,
+        "frames": 17,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 50,
+        "frames": 545,
+        "source": 41,
+        "withPositions": 18,
+        "any": 18,
+        "both": 15,
+        "rebuilt": 15,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 52,
+        "frames": 715,
+        "source": 55,
+        "withPositions": 52,
+        "any": 40,
+        "both": 32,
+        "rebuilt": 32,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 54,
+        "frames": 87,
+        "source": 7,
+        "withPositions": 4,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      }
+    ]
+  },
+  {
+    "yaw": 14,
+    "fov": 150,
+    "rows": [
+      {
+        "id": 1,
+        "frames": 643,
+        "source": 68,
+        "withPositions": 50,
+        "any": 46,
+        "both": 30,
+        "rebuilt": 30,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 2,
+        "frames": 702,
+        "source": 96,
+        "withPositions": 96,
+        "any": 93,
+        "both": 88,
+        "rebuilt": 88,
+        "decision": {
+          "winnerSide": 1,
+          "t": 36.91410559514961,
+          "readyAt": 37,
+          "reason": "Мяч дошёл до сетки и упал на стороне ударившего",
+          "method": "Стерео на подлёте, одна камера на падении",
+          "camera": "Л1",
+          "monoFrames": 3,
+          "approachFrames": 3,
+          "kind": "net",
+          "approachZ": 0.7769138509372633
+        },
+        "reference": {
+          "winner": 1,
+          "t": 36.9,
+          "reason": "ручная покадровая сверка: ближний игрок попал в сетку, мяч остался на его стороне"
+        }
+      },
+      {
+        "id": 3,
+        "frames": 280,
+        "source": 17,
+        "withPositions": 4,
+        "any": 3,
+        "both": 3,
+        "rebuilt": 3,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 4,
+        "frames": 16,
+        "source": 1,
+        "withPositions": 1,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 5,
+        "frames": 143,
+        "source": 17,
+        "withPositions": 17,
+        "any": 13,
+        "both": 13,
+        "rebuilt": 13,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 6,
+        "frames": 301,
+        "source": 42,
+        "withPositions": 26,
+        "any": 16,
+        "both": 13,
+        "rebuilt": 13,
+        "decision": null,
+        "reference": {
+          "t": 91.52,
+          "reason": "неясен порядок пола и стекла, победитель не размечен"
+        }
+      },
+      {
+        "id": 7,
+        "frames": 15,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 8,
+        "frames": 86,
+        "source": 5,
+        "withPositions": 5,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": {
+          "t": 115.94,
+          "reason": "неясен порядок пола и ограждения, победитель не размечен"
+        }
+      },
+      {
+        "id": 9,
+        "frames": 211,
+        "source": 29,
+        "withPositions": 24,
+        "any": 22,
+        "both": 20,
+        "rebuilt": 20,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 10,
+        "frames": 276,
+        "source": 10,
+        "withPositions": 7,
+        "any": 5,
+        "both": 5,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": {
+          "winner": 1,
+          "t": 157.2,
+          "reason": "ручная сверка: после верхнего удара дальней пары мяч остался на ближней половине, законного возврата не видно; точный решающий контакт не установлен"
+        }
+      },
+      {
+        "id": 11,
+        "frames": 160,
+        "source": 3,
+        "withPositions": 2,
+        "any": 2,
+        "both": 2,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 12,
+        "frames": 458,
+        "source": 40,
+        "withPositions": 28,
+        "any": 26,
+        "both": 22,
+        "rebuilt": 22,
+        "decision": null,
+        "reference": {
+          "winner": 1,
+          "t": 196.1,
+          "reason": "ручная сверка: удар ближнего в сетку; игровой мяч упал на ближней стороне"
+        }
+      },
+      {
+        "id": 13,
+        "frames": 268,
+        "source": 19,
+        "withPositions": 18,
+        "any": 16,
+        "both": 14,
+        "rebuilt": 14,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 14,
+        "frames": 217,
+        "source": 6,
+        "withPositions": 5,
+        "any": 5,
+        "both": 5,
+        "rebuilt": 1,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 15,
+        "frames": 88,
+        "source": 1,
+        "withPositions": 1,
+        "any": 1,
+        "both": 1,
+        "rebuilt": 1,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 16,
+        "frames": 277,
+        "source": 33,
+        "withPositions": 23,
+        "any": 11,
+        "both": 9,
+        "rebuilt": 9,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 17,
+        "frames": 252,
+        "source": 5,
+        "withPositions": 3,
+        "any": 3,
+        "both": 2,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": {
+          "winner": -1,
+          "t": 304.76,
+          "reason": "ручная сверка: после удара ближнего игрока дальние не вернули мяч, он остался на их стороне"
+        }
+      },
+      {
+        "id": 18,
+        "frames": 277,
+        "source": 24,
+        "withPositions": 24,
+        "any": 23,
+        "both": 22,
+        "rebuilt": 22,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 20,
+        "frames": 221,
+        "source": 31,
+        "withPositions": 19,
+        "any": 9,
+        "both": 7,
+        "rebuilt": 7,
+        "decision": null,
+        "reference": {
+          "winner": 1,
+          "t": 356.64,
+          "reason": "ручная сверка: удар ближнего игрока с правого угла в сетку, мяч остался на его стороне"
+        }
+      },
+      {
+        "id": 22,
+        "frames": 515,
+        "source": 69,
+        "withPositions": 43,
+        "any": 33,
+        "both": 31,
+        "rebuilt": 31,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 24,
+        "frames": 648,
+        "source": 22,
+        "withPositions": 17,
+        "any": 14,
+        "both": 11,
+        "rebuilt": 11,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 25,
+        "frames": 46,
+        "source": 2,
+        "withPositions": 2,
+        "any": 2,
+        "both": 2,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 27,
+        "frames": 33,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 28,
+        "frames": 503,
+        "source": 65,
+        "withPositions": 57,
+        "any": 46,
+        "both": 41,
+        "rebuilt": 33,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 29,
+        "frames": 58,
+        "source": 2,
+        "withPositions": 2,
+        "any": 2,
+        "both": 2,
+        "rebuilt": 2,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 30,
+        "frames": 54,
+        "source": 1,
+        "withPositions": 1,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 31,
+        "frames": 1044,
+        "source": 71,
+        "withPositions": 60,
+        "any": 51,
+        "both": 43,
+        "rebuilt": 38,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 32,
+        "frames": 135,
+        "source": 1,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 33,
+        "frames": 274,
+        "source": 19,
+        "withPositions": 19,
+        "any": 15,
+        "both": 12,
+        "rebuilt": 12,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 34,
+        "frames": 114,
+        "source": 1,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 35,
+        "frames": 82,
+        "source": 8,
+        "withPositions": 6,
+        "any": 5,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 37,
+        "frames": 71,
+        "source": 12,
+        "withPositions": 12,
+        "any": 6,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 38,
+        "frames": 31,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 39,
+        "frames": 367,
+        "source": 13,
+        "withPositions": 7,
+        "any": 7,
+        "both": 6,
+        "rebuilt": 6,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 40,
+        "frames": 259,
+        "source": 11,
+        "withPositions": 8,
+        "any": 7,
+        "both": 6,
+        "rebuilt": 6,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 41,
+        "frames": 221,
+        "source": 14,
+        "withPositions": 12,
+        "any": 5,
+        "both": 3,
+        "rebuilt": 3,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 42,
+        "frames": 284,
+        "source": 37,
+        "withPositions": 35,
+        "any": 33,
+        "both": 26,
+        "rebuilt": 26,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 43,
+        "frames": 301,
+        "source": 22,
+        "withPositions": 16,
+        "any": 15,
+        "both": 12,
+        "rebuilt": 12,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 44,
+        "frames": 230,
+        "source": 8,
+        "withPositions": 7,
+        "any": 6,
+        "both": 6,
+        "rebuilt": 6,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 45,
+        "frames": 111,
+        "source": 6,
+        "withPositions": 5,
+        "any": 5,
+        "both": 5,
+        "rebuilt": 5,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 48,
+        "frames": 473,
+        "source": 30,
+        "withPositions": 16,
+        "any": 13,
+        "both": 13,
+        "rebuilt": 13,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 49,
+        "frames": 17,
+        "source": 0,
+        "withPositions": 0,
+        "any": 0,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 50,
+        "frames": 545,
+        "source": 41,
+        "withPositions": 18,
+        "any": 18,
+        "both": 17,
+        "rebuilt": 17,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 52,
+        "frames": 715,
+        "source": 55,
+        "withPositions": 52,
+        "any": 40,
+        "both": 37,
+        "rebuilt": 37,
+        "decision": null,
+        "reference": null
+      },
+      {
+        "id": 54,
+        "frames": 87,
+        "source": 7,
+        "withPositions": 4,
+        "any": 1,
+        "both": 0,
+        "rebuilt": 0,
+        "decision": null,
+        "reference": null
+      }
+    ]
+  }
+]
