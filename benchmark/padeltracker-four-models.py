@@ -6,7 +6,7 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 import torch
-import yaml
+from omegaconf import OmegaConf
 from PIL import Image
 from padeltracker_compare import evaluate_video
 
@@ -37,30 +37,42 @@ def sequence(cap,start,count):
     return imgs
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('archive');p.add_argument('output',type=Path);p.add_argument('--samples',type=int,default=300);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
-    torch.set_num_threads(2);cv.setNumThreads(2)
+    p=argparse.ArgumentParser();p.add_argument('archive');p.add_argument('output',type=Path);p.add_argument('--samples',type=int,default=300)
+    p.add_argument('--assets',type=Path,default=Path('/tmp'))
+    p.add_argument('--threads',type=int,default=2)
+    a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+    torch.set_num_threads(a.threads);cv.setNumThreads(2)
     from ultralytics import YOLO
     yolo=YOLO('yolov8n.pt')
     models={};errors={};meta={'yolov8n_coco':{'sha256':digest('yolov8n.pt'),'size':1280,'confidence':0.25}}
     try:
-        cfg=yaml.safe_load(Path('/tmp/wasb/src/configs/model/wasb.yaml').read_text());m=module('wasb_hrnet','/tmp/wasb/src/models/hrnet.py').HRNet(cfg)
-        ck=torch.load('/tmp/wasb.pt',map_location='cpu',weights_only=False);m.load_state_dict(ck['model_state_dict']);models['wasb_tennis']=m.eval();meta['wasb_tennis']={'sha256':digest('/tmp/wasb.pt'),'config':cfg}
+        cfg=OmegaConf.load(a.assets/'wasb/src/configs/model/wasb.yaml')
+        m=module('wasb_hrnet',a.assets/'wasb/src/models/hrnet.py').HRNet(cfg)
+        ck=torch.load(a.assets/'wasb.pt',map_location='cpu',weights_only=True)
+        m.load_state_dict(ck['model_state_dict']);models['wasb_tennis']=m.eval()
+        meta['wasb_tennis']={'sha256':digest(a.assets/'wasb.pt'),'config':OmegaConf.to_container(cfg)}
     except Exception as e:errors['wasb_tennis']=repr(e)
     seq_len=3;bg_mode=''
     try:
-        ck=torch.load('/tmp/tracknet.pt',map_location='cpu',weights_only=False);seq_len=ck['param_dict']['seq_len'];bg_mode=ck['param_dict']['bg_mode']
+        with zipfile.ZipFile(a.assets/'tracknet.zip') as archive:
+            with archive.open('ckpts/TrackNet_best.pt') as src, (a.output/'tracknet.pt').open('wb') as dst:
+                shutil.copyfileobj(src,dst)
+        ck=torch.load(a.output/'tracknet.pt',map_location='cpu',weights_only=True);seq_len=ck['param_dict']['seq_len'];bg_mode=ck['param_dict']['bg_mode']
         dims={'':seq_len*3,'subtract':seq_len,'subtract_concat':seq_len*4,'concat':(seq_len+1)*3}
-        m=module('tracknet_model','/tmp/tracknet/model.py').TrackNet(dims[bg_mode],seq_len);m.load_state_dict(ck['model']);models['tracknetv3_detector']=m.eval();meta['tracknetv3_detector']={'sha256':digest('/tmp/tracknet.pt'),'seq_len':seq_len,'bg_mode':bg_mode}
+        m=module('tracknet_model',a.assets/'tracknet/model.py').TrackNet(dims[bg_mode],seq_len);m.load_state_dict(ck['model']);models['tracknetv3_detector']=m.eval();meta['tracknetv3_detector']={'sha256':digest(a.output/'tracknet.pt'),'seq_len':seq_len,'bg_mode':bg_mode}
+        (a.output/'tracknet.pt').unlink();del ck
     except Exception as e:errors['tracknetv3_detector']=repr(e);seq_len=3
     print('MODEL_SETUP '+json.dumps({'models':meta,'errors':errors}),flush=True)
+    if errors:raise SystemExit(2)
     rows=[]
     with zipfile.ZipFile(a.archive) as z:
         for gender,expected in [('M',53953),('F',45934)]:
-            stem='2022_BCN_Final'+gender+'_1';video=Path('/tmp')/(stem+'.mp4')
+            stem='2022_BCN_Final'+gender+'_1';video=a.output/(stem+'.mp4')
             with z.open(stem+'.mp4') as f,video.open('wb') as g:shutil.copyfileobj(f,g,1024*1024)
             cap=cv.VideoCapture(str(video));n=int(cap.get(cv.CAP_PROP_FRAME_COUNT));assert n==expected,(n,expected)
             assert (int(cap.get(cv.CAP_PROP_FRAME_WIDTH)),int(cap.get(cv.CAP_PROP_FRAME_HEIGHT)))==(1920,1080)
-            targets=np.linspace(max(seq_len,3),n-2,a.samples,dtype=int).tolist();median=None
+            targets=np.linspace(8,n-2,a.samples,dtype=int).tolist();median=None
+            if seq_len>9:raise ValueError('not enough context for first target')
             if 'tracknetv3_detector' in models and bg_mode:
                 bg=[sequence(cap,int(k),1)[0][...,::-1] for k in np.linspace(0,n-1,31,dtype=int)]
                 median=np.median(bg,axis=0);del bg
@@ -96,12 +108,13 @@ def main():
                     xy=center(hm,name=='wasb_tennis')
                     if xy:predictions[name].append({'frame':k,'x':xy[0]*1920/512,'y':xy[1]*1080/288})
                     seconds[name]+=time.perf_counter()-t
-                if i%50==0:print('PROGRESS',stem,i,len(targets),flush=True)
+                if i%20==0:print('PROGRESS',stem,i+1,len(targets),round(time.perf_counter()-start,1),seconds,flush=True)
             result={'sampled':targets,'predictions':predictions,'seconds':seconds,'wallSeconds':time.perf_counter()-start,'videoFrames':n}
-            (a.output/(stem+'-predictions.json')).write_text(json.dumps(result));cap.release();video.unlink()
+            (a.output/(stem+'-predictions.json')).write_text(json.dumps(result));cap.release()
             # Ground truth is loaded only after predictions have been saved.
             labels=json.loads(z.read('labels/'+stem+'_ball.json'));evaluation=evaluate_video(labels,result,stem,expected)
             row={'matchId':stem,'timing':seconds,**evaluation};rows.append(row);print('RESULT '+json.dumps(row),flush=True)
-            (a.output/'comparison.json').write_text(json.dumps({'models':meta,'modelErrors':errors,'rows':rows,'limitations':['300 uniform target frames per match, not all frames','Development data; no independent held-out match','2D only; no match score inference','TrackNetV3 detector only: no InpaintNet, no temporal ensemble','Original V1 labels; filename-based alignment, visual spot check required','Precision withheld: negative-frame completeness not assumed']},indent=2))
+            (a.output/'comparison.json').write_text(json.dumps({'models':meta,'modelErrors':errors,'rows':rows,'threads':a.threads,'limitations':[f'{a.samples} uniform target frames per match, not all frames','Development data; no independent held-out match','2D only; no match score inference','TrackNetV3 detector only: no InpaintNet, no temporal ensemble','Original V1 labels; filename-based alignment, visual spot check required','Precision withheld: negative-frame completeness not assumed']},indent=2))
+            video.unlink()
     if errors:raise SystemExit(2)
 if __name__=='__main__':main()

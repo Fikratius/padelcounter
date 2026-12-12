@@ -12,19 +12,27 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Dependencies and pinned upstream sources
         run: |
           python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install ultralytics==8.3.40 'numpy<2' opencv-python==4.10.0.84 pyyaml gdown
+          python -m pip install ultralytics==8.3.40 'numpy<2' opencv-python==4.10.0.84 omegaconf gdown
           git clone https://github.com/nttcom/WASB-SBDT.git /tmp/wasb
           git -C /tmp/wasb checkout 923462cacdeb3353b84ddebdedb3f4b7a8553b0f
           git clone https://github.com/qaz812345/TrackNetV3.git /tmp/tracknet
           git -C /tmp/tracknet checkout 6eda442ada1740573f200f836d93edc9a541ee86
-          gdown 14AeyIOCQ2UaQmbZLNQJa1H_eSwxUXk7z -O /tmp/wasb.pt || true
-          gdown 1CfzE87a0f6LhBp0kniSl1-89zaLCZ8cA -O /tmp/tracknet.pt || true
+          gdown 14AeyIOCQ2UaQmbZLNQJa1H_eSwxUXk7z -O /tmp/wasb.pt
+          gdown 1CfzE87a0f6LhBp0kniSl1-89zaLCZ8cA -O /tmp/tracknet.zip
+          curl -fsSL --retry 2 -o yolov8n.pt https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt
+          sha256sum -c <<'HASHES'
+          9d391239ab10c733f8e5bfadf16ab72838e7a8ebc88e8ae2038501c03d42b4bb  /tmp/wasb.pt
+          8de68d34ea2457e368e22947f1309143d60a6a7f9ddccd31cd526d4c4571bcc4  /tmp/tracknet.zip
+          f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36  yolov8n.pt
+          HASHES
       - uses: actions/cache/restore@v4
         id: archive
         with:
@@ -32,11 +40,45 @@ jobs:
           key: padeltracker-v1-8711f5d584f602fba1dcb745c2ba70a6
       - name: Download original archive
         if: steps.archive.outputs.cache-hit != 'true'
-        run: curl --fail --location --retry 2 --connect-timeout 20 --max-time 2400 'https://zenodo.org/records/14653706/files/padel-data-labels.zip?download=1' -o /tmp/padeltracker-v1.zip
+        run: |
+          python - <<'PY'
+          import concurrent.futures, os, requests, time
+          url = 'https://zenodo.org/records/14653706/files/padel-data-labels.zip?download=1'
+          size = 7143110555
+          dst = '/tmp/padeltracker-v1.zip'
+          with open(dst, 'wb') as f:
+              f.truncate(size)
+          def fetch(i):
+              lo, hi = size*i//4, size*(i+1)//4-1
+              for attempt in range(4):
+                  try:
+                      with requests.get(url, headers={'Range': f'bytes={lo}-{hi}'}, stream=True, timeout=(20,90)) as response:
+                          response.raise_for_status()
+                          if response.headers.get('Content-Range') != f'bytes {lo}-{hi}/{size}':
+                              raise ValueError('unexpected byte range')
+                          with open(dst,'r+b') as out:
+                              out.seek(lo)
+                              for data in response.iter_content(1024**2):
+                                  lo += out.write(data)
+                      if lo == hi+1:
+                          return
+                  except requests.RequestException as exc:
+                      print(str(exc), flush=True)
+                  time.sleep(20 * (attempt+1))
+              raise IOError(f'incomplete range {i}')
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              list(pool.map(fetch, range(4)))
+          PY
       - name: Verify archive
         run: echo '8711f5d584f602fba1dcb745c2ba70a6  /tmp/padeltracker-v1.zip' | md5sum -c -
+      - name: Check scratch space before caching the 7 GB archive
+        id: space
+        run: |
+          if df -Pk /tmp | awk 'NR==2 {exit !($4 > 8200000)}'; then
+            echo 'cache=yes' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/cache/save@v4
-        if: steps.archive.outputs.cache-hit != 'true'
+        if: steps.archive.outputs.cache-hit != 'true' && steps.space.outputs.cache == 'yes'
         with:
           path: /tmp/padeltracker-v1.zip
           key: padeltracker-v1-8711f5d584f602fba1dcb745c2ba70a6
