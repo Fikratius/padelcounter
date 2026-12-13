@@ -1,0 +1,544 @@
+{
+  "matchId": "padelvic-panasonic",
+  "durationSeconds": 4388.04,
+  "source": "https://github.com/UPC-ViRVIG/PadelVic",
+  "sourceArtifact": "https://github.com/Fikratius/padelcounter/actions/runs/49180329781",
+  "clock": "author frame numbers interpreted at original Panasonic 50fps; author duration column uses 30fps and is not authoritative",
+  "teamIdentityCertified": false,
+  "referenceComplete": false,
+  "authorInventoryComplete": false,
+  "rows": [
+    {
+      "id": 1,
+      "startframe": 60,
+      "endframe": 702,
+      "start": 1.2,
+      "end": 14.04,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 2,
+      "startframe": 1150,
+      "endframe": 1851,
+      "start": 23,
+      "end": 37.02,
+      "outcome": {
+        "winnerSide": 1,
+        "terminalTime": 36.9,
+        "source": "prior manual review",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 3,
+      "startframe": 2361,
+      "endframe": 2920,
+      "start": 47.22,
+      "end": 58.4,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 4,
+      "startframe": 3201,
+      "endframe": 3232,
+      "start": 64.02,
+      "end": 64.64,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 5,
+      "startframe": 3346,
+      "endframe": 3630,
+      "start": 66.92,
+      "end": 72.6,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 6,
+      "startframe": 3976,
+      "endframe": 4576,
+      "start": 79.52,
+      "end": 91.52,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 7,
+      "startframe": 5204,
+      "endframe": 5232,
+      "start": 104.08,
+      "end": 104.64,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 8,
+      "startframe": 5626,
+      "endframe": 5797,
+      "start": 112.52,
+      "end": 115.94,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 9,
+      "startframe": 6312,
+      "endframe": 6732,
+      "start": 126.24,
+      "end": 134.64,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 10,
+      "startframe": 7312,
+      "endframe": 7863,
+      "start": 146.24,
+      "end": 157.26,
+      "outcome": {
+        "winnerSide": 1,
+        "terminalTime": 157.2,
+        "source": "prior manual review",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 11,
+      "startframe": 8287,
+      "endframe": 8607,
+      "start": 165.74,
+      "end": 172.14,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 12,
+      "startframe": 8893,
+      "endframe": 9808,
+      "start": 177.86,
+      "end": 196.16,
+      "outcome": {
+        "winnerSide": 1,
+        "terminalTime": 196.1,
+        "source": "prior manual review",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 13,
+      "startframe": 10653,
+      "endframe": 11188,
+      "start": 213.06,
+      "end": 223.76,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 14,
+      "startframe": 11460,
+      "endframe": 11893,
+      "start": 229.2,
+      "end": 237.86,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 15,
+      "startframe": 12325,
+      "endframe": 12500,
+      "start": 246.5,
+      "end": 250,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 16,
+      "startframe": 13727,
+      "endframe": 14280,
+      "start": 274.54,
+      "end": 285.6,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 17,
+      "startframe": 14747,
+      "endframe": 15250,
+      "start": 294.94,
+      "end": 305,
+      "outcome": {
+        "winnerSide": -1,
+        "terminalTime": 304.76,
+        "source": "prior manual review",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 18,
+      "startframe": 16115,
+      "endframe": 16668,
+      "start": 322.3,
+      "end": 333.36,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 19,
+      "startframe": 16990,
+      "endframe": 17182,
+      "start": 339.8,
+      "end": 343.64,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 20,
+      "startframe": 17398,
+      "endframe": 17838,
+      "start": 347.96,
+      "end": 356.76,
+      "outcome": {
+        "winnerSide": 1,
+        "terminalTime": 356.64,
+        "source": "prior manual review",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 21,
+      "startframe": 18357,
+      "endframe": 18401,
+      "start": 367.14,
+      "end": 368.02,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 22,
+      "startframe": 18662,
+      "endframe": 19690,
+      "start": 373.24,
+      "end": 393.8,
+      "outcome": {
+        "winnerSide": 1,
+        "terminalTime": 393.58500000000004,
+        "source": "historical manual review, SWOOSH-Panasonic-continuous.html (2026-12-11); not freshly reverified",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 23,
+      "startframe": 20223,
+      "endframe": 20360,
+      "start": 404.46,
+      "end": 407.2,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 24,
+      "startframe": 20915,
+      "endframe": 22210,
+      "start": 418.3,
+      "end": 444.2,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 25,
+      "startframe": 23327,
+      "endframe": 23419,
+      "start": 466.54,
+      "end": 468.38,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 26,
+      "startframe": 23763,
+      "endframe": 23970,
+      "start": 475.26,
+      "end": 479.4,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 27,
+      "startframe": 24350,
+      "endframe": 24415,
+      "start": 487,
+      "end": 488.3,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 28,
+      "startframe": 24656,
+      "endframe": 25660,
+      "start": 493.12,
+      "end": 513.2,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 29,
+      "startframe": 26120,
+      "endframe": 26234,
+      "start": 522.4,
+      "end": 524.68,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 30,
+      "startframe": 26483,
+      "endframe": 26590,
+      "start": 529.66,
+      "end": 531.8,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 31,
+      "startframe": 26820,
+      "endframe": 28907,
+      "start": 536.4,
+      "end": 578.14,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 32,
+      "startframe": 29575,
+      "endframe": 29845,
+      "start": 591.5,
+      "end": 596.9,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 33,
+      "startframe": 30368,
+      "endframe": 30914,
+      "start": 607.36,
+      "end": 618.28,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 34,
+      "startframe": 32035,
+      "endframe": 32262,
+      "start": 640.7,
+      "end": 645.24,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 35,
+      "startframe": 32650,
+      "endframe": 32812,
+      "start": 653,
+      "end": 656.24,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 36,
+      "startframe": 33082,
+      "endframe": 33900,
+      "start": 661.64,
+      "end": 678,
+      "outcome": {
+        "winnerSide": 1,
+        "terminalTime": 677.345,
+        "source": "historical manual review, SWOOSH-Panasonic-continuous.html (2026-12-11); not freshly reverified",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 37,
+      "startframe": 34515,
+      "endframe": 34657,
+      "start": 690.3,
+      "end": 693.14,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 38,
+      "startframe": 35712,
+      "endframe": 35773,
+      "start": 714.24,
+      "end": 715.46,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 39,
+      "startframe": 35881,
+      "endframe": 36615,
+      "start": 717.62,
+      "end": 732.3,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 40,
+      "startframe": 37097,
+      "endframe": 37615,
+      "start": 741.94,
+      "end": 752.3,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 41,
+      "startframe": 38171,
+      "endframe": 38612,
+      "start": 763.42,
+      "end": 772.24,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 42,
+      "startframe": 38990,
+      "endframe": 39557,
+      "start": 779.8,
+      "end": 791.14,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 43,
+      "startframe": 40630,
+      "endframe": 41230,
+      "start": 812.6,
+      "end": 824.6,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 44,
+      "startframe": 41674,
+      "endframe": 42132,
+      "start": 833.48,
+      "end": 842.64,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 45,
+      "startframe": 42481,
+      "endframe": 42702,
+      "start": 849.62,
+      "end": 854.04,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 46,
+      "startframe": 43730,
+      "endframe": 43832,
+      "start": 874.6,
+      "end": 876.64,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 47,
+      "startframe": 44209,
+      "endframe": 44271,
+      "start": 884.18,
+      "end": 885.42,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 48,
+      "startframe": 44638,
+      "endframe": 45583,
+      "start": 892.76,
+      "end": 911.66,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 49,
+      "startframe": 46461,
+      "endframe": 46495,
+      "start": 929.22,
+      "end": 929.9,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 50,
+      "startframe": 46862,
+      "endframe": 47951,
+      "start": 937.24,
+      "end": 959.02,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 51,
+      "startframe": 48894,
+      "endframe": 49182,
+      "start": 977.88,
+      "end": 983.64,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 52,
+      "startframe": 49621,
+      "endframe": 51050,
+      "start": 992.42,
+      "end": 1021,
+      "outcome": {
+        "winnerSide": 1,
+        "terminalTime": 1020.915,
+        "source": "historical manual review, SWOOSH-Panasonic-continuous.html (2026-12-11); not freshly reverified",
+        "quality": "historical_review_not_freshly_reverified"
+      },
+      "reviewStatus": "historical_winner"
+    },
+    {
+      "id": 53,
+      "startframe": 51509,
+      "endframe": 51699,
+      "start": 1030.18,
+      "end": 1033.98,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    },
+    {
+      "id": 54,
+      "startframe": 52438,
+      "endframe": 52611,
+      "start": 1048.76,
+      "end": 1052.22,
+      "outcome": null,
+      "reviewStatus": "unresolved"
+    }
+  ],
+  "uncoveredAfter": 1052.22,
+  "limitations": [
+    "Author Plays sheet provides 54 intervals, not a complete point journal; lets/faults cannot be distinguished from scored points by duration alone.",
+    "No stable team mapping and no independently confirmed final score.",
+    "Research use only per source dataset terms."
+  ]
+}

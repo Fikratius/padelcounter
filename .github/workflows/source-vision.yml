@@ -28,6 +28,8 @@ jobs:
       - run: node benchmark/source_vision/replay.js dist/source-vision/historical-candidates.json dist/source-vision/historical-replay.json
       - run: node tests/source-vision-team.test.js
       - run: node tests/source-vision-events.test.js
+      - run: node benchmark/source_vision/test_reference_gate.js
+      - run: node benchmark/source_vision/reference_gate.js benchmark/source_vision/reference_inventory.json dist/source-vision/independent-reference-status.json
       - run: python benchmark/source_vision/test_stream.py
       - run: python benchmark/source_vision/test_players.py
       - run: python benchmark/source_vision/smoke.py dist/source-vision/smoke
