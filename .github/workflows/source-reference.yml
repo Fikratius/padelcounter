@@ -1,0 +1,41 @@
+name: SWOOSH independent reference acquisition
+on:
+  push:
+    branches: [swoosh/source-vision]
+    paths: ['.github/workflows/source-reference.yml','benchmark/source_vision/reference_*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl
+      - run: |
+          mkdir -p dist/reference
+          curl -fLsS --max-time 60 'https://www.dropbox.com/scl/fi/g8usouvynhxb8jkoumqop/PadelVic_Panasonic_labeling-all-shared.xlsx?rlkey=5zs59cg3q4doiio75bak5255h&dl=1' -o dist/reference/author.xlsx
+          python benchmark/source_vision/reference_inventory.py dist/reference/author.xlsx dist/reference/inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: author-reference-inventory
+          path: dist/reference/inventory.json
+  visual-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'imageio-ffmpeg==0.6.0'
+      - run: python benchmark/source_vision/reference_sheets.py dist/reference-sheets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-rally-end-review
+          path: dist/reference-sheets/*
+          retention-days: 7
