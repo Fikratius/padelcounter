@@ -8,7 +8,9 @@ q=evaluateMatch({...r,complete:true},p);assert.equal(q.counts.extra,1);assert.eq
 assert.throws(()=>evaluateMatch(r,{...p,clockId:'other'}));assert.throws(()=>evaluateMatch(r,{...p,points:[p.points[0],p.points[0]]}));
 assert.equal(evaluateMatch({...r,points:[{t:1,winnerSide:1},{t:1.6,winnerSide:1}]},{...p,points:[{t:.6,winnerSide:1},{t:1.1,winnerSide:1}]},{tolerance:.5}).counts.correct,2);
 const points=Array.from({length:24},(_,i)=>({t:i+1,team:0})),rules={format:'advantage',setsToWin:1},full={...base,coordinateSystem:'stable-team',complete:true,rules,points};
-assert.deepEqual(scoreJournal(points,rules).setScores,[[6,0]]);assert.equal(evaluateMatch(full,full).fullMatchPass,true);
+assert.deepEqual(scoreJournal(points,rules).setScores,[[6,0]]);assert.equal(evaluateMatch(full,full).fullMatchPass,false); // no certified coverage
+const coverage={duration:30,coveredSeconds:30,uncoveredSeconds:0,gaps:[],continuousCertified:true};
+assert.equal(evaluateMatch(full,{...full,coverage}).fullMatchPass,true);
 assert.equal(evaluateMatch(full,{...full,complete:false}).score.predicted,null);
 assert.equal(evaluateMatch(full,{...full,rules:{...rules,format:'golden'}}).fullMatchPass,false);
 assert.throws(()=>scoreJournal([...points,{team:0}],rules));
