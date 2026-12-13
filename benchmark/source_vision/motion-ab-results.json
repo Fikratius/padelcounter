@@ -1,0 +1,55 @@
+{
+  "source": "https://github.com/Fikratius/padelcounter/actions/runs/49180403642",
+  "archive": {
+    "prior_clock": {
+      "baseline": {
+        "marks": 201,
+        "oracle": 89,
+        "correct": 15,
+        "wrong": 14,
+        "missing": 172
+      },
+      "image_motion": {
+        "marks": 201,
+        "oracle": 89,
+        "correct": 14,
+        "wrong": 11,
+        "missing": 176
+      }
+    },
+    "zero_clock": {
+      "baseline": {
+        "marks": 201,
+        "oracle": 64,
+        "correct": 9,
+        "wrong": 19,
+        "missing": 173
+      },
+      "image_motion": {
+        "marks": 201,
+        "oracle": 64,
+        "correct": 8,
+        "wrong": 14,
+        "missing": 179
+      }
+    }
+  },
+  "original45": {
+    "baseline": {
+      "published": 352,
+      "contactCandidates": 61,
+      "verifiedPoints": 0
+    },
+    "image_motion": {
+      "published": 393,
+      "contactCandidates": 41,
+      "verifiedPoints": 0
+    }
+  },
+  "decision": "do_not_promote_image_motion_to_default",
+  "limitations": [
+    "Prior offsets were selected in historical work, not independently certified.",
+    "Original pilot publication count is not correctness; no fresh pixel truth for entire pilot.",
+    "No score comparison achieved."
+  ]
+}

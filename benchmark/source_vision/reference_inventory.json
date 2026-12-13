@@ -15,7 +15,22 @@
       "start": 1.2,
       "end": 14.04,
       "outcome": null,
-      "reviewStatus": "unresolved"
+      "reviewStatus": "visual_review_inconclusive",
+      "visualReview": {
+        "interval": [
+          12.44,
+          15.44
+        ],
+        "note": "Обе камеры: в 14.24 игрок в чёрном резко смещается влево к боковой стене; после этого игроки расслабляют стойки. Последний контакт мяча и порядок касания стены/пола в доступных дискретных кадрах не видны.",
+        "cameraSheets": [
+          "1-panasonic.jpg",
+          "1-gopro.jpg"
+        ],
+        "sourceRun": 49180575199,
+        "approximateTimestamps": true,
+        "sampleSpacingSeconds": 0.6,
+        "winnerVerified": false
+      }
     },
     {
       "id": 2,
@@ -38,7 +53,22 @@
       "start": 47.22,
       "end": 58.4,
       "outcome": null,
-      "reviewStatus": "unresolved"
+      "reviewStatus": "visual_review_inconclusive",
+      "visualReview": {
+        "interval": [
+          56.8,
+          59.8
+        ],
+        "note": "Обе камеры: около 57.4 виден летящий мяч на ближней половине, игрок в чёрном сближается, затем наклоняется и около 58.6 держит руку с мячом. Последний легальный удар и порядок контактов не доказаны.",
+        "cameraSheets": [
+          "3-panasonic.jpg",
+          "3-gopro.jpg"
+        ],
+        "sourceRun": 49180575199,
+        "approximateTimestamps": true,
+        "sampleSpacingSeconds": 0.6,
+        "winnerVerified": false
+      }
     },
     {
       "id": 4,
@@ -56,7 +86,22 @@
       "start": 66.92,
       "end": 72.6,
       "outcome": null,
-      "reviewStatus": "unresolved"
+      "reviewStatus": "visual_review_inconclusive",
+      "visualReview": {
+        "interval": [
+          71,
+          74
+        ],
+        "note": "Обе камеры: игрок в белом движется к правому стеклу, наклоняется с ракеткой около 72.2–72.8, затем выходит из игровой стойки; отражение игрока в стекле даёт дополнительный риск ложных кандидатов. Мяч и решающий контакт не разделены.",
+        "cameraSheets": [
+          "5-panasonic.jpg",
+          "5-gopro.jpg"
+        ],
+        "sourceRun": 49180575199,
+        "approximateTimestamps": true,
+        "sampleSpacingSeconds": 0.6,
+        "winnerVerified": false
+      }
     },
     {
       "id": 6,
@@ -92,7 +137,22 @@
       "start": 126.24,
       "end": 134.64,
       "outcome": null,
-      "reviewStatus": "unresolved"
+      "reviewStatus": "visual_review_inconclusive",
+      "visualReview": {
+        "interval": [
+          133.04,
+          136.04
+        ],
+        "note": "Обе камеры: дальний оранжевый игрок смещается вправо, на 134.24 виден мяч у ближней задней зоны, около 134.84 белый игрок наклоняется к мячу, далее игра прекращается. Порядок контактов пола и стекла на редких кадрах не установлен.",
+        "cameraSheets": [
+          "9-panasonic.jpg",
+          "9-gopro.jpg"
+        ],
+        "sourceRun": 49180575199,
+        "approximateTimestamps": true,
+        "sampleSpacingSeconds": 0.6,
+        "winnerVerified": false
+      }
     },
     {
       "id": 10,
@@ -540,5 +600,45 @@
     "Author Plays sheet provides 54 intervals, not a complete point journal; lets/faults cannot be distinguished from scored points by duration alone.",
     "No stable team mapping and no independently confirmed final score.",
     "Research use only per source dataset terms."
-  ]
+  ],
+  "appearanceReference": {
+    "teams": [
+      {
+        "id": "A",
+        "shirtColors": [
+          "black",
+          "white"
+        ]
+      },
+      {
+        "id": "B",
+        "shirtColors": [
+          "red",
+          "orange"
+        ]
+      }
+    ],
+    "observedNearTeam": "A",
+    "sampleIntervals": [
+      [
+        12.44,
+        15.44
+      ],
+      [
+        56.8,
+        59.8
+      ],
+      [
+        71,
+        74
+      ],
+      [
+        133.04,
+        136.04
+      ]
+    ],
+    "sourceRun": 49180575199,
+    "quality": "visual_observation_only_early_match",
+    "fullMatchCertified": false
+  }
 }
