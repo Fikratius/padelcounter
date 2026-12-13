@@ -1,0 +1,643 @@
+{
+  "models": {
+    "yolov8n_coco": {
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "size": 1280,
+      "confidence": 0.25
+    },
+    "wasb_tennis": {
+      "sha256": "9d391239ab10c733f8e5bfadf16ab72838e7a8ebc88e8ae2038501c03d42b4bb",
+      "config": {
+        "name": "hrnet",
+        "frames_in": 3,
+        "frames_out": 3,
+        "inp_height": 288,
+        "inp_width": 512,
+        "out_height": 288,
+        "out_width": 512,
+        "rgb_diff": false,
+        "out_scales": [
+          0
+        ],
+        "MODEL": {
+          "EXTRA": {
+            "FINAL_CONV_KERNEL": 1,
+            "PRETRAINED_LAYERS": [
+              "*"
+            ],
+            "STEM": {
+              "INPLANES": 64,
+              "STRIDES": [
+                1,
+                1
+              ]
+            },
+            "STAGE1": {
+              "NUM_MODULES": 1,
+              "NUM_BRANCHES": 1,
+              "BLOCK": "BOTTLENECK",
+              "NUM_BLOCKS": [
+                1
+              ],
+              "NUM_CHANNELS": [
+                32
+              ],
+              "FUSE_METHOD": "SUM"
+            },
+            "STAGE2": {
+              "NUM_MODULES": 1,
+              "NUM_BRANCHES": 2,
+              "BLOCK": "BASIC",
+              "NUM_BLOCKS": [
+                2,
+                2
+              ],
+              "NUM_CHANNELS": [
+                16,
+                32
+              ],
+              "FUSE_METHOD": "SUM"
+            },
+            "STAGE3": {
+              "NUM_MODULES": 1,
+              "NUM_BRANCHES": 3,
+              "BLOCK": "BASIC",
+              "NUM_BLOCKS": [
+                2,
+                2,
+                2
+              ],
+              "NUM_CHANNELS": [
+                16,
+                32,
+                64
+              ],
+              "FUSE_METHOD": "SUM"
+            },
+            "STAGE4": {
+              "NUM_MODULES": 1,
+              "NUM_BRANCHES": 4,
+              "BLOCK": "BASIC",
+              "NUM_BLOCKS": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "NUM_CHANNELS": [
+                16,
+                32,
+                64,
+                128
+              ],
+              "FUSE_METHOD": "SUM"
+            },
+            "DECONV": {
+              "NUM_DECONVS": 0,
+              "KERNEL_SIZE": [],
+              "NUM_BASIC_BLOCKS": 2
+            }
+          },
+          "INIT_WEIGHTS": true
+        }
+      }
+    },
+    "tracknetv3_detector": {
+      "sha256": "df867641a02712b021f04548ff4b1208ddfdb47f629ab2094ceb978667e83b1a",
+      "seq_len": 8,
+      "bg_mode": "concat"
+    }
+  },
+  "modelErrors": {},
+  "rows": [
+    {
+      "matchId": "2022_BCN_FinalM_1",
+      "timing": {
+        "color_motion": 2.6721326369995495,
+        "yolov8n_coco": 97.89279112600093,
+        "wasb_tennis": 379.5515061300008,
+        "tracknetv3_detector": 1077.4189004770026
+      },
+      "frameNumberOffset": 0,
+      "clockBasis": "explicit original frame filenames; visual alignment check still required",
+      "referenceImageCount": 53888,
+      "missingReferenceFramesTotal": 65,
+      "sampledFrames": 300,
+      "eligibleSampledFrames": 299,
+      "missingSampledFrames": [
+        368
+      ],
+      "ambiguousSampledFrames": [],
+      "metrics": {
+        "color_motion": {
+          "totalPredictions": 81,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 81,
+              "matched": 25,
+              "missed": 78,
+              "unmatchedPredictions": 56,
+              "recall": 0.24271844660194175,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 80.85072670980476,
+              "comparedCenters": 37,
+              "unknownLabelPredictions": 44,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 81,
+              "matched": 29,
+              "missed": 74,
+              "unmatchedPredictions": 52,
+              "recall": 0.2815533980582524,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 80.85072670980476,
+              "comparedCenters": 37,
+              "unknownLabelPredictions": 44,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 81,
+              "matched": 31,
+              "missed": 72,
+              "unmatchedPredictions": 50,
+              "recall": 0.30097087378640774,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 80.85072670980476,
+              "comparedCenters": 37,
+              "unknownLabelPredictions": 44,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        },
+        "yolov8n_coco": {
+          "totalPredictions": 48,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 48,
+              "matched": 12,
+              "missed": 91,
+              "unmatchedPredictions": 36,
+              "recall": 0.11650485436893204,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 8.233370422948004,
+              "comparedCenters": 15,
+              "unknownLabelPredictions": 33,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 48,
+              "matched": 14,
+              "missed": 89,
+              "unmatchedPredictions": 34,
+              "recall": 0.13592233009708737,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 8.233370422948004,
+              "comparedCenters": 15,
+              "unknownLabelPredictions": 33,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 48,
+              "matched": 14,
+              "missed": 89,
+              "unmatchedPredictions": 34,
+              "recall": 0.13592233009708737,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 8.233370422948004,
+              "comparedCenters": 15,
+              "unknownLabelPredictions": 33,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        },
+        "wasb_tennis": {
+          "totalPredictions": 159,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 159,
+              "matched": 52,
+              "missed": 51,
+              "unmatchedPredictions": 107,
+              "recall": 0.5048543689320388,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 3.6235588898436197,
+              "comparedCenters": 66,
+              "unknownLabelPredictions": 93,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 159,
+              "matched": 62,
+              "missed": 41,
+              "unmatchedPredictions": 97,
+              "recall": 0.6019417475728155,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 3.6235588898436197,
+              "comparedCenters": 66,
+              "unknownLabelPredictions": 93,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 159,
+              "matched": 65,
+              "missed": 38,
+              "unmatchedPredictions": 94,
+              "recall": 0.6310679611650486,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 3.6235588898436197,
+              "comparedCenters": 66,
+              "unknownLabelPredictions": 93,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        },
+        "tracknetv3_detector": {
+          "totalPredictions": 219,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 219,
+              "matched": 62,
+              "missed": 41,
+              "unmatchedPredictions": 157,
+              "recall": 0.6019417475728155,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 16.21446650139245,
+              "comparedCenters": 89,
+              "unknownLabelPredictions": 130,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 219,
+              "matched": 74,
+              "missed": 29,
+              "unmatchedPredictions": 145,
+              "recall": 0.7184466019417476,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 16.21446650139245,
+              "comparedCenters": 89,
+              "unknownLabelPredictions": 130,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalM_1",
+              "clockId": "original-frame-index",
+              "frames": 299,
+              "positiveFrames": 103,
+              "predictions": 219,
+              "matched": 82,
+              "missed": 21,
+              "unmatchedPredictions": 137,
+              "recall": 0.7961165048543689,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 16.21446650139245,
+              "comparedCenters": 89,
+              "unknownLabelPredictions": 130,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "matchId": "2022_BCN_FinalF_1",
+      "timing": {
+        "color_motion": 2.6017641230014306,
+        "yolov8n_coco": 96.36804653099807,
+        "wasb_tennis": 387.4679716879991,
+        "tracknetv3_detector": 1087.8121170140048
+      },
+      "frameNumberOffset": 0,
+      "clockBasis": "explicit original frame filenames; visual alignment check still required",
+      "referenceImageCount": 45934,
+      "missingReferenceFramesTotal": 0,
+      "sampledFrames": 300,
+      "eligibleSampledFrames": 300,
+      "missingSampledFrames": [],
+      "ambiguousSampledFrames": [],
+      "metrics": {
+        "color_motion": {
+          "totalPredictions": 85,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 85,
+              "matched": 58,
+              "missed": 194,
+              "unmatchedPredictions": 27,
+              "recall": 0.23015873015873015,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 40.829412286671825,
+              "comparedCenters": 77,
+              "unknownLabelPredictions": 8,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 85,
+              "matched": 70,
+              "missed": 182,
+              "unmatchedPredictions": 15,
+              "recall": 0.2777777777777778,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 40.829412286671825,
+              "comparedCenters": 77,
+              "unknownLabelPredictions": 8,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 85,
+              "matched": 71,
+              "missed": 181,
+              "unmatchedPredictions": 14,
+              "recall": 0.28174603174603174,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 40.829412286671825,
+              "comparedCenters": 77,
+              "unknownLabelPredictions": 8,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        },
+        "yolov8n_coco": {
+          "totalPredictions": 52,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 52,
+              "matched": 32,
+              "missed": 220,
+              "unmatchedPredictions": 20,
+              "recall": 0.12698412698412698,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 61.78240182975401,
+              "comparedCenters": 48,
+              "unknownLabelPredictions": 4,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 52,
+              "matched": 38,
+              "missed": 214,
+              "unmatchedPredictions": 14,
+              "recall": 0.15079365079365079,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 61.78240182975401,
+              "comparedCenters": 48,
+              "unknownLabelPredictions": 4,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 52,
+              "matched": 39,
+              "missed": 213,
+              "unmatchedPredictions": 13,
+              "recall": 0.15476190476190477,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 61.78240182975401,
+              "comparedCenters": 48,
+              "unknownLabelPredictions": 4,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        },
+        "wasb_tennis": {
+          "totalPredictions": 189,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 189,
+              "matched": 131,
+              "missed": 121,
+              "unmatchedPredictions": 58,
+              "recall": 0.5198412698412699,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 12.478367239430447,
+              "comparedCenters": 179,
+              "unknownLabelPredictions": 10,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 189,
+              "matched": 157,
+              "missed": 95,
+              "unmatchedPredictions": 32,
+              "recall": 0.623015873015873,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 12.478367239430447,
+              "comparedCenters": 179,
+              "unknownLabelPredictions": 10,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 189,
+              "matched": 170,
+              "missed": 82,
+              "unmatchedPredictions": 19,
+              "recall": 0.6746031746031746,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 12.478367239430447,
+              "comparedCenters": 179,
+              "unknownLabelPredictions": 10,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        },
+        "tracknetv3_detector": {
+          "totalPredictions": 247,
+          "excludedPredictions": 0,
+          "thresholds": [
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 247,
+              "matched": 166,
+              "missed": 86,
+              "unmatchedPredictions": 81,
+              "recall": 0.6587301587301587,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 18.439382901120005,
+              "comparedCenters": 233,
+              "unknownLabelPredictions": 14,
+              "tolerancePx": 5,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 247,
+              "matched": 203,
+              "missed": 49,
+              "unmatchedPredictions": 44,
+              "recall": 0.8055555555555556,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 18.439382901120005,
+              "comparedCenters": 233,
+              "unknownLabelPredictions": 14,
+              "tolerancePx": 10,
+              "referenceComplete": false
+            },
+            {
+              "matchId": "2022_BCN_FinalF_1",
+              "clockId": "original-frame-index",
+              "frames": 300,
+              "positiveFrames": 252,
+              "predictions": 247,
+              "matched": 217,
+              "missed": 35,
+              "unmatchedPredictions": 30,
+              "recall": 0.8611111111111112,
+              "precision": null,
+              "f1": null,
+              "meanCenterErrorPx": 18.439382901120005,
+              "comparedCenters": 233,
+              "unknownLabelPredictions": 14,
+              "tolerancePx": 15,
+              "referenceComplete": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "threads": 2,
+  "limitations": [
+    "300 uniform target frames per match, not all frames",
+    "Development data; no independent held-out match",
+    "2D only; no match score inference",
+    "TrackNetV3 detector only: no InpaintNet, no temporal ensemble",
+    "Original V1 labels; filename-based alignment, visual spot check required",
+    "Precision withheld: negative-frame completeness not assumed"
+  ]
+}

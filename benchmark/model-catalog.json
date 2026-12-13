@@ -12,20 +12,21 @@
     "development": "WPT male final",
     "previouslyInspected": "WPT female final; do not claim independent held-out validation",
     "independentTest": "additional match required",
-    "ambiguousReferencePolicy": "exclude and report multi-ball and missing image rows"
+    "ambiguousReferencePolicy": "exclude and report multi-ball and missing image rows",
+    "measuredSample": "padeltracker100-results/audit.json"
   },
   "models": [
     {
       "id": "color_motion",
       "kind": "classical baseline",
-      "status": "implemented; full archive run requested"
+      "status": "measured on 600 common targets (355 labeled positives), run 48965052212"
     },
     {
       "id": "yolov8n_coco",
       "source": "https://github.com/ultralytics/ultralytics",
       "checkpoint": "yolov8n.pt",
       "trainingDomain": "COCO",
-      "status": "CPU probe configured; no measured result",
+      "status": "measured on 600 common targets (355 labeled positives), run 48965052212",
       "licenseReview": "AGPL or enterprise terms; do not embed into commercial product without review"
     },
     {
@@ -33,15 +34,16 @@
       "source": "https://github.com/qaz812345/TrackNetV3",
       "checkpointSource": "https://drive.google.com/file/d/1CfzE87a0f6LhBp0kniSl1-89zaLCZ8cA/view",
       "trainingDomain": "badminton shuttlecock",
-      "status": "registered; no checkpoint or inference verified",
-      "licenseReview": "upstream declares MIT for code and checkpoints"
+      "status": "measured on 600 common targets (355 labeled positives), run 48965052212; detector only, offline background",
+      "licenseReview": "upstream declares MIT for code and checkpoints",
+      "predictionKey": "tracknetv3_detector"
     },
     {
       "id": "wasb_tennis",
       "source": "https://github.com/nttcom/WASB-SBDT",
       "checkpointSource": "https://drive.google.com/file/d/14AeyIOCQ2UaQmbZLNQJa1H_eSwxUXk7z/view",
       "trainingDomain": "tennis",
-      "status": "registered; no checkpoint or inference verified",
+      "status": "measured on 600 common targets (355 labeled positives), run 48965052212",
       "licenseReview": "MIT code, verify specific weight terms"
     }
   ]
