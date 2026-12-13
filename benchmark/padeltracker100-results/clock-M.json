@@ -1,0 +1,134 @@
+[
+  {
+    "match": "M",
+    "frame": 188,
+    "sha256BGR": "f1bf89a16b0216ee90c9cccbf72aad4b6484563e73569dee3b8775ddd061fcbd",
+    "bbox": [
+      1221.11,
+      216.71,
+      10.45,
+      10.28
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 2894,
+    "sha256BGR": "22469c1f897572c4f99aae411f0046dd974550d137ff01b46f76edd577f06310",
+    "bbox": [
+      551.99,
+      510.72,
+      10.26,
+      9.91
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 4518,
+    "sha256BGR": "e65ac063f93ef5f09a4dca27f75d639eca5f2a550c4ff40af09f643001a34dab",
+    "bbox": [
+      628.3,
+      341.15,
+      9.19,
+      8.8
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 6141,
+    "sha256BGR": "eda1b8be584521bb7bbdbbe5b09a36defc7e938572190801c0ec8ccccdb28b8d",
+    "bbox": [
+      412.36,
+      654.29,
+      12.02,
+      11.49
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 8667,
+    "sha256BGR": "c23615a2ce501d89351f6b176532a20b441a84e37ab85d9c8209393c2bb61008",
+    "bbox": [
+      1004.84,
+      353.93,
+      8.24,
+      8.06
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 10471,
+    "sha256BGR": "fcd0d86d24f6ddbe869972d74dcd1b059523a71f3c65f2b638a98641942465a9",
+    "bbox": [
+      984.02,
+      498.73,
+      10.82,
+      10.22
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 12275,
+    "sha256BGR": "83423004ab6f33d56adec560959313bdf76e43bd06ff173d97e1571a007e83a6",
+    "bbox": [
+      719.19,
+      265.4,
+      8.15,
+      8.01
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 13899,
+    "sha256BGR": "8eeac83975a72ef155ef369a79f733c9a6fffd3e1aaf98e0f0cdd2f72f173d42",
+    "bbox": [
+      761.98,
+      257.38,
+      6.09,
+      7.26
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 15703,
+    "sha256BGR": "caf93eb9601b5e37b7bd22764cfd8ea87ddf92c26b0676105f7af7cafd5d0279",
+    "bbox": [
+      1139.73,
+      349.97,
+      9.67,
+      9.28
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 17507,
+    "sha256BGR": "61caf90ff63894512e8aed456fe352aece5e857a3acce88c3a202c849cdf4ed7",
+    "bbox": [
+      807.62,
+      233.58,
+      7.47,
+      7.32
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 19131,
+    "sha256BGR": "291ac11c2977f4b706f065328ce12cd6448a760a141fc219f9ab118a0a26dd1d",
+    "bbox": [
+      919.45,
+      646.7,
+      6.56,
+      8.2
+    ]
+  },
+  {
+    "match": "M",
+    "frame": 21296,
+    "sha256BGR": "600e7ca8eb01ef0a7e853e858976d7129fd5e39dfe20ca4f80fd90dc5cd48dae",
+    "bbox": [
+      1282.82,
+      382.49,
+      8.94,
+      8.65
+    ]
+  }
+]

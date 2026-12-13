@@ -1,0 +1,48 @@
+{
+  "M": {
+    "n": 103,
+    "color_motion": [
+      3,
+      29,
+      9
+    ],
+    "yolov8n_coco": [
+      5,
+      14,
+      5
+    ],
+    "wasb_tennis": [
+      19,
+      62,
+      25
+    ],
+    "tracknetv3_detector": [
+      23,
+      74,
+      30
+    ]
+  },
+  "F": {
+    "n": 235,
+    "color_motion": [
+      21,
+      63,
+      29
+    ],
+    "yolov8n_coco": [
+      14,
+      36,
+      19
+    ],
+    "wasb_tennis": [
+      61,
+      147,
+      69
+    ],
+    "tracknetv3_detector": [
+      65,
+      191,
+      89
+    ]
+  }
+}

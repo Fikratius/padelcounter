@@ -2,6 +2,8 @@
 
 [Run 48965052212](https://github.com/Fikratius/padelcounter/actions/runs/48965052212) at f198a47 completed all four detectors. [Raw timing, weight hashes and metrics](../benchmark/padeltracker100-results/comparison.json) and [independent V2 audit](../benchmark/padeltracker100-results/audit.json) accompany the two prediction journals.
 
+[Отчёт на русском с примерами](../benchmark/padeltracker100-results/REPORT.md) · [Покадровые результаты CSV](../benchmark/padeltracker100-results/frames.csv)
+
 ## Results on sampled frames
 
 A hit is a predicted center within the given radius of the Ball box center at 1920 × 1080. Each singly labeled frame counts once, including frames where the detector abstained. The pooled rate weights frames equally, not matches.
