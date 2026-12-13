@@ -82,7 +82,7 @@ async function main(){
  }
  while(queue.length)await flush(queue.shift());
  zip.end();await new Promise((resolve,reject)=>{journal.once('finish',resolve);journal.once('error',reject);});
- const report={frames,sourceDuration:manifest.duration,sourceComplete:frames===manifest.frames&&!manifest.panasonic.limited,team:{samples:people.length,mapped:mappings,apparentSideChanges:swaps,certified:false},modes:Object.fromEntries(Object.entries(modes).map(([name,m])=>[name,m.report])),points:[],fullMatchPass:false,limitations:['Only HOG player proposals and geometric virtual optics; identities and sensor coverage not certified.','No independent full point journal; no automatic FIP awards.','Source clock audio estimates are advisory.']};
+ const report={frames,sourceDuration:manifest.duration,sourceComplete:frames===manifest.frames&&!manifest.panasonic.limited&&Math.abs(manifest.duration-4388.04)<=1&&!manifest.gopro.limited,team:{samples:people.length,mapped:mappings,apparentSideChanges:swaps,certified:false},modes:Object.fromEntries(Object.entries(modes).map(([name,m])=>[name,m.report])),points:[],fullMatchPass:false,limitations:['Only HOG player proposals and geometric virtual optics; identities and sensor coverage not certified.','No independent full point journal; no automatic FIP awards.','Source clock audio estimates are advisory.']};
  fs.writeFileSync(path.join(outDir,'full-replay-report.json'),JSON.stringify(report, null,2));console.log('FULL_REPLAY '+JSON.stringify({...report,modes:Object.fromEntries(Object.entries(report.modes).map(([k,v])=>[k,{...v,surfaceEvidence:v.surfaceEvidence.length,virtualContacts:v.virtualContacts.length}]))}));
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

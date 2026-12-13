@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 import numpy as np
-sys.path.insert(0,str(Path(__file__).parent/'source_vision'))
+sys.path.insert(0,str(Path(__file__).parent))
 from full_stereo import chunks
 from audio_sync import estimate,offset_function
 
