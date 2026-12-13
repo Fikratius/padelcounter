@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {createMHT,createRateAwareMHT}=require('../engine/vision/mht-v2');
+const {simulated,replay}=require('../benchmark/rate-aware-ab');
+const {runSwoosh}=require('../engine/index');
+const {predictMatch}=require('../benchmark/predict-match');
+const frames=simulated(240),legacy=replay(frames,createMHT),rate=replay(frames,createRateAwareMHT);
+assert.equal(legacy.decisions.length,0);
+assert.ok(rate.decisions.length>150);
+assert.ok(rate.peak<=8&&rate.retained<=256);
+for(const p of rate.decisions){assert.ok(p.readyAt-p.t>=.06-1e-9);assert.equal(p.confirmed,false);assert.deepEqual(p.xyz,frames[p.frame].candidates[0].xyz);}
+const drop=simulated(240,true),r=replay(drop,createRateAwareMHT);
+assert.ok(r.decisions.length>100);assert.ok(r.decisions.every(p=>drop[p.frame].candidates.length===1));
+const tracker=createRateAwareMHT();for(const f of frames.slice(0,30))tracker.step(f);tracker.step({t:1,frame:240,candidates:[]});assert.equal(tracker.stats().retained,0);
+const ambiguous=frames.map(f=>({...f,candidates:[...f.candidates,{...f.candidates[0],xyz:f.candidates[0].xyz.map((v,i)=>i===0?v+3:v)}]}));
+assert.equal(replay(ambiguous,createRateAwareMHT).decisions.length,0);
+const unified=runSwoosh({sourceFrames:frames,mode:'rate-aware'});assert.equal(unified.fip.status,'review');assert.equal(unified.mht.length,rate.decisions.length);
+const p=predictMatch({matchId:'synthetic',clockId:'seconds',coordinateSystem:'stable-team',duration:1,segments:[{start:0,end:1,frames}]},{mode:'rate-aware'});
+assert.equal(p.points.length,0);assert.equal(p.complete,false);
+console.log('Rate-aware MHT: high-rate, dropout, bounded memory, ambiguity, no fabricated points');

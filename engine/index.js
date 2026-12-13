@@ -32,7 +32,7 @@ function packetCandidates(tracked,{cap=8}={}){
  });
 }
 function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples=[],racketSamples=[],playerSamples=[],rallyActiveAt,sourceFrames=null,sourceDelay=0,mode='v2',verified=null,recover=false,occlusionQueries=[]}={}){
- if(!['v2','adaptive'].includes(mode))throw Error('unknown MHT mode');
+ if(!['v2','adaptive','rate-aware'].includes(mode))throw Error('unknown MHT mode');
  if(!(Number.isFinite(sourceDelay)&&sourceDelay>=0))throw Error('invalid source delay');
  // Unknown occlusion observations may not reach either referee.
  const clean=frames.map(f=>({...f,observations:f.observations.filter(o=>o.occlusion!=='unknown')}));
@@ -40,7 +40,7 @@ function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples
  if(sourceFrames!==null&&!Array.isArray(sourceFrames))throw Error('invalid source frames');
  const input=sourceFrames??packetCandidates(replay?.tracked??[]);
  const delay=sourceFrames===null?0:sourceDelay;
- const factory=mode==='adaptive'?adaptive.createMHT:mht.createMHT;
+ const factory=mode==='adaptive'?adaptive.createMHT:mode==='rate-aware'?mht.createRateAwareMHT:mht.createMHT;
  const gate=replayVerifiedPoint({...verified,frames:input},{trackerFactory:factory,sourceDelay:delay});
  const contacts=contactCandidates(gate.points);
  const recovery=recover?recoverSourceCandidates(input):null;

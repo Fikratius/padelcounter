@@ -1,6 +1,6 @@
 'use strict';
 // Streaming bounded beam tracker. Modes are hypotheses, not observed impacts.
-function createMHT({beam=8,history=12,maxCandidates=8,lag=.06,maxGap=.12,margin=.35,minSupport=3}={}){
+function createMHT({beam=8,history=12,maxCandidates=8,lag=.06,maxGap=.12,margin=.35,minSupport=3,timeGapRetention=false}={}){
  if(!Number.isInteger(beam)||beam<2||beam>64||!Number.isInteger(history)||history<minSupport||history>64||!Number.isInteger(maxCandidates)||maxCandidates<1||maxCandidates>64||!(lag>=0&&lag<maxGap))throw Error('invalid budget');
  const norm=v=>Math.hypot(...v),sub=(a,b)=>a.map((x,i)=>x-b[i]);
  let active=[],last=-Infinity,published=-Infinity,checks=0,peak=0,overflow=0;const modes={initial:0,flight:0,floor:0,net:0,wall:0,possible_racket:0};
@@ -28,7 +28,7 @@ function createMHT({beam=8,history=12,maxCandidates=8,lag=.06,maxGap=.12,margin=
     const path=[...h.path,{...c,mode:tr.mode,quality:q(c)-tr.cost}].slice(-history);
     next.push({path,v:tr.v,dt:tr.dt,miss:0,score:path.reduce((s,p)=>s+p.quality,0)/path.length+.12*Math.min(path.length,6)});
    }
-   if(h.miss<3)next.push({...h,miss:h.miss+1,score:h.score-.25});
+   if(h.miss<3||timeGapRetention&&f.t-h.path.at(-1).t<=maxGap+1e-9)next.push({...h,miss:h.miss+1,score:h.score-.25});
   }
   for(const c of cs)next.push({path:[{...c,mode:'initial',quality:q(c)}],v:null,dt:null,miss:0,score:q(c)});
   next.sort((a,b)=>b.score-a.score);active=[];
@@ -44,4 +44,6 @@ function createMHT({beam=8,history=12,maxCandidates=8,lag=.06,maxGap=.12,margin=
  return {step,stats:()=>({checks,peak,overflow,modes:{...modes},retained:active.reduce((s,h)=>s+h.path.length,0)})};
 }
 function trackHypothesesV2(frames,opts){const m=createMHT(opts),decisions=[];for(const f of frames){const p=m.step(f);if(p)decisions.push(p);}return {decisions,...m.stats(),frames:frames.length};}
-module.exports={createMHT,trackHypothesesV2};
+// Experimental high-rate configuration; default V2 is unchanged.
+function createRateAwareMHT(){return createMHT({history:32,timeGapRetention:true});}
+module.exports={createMHT,trackHypothesesV2,createRateAwareMHT};

@@ -16,7 +16,7 @@ function check(id,layout,frames,cameras,baseline){
  const optics={ray:api.normaliseObservation,judge:api.judgeSwoosh11,stereo:api.stereo11};
  const stereo=api.stereo11(frames,cameras);
  const row={id,layout,frames:frames.length,modes:{}};
- for(const mode of ['v2','adaptive']){
+ for(const mode of ['v2','adaptive','rate-aware']){
   const start=performance.now(),q=runSwoosh({frames,cameras,optics,mode,rallyActiveAt:t=>api.rallyPhaseBefore9(stereo,t)}),ms=performance.now()-start;
   const d=q.replay.legacy.decision??null,old=baseline?.decision??null;
   assert.equal(d?.winnerSide??null,old?.winnerSide??null,'legacy winner changed');
@@ -33,7 +33,7 @@ function check(id,layout,frames,cameras,baseline){
 for(const r of A.rows){const m=r.modes['0.12'];if(m.tested)check(r.id,11,m.frames,api.makeSwoosh11(.12),m.verdict)}
 for(const r of B.rows){const m=r.compare['25'];if(Array.isArray(m.packed))check(r.id,14,m.packed,api.makeSwoosh14(.12,25),m.filtered)}
 const totals={clips:rows.length,frames:rows.reduce((s,r)=>s+r.frames,0),modes:{}};
-for(const mode of ['v2','adaptive']){const a=rows.map(r=>r.modes[mode]);totals.modes[mode]={...Object.fromEntries(['observed3D','mono','fused','mht','contacts','netCandidates','checks','ms'].map(k=>[k,a.reduce((s,r)=>s+r[k],0)])),peak:Math.max(...a.map(r=>r.peak)),legacyDecisions:a.filter(r=>r.legacy).length,fipConfirmed:a.filter(r=>r.fip==='terminal').length};}
+for(const mode of ['v2','adaptive','rate-aware']){const a=rows.map(r=>r.modes[mode]);totals.modes[mode]={...Object.fromEntries(['observed3D','mono','fused','mht','contacts','netCandidates','checks','ms'].map(k=>[k,a.reduce((s,r)=>s+r[k],0)])),peak:Math.max(...a.map(r=>r.peak)),legacyDecisions:a.filter(r=>r.legacy).length,fipConfirmed:a.filter(r=>r.fip==='terminal').length};}
 const out={totals,rows,limitations:['Only embedded archive packets, not original video.','MHT contacts and legacy decisions are not independently validated.','No trusted coverage, racket or player identity input.','Timings are single batch runs including legacy optics, not embedded device latency.']};
 if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(out,null,2)+'\n');
 console.log('UNIFIED_PANASONIC '+JSON.stringify(totals));

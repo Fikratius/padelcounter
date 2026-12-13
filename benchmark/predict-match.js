@@ -3,7 +3,7 @@ const {runSwoosh}=require('../engine/index');
 // Input is an observation manifest, not an annotated answer key. Segmentation
 // and verified witnesses must come from an upstream sensor pipeline.
 function predictMatch(doc,{mode='v2'}={}){
- if(!['v2','adaptive'].includes(mode))throw Error('unknown mode');
+ if(!['v2','adaptive','rate-aware'].includes(mode))throw Error('unknown mode');
  for(const k of ['matchId','clockId'])if(typeof doc[k]!=='string'||!doc[k])throw Error('missing '+k);
  if(!['physical-side-not-team','stable-team'].includes(doc.coordinateSystem))throw Error('invalid coordinate system');
  if(!(Number.isFinite(doc.duration)&&doc.duration>0)||!Array.isArray(doc.segments))throw Error('invalid observation manifest');
@@ -34,6 +34,6 @@ function predictMatch(doc,{mode='v2'}={}){
 module.exports={predictMatch};
 if(require.main===module){
  const fs=require('node:fs'),[input,output,mode='v2']=process.argv.slice(2);
- if(!input||!output)throw Error('Usage: node benchmark/predict-match.js observations.json predictions.json [v2|adaptive]');
+ if(!input||!output)throw Error('Usage: node benchmark/predict-match.js observations.json predictions.json [v2|adaptive|rate-aware]');
  fs.writeFileSync(output,JSON.stringify(predictMatch(JSON.parse(fs.readFileSync(input,'utf8')),{mode}),null,2)+'\n');
 }

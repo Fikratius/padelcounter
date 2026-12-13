@@ -37,6 +37,9 @@ function uiChecks(n,assert){
  n("v2MhtMode").value="adaptive";n("v2MhtMode").events.change();
  assert(n("v2Mht").textContent.includes("adaptive"),"experimental mode switch");
  assert(n("v2Score").textContent.includes("не установлен"),"adaptive does not award");
- return 17;
+ n("v2MhtMode").value="rate-aware";n("v2MhtMode").events.change();
+ assert(n("v2Mht").textContent.includes("rate-aware"),"rate-aware mode switch");
+ assert(n("v2Score").textContent.includes("не установлен"),"rate-aware does not award");
+ return 19;
 }
 const assert=(x,msg)=>{if(!x)throw Error(msg)};console.log('V2 UI: '+uiChecks(id=>doc.getElementById(id),assert)+' checks passed');

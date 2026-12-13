@@ -6,7 +6,7 @@ const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const replay=read(replayPath),coverage=read(coveragePath);
 const metadata={matchId:'padelvic-panasonic',clockId:'panasonic-seconds',coordinateSystem:'physical-side-not-team',complete:false,coverage:{duration:coverage.duration,coveredSeconds:coverage.coveredSeconds,uncoveredSeconds:coverage.uncoveredSeconds}};
 const reports=[];
-for(const mode of ['v2','adaptive']){
+for(const mode of ['v2','adaptive','rate-aware']){
  const diagnostics=replay.rows.map(row=>{const c=coverage.clips.find(x=>x.id===row.id&&x.tested);if(!c)throw Error('missing coverage for '+row.id);const r=row.modes[mode];return {clipId:row.id,start:c.start,end:c.end,frames:row.frames,observed3D:r.observed3D,mono:r.mono,mht:r.mht,contacts:r.contacts,status:r.fip,reason:r.fipReason};});
  const legacy={...metadata,channel:'legacy-optical-'+mode,diagnostics,points:replay.rows.flatMap(row=>{const d=row.modes[mode].legacy;return d?[{clipId:row.id,t:d.t,readyAt:d.readyAt,winnerSide:d.winnerSide}]:[];})};
  if(replay.rows.some(row=>row.modes[mode].fip==='terminal'))throw Error('FIP terminal requires full journal adapter');

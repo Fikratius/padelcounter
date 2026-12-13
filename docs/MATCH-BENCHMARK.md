@@ -27,8 +27,11 @@ node benchmark/run-unified.js dist/panasonic-unified.json
 node benchmark/evaluate-panasonic.js dist/panasonic-unified.json benchmark/panasonic-coverage.json benchmark/panasonic-reference.partial.json dist/panasonic-match-benchmark.json
 ```
 
-This replays 59 embedded archive clip entries in both MHT modes. Four prediction journals (legacy optical vs verified FIP, each with v2/adaptive) are saved before the evaluator opens reference labels. Archive coverage and physical-side reference are partial. CI publishes the report and journals with the build. The legacy optical channel is not a confirmed FIP result.
+This replays 59 embedded archive clip entries in all three MHT modes. Six prediction journals (legacy optical vs verified FIP, each with v2/adaptive/rate-aware) are saved before the evaluator opens reference labels. Archive coverage and physical-side reference are partial. CI publishes the report and journals with the build. The legacy optical channel is not a confirmed FIP result.
 
 ## Remaining video stage
 
 Arbitrary MP4 ingestion is not implemented. Need camera calibration, a measured image-level ball/player detector and temporal association, scene reconstruction with uncertainty, virtual sensor packet generation, and independently reviewed complete point journals. A fixed single view cannot uniquely reconstruct every 3D position. Multicamera or actual prototype recordings are preferable. Current CLI tests the prepared-observation stage, not pixels, camera realism, or the physical device. No claim of full-match readiness.
+
+## High-rate experiment
+`rate-aware` is a third selectable tracker mode, also in the archived replay. It keeps at most 32 measured samples per hypothesis (8 hypotheses, 256 retained samples maximum) so a 60 ms publication delay is representable at 240 fps; missing frames retain hypotheses for at most 120 ms since their last measurement. No invented measurements or automatic FIP witnesses. The default remains V2. See `benchmark/rate-aware-ab.js` for reproduction; no full-match accuracy claim.
