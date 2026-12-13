@@ -1,0 +1,29 @@
+name: SWOOSH source vision regression
+on:
+  push:
+    branches: [swoosh/source-vision]
+    paths: ['benchmark/source_vision/**','tests/source-vision-team.test.js','.github/workflows/source-vision.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install --disable-pip-version-check opencv-python-headless numpy
+      - run: mkdir -p dist/source-vision
+      - run: python benchmark/source_vision/stereo.py archive dist/source-vision/archive-candidates.json
+      - run: node benchmark/source_vision/replay.js dist/source-vision/archive-candidates.json dist/source-vision/archive-replay.json
+      - run: node tests/source-vision-team.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SWOOSH-source-vision
+          path: dist/source-vision/*.json

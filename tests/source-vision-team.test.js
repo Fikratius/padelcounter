@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),{createTeamAssociation}=require('../benchmark/source_vision/team');
+const p=(side,appearance)=>({side,appearance});
+const initial=[p(-1,[1,0,0,0]),p(-1,[0,1,0,0]),p(1,[0,0,1,0]),p(1,[0,0,0,1])];
+const m=createTeamAssociation(initial);
+assert.equal(m.associate(initial).nearTeam,0);
+const swapped=initial.map(x=>({...x,side:-x.side})).reverse();
+assert.equal(m.associate(swapped).nearTeam,1);
+assert.equal(m.associate(swapped.slice(0,3)).nearTeam,null);
+assert.equal(m.associate(swapped.map(x=>({...x,appearance:[.25,.25,.25,.25]}))).nearTeam,null);
+assert.equal(m.associate([initial[0],{...initial[1],side:1},{...initial[2],side:-1},initial[3]]).nearTeam,null);
+console.log('Source player appearance association: 5 checks passed');

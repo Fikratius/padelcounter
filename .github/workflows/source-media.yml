@@ -12,10 +12,14 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --disable-pip-version-check imageio-ffmpeg opencv-python-headless numpy
       - run: |
           mkdir -p dist/source-media
           python3 - <<'PY'
-          import json,subprocess,pathlib
+          import json,subprocess,pathlib,imageio_ffmpeg,cv2
           sources={
             'panasonic':'https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55',
             'gopro':'https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=1&rlkey=k3agl6p3ntigncx0dbu0jwu2e'
@@ -28,12 +32,14 @@ jobs:
             try:
               p=subprocess.run(['curl','-sSIL','--max-time','20',url],capture_output=True,text=True,timeout=25)
               result['head_status']=[x for x in p.stdout.splitlines() if x.lower().startswith(('http/','content-length:','accept-ranges:','content-type:'))]
-              p=subprocess.run(['ffmpeg','-nostdin','-v','error','-rw_timeout','15000000','-i',url,'-t','45','-map','0:v:0','-an','-c:v','copy','-y',str(out)],capture_output=True,text=True,timeout=100)
+              p=subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-v','error','-rw_timeout','15000000','-i',url,'-t','45','-map','0:v:0','-an','-c:v','copy','-y',str(out)],capture_output=True,text=True,timeout=100)
               result['ffmpeg_exit']=p.returncode
               result['error']=p.stderr[-1200:].replace(url,'[source URL]')
               if p.returncode==0 and out.exists():
-                q=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate,avg_frame_rate,duration,nb_frames','-of','json',str(out)],capture_output=True,text=True,check=True)
-                result['sample']=json.loads(q.stdout);result['sample_bytes']=out.stat().st_size
+                cap=cv2.VideoCapture(str(out))
+                ok,frame=cap.read()
+                result['sample']={'decoded_first_frame':bool(ok),'fps':cap.get(cv2.CAP_PROP_FPS),'frames':cap.get(cv2.CAP_PROP_FRAME_COUNT),'width':cap.get(cv2.CAP_PROP_FRAME_WIDTH),'height':cap.get(cv2.CAP_PROP_FRAME_HEIGHT)}
+                cap.release();result['sample_bytes']=out.stat().st_size
             except Exception as e:result['blocked']=type(e).__name__
             return result
           with ThreadPoolExecutor(2) as pool: results=list(pool.map(probe,sources.items()))
@@ -43,8 +49,9 @@ jobs:
       - name: Optional source vision pilot
         run: |
           if [ -f benchmark/source_vision/pixels.py ] && [ -s dist/source-media/panasonic.mp4 ] && [ -s dist/source-media/gopro.mp4 ]; then
-            python3 -m pip install --disable-pip-version-check opencv-python-headless numpy
             python3 benchmark/source_vision/pixels.py dist/source-media/panasonic.mp4 dist/source-media/gopro.mp4 dist/source-media/pixels.json
+            python3 benchmark/source_vision/stereo.py video dist/source-media/pixels.json dist/source-media/source-candidates.json --offset 0
+            node benchmark/source_vision/replay.js dist/source-media/source-candidates.json dist/source-media/source-replay.json
           fi
       - uses: actions/upload-artifact@v4
         if: always()
