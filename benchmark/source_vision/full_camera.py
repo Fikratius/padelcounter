@@ -33,7 +33,11 @@ def run(path,cam,out,limit=0,player_hz=2.):
     fps=float(cap.get(cv.CAP_PROP_FPS));w=int(cap.get(cv.CAP_PROP_FRAME_WIDTH));h=int(cap.get(cv.CAP_PROP_FRAME_HEIGHT))
     if not math.isfinite(fps) or fps<=0 or h<=0 or abs(w/h-1500/height)/(1500/height)>.025:raise ValueError('source aspect incompatible with archived calibration')
     cal=json.loads((ROOT/'calibration.json').read_text())
-    detector=PlayerProposals(cal[0]) if cam=='panasonic' and player_hz>0 else None
+    detector=None;player_detector_status='not_requested'
+    if cam=='panasonic' and player_hz>0:
+        try:detector=PlayerProposals(cal[0]);player_detector_status='hog_unvalidated'
+        except (AttributeError,cv.error) as e:
+            player_detector_status='unavailable: '+str(e);print('PLAYER_DETECTOR_DISABLED '+player_detector_status,flush=True)
     stride=max(1,round(fps/player_hz)) if detector else 1
     n=0;rows=0;nonempty=0;retained=0;precap=0;pts_prev=None;pts_ok=True;pts_error=0.;start=time.perf_counter();window=[];players=0;complete_players=0
     with gzip.open(out/(cam+'-ball.jsonl.gz'),'wt',compresslevel=3) as ball,gzip.open(out/(cam+'-players.jsonl.gz'),'wt',compresslevel=3) as people:
@@ -47,7 +51,10 @@ def run(path,cam,out,limit=0,player_hz=2.):
                 pts_prev=pts
                 im=cv.resize(im,(1500,height),interpolation=cv.INTER_AREA)
                 if detector and n%stride==0:
-                    q=detector.detect(im);line(people,dict(frame=n,t=n/fps,players=q));players+=1
+                    try:q=detector.detect(im)
+                    except (AttributeError,cv.error,TypeError) as e:
+                        player_detector_status='disabled_after_error: '+str(e);print('PLAYER_DETECTOR_DISABLED '+player_detector_status,flush=True);detector=None;q=[]
+                    line(people,dict(frame=n,t=n/fps,players=q));players+=1
                     complete_players+=len(q)==4 and sum(p['side']==-1 for p in q)==2
                 window.append(im)
                 if n==0:line(ball,dict(frame=0,t=0.,ball=[]));rows+=1
@@ -59,7 +66,7 @@ def run(path,cam,out,limit=0,player_hz=2.):
             if n>1:line(ball,dict(frame=n-1,t=(n-1)/fps,ball=[]));rows+=1
         finally:cap.release()
     if not n or rows!=n:raise ValueError('candidate timeline incomplete')
-    meta=dict(camera=cam,fps=fps,decoded=n,source_size=[w,h],calibration_size=[1500,height],duration=n/fps,clock='nominal_frame_index',decoder_pts_monotonic=bool(pts_ok),max_nominal_pts_difference=pts_error,nonempty=nonempty,retained=retained,precap=precap,player_samples=players,complete_player_samples=complete_players,limited=bool(limit),elapsed=time.perf_counter()-start)
+    meta=dict(camera=cam,fps=fps,decoded=n,source_size=[w,h],calibration_size=[1500,height],duration=n/fps,clock='nominal_frame_index',decoder_pts_monotonic=bool(pts_ok),max_nominal_pts_difference=pts_error,nonempty=nonempty,retained=retained,precap=precap,player_samples=players,complete_player_samples=complete_players,player_detector_status=player_detector_status,limited=bool(limit),elapsed=time.perf_counter()-start)
     if not limit:meta['audio']=audio(path,out/(cam+'-audio.npz'))
     else:meta['audio']={'available':False,'reason':'bounded test'}
     (out/(cam+'-manifest.json')).write_text(json.dumps(meta,indent=2));print('FULL_CAMERA '+json.dumps(meta),flush=True)

@@ -6,20 +6,39 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: swoosh-full-source-match
+  cancel-in-progress: true
 jobs:
+  stop-superseded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Stop the superseded run started before the OpenCV fix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(gh api repos/${{ github.repository }}/actions/runs/49179278819 --jq .status)
+          if [ "$status" != completed ]; then
+            gh api --method POST repos/${{ github.repository }}/actions/runs/49179278819/cancel || echo 'Cancellation not permitted; inspect old run manually.'
+          fi
   camera:
+    needs: stop-superseded
     strategy:
       fail-fast: false
       matrix:
         camera: [panasonic,gopro]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --disable-pip-version-check opencv-python-headless numpy imageio-ffmpeg
+      - run: python -m pip install --disable-pip-version-check 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'imageio-ffmpeg==0.6.0'
       - name: Acquire and process entire original (no video artifact)
         env:
           CAMERA: ${{ matrix.camera }}
@@ -54,7 +73,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install --disable-pip-version-check opencv-python-headless numpy
+      - run: python -m pip install --disable-pip-version-check 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
       - uses: actions/download-artifact@v4
         with:
           pattern: full-camera-*

@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install --disable-pip-version-check opencv-python-headless numpy
+      - run: python -m pip install --disable-pip-version-check 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
       - run: mkdir -p dist/source-vision
       - run: python benchmark/source_vision/stereo.py archive dist/source-vision/archive-candidates.json
       - run: node benchmark/source_vision/replay.js dist/source-vision/archive-candidates.json dist/source-vision/archive-replay.json
@@ -29,6 +29,7 @@ jobs:
       - run: node tests/source-vision-team.test.js
       - run: node tests/source-vision-events.test.js
       - run: python benchmark/source_vision/test_stream.py
+      - run: python benchmark/source_vision/test_players.py
       - run: python benchmark/source_vision/smoke.py dist/source-vision/smoke
       - uses: actions/download-artifact@v4
         with:
