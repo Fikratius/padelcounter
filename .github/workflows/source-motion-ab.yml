@@ -1,0 +1,39 @@
+name: SWOOSH source motion A-B
+on:
+  push:
+    branches: [swoosh/source-vision]
+    paths: ['.github/workflows/source-motion-ab.yml','benchmark/source_vision/motion*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
+      - run: mkdir -p dist/motion-ab
+      - run: python benchmark/source_vision/motion_rank.py archive dist/motion-ab/archive.json
+      - run: node benchmark/source_vision/motion_ab.js dist/motion-ab/archive.json dist/motion-ab/archive-predictions.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: SWOOSH-original-media-report
+          run-id: 49178751499
+          github-token: ${{ github.token }}
+          path: dist/original-pilot
+      - run: python benchmark/source_vision/motion_rank.py pilot dist/original-pilot/pixels.json dist/motion-ab/pilot.json
+      - run: node benchmark/source_vision/motion_ab.js dist/motion-ab/pilot.json dist/motion-ab/pilot-predictions.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-motion-ab
+          path: dist/motion-ab/*.json
+          retention-days: 7
