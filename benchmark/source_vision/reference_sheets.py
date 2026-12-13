@@ -7,8 +7,8 @@ import numpy as np
 import imageio_ffmpeg
 ROOT=Path(__file__).resolve().parents[2]/'research/padelvic-pilot'
 SOURCES={
- 'panasonic':'https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?rlkey=vhj3rp9xbmxhemmx24bkfnu55&dl=1',
- 'gopro':'https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?rlkey=k3agl6p3ntigncx0dbu0jwu2e&dl=1'}
+ 'panasonic':'https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55',
+ 'gopro':'https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=1&rlkey=k3agl6p3ntigncx0dbu0jwu2e'}
 def sheet(r,cam,out,video):
     end=r['endframe']/50;start=max(0,end-1.6);width=720;height=390 if cam=='panasonic' else 480
     cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-v','error','-ss',str(start),'-i',str(video),'-t','3.2','-an','-vf',f'fps=5,scale={width}:{height}','-pix_fmt','bgr24','-f','rawvideo','-threads','1','pipe:1']
@@ -28,7 +28,7 @@ def sheet(r,cam,out,video):
     if not ok:raise RuntimeError('jpeg encode')
     dst=out/f'{r["id"]}-{cam}.jpg';dst.write_bytes(encoded.tobytes())
     return {'id':r['id'],'camera':cam,'frames':frames,'start':start,'end':end,'file':dst.name}
-def main(out):
+def main(out,cam):
     out.mkdir(parents=True,exist_ok=True)
     rows=json.loads((ROOT/'real10/results.json').read_text())
     # Preselected unreviewed full-length exchanges; never use predictions.
@@ -36,12 +36,12 @@ def main(out):
     # Remote random seeks returned no frames; acquire a sequential prefix once.
     def prefix(cam):
         dst=out/(cam+'-prefix.mp4')
-        cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-v','error','-rw_timeout','15000000','-i',SOURCES[cam],'-t','140','-map','0:v:0','-an','-c:v','copy','-y',str(dst)]
-        p=subprocess.run(cmd,capture_output=True,timeout=140)
+        cmd=['curl','-fLsS','--connect-timeout','20','--max-time','180','--max-filesize','6500000000',SOURCES[cam],'-o',str(dst)]
+        p=subprocess.run(cmd,capture_output=True,timeout=200)
         if p.returncode or not dst.exists():raise RuntimeError(str(p.stderr[-500:]))
         return cam,dst
-    with ThreadPoolExecutor(max_workers=2) as ex:videos=dict(ex.map(prefix,SOURCES))
-    jobs=[(r,c,out,videos[c]) for r in selected for c in SOURCES]
+    c,p=prefix(cam);videos={c:p}
+    jobs=[(r,cam,out,p) for r in selected]
     results=[]
     with ThreadPoolExecutor(max_workers=4) as ex:
         for fut in [ex.submit(sheet,*j) for j in jobs]:
@@ -57,4 +57,4 @@ def main(out):
         b=base64.b64encode((out/r['file']).read_bytes()).decode()
         for i in range(0,len(b),6000):
             print(f'REF_IMAGE {r["file"]} {i//6000} {b[i:i+6000]}',flush=True)
-if __name__=='__main__':main(Path(sys.argv[1]))
+if __name__=='__main__':main(Path(sys.argv[1]),sys.argv[2])
