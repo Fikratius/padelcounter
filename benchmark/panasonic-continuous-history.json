@@ -1,0 +1,919 @@
+{
+  "source": "SWOOSH-Panasonic-continuous.html, Library artifact created 2026-12-11",
+  "durationSeconds": 1498,
+  "sampleRate": 25,
+  "samples": 37450,
+  "sourceCandidates": 3450,
+  "virtualCameraObservedSamples": 646,
+  "automaticAwards": 0,
+  "referencePoints": 8,
+  "missed": 8,
+  "bins": [
+    {
+      "start": 0,
+      "endLabel": "00:15.00",
+      "samples": 375,
+      "anyCamera": 14,
+      "stereoPair": 7,
+      "anyWithoutPlayersUpperBound": 23,
+      "awards": 0
+    },
+    {
+      "start": 15,
+      "endLabel": "00:30.00",
+      "samples": 375,
+      "anyCamera": 14,
+      "stereoPair": 12,
+      "anyWithoutPlayersUpperBound": 98,
+      "awards": 0
+    },
+    {
+      "start": 30,
+      "endLabel": "00:45.00",
+      "samples": 375,
+      "anyCamera": 26,
+      "stereoPair": 23,
+      "anyWithoutPlayersUpperBound": 43,
+      "awards": 0
+    },
+    {
+      "start": 45,
+      "endLabel": "01:00.00",
+      "samples": 375,
+      "anyCamera": 3,
+      "stereoPair": 3,
+      "anyWithoutPlayersUpperBound": 36,
+      "awards": 0
+    },
+    {
+      "start": 60,
+      "endLabel": "01:15.00",
+      "samples": 375,
+      "anyCamera": 13,
+      "stereoPair": 7,
+      "anyWithoutPlayersUpperBound": 116,
+      "awards": 0
+    },
+    {
+      "start": 75,
+      "endLabel": "01:30.00",
+      "samples": 375,
+      "anyCamera": 12,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 38,
+      "awards": 0
+    },
+    {
+      "start": 90,
+      "endLabel": "01:45.00",
+      "samples": 375,
+      "anyCamera": 5,
+      "stereoPair": 5,
+      "anyWithoutPlayersUpperBound": 85,
+      "awards": 0
+    },
+    {
+      "start": 105,
+      "endLabel": "02:00.00",
+      "samples": 375,
+      "anyCamera": 1,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 58,
+      "awards": 0
+    },
+    {
+      "start": 120,
+      "endLabel": "02:15.00",
+      "samples": 375,
+      "anyCamera": 22,
+      "stereoPair": 19,
+      "anyWithoutPlayersUpperBound": 64,
+      "awards": 0
+    },
+    {
+      "start": 135,
+      "endLabel": "02:30.00",
+      "samples": 375,
+      "anyCamera": 3,
+      "stereoPair": 3,
+      "anyWithoutPlayersUpperBound": 19,
+      "awards": 0
+    },
+    {
+      "start": 150,
+      "endLabel": "02:45.00",
+      "samples": 375,
+      "anyCamera": 2,
+      "stereoPair": 1,
+      "anyWithoutPlayersUpperBound": 22,
+      "awards": 0
+    },
+    {
+      "start": 165,
+      "endLabel": "03:00.00",
+      "samples": 375,
+      "anyCamera": 8,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 15,
+      "awards": 0
+    },
+    {
+      "start": 180,
+      "endLabel": "03:15.00",
+      "samples": 375,
+      "anyCamera": 11,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 17,
+      "awards": 0
+    },
+    {
+      "start": 195,
+      "endLabel": "03:30.00",
+      "samples": 375,
+      "anyCamera": 9,
+      "stereoPair": 9,
+      "anyWithoutPlayersUpperBound": 27,
+      "awards": 0
+    },
+    {
+      "start": 210,
+      "endLabel": "03:45.00",
+      "samples": 375,
+      "anyCamera": 15,
+      "stereoPair": 12,
+      "anyWithoutPlayersUpperBound": 17,
+      "awards": 0
+    },
+    {
+      "start": 225,
+      "endLabel": "04:00.00",
+      "samples": 375,
+      "anyCamera": 5,
+      "stereoPair": 4,
+      "anyWithoutPlayersUpperBound": 7,
+      "awards": 0
+    },
+    {
+      "start": 240,
+      "endLabel": "04:15.00",
+      "samples": 375,
+      "anyCamera": 1,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 23,
+      "awards": 0
+    },
+    {
+      "start": 255,
+      "endLabel": "04:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 1,
+      "awards": 0
+    },
+    {
+      "start": 270,
+      "endLabel": "04:45.00",
+      "samples": 375,
+      "anyCamera": 11,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 30,
+      "awards": 0
+    },
+    {
+      "start": 285,
+      "endLabel": "05:00.00",
+      "samples": 375,
+      "anyCamera": 3,
+      "stereoPair": 2,
+      "anyWithoutPlayersUpperBound": 25,
+      "awards": 0
+    },
+    {
+      "start": 300,
+      "endLabel": "05:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 26,
+      "awards": 0
+    },
+    {
+      "start": 315,
+      "endLabel": "05:30.00",
+      "samples": 375,
+      "anyCamera": 15,
+      "stereoPair": 12,
+      "anyWithoutPlayersUpperBound": 47,
+      "awards": 0
+    },
+    {
+      "start": 330,
+      "endLabel": "05:45.00",
+      "samples": 375,
+      "anyCamera": 10,
+      "stereoPair": 7,
+      "anyWithoutPlayersUpperBound": 30,
+      "awards": 0
+    },
+    {
+      "start": 345,
+      "endLabel": "06:00.00",
+      "samples": 375,
+      "anyCamera": 7,
+      "stereoPair": 5,
+      "anyWithoutPlayersUpperBound": 32,
+      "awards": 0
+    },
+    {
+      "start": 360,
+      "endLabel": "06:15.00",
+      "samples": 375,
+      "anyCamera": 4,
+      "stereoPair": 1,
+      "anyWithoutPlayersUpperBound": 45,
+      "awards": 0
+    },
+    {
+      "start": 375,
+      "endLabel": "06:30.00",
+      "samples": 375,
+      "anyCamera": 18,
+      "stereoPair": 13,
+      "anyWithoutPlayersUpperBound": 36,
+      "awards": 0
+    },
+    {
+      "start": 390,
+      "endLabel": "06:45.00",
+      "samples": 375,
+      "anyCamera": 3,
+      "stereoPair": 3,
+      "anyWithoutPlayersUpperBound": 17,
+      "awards": 0
+    },
+    {
+      "start": 405,
+      "endLabel": "07:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 55,
+      "awards": 0
+    },
+    {
+      "start": 420,
+      "endLabel": "07:15.00",
+      "samples": 375,
+      "anyCamera": 7,
+      "stereoPair": 5,
+      "anyWithoutPlayersUpperBound": 9,
+      "awards": 0
+    },
+    {
+      "start": 435,
+      "endLabel": "07:30.00",
+      "samples": 375,
+      "anyCamera": 10,
+      "stereoPair": 9,
+      "anyWithoutPlayersUpperBound": 10,
+      "awards": 0
+    },
+    {
+      "start": 450,
+      "endLabel": "07:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 34,
+      "awards": 0
+    },
+    {
+      "start": 465,
+      "endLabel": "08:00.00",
+      "samples": 375,
+      "anyCamera": 4,
+      "stereoPair": 4,
+      "anyWithoutPlayersUpperBound": 19,
+      "awards": 0
+    },
+    {
+      "start": 480,
+      "endLabel": "08:15.00",
+      "samples": 375,
+      "anyCamera": 5,
+      "stereoPair": 1,
+      "anyWithoutPlayersUpperBound": 16,
+      "awards": 0
+    },
+    {
+      "start": 495,
+      "endLabel": "08:30.00",
+      "samples": 375,
+      "anyCamera": 23,
+      "stereoPair": 19,
+      "anyWithoutPlayersUpperBound": 36,
+      "awards": 0
+    },
+    {
+      "start": 510,
+      "endLabel": "08:45.00",
+      "samples": 375,
+      "anyCamera": 6,
+      "stereoPair": 4,
+      "anyWithoutPlayersUpperBound": 19,
+      "awards": 0
+    },
+    {
+      "start": 525,
+      "endLabel": "09:00.00",
+      "samples": 375,
+      "anyCamera": 2,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 11,
+      "awards": 0
+    },
+    {
+      "start": 540,
+      "endLabel": "09:15.00",
+      "samples": 375,
+      "anyCamera": 42,
+      "stereoPair": 35,
+      "anyWithoutPlayersUpperBound": 45,
+      "awards": 0
+    },
+    {
+      "start": 555,
+      "endLabel": "09:30.00",
+      "samples": 375,
+      "anyCamera": 15,
+      "stereoPair": 5,
+      "anyWithoutPlayersUpperBound": 23,
+      "awards": 0
+    },
+    {
+      "start": 570,
+      "endLabel": "09:45.00",
+      "samples": 375,
+      "anyCamera": 6,
+      "stereoPair": 3,
+      "anyWithoutPlayersUpperBound": 6,
+      "awards": 0
+    },
+    {
+      "start": 585,
+      "endLabel": "10:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 5,
+      "awards": 0
+    },
+    {
+      "start": 600,
+      "endLabel": "10:15.00",
+      "samples": 375,
+      "anyCamera": 22,
+      "stereoPair": 19,
+      "anyWithoutPlayersUpperBound": 29,
+      "awards": 0
+    },
+    {
+      "start": 615,
+      "endLabel": "10:30.00",
+      "samples": 375,
+      "anyCamera": 1,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 87,
+      "awards": 0
+    },
+    {
+      "start": 630,
+      "endLabel": "10:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 11,
+      "awards": 0
+    },
+    {
+      "start": 645,
+      "endLabel": "11:00.00",
+      "samples": 375,
+      "anyCamera": 7,
+      "stereoPair": 5,
+      "anyWithoutPlayersUpperBound": 68,
+      "awards": 0
+    },
+    {
+      "start": 660,
+      "endLabel": "11:15.00",
+      "samples": 375,
+      "anyCamera": 11,
+      "stereoPair": 8,
+      "anyWithoutPlayersUpperBound": 33,
+      "awards": 0
+    },
+    {
+      "start": 675,
+      "endLabel": "11:30.00",
+      "samples": 375,
+      "anyCamera": 2,
+      "stereoPair": 2,
+      "anyWithoutPlayersUpperBound": 102,
+      "awards": 0
+    },
+    {
+      "start": 690,
+      "endLabel": "11:45.00",
+      "samples": 375,
+      "anyCamera": 6,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 69,
+      "awards": 0
+    },
+    {
+      "start": 705,
+      "endLabel": "12:00.00",
+      "samples": 375,
+      "anyCamera": 3,
+      "stereoPair": 3,
+      "anyWithoutPlayersUpperBound": 15,
+      "awards": 0
+    },
+    {
+      "start": 720,
+      "endLabel": "12:15.00",
+      "samples": 375,
+      "anyCamera": 9,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 25,
+      "awards": 0
+    },
+    {
+      "start": 735,
+      "endLabel": "12:30.00",
+      "samples": 375,
+      "anyCamera": 14,
+      "stereoPair": 13,
+      "anyWithoutPlayersUpperBound": 25,
+      "awards": 0
+    },
+    {
+      "start": 750,
+      "endLabel": "12:45.00",
+      "samples": 375,
+      "anyCamera": 8,
+      "stereoPair": 3,
+      "anyWithoutPlayersUpperBound": 21,
+      "awards": 0
+    },
+    {
+      "start": 765,
+      "endLabel": "13:00.00",
+      "samples": 375,
+      "anyCamera": 7,
+      "stereoPair": 4,
+      "anyWithoutPlayersUpperBound": 22,
+      "awards": 0
+    },
+    {
+      "start": 780,
+      "endLabel": "13:15.00",
+      "samples": 375,
+      "anyCamera": 37,
+      "stereoPair": 27,
+      "anyWithoutPlayersUpperBound": 43,
+      "awards": 0
+    },
+    {
+      "start": 795,
+      "endLabel": "13:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 12,
+      "awards": 0
+    },
+    {
+      "start": 810,
+      "endLabel": "13:45.00",
+      "samples": 375,
+      "anyCamera": 16,
+      "stereoPair": 8,
+      "anyWithoutPlayersUpperBound": 26,
+      "awards": 0
+    },
+    {
+      "start": 825,
+      "endLabel": "14:00.00",
+      "samples": 375,
+      "anyCamera": 30,
+      "stereoPair": 25,
+      "anyWithoutPlayersUpperBound": 35,
+      "awards": 0
+    },
+    {
+      "start": 840,
+      "endLabel": "14:15.00",
+      "samples": 375,
+      "anyCamera": 12,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 38,
+      "awards": 0
+    },
+    {
+      "start": 855,
+      "endLabel": "14:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 62,
+      "awards": 0
+    },
+    {
+      "start": 870,
+      "endLabel": "14:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 13,
+      "awards": 0
+    },
+    {
+      "start": 885,
+      "endLabel": "15:00.00",
+      "samples": 375,
+      "anyCamera": 6,
+      "stereoPair": 5,
+      "anyWithoutPlayersUpperBound": 28,
+      "awards": 0
+    },
+    {
+      "start": 900,
+      "endLabel": "15:15.00",
+      "samples": 375,
+      "anyCamera": 17,
+      "stereoPair": 14,
+      "anyWithoutPlayersUpperBound": 23,
+      "awards": 0
+    },
+    {
+      "start": 915,
+      "endLabel": "15:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 49,
+      "awards": 0
+    },
+    {
+      "start": 930,
+      "endLabel": "15:45.00",
+      "samples": 375,
+      "anyCamera": 1,
+      "stereoPair": 1,
+      "anyWithoutPlayersUpperBound": 32,
+      "awards": 0
+    },
+    {
+      "start": 945,
+      "endLabel": "16:00.00",
+      "samples": 375,
+      "anyCamera": 15,
+      "stereoPair": 13,
+      "anyWithoutPlayersUpperBound": 29,
+      "awards": 0
+    },
+    {
+      "start": 960,
+      "endLabel": "16:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 55,
+      "awards": 0
+    },
+    {
+      "start": 975,
+      "endLabel": "16:30.00",
+      "samples": 375,
+      "anyCamera": 7,
+      "stereoPair": 7,
+      "anyWithoutPlayersUpperBound": 37,
+      "awards": 0
+    },
+    {
+      "start": 990,
+      "endLabel": "16:45.00",
+      "samples": 375,
+      "anyCamera": 5,
+      "stereoPair": 2,
+      "anyWithoutPlayersUpperBound": 17,
+      "awards": 0
+    },
+    {
+      "start": 1005,
+      "endLabel": "17:00.00",
+      "samples": 375,
+      "anyCamera": 46,
+      "stereoPair": 38,
+      "anyWithoutPlayersUpperBound": 50,
+      "awards": 0
+    },
+    {
+      "start": 1020,
+      "endLabel": "17:15.00",
+      "samples": 375,
+      "anyCamera": 9,
+      "stereoPair": 6,
+      "anyWithoutPlayersUpperBound": 37,
+      "awards": 0
+    },
+    {
+      "start": 1035,
+      "endLabel": "17:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 51,
+      "awards": 0
+    },
+    {
+      "start": 1050,
+      "endLabel": "17:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 45,
+      "awards": 0
+    },
+    {
+      "start": 1065,
+      "endLabel": "18:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 40,
+      "awards": 0
+    },
+    {
+      "start": 1080,
+      "endLabel": "18:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 36,
+      "awards": 0
+    },
+    {
+      "start": 1095,
+      "endLabel": "18:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 17,
+      "awards": 0
+    },
+    {
+      "start": 1110,
+      "endLabel": "18:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 20,
+      "awards": 0
+    },
+    {
+      "start": 1125,
+      "endLabel": "19:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 30,
+      "awards": 0
+    },
+    {
+      "start": 1140,
+      "endLabel": "19:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 23,
+      "awards": 0
+    },
+    {
+      "start": 1155,
+      "endLabel": "19:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 23,
+      "awards": 0
+    },
+    {
+      "start": 1170,
+      "endLabel": "19:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 20,
+      "awards": 0
+    },
+    {
+      "start": 1185,
+      "endLabel": "20:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 7,
+      "awards": 0
+    },
+    {
+      "start": 1200,
+      "endLabel": "20:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 0,
+      "awards": 0
+    },
+    {
+      "start": 1215,
+      "endLabel": "20:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 10,
+      "awards": 0
+    },
+    {
+      "start": 1230,
+      "endLabel": "20:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 6,
+      "awards": 0
+    },
+    {
+      "start": 1245,
+      "endLabel": "21:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 21,
+      "awards": 0
+    },
+    {
+      "start": 1260,
+      "endLabel": "21:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 21,
+      "awards": 0
+    },
+    {
+      "start": 1275,
+      "endLabel": "21:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 46,
+      "awards": 0
+    },
+    {
+      "start": 1290,
+      "endLabel": "21:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 48,
+      "awards": 0
+    },
+    {
+      "start": 1305,
+      "endLabel": "22:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 30,
+      "awards": 0
+    },
+    {
+      "start": 1320,
+      "endLabel": "22:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 23,
+      "awards": 0
+    },
+    {
+      "start": 1335,
+      "endLabel": "22:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 4,
+      "awards": 0
+    },
+    {
+      "start": 1350,
+      "endLabel": "22:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 15,
+      "awards": 0
+    },
+    {
+      "start": 1365,
+      "endLabel": "23:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 18,
+      "awards": 0
+    },
+    {
+      "start": 1380,
+      "endLabel": "23:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 7,
+      "awards": 0
+    },
+    {
+      "start": 1395,
+      "endLabel": "23:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 33,
+      "awards": 0
+    },
+    {
+      "start": 1410,
+      "endLabel": "23:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 17,
+      "awards": 0
+    },
+    {
+      "start": 1425,
+      "endLabel": "24:00.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 15,
+      "awards": 0
+    },
+    {
+      "start": 1440,
+      "endLabel": "24:15.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 25,
+      "awards": 0
+    },
+    {
+      "start": 1455,
+      "endLabel": "24:30.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 19,
+      "awards": 0
+    },
+    {
+      "start": 1470,
+      "endLabel": "24:45.00",
+      "samples": 375,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 12,
+      "awards": 0
+    },
+    {
+      "start": 1485,
+      "endLabel": "24:58.00",
+      "samples": 325,
+      "anyCamera": 0,
+      "stereoPair": 0,
+      "anyWithoutPlayersUpperBound": 25,
+      "awards": 0
+    }
+  ],
+  "limitations": [
+    "Historical report recovered, not a new inference run.",
+    "Raw stereo packets and original MP4 are not recovered by this report.",
+    "Do not add this coverage to the current archive benchmark or treat physical sides as stable teams.",
+    "Three restored reference points were reviewed previously, not independently reverified during this task."
+  ]
+}

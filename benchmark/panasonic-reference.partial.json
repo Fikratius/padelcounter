@@ -38,6 +38,27 @@
       "winnerSide": 1,
       "source": "prior manual review",
       "note": "ручная сверка: удар ближнего игрока с правого угла в сетку, мяч остался на его стороне"
+    },
+    {
+      "clipId": 22,
+      "t": 393.58500000000004,
+      "winnerSide": 1,
+      "source": "historical manual review, SWOOSH-Panasonic-continuous.html (2026-12-11); not freshly reverified",
+      "note": "Мяч прилетает к ближней паре, та его не возвращает и подбирает. Последний контакт пола/стекла по этим ракурсам не разделён."
+    },
+    {
+      "clipId": 36,
+      "t": 677.345,
+      "winnerSide": 1,
+      "source": "historical manual review, SWOOSH-Panasonic-continuous.html (2026-12-11); not freshly reverified",
+      "note": "На ближней стороне виден второй низкий перелом траектории перед неудачным замахом. Победитель виден; два отскока вероятны, но калибровка высоты около пола неточна."
+    },
+    {
+      "clipId": 52,
+      "t": 1020.915,
+      "winnerSide": 1,
+      "source": "historical manual review, SWOOSH-Panasonic-continuous.html (2026-12-11); not freshly reverified",
+      "note": "Ближний игрок отвечает сверху, мяч останавливается у сетки и падает на ближней половине. Дальняя пара не получает перелёт."
     }
   ],
   "unresolved": [
