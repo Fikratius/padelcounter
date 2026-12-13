@@ -9,12 +9,12 @@ ROOT=Path(__file__).resolve().parents[2]/'research/padelvic-pilot'
 SOURCES={
  'panasonic':'https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?rlkey=vhj3rp9xbmxhemmx24bkfnu55&dl=1',
  'gopro':'https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?rlkey=k3agl6p3ntigncx0dbu0jwu2e&dl=1'}
-def sheet(r,cam,out):
+def sheet(r,cam,out,video):
     end=r['endframe']/50;start=max(0,end-1.6);width=720;height=390 if cam=='panasonic' else 480
-    cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-v','error','-rw_timeout','15000000','-ss',str(start),'-i',SOURCES[cam],'-t','3.2','-an','-vf',f'fps=5,scale={width}:{height}','-pix_fmt','bgr24','-f','rawvideo','-threads','1','pipe:1']
+    cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-v','error','-ss',str(start),'-i',str(video),'-t','3.2','-an','-vf',f'fps=5,scale={width}:{height}','-pix_fmt','bgr24','-f','rawvideo','-threads','1','pipe:1']
     p=subprocess.run(cmd,capture_output=True,timeout=100)
     frames=len(p.stdout)//(width*height*3)
-    if p.returncode or frames<10:raise RuntimeError(f'{cam} {r["id"]} decode failed: {p.stderr[-300:]}')
+    if p.returncode or frames<10:raise RuntimeError(f'{cam} {r["id"]} decode failed: exit={p.returncode}, frames={frames}, {p.stderr[-300:]}')
     # Use three columns, six samples around the nominal boundary. These are
     # approximate display timestamps; not suitable for exact contact timing.
     ids=[0,3,6,9,12,15];ids=[i for i in ids if i<frames]
@@ -32,12 +32,22 @@ def main(out):
     out.mkdir(parents=True,exist_ok=True)
     rows=json.loads((ROOT/'real10/results.json').read_text())
     # Preselected unreviewed full-length exchanges; never use predictions.
-    jobs=[(r,c,out) for r in rows if r['id'] in (1,3,5,9) for c in SOURCES]
+    selected=[r for r in rows if r['id'] in (1,3,5,9)]
+    # Remote random seeks returned no frames; acquire a sequential prefix once.
+    def prefix(cam):
+        dst=out/(cam+'-prefix.mp4')
+        cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-v','error','-rw_timeout','15000000','-i',SOURCES[cam],'-t','140','-map','0:v:0','-an','-c:v','copy','-y',str(dst)]
+        p=subprocess.run(cmd,capture_output=True,timeout=140)
+        if p.returncode or not dst.exists():raise RuntimeError(str(p.stderr[-500:]))
+        return cam,dst
+    with ThreadPoolExecutor(max_workers=2) as ex:videos=dict(ex.map(prefix,SOURCES))
+    jobs=[(r,c,out,videos[c]) for r in selected for c in SOURCES]
     results=[]
     with ThreadPoolExecutor(max_workers=4) as ex:
         for fut in [ex.submit(sheet,*j) for j in jobs]:
             try:results.append(fut.result())
             except Exception as e:results.append({'error':str(e)})
+    for p in videos.values():p.unlink(missing_ok=True)
     (out/'review-manifest.json').write_text(json.dumps(results,indent=2))
     print('REFERENCE_SHEETS '+json.dumps(results),flush=True)
     # Provide encoded evidence for review through authenticated job logs.
