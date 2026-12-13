@@ -1,0 +1,53 @@
+name: SWOOSH original media acquisition
+on:
+  push:
+    branches: [swoosh/source-vision]
+    paths: ['.github/workflows/source-media.yml','benchmark/source_vision/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p dist/source-media
+          python3 - <<'PY'
+          import json,subprocess,pathlib
+          sources={
+            'panasonic':'https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55',
+            'gopro':'https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=1&rlkey=k3agl6p3ntigncx0dbu0jwu2e'
+          }
+          from concurrent.futures import ThreadPoolExecutor
+          def probe(item):
+            name,url=item
+            result={'source':name,'requested_seconds':45}
+            out=pathlib.Path('dist/source-media')/(name+'.mp4')
+            try:
+              p=subprocess.run(['curl','-sSIL','--max-time','20',url],capture_output=True,text=True,timeout=25)
+              result['head_status']=[x for x in p.stdout.splitlines() if x.lower().startswith(('http/','content-length:','accept-ranges:','content-type:'))]
+              p=subprocess.run(['ffmpeg','-nostdin','-v','error','-rw_timeout','15000000','-i',url,'-t','45','-map','0:v:0','-an','-c:v','copy','-y',str(out)],capture_output=True,text=True,timeout=100)
+              result['ffmpeg_exit']=p.returncode
+              result['error']=p.stderr[-1200:].replace(url,'[source URL]')
+              if p.returncode==0 and out.exists():
+                q=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate,avg_frame_rate,duration,nb_frames','-of','json',str(out)],capture_output=True,text=True,check=True)
+                result['sample']=json.loads(q.stdout);result['sample_bytes']=out.stat().st_size
+            except Exception as e:result['blocked']=type(e).__name__
+            return result
+          with ThreadPoolExecutor(2) as pool: results=list(pool.map(probe,sources.items()))
+          pathlib.Path('dist/source-media/acquisition.json').write_text(json.dumps(results,indent=2))
+          print('ORIGINAL_MEDIA '+json.dumps(results),flush=True)
+          PY
+      - name: Optional source vision pilot
+        run: |
+          if [ -f benchmark/source_vision/pixels.py ] && [ -s dist/source-media/panasonic.mp4 ] && [ -s dist/source-media/gopro.mp4 ]; then
+            python3 -m pip install --disable-pip-version-check opencv-python-headless numpy
+            python3 benchmark/source_vision/pixels.py dist/source-media/panasonic.mp4 dist/source-media/gopro.mp4 dist/source-media/pixels.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SWOOSH-original-media-report
+          path: dist/source-media/*.json
