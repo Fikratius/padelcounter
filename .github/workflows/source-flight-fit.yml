@@ -1,0 +1,35 @@
+name: SWOOSH offline flight fit A-B
+on:
+  push:
+    branches: [swoosh/source-vision]
+    paths: ['.github/workflows/source-flight-fit.yml','benchmark/source_vision/flight_fit.py','benchmark/source_vision/test_flight_fit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
+      - run: python benchmark/source_vision/test_flight_fit.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-motion-ab
+          run-id: 49180403642
+          github-token: ${{ github.token }}
+          path: dist/motion
+      - run: mkdir -p dist/flight
+      - run: python benchmark/source_vision/flight_fit.py dist/motion/archive.json dist/flight/archive.json
+      - run: python benchmark/source_vision/flight_fit.py dist/motion/pilot.json dist/flight/pilot.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-flight-fit
+          path: dist/flight/*.json
+          retention-days: 7
