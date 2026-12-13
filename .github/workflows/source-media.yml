@@ -2,7 +2,7 @@ name: SWOOSH original media acquisition
 on:
   push:
     branches: [swoosh/source-vision]
-    paths: ['.github/workflows/source-media.yml','benchmark/source_vision/**']
+    paths: ['.github/workflows/source-media.yml']
   workflow_dispatch:
 permissions:
   contents: read

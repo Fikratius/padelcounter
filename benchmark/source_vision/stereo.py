@@ -76,7 +76,7 @@ def reconstruct(a,b,ta,tb,cal,offset,fps,ids_a=None,ids_b=None):
     step=float(np.median(np.diff(tb))) if len(tb)>1 else 1/fps
     raw=[]
     for i,t in enumerate(ta):
-        target=t+offset;j=bisect.bisect_left(tb,target)
+        target=t+(offset(t) if callable(offset) else offset);j=bisect.bisect_left(tb,target)
         neighbors=[k for k in (j-1,j) if 0<=k<len(tb)]
         if not neighbors:raw.append([]);continue
         k=min(neighbors,key=lambda k:abs(tb[k]-target));dt=tb[k]-target

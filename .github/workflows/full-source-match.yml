@@ -1,0 +1,71 @@
+name: SWOOSH full original match source run
+on:
+  push:
+    branches: [swoosh/source-vision]
+    paths: ['.github/workflows/full-source-match.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  camera:
+    strategy:
+      fail-fast: false
+      matrix:
+        camera: [panasonic,gopro]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check opencv-python-headless numpy imageio-ffmpeg
+      - name: Acquire and process entire original (no video artifact)
+        env:
+          CAMERA: ${{ matrix.camera }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/full-camera
+          if [ "$CAMERA" = panasonic ]; then
+            URL='https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55'
+          else
+            URL='https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=1&rlkey=k3agl6p3ntigncx0dbu0jwu2e'
+          fi
+          VIDEO="$RUNNER_TEMP/$CAMERA.mp4"
+          trap 'rm -f "$VIDEO"' EXIT
+          df -h "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 1200 --max-filesize 6500000000 "$URL" -o "$VIDEO"
+          stat -c '%s' "$VIDEO"
+          python benchmark/source_vision/full_camera.py "$VIDEO" "$CAMERA" dist/full-camera
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-camera-${{ matrix.camera }}
+          path: dist/full-camera/*
+          retention-days: 7
+  stereo:
+    needs: camera
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install --disable-pip-version-check opencv-python-headless numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: full-camera-*
+          path: dist/camera
+      - run: python benchmark/source_vision/full_stereo.py dist/camera/full-camera-panasonic dist/camera/full-camera-gopro dist/full-source
+      - run: node benchmark/source_vision/full_replay.js dist/full-source dist/camera/full-camera-panasonic dist/full-replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-match-source-and-virtual
+          path: |
+            dist/full-source/*
+            dist/full-replay/*
+          retention-days: 7
