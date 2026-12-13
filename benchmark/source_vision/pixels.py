@@ -10,8 +10,10 @@ cv.setNumThreads(2)
 def candidates(prev,img,nxt,cap=48):
     hsv=cv.cvtColor(img,cv.COLOR_BGR2HSV)
     value=hsv[:,:,2]
-    d1=np.max(cv.absdiff(img,prev),axis=2)
-    d2=np.max(cv.absdiff(img,nxt),axis=2)
+    def max_channel(d):
+        x,y,z=cv.split(d);return cv.max(cv.max(x,y),z)
+    d1=max_channel(cv.absdiff(img,prev))
+    d2=max_channel(cv.absdiff(img,nxt))
     motion=cv.min(d1,d2)
     color=cv.inRange(hsv,(19,40,90),(95,255,255))
     # Local contrast permits a small, partly desaturated ball near white tape;

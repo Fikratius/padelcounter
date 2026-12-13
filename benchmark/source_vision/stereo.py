@@ -116,14 +116,35 @@ def archive(out):
     summary={'rows':report,'total':{k:sum(r[k] for r in report) for k in ('marks','all_geometry','geometry8','motion8','old_stereo')},'limitations':['Candidate availability at 15px, not selected track accuracy.','Four previously reviewed clips; per-clip clock offsets from prior development, not new calibration.','No score labels used in reconstruction.']}
     dump(str(out)+'.audit.json',summary);print('SOURCE_STEREO '+json.dumps(summary),flush=True)
 
+def bounded_reconstruct(a,b,ta,tb,cal,offset,fps,chunk=500):
+    # Three observations on either side are sufficient for the ranker.
+    # Preserve absolute frame numbers and discard overlap from output.
+    frames=[];pairs=0
+    for start in range(0,len(a),chunk):
+        end=min(start+chunk,len(a));left=max(0,start-3);right=min(len(a),end+3)
+        f,raw=reconstruct(a[left:right],b,ta[left:right],tb,cal,offset,fps,list(range(left,right)))
+        frames.extend(f[start-left:end-left]);pairs+=sum(map(len,raw[start-left:end-left]))
+    return frames,pairs
+
+def full_archive(out):
+    cal=[{k:np.asarray(v) for k,v in x.items()} for x in load(ROOT/'calibration.json')]
+    a,b=[load(ROOT/f'real10/full/fast{c}-54.json') for c in (1,2)]
+    ta=[i/25 for i in range(len(a['ball']))];tb=[i/25 for i in range(len(b['ball']))]
+    f,pairs=bounded_reconstruct(a['ball'],b['ball'],ta,tb,cal,0,25)
+    data={'source':'historical_25hz_candidate_arrays','segments':[{'id':'historical','frames':f,'sourceDelay':.16,'offset':0}],'clockCertified':False,'coverageCertified':False}
+    dump(out,data)
+    result={'timeline_samples':len(f),'timeline_seconds':ta[-1] if ta else 0,'panasonic_nonempty':sum(bool(x) for x in a['ball']),'gopro_nonempty':sum(bool(x) for x in b['ball']),'paired_frames':sum(bool(x['candidates']) for x in f),'pairs':pairs,'panasonic_completed_windows':a.get('completed',[]),'gopro_completed_windows':b.get('completed',[]),'limitations':['Stored arrays contain unprocessed/empty placeholders, not a continuous decoded video.','No automatic score truth or validated clock.']}
+    dump(str(out)+'.audit.json',result);print('SOURCE_FULL_ARCHIVE '+json.dumps(result),flush=True)
+
 def video(inp,out,offset):
     cal=[{k:np.asarray(v) for k,v in x.items()} for x in load(ROOT/'calibration.json')]
     d=load(inp);a,b=d['panasonic'],d['gopro']
-    f,raw=reconstruct(a['ball'],b['ball'],a['timestamps'],b['timestamps'],cal,offset,a['fps'])
+    f,pairs=bounded_reconstruct(a['ball'],b['ball'],a['timestamps'],b['timestamps'],cal,offset,a['fps'])
     data={'source':'original_video_classical_candidates','segments':[{'id':'continuous','frames':f,'sourceDelay':3/a['fps']+1/b['fps'],'offset':offset}],'clockCertified':False,'coverageCertified':False}
     dump(out,data)
-    print('SOURCE_VIDEO '+json.dumps({'frames':len(f),'nonempty':sum(bool(x['candidates']) for x in f),'pairs':sum(map(len,raw)),'clockCertified':False}),flush=True)
+    print('SOURCE_VIDEO '+json.dumps({'frames':len(f),'nonempty':sum(bool(x['candidates']) for x in f),'pairs':pairs,'clockCertified':False}),flush=True)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['archive','video']);p.add_argument('paths',nargs='+');p.add_argument('--offset',type=float,default=0);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['archive','full-archive','video']);p.add_argument('paths',nargs='+');p.add_argument('--offset',type=float,default=0);args=p.parse_args()
     if args.mode=='archive':archive(args.paths[0])
+    elif args.mode=='full-archive':full_archive(args.paths[0])
     else:video(*args.paths,offset=args.offset)

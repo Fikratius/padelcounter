@@ -17,3 +17,5 @@ Commands from repository root:
     node benchmark/source_vision/replay.js archive.json archive-replay.json
 
 The video path is offline and retains candidates in memory. Full match performance, calibration, camera alignment, virtual four-camera projection, validated contacts, player detector and independent complete score journal remain unverified. Do not treat source MHT contact proposals or synthetic team tests as automatic point awards.
+
+The second stage adds bounded 500-frame stereo ranking blocks (three-frame context overlap), source surface evidence with geometric/time/provenance checks, virtual 2+2 projection using historical player positions and the old 25 Hz candidate-array replay. Surface evidence and virtual projection remain advisory. Historical empty frames may be unprocessed; this is not full original-video coverage.

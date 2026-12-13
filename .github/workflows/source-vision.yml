@@ -22,7 +22,11 @@ jobs:
       - run: mkdir -p dist/source-vision
       - run: python benchmark/source_vision/stereo.py archive dist/source-vision/archive-candidates.json
       - run: node benchmark/source_vision/replay.js dist/source-vision/archive-candidates.json dist/source-vision/archive-replay.json
+      - run: node benchmark/source_vision/virtual.js dist/source-vision/archive-candidates.json dist/source-vision/archive-replay.json dist/source-vision/virtual-replay.json
+      - run: python benchmark/source_vision/stereo.py full-archive dist/source-vision/historical-candidates.json
+      - run: node benchmark/source_vision/replay.js dist/source-vision/historical-candidates.json dist/source-vision/historical-replay.json
       - run: node tests/source-vision-team.test.js
+      - run: node tests/source-vision-events.test.js
       - uses: actions/upload-artifact@v4
         with:
           name: SWOOSH-source-vision
