@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from stereo import ROOT,load,dump
 
-def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24):
+def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24,all_candidates=False):
     times=np.asarray([f['t'] for f in frames],float)
     xyz=np.full((len(frames),8,3),np.nan)
     quality=np.zeros((len(frames),8))
@@ -67,7 +67,11 @@ def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24):
                         scores=np.where(valid,confidence-.15*e[:,ti,c]/tol+.04*quality[i,c],-np.inf)
                         k=int(np.argmax(scores))
                         if scores[k]>best[c]:
-                            best[c]=scores[k];details[c]={'fitSupport':int(n[k]),'fitAvailable':len(ids),'fitResidual':float(med[k]),'fitStart':float(times[a]),'fitEnd':float(times[b])}
+                            best[c]=scores[k];details[c]={'fitSupport':int(n[k]),'fitAvailable':len(ids),'fitResidual':float(med[k]),'fitStart':float(times[a]),'fitEnd':float(times[b]),'fitVelocity':(v[k]-np.array([0.,0.,9.81*t[i]])).tolist()}
+        if all_candidates:
+            for k in range(8):
+                if np.isfinite(best[k]):selected.append({'frame':frames[i]['frame'],'t':float(times[i]),'source':frames[i]['candidates'][k],'score':float(best[k]),**details[k],'confirmed':False})
+            continue
         k=int(np.argmax(best))
         if not np.isfinite(best[k]):continue
         competitors=[j for j in range(8) if j!=k and np.isfinite(best[j]) and np.linalg.norm(xyz[i,j]-xyz[i,k])>.16]
