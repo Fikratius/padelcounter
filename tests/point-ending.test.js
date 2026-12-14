@@ -48,3 +48,32 @@ assert.equal(pause.events[0].scoreEligible,false);
 assert.equal(continuation.events.length,0,JSON.stringify(continuation));
 assert(continuation.counts.continuedMotionVeto>0);
 console.log('Point ending behavior: pause candidate, subsequent play veto, unknown winner preserved');
+
+function walking({mode='proposal',resume=false,withPlayers=true,slow=false}={}){
+ const detector=createPointEnding({mode});
+ let people;
+ for(let i=0;i<100;i++){
+  const t=i*.02;
+  if(i%5===0&&withPlayers){
+   people={t,readyAt:t+.01,players:[0,1,2,3].map(j=>({
+    trackletId:j,side:j<2?-1:1,xy:[1+j+2*Math.min(t,slow?.6:2),j<2?3:16]
+   }))};
+  }
+  const moving=t<=.72||resume&&t>=1.14;
+  detector.push({t,readyAt:t+.05,players:people,candidates:moving?rays([4,12+3*t,1.3],t):[]});
+ }
+ return detector.report();
+}
+assert.throws(()=>createPointEnding({mode:'guess'}));
+assert.equal(walking({mode:'strict'}).events.length,0);
+assert.equal(walking({withPlayers:false}).events.length,0);
+const proposed=walking(),stopped=walking({slow:true}),resumed=walking({resume:true});
+assert.equal(proposed.events.length,1);
+assert.equal(proposed.events[0].reason,'motion_break_after_activity');
+assert.equal(proposed.events[0].evidence.quiet,false);
+assert.equal(proposed.events[0].winnerSide,null);
+assert.equal(proposed.events[0].scoreEligible,false);
+assert(stopped.events[0].rankingScore>proposed.events[0].rankingScore);
+assert.equal(resumed.events.length,0);
+assert(resumed.counts.continuedMotionVeto>0);
+console.log('Point proposals: walking players, graded slowdown, motion veto, and unknown winner passed');

@@ -1,33 +1,68 @@
 'use strict';
-// Score-only state machine. Point winners, not service/height facts.
-// Unknown point/side mapping freezes the continuous score, never silently
-// drops a point. Strict referee keeps its independent journal.
+// Only the rules below are shared. Estimation and ordinary scoring have
+// different constructors, input methods, histories and output provenance.
 const copy=x=>JSON.parse(JSON.stringify(x));
-function createBasicScoreboard({started=false,nearTeam=null,rule='advantage',setsToWin=2}={}){
- if(!['advantage','golden'].includes(rule)||![1,2,3].includes(setsToWin)||![null,0,1].includes(nearTeam))throw Error('invalid score config');
- let points=[0,0],games=[0,0],sets=[0,0],setScores=[],tie=false,stale=!started||nearTeam===null,reason=stale?'unknown_start_or_teams':null,finished=false,last=-Infinity,seen=new Map(),balls=new Set(),awards=[];
- function snapshot(){return copy({status:finished?'finished':stale?'review':nearTeam===null?'await_side_map':'live',reason:reason??(nearTeam===null?'unknown_side_map':null),stale:stale||(!finished&&nearTeam===null),points:started?points:null,games:started?games:null,sets:started?sets:null,setScores,tiebreak:tie,nearTeam,pointCount:awards.length,pointResults:awards,fullRefereeCertified:false});}
- function freeze(why){stale=true;reason=why;return snapshot();}
- function submit(e){
-  if(!e||typeof e.id!=='string'||!e.id||!Number.isFinite(e.t)||!Number.isFinite(e.readyAt)||e.readyAt<e.t)throw Error('invalid score event');
-  const sig=JSON.stringify(e);
-  if(seen.has(e.id))return seen.get(e.id)===sig?snapshot():freeze('conflicting_duplicate');
+const text=x=>typeof x==='string'&&x.trim().length>0;
+const proof=p=>Array.isArray(p)&&p.length>0&&p.every(text);
+const trusted=e=>!e.estimated&&e.mode!=='estimated'&&e.confirmed===true&&e.source==='independent_verified_sensor'&&proof(e.proof);
+const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'
+ ?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+const signature=e=>JSON.stringify(canonical(e));
+
+function formatPoints(points,tiebreak=false){
+ if(points==null)return null;
+ if(!Array.isArray(points)||points.length!==2||points.some(n=>!Number.isSafeInteger(n)||n<0))throw Error('invalid point totals');
+ if(tiebreak)return points.map(String);
+ if(points[0]>=3&&points[1]>=3)return points.map((n,i)=>n>points[1-i]?'AD':'40');
+ return points.map(n=>['0','15','30','40'][Math.min(3,n)]);
+}
+
+function createScoreMachine({started=false,nearTeam=null,rule='advantage',setsToWin=2}={},estimated=false){
+ if(typeof started!=='boolean'||!['advantage','golden'].includes(rule)||![1,2,3].includes(setsToWin)||![null,0,1].includes(nearTeam))throw Error('invalid score config');
+ let points=[0,0],games=[0,0],sets=[0,0],tie=false,finished=false,last=-Infinity,reason=null;
+ const setScores=[],seen=new Map(),balls=new Set(),awards=[];
+ const provenance=estimated?{mode:'estimated',estimated:true,confirmed:false,scoreEligible:false}:{mode:'ordinary',estimated:false};
+ function snapshot(){
+  const status=reason?'review':finished?'finished':!started?'await_verified_start':nearTeam===null?'await_side_map':'live';
+  return copy({...provenance,status,reason:reason??(!started?'unknown_start':nearTeam===null?'unknown_side_map':null),
+   stale:!['live','finished'].includes(status),points:started?points:null,displayPoints:formatPoints(started?points:null,tie),
+   games:started?games:null,sets:started?sets:null,setScores,tiebreak:tie,nearTeam,pointCount:awards.length,
+   pointResults:awards,fullRefereeCertified:false});
+ }
+ function stop(why){reason??=why;return false;}
+ function freeze(why='unresolved_score_continuity'){stop(text(why)?why:'unresolved_score_continuity');return snapshot();}
+ function apply(e){
+  if(!e||!text(e.id)||!Number.isFinite(e.t)||e.t<0||!Number.isFinite(e.readyAt)||e.readyAt<e.t)throw Error('invalid score event');
+  if(reason)return false;
+  const sig=signature(e);
+  if(seen.has(e.id))return seen.get(e.id)===sig||stop('conflicting_duplicate');
   seen.set(e.id,sig);
-  if(e.t<=last)return freeze('out_of_order');last=e.t;
-  if(stale||finished)return snapshot();
-  if(e.kind==='coverage_gap'||e.kind==='unresolved_point')return freeze('unresolved_score_continuity');
-  if(e.kind==='side_map'){
-   if(![0,1].includes(e.nearTeam)||e.confirmed!==true||e.source!=='independent_verified_sensor'||!Array.isArray(e.proof)||!e.proof.length)return freeze('unknown_side_map');
-   nearTeam=e.nearTeam;return snapshot();
+  if(e.t<=last)return stop('out_of_order');
+  last=e.t;
+  if(finished)return stop('event_after_match_end');
+  if(e.kind==='coverage_gap'||e.kind==='unresolved_point')return stop('unresolved_score_continuity');
+  if(!estimated&&e.kind==='match_start'){
+   if(!trusted(e)||![null,0,1].includes(e.nearTeam??null))return stop('unverified_match_start');
+   if(started)return stop('duplicate_match_start');
+   if(e.nearTeam!=null&&nearTeam!==null&&e.nearTeam!==nearTeam)return stop('conflicting_start_sides');
+   started=true;nearTeam=e.nearTeam??nearTeam;return true;
   }
-  if(e.status!=='ordinary_point_resolved'||e.source!=='ordinary_score_local_evidence'||e.confirmed!==true||e.scoreEligible!==true||!Array.isArray(e.proof)||!e.proof.length||![-1,1].includes(e.winnerSide)||typeof e.ballId!=='string'||!e.ballId)return freeze('unresolved_point');
-  // ballId is the rally-specific ball association, not the physical
-  // ball serial number reused for multiple rallies.
-  if(balls.has(e.ballId))return freeze('duplicate_rally');
+  if(!estimated&&e.kind==='side_map'){
+   if(![0,1].includes(e.nearTeam)||!trusted(e))return stop('unknown_side_map');
+   nearTeam=e.nearTeam;return true;
+  }
+  const ordinary=e.status==='ordinary_point_resolved'&&e.source==='ordinary_score_local_evidence'&&e.confirmed===true&&e.scoreEligible===true&&!e.estimated&&e.mode!=='estimated';
+  const estimate=e.kind==='estimate'&&e.confirmed===false&&e.scoreEligible===false&&e.source==='video_estimate';
+  if(!(estimated?estimate:ordinary)||!proof(e.proof)||![-1,1].includes(e.winnerSide)||!text(e.ballId))return stop('unresolved_point');
+  // A journal can retain this event and replay it after late start/side evidence.
+  if(!started||nearTeam===null)return false;
+  // ballId is the rally association. A physical ball may be reused.
+  if(balls.has(e.ballId))return stop('duplicate_rally');
   balls.add(e.ballId);
   const team=e.winnerSide===-1?nearTeam:1-nearTeam;
-  if(![0,1].includes(team)||nearTeam===null)return freeze('unknown_side_map');
-  points[team]++;awards.push({id:e.id,t:e.t,team,reason:e.reason});
+  points[team]++;
+  const details=estimated?{...provenance,source:e.source,winnerSide:e.winnerSide,ballId:e.ballId,readyAt:e.readyAt,proof:e.proof.slice()}:{};
+  awards.push({id:e.id,t:e.t,team,reason:e.reason,...details});
   const total=points[0]+points[1],lead=points[team]-points[1-team];
   let change=false;
   if(tie){
@@ -39,10 +74,37 @@ function createBasicScoreboard({started=false,nearTeam=null,rule='advantage',set
    else if(games[0]===6&&games[1]===6)tie=true;
   }
   finished=sets[team]>=setsToWin;
-  // Do not assume observed side change just because rules expect it.
   if(change&&!finished)nearTeam=null;
+  return true;
+ }
+ function submit(e){
+  if(!apply(e)&&!reason)stop(started?'unknown_side_map':'unknown_start');
   return snapshot();
  }
+ return {apply,submit,snapshot,freeze};
+}
+
+function createBasicScoreboard(config){
+ const {submit,snapshot,freeze}=createScoreMachine(config);
  return {submit,snapshot,freeze};
 }
-module.exports={createBasicScoreboard};
+
+// Stop at the first blocker. A later team observation cannot be applied
+// backwards to an earlier point. The journal retains the entire suffix.
+function replayBasicScore(events,config){
+ const board=createScoreMachine(config);
+ for(const e of events)if(!board.apply(e))return {...board.snapshot(),blockedBy:e.id};
+ return {...board.snapshot(),blockedBy:null};
+}
+
+function createEstimatedScoreboard(config){
+ const board=createScoreMachine(config,true);
+ function submitEstimate(e){
+  if(!e||e.confirmed===true||e.scoreEligible===true||!text(e.reason))throw Error('invalid estimate');
+  const {id,ballId,t,readyAt,winnerSide,reason,proof}=e;
+  return board.submit({kind:'estimate',source:'video_estimate',confirmed:false,scoreEligible:false,id,ballId,t,readyAt,winnerSide,reason,proof});
+ }
+ function markGap({id,t,readyAt}){return board.submit({kind:'unresolved_point',id,t,readyAt});}
+ return {submitEstimate,markGap,freeze:board.freeze,snapshot:board.snapshot};
+}
+module.exports={createBasicScoreboard,createEstimatedScoreboard,formatPoints,replayBasicScore};

@@ -1,0 +1,45 @@
+{
+  "start": 350.0,
+  "endExclusive": 358.0,
+  "detector": "yolov8n.pt",
+  "imgsz": 640,
+  "device": "mps",
+  "fps": 50.0,
+  "imageScale": [
+    1500,
+    810
+  ],
+  "detectionSeconds": 14.579556883007172,
+  "identityCertified": false,
+  "scoreEligible": false,
+  "5Hz": {
+    "samples": 40,
+    "four": 18,
+    "twoEach": 17,
+    "fourLinked": 14,
+    "tracklets": {
+      "samples": 40,
+      "created": 11,
+      "links": 117,
+      "recovered": 9,
+      "ambiguous": 1,
+      "expired": 7,
+      "identityCertified": false
+    }
+  },
+  "10Hz": {
+    "samples": 80,
+    "four": 40,
+    "twoEach": 39,
+    "fourLinked": 24,
+    "tracklets": {
+      "samples": 80,
+      "created": 14,
+      "links": 239,
+      "recovered": 15,
+      "ambiguous": 14,
+      "expired": 9,
+      "identityCertified": false
+    }
+  }
+}

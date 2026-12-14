@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "id": 2,
+      "terminalTime": 36.9,
+      "referenceWinner": 1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    },
+    {
+      "id": 10,
+      "terminalTime": 157.2,
+      "referenceWinner": 1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    },
+    {
+      "id": 12,
+      "terminalTime": 196.1,
+      "referenceWinner": 1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    },
+    {
+      "id": 17,
+      "terminalTime": 304.76,
+      "referenceWinner": -1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    },
+    {
+      "id": 20,
+      "terminalTime": 356.64,
+      "referenceWinner": 1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    },
+    {
+      "id": 22,
+      "terminalTime": 393.58500000000004,
+      "referenceWinner": 1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    },
+    {
+      "id": 36,
+      "terminalTime": 677.345,
+      "referenceWinner": 1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    },
+    {
+      "id": 52,
+      "terminalTime": 1020.915,
+      "referenceWinner": 1,
+      "quality": "historical_review_not_freshly_reverified",
+      "automaticallyScored": false,
+      "estimatedWinner": null
+    }
+  ],
+  "matchedWinners": 0,
+  "total": 8,
+  "fullReferenceAvailable": false,
+  "limitations": [
+    "Historical outcomes incomplete, one disputed, not freshly verified.",
+    "No automatic estimates in final replay; no accuracy claim."
+  ]
+}

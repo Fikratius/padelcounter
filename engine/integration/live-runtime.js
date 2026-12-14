@@ -1,11 +1,12 @@
 'use strict';
 // V1 streaming integration. All graph outputs are advisory. A separate
 // verified-event producer is required; this module never manufactures proof.
-const {performance}=require('node:perf_hooks');
+const {performance}=globalThis;
 const {createPointEnding}=require('./point-ending');
 const {createTerminalBounceCues}=require('../vision/terminal-bounce-cues');
-const {evaluate:resolveOrdinaryPoint}=require('./rally-outcome');
-const {createBasicScoreboard}=require('./basic-scoreboard');
+const {createOrdinaryJournal}=require('./ordinary-journal');
+const {createAutomaticScoreFlow}=require('./automatic-score-flow');
+const {createEstimatedScoreboard}=require('./basic-scoreboard');
 const {createContinuousMHT}=require('../vision/neural-physical-mht');
 const {camerasForMount,profile}=require('../vision/observability');
 const {collect,reconstruct}=require('../vision/event-history');
@@ -19,12 +20,14 @@ const {createLiveRacketAudit}=require('../vision/live-racket-contact');
 const {createPoseSwing}=require('../vision/pose-swing');
 const {evaluate:assessServiceMotion}=require('../rally/service-motion-geometry');
 const copy=x=>JSON.parse(JSON.stringify(x));
-function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={}}={}){
+function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,playerMaxGap=.65}={}){
  if(![-1,1].includes(mountSide)||!(lag>=.2&&lag<=.5)||!(graphPeriod>=.1&&graphPeriod<=1)||!(windowSeconds>=lag&&windowSeconds<=2)||!Number.isInteger(graphPaths)||graphPaths<1||graphPaths>4)throw Error('invalid live limits');
  const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
- const basic=createBasicScoreboard(basicScoreConfig);
+ const basic=createOrdinaryJournal(basicScoreConfig);
+ const estimates=estimatedScoreConfig?createEstimatedScoreboard(estimatedScoreConfig):null;
  const tracker=createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
- const segmentation=createRallySegmentation(),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing(),pointEnding=createPointEnding(),terminalBounce=createTerminalBounceCues();
+ const autoFlow=automaticScore?createAutomaticScoreFlow():null;
+ const segmentation=createRallySegmentation({playerMaxGap}),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing(),pointEnding=createPointEnding({mode:endingMode}),terminalBounce=createTerminalBounceCues();
  let last=-Infinity,watermark=-Infinity,lastGraph=-Infinity,ring=[],graph=null,staleReason=null,official=null,graphLog=[],segmentsSeen=0;
  const metrics={frames:0,lateRays:0,receivedRays:0,selected:0,monoSelected:0,graphUpdates:0,graphAccepted:0,graphAmbiguous:0,graphNoSupport:0,revisionCount:0,graphCorrections:0,peakRing:0,peakPathEntries:0,overflows:0};
  const timing={frames:[],graph:[]},hist=new Map();
@@ -89,12 +92,33 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   const r=tracker.push([frame]),q=r.rows[0];
   metrics.selected+=+!!q.selected;metrics.monoSelected+=+(q.selected?.observationIds.length===1);metrics.revisionCount+=r.revisions.filter(x=>x.readyAt-x.t<=lag+1e-8).length;
   metrics.overflows+=r.diagnostics.overflows;metrics.peakRing=Math.max(metrics.peakRing,ring.length);metrics.peakPathEntries=Math.max(metrics.peakPathEntries,r.retainedPathEntries);
-  segmentation.push({t:f.t,readyAt:watermark,selected:q.selected,players});
   const endingCue=pointEnding.push(frame),bounceCue=terminalBounce.push(frame);
   const serveCue=serveCues.push(frame),racketCue=racketAudit.push(frame),swingCues=poseSwing.push({t:f.t,readyAt:watermark,samples:(f.poseSamples??[]).filter(p=>rig.some(c=>c.id===p.camera))});
+  const boundaries=segmentation.push({...frame,selected:q.selected,serveCue,racketCue,swingCues,endingCue,bounceCue});
+  // Evidence producers and the unverified video estimator have distinct input contracts.
+  // An ending proposal is insufficient even to declare a gap in the point journal.
+  const decisions=[];
+  const autoEstimate=autoFlow?.push(frame,boundaries)??null;
+  if(!staleReason){
+   for(const evidence of f.ordinaryEvidence??[]){
+    if(['match_start','side_map'].includes(evidence.kind))basic.submit(evidence,watermark);
+    else if(evidence.kind==='unresolved_point')basic.markGap(evidence,watermark);
+    else decisions.push(submitOrdinaryOutcome(evidence));
+   }
+   if(autoEstimate&&estimates){
+    if(autoEstimate.kind==='review')estimates.freeze(autoEstimate.reason);
+    else estimates.submitEstimate(autoEstimate);
+   }
+   if(f.estimate){
+    const e=f.estimate;
+    if(!estimates||!Number.isFinite(e.readyAt)||e.readyAt>watermark||!Number.isFinite(e.t)||e.t>f.t||e.t>e.readyAt)throw Error('disabled or unavailable estimate');
+    if(e.kind==='unresolved_point')estimates.markGap(e);
+    else estimates.submitEstimate(e);
+   }
+  }
   if(f.t-lastGraph>=graphPeriod-1e-8)solveWindow(r,f.t,watermark);
   timing.frames.push(performance.now()-begin);
-  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,scoreEligible:false};
+  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,boundaries,decisions,autoEstimate,scoreEligible:decisions.some(d=>d.applied)};
  }
  // Explicit verified-input boundary, separate from the vision path.
  // Only evidence available by the live watermark can enter the journal.
@@ -117,16 +141,18 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  }
  function submitOrdinaryOutcome(input){
   if(staleReason)return {status:'review',reason:'coverage_requires_review',scoreEligible:false};
-  const q=resolveOrdinaryPoint({...input,asOf:watermark});
-  if(q.status==='ordinary_point_resolved')basic.submit(q);
-  return {...q,scoreState:basic.snapshot()};
+  return basic.submitOutcome(input,watermark);
+ }
+ function submitOrdinaryStart(e){
+  if(e?.kind!=='match_start'||staleReason)throw Error('invalid start or frozen score');
+  return basic.submit(e,watermark);
  }
  function submitOrdinarySideMap(e){
   if(!Number.isFinite(e?.readyAt)||e.readyAt>watermark||e.kind!=='side_map')throw Error('unavailable side map');
-  return basic.submit(e);
+  return basic.submit(e,watermark);
  }
- function markOrdinaryGap(){return basic.freeze('unresolved_score_continuity');}
- function connectionLost(){staleReason='connection_lost';basic.freeze('connection_lost');return display();}
+ function markOrdinaryGap(e){return e?basic.markGap(e,watermark):basic.freeze('unresolved_score_continuity');}
+ function connectionLost(){staleReason='connection_lost';basic.freeze('connection_lost');estimates?.freeze('connection_lost');return display();}
  function connectionRestored(){if(staleReason==='connection_lost')staleReason='coverage_requires_review';return display();}
  function display(){
   const s=official?.lastKnownState??null,reason=official?.reason;
@@ -134,12 +160,12 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   const status=staleReason??(!s?'await_verified_start':blocked?'review':official.complete?'finished':s.phase);
   const p=s?.points;
   const format=(i)=>s.tiebreak?String(p[i]):p[0]>=3&&p[1]>=3?(p[i]>p[1-i]?'AD':'40'):String([0,15,30,40][Math.min(3,p[i])]);
-  return {status,stale:blocked,points:s?[format(0),format(1)]:null,games:s?.games??null,sets:s?.sets??null,server:s?.server??null,attempt:s?.attempt??null,pointId:s?.pointId??null,lastDecision:official?.points.at(-1)??null,autonomousScoreCertified:false,ordinaryScore:basic.snapshot()};
+  return {status,stale:blocked,points:s?[format(0),format(1)]:null,games:s?.games??null,sets:s?.sets??null,server:s?.server??null,attempt:s?.attempt??null,pointId:s?.pointId??null,lastDecision:official?.points.at(-1)??null,autonomousScoreCertified:false,ordinaryScore:basic.snapshot(),estimatedScore:estimates?.snapshot()??null};
  }
  function report(){
   const seg=segmentation.report(),stats=a=>{const x=a.slice().sort((a,b)=>a-b);return {count:x.length,p50:x[Math.floor(.5*(x.length-1))]??null,p95:x[Math.floor(.95*(x.length-1))]??null,p99:x[Math.floor(.99*(x.length-1))]??null,max:x.at(-1)??null,total:x.reduce((s,v)=>s+v,0)};};
-  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),pointEnding:pointEnding.report(),terminalBounce:terminalBounce.report(),graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
+  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),pointEnding:pointEnding.report(),terminalBounce:terminalBounce.report(),automaticScore:autoFlow?.report()??null,graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
  }
- return {push,submitVerified,submitServiceFacts,submitRallyClosure,submitOrdinaryOutcome,submitOrdinarySideMap,markOrdinaryGap,assessServiceMotion,display,connectionLost,connectionRestored,report};
+ return {push,submitVerified,submitServiceFacts,submitRallyClosure,submitOrdinaryOutcome,submitOrdinaryStart,submitOrdinarySideMap,markOrdinaryGap,ordinaryJournal:basic.journal,assessServiceMotion,display,connectionLost,connectionRestored,report};
 }
 module.exports={createLiveRuntime};

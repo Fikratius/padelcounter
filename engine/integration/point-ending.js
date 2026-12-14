@@ -4,8 +4,11 @@
 const {uniqueStereo,valid}=require('../vision/ray-flight');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,j)=>x-b[j])),side=y=>Math.sign(y-10);
 const finite=Number.isFinite;
-function createPointEnding({quietSpeed=.8,quietDuration=.6,motionTimeout=.35,maxMotionAge=2.2,minPlayers=3,minQuietSamples=3,activityAge=3}={}){
+function createPointEnding({mode='strict',quietSpeed=.8,quietDuration=.6,motionTimeout=.35,maxMotionAge=2.2,minPlayers=3,minQuietSamples=3,activityAge=3}={}){
+ if(!['strict','proposal'].includes(mode))throw Error('unknown point ending mode');
+ const proposal=mode==='proposal';
  let last=-Infinity,lastPlayers=-Infinity,previous=new Map(),quietSince=null,activityAt=-Infinity,quietSamples=0;
+ let playerMotion=[];
  let prev=null,ballMotion=[],lastMotion=null,lastEmitted=-Infinity,pending=null;
  const events=[],counts={frames:0,validPlayerSamples:0,quietSamples:0,motionPairs:0,candidates:0,continuedMotionVeto:0,unresolved:0};
  function players(p,t,asOf){
@@ -22,9 +25,28 @@ function createPointEnding({quietSpeed=.8,quietDuration=.6,motionTimeout=.35,max
   if(speeds.length<minPlayers||new Set(speeds.map(q=>q.side)).size!==2){quietSince=null;quietSamples=0;return;}
   counts.validPlayerSamples++;
   const peak=Math.max(...speeds.map(q=>q.v));
+  if(proposal){
+   // A player can keep walking to fetch the ball after the rally ends.
+   // Track a robust group speed; missing detections are never zero speed.
+   const vs=speeds.map(q=>q.v).sort((a,b)=>a-b);
+   playerMotion.push({t:p.t,speed:(vs[Math.floor((vs.length-1)/2)]+vs[Math.floor(vs.length/2)])/2});
+   playerMotion=playerMotion.filter(q=>p.t-q.t<=4);
+  }
   if(peak>=1.5)activityAt=p.t;
   if(peak<=quietSpeed){quietSince??=p.t;quietSamples++;counts.quietSamples++;}
   else{quietSince=null;quietSamples=0;}
+ }
+ function rank(e,t){
+  const recent=playerMotion.filter(q=>q.t>=e.lastMotion&&t-q.t<=.65);
+  const before=playerMotion.filter(q=>q.t<e.lastMotion&&e.lastMotion-q.t<=1.5);
+  const peak=before.length?Math.max(...before.map(q=>q.speed)):null;
+  const speed=recent.length?recent.reduce((s,q)=>s+q.speed,0)/recent.length:null;
+  const slowdown=speed!==null&&peak!==null&&peak>=.8?Math.max(0,1-speed/peak):null;
+  const quiet=quietSince!==null&&quietSamples>=minQuietSamples&&t-quietSince>=quietDuration;
+  // Transparent ordering heuristic for review, not a probability.
+  const rankingScore=.25*Math.min(1,e.ballMotionSamples/12)+.15*Number(e.sideObservations.length===2)
+    +.35*(slowdown??0)+.25*Number(quiet);
+  return {rankingScore,evidence:{quiet,groupSpeed:speed,slowdown,postMotionSamples:recent.length}};
  }
  function push(f){
   if(!finite(f.t)||f.t<=last||!finite(f.readyAt)||f.readyAt<f.t)throw Error('invalid ending clock');
@@ -43,12 +65,14 @@ function createPointEnding({quietSpeed=.8,quietDuration=.6,motionTimeout=.35,max
    prev=b;
   }
   ballMotion=ballMotion.filter(q=>f.t-q.t<=3);
-  if(pending&&quietSince===null){pending=null;counts.continuedMotionVeto++;}
+  if(!proposal&&pending&&quietSince===null){pending=null;counts.continuedMotionVeto++;}
   if(pending&&f.t>=pending.detectedAt+.25){
    const e={...pending,id:'ending:'+events.length,readyAt:f.readyAt,status:'point_end_candidate',winnerSide:null,reason:'player_quiet_after_ball_motion',confirmed:false,scoreEligible:false};
+   if(proposal)Object.assign(e,{reason:'motion_break_after_activity',...rank(e,f.t)});
    events.push(e);counts.candidates++;counts.unresolved++;lastEmitted=e.detectedAt;pending=null;return e;
   }
-  if(!pending&&lastMotion&&quietSince!==null&&quietSamples>=minQuietSamples&&f.t-quietSince>=quietDuration&&f.t-lastMotion.t>=motionTimeout&&f.t-lastMotion.t<=maxMotionAge&&f.t-activityAt<=activityAge&&ballMotion.length>=4&&lastMotion.t>lastEmitted&&f.t-lastEmitted>=2){
+  const quiet=quietSince!==null&&quietSamples>=minQuietSamples&&f.t-quietSince>=quietDuration;
+  if(!pending&&lastMotion&&(proposal||quiet)&&f.t-lastMotion.t>=motionTimeout&&f.t-lastMotion.t<=maxMotionAge&&f.t-activityAt<=activityAge&&ballMotion.length>=4&&lastMotion.t>lastEmitted&&f.t-lastEmitted>=2){
    pending={start:Math.max(lastMotion.t-.15,0),end:f.t,t:lastMotion.t,detectedAt:f.t,lastMotion:lastMotion.t,quietSince,ballMotionSamples:ballMotion.length,sideObservations:[...new Set(ballMotion.map(q=>side(q.xyz[1])))],alternatives:['point_finished','serve_fault_or_let','unobserved_continuation','preparation']};
   }
   return null;
