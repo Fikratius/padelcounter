@@ -39,14 +39,16 @@ def metrics(obs,links):
     slots=obs[-1]['frame']-obs[0]['frame']+1
     return dict(measured=len(obs),span=obs[-1]['t']-obs[0]['t'],maxGap=max(gaps,default=0.),longestObservedRun=best,longestObservedSeconds=longest,missingFrames=slots-len(obs),modelLinks=sum(q['kind']=='model_gap' for q in links),contactLinks=sum(q['kind']=='contact_hypothesis' for q in links),density=len(obs)/slots)
 
-def build(tracklets,*,allow_gap=False,allow_contact=False,calibration=None,beam=4,max_span=8.,max_paths=24):
+def build(tracklets,*,allow_gap=False,allow_contact=False,calibration=None,identity_scores=None,beam=4,max_span=8.,max_paths=24):
     if not 1<=beam<=8 or not .3<=max_span<=20 or not 1<=max_paths<=64:raise ValueError('invalid graph budget')
     ts=sorted(tracklets,key=lambda t:(t['end'],t['start'],t['id']))
     maps=[observations(t) for t in ts];states=[];links_count=defaultdict(int)
+    def weight(h):
+        return max(.2,h['score']) if identity_scores is None else float(identity_scores[h['id']])-.38
     # Index predecessor fragments by measured endpoint. Each edge must add
     # at least two fresh measurements, never inflate length using duplicates.
     for i,b in enumerate(ts):
-        B=maps[i];opts=[dict(obs=B,members=[b['id']],links=[],rank=len(B)*max(.2,b['score']))]
+        B=maps[i];opts=[dict(obs=B,members=[b['id']],links=[],rank=len(B)*weight(b))]
         for j in range(i-1,-1,-1):
             a=ts[j]
             if a['end']<b['start']-.10-1e-8:break
@@ -68,7 +70,7 @@ def build(tracklets,*,allow_gap=False,allow_contact=False,calibration=None,beam=
                 if kind=='contact_hypothesis' and any(q['kind']=='contact_hypothesis' and abs(q['t']-link['t'])<.075 for q in h['links']):continue
                 fresh=B.keys()-h['obs'].keys()
                 if len(fresh)<2:continue
-                q=dict(obs={**h['obs'],**B},members=h['members']+[b['id']],links=h['links']+[{**link,'fromTrack':a['id'],'toTrack':b['id']}],rank=h['rank']+len(fresh)*max(.2,b['score'])-penalty)
+                q=dict(obs={**h['obs'],**B},members=h['members']+[b['id']],links=h['links']+[{**link,'fromTrack':a['id'],'toTrack':b['id']}],rank=h['rank']+len(fresh)*weight(b)-penalty)
                 opts.append(q)
         opts.sort(key=lambda q:-q['rank']);keep=[];seen=set()
         for h in opts:

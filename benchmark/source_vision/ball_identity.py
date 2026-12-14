@@ -99,3 +99,48 @@ def continuity(selected):
         else:run+=1
         best=max(best,run);longest=max(longest,q['t']-start);prev=q
     return dict(longestSameTrackRun=best,longestSameTrackSeconds=longest)
+
+def select_chain(tracklets,feat,*,mode='identity'):
+    from long_image_paths import build
+    scores={h['id']:rank_track(h,feat,mode=mode)['score'] for h in tracklets}
+    # Negative evidence must not become positive solely by repeated frames.
+    # Keep local reserve unchanged. Rank the surviving chain by average
+    # identity evidence as well as a bounded measured-length bonus.
+    g=build(tracklets,allow_gap=True,allow_contact=True,identity_scores=scores)
+    candidates=[]
+    for p in g['paths']:
+        obs=p['observations'];m=p['metrics']
+        if not obs:continue
+        support={}
+        for h in tracklets:
+            if h['id'] not in p['members']:continue
+            for q in h['observations']:
+                k=(q['frame'],q['index']);support[k]=max(support.get(k,-math.inf),scores[h['id']])
+        q=float(np.mean([support[(o['frame'],o['index'])] for o in obs]))
+        v=q+.06*min(1.,m['longestObservedSeconds'])-.03*m['contactLinks']-.03*m['modelLinks']
+        candidates.append({**p,'identityEvidence':q,'identityRank':v})
+    candidates.sort(key=lambda p:-p['identityRank'])
+    leading=candidates[0] if candidates else None
+    if leading is None or leading['identityEvidence']<.38:return dict(selected=None,alternatives=candidates,localReserve=tracklets,status='weak')
+    A={q['frame']:q for q in leading['observations']}
+    for p in candidates[1:]:
+        if leading['identityRank']-p['identityRank']>=.10:break
+        B={q['frame']:q for q in p['observations']};common=A.keys()&B.keys()
+        if len(common)>=3 and sum(math.dist(A[k]['uv'],B[k]['uv'])>5 for k in common)>=max(2,.3*len(common)):
+            return dict(selected=None,alternatives=candidates,localReserve=tracklets,status='ambiguous')
+    return dict(selected=leading,alternatives=candidates,localReserve=tracklets,status='hypothesis')
+
+def anchor_continuity(marks,path,tolerance=15):
+    # Sparse historical marks are not dense identity ground truth.
+    # Count successive correct marks in ONE continuous measured run.
+    by={q['frame']:q for q in path['observations']} if path else {}
+    run=best=0;start=None;previous=None;span=0.
+    for fr,x,y in sorted(marks):
+        q=by.get(fr)
+        if q is None or math.dist(q['uv'],(x,y))>tolerance:
+            run=0;previous=None;continue
+        if previous is None or any(k not in by for k in range(previous+1,fr+1)):
+            run=1;start=q['t']
+        else:run+=1
+        best=max(best,run);span=max(span,q['t']-start);previous=fr
+    return dict(consecutiveCorrectMarks=best,spanBetweenCorrectMarks=span,identityCertified=False)

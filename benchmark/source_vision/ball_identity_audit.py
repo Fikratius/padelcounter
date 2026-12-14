@@ -10,7 +10,7 @@ from source_clock_track_first import read_windows
 from mono_tracks import generate
 from long_image_paths import build
 from long_track_anchor_audit import grade
-from ball_identity import features,select,continuity
+from ball_identity import features,select,continuity,select_chain,anchor_continuity
 
 def people_at(p,rows):
     if not p.exists():return {}
@@ -44,13 +44,13 @@ def run(a,b,n,out):
             for mode in ('motion','appearance','identity'):
                 z=select(tr,ff,mode=mode);modes[mode]=[dict(observations=z['observed'])]
                 diag[mode]=dict(ambiguous=z['ambiguous'],weak=z['weak'],observed=len(z['observed']),**continuity(z['observed']))
-            marks=labels[key];scores={k:grade(marks,v) for k,v in modes.items()}
+            marks=labels[key];chain=select_chain(tr,ff);chosen=chain['selected'];modes['identity_chain']=[chosen] if chosen else [];modes['identity_chain_oracle']=chain['alternatives'];diag['identity_chain']=dict(status=chain['status'],metrics=chosen['metrics'] if chosen else None,anchorContinuity=anchor_continuity(marks,chosen));scores={k:grade(marks,v) for k,v in modes.items()}
             neural_marks=[m for m in marks if m[0] in nn];ns={k:grade(neural_marks,v) for k,v in modes.items()}
             for dest,table in [(totals,scores),(neural_totals,ns)]:
                 for k,v in table.items():
                     for j,val in v.items():dest[k][j]+=val
             row=dict(camera=cam,id=rid,scores=scores,neuralCoveredMarks=len(neural_marks),neuralSubset=ns,diagnostics=diag)
             rows.append(row);print('BALL_IDENTITY_WINDOW '+json.dumps(row),flush=True)
-    report=dict(rows=rows,totals=totals,neuralSubsetTotals=neural_totals,limitations=['Historical development marks, 15 px tolerance, not held-out matches.','Neural confidence is available only in archived inference windows; no negative penalty for missing neural evidence.','Area mask proxy and single-view size bounds are heuristic; no independent depth proof.','HOG player proposals unvalidated; torso cue is soft. No racket measurements, no direct reflection classifier.','Per-frame selection is not certified long identity, no scoring; offline window context.'])
+    report=dict(rows=rows,totals=totals,neuralSubsetTotals=neural_totals,limitations=['Historical development marks, 15 px tolerance, not held-out matches.','Neural confidence is available only in archived inference windows; no negative penalty for missing neural evidence.','Area mask proxy and single-view size bounds are heuristic; no independent depth proof.','HOG player proposals unvalidated; torso cue is soft. No racket measurements, no direct reflection classifier.','Per-frame selection and identity-weighted chain selection are distinct. Sparse marks do not certify identity between them. No scoring; offline window context.'])
     (out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False));print('BALL_IDENTITY_AUDIT '+json.dumps(report,allow_nan=False),flush=True)
 if __name__=='__main__':run(*map(Path,sys.argv[1:5]))
