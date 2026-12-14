@@ -12,3 +12,7 @@ assert.equal(r.counts.preparation_or_unresolved_candidate,1);
 assert.equal(r.journal.find(e=>e.id==='b').conditionalTeam,null);
 assert(r.journal.every(e=>e.scoreEligible===false));
 console.log('Continuous match report: reconfiguration, stale team suppression, serve ambiguity and no score invention passed');
+const guarded=report(m,{events:[{kind:'serve_candidate',id:'g',t:2.5,side:-1,confirmed:false}]},[{t:2.5,side:-1,continuation:{status:'departure_motion_supported'},incomingGuard:{status:'incoming_live_rally_alternative'}}],f,{frames:1000});
+assert.equal(guarded.counts.incoming_rally_or_serve_review,1);
+assert.equal(guarded.counts.serve_candidate,undefined);
+assert.equal(guarded.officialScore,null);

@@ -1,0 +1,238 @@
+{
+  "frames": 219402,
+  "source": 39295,
+  "rayFrames": 31212,
+  "strictHandoffs": {
+    "counts": {
+      "insufficient_support": 455,
+      "inconsistent_flight": 141,
+      "invalid_window": 141,
+      "fragmented_support": 74,
+      "not_opposite_pairs": 5
+    },
+    "events": [],
+    "scoreEligible": false
+  },
+  "handoffs": {
+    "counts": {
+      "insufficient_support": 455,
+      "inconsistent_flight": 141,
+      "invalid_window": 141,
+      "fragmented_support": 74,
+      "not_opposite_pairs": 5
+    },
+    "events": [],
+    "scoreEligible": false
+  },
+  "windows": [
+    {
+      "serve": {
+        "kind": "serve_candidate",
+        "t": 66.86,
+        "timecode": "00:01:06",
+        "confirmed": false,
+        "scoreEligible": false,
+        "interval": [
+          66.86,
+          66.9
+        ],
+        "method": "outgoing_flight_and_player_preparation",
+        "side": -1,
+        "ballTrack": "direct-33",
+        "attemptNumber": null,
+        "legal": null,
+        "playerSampleTime": 66.8,
+        "serverXY": [
+          4.062893411191413,
+          2.075821903625968
+        ],
+        "serverLocalTracklet": 23,
+        "conditionalPlayerId": "player-1",
+        "conditionalTeam": 0,
+        "court": "left",
+        "playerDistance": 0.7534364942486946,
+        "priorSlowPlayer": true,
+        "teamCertified": false,
+        "continuation": {
+          "status": "departure_motion_supported",
+          "travel": 1.5267253279358055,
+          "crossing": null
+        }
+      },
+      "start": 66.06,
+      "end": 86.86,
+      "range": [
+        "00:01:06",
+        "00:01:26"
+      ],
+      "rayFrames": 209,
+      "stereo": 91,
+      "maxGap": 6.260000000000005,
+      "contacts": [
+        {
+          "kind": "net_candidate",
+          "surface": {
+            "axis": 1,
+            "p": 9.9675
+          },
+          "t": 79.37,
+          "xyz": [
+            4.956611201738786,
+            9.9675,
+            0.7447300797518537
+          ],
+          "side": -1,
+          "sigma": 0.051279845751203666,
+          "trainChi": 1.9707311349412493,
+          "testRms": 2.4792572762290668,
+          "cost": 7.882924539764997,
+          "gap": 0.01999999999999602,
+          "confirmed": false,
+          "scoreEligible": false,
+          "timecode": "00:01:19"
+        }
+      ],
+      "handoffs": [],
+      "verifiedServe": false,
+      "verifiedTerminal": false,
+      "confirmedPoints": 0,
+      "score": null
+    },
+    {
+      "serve": {
+        "kind": "serve_candidate",
+        "t": 177.6,
+        "timecode": "00:02:57",
+        "confirmed": false,
+        "scoreEligible": false,
+        "interval": [
+          177.6,
+          177.64
+        ],
+        "method": "outgoing_flight_and_player_preparation",
+        "side": 1,
+        "ballTrack": "direct-84",
+        "attemptNumber": null,
+        "legal": null,
+        "playerSampleTime": 177.6,
+        "serverXY": [
+          4.076283452668439,
+          17.691504842958636
+        ],
+        "serverLocalTracklet": 150,
+        "conditionalPlayerId": "player-2",
+        "conditionalTeam": 1,
+        "court": "right",
+        "playerDistance": 0.7118097495248974,
+        "priorSlowPlayer": true,
+        "teamCertified": false,
+        "continuation": {
+          "status": "possible_cross_court_followup",
+          "travel": 0.922458440507441,
+          "crossing": null,
+          "followup": [
+            178.48,
+            178.72
+          ],
+          "unobservedGap": 0.6999999999999886
+        }
+      },
+      "start": 176.79999999999998,
+      "end": 197.6,
+      "range": [
+        "00:02:56",
+        "00:03:17"
+      ],
+      "rayFrames": 212,
+      "stereo": 135,
+      "maxGap": 2.8600000000000136,
+      "contacts": [],
+      "handoffs": [],
+      "verifiedServe": false,
+      "verifiedTerminal": false,
+      "confirmedPoints": 0,
+      "score": null
+    },
+    {
+      "serve": {
+        "kind": "serve_candidate",
+        "t": 3569.46,
+        "timecode": "00:59:29",
+        "confirmed": false,
+        "scoreEligible": false,
+        "interval": [
+          3569.46,
+          3569.88
+        ],
+        "method": "pre_post_contact_bracket",
+        "side": -1,
+        "ballTrack": "direct-1177",
+        "attemptNumber": null,
+        "legal": null,
+        "playerSampleTime": 3569.5,
+        "serverXY": [
+          2.0249529608665657,
+          1.6943594950058518
+        ],
+        "serverLocalTracklet": 2603,
+        "conditionalPlayerId": "player-0",
+        "conditionalTeam": 0,
+        "court": "left",
+        "playerDistance": 1.5803028984320127,
+        "priorSlowPlayer": true,
+        "teamCertified": false,
+        "continuation": {
+          "status": "departure_motion_supported",
+          "travel": 3.0276573747040834,
+          "crossing": null
+        }
+      },
+      "start": 3568.66,
+      "end": 3589.46,
+      "range": [
+        "00:59:28",
+        "00:59:49"
+      ],
+      "rayFrames": 225,
+      "stereo": 73,
+      "maxGap": 5.440000000000055,
+      "contacts": [
+        {
+          "kind": "net_candidate",
+          "surface": {
+            "axis": 1,
+            "p": 9.9675
+          },
+          "t": 3572.54,
+          "xyz": [
+            4.95435488583989,
+            9.9675,
+            0.7517262734255254
+          ],
+          "side": -1,
+          "sigma": 0.05023197410116911,
+          "trainChi": 0.5864347964716963,
+          "testRms": 1.8293772338635101,
+          "cost": 7.037217557660355,
+          "gap": 0.01999999999998181,
+          "confirmed": false,
+          "scoreEligible": false,
+          "timecode": "00:59:32"
+        }
+      ],
+      "handoffs": [],
+      "verifiedServe": false,
+      "verifiedTerminal": false,
+      "confirmedPoints": 0,
+      "score": null
+    }
+  ],
+  "officialScore": null,
+  "confirmedPoints": 0,
+  "scoreEligible": false,
+  "limitations": [
+    "Automatic candidate windows from previous serve scan; 20s horizon is diagnostic, not inferred rally end.",
+    "Original source positions projected to virtual cameras; no actual product pixels or independent ball identity.",
+    "Neither handoffs nor contacts certify a legal serve or terminal event."
+  ]
+}

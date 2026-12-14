@@ -1,6 +1,7 @@
 """Conservative follow-up of proposed serves, never a service certificate."""
 import bisect,math
 from continuous_match_understanding import tagged
+from serve_incoming_guard import guard
 
 def assess(e,ball,ts):
     t=e['t'];s=e['side'];a,b=e['interval']
@@ -26,4 +27,4 @@ def assess(e,ball,ts):
 
 def refine(serves,ball):
     ts=[p['t'] for p in ball]
-    return [dict(e,continuation=assess(e,ball,ts)) for e in serves]
+    return [dict(e,continuation=assess(e,ball,ts),incomingGuard=guard(e,ball,ts)) for e in serves]

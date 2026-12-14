@@ -16,8 +16,9 @@ function report(match,virtual,refined,formations,rayCounts){
   const stale=transition&&e.t>=transition.lastPriorObservation;
   if(e.kind==='serve_candidate'){
    const q=refined.find(q=>q.t===e.t&&q.side===e.side);
-   e={...e,initialTeamCandidate:e.conditionalTeam,conditionalTeam:stale?null:e.conditionalTeam,continuation:q?.continuation??null};
-   if(q?.continuation?.status==='preparation_or_unresolved'){e.kind='preparation_or_unresolved_candidate';}
+   e={...e,initialTeamCandidate:e.conditionalTeam,conditionalTeam:stale?null:e.conditionalTeam,continuation:q?.continuation??null,incomingGuard:q?.incomingGuard??null};
+   if(q?.incomingGuard?.status==='incoming_live_rally_alternative'){e.kind='incoming_rally_or_serve_review';}
+   else if(q?.continuation?.status==='preparation_or_unresolved'){e.kind='preparation_or_unresolved_candidate';}
    else{if(pendingAttempt)unresolvedAttempts++;pendingAttempt=e.id;phase='serve_candidate';}
   }
   if(e.kind==='initial_formation_candidate'||e.kind==='pair_reconfiguration_candidate'||e.kind==='side_change_candidate'){

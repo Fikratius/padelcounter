@@ -1,0 +1,439 @@
+{
+  "candidates": [
+    {
+      "kind": "serve_candidate",
+      "t": 66.86,
+      "timecode": "00:01:06",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        66.86,
+        66.9
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-31",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 66.8,
+      "serverXY": [
+        4.062893411191413,
+        2.075821903625968
+      ],
+      "serverLocalTracklet": 23,
+      "conditionalPlayerId": "player-1",
+      "conditionalTeam": 0,
+      "court": "left",
+      "playerDistance": 0.7492193073315897,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "departure_motion_supported",
+        "travel": 1.5085688101453325,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 100.62,
+      "timecode": "00:01:40",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        100.62,
+        100.68
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-59",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 100.6,
+      "serverXY": [
+        4.207003471179805,
+        2.295178700983156
+      ],
+      "serverLocalTracklet": 86,
+      "conditionalPlayerId": "player-1",
+      "conditionalTeam": 0,
+      "court": "left",
+      "playerDistance": 0.526292338681735,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "preparation_or_unresolved",
+        "travel": 0.19187729505921247,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 177.6,
+      "timecode": "00:02:57",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        177.6,
+        177.66
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": 1,
+      "ballTrack": "direct-81",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 177.6,
+      "serverXY": [
+        4.076283452668439,
+        17.691504842958636
+      ],
+      "serverLocalTracklet": 150,
+      "conditionalPlayerId": "player-2",
+      "conditionalTeam": 1,
+      "court": "right",
+      "playerDistance": 0.7518277936466514,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "possible_cross_court_followup",
+        "travel": 0.8762379512063241,
+        "crossing": null,
+        "followup": [
+          178.48,
+          178.72
+        ],
+        "unobservedGap": 0.6999999999999886
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 1712.38,
+      "timecode": "00:28:32",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        1712.38,
+        1712.42
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-579",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 1712.5,
+      "serverXY": [
+        6.645188427197202,
+        1.640867973196464
+      ],
+      "serverLocalTracklet": 1287,
+      "conditionalPlayerId": null,
+      "conditionalTeam": null,
+      "court": "right",
+      "playerDistance": 1.0810192914753887,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "preparation_or_unresolved",
+        "travel": 0.32381414191085245,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 1712.98,
+      "timecode": "00:28:32",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        1712.98,
+        1713.04
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-580",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 1713.0,
+      "serverXY": [
+        6.360315350183015,
+        1.2337225025320162
+      ],
+      "serverLocalTracklet": 1287,
+      "conditionalPlayerId": null,
+      "conditionalTeam": null,
+      "court": "right",
+      "playerDistance": 1.2391165924258956,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "preparation_or_unresolved",
+        "travel": 0.3295717564608509,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 2408.18,
+      "timecode": "00:40:08",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        2408.18,
+        2408.26
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-797",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 2408.0,
+      "serverXY": [
+        5.08243276827658,
+        2.351239746324751
+      ],
+      "serverLocalTracklet": 1775,
+      "conditionalPlayerId": null,
+      "conditionalTeam": null,
+      "court": "right",
+      "playerDistance": 1.2035639064177912,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "preparation_or_unresolved",
+        "travel": 0.3825000397943912,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 2916.76,
+      "timecode": "00:48:36",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        2916.76,
+        2916.8
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-956",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 2917.0,
+      "serverXY": [
+        5.872075202149919,
+        1.6010194954581518
+      ],
+      "serverLocalTracklet": 2161,
+      "conditionalPlayerId": null,
+      "conditionalTeam": null,
+      "court": "right",
+      "playerDistance": 1.186989404389232,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "preparation_or_unresolved",
+        "travel": 0.30746326854401396,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 3138.98,
+      "timecode": "00:52:18",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        3138.98,
+        3139.02
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-1037",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 3139.0,
+      "serverXY": [
+        3.122306280671765,
+        2.141501977579635
+      ],
+      "serverLocalTracklet": 2326,
+      "conditionalPlayerId": "player-0",
+      "conditionalTeam": 0,
+      "court": "left",
+      "playerDistance": 1.6716774629636815,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "preparation_or_unresolved",
+        "travel": 0.21094020885762976,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 3569.5,
+      "timecode": "00:59:29",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        3569.5,
+        3569.88
+      ],
+      "method": "pre_post_contact_bracket",
+      "side": -1,
+      "ballTrack": "direct-1189",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 3569.5,
+      "serverXY": [
+        2.0249529608665657,
+        1.6943594950058518
+      ],
+      "serverLocalTracklet": 2603,
+      "conditionalPlayerId": "player-0",
+      "conditionalTeam": 0,
+      "court": "left",
+      "playerDistance": 1.484013041246211,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "departure_motion_supported",
+        "travel": 3.0427208098857417,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "incoming_live_rally_alternative",
+        "near": {
+          "start": 3569.12,
+          "end": 3569.5,
+          "first": [
+            3.738352696898726,
+            5.186220615721454,
+            1.1363331584145473
+          ],
+          "last": [
+            3.0208415591278346,
+            2.794587019857886,
+            0.7985719589603196
+          ],
+          "velocity": [
+            -1.800341166064541,
+            -6.957536308792283,
+            -0.5426756356354943
+          ],
+          "rms": 0.28532864284485704,
+          "n": 16,
+          "track": "direct-1188"
+        },
+        "far": {
+          "start": 3568.36,
+          "end": 3568.56,
+          "first": [
+            5.935325292245813,
+            14.665738906359705,
+            0.9428806291420788
+          ],
+          "last": [
+            5.308171125327291,
+            12.256497486325873,
+            1.4481826168875336
+          ],
+          "velocity": [
+            -3.159870737059038,
+            -12.01537535483646,
+            2.512994751984164
+          ],
+          "rms": 0.10329192666581583,
+          "n": 8,
+          "track": "direct-1186"
+        },
+        "gap": 0.5599999999999454,
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    },
+    {
+      "kind": "serve_candidate",
+      "t": 3935.18,
+      "timecode": "01:05:35",
+      "confirmed": false,
+      "scoreEligible": false,
+      "interval": [
+        3935.18,
+        3935.22
+      ],
+      "method": "outgoing_flight_and_player_preparation",
+      "side": -1,
+      "ballTrack": "direct-1327",
+      "attemptNumber": null,
+      "legal": null,
+      "playerSampleTime": 3935.0,
+      "serverXY": [
+        5.519785301267424,
+        2.7992214583171897
+      ],
+      "serverLocalTracklet": 2875,
+      "conditionalPlayerId": null,
+      "conditionalTeam": null,
+      "court": "right",
+      "playerDistance": 1.0866279680791926,
+      "priorSlowPlayer": true,
+      "teamCertified": false,
+      "continuation": {
+        "status": "preparation_or_unresolved",
+        "travel": 0.6334183638541644,
+        "crossing": null
+      },
+      "incomingGuard": {
+        "status": "no_supported_incoming_alternative",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    }
+  ],
+  "counts": {
+    "no_supported_incoming_alternative": 9,
+    "incoming_live_rally_alternative": 1
+  },
+  "scoreEligible": false
+}
