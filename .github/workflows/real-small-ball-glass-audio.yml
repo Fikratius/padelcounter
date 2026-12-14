@@ -1,0 +1,36 @@
+name: SWOOSH real original pixel and audio pilot
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/real-small-ball-glass-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  panasonic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
+      - name: Decode original and grade held-out pixels and PCM
+        run: |
+          set -euo pipefail
+          mkdir -p dist/real-pilot
+          VIDEO="$RUNNER_TEMP/panasonic.mp4"
+          trap 'rm -f "$VIDEO"' EXIT
+          curl -fLsS --connect-timeout 20 --max-time 300 --max-filesize 6500000000 'https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55' -o "$VIDEO"
+          test "$(stat -c '%s' "$VIDEO")" = 5604044286
+          python benchmark/source_vision/real_panasonic_audit.py "$VIDEO" dist/real-pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-panasonic-pixel-audio-audit
+          path: dist/real-pilot/*.json
+          retention-days: 7
