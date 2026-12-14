@@ -79,4 +79,4 @@ function report(A,B){
  return {profile,summary,archiveSummary,cases,archive:arch,limitations:['Synthetic geometry and uniform angular perturbations, not decoded B0224 pixels.','Conditional rays bypass only the 4px gate; actual detector recall, occlusion and blur are not modeled. FourPixelGate is a separate size-only control, not full optics simulation.','Same four camera centers, only relevant half contributes in synthetic cases.','One fixed seed per case; not statistical validation.','Archive uses historical virtual packets, lacks independently verified collision truth.','No automatic score, identity or contact certification.']};
 }
 if(require.main===module)console.log(JSON.stringify(report(require('../../src/blocks/07-sw11Data.json'),require('../../src/blocks/11-sw14Data.json')),null,2));
-module.exports={report};
+module.exports={report,simulated,baseline};
