@@ -1,0 +1,201 @@
+{
+  "fps": 50.0,
+  "hz": 5.0,
+  "windows": [
+    {
+      "id": 10,
+      "start": 140.0,
+      "end": 158.4,
+      "samples": 93,
+      "four": 74,
+      "twoEach": 73,
+      "tracklets": {
+        "samples": 93,
+        "created": 19,
+        "links": 344,
+        "recovered": 13,
+        "ambiguous": 16,
+        "expired": 14,
+        "identityCertified": false
+      },
+      "localAssociation": {
+        "samples": 93,
+        "tracklets": 19,
+        "assignedTracklets": 11,
+        "detections": 388,
+        "assignedDetections": 351,
+        "fullRosterSamples": 62,
+        "teamFormationSamples": 62,
+        "perPlayer": {
+          "0": 91,
+          "1": 93,
+          "3": 76,
+          "2": 91
+        },
+        "initializedAt": 140.6,
+        "rejected": {
+          "short_tracklet": 7,
+          "appearance_ambiguity": 1
+        },
+        "identityCertified": false,
+        "scoreEligible": false,
+        "offline": true,
+        "anchorBank": true,
+        "feature": "color",
+        "globalAssignment": false,
+        "graphAssignment": false,
+        "signedGraph": false,
+        "probabilistic": false,
+        "solver": null
+      }
+    },
+    {
+      "id": 12,
+      "start": 171.0,
+      "end": 197.4,
+      "samples": 133,
+      "four": 80,
+      "twoEach": 80,
+      "tracklets": {
+        "samples": 133,
+        "created": 35,
+        "links": 455,
+        "recovered": 34,
+        "ambiguous": 15,
+        "expired": 29,
+        "identityCertified": false
+      },
+      "localAssociation": {
+        "samples": 133,
+        "tracklets": 35,
+        "assignedTracklets": 15,
+        "detections": 508,
+        "assignedDetections": 296,
+        "fullRosterSamples": 13,
+        "teamFormationSamples": 13,
+        "perPlayer": {
+          "1": 117,
+          "2": 35,
+          "0": 79,
+          "3": 65
+        },
+        "initializedAt": 173.4,
+        "rejected": {
+          "short_tracklet": 10,
+          "appearance_distance": 8,
+          "overlap_conflict": 2
+        },
+        "identityCertified": false,
+        "scoreEligible": false,
+        "offline": true,
+        "anchorBank": true,
+        "feature": "color",
+        "globalAssignment": false,
+        "graphAssignment": false,
+        "signedGraph": false,
+        "probabilistic": false,
+        "solver": null
+      }
+    },
+    {
+      "id": 17,
+      "start": 288.0,
+      "end": 306.4,
+      "samples": 93,
+      "four": 59,
+      "twoEach": 57,
+      "tracklets": {
+        "samples": 93,
+        "created": 21,
+        "links": 325,
+        "recovered": 21,
+        "ambiguous": 3,
+        "expired": 14,
+        "identityCertified": false
+      },
+      "localAssociation": {
+        "samples": 93,
+        "tracklets": 21,
+        "assignedTracklets": 7,
+        "detections": 353,
+        "assignedDetections": 251,
+        "fullRosterSamples": 21,
+        "teamFormationSamples": 21,
+        "perPlayer": {
+          "0": 92,
+          "2": 52,
+          "3": 51,
+          "1": 56
+        },
+        "initializedAt": 291.4,
+        "rejected": {
+          "short_tracklet": 8,
+          "overlap_conflict": 2,
+          "appearance_distance": 3,
+          "appearance_ambiguity": 1
+        },
+        "identityCertified": false,
+        "scoreEligible": false,
+        "offline": true,
+        "anchorBank": true,
+        "feature": "color",
+        "globalAssignment": false,
+        "graphAssignment": false,
+        "signedGraph": false,
+        "probabilistic": false,
+        "solver": null
+      }
+    },
+    {
+      "id": 20,
+      "start": 341.8,
+      "end": 358.0,
+      "samples": 82,
+      "four": 51,
+      "twoEach": 51,
+      "tracklets": {
+        "samples": 82,
+        "created": 16,
+        "links": 281,
+        "recovered": 12,
+        "ambiguous": 3,
+        "expired": 11,
+        "identityCertified": false
+      },
+      "localAssociation": {
+        "samples": 82,
+        "tracklets": 16,
+        "assignedTracklets": 6,
+        "detections": 301,
+        "assignedDetections": 251,
+        "fullRosterSamples": 19,
+        "teamFormationSamples": 19,
+        "perPlayer": {
+          "2": 48,
+          "0": 80,
+          "3": 49,
+          "1": 74
+        },
+        "initializedAt": 343.6,
+        "rejected": {
+          "short_tracklet": 5,
+          "overlap_conflict": 3,
+          "appearance_distance": 2
+        },
+        "identityCertified": false,
+        "scoreEligible": false,
+        "offline": true,
+        "anchorBank": true,
+        "feature": "color",
+        "globalAssignment": false,
+        "graphAssignment": false,
+        "signedGraph": false,
+        "probabilistic": false,
+        "solver": null
+      }
+    }
+  ],
+  "identityCertified": false,
+  "teamMappingAcrossWindows": false,
+  "scoreEligible": false
+}

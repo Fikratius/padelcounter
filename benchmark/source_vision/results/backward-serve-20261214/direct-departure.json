@@ -1,0 +1,140 @@
+{
+  "counts": {
+    "ballWithPlayerSample": 706,
+    "departureFlight": 9,
+    "playerContext": 1
+  },
+  "candidates": [
+    {
+      "t": 61.72,
+      "end": 61.76,
+      "xyz": [
+        4.363701053257202,
+        2.4697920058371894,
+        0.5065467955178551
+      ],
+      "velocity": [
+        -1.1901013327508834,
+        4.820860463223145,
+        0.8148488550033985
+      ],
+      "side": -1,
+      "fitResidual": 0.074907854889098,
+      "track": "direct-33",
+      "readyAt": 62.309999999999995,
+      "playerSample": 61.8,
+      "serverXY": [
+        4.067868709105598,
+        2.320776468717103
+      ],
+      "serverDistance": 0.3312437262038648,
+      "localTracklet": 23,
+      "conditionalServer": null,
+      "receiverXY": [
+        [
+          8.02468906471401,
+          17.321976045798593
+        ]
+      ],
+      "teamCertified": false,
+      "confirmed": false,
+      "legal": null,
+      "attempt": null,
+      "scoreEligible": false
+    }
+  ],
+  "evaluation": {
+    "authorStartWindows": 14,
+    "nearAuthorStart": 0,
+    "outsideKnownStartWindows": [
+      61.72
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "start": 1.2,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 2,
+        "start": 23,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 3,
+        "start": 47.22,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 4,
+        "start": 64.02,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 5,
+        "start": 66.92,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 6,
+        "start": 79.52,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 7,
+        "start": 104.08,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 8,
+        "start": 112.52,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 10,
+        "start": 146.24,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 12,
+        "start": 177.86,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 17,
+        "start": 294.94,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 20,
+        "start": 347.96,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 36,
+        "start": 661.64,
+        "nearby": [],
+        "matched": false
+      },
+      {
+        "id": 52,
+        "start": 992.42,
+        "nearby": [],
+        "matched": false
+      }
+    ]
+  },
+  "scoreEligible": false
+}

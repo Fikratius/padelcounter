@@ -1,0 +1,254 @@
+{
+  "playerSamples": 600,
+  "lanes": {
+    "source": {
+      "counts": {
+        "ballWithPlayerSample": 1201,
+        "departureFlight": 14,
+        "playerContext": 4
+      },
+      "candidates": [
+        {
+          "t": 22.42,
+          "end": 22.46,
+          "xyz": [
+            4.585172865534674,
+            2.1871283912300443,
+            0.8583284201714165
+          ],
+          "velocity": [
+            0.7255300105569575,
+            4.550707447829058,
+            -5.4455959944435754
+          ],
+          "side": -1,
+          "fitResidual": 0.0014489721709250018,
+          "track": "[2681, 680]",
+          "readyAt": 22.76,
+          "playerSample": 22.4,
+          "serverXY": [
+            4.1487156701764265,
+            1.9759452582473767
+          ],
+          "serverDistance": 0.4848641036789202,
+          "localTracklet": 19,
+          "conditionalServer": null,
+          "receiverXY": [
+            [
+              8.51451251372851,
+              17.920518605475827
+            ]
+          ],
+          "teamCertified": false,
+          "confirmed": false,
+          "legal": null,
+          "attempt": null,
+          "scoreEligible": false
+        },
+        {
+          "t": 61.72,
+          "end": 61.76,
+          "xyz": [
+            4.362707868032443,
+            2.4565381687468593,
+            0.5059810260807903
+          ],
+          "velocity": [
+            -1.1582304625785782,
+            5.412236274905568,
+            0.8453976650037605
+          ],
+          "side": -1,
+          "fitResidual": 0.10243167892962307,
+          "track": "[41654, 52834]",
+          "readyAt": 62.059999999999995,
+          "playerSample": 61.8,
+          "serverXY": [
+            4.067868709105598,
+            2.320776468717103
+          ],
+          "serverDistance": 0.32459416019340015,
+          "localTracklet": 23,
+          "conditionalServer": null,
+          "receiverXY": [
+            [
+              8.02468906471401,
+              17.321976045798593
+            ]
+          ],
+          "teamCertified": false,
+          "confirmed": false,
+          "legal": null,
+          "attempt": null,
+          "scoreEligible": false
+        },
+        {
+          "t": 103.64,
+          "end": 103.68,
+          "xyz": [
+            4.532775979874479,
+            2.0966034133862044,
+            0.3619560535950162
+          ],
+          "velocity": [
+            0.2704105613342332,
+            6.769413242094076,
+            -0.08743885677831117
+          ],
+          "side": -1,
+          "fitResidual": 0.12190521008480519,
+          "track": "[47776, 67859]",
+          "readyAt": 103.98,
+          "playerSample": 103.6,
+          "serverXY": [
+            3.93363665594699,
+            2.6919582691365544
+          ],
+          "serverDistance": 0.844639173695969,
+          "localTracklet": 88,
+          "conditionalServer": null,
+          "receiverXY": [
+            [
+              8.684434834803932,
+              17.974560672173617
+            ]
+          ],
+          "teamCertified": false,
+          "confirmed": false,
+          "legal": null,
+          "attempt": null,
+          "scoreEligible": false
+        }
+      ],
+      "evaluation": {
+        "authorStartWindows": 8,
+        "nearAuthorStart": 2,
+        "outsideKnownStartWindows": [
+          61.72
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "start": 1.2,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 2,
+            "start": 23,
+            "nearby": [
+              22.42
+            ],
+            "matched": true
+          },
+          {
+            "id": 3,
+            "start": 47.22,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 4,
+            "start": 64.02,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 5,
+            "start": 66.92,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 6,
+            "start": 79.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 7,
+            "start": 104.08,
+            "nearby": [
+              103.64
+            ],
+            "matched": true
+          },
+          {
+            "id": 8,
+            "start": 112.52,
+            "nearby": [],
+            "matched": false
+          }
+        ]
+      }
+    },
+    "virtual": {
+      "counts": {
+        "ballWithPlayerSample": 78
+      },
+      "candidates": [],
+      "evaluation": {
+        "authorStartWindows": 8,
+        "nearAuthorStart": 0,
+        "outsideKnownStartWindows": [],
+        "rows": [
+          {
+            "id": 1,
+            "start": 1.2,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 2,
+            "start": 23,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 3,
+            "start": 47.22,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 4,
+            "start": 64.02,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 5,
+            "start": 66.92,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 6,
+            "start": 79.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 7,
+            "start": 104.08,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 8,
+            "start": 112.52,
+            "nearby": [],
+            "matched": false
+          }
+        ]
+      }
+    }
+  },
+  "scoreEligible": false,
+  "limitations": [
+    "Source camera lane not product evidence. Virtual lane uses conditional selected model positions.",
+    "Departure is not a verified racket contact, legal serve or point.",
+    "Author interval starts are not verified serve timestamps; +/-1.2s is a diagnostic match only.",
+    "Dense player samples come from selected development windows."
+  ]
+}

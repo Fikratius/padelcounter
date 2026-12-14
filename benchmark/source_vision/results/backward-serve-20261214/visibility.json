@@ -1,0 +1,241 @@
+{
+  "frames": 219402,
+  "directPositions": 711,
+  "windows": [
+    {
+      "id": 1,
+      "start": 1.2,
+      "counts": {
+        "frames": 121,
+        "source": 17,
+        "visible": 14,
+        "stereo": 2,
+        "strongStereo": 2
+      },
+      "reasons": {}
+    },
+    {
+      "id": 2,
+      "start": 23,
+      "counts": {
+        "frames": 121,
+        "source": 55,
+        "visible": 48,
+        "stereo": 48,
+        "strongStereo": 27,
+        "sourceServiceRegion": 30,
+        "visibleServiceRegion": 30,
+        "strongServiceRegion": 9
+      },
+      "reasons": {
+        "qualified": 60
+      }
+    },
+    {
+      "id": 3,
+      "start": 47.22,
+      "counts": {
+        "frames": 120,
+        "source": 10,
+        "visible": 9,
+        "sourceServiceRegion": 8,
+        "visibleServiceRegion": 7,
+        "stereo": 1,
+        "strongStereo": 1
+      },
+      "reasons": {
+        "qualified": 7,
+        "sub4": 8,
+        "mesh_or_fov": 1
+      }
+    },
+    {
+      "id": 4,
+      "start": 64.02,
+      "counts": {
+        "frames": 120,
+        "source": 42,
+        "visible": 31,
+        "stereo": 19,
+        "sourceServiceRegion": 22,
+        "visibleServiceRegion": 22,
+        "strongStereo": 11,
+        "strongServiceRegion": 11
+      },
+      "reasons": {
+        "qualified": 41,
+        "sub4": 3
+      }
+    },
+    {
+      "id": 5,
+      "start": 66.92,
+      "counts": {
+        "frames": 119,
+        "source": 38,
+        "visible": 32,
+        "stereo": 15,
+        "strongStereo": 15,
+        "sourceServiceRegion": 10,
+        "visibleServiceRegion": 10,
+        "strongServiceRegion": 10
+      },
+      "reasons": {
+        "qualified": 20
+      }
+    },
+    {
+      "id": 6,
+      "start": 79.52,
+      "counts": {
+        "frames": 119,
+        "source": 38,
+        "sourceServiceRegion": 17,
+        "visible": 17,
+        "stereo": 13,
+        "strongStereo": 13,
+        "visibleServiceRegion": 1,
+        "strongServiceRegion": 1
+      },
+      "reasons": {
+        "mesh_or_fov": 16,
+        "sub4": 16,
+        "qualified": 2
+      }
+    },
+    {
+      "id": 7,
+      "start": 104.08,
+      "counts": {
+        "frames": 119,
+        "source": 35,
+        "visible": 34,
+        "sourceServiceRegion": 21,
+        "visibleServiceRegion": 21,
+        "stereo": 20,
+        "strongStereo": 8,
+        "strongServiceRegion": 6
+      },
+      "reasons": {
+        "sub4": 3,
+        "qualified": 39
+      }
+    },
+    {
+      "id": 8,
+      "start": 112.52,
+      "counts": {
+        "frames": 119
+      },
+      "reasons": {}
+    },
+    {
+      "id": 10,
+      "start": 146.24,
+      "counts": {
+        "frames": 120,
+        "source": 15,
+        "visible": 15,
+        "sourceServiceRegion": 10,
+        "visibleServiceRegion": 10,
+        "stereo": 4,
+        "strongStereo": 2
+      },
+      "reasons": {
+        "qualified": 10,
+        "mesh_or_fov": 5,
+        "sub4": 5
+      }
+    },
+    {
+      "id": 12,
+      "start": 177.86,
+      "counts": {
+        "frames": 120,
+        "source": 27,
+        "visible": 17,
+        "stereo": 17,
+        "strongStereo": 17,
+        "sourceServiceRegion": 16,
+        "visibleServiceRegion": 7,
+        "strongServiceRegion": 7
+      },
+      "reasons": {
+        "qualified": 14,
+        "known_player": 18
+      }
+    },
+    {
+      "id": 17,
+      "start": 294.94,
+      "counts": {
+        "frames": 121,
+        "source": 67,
+        "visible": 60,
+        "sourceServiceRegion": 38,
+        "visibleServiceRegion": 38,
+        "stereo": 8,
+        "strongStereo": 8
+      },
+      "reasons": {
+        "sub4": 38,
+        "qualified": 38
+      }
+    },
+    {
+      "id": 20,
+      "start": 347.96,
+      "counts": {
+        "frames": 120,
+        "source": 69,
+        "visible": 62,
+        "sourceServiceRegion": 38,
+        "visibleServiceRegion": 38,
+        "stereo": 5,
+        "strongStereo": 5
+      },
+      "reasons": {
+        "sub4": 38,
+        "qualified": 38
+      }
+    },
+    {
+      "id": 36,
+      "start": 661.64,
+      "counts": {
+        "frames": 72,
+        "source": 16,
+        "sourceServiceRegion": 4,
+        "visible": 12
+      },
+      "reasons": {
+        "mesh_or_fov": 4,
+        "sub4": 4
+      }
+    },
+    {
+      "id": 52,
+      "start": 992.42,
+      "counts": {
+        "frames": 65,
+        "source": 28,
+        "visible": 28,
+        "stereo": 16,
+        "strongStereo": 16,
+        "sourceServiceRegion": 6,
+        "visibleServiceRegion": 6,
+        "strongServiceRegion": 4
+      },
+      "reasons": {
+        "qualified": 10,
+        "sub4": 2
+      }
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Author start times used for grading only.",
+    "Direct virtual projections are not actual B0224 sensor pixels.",
+    "Track fragment IDs are conditional geometry associations."
+  ]
+}

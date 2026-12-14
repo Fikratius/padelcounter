@@ -1,0 +1,66 @@
+{
+  "windows": [
+    {
+      "id": "4",
+      "start": 60.8,
+      "end": 64.8,
+      "samples": 21,
+      "baseTwo": 12,
+      "cropTwo": 21,
+      "baseFarTwo": 12,
+      "cropFarTwo": 21,
+      "extraDetections": 9,
+      "overFour": 0
+    },
+    {
+      "id": "10",
+      "start": 144.8,
+      "end": 147.8,
+      "samples": 16,
+      "baseTwo": 5,
+      "cropTwo": 5,
+      "baseFarTwo": 5,
+      "cropFarTwo": 5,
+      "extraDetections": 0,
+      "overFour": 11
+    },
+    {
+      "id": "12",
+      "start": 176.4,
+      "end": 179.4,
+      "samples": 16,
+      "baseTwo": 8,
+      "cropTwo": 7,
+      "baseFarTwo": 10,
+      "cropFarTwo": 9,
+      "extraDetections": 1,
+      "overFour": 9
+    },
+    {
+      "id": "17",
+      "start": 293.4,
+      "end": 296.4,
+      "samples": 16,
+      "baseTwo": 8,
+      "cropTwo": 16,
+      "baseFarTwo": 8,
+      "cropFarTwo": 16,
+      "extraDetections": 8,
+      "overFour": 0
+    },
+    {
+      "id": "20",
+      "start": 346.4,
+      "end": 349.4,
+      "samples": 16,
+      "baseTwo": 1,
+      "cropTwo": 16,
+      "baseFarTwo": 1,
+      "cropFarTwo": 16,
+      "extraDetections": 15,
+      "overFour": 0
+    }
+  ],
+  "identityCertified": false,
+  "scoreEligible": false
+}

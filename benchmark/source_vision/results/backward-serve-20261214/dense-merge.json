@@ -1,0 +1,42 @@
+{
+  "windows": [
+    {
+      "file": "panasonic-players.jsonl.gz",
+      "start": 0.0,
+      "end": 119.8,
+      "samples": 600,
+      "formation": 420
+    },
+    {
+      "file": "players-10.jsonl.gz",
+      "start": 140.0,
+      "end": 158.4,
+      "samples": 93,
+      "formation": 73
+    },
+    {
+      "file": "players-12.jsonl.gz",
+      "start": 171.0,
+      "end": 197.4,
+      "samples": 133,
+      "formation": 80
+    },
+    {
+      "file": "players-17.jsonl.gz",
+      "start": 288.0,
+      "end": 306.4,
+      "samples": 93,
+      "formation": 57
+    },
+    {
+      "file": "players-20.jsonl.gz",
+      "start": 341.8,
+      "end": 358.0,
+      "samples": 82,
+      "formation": 51
+    }
+  ],
+  "samples": 9745,
+  "identityCertified": false,
+  "scoreEligible": false
+}

@@ -1,0 +1,51 @@
+{
+  "frames": 219402,
+  "phase": "pause_candidate",
+  "events": [
+    {
+      "id": "seg:0",
+      "kind": "pause_candidate",
+      "t": 22.42,
+      "readyAt": 22.970000000000002,
+      "quietSince": 21.6,
+      "playerEvidence": [
+        "players:21.8",
+        "players:22",
+        "players:22.2",
+        "players:22.4"
+      ],
+      "lastBallTime": 17.4,
+      "alternatives": [
+        "between_points",
+        "between_attempts",
+        "unobserved_live_rally"
+      ],
+      "confirmed": false,
+      "scoreEligible": false,
+      "source": "rally_segmentation_advisory"
+    }
+  ],
+  "attempts": [],
+  "intervals": [
+    {
+      "phase": "unknown",
+      "start": 0,
+      "end": 22.42
+    },
+    {
+      "phase": "pause_candidate",
+      "start": 22.42,
+      "end": 4388.02
+    }
+  ],
+  "counts": {
+    "pause_candidate": 1
+  },
+  "officialScore": null,
+  "scoreEligible": false,
+  "limitations": [
+    "Position-only player proposals cannot establish player identities or legal service.",
+    "Pause and rally boundaries are candidates, never certified points.",
+    "No future reference winners are used."
+  ]
+}

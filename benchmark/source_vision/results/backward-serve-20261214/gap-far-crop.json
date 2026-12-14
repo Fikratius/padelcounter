@@ -1,0 +1,490 @@
+{
+  "lanes": {
+    "source": {
+      "candidates": [
+        {
+          "t": 63.98,
+          "end": 64.28,
+          "interval": [
+            63.98,
+            64.28
+          ],
+          "fitDepartureTime": 63.922668344134756,
+          "side": -1,
+          "xyz": [
+            4.671196470069145,
+            2.4711568481669177,
+            0.7400763617693182
+          ],
+          "velocity": [
+            3.688824601177327,
+            13.166617762841232,
+            0.461565321042297
+          ],
+          "postXYZ": [
+            5.80809963251803,
+            7.176006175507729,
+            1.03042758835125
+          ],
+          "readyAt": 64.7,
+          "playerSample": 64.0,
+          "serverXY": [
+            4.222296455500818,
+            1.930678997619708
+          ],
+          "serverDistance": 0.7025863149902482,
+          "localTracklet": 5,
+          "conditionalServer": null,
+          "receiverXY": [
+            [
+              8.630121535165761,
+              17.981479811431676
+            ]
+          ],
+          "teamCertified": false,
+          "confirmed": false,
+          "legal": null,
+          "attempt": null,
+          "scoreEligible": false
+        },
+        {
+          "t": 294.76,
+          "end": 295.06,
+          "interval": [
+            294.76,
+            295.06
+          ],
+          "fitDepartureTime": 294.87736293068843,
+          "side": -1,
+          "xyz": [
+            3.6689555228727455,
+            2.219601247049555,
+            0.9217483898616141
+          ],
+          "velocity": [
+            6.138670847423688,
+            14.438585976267158,
+            2.6231822753261747
+          ],
+          "postXYZ": [
+            4.45621294931054,
+            4.856622274758407,
+            0.9499349159812642
+          ],
+          "readyAt": 295.48,
+          "playerSample": 294.8,
+          "serverXY": [
+            3.00647294488898,
+            1.622702994746156
+          ],
+          "serverDistance": 0.8917234379194415,
+          "localTracklet": 1,
+          "conditionalServer": null,
+          "receiverXY": [
+            [
+              8.599441510285777,
+              17.913056055109436
+            ]
+          ],
+          "teamCertified": false,
+          "confirmed": false,
+          "legal": null,
+          "attempt": null,
+          "scoreEligible": false
+        },
+        {
+          "t": 347.88,
+          "end": 348.14,
+          "interval": [
+            347.88,
+            348.14
+          ],
+          "fitDepartureTime": 347.9108698625691,
+          "side": -1,
+          "xyz": [
+            3.6828417322648073,
+            2.1797248633501063,
+            0.9347832864423906
+          ],
+          "velocity": [
+            4.845005054203523,
+            14.688484358033687,
+            2.373700643322583
+          ],
+          "postXYZ": [
+            4.539175296395621,
+            5.545299302957994,
+            1.1442108256977637
+          ],
+          "readyAt": 348.56,
+          "playerSample": 347.8,
+          "serverXY": [
+            2.874549813512232,
+            1.5430914037773817
+          ],
+          "serverDistance": 1.0289013498719184,
+          "localTracklet": 1,
+          "conditionalServer": null,
+          "receiverXY": [
+            [
+              9.0387406059502,
+              18.1465574143673
+            ]
+          ],
+          "teamCertified": false,
+          "confirmed": false,
+          "legal": null,
+          "attempt": null,
+          "scoreEligible": false
+        },
+        {
+          "t": 664.74,
+          "end": 664.84,
+          "interval": [
+            664.74,
+            664.84
+          ],
+          "fitDepartureTime": 664.7194380491765,
+          "side": -1,
+          "xyz": [
+            7.17040538996495,
+            3.2432556693024255,
+            1.004851940031036
+          ],
+          "velocity": [
+            0.05498620586426537,
+            17.443734961450343,
+            3.2957902380271937
+          ],
+          "postXYZ": [
+            7.271848590864212,
+            5.346306385904503,
+            1.0821638541128975
+          ],
+          "readyAt": 665.24,
+          "playerSample": 664.74,
+          "serverXY": [
+            6.605731862070469,
+            2.4721891052072547
+          ],
+          "serverDistance": 0.9557195401216465,
+          "localTracklet": 4,
+          "conditionalServer": "player-1",
+          "receiverXY": [
+            [
+              2.6133722204211653,
+              18.544078172479708
+            ]
+          ],
+          "teamCertified": false,
+          "confirmed": false,
+          "legal": null,
+          "attempt": null,
+          "scoreEligible": false
+        }
+      ],
+      "counts": {
+        "candidateGaps": 179
+      },
+      "evaluation": {
+        "authorStartWindows": 14,
+        "nearAuthorStart": 3,
+        "outsideKnownStartWindows": [
+          664.74
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "start": 1.2,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 2,
+            "start": 23,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 3,
+            "start": 47.22,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 4,
+            "start": 64.02,
+            "nearby": [
+              63.98
+            ],
+            "matched": true
+          },
+          {
+            "id": 5,
+            "start": 66.92,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 6,
+            "start": 79.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 7,
+            "start": 104.08,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 8,
+            "start": 112.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 10,
+            "start": 146.24,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 12,
+            "start": 177.86,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 17,
+            "start": 294.94,
+            "nearby": [
+              294.76
+            ],
+            "matched": true
+          },
+          {
+            "id": 20,
+            "start": 347.96,
+            "nearby": [
+              347.88
+            ],
+            "matched": true
+          },
+          {
+            "id": 36,
+            "start": 661.64,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 52,
+            "start": 992.42,
+            "nearby": [],
+            "matched": false
+          }
+        ]
+      }
+    },
+    "virtual": {
+      "candidates": [],
+      "counts": {
+        "candidateGaps": 65
+      },
+      "evaluation": {
+        "authorStartWindows": 14,
+        "nearAuthorStart": 0,
+        "outsideKnownStartWindows": [],
+        "rows": [
+          {
+            "id": 1,
+            "start": 1.2,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 2,
+            "start": 23,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 3,
+            "start": 47.22,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 4,
+            "start": 64.02,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 5,
+            "start": 66.92,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 6,
+            "start": 79.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 7,
+            "start": 104.08,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 8,
+            "start": 112.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 10,
+            "start": 146.24,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 12,
+            "start": 177.86,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 17,
+            "start": 294.94,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 20,
+            "start": 347.96,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 36,
+            "start": 661.64,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 52,
+            "start": 992.42,
+            "nearby": [],
+            "matched": false
+          }
+        ]
+      }
+    },
+    "direct": {
+      "candidates": [],
+      "counts": {
+        "candidateGaps": 72
+      },
+      "evaluation": {
+        "authorStartWindows": 14,
+        "nearAuthorStart": 0,
+        "outsideKnownStartWindows": [],
+        "rows": [
+          {
+            "id": 1,
+            "start": 1.2,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 2,
+            "start": 23,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 3,
+            "start": 47.22,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 4,
+            "start": 64.02,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 5,
+            "start": 66.92,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 6,
+            "start": 79.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 7,
+            "start": 104.08,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 8,
+            "start": 112.52,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 10,
+            "start": 146.24,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 12,
+            "start": 177.86,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 17,
+            "start": 294.94,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 20,
+            "start": 347.96,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 36,
+            "start": 661.64,
+            "nearby": [],
+            "matched": false
+          },
+          {
+            "id": 52,
+            "start": 992.42,
+            "nearby": [],
+            "matched": false
+          }
+        ]
+      }
+    }
+  },
+  "scoreEligible": false,
+  "limitations": [
+    "Offline conditional brackets, not racket observations.",
+    "Source and virtual projections are correlated.",
+    "No known outcome used in inference."
+  ]
+}
