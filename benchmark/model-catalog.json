@@ -45,6 +45,13 @@
       "trainingDomain": "tennis",
       "status": "measured on 600 common targets (355 labeled positives), run 48965052212",
       "licenseReview": "MIT code, verify specific weight terms"
+    },
+    {
+      "id": "yolov8n_padel",
+      "checkpointSource": "https://github.com/HugoFernandezz/PadelTracker/blob/176f47ca22ad6ebe97431bed8c4a44ab8286054e/models/padel_ball_best.pt",
+      "trainingDomain": "PadelTracker100; both matches overlap with training",
+      "status": "Measured on 600 common targets; see padeltracker100-results/yolo-padel/audit.json",
+      "licenseReview": "Checkpoint metadata: AGPL-3.0"
     }
   ]
 }

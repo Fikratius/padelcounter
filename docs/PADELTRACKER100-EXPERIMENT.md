@@ -1,5 +1,7 @@
 # PadelTracker100 model experiment
 
+[Five-method follow-up: YOLOv8n Padel](../benchmark/padeltracker100-results/yolo-padel/REPORT.md) hit 326/355 at 10 px, or 193/214 after excluding estimated train and validation frames. Both matches overlap training; this is not a held-out evaluation. The original four-method run is preserved below.
+
 [Run 48965052212](https://github.com/Fikratius/padelcounter/actions/runs/48965052212) at f198a47 completed all four detectors. [Raw timing, weight hashes and metrics](../benchmark/padeltracker100-results/comparison.json) and [independent V2 audit](../benchmark/padeltracker100-results/audit.json) accompany the two prediction journals.
 
 [Отчёт на русском с примерами](../benchmark/padeltracker100-results/REPORT.md) · [Покадровые результаты CSV](../benchmark/padeltracker100-results/frames.csv)
