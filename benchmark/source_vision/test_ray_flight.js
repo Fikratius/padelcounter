@@ -18,3 +18,10 @@ tr=createRayFlightTracker();tr.step(frame(0));tr.step(frame(.01));o=tr.step(fram
 o=tr.step(frame(.03,2,[8,14,2]));assert.equal(o.status,'seeding');assert(!o.xyz);
 o=tr.step(frame(.04,2,[8,14.06,2]));assert.equal(o.status,'stereo');assert.notEqual(o.trackId,s);
 console.log('ray-flight mono, ambiguity, expiration, reacquisition and no-witness tests passed');
+
+const {predict}=require('../../engine/vision/ray-flight');
+const initial={x:[5,14,1,1,2,3],P:Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?.01:0))};
+const a=predict(initial,.12,3);let b=initial;for(let i=0;i<12;i++)b=predict(b,.01,3);
+assert(a.P.every((row,i)=>row.every((v,j)=>Math.abs(v-b.P[i][j])<1e-10)));
+assert(a.x.every((v,i)=>Math.abs(v-b.x[i])<1e-10));
+console.log('continuous noise invariant under timestep subdivision');

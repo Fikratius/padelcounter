@@ -14,14 +14,14 @@ const plus=(A,B)=>A.map((r,i)=>add(r,B[i]));
 const sym=A=>A.map((r,i)=>r.map((v,j)=>(v+A[j][i])/2));
 const G=[0,0,-9.81];
 const canonical=p=>[p[1]+5,p[0]+10,p[2]],direction=d=>[d[1],d[0],d[2]];
-function valid(r){return r&&typeof r.camera==='string'&&r.camera&&[r.origin,r.direction].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))&&norm(r.direction)>1e-8&&Number.isFinite(r.angularSigma)&&r.angularSigma>0&&(r.side===1||r.side===-1);}
+function valid(r){return r&&typeof r.camera==='string'&&r.camera&&[r.origin,r.direction].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))&&norm(r.direction)>1e-8&&Number.isFinite(r.angularSigma)&&r.angularSigma>0&&(r.side===1||r.side===-1||r.side===0);}
 function ray(r){return {...r,origin:canonical(r.origin),direction:unit(direction(r.direction))};}
 function inCourt(p){return p[0]>=-.2&&p[0]<=10.2&&p[1]>=-.2&&p[1]<=20.2&&p[2]>=-.05&&p[2]<=7;}
 function uniqueStereo(rays){
  const candidates=[];
  for(let i=0;i<rays.length;i++)for(let j=i+1;j<rays.length;j++){
   const a=rays[i],b=rays[j];if(a.side!==b.side)continue;
-  const q=triangulate([a,b]);if(!q||Math.sign(q.position[0])!==a.side)continue;
+  const q=triangulate([a,b]);if(!q||(a.side!==0&&Math.sign(q.position[0])!==a.side))continue;
   const p=canonical(q.position);if(inCourt(p))candidates.push({xyz:p,sigma:q.sigma,rays:[a,b]});
  }
  // Do not choose among competing candidate pairs here.
@@ -31,7 +31,9 @@ function predict(s,dt,accelNoise){
  const F=eye(6);for(let i=0;i<3;i++)F[i][i+3]=dt;
  const x=mv(F,s.x);for(let i=0;i<3;i++){x[i]+=.5*G[i]*dt*dt;x[i+3]+=G[i]*dt;}
  const Q=zeros(6,6),q=accelNoise**2;
- for(let i=0;i<3;i++){Q[i][i]=q*dt**4/4;Q[i][i+3]=Q[i+3][i]=q*dt**3/2;Q[i+3][i+3]=q*dt**2;}
+ // Continuous white acceleration noise: covariance accumulation is invariant
+ // to splitting the same time interval into smaller camera frame steps.
+ for(let i=0;i<3;i++){Q[i][i]=q*dt**3/3;Q[i][i+3]=Q[i+3][i]=q*dt**2/2;Q[i+3][i+3]=q*dt;}
  return {...s,x,P:sym(plus(mm(mm(F,s.P),transpose(F)),Q))};
 }
 function tangentUpdate(s,r,gate=9.21){
@@ -57,7 +59,7 @@ function uncertainty(s,r=null){
  const d=r?.direction,depthSigma=d?Math.sqrt(Math.max(0,dot(d,mv(P,d)))):null;
  return {covariance:P,maxSigma,depthSigma};
 }
-function createRayFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=12,monoEnabled=true}={}){
+function createRayFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,monoEnabled=true,monoNoiseScale=1.5}={}){
  let state=null,seed=null,last=-Infinity,serial=0;
  function result(t,kind,r=null){
   if(!state)return {t,status:kind,observed:false,stereoObserved:false,confirmed:false};
@@ -106,8 +108,8 @@ function createRayFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   // Reject ambiguous detections, including multiple rays from one camera.
   // Never pick a ray because its depth happens to agree with the forecast.
   const r=raw.length===1?ray(raw[0]):null;
-  const mono=monoEnabled&&r?tangentUpdate(prior,r):null;
-  if(mono&&inCourt(mono.x)&&norm(mono.x.slice(3))<=45&&uncertainty(mono,r).maxSigma<=maxSigma){
+  const mono=monoEnabled&&r?tangentUpdate(prior,{...r,angularSigma:r.angularSigma*monoNoiseScale}):null;
+  if(mono&&inCourt(mono.x)&&(r.side===0||Math.sign(mono.x[1]-10)===r.side||Math.abs(mono.x[1]-10)<.12)&&norm(mono.x.slice(3))<=45&&uncertainty(mono,r).maxSigma<=maxSigma){
    state={...mono,measurementT:t};return result(t,'mono',r);
   }
   if(inCourt(prior.x)&&uncertainty(prior).maxSigma<=maxSigma){
@@ -117,4 +119,4 @@ function createRayFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
  }
  return {step};
 }
-module.exports={createRayFlightTracker,uniqueStereo};
+module.exports={createRayFlightTracker,uniqueStereo,predict};
