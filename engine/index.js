@@ -2,6 +2,7 @@
 const tracker=require('./vision/tracker');
 const {createRayFlightTracker}=require('./vision/ray-flight');
 const {createIMMFlightTracker}=require('./vision/imm-flight');
+const {fitGlassRays,scanGlassRays}=require('./vision/glass-ray-fit');
 const match=require('./rally/match');
 const optical=require('./integration/optical-replay');
 const mht=require('./vision/mht-v2');
@@ -33,7 +34,7 @@ function packetCandidates(tracked,{cap=8}={}){
   return {t:f.t,frame,candidates:candidates.slice(0,cap),truncated:Math.max(0,candidates.length-cap)};
  });
 }
-function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples=[],racketSamples=[],playerSamples=[],rallyActiveAt,sourceFrames=null,sourceDelay=0,mode='v2',verified=null,recover=false,occlusionQueries=[],rayContinuity=false,immContinuity=false}={}){
+function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples=[],racketSamples=[],playerSamples=[],rallyActiveAt,sourceFrames=null,sourceDelay=0,mode='v2',verified=null,recover=false,occlusionQueries=[],rayContinuity=false,immContinuity=false,glassRayResearch=false}={}){
  if(!['v2','adaptive','rate-aware'].includes(mode))throw Error('unknown MHT mode');
  if(!(Number.isFinite(sourceDelay)&&sourceDelay>=0))throw Error('invalid source delay');
  // Unknown occlusion observations may not reach either referee.
@@ -53,11 +54,12 @@ function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples
   const racketContext=p?{t:p.t,xyz:[p.position[1]+5,p.position[0]+10,p.position[2]],observed:true}:null;
   return {...r.step({...f,racketContext}),frame,readyAt:f.t};
  });})():null;
+ const glassRay=glassRayResearch?scanGlassRays(replay?.tracked??[],typeof glassRayResearch==='object'?glassRayResearch:{}):null;
  const recovery=recover?recoverSourceCandidates(input):null;
  const occlusion=occlusionQueries.map(q=>clearanceEnvelope(q.camera,q.ball,q.t,q.samples,q.options));
- return {replay,...(rayContinuity?{rayFlight}:{}),...(immContinuity?{immFlight}:{}),source:sourceFrames===null?'virtual_packets':'external_source_candidates',mode,frameCount:input.length,mht:gate.points,stats:gate.stats,contacts,recovery,occlusion,fip:gate.decision,acceptedWitnesses:gate.accepted,sourceDelay:delay};
+ return {replay,...(rayContinuity?{rayFlight}:{}),...(immContinuity?{immFlight}:{}),...(glassRayResearch?{glassRay}:{}),source:sourceFrames===null?'virtual_packets':'external_source_candidates',mode,frameCount:input.length,mht:gate.points,stats:gate.stats,contacts,recovery,occlusion,fip:gate.decision,acceptedWitnesses:gate.accepted,sourceDelay:delay};
 }
 function unifiedStateAt(result,t){
  return {mht:result.mht.filter(p=>p.readyAt<=t).at(-1)??null,contacts:result.contacts.filter(p=>p.readyAt<=t),count:result.mht.filter(p=>p.readyAt<=t).length};
 }
-module.exports={createIMMFlightTracker,createRayFlightTracker,...tracker,...match,...optical,runSwoosh,unifiedStateAt,packetCandidates,judgeRally,judgeService,detectServeAttempts,clearanceEnvelope,recoverSourceCandidates,contactCandidates,createMHT:mht.createMHT};
+module.exports={fitGlassRays,scanGlassRays,createIMMFlightTracker,createRayFlightTracker,...tracker,...match,...optical,runSwoosh,unifiedStateAt,packetCandidates,judgeRally,judgeService,detectServeAttempts,clearanceEnvelope,recoverSourceCandidates,contactCandidates,createMHT:mht.createMHT};
