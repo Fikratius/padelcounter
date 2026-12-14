@@ -1,0 +1,1612 @@
+{
+  "rawPixelAudit": {
+    "run": 49181746509,
+    "total": {
+      "zero/cap48": {
+        "marks": 201,
+        "panasonic_marks": 99,
+        "gopro_marks": 102,
+        "panasonic_raw": 98,
+        "gopro_raw": 94,
+        "stereo_all": 100,
+        "stereo8": 28,
+        "flight_correct": 2,
+        "flight_wrong": 78,
+        "flight_missing": 121
+      },
+      "zero/cap96": {
+        "marks": 201,
+        "panasonic_marks": 99,
+        "gopro_marks": 102,
+        "panasonic_raw": 98,
+        "gopro_raw": 98,
+        "stereo_all": 113,
+        "stereo8": 5,
+        "flight_correct": 0,
+        "flight_wrong": 43,
+        "flight_missing": 158
+      },
+      "prior/cap48": {
+        "marks": 201,
+        "panasonic_marks": 99,
+        "gopro_marks": 102,
+        "panasonic_raw": 98,
+        "gopro_raw": 94,
+        "stereo_all": 121,
+        "stereo8": 31,
+        "flight_correct": 4,
+        "flight_wrong": 80,
+        "flight_missing": 117
+      },
+      "prior/cap96": {
+        "marks": 201,
+        "panasonic_marks": 99,
+        "gopro_marks": 102,
+        "panasonic_raw": 98,
+        "gopro_raw": 98,
+        "stereo_all": 134,
+        "stereo8": 6,
+        "flight_correct": 0,
+        "flight_wrong": 40,
+        "flight_missing": 161
+      }
+    },
+    "rows": [
+      {
+        "id": 10,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 52,
+        "marks": 18,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 11,
+            "correct": 11
+          }
+        },
+        "stereo_all": {
+          "correct": 9,
+          "wrong": 5,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 2,
+          "wrong": 12,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 5,
+          "missing": 13
+        }
+      },
+      {
+        "id": 10,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 24,
+        "marks": 18,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 11,
+            "correct": 11
+          }
+        },
+        "stereo_all": {
+          "correct": 9,
+          "wrong": 5,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 14,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        }
+      },
+      {
+        "id": 10,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0,
+        "cap": 48,
+        "published": 52,
+        "marks": 18,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 11,
+            "correct": 11
+          }
+        },
+        "stereo_all": {
+          "correct": 9,
+          "wrong": 5,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 2,
+          "wrong": 12,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 5,
+          "missing": 13
+        }
+      },
+      {
+        "id": 10,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0,
+        "cap": 96,
+        "published": 24,
+        "marks": 18,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 11,
+            "correct": 11
+          }
+        },
+        "stereo_all": {
+          "correct": 9,
+          "wrong": 5,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 14,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        }
+      },
+      {
+        "id": 12,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 46,
+        "marks": 51,
+        "raw_camera": {
+          "1": {
+            "marks": 28,
+            "correct": 28
+          },
+          "2": {
+            "marks": 23,
+            "correct": 22
+          }
+        },
+        "stereo_all": {
+          "correct": 32,
+          "wrong": 11,
+          "missing": 8
+        },
+        "stereo8": {
+          "correct": 10,
+          "wrong": 33,
+          "missing": 8
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 20,
+          "missing": 31
+        }
+      },
+      {
+        "id": 12,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 23,
+        "marks": 51,
+        "raw_camera": {
+          "1": {
+            "marks": 28,
+            "correct": 28
+          },
+          "2": {
+            "marks": 23,
+            "correct": 23
+          }
+        },
+        "stereo_all": {
+          "correct": 38,
+          "wrong": 5,
+          "missing": 8
+        },
+        "stereo8": {
+          "correct": 2,
+          "wrong": 41,
+          "missing": 8
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 5,
+          "missing": 46
+        }
+      },
+      {
+        "id": 12,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0.06,
+        "cap": 48,
+        "published": 54,
+        "marks": 51,
+        "raw_camera": {
+          "1": {
+            "marks": 28,
+            "correct": 28
+          },
+          "2": {
+            "marks": 23,
+            "correct": 22
+          }
+        },
+        "stereo_all": {
+          "correct": 39,
+          "wrong": 4,
+          "missing": 8
+        },
+        "stereo8": {
+          "correct": 8,
+          "wrong": 35,
+          "missing": 8
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 31,
+          "missing": 20
+        }
+      },
+      {
+        "id": 12,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0.06,
+        "cap": 96,
+        "published": 20,
+        "marks": 51,
+        "raw_camera": {
+          "1": {
+            "marks": 28,
+            "correct": 28
+          },
+          "2": {
+            "marks": 23,
+            "correct": 23
+          }
+        },
+        "stereo_all": {
+          "correct": 43,
+          "wrong": 0,
+          "missing": 8
+        },
+        "stereo8": {
+          "correct": 5,
+          "wrong": 38,
+          "missing": 8
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 10,
+          "missing": 41
+        }
+      },
+      {
+        "id": 17,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 57,
+        "marks": 19,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 12,
+            "correct": 5
+          }
+        },
+        "stereo_all": {
+          "correct": 1,
+          "wrong": 16,
+          "missing": 2
+        },
+        "stereo8": {
+          "correct": 1,
+          "wrong": 16,
+          "missing": 2
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 12,
+          "missing": 7
+        }
+      },
+      {
+        "id": 17,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 58,
+        "marks": 19,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 12,
+            "correct": 8
+          }
+        },
+        "stereo_all": {
+          "correct": 5,
+          "wrong": 12,
+          "missing": 2
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 17,
+          "missing": 2
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 14,
+          "missing": 5
+        }
+      },
+      {
+        "id": 17,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0,
+        "cap": 48,
+        "published": 57,
+        "marks": 19,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 12,
+            "correct": 5
+          }
+        },
+        "stereo_all": {
+          "correct": 1,
+          "wrong": 16,
+          "missing": 2
+        },
+        "stereo8": {
+          "correct": 1,
+          "wrong": 16,
+          "missing": 2
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 12,
+          "missing": 7
+        }
+      },
+      {
+        "id": 17,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0,
+        "cap": 96,
+        "published": 58,
+        "marks": 19,
+        "raw_camera": {
+          "1": {
+            "marks": 7,
+            "correct": 7
+          },
+          "2": {
+            "marks": 12,
+            "correct": 8
+          }
+        },
+        "stereo_all": {
+          "correct": 5,
+          "wrong": 12,
+          "missing": 2
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 17,
+          "missing": 2
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 14,
+          "missing": 5
+        }
+      },
+      {
+        "id": 20,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 43,
+        "marks": 44,
+        "raw_camera": {
+          "1": {
+            "marks": 22,
+            "correct": 21
+          },
+          "2": {
+            "marks": 22,
+            "correct": 22
+          }
+        },
+        "stereo_all": {
+          "correct": 26,
+          "wrong": 12,
+          "missing": 6
+        },
+        "stereo8": {
+          "correct": 4,
+          "wrong": 34,
+          "missing": 6
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 14,
+          "missing": 30
+        }
+      },
+      {
+        "id": 20,
+        "split": "real13",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 22,
+        "marks": 44,
+        "raw_camera": {
+          "1": {
+            "marks": 22,
+            "correct": 21
+          },
+          "2": {
+            "marks": 22,
+            "correct": 22
+          }
+        },
+        "stereo_all": {
+          "correct": 29,
+          "wrong": 9,
+          "missing": 6
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 38,
+          "missing": 6
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 2,
+          "missing": 42
+        }
+      },
+      {
+        "id": 20,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0,
+        "cap": 48,
+        "published": 43,
+        "marks": 44,
+        "raw_camera": {
+          "1": {
+            "marks": 22,
+            "correct": 21
+          },
+          "2": {
+            "marks": 22,
+            "correct": 22
+          }
+        },
+        "stereo_all": {
+          "correct": 26,
+          "wrong": 12,
+          "missing": 6
+        },
+        "stereo8": {
+          "correct": 4,
+          "wrong": 34,
+          "missing": 6
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 14,
+          "missing": 30
+        }
+      },
+      {
+        "id": 20,
+        "split": "real13",
+        "offset_name": "prior",
+        "offset": 0,
+        "cap": 96,
+        "published": 22,
+        "marks": 44,
+        "raw_camera": {
+          "1": {
+            "marks": 22,
+            "correct": 21
+          },
+          "2": {
+            "marks": 22,
+            "correct": 22
+          }
+        },
+        "stereo_all": {
+          "correct": 29,
+          "wrong": 9,
+          "missing": 6
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 38,
+          "missing": 6
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 2,
+          "missing": 42
+        }
+      },
+      {
+        "id": 22,
+        "split": "real15",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 44,
+        "marks": 15,
+        "raw_camera": {
+          "1": {
+            "marks": 9,
+            "correct": 9
+          },
+          "2": {
+            "marks": 6,
+            "correct": 6
+          }
+        },
+        "stereo_all": {
+          "correct": 6,
+          "wrong": 9,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 5,
+          "wrong": 10,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 6,
+          "missing": 9
+        }
+      },
+      {
+        "id": 22,
+        "split": "real15",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 52,
+        "marks": 15,
+        "raw_camera": {
+          "1": {
+            "marks": 9,
+            "correct": 9
+          },
+          "2": {
+            "marks": 6,
+            "correct": 6
+          }
+        },
+        "stereo_all": {
+          "correct": 6,
+          "wrong": 9,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 1,
+          "wrong": 14,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 10,
+          "missing": 5
+        }
+      },
+      {
+        "id": 22,
+        "split": "real15",
+        "offset_name": "prior",
+        "offset": 0.04,
+        "cap": 48,
+        "published": 51,
+        "marks": 15,
+        "raw_camera": {
+          "1": {
+            "marks": 9,
+            "correct": 9
+          },
+          "2": {
+            "marks": 6,
+            "correct": 6
+          }
+        },
+        "stereo_all": {
+          "correct": 8,
+          "wrong": 7,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 4,
+          "wrong": 11,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 1,
+          "wrong": 5,
+          "missing": 9
+        }
+      },
+      {
+        "id": 22,
+        "split": "real15",
+        "offset_name": "prior",
+        "offset": 0.04,
+        "cap": 96,
+        "published": 46,
+        "marks": 15,
+        "raw_camera": {
+          "1": {
+            "marks": 9,
+            "correct": 9
+          },
+          "2": {
+            "marks": 6,
+            "correct": 6
+          }
+        },
+        "stereo_all": {
+          "correct": 8,
+          "wrong": 7,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 15,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 2,
+          "missing": 13
+        }
+      },
+      {
+        "id": 36,
+        "split": "real15",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 42,
+        "marks": 25,
+        "raw_camera": {
+          "1": {
+            "marks": 11,
+            "correct": 11
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 9,
+          "wrong": 12,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 1,
+          "wrong": 20,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 5,
+          "missing": 20
+        }
+      },
+      {
+        "id": 36,
+        "split": "real15",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 39,
+        "marks": 25,
+        "raw_camera": {
+          "1": {
+            "marks": 11,
+            "correct": 11
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 9,
+          "wrong": 12,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 21,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 6,
+          "missing": 19
+        }
+      },
+      {
+        "id": 36,
+        "split": "real15",
+        "offset_name": "prior",
+        "offset": 0.06,
+        "cap": 48,
+        "published": 49,
+        "marks": 25,
+        "raw_camera": {
+          "1": {
+            "marks": 11,
+            "correct": 11
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 13,
+          "wrong": 8,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 5,
+          "wrong": 16,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 3,
+          "missing": 22
+        }
+      },
+      {
+        "id": 36,
+        "split": "real15",
+        "offset_name": "prior",
+        "offset": 0.06,
+        "cap": 96,
+        "published": 25,
+        "marks": 25,
+        "raw_camera": {
+          "1": {
+            "marks": 11,
+            "correct": 11
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 14,
+          "wrong": 7,
+          "missing": 4
+        },
+        "stereo8": {
+          "correct": 0,
+          "wrong": 21,
+          "missing": 4
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 3,
+          "missing": 22
+        }
+      },
+      {
+        "id": 52,
+        "split": "real15",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 75,
+        "marks": 29,
+        "raw_camera": {
+          "1": {
+            "marks": 15,
+            "correct": 15
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 17,
+          "wrong": 12,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 5,
+          "wrong": 24,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 2,
+          "wrong": 16,
+          "missing": 11
+        }
+      },
+      {
+        "id": 52,
+        "split": "real15",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 22,
+        "marks": 29,
+        "raw_camera": {
+          "1": {
+            "marks": 15,
+            "correct": 15
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 17,
+          "wrong": 12,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 2,
+          "wrong": 27,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 2,
+          "missing": 27
+        }
+      },
+      {
+        "id": 52,
+        "split": "real15",
+        "offset_name": "prior",
+        "offset": 0.08,
+        "cap": 48,
+        "published": 74,
+        "marks": 29,
+        "raw_camera": {
+          "1": {
+            "marks": 15,
+            "correct": 15
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 25,
+          "wrong": 4,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 7,
+          "wrong": 22,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 3,
+          "wrong": 10,
+          "missing": 16
+        }
+      },
+      {
+        "id": 52,
+        "split": "real15",
+        "offset_name": "prior",
+        "offset": 0.08,
+        "cap": 96,
+        "published": 23,
+        "marks": 29,
+        "raw_camera": {
+          "1": {
+            "marks": 15,
+            "correct": 15
+          },
+          "2": {
+            "marks": 14,
+            "correct": 14
+          }
+        },
+        "stereo_all": {
+          "correct": 26,
+          "wrong": 3,
+          "missing": 0
+        },
+        "stereo8": {
+          "correct": 1,
+          "wrong": 28,
+          "missing": 0
+        },
+        "flight_fit": {
+          "correct": 0,
+          "wrong": 5,
+          "missing": 24
+        }
+      },
+      {
+        "id": 2,
+        "split": "known_net_control",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 48,
+        "published": 26,
+        "net_positions": [
+          {
+            "t": 37.04,
+            "xyz": [
+              4.836581805844121,
+              10.299304249180462,
+              0.33249863069033037
+            ]
+          },
+          {
+            "t": 37.06,
+            "xyz": [
+              4.835255201804246,
+              10.401112612450566,
+              0.263001023984073
+            ]
+          },
+          {
+            "t": 37.18,
+            "xyz": [
+              4.834474067762872,
+              10.02190793330674,
+              0.1775287696997454
+            ]
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "split": "known_net_control",
+        "offset_name": "zero",
+        "offset": 0,
+        "cap": 96,
+        "published": 10,
+        "net_positions": []
+      }
+    ],
+    "limitations": [
+      "Actual original frame pixels, development windows only.",
+      "Raw and stereo oracle represent candidate availability, not identity.",
+      "Offsets historical or zero, not independently certified.",
+      "No complete match score or FIP award."
+    ],
+    "interpretation": "Per-view anchor matches; not proof that both observations in one pair correspond to the same physical ball."
+  },
+  "continuity": {
+    "run": 49182049311,
+    "archive": {
+      "total": {
+        "strict": {
+          "marks": 201,
+          "correct": 59,
+          "wrong": 16,
+          "missing": 126,
+          "published": 245,
+          "tracks": 19,
+          "contactsCount": 1,
+          "suppressedAmbiguous": 0
+        },
+        "robust": {
+          "marks": 201,
+          "correct": 59,
+          "wrong": 21,
+          "missing": 121,
+          "published": 277,
+          "tracks": 21,
+          "contactsCount": 1,
+          "suppressedAmbiguous": 0
+        }
+      },
+      "rows": [
+        {
+          "fittedCandidates": 119,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 10,
+          "split": "real13",
+          "variant": "strict",
+          "frames": 111,
+          "contacts": [],
+          "published": 36,
+          "tracks": 4,
+          "longestTrack": 15,
+          "longestSeconds": 0.47999999999998977,
+          "contactsCount": 0,
+          "marks": 18,
+          "correct": 3,
+          "wrong": 1,
+          "missing": 14
+        },
+        {
+          "fittedCandidates": 270,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 10,
+          "split": "real13",
+          "variant": "robust",
+          "frames": 111,
+          "contacts": [],
+          "published": 38,
+          "tracks": 4,
+          "longestTrack": 16,
+          "longestSeconds": 0.5,
+          "contactsCount": 0,
+          "marks": 18,
+          "correct": 3,
+          "wrong": 1,
+          "missing": 14
+        },
+        {
+          "fittedCandidates": 150,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 12,
+          "split": "real13",
+          "variant": "strict",
+          "frames": 81,
+          "contacts": [],
+          "published": 55,
+          "tracks": 4,
+          "longestTrack": 25,
+          "longestSeconds": 0.5999999999999943,
+          "contactsCount": 0,
+          "marks": 51,
+          "correct": 31,
+          "wrong": 2,
+          "missing": 18
+        },
+        {
+          "fittedCandidates": 214,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 12,
+          "split": "real13",
+          "variant": "robust",
+          "frames": 81,
+          "contacts": [],
+          "published": 57,
+          "tracks": 4,
+          "longestTrack": 26,
+          "longestSeconds": 0.6200000000000045,
+          "contactsCount": 0,
+          "marks": 51,
+          "correct": 30,
+          "wrong": 2,
+          "missing": 19
+        },
+        {
+          "fittedCandidates": 68,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 17,
+          "split": "real13",
+          "variant": "strict",
+          "frames": 81,
+          "contacts": [],
+          "published": 26,
+          "tracks": 3,
+          "longestTrack": 11,
+          "longestSeconds": 0.4000000000000341,
+          "contactsCount": 0,
+          "marks": 19,
+          "correct": 0,
+          "wrong": 0,
+          "missing": 19
+        },
+        {
+          "fittedCandidates": 128,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 17,
+          "split": "real13",
+          "variant": "robust",
+          "frames": 81,
+          "contacts": [],
+          "published": 34,
+          "tracks": 4,
+          "longestTrack": 11,
+          "longestSeconds": 0.4000000000000341,
+          "contactsCount": 0,
+          "marks": 19,
+          "correct": 0,
+          "wrong": 4,
+          "missing": 15
+        },
+        {
+          "fittedCandidates": 114,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 20,
+          "split": "real13",
+          "variant": "strict",
+          "frames": 109,
+          "contacts": [],
+          "published": 16,
+          "tracks": 1,
+          "longestTrack": 16,
+          "longestSeconds": 0.4600000000000364,
+          "contactsCount": 0,
+          "marks": 44,
+          "correct": 0,
+          "wrong": 11,
+          "missing": 33
+        },
+        {
+          "fittedCandidates": 140,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 20,
+          "split": "real13",
+          "variant": "robust",
+          "frames": 109,
+          "contacts": [],
+          "published": 16,
+          "tracks": 1,
+          "longestTrack": 16,
+          "longestSeconds": 0.4600000000000364,
+          "contactsCount": 0,
+          "marks": 44,
+          "correct": 0,
+          "wrong": 11,
+          "missing": 33
+        },
+        {
+          "fittedCandidates": 90,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 22,
+          "split": "real15",
+          "variant": "strict",
+          "frames": 101,
+          "contacts": [
+            {
+              "kind": "floor",
+              "t": 394.0361496576506,
+              "xyz": [
+                4.597020248712963,
+                3.890969117310436,
+                -0.00741627662301299
+              ],
+              "trackId": "tracklet-2",
+              "arcGap": 0.08391704591085876,
+              "preResidual": 0.07070493101369317,
+              "postResidual": 0.04459418825325285,
+              "preSpeed": 3.0128953421838904,
+              "postSpeed": 1.7296041054069777,
+              "preFrames": [
+                19695,
+                19697,
+                19698,
+                19699,
+                19700,
+                19701
+              ],
+              "postFrames": [
+                19702,
+                19703,
+                19704,
+                19705,
+                19706,
+                19707
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ],
+          "published": 43,
+          "tracks": 2,
+          "longestTrack": 29,
+          "longestSeconds": 0.5800000000000409,
+          "contactsCount": 1,
+          "marks": 15,
+          "correct": 3,
+          "wrong": 0,
+          "missing": 12
+        },
+        {
+          "fittedCandidates": 130,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 22,
+          "split": "real15",
+          "variant": "robust",
+          "frames": 101,
+          "contacts": [
+            {
+              "kind": "floor",
+              "t": 394.0361496576506,
+              "xyz": [
+                4.597020248712963,
+                3.890969117310436,
+                -0.00741627662301299
+              ],
+              "trackId": "tracklet-2",
+              "arcGap": 0.08391704591085876,
+              "preResidual": 0.07070493101369317,
+              "postResidual": 0.04459418825325285,
+              "preSpeed": 3.0128953421838904,
+              "postSpeed": 1.7296041054069777,
+              "preFrames": [
+                19695,
+                19697,
+                19698,
+                19699,
+                19700,
+                19701
+              ],
+              "postFrames": [
+                19702,
+                19703,
+                19704,
+                19705,
+                19706,
+                19707
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ],
+          "published": 46,
+          "tracks": 2,
+          "longestTrack": 32,
+          "longestSeconds": 0.660000000000025,
+          "contactsCount": 1,
+          "marks": 15,
+          "correct": 3,
+          "wrong": 0,
+          "missing": 12
+        },
+        {
+          "fittedCandidates": 53,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 36,
+          "split": "real15",
+          "variant": "strict",
+          "frames": 116,
+          "contacts": [],
+          "published": 17,
+          "tracks": 2,
+          "longestTrack": 9,
+          "longestSeconds": 0.2599999999999909,
+          "contactsCount": 0,
+          "marks": 25,
+          "correct": 6,
+          "wrong": 2,
+          "missing": 17
+        },
+        {
+          "fittedCandidates": 105,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 36,
+          "split": "real15",
+          "variant": "robust",
+          "frames": 116,
+          "contacts": [],
+          "published": 28,
+          "tracks": 3,
+          "longestTrack": 12,
+          "longestSeconds": 0.31999999999993634,
+          "contactsCount": 0,
+          "marks": 25,
+          "correct": 8,
+          "wrong": 3,
+          "missing": 14
+        },
+        {
+          "fittedCandidates": 106,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 52,
+          "split": "real15",
+          "variant": "strict",
+          "frames": 121,
+          "contacts": [],
+          "published": 52,
+          "tracks": 3,
+          "longestTrack": 28,
+          "longestSeconds": 0.8199999999999363,
+          "contactsCount": 0,
+          "marks": 29,
+          "correct": 16,
+          "wrong": 0,
+          "missing": 13
+        },
+        {
+          "fittedCandidates": 132,
+          "suppressedAmbiguous": 0,
+          "identityCertified": false,
+          "id": 52,
+          "split": "real15",
+          "variant": "robust",
+          "frames": 121,
+          "contacts": [],
+          "published": 58,
+          "tracks": 3,
+          "longestTrack": 28,
+          "longestSeconds": 0.8199999999999363,
+          "contactsCount": 0,
+          "marks": 29,
+          "correct": 15,
+          "wrong": 0,
+          "missing": 14
+        }
+      ],
+      "limitations": [
+        "Offline tracklets, max 3 s each; identity is not certified between tracklets.",
+        "No invented coordinates or forced bridges.",
+        "Physical contacts require two fitted measured arcs, but clock and identity not certified.",
+        "Development anchor accuracy is not full match scoring."
+      ]
+    },
+    "pilot": {
+      "total": {},
+      "rows": [
+        {
+          "fittedCandidates": 7206,
+          "suppressedAmbiguous": 6,
+          "identityCertified": false,
+          "id": "pilot45",
+          "split": "original_pixels",
+          "variant": "strict",
+          "frames": 2250,
+          "contacts": [
+            {
+              "kind": "wall_or_fence",
+              "t": 1.9858254384619578,
+              "xyz": [
+                6.407394495767015,
+                0.12081786110198825,
+                2.196975596842374
+              ],
+              "trackId": "tracklet-4",
+              "arcGap": 0.09228065056100444,
+              "preResidual": 0.04803918672717239,
+              "postResidual": 0.033524744681838456,
+              "preSpeed": 3.282070227961967,
+              "postSpeed": 2.9298146385497814,
+              "preFrames": [
+                93,
+                94,
+                95,
+                96,
+                97,
+                98
+              ],
+              "postFrames": [
+                100,
+                102,
+                103,
+                104,
+                105,
+                106
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            },
+            {
+              "kind": "wall_or_fence",
+              "t": 16.810968567371134,
+              "xyz": [
+                5.284051844596606,
+                0.14156090682566885,
+                2.2566856844537444
+              ],
+              "trackId": "tracklet-34",
+              "arcGap": 0.06630392388877693,
+              "preResidual": 0.10427467176065049,
+              "postResidual": 0.07442316832194332,
+              "preSpeed": 2.058701963383522,
+              "postSpeed": 4.203185970432266,
+              "preFrames": [
+                831,
+                832,
+                834,
+                835,
+                837,
+                840
+              ],
+              "postFrames": [
+                841,
+                842,
+                843,
+                844,
+                845,
+                847
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ],
+          "published": 1272,
+          "tracks": 88,
+          "longestTrack": 51,
+          "longestSeconds": 1.279999999999994,
+          "contactsCount": 2,
+          "nearNetControl": []
+        },
+        {
+          "fittedCandidates": 10714,
+          "suppressedAmbiguous": 6,
+          "identityCertified": false,
+          "id": "pilot45",
+          "split": "original_pixels",
+          "variant": "robust",
+          "frames": 2250,
+          "contacts": [
+            {
+              "kind": "wall_or_fence",
+              "t": 1.78,
+              "xyz": [
+                6.758998955286744,
+                0.014828900688479637,
+                2.051797774944524
+              ],
+              "trackId": "tracklet-4",
+              "arcGap": 0.09479690043703541,
+              "preResidual": 0.05883971855095884,
+              "postResidual": 0.05811658701777536,
+              "preSpeed": 3.209616430049693,
+              "postSpeed": 1.6061469806986846,
+              "preFrames": [
+                83,
+                84,
+                85,
+                86,
+                87,
+                88
+              ],
+              "postFrames": [
+                89,
+                90,
+                91,
+                92,
+                93,
+                94
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            },
+            {
+              "kind": "wall_or_fence",
+              "t": 13.169558869898445,
+              "xyz": [
+                5.632681784756921,
+                0.14506799986697955,
+                3.167389017439417
+              ],
+              "trackId": "tracklet-31",
+              "arcGap": 0.008221919069275763,
+              "preResidual": 0.011397420192262338,
+              "postResidual": 0.023602521542650728,
+              "preSpeed": 2.8390924196072334,
+              "postSpeed": 0.6155556872221837,
+              "preFrames": [
+                654,
+                655,
+                656,
+                657,
+                658
+              ],
+              "postFrames": [
+                659,
+                660,
+                661,
+                662,
+                663,
+                664
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ],
+          "published": 1319,
+          "tracks": 94,
+          "longestTrack": 54,
+          "longestSeconds": 1.4600000000000009,
+          "contactsCount": 2,
+          "nearNetControl": []
+        }
+      ],
+      "limitations": [
+        "Offline tracklets, max 3 s each; identity is not certified between tracklets.",
+        "No invented coordinates or forced bridges.",
+        "Physical contacts require two fitted measured arcs, but clock and identity not certified.",
+        "Development anchor accuracy is not full match scoring."
+      ]
+    },
+    "decision": "Strict graph merits further research but not a production replacement. No verified physical contact or point."
+  },
+  "nextExperiments": {
+    "stereoDiversityRun": 49182219996,
+    "contactBridgeRun": 49182597321,
+    "fullOriginalRun": 49179602405
+  },
+  "fullMatchPass": false,
+  "referenceComplete": false
+}
