@@ -23,11 +23,12 @@ module.exports=(function moduleBody(){
    const q=uniqueStereo([a,b]);if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[]}={}){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5}={}){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
+  if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
   if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
   let states=[],seeds=[],last=null,serial=0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0};
-  const neutral=(t,status)=>({t,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
+  const neutral=(t,status)=>({t,readyAt:asOf,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
   function rank(ss){
    ss.sort((a,b)=>b.rank-a.rank);const keep=[],seen=new Set(),families=new Set();
    const add=s=>{const key=s.id+'/'+s.mode+'/'+s.path.slice(-4).map(q=>q.ids.join(',')).join('/')+'/'+s.x.map(x=>Math.round(x*20)).join(',');if(seen.has(key)||keep.length>=beam)return;seen.add(key);keep.push(s);};
@@ -96,8 +97,22 @@ module.exports=(function moduleBody(){
    rows.push({...neutral(t,status),alternatives,selected:status==='hypothesis'?alternatives[0]:null});
   }
   // Existing delayed ReID is advisory and does not create new measurements.
+  // Delayed path consensus on actual measured candidate IDs only. This is
+  // a bounded revision journal, not a second detection or a new ray.
+  const revisions=[];
+  if(states.length){
+   const best=states[0],plausible=states.filter(s=>best.rank-s.rank<margin),cutoff=asOf-lag;
+   const maps=plausible.map(s=>new Map(s.path.map(q=>[q.t,q])));
+   for(const f of rows){
+    if(f.t<cutoff-eps||f.t>=last-eps)continue;
+    const q=maps[0].get(f.t);if(!q?.ids.length)continue;
+    if(!maps.every(m=>m.get(f.t)?.ids.join(',')===q.ids.join(',')))continue;
+    if(f.selected?.observationIds.join(',')===q.ids.join(','))continue;
+    revisions.push({t:f.t,readyAt:asOf,observationIds:q.ids.slice(),previousObservationIds:f.selected?.observationIds??[],source:'delayed_mht_path_consensus',newMeasurement:false,confirmed:false,identityCertified:false,scoreEligible:false});
+   }
+  }
   const reidentification=reidRequests.filter(q=>finite(q.asOf)&&q.asOf<=asOf).map(q=>associate({...q,context,crossCameraValidated:false}));
-  return {rows,diagnostics:diag,paths:states.map(s=>({trackId:s.id,rank:s.rank,path:s.path,confirmed:false,identityCertified:false,scoreEligible:false})),reidentification,asOf,confirmed:false,identityCertified:false,scoreEligible:false};
+  return {rows,revisions,diagnostics:diag,paths:states.map(s=>({trackId:s.id,rank:s.rank,path:s.path,confirmed:false,identityCertified:false,scoreEligible:false})),reidentification,asOf,confirmed:false,identityCertified:false,scoreEligible:false};
  }
  return {run};
 })();

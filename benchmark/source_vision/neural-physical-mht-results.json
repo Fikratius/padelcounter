@@ -1,11 +1,23 @@
 {
-  "checks": 23,
+  "checks": 28,
   "report": [
     {
       "opt": {},
       "correct": 21,
       "wrong": 0,
       "missing": 9,
+      "physicsOnly": {
+        "correct": 28,
+        "wrong": 0,
+        "missing": 2
+      },
+      "neuralOnly": {
+        "correct": 0,
+        "wrong": 30,
+        "missing": 0
+      },
+      "revisions": 5,
+      "revisedCorrect": 5,
       "diagnostics": {
         "input": 120,
         "available": 120,
@@ -24,6 +36,18 @@
       "correct": 15,
       "wrong": 0,
       "missing": 15,
+      "physicsOnly": {
+        "correct": 21,
+        "wrong": 0,
+        "missing": 9
+      },
+      "neuralOnly": {
+        "correct": 0,
+        "wrong": 23,
+        "missing": 7
+      },
+      "revisions": 4,
+      "revisedCorrect": 4,
       "diagnostics": {
         "input": 92,
         "available": 92,
@@ -42,6 +66,18 @@
       "correct": 21,
       "wrong": 1,
       "missing": 8,
+      "physicsOnly": {
+        "correct": 28,
+        "wrong": 0,
+        "missing": 2
+      },
+      "neuralOnly": {
+        "correct": 0,
+        "wrong": 30,
+        "missing": 0
+      },
+      "revisions": 5,
+      "revisedCorrect": 5,
       "diagnostics": {
         "input": 120,
         "available": 120,
@@ -60,6 +96,18 @@
       "correct": 15,
       "wrong": 0,
       "missing": 15,
+      "physicsOnly": {
+        "correct": 20,
+        "wrong": 0,
+        "missing": 10
+      },
+      "neuralOnly": {
+        "correct": 2,
+        "wrong": 22,
+        "missing": 6
+      },
+      "revisions": 3,
+      "revisedCorrect": 3,
       "diagnostics": {
         "input": 81,
         "available": 81,
@@ -78,6 +126,18 @@
       "correct": 21,
       "wrong": 0,
       "missing": 9,
+      "physicsOnly": {
+        "correct": 28,
+        "wrong": 0,
+        "missing": 2
+      },
+      "neuralOnly": {
+        "correct": 0,
+        "wrong": 30,
+        "missing": 0
+      },
+      "revisions": 5,
+      "revisedCorrect": 5,
       "diagnostics": {
         "input": 120,
         "available": 120,
@@ -93,6 +153,7 @@
   "limitations": [
     "Synthetic rays and classifier scores, not learned model inference. Bounded replay up to 300 frames default; no real-time performance validation.",
     "Soft neural score is heuristic, same-camera embedding only. Original four camera geometry. ReID request journal is advisory; no automatic identity rewrite.",
-    "Delayed replay filters by availability, no production fixed-lag scheduler or automatic pixel re-search. No score."
+    "Delayed replay filters by availability, no production fixed-lag scheduler or automatic pixel re-search. No score.",
+    "Retrospective path consensus is limited to 200–500ms and surviving histories; no re-search of raw images, no global identity proof. Replay rows carry availability horizon, not causal publication."
   ]
 }

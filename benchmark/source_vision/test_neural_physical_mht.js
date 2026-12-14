@@ -22,7 +22,12 @@ function tests({run,cameras,project},check){
   check(r.rows.every(f=>!f.scoreEligible&&!f.identityCertified&&(!f.selected||f.selected.observed)),'advisory measured only');
   check(r.paths.every(p=>p.path.every(f=>f.observationIds===undefined&&f.ids.every(id=>frames.find(x=>x.t===f.t).candidates.some(r=>r.observationId===id)))),'no invented IDs');
   if(opt.gap)check(r.rows.slice(9,16).every(f=>!f.selected),'no observations in dropout');
-  report.push({opt,correct,wrong,missing,diagnostics:r.diagnostics});
+  check(r.revisions.every(q=>q.readyAt===asOf&&q.t>=asOf-.5-1e-8&&!q.newMeasurement&&!q.scoreEligible&&q.observationIds.every(id=>frames.find(x=>x.t===q.t).candidates.some(r=>r.observationId===id))),'bounded retrospective measured IDs');
+  const physical=run(frames,{asOf,neuralWeight:0,embeddingWeight:0});
+  function count(rows){let correct=0,wrong=0,missing=0;for(const f of rows){if(!f.selected)missing++;else if(f.selected.observationIds.every(id=>id.endsWith('/ball')))correct++;else wrong++;}return {correct,wrong,missing};}
+  const neuralOnly=frames.map(f=>{const cs=f.candidates.filter(r=>r.appearance.readyAt<=asOf&&r.appearance.score>=.5),by=new Map();for(const r of cs)if(!by.has(r.camera)||r.appearance.score>by.get(r.camera).appearance.score)by.set(r.camera,r);return {selected:by.size?{observationIds:[...by.values()].map(r=>r.observationId)}:null};});
+  const revisedCorrect=r.revisions.filter(q=>q.observationIds.every(id=>id.endsWith('/ball'))).length;
+  report.push({opt,correct,wrong,missing,physicsOnly:count(physical.rows),neuralOnly:count(neuralOnly),revisions:r.revisions.length,revisedCorrect,diagnostics:r.diagnostics});
  }
  const {frames}=fixture({delayed:true});const t=.30;
  const a=run(frames,{asOf:t}),b=run(frames.filter(f=>f.t<=t).map(f=>({...f,candidates:f.candidates.map(r=>({...r,appearance:r.appearance.readyAt<=t?r.appearance:undefined}))})),{asOf:t});
