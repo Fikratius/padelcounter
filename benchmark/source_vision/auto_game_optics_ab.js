@@ -7,8 +7,8 @@ const {camerasForMount}=require('../../engine/vision/observability');
 const {optics,projectFrame}=require('./optical_recovery_full');
 const api=optics(),cs=api.makeSwoosh14(.12,25).map(c=>({...c,position:api.V(.015+(c.s===1?.06:0),c.position.y,c.position.z)}));
 const rig=camerasForMount(1),ids={'П1':'1:0','П2':'1:1','Л1':'-1:0','Л2':'-1:1'};
-function run(mode){
- const r=createLiveRuntime({automaticScore:true,estimatedScoreConfig:{started:true,nearTeam:0},graphPeriod:1,graphPaths:1});
+function run(mode,monoNetDrop=false){
+ const r=createLiveRuntime({automaticScore:true,monoNetDrop,estimatedScoreConfig:{started:true,nearTeam:0},graphPeriod:1,graphPaths:1});
  const updates=[],observability={sourceFrames:0,monoFrames:0,stereoFrames:0,blindFrames:0,nearFloorFrames:0,nearFloorRayFrames:0};
  for(let point=0;point<6;point++){
   const base=point*4,loser=[-1,1,-1,1,-1,-1][point];
@@ -33,7 +33,7 @@ function run(mode){
   }
  }
  const q=r.report();
- return {mode,observability,updates,counts:q.automaticScore.counts,segmentation:q.segmentation.counts,display:q.display.estimatedScore};
+ return {mode,monoNetDrop,observability,updates,counts:q.automaticScore.counts,segmentation:q.segmentation.counts,display:q.display.estimatedScore};
 }
-const result={ideal:run('ideal_bearings'),qualified:run('qualified_nominal_optics'),limitations:['Same synthetic fragmented motions with known initial team mapping.','Qualified lane models FOV, mesh, pixel size and partial ball, no players or real detector.','No complete physical hardware validation.']};
+const result={ideal:run('ideal_bearings'),qualified:run('qualified_nominal_optics'),mono:run('qualified_nominal_optics',true),limitations:['Same synthetic fragmented motions with known initial team mapping.','Qualified lane models FOV, mesh, pixel size and partial ball, no players or real detector.','No complete physical hardware validation.']};
 fs.writeFileSync(process.argv[2],JSON.stringify(result,null,2));console.log(JSON.stringify(result));

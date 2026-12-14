@@ -2,12 +2,13 @@
 // Experimental camera-to-score bridge. It emits video estimates only.
 // Never manufactures independent_verified_sensor or official score proof.
 const {fitNetEnding}=require('../vision/net-ending-fit');
+const {fitMonoNetDrop}=require('../vision/mono-net-drop');
 const {uniqueStereo,valid}=require('../vision/ray-flight');
 const norm=x=>Math.hypot(...x),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const finite=Number.isFinite;
-function createAutomaticScoreFlow(){
+function createAutomaticScoreFlow({monoNetDrop=false}={}){
  let last=-Infinity,lastScan=-Infinity,active=null,rows=[],pending=null,lastAward=-Infinity;
- const decisions=[],reviews=[],counts={frames:0,exchangeStarts:0,scans:0,netFits:0,floorMissing:0,contradictions:0,estimates:0,reviews:0};
+ const decisions=[],reviews=[],counts={frames:0,exchangeStarts:0,scans:0,netFits:0,monoFits:0,monoEstimates:0,floorMissing:0,contradictions:0,estimates:0,reviews:0};
  function review(f,reason){
   const e={kind:'review',id:'review:'+active.id,t:f.t,readyAt:f.readyAt,reason,attemptId:active.id,winnerSide:null,confirmed:false,scoreEligible:false};
   reviews.push(e);counts.reviews++;active=null;pending=null;return e;
@@ -35,20 +36,31 @@ function createAutomaticScoreFlow(){
   if(f.t-(active.lastExchange??active.t)>3)return review(f,'exchange_timeout_without_outcome');
   if(pending){
    const h=pending.h;
-   if(st&&f.t>=h.t&&Math.sign(st.xyz[1]-10)!==h.side&&st.sigma<=.2){
+   if(f.t>=h.t&&usable&&rs.some(r=>r.side!==h.side)){
     counts.contradictions++;return review(f,'opposite_half_motion_after_net_fit');
    }
    if(st&&st.sigma<=.12&&Math.abs(f.t-h.projectedFloor.t)<=.075&&st.xyz[2]>=-.03&&st.xyz[2]<=.12&&Math.sign(st.xyz[1]-10)===h.side&&dist(st.xyz,h.projectedFloor.xyz)<=.22)
     pending.floor={t:f.t,xyz:st.xyz,ids:rs.map(r=>r.observationId)};
+   if(pending.mono&&usable&&f.t>h.lastObserved+.001&&f.t<=h.projectedFloor.t+.05){
+    const d=f.t-h.t,p=h.xyz.map((x,j)=>x+d*h.postVelocity[j]-(j===2?4.905*d*d:0));
+    const {ray}=require('../vision/ray-flight');
+    if(rs.some(q=>{const r=ray(q),delta=p.map((x,j)=>x-r.origin[j]),z=delta.reduce((a,x,j)=>a+x*r.direction[j],0);return z<=.045||norm(delta.map((x,j)=>x-z*r.direction[j]))>.15;})){
+     counts.contradictions++;return review(f,'contradictory_late_mono_bearing');
+    }
+   }
    if(f.t>h.projectedFloor.t+.20){
-    if(!pending.floor){counts.floorMissing++;return review(f,'net_fit_without_measured_floor');}
-    const floor=pending.floor;
-    const e={id:'auto:'+active.id,ballId:'auto-ball:'+active.id,t:floor.t,readyAt:f.readyAt,winnerSide:-h.side,reason:'net_drop_after_exchange_estimate',proof:[...active.proof,'net-fit:'+h.t,...floor.ids.map(String)],confirmed:false,scoreEligible:false,source:'video_estimate',mode:'estimated',estimated:true,netFit:h,floorWitness:floor};
+    if(!pending.floor&&!pending.mono){counts.floorMissing++;return review(f,'net_fit_without_measured_floor');}
+    const floor=pending.floor??{...h.projectedFloor,ids:[],observed:false};
+    const monoOnly=!pending.floor;
+    if(monoOnly)counts.monoEstimates++;
+    const e={id:'auto:'+active.id,ballId:'auto-ball:'+active.id,t:floor.t,readyAt:f.readyAt,winnerSide:-h.side,reason:monoOnly?'mono_net_drop_projected_floor_estimate':'net_drop_after_exchange_estimate',proof:[...active.proof,'net-fit:'+h.t,...(h.postRayIds??[]).map(String),...floor.ids.map(String)],confirmed:false,scoreEligible:false,source:'video_estimate',mode:'estimated',estimated:true,netFit:h,floorWitness:monoOnly?null:floor,projectedFloor:monoOnly?floor:null};
     counts.estimates++;decisions.push(e);lastAward=f.t;active=null;pending=null;return e;
    }
    return null;
   }
-  if(!usable||f.t-lastScan<.10-1e-8||f.t-lastAward<.8||rows.length<10||![-1,1].includes(active.side))return null;
+  const tail=rows.slice(-5);
+  const monoReady=monoNetDrop&&tail.length===5&&tail[1].t-tail[0].t>=.08&&tail[1].t-tail[0].t<=.36&&tail.slice(1).every((q,i,a)=>q.rs[0].side===active.side&&(!i||q.t-a[i-1].t<=.045))&&tail.slice(1).some(q=>q.rs.length===1);
+  if(!usable||!monoReady&&f.t-lastScan<.10-1e-8||f.t-lastAward<.8||rows.length<10||![-1,1].includes(active.side))return null;
   // Limit compute to neighborhoods where a measured position is near the
   // net, or both origins were observed on one half in a mono-only window.
   const own=rows.filter(q=>q.rs[0].side===active.side);
@@ -58,10 +70,17 @@ function createAutomaticScoreFlow(){
   lastScan=f.t;counts.scans++;
   const fit=fitNetEnding(rows);
   const hs=fit.hypotheses.filter(h=>h.t>active.lastExchange&&h.side===active.side&&h.t>=active.t&&h.projectedFloor.t>=f.t-.075);
+  let mono=false;
+  if(!hs.length&&monoNetDrop){
+   // Additional post-contact bearing evidence, not mere disappearance.
+   // No fallback when the regular fit has competing solutions.
+   hs.push(...fitMonoNetDrop(rows).hypotheses.filter(h=>h.t>active.lastExchange&&h.side===active.side&&h.t>=active.t&&h.projectedFloor.t>=f.t-.075));
+   mono=hs.length===1;
+  }
   if(hs.length!==1)return null;
-  const h=hs[0];counts.netFits++;
-  if(rows.some(q=>q.t>=h.t&&q.st&&q.st.sigma<=.2&&Math.sign(q.st.xyz[1]-10)!==h.side)){counts.contradictions++;return review(f,'opposite_half_motion_after_net_fit');}
-  pending={h,floor:null};
+  const h=hs[0];counts.netFits++;if(mono)counts.monoFits++;
+  if(rows.some(q=>q.t>=h.t&&q.rs.some(r=>r.side!==h.side))){counts.contradictions++;return review(f,'opposite_half_motion_after_net_fit');}
+  pending={h,floor:null,mono};
   // Existing measured frames are available now, not at the inferred event.
   for(const q of rows)if(q.st&&q.st.sigma<=.12&&Math.abs(q.t-h.projectedFloor.t)<=.075&&q.st.xyz[2]>=-.03&&q.st.xyz[2]<=.12&&Math.sign(q.st.xyz[1]-10)===h.side&&dist(q.st.xyz,h.projectedFloor.xyz)<=.22)
     pending.floor={t:q.t,xyz:q.st.xyz,ids:q.rs.map(r=>r.observationId)};

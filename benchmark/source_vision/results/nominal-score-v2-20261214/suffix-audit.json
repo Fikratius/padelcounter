@@ -1,0 +1,621 @@
+{
+  "frames": 219402,
+  "seedCount": 47,
+  "blind": [
+    {
+      "seed": 134.05,
+      "sourceFrames": 37,
+      "rayFrames": 19,
+      "mono": 5,
+      "stereo": 14,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 196.03,
+      "sourceFrames": 48,
+      "rayFrames": 27,
+      "mono": 7,
+      "stereo": 20,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 196.36,
+      "sourceFrames": 41,
+      "rayFrames": 17,
+      "mono": 12,
+      "stereo": 5,
+      "counts": {
+        "insufficient_arcs": 4
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 274.85,
+      "sourceFrames": 40,
+      "rayFrames": 40,
+      "mono": 17,
+      "stereo": 23,
+      "counts": {
+        "insufficient_arcs": 3
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 283.36,
+      "sourceFrames": 41,
+      "rayFrames": 37,
+      "mono": 21,
+      "stereo": 16,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 304.96000000000004,
+      "sourceFrames": 18,
+      "rayFrames": 18,
+      "mono": 14,
+      "stereo": 4,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 404.73,
+      "sourceFrames": 37,
+      "rayFrames": 35,
+      "mono": 32,
+      "stereo": 3,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 643.66,
+      "sourceFrames": 22,
+      "rayFrames": 17,
+      "mono": 5,
+      "stereo": 12,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 808.96,
+      "sourceFrames": 55,
+      "rayFrames": 55,
+      "mono": 5,
+      "stereo": 50,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 824.72,
+      "sourceFrames": 28,
+      "rayFrames": 20,
+      "mono": 14,
+      "stereo": 6,
+      "counts": {
+        "fit": 26
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 837.31,
+      "sourceFrames": 39,
+      "rayFrames": 39,
+      "mono": 17,
+      "stereo": 22,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 965.55,
+      "sourceFrames": 32,
+      "rayFrames": 32,
+      "mono": 13,
+      "stereo": 19,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 997.9,
+      "sourceFrames": 14,
+      "rayFrames": 14,
+      "mono": 3,
+      "stereo": 11,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1030.54,
+      "sourceFrames": 42,
+      "rayFrames": 41,
+      "mono": 39,
+      "stereo": 2,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1032.22,
+      "sourceFrames": 18,
+      "rayFrames": 18,
+      "mono": 4,
+      "stereo": 14,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1033.76,
+      "sourceFrames": 52,
+      "rayFrames": 22,
+      "mono": 22,
+      "stereo": 0,
+      "counts": {
+        "insufficient_arcs": 3
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1107.29,
+      "sourceFrames": 30,
+      "rayFrames": 25,
+      "mono": 0,
+      "stereo": 25,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1164.53,
+      "sourceFrames": 31,
+      "rayFrames": 31,
+      "mono": 1,
+      "stereo": 30,
+      "counts": {
+        "insufficient_arcs": 3,
+        "fit": 21
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1374.75,
+      "sourceFrames": 41,
+      "rayFrames": 41,
+      "mono": 32,
+      "stereo": 9,
+      "counts": {
+        "free_unresolved": 1,
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1445.04,
+      "sourceFrames": 21,
+      "rayFrames": 21,
+      "mono": 0,
+      "stereo": 21,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1465.5,
+      "sourceFrames": 16,
+      "rayFrames": 16,
+      "mono": 6,
+      "stereo": 10,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1565.91,
+      "sourceFrames": 61,
+      "rayFrames": 61,
+      "mono": 10,
+      "stereo": 51,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1629.27,
+      "sourceFrames": 51,
+      "rayFrames": 23,
+      "mono": 23,
+      "stereo": 0,
+      "counts": {
+        "insufficient_arcs": 3
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1850.75,
+      "sourceFrames": 9,
+      "rayFrames": 9,
+      "mono": 0,
+      "stereo": 9,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 1981.9830998027874,
+      "sourceFrames": 47,
+      "rayFrames": 47,
+      "mono": 42,
+      "stereo": 5,
+      "counts": {
+        "free_unresolved": 1,
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2148.8200000000006,
+      "sourceFrames": 41,
+      "rayFrames": 30,
+      "mono": 9,
+      "stereo": 21,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2349.38,
+      "sourceFrames": 57,
+      "rayFrames": 57,
+      "mono": 0,
+      "stereo": 57,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2379.09,
+      "sourceFrames": 37,
+      "rayFrames": 37,
+      "mono": 11,
+      "stereo": 26,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2632.13,
+      "sourceFrames": 14,
+      "rayFrames": 14,
+      "mono": 0,
+      "stereo": 14,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2681.46,
+      "sourceFrames": 23,
+      "rayFrames": 20,
+      "mono": 3,
+      "stereo": 17,
+      "counts": {
+        "fit": 25,
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2694.9799999999996,
+      "sourceFrames": 8,
+      "rayFrames": 8,
+      "mono": 0,
+      "stereo": 8,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2922.1445873678804,
+      "sourceFrames": 28,
+      "rayFrames": 23,
+      "mono": 1,
+      "stereo": 22,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 2948.787717300087,
+      "sourceFrames": 39,
+      "rayFrames": 33,
+      "mono": 5,
+      "stereo": 28,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3043.59,
+      "sourceFrames": 40,
+      "rayFrames": 39,
+      "mono": 36,
+      "stereo": 3,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3107.8500000000004,
+      "sourceFrames": 20,
+      "rayFrames": 7,
+      "mono": 5,
+      "stereo": 2,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3154.5999999999995,
+      "sourceFrames": 40,
+      "rayFrames": 40,
+      "mono": 19,
+      "stereo": 21,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3305.7299999999996,
+      "sourceFrames": 8,
+      "rayFrames": 5,
+      "mono": 0,
+      "stereo": 5,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3415.92,
+      "sourceFrames": 31,
+      "rayFrames": 31,
+      "mono": 0,
+      "stereo": 31,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3462.9399999999996,
+      "sourceFrames": 52,
+      "rayFrames": 40,
+      "mono": 33,
+      "stereo": 7,
+      "counts": {
+        "fit": 21,
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3559.84,
+      "sourceFrames": 19,
+      "rayFrames": 19,
+      "mono": 0,
+      "stereo": 19,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3710.59,
+      "sourceFrames": 16,
+      "rayFrames": 16,
+      "mono": 6,
+      "stereo": 10,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3886.5699999999997,
+      "sourceFrames": 37,
+      "rayFrames": 37,
+      "mono": 2,
+      "stereo": 35,
+      "counts": {
+        "free_unresolved": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 3898.3600000000006,
+      "sourceFrames": 24,
+      "rayFrames": 24,
+      "mono": 20,
+      "stereo": 4,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 4026.4399999999996,
+      "sourceFrames": 29,
+      "rayFrames": 28,
+      "mono": 0,
+      "stereo": 28,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 4131.3099999999995,
+      "sourceFrames": 26,
+      "rayFrames": 16,
+      "mono": 7,
+      "stereo": 9,
+      "counts": {},
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 4182.360000000001,
+      "sourceFrames": 44,
+      "rayFrames": 39,
+      "mono": 3,
+      "stereo": 36,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "seed": 4353.79,
+      "sourceFrames": 49,
+      "rayFrames": 44,
+      "mono": 11,
+      "stereo": 33,
+      "counts": {
+        "insufficient_arcs": 3
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    }
+  ],
+  "focused": [
+    {
+      "id": 2,
+      "referenceWinner": 1,
+      "referenceSeeded": true,
+      "seed": 36.9,
+      "sourceFrames": 34,
+      "rayFrames": 13,
+      "mono": 4,
+      "stereo": 9,
+      "counts": {
+        "insufficient_arcs": 2
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "id": 12,
+      "referenceWinner": 1,
+      "referenceSeeded": true,
+      "seed": 196.1,
+      "sourceFrames": 47,
+      "rayFrames": 25,
+      "mono": 9,
+      "stereo": 16,
+      "counts": {
+        "insufficient_arcs": 3
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "id": 20,
+      "referenceWinner": 1,
+      "referenceSeeded": true,
+      "seed": 356.64,
+      "sourceFrames": 46,
+      "rayFrames": 29,
+      "mono": 29,
+      "stereo": 0,
+      "counts": {
+        "insufficient_arcs": 5
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    },
+    {
+      "id": 52,
+      "referenceWinner": 1,
+      "referenceSeeded": true,
+      "seed": 1020.915,
+      "sourceFrames": 43,
+      "rayFrames": 32,
+      "mono": 13,
+      "stereo": 19,
+      "counts": {
+        "insufficient_arcs": 1
+      },
+      "hypotheses": [],
+      "scoreEligible": false
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Retrospective prior MHT seeds and separate reference-seeded diagnostic.",
+    "Source xyz used only for simulation, not as measured SWOOSH input.",
+    "Not a live score or physical camera test."
+  ]
+}

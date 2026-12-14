@@ -1,0 +1,616 @@
+{
+  "ideal": {
+    "mode": "ideal_bearings",
+    "monoNetDrop": false,
+    "observability": {
+      "sourceFrames": 228,
+      "monoFrames": 0,
+      "stereoFrames": 228,
+      "blindFrames": 0,
+      "nearFloorFrames": 6,
+      "nearFloorRayFrames": 6
+    },
+    "updates": [
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "net_drop_after_exchange_estimate",
+        "t": 1.54,
+        "readyAt": 1.81,
+        "score": [
+          "0",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": -1,
+        "reason": "net_drop_after_exchange_estimate",
+        "t": 5.54,
+        "readyAt": 5.81,
+        "score": [
+          "15",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "net_drop_after_exchange_estimate",
+        "t": 9.54,
+        "readyAt": 9.81,
+        "score": [
+          "15",
+          "30"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": -1,
+        "reason": "net_drop_after_exchange_estimate",
+        "t": 13.54,
+        "readyAt": 13.81,
+        "score": [
+          "30",
+          "30"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "net_drop_after_exchange_estimate",
+        "t": 17.54,
+        "readyAt": 17.810000000000002,
+        "score": [
+          "30",
+          "40"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "net_drop_after_exchange_estimate",
+        "t": 21.54,
+        "readyAt": 21.810000000000002,
+        "score": [
+          "0",
+          "0"
+        ],
+        "games": [
+          0,
+          1
+        ]
+      }
+    ],
+    "counts": {
+      "frames": 1200,
+      "exchangeStarts": 6,
+      "scans": 24,
+      "netFits": 6,
+      "monoFits": 0,
+      "monoEstimates": 0,
+      "floorMissing": 0,
+      "contradictions": 0,
+      "estimates": 6,
+      "reviews": 0
+    },
+    "segmentation": {
+      "rally_start_candidate": 6,
+      "exchange_candidate": 6,
+      "tracking_gap": 6
+    },
+    "display": {
+      "mode": "estimated",
+      "estimated": true,
+      "confirmed": false,
+      "scoreEligible": false,
+      "status": "await_side_map",
+      "reason": "unknown_side_map",
+      "stale": true,
+      "points": [
+        0,
+        0
+      ],
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "setScores": [],
+      "tiebreak": false,
+      "nearTeam": null,
+      "pointCount": 6,
+      "pointResults": [
+        {
+          "id": "auto:exchange:0",
+          "t": 1.54,
+          "team": 1,
+          "reason": "net_drop_after_exchange_estimate",
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "source": "video_estimate",
+          "winnerSide": 1,
+          "ballId": "auto-ball:exchange:0",
+          "readyAt": 1.81,
+          "proof": [
+            "seg:0",
+            "seg:1",
+            "net-fit:1.2446153846153847",
+            "1.54/-1:0",
+            "1.54/-1:1"
+          ]
+        },
+        {
+          "id": "auto:exchange:3",
+          "t": 5.54,
+          "team": 0,
+          "reason": "net_drop_after_exchange_estimate",
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "source": "video_estimate",
+          "winnerSide": -1,
+          "ballId": "auto-ball:exchange:3",
+          "readyAt": 5.81,
+          "proof": [
+            "seg:3",
+            "seg:4",
+            "net-fit:5.2446153846153845",
+            "5.54/1:0",
+            "5.54/1:1"
+          ]
+        },
+        {
+          "id": "auto:exchange:6",
+          "t": 9.54,
+          "team": 1,
+          "reason": "net_drop_after_exchange_estimate",
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "source": "video_estimate",
+          "winnerSide": 1,
+          "ballId": "auto-ball:exchange:6",
+          "readyAt": 9.81,
+          "proof": [
+            "seg:6",
+            "seg:7",
+            "net-fit:9.244615384615384",
+            "9.54/-1:0",
+            "9.54/-1:1"
+          ]
+        },
+        {
+          "id": "auto:exchange:9",
+          "t": 13.54,
+          "team": 0,
+          "reason": "net_drop_after_exchange_estimate",
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "source": "video_estimate",
+          "winnerSide": -1,
+          "ballId": "auto-ball:exchange:9",
+          "readyAt": 13.81,
+          "proof": [
+            "seg:9",
+            "seg:10",
+            "net-fit:13.244615384615384",
+            "13.54/1:0",
+            "13.54/1:1"
+          ]
+        },
+        {
+          "id": "auto:exchange:12",
+          "t": 17.54,
+          "team": 1,
+          "reason": "net_drop_after_exchange_estimate",
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "source": "video_estimate",
+          "winnerSide": 1,
+          "ballId": "auto-ball:exchange:12",
+          "readyAt": 17.810000000000002,
+          "proof": [
+            "seg:12",
+            "seg:13",
+            "net-fit:17.244615384615386",
+            "17.54/-1:0",
+            "17.54/-1:1"
+          ]
+        },
+        {
+          "id": "auto:exchange:15",
+          "t": 21.54,
+          "team": 1,
+          "reason": "net_drop_after_exchange_estimate",
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "source": "video_estimate",
+          "winnerSide": 1,
+          "ballId": "auto-ball:exchange:15",
+          "readyAt": 21.810000000000002,
+          "proof": [
+            "seg:15",
+            "seg:16",
+            "net-fit:21.244615384615386",
+            "21.54/-1:0",
+            "21.54/-1:1"
+          ]
+        }
+      ],
+      "fullRefereeCertified": false
+    }
+  },
+  "qualified": {
+    "mode": "qualified_nominal_optics",
+    "monoNetDrop": false,
+    "observability": {
+      "sourceFrames": 228,
+      "monoFrames": 72,
+      "stereoFrames": 94,
+      "blindFrames": 62,
+      "nearFloorFrames": 6,
+      "nearFloorRayFrames": 0
+    },
+    "updates": [
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 3.92,
+        "readyAt": 3.9699999999999998,
+        "score": [
+          "0",
+          "0"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 7.92,
+        "readyAt": 7.97,
+        "score": [
+          "0",
+          "0"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 11.92,
+        "readyAt": 11.97,
+        "score": [
+          "0",
+          "0"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 15.92,
+        "readyAt": 15.97,
+        "score": [
+          "0",
+          "0"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 19.92,
+        "readyAt": 19.970000000000002,
+        "score": [
+          "0",
+          "0"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 23.92,
+        "readyAt": 23.970000000000002,
+        "score": [
+          "0",
+          "0"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      }
+    ],
+    "counts": {
+      "frames": 1200,
+      "exchangeStarts": 6,
+      "scans": 16,
+      "netFits": 0,
+      "monoFits": 0,
+      "monoEstimates": 0,
+      "floorMissing": 0,
+      "contradictions": 0,
+      "estimates": 0,
+      "reviews": 6
+    },
+    "segmentation": {
+      "rally_start_candidate": 6,
+      "exchange_candidate": 6,
+      "mono_support_candidate": 6,
+      "tracking_gap": 6
+    },
+    "display": {
+      "mode": "estimated",
+      "estimated": true,
+      "confirmed": false,
+      "scoreEligible": false,
+      "status": "review",
+      "reason": "exchange_timeout_without_outcome",
+      "stale": true,
+      "points": [
+        0,
+        0
+      ],
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "setScores": [],
+      "tiebreak": false,
+      "nearTeam": 0,
+      "pointCount": 0,
+      "pointResults": [],
+      "fullRefereeCertified": false
+    }
+  },
+  "mono": {
+    "mode": "qualified_nominal_optics",
+    "monoNetDrop": true,
+    "observability": {
+      "sourceFrames": 228,
+      "monoFrames": 72,
+      "stereoFrames": 94,
+      "blindFrames": 62,
+      "nearFloorFrames": 6,
+      "nearFloorRayFrames": 0
+    },
+    "updates": [
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "t": 1.5572391076823215,
+        "readyAt": 1.81,
+        "score": [
+          "0",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 7.92,
+        "readyAt": 7.97,
+        "score": [
+          "0",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "t": 9.557239107682301,
+        "readyAt": 9.81,
+        "score": [
+          "0",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "review",
+        "winnerSide": null,
+        "reason": "exchange_timeout_without_outcome",
+        "t": 15.92,
+        "readyAt": 15.97,
+        "score": [
+          "0",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "t": 17.557239107682285,
+        "readyAt": 17.810000000000002,
+        "score": [
+          "0",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "estimate",
+        "winnerSide": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "t": 21.557239107682285,
+        "readyAt": 21.810000000000002,
+        "score": [
+          "0",
+          "15"
+        ],
+        "games": [
+          0,
+          0
+        ]
+      }
+    ],
+    "counts": {
+      "frames": 1200,
+      "exchangeStarts": 6,
+      "scans": 20,
+      "netFits": 4,
+      "monoFits": 4,
+      "monoEstimates": 4,
+      "floorMissing": 0,
+      "contradictions": 0,
+      "estimates": 4,
+      "reviews": 2
+    },
+    "segmentation": {
+      "rally_start_candidate": 6,
+      "exchange_candidate": 6,
+      "mono_support_candidate": 6,
+      "tracking_gap": 6
+    },
+    "display": {
+      "mode": "estimated",
+      "estimated": true,
+      "confirmed": false,
+      "scoreEligible": false,
+      "status": "review",
+      "reason": "exchange_timeout_without_outcome",
+      "stale": true,
+      "points": [
+        0,
+        1
+      ],
+      "displayPoints": [
+        "0",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "setScores": [],
+      "tiebreak": false,
+      "nearTeam": 0,
+      "pointCount": 1,
+      "pointResults": [
+        {
+          "id": "auto:exchange:0",
+          "t": 1.5572391076823215,
+          "team": 1,
+          "reason": "mono_net_drop_projected_floor_estimate",
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "source": "video_estimate",
+          "winnerSide": 1,
+          "ballId": "auto-ball:exchange:0",
+          "readyAt": 1.81,
+          "proof": [
+            "seg:0",
+            "seg:1",
+            "net-fit:1.2389473684210526",
+            "1.46/-1:1",
+            "1.48/-1:1",
+            "1.5/-1:1",
+            "1.52/-1:1"
+          ]
+        }
+      ],
+      "fullRefereeCertified": false
+    }
+  },
+  "limitations": [
+    "Same synthetic fragmented motions with known initial team mapping.",
+    "Qualified lane models FOV, mesh, pixel size and partial ball, no players or real detector.",
+    "No complete physical hardware validation."
+  ]
+}

@@ -8,7 +8,7 @@ async function run(archive,players,out,mode='optimistic',auto='off'){
  const manifest=JSON.parse(fs.readFileSync(archive+'/source-manifest.json')),api=optics(),cs=api.makeSwoosh14(.12,25).map(c=>({...c,position:api.V(.015+(c.s===1?.06:0),c.position.y,c.position.z)}));
  const ids={'П1':'1:0','П2':'1:1','Л1':'-1:0','Л2':'-1:1'},ps=[];
  for await(const p of records(players))ps.push({t:p.t,readyAt:p.t+.1,valid:p.players.length===4&&p.players.filter(q=>q.side===-1).length===2,players:p.players.map(q=>({xy:q.xy,side:q.side,observed:q.observed,trackletId:q.trackletId}))});
- const runtime=createLiveRuntime({graphPeriod:.5,graphPaths:2,mhtOptions:{neuralWeight:0,embeddingWeight:0},automaticScore:auto==='auto',estimatedScoreConfig:auto==='auto'?{started:false,nearTeam:null}:null});
+ const runtime=createLiveRuntime({graphPeriod:.5,graphPaths:2,mhtOptions:{neuralWeight:0,embeddingWeight:0},automaticScore:['auto','mono'].includes(auto),monoNetDrop:auto==='mono',estimatedScoreConfig:['auto','mono'].includes(auto)?{started:false,nearTeam:null}:null});
  let frames=0,index=-1,source=0,rayFrames=0,deadlineExcluded=0,started=performance.now();
  for await(const r of records(archive+'/source-and-virtual.jsonl.gz')){
   const t=r.t,watermark=t+(mode==='archived'?.5:.35);

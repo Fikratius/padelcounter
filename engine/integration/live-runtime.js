@@ -20,13 +20,13 @@ const {createLiveRacketAudit}=require('../vision/live-racket-contact');
 const {createPoseSwing}=require('../vision/pose-swing');
 const {evaluate:assessServiceMotion}=require('../rally/service-motion-geometry');
 const copy=x=>JSON.parse(JSON.stringify(x));
-function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,playerMaxGap=.65}={}){
+function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,monoNetDrop=false,playerMaxGap=.65}={}){
  if(![-1,1].includes(mountSide)||!(lag>=.2&&lag<=.5)||!(graphPeriod>=.1&&graphPeriod<=1)||!(windowSeconds>=lag&&windowSeconds<=2)||!Number.isInteger(graphPaths)||graphPaths<1||graphPaths>4)throw Error('invalid live limits');
  const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
  const basic=createOrdinaryJournal(basicScoreConfig);
  const estimates=estimatedScoreConfig?createEstimatedScoreboard(estimatedScoreConfig):null;
  const tracker=createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
- const autoFlow=automaticScore?createAutomaticScoreFlow():null;
+ const autoFlow=automaticScore?createAutomaticScoreFlow({monoNetDrop}):null;
  const segmentation=createRallySegmentation({playerMaxGap}),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing(),pointEnding=createPointEnding({mode:endingMode}),terminalBounce=createTerminalBounceCues();
  let last=-Infinity,watermark=-Infinity,lastGraph=-Infinity,ring=[],graph=null,staleReason=null,official=null,graphLog=[],segmentsSeen=0;
  const metrics={frames:0,lateRays:0,receivedRays:0,selected:0,monoSelected:0,graphUpdates:0,graphAccepted:0,graphAmbiguous:0,graphNoSupport:0,revisionCount:0,graphCorrections:0,peakRing:0,peakPathEntries:0,overflows:0};
