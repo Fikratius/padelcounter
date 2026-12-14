@@ -9,12 +9,12 @@ from pathlib import Path
 import numpy as np
 from stereo import ROOT,load,dump
 
-def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24,all_candidates=False):
+def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24,all_candidates=False,candidate_cap=8):
     times=np.asarray([f['t'] for f in frames],float)
-    xyz=np.full((len(frames),8,3),np.nan)
-    quality=np.zeros((len(frames),8))
+    xyz=np.full((len(frames),candidate_cap,3),np.nan)
+    quality=np.zeros((len(frames),candidate_cap))
     for i,f in enumerate(frames):
-        for j,c in enumerate(f['candidates'][:8]):
+        for j,c in enumerate(f['candidates'][:candidate_cap]):
             if c['sep']<=.135:
                 xyz[i,j]=c['xyz']
                 quality[i,j]=max(0.,1-c['sep']/.135)
@@ -27,7 +27,7 @@ def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24,all_candidates=False)
     for i in range(len(t)):
         if not np.isfinite(x[i]).any():continue
         lo=np.searchsorted(t,t[i]-span-1e-8);hi=np.searchsorted(t,t[i]+span+1e-8,side='right')
-        best=np.full(8,-np.inf);details={}
+        best=np.full(candidate_cap,-np.inf);details={}
         # Allow one-sided flight support at contacts, but require that the
         # target is an endpoint or within the observed fitting interval.
         for start,end in ((lo,i+1),(i,hi),(max(lo,np.searchsorted(t,t[i]-span/2-1e-8)),min(hi,np.searchsorted(t,t[i]+span/2+1e-8,side='right')))):
@@ -40,8 +40,8 @@ def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24,all_candidates=False)
                     if dt<.095:continue
                     p=x[a,:,None,:];q=x[b,None,:,:]
                     v=(q-p)/dt
-                    v=np.broadcast_to(v,(8,8,3)).reshape(-1,3)
-                    p=np.broadcast_to(p,(8,8,3)).reshape(-1,3)
+                    v=np.broadcast_to(v,(candidate_cap,candidate_cap,3)).reshape(-1,3)
+                    p=np.broadcast_to(p,(candidate_cap,candidate_cap,3)).reshape(-1,3)
                     vm=v.copy();vm[:,2]-=9.81*(t[a]+t[b])/2
                     speed=np.linalg.norm(vm,axis=1)
                     keep=np.isfinite(v).all(axis=1)&(speed>=1.2)&(speed<=42)
@@ -61,7 +61,7 @@ def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24,all_candidates=False)
                     med=np.sum(np.where(hits,near,0),axis=1)/np.maximum(n,1)
                     confidence=n/len(ids)-.45*med/tol
                     ok=(n>=min_support)&(n/len(ids)>=.6)
-                    for c in range(8):
+                    for c in range(candidate_cap):
                         valid=ok&(e[:,ti,c]<=tol)
                         if not valid.any():continue
                         scores=np.where(valid,confidence-.15*e[:,ti,c]/tol+.04*quality[i,c],-np.inf)
@@ -69,12 +69,12 @@ def fit(frames,*,tol=.18,min_support=5,margin=.07,span=.24,all_candidates=False)
                         if scores[k]>best[c]:
                             best[c]=scores[k];details[c]={'fitSupport':int(n[k]),'fitAvailable':len(ids),'fitResidual':float(med[k]),'fitStart':float(times[a]),'fitEnd':float(times[b]),'fitVelocity':(v[k]-np.array([0.,0.,9.81*t[i]])).tolist()}
         if all_candidates:
-            for k in range(8):
+            for k in range(candidate_cap):
                 if np.isfinite(best[k]):selected.append({'frame':frames[i]['frame'],'t':float(times[i]),'source':frames[i]['candidates'][k],'score':float(best[k]),**details[k],'confirmed':False})
             continue
         k=int(np.argmax(best))
         if not np.isfinite(best[k]):continue
-        competitors=[j for j in range(8) if j!=k and np.isfinite(best[j]) and np.linalg.norm(xyz[i,j]-xyz[i,k])>.16]
+        competitors=[j for j in range(candidate_cap) if j!=k and np.isfinite(best[j]) and np.linalg.norm(xyz[i,j]-xyz[i,k])>.16]
         if any(best[k]-best[j]<margin for j in competitors):continue
         selected.append({'frame':frames[i]['frame'],'t':float(times[i]),'source':frames[i]['candidates'][k],'score':float(best[k]),**details[k],'confirmed':False})
     return selected

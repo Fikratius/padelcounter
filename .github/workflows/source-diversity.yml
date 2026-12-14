@@ -1,0 +1,34 @@
+name: SWOOSH original stereo diversity A-B
+on:
+  push:
+    branches: [swoosh/source-vision]
+    paths: ['.github/workflows/source-diversity.yml','benchmark/source_vision/stereo_diversity.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'scipy==1.15.3'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-windows-*
+          merge-multiple: true
+          run-id: 49181746509
+          github-token: ${{ github.token }}
+          path: dist/raw
+      - run: mkdir -p dist/diversity
+      - run: python benchmark/source_vision/stereo_diversity.py dist/raw/panasonic.json dist/raw/gopro.json dist/diversity/diversity.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stereo-diversity
+          path: dist/diversity/*.json
+          retention-days: 7

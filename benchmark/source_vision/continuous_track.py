@@ -14,8 +14,8 @@ def norm(p):return float(np.linalg.norm(p))
 def near_surface(p):
     return p[2]<=.25 or abs(p[1]-10)<=.30 and p[2]<=1.05 or min(p[0],10-p[0],p[1],20-p[1])<=.25
 
-def solve(frames,*,tol=.30,min_support=6,ambiguity=.10,max_gap=.12):
-    fitted=fit(frames,tol=tol,min_support=min_support,margin=ambiguity,all_candidates=True)
+def solve(frames,*,tol=.30,min_support=6,ambiguity=.10,max_gap=.12,candidate_cap=8):
+    fitted=fit(frames,tol=tol,min_support=min_support,margin=ambiguity,all_candidates=True,candidate_cap=candidate_cap)
     by_frame=defaultdict(list)
     for k,r in enumerate(fitted):
         by_frame[r['frame']].append(k)
