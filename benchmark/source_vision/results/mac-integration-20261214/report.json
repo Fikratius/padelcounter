@@ -1,0 +1,236 @@
+{
+  "frames": 219402,
+  "source": 11827,
+  "rayFrames": 9898,
+  "stereo": 7151,
+  "windows": 2195,
+  "selected": 5151,
+  "ambiguous": 1264,
+  "revisions": 2425,
+  "longestObservedRun": 13,
+  "events": 600,
+  "confirmedPoints": 0,
+  "score": null,
+  "realScore": null,
+  "matchHistory": {
+    "frames": 219402,
+    "start": 0,
+    "end": 4388.02,
+    "expectedDuration": null,
+    "recordingIndexed": true,
+    "ballCoverageComplete": false,
+    "scoreEligible": false,
+    "windows": 2195,
+    "revisions": 2425,
+    "blindRuns": 2462,
+    "maxBlindRunFrames": 2996,
+    "noSource": 207575,
+    "noVirtualRay": 209504,
+    "mono": 2747,
+    "twoOrMore": 7151,
+    "notProcessed": 0,
+    "selected": 5151
+  },
+  "continuousMHT": {
+    "framesProcessed": 219402,
+    "last": 4388.02,
+    "watermark": 4388.570000000001,
+    "activeTracks": 0,
+    "seedCount": 0,
+    "trackSerial": 7071,
+    "retainedPathEntries": 0,
+    "confirmed": false,
+    "identityCertified": false,
+    "scoreEligible": false
+  },
+  "playerIdentity": {
+    "frames": 8777,
+    "counts": {
+      "missing_descriptors": 2682,
+      "incomplete_players": 6095,
+      "ambiguous": 0,
+      "uninitialized": 0,
+      "conditional": 0
+    },
+    "rosterInitialized": false,
+    "lastGood": null,
+    "identityCertified": false,
+    "scoreEligible": false
+  },
+  "rallySegmentation": {
+    "frames": 219402,
+    "counts": {},
+    "attempts": 0,
+    "scoreEligible": false
+  },
+  "uniqueWindowCandidates": 1274,
+  "persistentGameState": {
+    "status": "review",
+    "reason": "unverified_match_start_or_roster",
+    "hypotheses": 0,
+    "officialScore": null
+  },
+  "jointBallGame": {
+    "status": "blocked",
+    "reason": "unverified_match_start_or_roster",
+    "pairCount": 0,
+    "hypotheses": 0,
+    "officialScore": null
+  },
+  "timeline": {
+    "windows": 2195,
+    "events": 1323,
+    "candidates": 1323,
+    "verifiedInputs": 0,
+    "invalidConfirmed": 0,
+    "lateOver500ms": 1323,
+    "maxLatency": 1.2700000000004366
+  },
+  "directVirtualCandidates": 2711,
+  "directVirtualRacketUnresolved": 2662,
+  "directVirtualTimelineCandidates": 49,
+  "netBlindZoneBridge": {
+    "counts": {
+      "inconsistent_flight": 26,
+      "gap_outside_budget": 6,
+      "invalid_anchors": 3,
+      "conditional_clear_crossing": 1
+    },
+    "hypotheses": 1,
+    "confirmed": false,
+    "scoreEligible": false
+  },
+  "physicalAudit": {
+    "frames": 219402,
+    "stereo": 11827,
+    "usable": 8317,
+    "usableFraction": 0.037907585163307535,
+    "longestUsableRun": 31,
+    "maxInternalGap": 67.01999999999998,
+    "contacts": 0,
+    "racketCandidates": 0,
+    "racketReasons": {
+      "inconsistent_measured_arcs": 1460,
+      "surface_or_net_ambiguity": 27,
+      "impulse_below_uncertainty_bound": 75
+    },
+    "reasons": {
+      "inconsistent_measured_arcs": 757,
+      "no_unique_physical_contact": 33
+    },
+    "verifiedContacts": 0,
+    "identityCertified": false,
+    "coverageComplete": false,
+    "limitations": [
+      "Original stereo evidence only; no calibration, surface or identity certificates in current archive.",
+      "Frame coverage is not rally coverage.",
+      "No automatic racket legality or service verification from these inputs."
+    ]
+  },
+  "reference": {
+    "rows": 54,
+    "historicalOrVerified": 8,
+    "unresolved": 46,
+    "verifiedPoints": 0,
+    "independentlyResolved": 0,
+    "lastIntervalEnd": 1052.22,
+    "uncoveredTailSeconds": 3335.8199999999997,
+    "complete": false
+  },
+  "comparison": [
+    {
+      "id": 2,
+      "t": 36.9,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 6,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 10,
+      "t": 157.2,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 12,
+      "t": 196.1,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 17,
+      "t": 304.76,
+      "historicalWinnerSide": -1,
+      "referenceVerified": false,
+      "rayFrames": 11,
+      "selectedFrames": 6,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 20,
+      "t": 356.64,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 22,
+      "t": 393.58500000000004,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 9,
+      "selectedFrames": 6,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 36,
+      "t": 677.345,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 9,
+      "selectedFrames": 4,
+      "contactCandidates": 1,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 52,
+      "t": 1020.915,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 18,
+      "selectedFrames": 9,
+      "contactCandidates": 3,
+      "swooshWinnerSide": null,
+      "status": "review"
+    }
+  ],
+  "limitations": [
+    "Full original-video source journal; virtual reprojected rays, not actual B0224 images. Source clock is not verified.",
+    "Latest MHT runs with neural/embedding weights zero: no virtual pixel scores exist. Source 2D neural audit is a separate experiment.",
+    "Continuous physical tracking does not establish ball identity or independently segmented points; no stable team mapping, legal serve, complete rally coverage or independently verified event witness. FIP returns review, not a point.",
+    "Score is unknown, not 0:0. Historical winner sides are not verified real match score."
+  ]
+}
