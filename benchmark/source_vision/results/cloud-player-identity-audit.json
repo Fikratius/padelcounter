@@ -1,0 +1,33 @@
+{
+  "source": {
+    "runId": 49208045347,
+    "artifactId": 16719907697,
+    "member": "full-replay/team-observations.json",
+    "detector": "hog_unvalidated",
+    "artifactExpires": "2026-12-21T05:20:00Z"
+  },
+  "execution": {
+    "runtime": "ChatGPT container Node v22.16.0",
+    "method": "Copied player-identity.js implementation from the branch into the container and ran on archived rows; no MacBook; no new pixel decoding."
+  },
+  "samples": 8777,
+  "fullFourProposals": 2682,
+  "twoPlayersEachHalf": 270,
+  "initialFormationAt": 5,
+  "conditionalAssociationsAfterInitialization": 0,
+  "stableTeamSamples": 0,
+  "counts": {
+    "missing_descriptors": 0,
+    "incomplete_players": 6095,
+    "ambiguous": 2679,
+    "uninitialized": 2,
+    "conditional": 1
+  },
+  "identityCertified": false,
+  "officialScore": null,
+  "limitations": [
+    "HOG proposals and color descriptors unvalidated.",
+    "Artifact predates the latest neural replay; not a new whole-match video pass.",
+    "Original video download in ChatGPT container blocked by DNS; existing full-source-match workflow contains both configured video URLs."
+  ]
+}
