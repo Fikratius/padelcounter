@@ -66,9 +66,9 @@ function update(p,raw,stereo,t){
  }
  return {...p,status:'coast'};
 }
-function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,beam=24,temporal=false,depthMixture=false,maxDepthAge=.55,maxBranchSigma=.65}={}){
+function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,beam=24,temporal=false,depthMixture=false,maxDepthAge=.55,maxBranchSigma=.65,depthAgeOnly=false}={}){
  let states=[],seed=null,last=-Infinity,id=0,history=[];
- if(depthMixture&&(!(maxDepthAge>=maxStereoAge&&maxDepthAge<=.8)||!(maxBranchSigma>=maxSigma&&maxBranchSigma<=1)||beam<6))throw Error('invalid depth mixture limits');
+ if((depthMixture||depthAgeOnly)&&(!(maxDepthAge>=maxStereoAge&&maxDepthAge<=.8)||!(maxBranchSigma>=maxSigma&&maxBranchSigma<=1)||beam<6))throw Error('invalid depth mixture limits');
  function empty(t,status){return {t,status,confirmed:false,identityCertified:false,hypotheses:[]};}
  function start(t,q){
   if(!q){
@@ -95,7 +95,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   const ambiguousEvent=ss.some(s=>s!==best&&s.logWeight>=best.logWeight-2&&(s.event?.kind??null)!==(best.event?.kind??null));
   // No point estimate when comparable physical paths diverge.
   return {t,status:competing?'ambiguous':best.status,trackId:best.id,...(!competing?{xyz:best.x.slice(0,3),velocity:best.x.slice(3)}:{}),...u,...(mix?{covariance:mix.covariance,maxSigma:mix.maxSigma,depthSigma:mix.depthSigma,depthMixture:mix,depthAmbiguous:competing}:{}),
-   mode:best.mode,modeWeights,eventHypothesis:ambiguousEvent||!(best.eventSupport>=2)||modeWeights[best.mode]<.6?null:best.event,ambiguousEvent,hypotheses:hs,
+   mode:best.mode,modeWeights,eventHypothesis:(depthMixture&&competing)||ambiguousEvent||!(best.eventSupport>=2)||modeWeights[best.mode]<.6?null:best.event,ambiguousEvent,hypotheses:hs,
    stereoAge:best.temporalAnchor?null:t-best.stereoT,anchorAge:t-best.stereoT,measurementAge:t-best.measurementT,
    observed:!competing&&best.status==='stereo',stereoObserved:!competing&&best.status==='stereo',rayObserved:!competing&&['mono','weak_stereo','temporal'].includes(best.status),temporalAnchor:!!best.temporalAnchor,
    predicted:best.status==='coast',modelAssisted:true,confirmed:false,identityCertified:false};
@@ -105,7 +105,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   const raw=f.rayEvidence??[];if(!Array.isArray(raw)||raw.length>8||raw.some(r=>!valid(r)))throw Error('invalid rays');
   const q=uniqueStereo(raw);
   history.push({t,rayEvidence:raw});history=history.filter(f=>t-f.t<=.28+1e-8);
-  states=states.filter(s=>dt<=maxGap+1e-8&&t-s.stereoT<=(depthMixture?maxDepthAge:maxStereoAge)+1e-8&&t-s.measurementT<=maxGap+1e-8);
+  states=states.filter(s=>dt<=maxGap+1e-8&&t-s.stereoT<=((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)+1e-8&&t-s.measurementT<=maxGap+1e-8);
   if(!states.length)return start(t,q);
   let next=[];
   for(const s of states)for(const p0 of branches(s,dt,t,accelNoise,f.racketContext))for(const p of (depthMixture&&!q&&raw.length===1&&(!s.depthSplitT||t-s.depthSplitT>=.15)&&s.status!=='coast'?splitDepth(p0,raw[0],t,{maxSigma:maxBranchSigma}):[p0])){
@@ -120,7 +120,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
    // Rejected single-ray measurement remains a coast, never a new observation.
    if(!v&&!q)v={...p,status:'coast',logWeight:p.logWeight-4};
    if(depthMixture&&v?.status==='mono'&&raw.length===1){const r=ray(raw[0]),d=r.direction.reduce((a,x,i)=>a+x*(p.x[i]-r.origin[i]),0);if(d>.045)v={...v,logWeight:v.logWeight+2*Math.log(d)};}
-   if(v&&inCourt(v.x)&&norm(v.x.slice(3))<=45&&(v.status==='stereo'||uncertainty(v).maxSigma<=(depthMixture?maxBranchSigma:maxSigma)))next.push(v);
+   if(v&&inCourt(v.x)&&norm(v.x.slice(3))<=45&&(v.status==='stereo'||uncertainty(v).maxSigma<=((depthMixture||depthAgeOnly)?maxBranchSigma:maxSigma)))next.push(v);
   }
   if(!next.length){states=[];seed=null;return start(t,q);}
   next.sort((a,b)=>b.logWeight-a.logWeight);
@@ -148,7 +148,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   if(!Number.isFinite(t0)||!Number.isFinite(t1)||!(last<t0&&t0<t1&&t1-last<=.15+1e-8))return [];
   const out=[];
   for(const s of states){
-   if(last-s.measurementT>.08||last-s.stereoT>(depthMixture?maxDepthAge:maxStereoAge)||s.logWeight<Math.log(.08))continue;
+   if(last-s.measurementT>.08||last-s.stereoT>((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)||s.logWeight<Math.log(.08))continue;
    for(const a of branches(s,t0-last,t0,accelNoise,null))for(const b of branches(a,t1-t0,t1,accelNoise,null)){
     // The pixel detector fits one linear image segment, not a kink inside
     // the window. Keep pre-window bounce alternatives separate instead.
@@ -165,7 +165,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   if(!Array.isArray(times)||times.length<3||times.length>15||times.some((t,i)=>!Number.isFinite(t)||t<=last||(i&&t<=times[i-1]))||times.at(-1)-last>.15+1e-8)return [];
   const end=times.at(-1),out=[];
   for(const s of states){
-   if(last-s.measurementT>.08||last-s.stereoT>(depthMixture?maxDepthAge:maxStereoAge)||s.logWeight<Math.log(.08))continue;
+   if(last-s.measurementT>.08||last-s.stereoT>((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)||s.logWeight<Math.log(.08))continue;
    for(const b of branches(s,end-last,end,accelNoise,null)){
     const e=b.event;if(!e||e.t<=last+1e-8||e.t>end||!['floor','glass','net'].includes(e.kind))continue;
     const points=times.map(t=>{
