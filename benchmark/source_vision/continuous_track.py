@@ -124,6 +124,7 @@ def surface_contacts(tracklets):
     out=[]
     for tr in tracklets:
         rows=tr['observations']
+        if any(q.get('trackId')!=tr['id'] for q in rows):continue
         for k in range(4,len(rows)-3):
             pre=rows[max(0,k-6):k];post=rows[k:k+6]
             a,b=pre[-1]['t'],post[0]['t']
