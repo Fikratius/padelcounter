@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {aggregate}=require('../engine/vision/event-support');
+const {collect}=require('../engine/vision/event-history');
+const e={kind:'net',t:1,xyz:[5,10,.5],confirmed:false};
+const a=Array.from({length:24},(_,i)=>({event:i<12?e:null,impactHistory:i<12?[e,e]:[]}));
+const g=aggregate(a);assert.equal(g.length,1);assert.equal(g[0].weight,.5);
+assert.equal(collect({trajectory:[{t:1.02,readyAt:1.6,hypotheses:g}]}).length,1);
+assert(collect({trajectory:[{t:1.02,readyAt:1.6,hypotheses:g}]}).every(e=>e.confirmed===false));
+assert.equal(aggregate([{event:e},{event:{...e,kind:'floor'}}]).length,2);
+assert.equal(aggregate([{event:e},{event:{...e,t:1.08}}]).length,2);
+console.log('Event support: correlated state aggregation, no duplicate votes, distinct events retained');
+const ex={kind:'exit',route:'end',t:2,xyz:[5,20,4.4],confirmed:false};
+const q=collect({trajectory:[{t:2.02,readyAt:2.6,hypotheses:[{event:ex,weight:1}]}]});
+assert.equal(q[0].kind,'exit');assert.equal(q[0].route,'end');assert.equal(q[0].confirmed,false);

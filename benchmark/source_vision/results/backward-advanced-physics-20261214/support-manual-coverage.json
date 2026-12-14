@@ -1,0 +1,228 @@
+{
+  "base": {
+    "present": 1,
+    "rows": [
+      {
+        "id": "2",
+        "range": [
+          "00:00:34",
+          "00:00:39"
+        ],
+        "kind": "net_ball",
+        "present": true
+      },
+      {
+        "id": "10",
+        "range": [
+          "00:02:34",
+          "00:02:40"
+        ],
+        "kind": "wall",
+        "present": false
+      },
+      {
+        "id": "12",
+        "range": [
+          "00:03:13",
+          "00:03:19"
+        ],
+        "kind": "net_ball",
+        "present": false
+      },
+      {
+        "id": "20",
+        "range": [
+          "00:05:53",
+          "00:06:00"
+        ],
+        "kind": "net_ball",
+        "present": false
+      },
+      {
+        "id": "36",
+        "range": [
+          "00:11:14",
+          "00:11:21"
+        ],
+        "kind": "wall",
+        "present": false
+      },
+      {
+        "id": "52",
+        "range": [
+          "00:16:57",
+          "00:17:04"
+        ],
+        "kind": "net_ball",
+        "present": false
+      },
+      {
+        "id": "fence-10m",
+        "range": [
+          "00:10:15",
+          "00:10:20"
+        ],
+        "kind": "fence",
+        "present": false
+      },
+      {
+        "id": "fence-14m",
+        "range": [
+          "00:14:11",
+          "00:14:16"
+        ],
+        "kind": "fence",
+        "present": false
+      },
+      {
+        "id": "fence-28m",
+        "range": [
+          "00:28:51",
+          "00:28:56"
+        ],
+        "kind": "fence",
+        "present": false
+      },
+      {
+        "id": "wall-43m",
+        "range": [
+          "00:43:42",
+          "00:43:47"
+        ],
+        "kind": "wall",
+        "present": false
+      },
+      {
+        "id": "fence-54m",
+        "range": [
+          "00:54:09",
+          "00:54:14"
+        ],
+        "kind": "fence",
+        "present": false
+      },
+      {
+        "id": "fence-61m",
+        "range": [
+          "01:01:09",
+          "01:01:14"
+        ],
+        "kind": "fence",
+        "present": false
+      }
+    ]
+  },
+  "aggregate": {
+    "present": 3,
+    "rows": [
+      {
+        "id": "2",
+        "range": [
+          "00:00:34",
+          "00:00:39"
+        ],
+        "kind": "net_ball",
+        "present": true
+      },
+      {
+        "id": "10",
+        "range": [
+          "00:02:34",
+          "00:02:40"
+        ],
+        "kind": "wall",
+        "present": false
+      },
+      {
+        "id": "12",
+        "range": [
+          "00:03:13",
+          "00:03:19"
+        ],
+        "kind": "net_ball",
+        "present": false
+      },
+      {
+        "id": "20",
+        "range": [
+          "00:05:53",
+          "00:06:00"
+        ],
+        "kind": "net_ball",
+        "present": false
+      },
+      {
+        "id": "36",
+        "range": [
+          "00:11:14",
+          "00:11:21"
+        ],
+        "kind": "wall",
+        "present": false
+      },
+      {
+        "id": "52",
+        "range": [
+          "00:16:57",
+          "00:17:04"
+        ],
+        "kind": "net_ball",
+        "present": true
+      },
+      {
+        "id": "fence-10m",
+        "range": [
+          "00:10:15",
+          "00:10:20"
+        ],
+        "kind": "fence",
+        "present": false
+      },
+      {
+        "id": "fence-14m",
+        "range": [
+          "00:14:11",
+          "00:14:16"
+        ],
+        "kind": "fence",
+        "present": true
+      },
+      {
+        "id": "fence-28m",
+        "range": [
+          "00:28:51",
+          "00:28:56"
+        ],
+        "kind": "fence",
+        "present": false
+      },
+      {
+        "id": "wall-43m",
+        "range": [
+          "00:43:42",
+          "00:43:47"
+        ],
+        "kind": "wall",
+        "present": false
+      },
+      {
+        "id": "fence-54m",
+        "range": [
+          "00:54:09",
+          "00:54:14"
+        ],
+        "kind": "fence",
+        "present": false
+      },
+      {
+        "id": "fence-61m",
+        "range": [
+          "01:01:09",
+          "01:01:14"
+        ],
+        "kind": "fence",
+        "present": false
+      }
+    ]
+  }
+}

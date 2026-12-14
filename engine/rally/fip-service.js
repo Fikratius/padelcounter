@@ -1,6 +1,7 @@
 'use strict';
 // FIP 2026 rules 6–9, normalized verified service facts.
 // Undefined facts remain unknown; booleans are supplied by observation adapters.
+const {lineFromContact}=require('./physical-path');
 function judgeService(f={}){
  const review=reason=>({status:'review',reason});
  const result=(status,rule,reason)=>({status,rule,reason});
@@ -19,6 +20,16 @@ function judgeService(f={}){
  if(f.serverTeamBodyHit!==false)return review('server_team_contact_unknown');
  if(f.receiverHitBeforeBounce===true&&!f.netTouched)return result('server_point','8.5','receiver_contact_before_bounce');
  if(f.receiverHitBeforeBounce!==false)return review('receiver_contact_unknown');
+ // Optional geometry adapter. Survey and measured contact certificates
+ // must come from the verified input producer, never from an MHT forecast.
+ if(f.firstBounceGeometry!==undefined){
+  const g=f.firstBounceGeometry;
+  if(!g||g.surveyCertified!==true||g.contactCertified!==true)return review('uncertified_line_geometry');
+  const q=lineFromContact(g);
+  if(q.firstBounce===null)return review('unresolved_service_line');
+  if(f.firstBounce!==undefined&&f.firstBounce!==null&&f.firstBounce!==q.firstBounce)return review('conflicting_service_line_facts');
+  f={...f,firstBounce:q.firstBounce};
+ }
  if(f.firstBounce==='own'||f.firstBounce==='wrong_box')return result('fault','7.1c','wrong_service_bounce');
  if(f.firstBounce!=='correct_box')return review('first_bounce_unknown');
  if(f.fenceBeforeSecondBounce===true)return result('fault','7.1e','service_fence');

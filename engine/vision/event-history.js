@@ -2,7 +2,7 @@
 // Research only: conditional event histories, never referee witnesses.
 module.exports=(function sequenceModule(){
  const {triangulate}=require('../vision/tracker'),{contactCandidates}=require('../vision/contact-candidates');
- const K={ground_candidate:'ground',net_candidate:'net_ball',wall_or_fence_candidate:'boundary',possible_racket_candidate:'racket',floor:'ground',glass:'wall',net:'net_ball',racket:'racket',cross_net:'cross_net',ground:'ground',corner:'corner',wall:'wall',fence:'fence',boundary:'boundary',net_ball:'net_ball'};
+ const K={ground_candidate:'ground',net_candidate:'net_ball',wall_or_fence_candidate:'boundary',possible_racket_candidate:'racket',floor:'ground',glass:'wall',net:'net_ball',racket:'racket',cross_net:'cross_net',ground:'ground',corner:'corner',wall:'wall',fence:'fence',exit:'exit',boundary:'boundary',net_ball:'net_ball'};
  const side=s=>s===1||s===-1,eps=1e-8,dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
  const levels={primary_geometry:1.6,track_contact:.9,imm:.65,glass_fit:1.4,fixed_lag:1.5,retro_pixels:2.1,independent_racket:1.8};
  function event(raw,source){
@@ -15,8 +15,9 @@ module.exports=(function sequenceModule(){
   if(kind==='net_ball'&&(Math.abs(y-10)>.45||z>1.05))return null;
   if(kind==='cross_net'&&(!side(s)||Math.abs(y-10)>.15||z<.88))return null;
   if(kind==='racket'&&(!side(s)||z>3.5))return null;
+  if(kind==='exit'&&(!['end','side','door'].includes(raw.route)||Math.min(Math.abs(x),Math.abs(x-10),Math.abs(y),Math.abs(y-20))>.10))return null;
   if(!['net_ball','cross_net'].includes(kind)&&s!==Math.sign(y-10))return null;
-  return {kind,t,readyAt,xyz:xyz.slice(),side:s,source,strength:levels[source],confirmed:false,scoreEligible:false};
+  return {kind,t,readyAt,xyz:xyz.slice(),side:s,...(kind==='exit'?{route:raw.route}:{}),source,strength:levels[source],confirmed:false,scoreEligible:false};
  }
  function collect({rows=[],trajectory=[],contacts=[],fixedLag=null,retrospective=null,racketContext=[],racketSigmaMultiplier=0,racketDiagnostics=null}={}){
   const out=[],points=[];
@@ -82,6 +83,12 @@ module.exports=(function sequenceModule(){
   if(e.kind==='wall'||e.kind==='fence'){
    if(!h.bounces&&e.kind==='fence')return terminal(-h.hitter,'fence_before_legal_bounce');
    if(!h.bounces&&e.side===-h.hitter)return terminal(e.side,'direct_opponent_wall');
+   return q;
+  }
+  if(e.kind==='exit'){
+   if(!h.bounces)return terminal(-h.hitter,'exit_before_bounce');
+   if(e.route==='end')return terminal(h.hitter,'end_wall_exit');
+   q.assumptions.push('outside_authorization_unverified');
    return q;
   }
   if(e.kind==='racket'){

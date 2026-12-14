@@ -21,7 +21,7 @@ function createMatchHistory(){
   for(const r of rows){
    const f=byTime.get(r.t),selected=r.selected?.observationIds??[];
    if(!f||r.t<=last||f.window!==null||asOf<f.readyAt||typeof r.status!=='string'||!Array.isArray(selected)||selected.some(x=>!f.observationIds.includes(x))||new Set(selected).size!==selected.length||r.confirmed===true||r.scoreEligible===true)throw Error('invalid tracking history row');
-   last=r.t;ids.add(r.t);staged.push([f,r.status,selected.slice(),r.selected?.trackId??null,(r.alternatives??[]).map(a=>({trackId:a.trackId,xyz:a.xyz?.slice(),sigma:a.sigma,mode:a.mode,event:a.event??null,observationIds:a.observationIds?.slice()??[],confirmed:false,identityCertified:false,scoreEligible:false})),r.readyAt??asOf]);
+   last=r.t;ids.add(r.t);staged.push([f,r.status,selected.slice(),r.selected?.trackId??null,(r.alternatives??[]).map(a=>({trackId:a.trackId,xyz:a.xyz?.slice(),sigma:a.sigma,mode:a.mode,event:a.event??null,...(a.impactHistory?.length?{impactHistory:JSON.parse(JSON.stringify(a.impactHistory))}:{}),...(a.spinMode?{spinMode:a.spinMode}:{}),...(a.outside?{outside:true}:{}),observationIds:a.observationIds?.slice()??[],confirmed:false,identityCertified:false,scoreEligible:false})),r.readyAt??asOf]);
   }
   const pending=[];
   for(const r of late){

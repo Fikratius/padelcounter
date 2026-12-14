@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "frames": 219402,
+    "observedSelectedStereo": 6969,
+    "netCandidates": 383,
+    "conditionalTerminal": 0
+  },
+  "proposals": [],
+  "confirmedPoints": 0,
+  "officialScore": null,
+  "limitations": [
+    "Only virtual selected stereo rays; local MHT track IDs are conditional.",
+    "Net hypotheses do not establish terminal ground contact or service attempt.",
+    "Reference outcomes not used in candidate generation.",
+    "Not a rally segmentation or point count."
+  ]
+}

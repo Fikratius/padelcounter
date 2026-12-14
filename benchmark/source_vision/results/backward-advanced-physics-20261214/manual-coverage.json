@@ -1,0 +1,240 @@
+{
+  "rows": [
+    {
+      "id": "2",
+      "range": [
+        "00:00:34",
+        "00:00:39"
+      ],
+      "reportedKind": "net_ball",
+      "baseline": {
+        "counts": {
+          "net_ball": 2,
+          "ground": 4
+        },
+        "kindPresent": true
+      },
+      "experiment": {
+        "counts": {
+          "net_ball": 1,
+          "ground": 3
+        },
+        "kindPresent": true
+      }
+    },
+    {
+      "id": "10",
+      "range": [
+        "00:02:34",
+        "00:02:40"
+      ],
+      "reportedKind": "wall",
+      "baseline": {
+        "counts": {
+          "ground": 3
+        },
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {
+          "ground": 6,
+          "net_ball": 1
+        },
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "12",
+      "range": [
+        "00:03:13",
+        "00:03:19"
+      ],
+      "reportedKind": "net_ball",
+      "baseline": {
+        "counts": {
+          "wall": 1,
+          "ground": 6
+        },
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {},
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "20",
+      "range": [
+        "00:05:53",
+        "00:06:00"
+      ],
+      "reportedKind": "net_ball",
+      "baseline": {
+        "counts": {},
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {},
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "36",
+      "range": [
+        "00:11:14",
+        "00:11:21"
+      ],
+      "reportedKind": "wall",
+      "baseline": {
+        "counts": {
+          "ground": 4
+        },
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {
+          "ground": 11
+        },
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "52",
+      "range": [
+        "00:16:57",
+        "00:17:04"
+      ],
+      "reportedKind": "net_ball",
+      "baseline": {
+        "counts": {
+          "ground": 3,
+          "wall": 10
+        },
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {
+          "ground": 3
+        },
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "fence-10m",
+      "range": [
+        "00:10:15",
+        "00:10:20"
+      ],
+      "reportedKind": "fence",
+      "baseline": {
+        "counts": {},
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {},
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "fence-14m",
+      "range": [
+        "00:14:11",
+        "00:14:16"
+      ],
+      "reportedKind": "fence",
+      "baseline": {
+        "counts": {
+          "racket": 1,
+          "ground": 7
+        },
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {
+          "racket": 1
+        },
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "fence-28m",
+      "range": [
+        "00:28:51",
+        "00:28:56"
+      ],
+      "reportedKind": "fence",
+      "baseline": {
+        "counts": {
+          "wall": 5,
+          "fence": 2
+        },
+        "kindPresent": true
+      },
+      "experiment": {
+        "counts": {},
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "wall-43m",
+      "range": [
+        "00:43:42",
+        "00:43:47"
+      ],
+      "reportedKind": "wall",
+      "baseline": {
+        "counts": {},
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {},
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "fence-54m",
+      "range": [
+        "00:54:09",
+        "00:54:14"
+      ],
+      "reportedKind": "fence",
+      "baseline": {
+        "counts": {
+          "racket": 1
+        },
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {},
+        "kindPresent": false
+      }
+    },
+    {
+      "id": "fence-61m",
+      "range": [
+        "01:01:09",
+        "01:01:14"
+      ],
+      "reportedKind": "fence",
+      "baseline": {
+        "counts": {},
+        "kindPresent": false
+      },
+      "experiment": {
+        "counts": {},
+        "kindPresent": false
+      }
+    }
+  ],
+  "totals": {
+    "baseline": 2,
+    "experiment": 1
+  },
+  "scoreEligible": false,
+  "limitations": [
+    "Wide intervals can contain unrelated contacts; no frame-level matching.",
+    "Human review used for evaluation only.",
+    "Presence is not correctness, absence is not evidence that no contact occurred.",
+    "No winner or score inferred."
+  ]
+}

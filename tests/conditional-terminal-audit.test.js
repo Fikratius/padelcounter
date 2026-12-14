@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {proposal}=require('../benchmark/source_vision/conditional_terminal_audit');
+const r=(t,y,z)=>({t,xyz:[5,y,z],sigma:.06,observationIds:[t+'/a',t+'/b']});
+const pre=[r(.85,9.1,.8),r(.9,9.45,.75),r(.95,9.8,.7)];
+const post=[r(1.05,9.8,.6),r(1.15,9.7,.35),r(1.25,9.6,.15)];
+const e={kind:'net',t:1,xyz:[5,10,.65]};
+const q=proposal(e,pre,post);
+assert(q);assert.equal(q.conditionalWinnerSide,1);assert.equal(q.scoreEligible,false);assert.equal(q.confirmed,false);
+assert(!proposal(e,pre,post.slice(0,2)));
+assert(!proposal(e,pre,post.map(r=>({...r,xyz:[5,10.1,r.xyz[2]]}))));
+assert(!proposal(e,pre,post.map(r=>({...r,observationIds:['mono']}))));
+console.log('Conditional terminal: positive geometry, incomplete and crossed/mono negatives passed; no score witness');

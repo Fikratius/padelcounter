@@ -1,6 +1,7 @@
 'use strict';
 // Bounded neural-physical multiple-hypothesis tracker. Research only.
 module.exports=(function moduleBody(){
+ const physics=require('./padel-physics');
  const {branches}=require('./imm-flight'),{valid,ray,uniqueStereo,tangentUpdate,uncertainty,inCourt}=require('./ray-flight'),{cameras,project}=require('./observability'),{associate}=require('./temporal-reid');
  const cm=new Map(cameras.map(c=>[c.id,c])),norm=x=>Math.hypot(...x),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),eps=1e-8,finite=Number.isFinite,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const normalized=x=>Array.isArray(x)&&x.length===32&&x.every(finite)&&norm(x)>eps?x.map(v=>v/norm(x)):null;
@@ -16,24 +17,25 @@ module.exports=(function moduleBody(){
   return {score:a.score,modelId:a.modelId,vector:normalized(a.vector)};
  }
  function visible(p,r){const q=project(cm.get(r.camera),p);return q.inFrame&&!q.tape&&Math.sign(p[1]-10)===r.side;}
- function hypotheses(raw){
+ function hypotheses(raw,allowOutside=false){
   const out=raw.map(r=>({rs:[r],q:null}));
   for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++){
    const a=raw[i],b=raw[j];if(a.side!==b.side||a.camera===b.camera||((a.sourceHypothesisId!==undefined||b.sourceHypothesisId!==undefined)&&a.sourceHypothesisId!==b.sourceHypothesisId))continue;
-   const q=uniqueStereo([a,b]);if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
+   const q=uniqueStereo([a,b],{allowOutside});if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0,rapidSurfaceTransitions=false,courtTopology=false}={},carry=null){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0,rapidSurfaceTransitions=false,courtTopology=false,advancedPhysics=false,courtGeometry={}}={},carry=null){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
   if(!finite(sourcePriorWeight)||sourcePriorWeight<0||sourcePriorWeight>1)throw Error("invalid source prior weight");
   if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
   if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
   let states=carry?.states??[],seeds=carry?.seeds??[],last=carry?.last??null,serial=carry?.serial??0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0,retainedStereoSeedStarts:0,sourcePriorUses:0};
+  const within=p=>advancedPhysics?physics.envelope(p):inCourt(p);
   const neutral=(t,status)=>({t,readyAt:asOf,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
   function rank(ss){
    ss.sort((a,b)=>b.rank-a.rank);const keep=[],seen=new Set(),families=new Set();
-   const add=s=>{const key=s.id+'/'+s.mode+'/'+s.path.slice(-4).map(q=>q.ids.join(',')).join('/')+'/'+s.x.map(x=>Math.round(x*20)).join(',');if(seen.has(key)||keep.length>=beam)return;seen.add(key);keep.push(s);};
-   for(const s of ss){const k=s.mode+'/'+s.path.at(-1)?.ids.join(',')+'/'+Math.round(s.x[1]*2);if(!families.has(k)){families.add(k);add(s);}if(keep.length>=Math.floor(beam/2))break;}
+   const add=s=>{const key=s.id+'/'+s.mode+'/'+(s.spinMode??'')+'/'+s.path.slice(-4).map(q=>q.ids.join(',')).join('/')+'/'+s.x.map(x=>Math.round(x*20)).join(',');if(seen.has(key)||keep.length>=beam)return;seen.add(key);keep.push(s);};
+   for(const s of ss){const k=s.mode+'/'+(s.spinMode??'')+'/'+s.path.at(-1)?.ids.join(',')+'/'+Math.round(s.x[1]*2);if(!families.has(k)){families.add(k);add(s);}if(keep.length>=Math.floor(beam/2))break;}
    for(const s of ss)add(s);diag.pruned+=Math.max(0,ss.length-keep.length);return keep.sort((a,b)=>b.rank-a.rank);
   }
   function evidence(rs,t,previous,prior){
@@ -62,7 +64,7 @@ module.exports=(function moduleBody(){
    const available=raw.filter(r=>admissible(r,t,asOf));
    if(new Set(available.map(r=>r.observationId)).size!==available.length)throw Error('duplicate measured id');
    if(cameras.some(c=>available.filter(r=>r.camera===c.id).length>maxPerCamera)){diag.overflows++;states=[];seeds=[];last=t;rows.push(neutral(t,'candidate_budget_exceeded'));continue;}
-   diag.available+=available.length;const hs=hypotheses(available),pairs=hs.filter(h=>h.q);diag.stereoPairs+=pairs.length;
+   diag.available+=available.length;const hs=hypotheses(available,advancedPhysics),pairs=hs.filter(h=>h.q);diag.stereoPairs+=pairs.length;
    if(last!==null&&t-last>maxGap){states=[];seeds=[];}
    const next=[];
    // Seed multiple spatial candidates from two measured stereo fixes.
@@ -72,7 +74,9 @@ module.exports=(function moduleBody(){
     const sp=Math.max(.015,h.q.sigma),sv=Math.max(.75,Math.hypot(sp,a.q.sigma)/d);if(sv>20)continue;
     const e=evidence(h.rs,t,a.bank,f.sourceNeuralPrior);
     if(retainStereoSeeds&&last!==null&&a.t<last-eps)diag.retainedStereoSeedStarts++;
-    next.push({id:a.id,x:h.q.xyz.concat(v),P:Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?(i<3?sp**2:sv**2):0)),rank:a.rank+e.value+2,logWeight:0,mode:'flight',event:null,bank:e.bank,path:[a.path,entry(t,h.rs)],lastMeasured:t,lastStereo:t});
+    const seeded={id:a.id,x:h.q.xyz.concat(v),P:Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?(i<3?sp**2:sv**2):0)),rank:a.rank+e.value+2,logWeight:0,mode:'flight',event:null,bank:e.bank,path:[a.path,entry(t,h.rs)],lastMeasured:t,lastStereo:t};
+    if(advancedPhysics){for(const sp of physics.spinSeeds(v))next.push({...seeded,outside:!inCourt(seeded.x),spin:sp.spin,spinMode:sp.spinMode,rank:seeded.rank-sp.penalty});}
+    else next.push(seeded);
    }
    if(last!==null)for(const s of states){
     if(t-s.lastMeasured>maxGap+eps)continue;
@@ -80,7 +84,7 @@ module.exports=(function moduleBody(){
     for(let i=1;i<=n;i++){
      const now=last+i*(t-last)/n,dt=(t-last)/n;
      const rk=context.find(q=>q.observed===true&&finite(q.readyAt)&&q.readyAt>=q.t&&q.readyAt<=now&&Math.abs(q.t-now)<=.025&&Array.isArray(q.xyz)&&q.xyz.length===3&&q.xyz.every(finite));
-     ps=ps.flatMap(p=>branches(p,dt,now,2,rk,{rapidSurfaceTransitions,courtTopology}).filter(q=>inCourt(q.x)&&q.x[2]>=-.015&&norm(q.x.slice(3))<=45&&uncertainty(q).maxSigma<=1.2).map(q=>({...q,rank:p.rank-(q.event?.t!==p.event?.t?1.5:0)}))).sort((a,b)=>b.rank-a.rank).slice(0,8);
+     ps=ps.flatMap(p=>(advancedPhysics?physics.branches(p,dt,now,2,{...courtGeometry,racketContext:rk}):branches(p,dt,now,2,rk,{rapidSurfaceTransitions,courtTopology})).filter(q=>within(q.x)&&q.x[2]>=-.015&&norm(q.x.slice(3))<=45&&uncertainty(q).maxSigma<=1.2).map(q=>({...q,rank:p.rank-(q.event?.t!==p.event?.t?1.5:0)}))).sort((a,b)=>b.rank-a.rank).slice(0,8);
     }
     for(const p of ps){
      // Missing observation is a competing branch, not a synthetic ray.
@@ -89,7 +93,7 @@ module.exports=(function moduleBody(){
       if(h.rs.some(r=>!visible(p.x,r)))continue;
       let v=p,nis=0;
       for(const r of h.rs){v=tangentUpdate(v,ray(r),9.21);if(!v)break;nis+=v.nis;}
-      if(!v||!inCourt(v.x)||norm(v.x.slice(3))>45||h.q&&norm(sub(v.x.slice(0,3),h.q.xyz))>Math.max(.10,3*h.q.sigma))continue;
+      if(!v||!within(v.x)||norm(v.x.slice(3))>45||h.q&&norm(sub(v.x.slice(0,3),h.q.xyz))>Math.max(.10,3*h.q.sigma))continue;
       const e=evidence(h.rs,t,p.bank,f.sourceNeuralPrior);
       const rank=p.rank+1.5*h.rs.length-.5*nis+e.value;
       next.push({...v,rank,bank:e.bank,path:[...p.path,entry(t,h.rs)],lastMeasured:t,lastStereo:h.q?t:p.lastStereo});diag.branches++;
@@ -107,7 +111,7 @@ module.exports=(function moduleBody(){
    if(carry)for(const s of states){s.path=s.path.filter((q,i)=>q.t>=t-lag-eps||i>=s.path.length-4).slice(-128);}
    if(!states.length){rows.push(neutral(t,seeds.length?'seeding':'unresolved'));continue;}
    const top=states[0],k=top.path.at(-1).ids.join(','),rival=states.find(s=>s.path.at(-1).ids.join(',')!==k);
-   const alternatives=states.map(s=>({trackId:s.id,rank:s.rank,mode:s.mode,event:s.event,xyz:s.x.slice(0,3),sigma:uncertainty(s).maxSigma,observationIds:s.path.at(-1).ids,observed:s.path.at(-1).observed,confirmed:false,identityCertified:false,scoreEligible:false}));
+   const alternatives=states.map(s=>({trackId:s.id,rank:s.rank,mode:s.mode,event:s.event,impactHistory:s.impactHistory??[],spinMode:s.spinMode??null,outside:!!s.outside,xyz:s.x.slice(0,3),sigma:uncertainty(s).maxSigma,observationIds:s.path.at(-1).ids,observed:s.path.at(-1).observed,confirmed:false,identityCertified:false,scoreEligible:false}));
    const status=rival&&top.rank-rival.rank<margin?'ambiguous':!k?'coast':'hypothesis';
    rows.push({...neutral(t,status),alternatives,selected:status==='hypothesis'?alternatives[0]:null});
   }

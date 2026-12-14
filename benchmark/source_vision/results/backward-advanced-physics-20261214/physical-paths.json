@@ -1,0 +1,1140 @@
+{
+  "frames": 219402,
+  "counts": {
+    "spin:flat": 269514,
+    "spin:top": 121378,
+    "spin:back": 118063,
+    "spin:side+": 68794,
+    "spin:side-": 62691,
+    "outsideHypothesisRows": 2
+  },
+  "kinds": {
+    "glass": 411,
+    "floor": 3472,
+    "net": 276,
+    "fence": 52,
+    "exit": 1
+  },
+  "orderCounts": {
+    "floor -> glass": 133,
+    "net -> floor": 152,
+    "net -> floor -> floor": 6,
+    "glass -> floor": 51,
+    "floor -> net": 59,
+    "net -> net": 23,
+    "net -> net -> net": 2,
+    "floor -> floor": 120,
+    "glass -> floor -> floor": 3,
+    "floor -> fence": 16,
+    "floor -> floor -> floor": 36,
+    "net -> net -> floor": 2,
+    "floor -> floor -> net": 7,
+    "floor -> fence -> net": 5,
+    "fence -> net -> net": 2,
+    "fence -> floor": 6,
+    "fence -> glass": 1,
+    "floor -> glass -> glass": 4,
+    "floor -> net -> net": 1,
+    "floor -> net -> floor": 2,
+    "floor -> floor -> floor -> floor": 6,
+    "floor -> floor -> floor -> floor -> floor": 3,
+    "net -> floor -> net": 2,
+    "net -> floor -> net -> floor": 1
+  },
+  "uniqueSequences": 643,
+  "examples": [
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 24.02817025048128,
+          "xyz": [
+            5.258980176971712,
+            16.239802064825998,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 24.357063938132857,
+          "xyz": [
+            5.194532056812791,
+            19.9675,
+            0.6103093192721163
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:22",
+        "00:00:27"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 24.02817025048128,
+          "xyz": [
+            5.258980176971712,
+            16.239802064825998,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 24.372665036798736,
+          "xyz": [
+            5.2024252304374805,
+            19.9675,
+            0.9992039901669043
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:22",
+        "00:00:27"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 24.02817025048128,
+          "xyz": [
+            5.258980176971712,
+            16.239802064825998,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 24.406948675148705,
+          "xyz": [
+            5.2382106797378265,
+            19.9675,
+            1.2110329128367148
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:22",
+        "00:00:27"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 24.02817025048128,
+          "xyz": [
+            5.258980176971712,
+            16.239802064825998,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 24.422235350125135,
+          "xyz": [
+            5.263086529053,
+            19.9675,
+            1.2301083049451091
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:22",
+        "00:00:27"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 24.02817025048128,
+          "xyz": [
+            5.258980176971712,
+            16.239802064825998,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 24.46973344195142,
+          "xyz": [
+            5.194387823665736,
+            19.9675,
+            0.9751543894679702
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:22",
+        "00:00:27"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 24.02817025048128,
+          "xyz": [
+            5.258980176971712,
+            16.239802064825998,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 24.47183016239734,
+          "xyz": [
+            5.173334040271175,
+            19.9675,
+            0.9742241073913804
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:22",
+        "00:00:27"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 26.897820800402066,
+          "xyz": [
+            6.593165368320738,
+            18.673649320276485,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 27.057340920963497,
+          "xyz": [
+            6.828341922408652,
+            19.9675,
+            0.3868765130725504
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:24",
+        "00:00:30"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 26.893729518029254,
+          "xyz": [
+            6.580139662936359,
+            18.630903015197074,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 27.04678276276811,
+          "xyz": [
+            6.888441879556813,
+            19.9675,
+            0.3927494566830998
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:24",
+        "00:00:30"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 26.973622311831594,
+          "xyz": [
+            6.968769612544775,
+            18.990326079885573,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 27.113022611389503,
+          "xyz": [
+            7.249541150428755,
+            19.9675,
+            0.2957315775185395
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:24",
+        "00:00:30"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 26.96676087562012,
+          "xyz": [
+            6.943314473886639,
+            18.92281563101154,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 27.10395853084776,
+          "xyz": [
+            7.292662416104882,
+            19.9675,
+            0.3064080268336951
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:00:24",
+        "00:00:30"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 80.52384739437564,
+          "xyz": [
+            4.503214789346551,
+            16.739796484769993,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 80.84857982813622,
+          "xyz": [
+            4.103934563283559,
+            19.9675,
+            0.7564330188128907
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:18",
+        "00:01:23"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 80.52384739437564,
+          "xyz": [
+            4.503214789346551,
+            16.739796484769993,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 80.85611708777061,
+          "xyz": [
+            4.11689871633573,
+            19.9675,
+            0.7507417073164026
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:18",
+        "00:01:23"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 80.52384739437564,
+          "xyz": [
+            4.503214789346551,
+            16.739796484769993,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 80.999562300394,
+          "xyz": [
+            4.125794438104781,
+            19.9675,
+            0.5619611809655986
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:18",
+        "00:01:23"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 80.52431702209262,
+          "xyz": [
+            4.513931694122496,
+            16.494923680762454,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 81.0124086002421,
+          "xyz": [
+            4.1272258524219,
+            19.9675,
+            0.5186157150122667
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:18",
+        "00:01:24"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 80.52431702209262,
+          "xyz": [
+            4.513931694122496,
+            16.494923680762454,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 81.03548354493665,
+          "xyz": [
+            3.7685881512068304,
+            19.9675,
+            1.8355991537592453
+          ],
+          "surfaceId": "1:19.9675",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:18",
+        "00:01:24"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 82.563461797567,
+          "xyz": [
+            4.868583844949839,
+            0.09905813631085665,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 82.56892477692276,
+          "xyz": [
+            4.872845619961415,
+            0.0325,
+            0.050126588481742215
+          ],
+          "surfaceId": "1:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": 1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:20",
+        "00:01:25"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "glass",
+          "t": 82.57254123112229,
+          "xyz": [
+            4.859680076751722,
+            0.0325,
+            0.12990009302353878
+          ],
+          "surfaceId": "1:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "floor",
+          "t": 82.59768984454237,
+          "xyz": [
+            4.875994213345053,
+            0.25222446048869773,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": 1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [
+            "contrapared_candidate"
+          ],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "direct_opponent_wall",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:20",
+        "00:01:25"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "glass",
+          "t": 82.5546764240039,
+          "xyz": [
+            5.148119047659518,
+            0.0325,
+            0.5432975603708288
+          ],
+          "surfaceId": "1:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "floor",
+          "t": 82.73166901037057,
+          "xyz": [
+            5.358757538752773,
+            1.9043888918454404,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": 1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [
+            "contrapared_candidate"
+          ],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "direct_opponent_wall",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:20",
+        "00:01:25"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "glass",
+          "t": 82.55385369205624,
+          "xyz": [
+            5.148119047659522,
+            0.0325,
+            0.7742232907678225
+          ],
+          "surfaceId": "1:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "floor",
+          "t": 82.75326697009369,
+          "xyz": [
+            5.387496142206156,
+            2.1485901621100876,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": 1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [
+            "contrapared_candidate"
+          ],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": -1,
+          "decision": "terminal",
+          "reason": "direct_opponent_wall",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:01:20",
+        "00:01:25"
+      ]
+    },
+    {
+      "events": [
+        {
+          "kind": "floor",
+          "t": 134.3789210669304,
+          "xyz": [
+            4.988001763833711,
+            0.1244782577501574,
+            0.0325
+          ],
+          "surfaceId": "2:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "glass",
+          "t": 134.39769243901387,
+          "xyz": [
+            4.970185572981461,
+            0.0325,
+            0.10021208596112059
+          ],
+          "surfaceId": "1:0.0325",
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "conditionalByHitter": [
+        {
+          "lastHitter": -1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": 1,
+          "decision": "terminal",
+          "reason": "own_ground",
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "lastHitter": 1,
+          "status": "conditional",
+          "hypotheticalWinnerSide": null,
+          "decision": "live",
+          "reason": null,
+          "shotCandidates": [],
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ],
+      "range": [
+        "00:02:12",
+        "00:02:17"
+      ]
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Counts are quantized advisory path hypotheses, not unique true physical events.",
+    "Alternative paths are correlated and may contradict each other.",
+    "Conditional rule outcome is not a point.",
+    "No true observed line survey or complete match context."
+  ]
+}
