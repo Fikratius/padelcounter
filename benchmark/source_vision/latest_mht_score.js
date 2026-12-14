@@ -8,6 +8,8 @@ const {run}=require('../../engine/vision/neural-physical-mht');
 const {createNetBridgeAudit}=require('../../engine/vision/net-blind-zone-bridge');
 const {reconstruct,collect}=require('../../engine/vision/event-history');
 const {createEventTimeline}=require('../../engine/integration/match-intelligence');
+const {createMatchHistory}=require('../../engine/integration/match-history');
+const {Readable}=require('node:stream'),{pipeline}=require('node:stream/promises');
 const {createSourceAudit}=require('../../engine/integration/contact-verification');
 const {judgeRally}=require('../../engine/rally/fip-rally');
 const {validateReference}=require('./reference_gate');
@@ -26,12 +28,13 @@ function geometry(api,cs){
 async function replay(archive,players,out){
  const manifest=read(path.join(archive,'source-manifest.json')),api=optics(),cs=api.makeSwoosh14(.12,25),ids=geometry(api,cs);
  const people=[];for await(const f of records(path.join(players,'panasonic-players.jsonl.gz')))people.push({...f,valid:f.players.length===4&&f.players.filter(p=>p.side===-1).length===2});
- const timeline=createEventTimeline(),sourceAudit=createSourceAudit(),netBridge=createNetBridgeAudit();
+ const timeline=createEventTimeline(),sourceAudit=createSourceAudit(),netBridge=createNetBridgeAudit(),history=createMatchHistory();
  const ledger=[],events=[],selectedTimes=[],rayTimes=[];const directEvents=[],directSeen=new Set();let directRecent=[];let index=0,frames=0,source=0,rayFrames=0,stereo=0,selected=0,revisions=0,windows=0,ambiguous=0,longest=0,seg=[],runLength=0,previous=-Infinity;
  function flush(){
   if(!seg.length)return;
   // Do not infer identity across independent compute windows.
   const asOf=Math.max(...seg.map(f=>f.readyAt)),r=run(seg,{asOf,neuralWeight:0,embeddingWeight:0,beam:24,retainStereoSeeds:true,offlineRevisions:true});
+  history.trackWindow({id:windows,rows:r.rows,asOf,revisions:r.revisions});
   const byTime=new Map(seg.map(f=>[f.t,f]));
   const rows=[],trajectory=[];
   for(const f of r.rows){
@@ -65,6 +68,7 @@ async function replay(archive,players,out){
   if(raw.length)rayTimes.push(t);
   const readyAt=Math.max(t+.25+(manifest.sourceDelay??0),z?.p?.readyAt??t);
   const f={t,readyAt,candidates:raw.map(r=>({...r,camera:ids.get(r.camera),observationId:row.frame+'/'+ids.get(r.camera),readyAt}))};
+  history.observe({...f,frame:row.frame,sourcePresent:!!xyz});
   netBridge.push(f); // independent advisory lane; never sent to scoring
   // Contact candidates from virtual measured pairs, independent of MHT
   // selection and compute-window boundaries. Still simulated, unconfirmed.
@@ -92,9 +96,11 @@ async function replay(archive,players,out){
  // impulses out of the match timeline unless independently observed later.
  const directRacketUnresolved=directEvents.filter(e=>e.contactKind==='racket').length;
  for(const e of directEvents)if(e.contactKind!=='racket')timeline.append(e);
- const timelineReport=timeline.snapshot(),physicalAudit=sourceAudit.report(),bridgeReport=netBridge.report();
- const report={frames,source,rayFrames,stereo,windows,selected,ambiguous,revisions,longestObservedRun:longest,events:events.length,confirmedPoints:confirmed.length,score:null,realScore:null,timeline:timelineReport.summary,directVirtualCandidates:directEvents.length,directVirtualRacketUnresolved,directVirtualTimelineCandidates:directEvents.length-directRacketUnresolved,netBlindZoneBridge:{counts:bridgeReport.counts,hypotheses:bridgeReport.events.length,confirmed:false,scoreEligible:false},physicalAudit:{...physicalAudit,contacts:physicalAudit.contacts.length},reference:validateReference(reference),comparison,limitations:['Full original-video source journal; virtual reprojected rays, not actual B0224 images. Source clock is not verified.','Latest MHT runs with neural/embedding weights zero: no virtual pixel scores exist. Source 2D neural audit is a separate experiment.','Bounded windows are not independently segmented points; no stable team mapping, legal serve, complete rally coverage or independently verified event witness. FIP returns review, not a point.','Score is unknown, not 0:0. Historical winner sides are not verified real match score.']};
- fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));fs.writeFileSync(path.join(out,'window-ledger.json'),JSON.stringify(ledger));fs.writeFileSync(path.join(out,'event-timeline.json'),JSON.stringify(timelineReport));fs.writeFileSync(path.join(out,'physical-evidence.json'),JSON.stringify(physicalAudit));fs.writeFileSync(path.join(out,'direct-virtual-evidence.json'),JSON.stringify(directEvents));fs.writeFileSync(path.join(out,'net-blind-zone-bridge.json'),JSON.stringify(bridgeReport,null,2));console.log('LATEST_SCORE_REPLAY '+JSON.stringify(report));
+ const timelineReport=timeline.snapshot(),physicalAudit=sourceAudit.report(),bridgeReport=netBridge.report(),historyReport=history.report({expectedFrames:manifest.frames});
+ const report={frames,source,rayFrames,stereo,windows,selected,ambiguous,revisions,longestObservedRun:longest,events:events.length,confirmedPoints:confirmed.length,score:null,realScore:null,matchHistory:historyReport.summary,timeline:timelineReport.summary,directVirtualCandidates:directEvents.length,directVirtualRacketUnresolved,directVirtualTimelineCandidates:directEvents.length-directRacketUnresolved,netBlindZoneBridge:{counts:bridgeReport.counts,hypotheses:bridgeReport.events.length,confirmed:false,scoreEligible:false},physicalAudit:{...physicalAudit,contacts:physicalAudit.contacts.length},reference:validateReference(reference),comparison,limitations:['Full original-video source journal; virtual reprojected rays, not actual B0224 images. Source clock is not verified.','Latest MHT runs with neural/embedding weights zero: no virtual pixel scores exist. Source 2D neural audit is a separate experiment.','Bounded windows are not independently segmented points; no stable team mapping, legal serve, complete rally coverage or independently verified event witness. FIP returns review, not a point.','Score is unknown, not 0:0. Historical winner sides are not verified real match score.']};
+ fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));fs.writeFileSync(path.join(out,'window-ledger.json'),JSON.stringify(ledger));fs.writeFileSync(path.join(out,'event-timeline.json'),JSON.stringify(timelineReport));fs.writeFileSync(path.join(out,'physical-evidence.json'),JSON.stringify(physicalAudit));fs.writeFileSync(path.join(out,'direct-virtual-evidence.json'),JSON.stringify(directEvents));fs.writeFileSync(path.join(out,'net-blind-zone-bridge.json'),JSON.stringify(bridgeReport,null,2));fs.writeFileSync(path.join(out,'match-history.json'),JSON.stringify(historyReport,null,2));
+ await pipeline(Readable.from((function*(){for(const f of history.records())yield JSON.stringify(f)+'\n';})()),zlib.createGzip(),fs.createWriteStream(path.join(out,'match-history-frames.jsonl.gz')));
+ console.log('LATEST_SCORE_REPLAY '+JSON.stringify(report));
 }
 module.exports={geometry,replay};
 if(require.main===module)replay(...process.argv.slice(2)).catch(e=>{console.error(e);process.exitCode=1;});
