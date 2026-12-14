@@ -29,7 +29,7 @@ def edge(a,b,allow_gap):
     return ('model_gap',float(dt),float(1.5+error/limit))
 
 def metrics(obs,links):
-    if not obs:return dict(measured=0,span=0.,maxGap=0.,longestObservedRun=0,longestObservedSeconds=0.,missingFrames=0,modelLinks=0,density=0.)
+    if not obs:return dict(measured=0,span=0.,maxGap=0.,longestObservedRun=0,longestObservedSeconds=0.,missingFrames=0,modelLinks=0,contactLinks=0,density=0.)
     best=run=1;start=obs[0]['t'];longest=0.;gaps=[]
     for a,b in zip(obs,obs[1:]):
         gaps.append(b['t']-a['t'])
@@ -105,7 +105,7 @@ def build(tracklets,*,allow_gap=False,allow_contact=False,calibration=None,beam=
                 q['surfaceAlternatives']=physical_cache[k]
             ls.append(q)
         out.append(dict(id=f'path-{i+1}',observations=obs,members=h['members'],links=ls,rank=h['rank'],metrics=m,rivals=rivals,identityCertified=False,confirmed=False))
-    return dict(paths=out,edges=dict(links_count),identityCertified=False)
+    return dict(paths=out,edges=dict(links_count),localReserve=tracklets if allow_contact else [],identityCertified=False)
 
 def summary(paths):
     if not paths:return dict(paths=0,longestSpan=0.,longestObservedSeconds=0.,longestObservedRun=0,leading=None)

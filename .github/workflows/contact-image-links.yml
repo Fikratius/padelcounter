@@ -2,7 +2,7 @@ name: SWOOSH contact-aware image link audit
 on:
   push:
     branches: [swoosh/central-observability]
-    paths: ['.github/workflows/contact-image-links.yml']
+    paths: ['.github/workflows/contact-image-links.yml','benchmark/source_vision/contact_image_links.py','benchmark/source_vision/test_contact_image_links.py']
   workflow_dispatch:
 permissions:
   contents: read

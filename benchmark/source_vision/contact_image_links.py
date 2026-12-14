@@ -18,8 +18,8 @@ def contact_edge(a,b):
     if any(A[k]['index']!=B[k]['index'] for k in common):return None
     if len(common)>3 or b['start']<a['end']-.041 or b['start']>a['end']+.080001:return None
     lo=min(a['end'],b['start']);hi=max(a['end'],b['start'])
-    left=[q for q in a['observations'] if q['t']<=lo+1e-8][-8:]
-    right=[q for q in b['observations'] if q['t']>=hi-1e-8][:8]
+    left=[q for q in a['observations'] if q['t']<=lo+1e-8][-10:]
+    right=[q for q in b['observations'] if q['t']>=hi-1e-8][:10]
     if min(len(left),len(right))<5:return None
     af,bf=_fit(left),_fit(right)
     if af is None or bf is None:return None
@@ -31,13 +31,18 @@ def contact_edge(a,b):
     su,sv=np.linalg.norm(u),np.linalg.norm(v);dv=np.linalg.norm(u-v)
     limit=3.5+35*max(0.,b['start']-a['end'])
     if errs[k]>limit or not (25<=su<=2300 and 25<=sv<=2300):return None
-    if dv<max(100,.4*max(su,sv)):return None
+    if dv<max(80,.4*max(su,sv)):return None
     # A smooth acceleration must not be relabelled as a contact.
     allobs={q['frame']:q for q in left+right};obs=list(sorted(allobs.values(),key=lambda q:q['t']))
     tt=np.array([q['t'] for q in obs]);uv=np.array([q['uv'] for q in obs]);cc=float(tt.mean())
     smooth=np.linalg.norm(predict(poly_fit(tt,uv,cc),tt,cc)-uv,axis=1)
-    if np.median(smooth)<=2.8 and np.max(smooth)<=5.5:return None
-    return dict(kind='contact_hypothesis',t=t,fromT=a['end'],toT=b['start'],gap=max(0.,b['start']-a['end']),uv=((pa[k]+pb[k])/2).tolist(),positionMismatch=float(errs[k]),velocityBefore=u.tolist(),velocityAfter=v.tolist(),penalty=float(4.5+errs[k]/limit),contactType='unknown_impulse',confirmed=False,identityCertified=False,scoreEligible=False)
+    # A cusp must improve the measured fit by more than the extra degrees
+    # of freedom. Nominal 0.75 px noise is a research assumption.
+    d=tt-t;X=np.column_stack([np.ones(len(tt)),d,.5*d*d,np.maximum(0,d)])
+    kink=X@np.linalg.lstsq(X,uv,rcond=None)[0]-uv
+    gain=(float(np.sum(smooth**2))-float(np.sum(kink**2)))/.75**2-3*np.log(2*len(tt))
+    if gain<5 or np.max(np.linalg.norm(kink,axis=1))>5.5:return None
+    return dict(kind='contact_hypothesis',t=t,fromT=a['end'],toT=b['start'],gap=max(0.,b['start']-a['end']),uv=((pa[k]+pb[k])/2).tolist(),positionMismatch=float(errs[k]),impulseFitGain=float(gain),velocityBefore=u.tolist(),velocityAfter=v.tolist(),penalty=float(4.5+errs[k]/limit),contactType='unknown_impulse',confirmed=False,identityCertified=False,scoreEligible=False)
 
 def physical_candidates(a,b,link,cal):
     # Fit two continuous gravitational arcs to measured rays of ONE camera

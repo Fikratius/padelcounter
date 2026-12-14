@@ -19,7 +19,7 @@ def run(a,b,out):
             print('LONG_IMAGE_WINDOW '+json.dumps(dict(camera=cam,**row)),flush=True)
         report[cam]=rows
         (out/f'{cam}-paths.json').write_text(json.dumps(details,allow_nan=False))
-    report['limitations']=['12 fixed four-second windows per camera, not whole match or full rallies.','Measured means a candidate pixel, not independently verified ball identity.','Overlap links share at least three consistent measurements; model-gap links are hypotheses and never add observed pixels.','No cross-camera fusion, labels, score or actual product camera imagery.']
+    report['limitations']=['12 fixed four-second windows per camera, not whole match or full rallies.','Measured means a candidate pixel, not independently verified ball identity.','Overlap links share at least three consistent measurements; model-gap links are hypotheses and never add observed pixels.','Contact links are unconfirmed. The full local reserve is stored separately so long-path pruning cannot discard it.','No cross-camera fusion, labels, score or actual product camera imagery.']
     (out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False))
     print('LONG_IMAGE_PILOT '+json.dumps(report,allow_nan=False),flush=True)
 if __name__=='__main__':run(*map(Path,sys.argv[1:4]))
