@@ -72,7 +72,7 @@ function replayPersistentGameState(events,config={}, {asOf=Infinity,maxHistories
     // A compatible serve without a verified side map is unresolved, not
     // evidence against that history. Retain an explicit unknown residual.
     if(e.kind==='serve'&&s.phase==='await_serve'&&!s.sideMapConfirmed&&e.playerId===s.server&&e.court===s.serviceCourt){mark('missing_side_map');continue;}
-    if(s.phase==='finished'){incompatible++;continue;}
+    if(s.phase==='finished'||e.kind==='side_map'&&s.phase!=='await_serve'){incompatible++;continue;}
     // Only the normalized, independently adjudicated engine-event contract
     // is accepted here; raw contact candidates cannot be used to eliminate.
     const normalized={...e};delete normalized.readyAt;delete normalized.source;
