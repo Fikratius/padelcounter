@@ -2,10 +2,10 @@
 // Bounded neural-physical multiple-hypothesis tracker. Research only.
 module.exports=(function moduleBody(){
  const physics=require('./padel-physics');
- const {branches}=require('./imm-flight'),{valid,ray,uniqueStereo,tangentUpdate,uncertainty,inCourt}=require('./ray-flight'),{cameras,project}=require('./observability'),{associate}=require('./temporal-reid');
- const cm=new Map(cameras.map(c=>[c.id,c])),norm=x=>Math.hypot(...x),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),eps=1e-8,finite=Number.isFinite,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const {branches}=require('./imm-flight'),{valid,ray,uniqueStereo,tangentUpdate,uncertainty,inCourt}=require('./ray-flight'),{cameras,camerasForMount,project}=require('./observability'),{associate}=require('./temporal-reid');
+ const norm=x=>Math.hypot(...x),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),eps=1e-8,finite=Number.isFinite,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const normalized=x=>Array.isArray(x)&&x.length===32&&x.every(finite)&&norm(x)>eps?x.map(v=>v/norm(x)):null;
- function admissible(r,t,asOf){
+ function admissible(r,t,asOf,cm){
   const c=cm.get(r.camera);
   if(!c||!valid(r)||r.side!==c.side||norm(sub(r.origin,c.o))>1e-6||r.predicted||r.provenance!=='input_ray'||typeof r.observationId!=='string'||!r.observationId||!finite(r.readyAt)||r.readyAt<t-eps||r.readyAt>asOf+eps)return false;
   const d=dot(r.direction,c.f);
@@ -16,19 +16,20 @@ module.exports=(function moduleBody(){
   if(!a||a.pixelSupported!==true||a.observationId!==r.observationId||!finite(a.readyAt)||a.readyAt<t-eps||a.readyAt>asOf+eps||typeof a.modelId!=='string'||!a.modelId||!finite(a.score)||a.score<0||a.score>1)return null;
   return {score:a.score,modelId:a.modelId,vector:normalized(a.vector)};
  }
- function visible(p,r){const q=project(cm.get(r.camera),p);return q.inFrame&&!q.tape&&Math.sign(p[1]-10)===r.side;}
- function hypotheses(raw,allowOutside=false){
+ function visible(p,r,cm){const q=project(cm.get(r.camera),p);return q.inFrame&&!q.tape&&Math.sign(p[1]-10)===r.side;}
+ function hypotheses(raw,allowOutside=false,cm){
   const out=raw.map(r=>({rs:[r],q:null}));
   for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++){
    const a=raw[i],b=raw[j];if(a.side!==b.side||a.camera===b.camera||((a.sourceHypothesisId!==undefined||b.sourceHypothesisId!==undefined)&&a.sourceHypothesisId!==b.sourceHypothesisId))continue;
-   const q=uniqueStereo([a,b],{allowOutside});if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
+   const q=uniqueStereo([a,b],{allowOutside});if(q&&[a,b].every(r=>visible(q.xyz,r,cm)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0,rapidSurfaceTransitions=false,courtTopology=false,advancedPhysics=false,courtGeometry={}}={},carry=null){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0,rapidSurfaceTransitions=false,courtTopology=false,advancedPhysics=false,courtGeometry={},mountSide=0,mountGap=.015,mountDepth=.06}={},carry=null){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
   if(!finite(sourcePriorWeight)||sourcePriorWeight<0||sourcePriorWeight>1)throw Error("invalid source prior weight");
   if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
   if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
+  const rig=camerasForMount(mountSide,mountGap,mountDepth),cm=new Map(rig.map(c=>[c.id,c]));
   let states=carry?.states??[],seeds=carry?.seeds??[],last=carry?.last??null,serial=carry?.serial??0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0,retainedStereoSeedStarts:0,sourcePriorUses:0};
   const within=p=>advancedPhysics?physics.envelope(p):inCourt(p);
   const neutral=(t,status)=>({t,readyAt:asOf,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
@@ -61,10 +62,10 @@ module.exports=(function moduleBody(){
    if(last!==null&&t<=last)throw Error('nonmonotonic continuous MHT clock');
    if(!Array.isArray(raw))throw Error('invalid candidates');
    diag.input+=raw.length;
-   const available=raw.filter(r=>admissible(r,t,asOf));
+   const available=raw.filter(r=>admissible(r,t,asOf,cm));
    if(new Set(available.map(r=>r.observationId)).size!==available.length)throw Error('duplicate measured id');
-   if(cameras.some(c=>available.filter(r=>r.camera===c.id).length>maxPerCamera)){diag.overflows++;states=[];seeds=[];last=t;rows.push(neutral(t,'candidate_budget_exceeded'));continue;}
-   diag.available+=available.length;const hs=hypotheses(available,advancedPhysics),pairs=hs.filter(h=>h.q);diag.stereoPairs+=pairs.length;
+   if(rig.some(c=>available.filter(r=>r.camera===c.id).length>maxPerCamera)){diag.overflows++;states=[];seeds=[];last=t;rows.push(neutral(t,'candidate_budget_exceeded'));continue;}
+   diag.available+=available.length;const hs=hypotheses(available,advancedPhysics,cm),pairs=hs.filter(h=>h.q);diag.stereoPairs+=pairs.length;
    if(last!==null&&t-last>maxGap){states=[];seeds=[];}
    const next=[];
    // Seed multiple spatial candidates from two measured stereo fixes.
@@ -90,7 +91,7 @@ module.exports=(function moduleBody(){
      // Missing observation is a competing branch, not a synthetic ray.
      next.push({...p,rank:p.rank-1.6*(t-last)/.02,path:[...p.path,entry(t,[])]});
      for(const h of hs){
-      if(h.rs.some(r=>!visible(p.x,r)))continue;
+      if(h.rs.some(r=>!visible(p.x,r,cm)))continue;
       let v=p,nis=0;
       for(const r of h.rs){v=tangentUpdate(v,ray(r),9.21);if(!v)break;nis+=v.nis;}
       if(!v||!within(v.x)||norm(v.x.slice(3))>45||h.q&&norm(sub(v.x.slice(0,3),h.q.xyz))>Math.max(.10,3*h.q.sigma))continue;

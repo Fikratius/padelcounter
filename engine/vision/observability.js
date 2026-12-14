@@ -4,6 +4,13 @@ module.exports=(function visibilityModule(){
 const profile=Object.freeze({width:1280,height:800,hfov:110,vfov:90,baseline:.12,heightM:.76,yaw:25,ballDiameter:.065});
 const rad=Math.PI/180,fx=640/Math.tan(55*rad),fy=400;
 const cameras=[-1,1].flatMap(s=>[-1,1].map((k,i)=>({id:s+':'+i,side:s,o:[-s*.045,k*.06,.76],f:[s*Math.cos(25*rad),k*Math.sin(25*rad),0],r:[-k*Math.sin(25*rad),s*Math.cos(25*rad),0]})));
+// mountSide=0 retains historical symmetric test fixtures only.
+ // For an attached housing all entrance pupils are on the same side.
+ // Distances are provisional modelling assumptions, not hardware measurements.
+function camerasForMount(mountSide=0,gap=.015,depth=.06){
+ if(![-1,0,1].includes(mountSide)||!Number.isFinite(gap)||gap<=0||gap>.10||!Number.isFinite(depth)||depth<=0||depth>.15)throw Error('invalid mount geometry');
+ return cameras.map(c=>({...c,o:mountSide?[mountSide*(gap+(c.side===mountSide?depth:0)),c.o[1],c.o[2]]:c.o.slice()}));
+}
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const finite3=p=>Array.isArray(p)&&p.length>=3&&p.slice(0,3).every(Number.isFinite);
 function project(c,xyz){
@@ -50,5 +57,5 @@ function diverseOrder(sorted,beam){
  for(const s of sorted)if(!out.includes(s)&&out.length<beam)out.push(s);
  return out.sort((a,b)=>b.logWeight-a.logWeight);
 }
-return {profile,cameras,project,assess,missingPenalty,diverseOrder};
+return {profile,cameras,camerasForMount,project,assess,missingPenalty,diverseOrder};
 })();

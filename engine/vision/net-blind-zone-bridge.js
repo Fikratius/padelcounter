@@ -42,24 +42,25 @@ function fitBridge(before, after, asOf) {
  return result('ambiguous_tape_clearance',evidence);
 }
 
-const {uniqueStereo,valid}=require('./ray-flight'),{cameras,project}=require('./observability');
-function anchorFromRow(f){
+const {uniqueStereo,valid}=require('./ray-flight'),{cameras,camerasForMount,project}=require('./observability');
+function anchorFromRow(f,rig=cameras){
  const raw=f.candidates??f.rayEvidence??[];
  if(raw.length!==2||!Number.isFinite(f.t)||!Number.isFinite(f.readyAt))return null;
- const cs=raw.map(r=>cameras.find(c=>c.id===r.camera));
+ const cs=raw.map(r=>rig.find(c=>c.id===r.camera));
  if(cs.some(c=>!c)||cs[0].id===cs[1].id||cs[0].side!==cs[1].side)return null;
  if(raw.some((r,i)=>!valid(r)||r.side!==cs[i].side||r.predicted||r.provenance!=='input_ray'||typeof r.observationId!=='string'||!r.observationId||!Number.isFinite(r.readyAt)||r.readyAt<f.t||r.readyAt>f.readyAt+1e-8||Math.hypot(...r.origin.map((x,j)=>x-cs[i].o[j]))>1e-6))return null;
  const q=uniqueStereo(raw);
  if(!q||!cs.every(c=>project(c,q.xyz).qualified))return null;
  return {t:f.t,readyAt:f.readyAt,xyz:q.xyz,sigma:q.sigma,ids:raw.map(r=>r.observationId)};
 }
-function createNetBridgeAudit(){
+function createNetBridgeAudit({mountSide=0,mountGap=.015,mountDepth=.06}={}){
+ const rig=camerasForMount(mountSide,mountGap,mountDepth);
  let recent=[],before=null,pending=[],last=-Infinity;
  const counts={},events=[];
  function push(f){
   if(!Number.isFinite(f.t)||f.t<=last)throw Error('nonmonotonic bridge clock');last=f.t;
   if(before&&f.t-before.at(-1).t>.5+.13){before=null;pending=[];}
-  const p=anchorFromRow(f);if(!p)return;
+  const p=anchorFromRow(f,rig);if(!p)return;
   const prev=recent.at(-1),side=q=>Math.sign(q.xyz[1]-10);
   if(prev&&side(prev)!==side(p)){
    before=recent.length===3?recent.slice():null;pending=before?[p]:[];recent=[p];

@@ -13,7 +13,13 @@ function add(rows,p,kind){
 }
 async function run(archive,players,out){
  const manifest=JSON.parse(fs.readFileSync(path.join(archive,'source-manifest.json'),'utf8'));
- const api=optics(),cs=api.makeSwoosh14(.12,25);
+ const mountSide=Number(process.env.SWOOSH_MOUNT_SIDE??1),mountGap=Number(process.env.SWOOSH_MOUNT_GAP??.015),mountDepth=Number(process.env.SWOOSH_MOUNT_DEPTH??.06);
+ const {camerasForMount}=require('../../engine/vision/observability');
+ const geometry=camerasForMount(mountSide,mountGap,mountDepth),api=optics(),cs=api.makeSwoosh14(.12,25).map(c=>{
+  const q=geometry.find(q=>q.side===c.s&&Math.sign(q.o[1])===Math.sign(c.position.y));
+  if(!q)throw Error('camera geometry mismatch');
+  return {...c,position:api.V(...q.o)};
+ });
  const people=[];for await(const r of records(players))people.push({...r,valid:r.players.length===4&&r.players.filter(p=>p.side===-1).length===2});
  const direct=[],assisted=[],recent=[],counts={frames:0,mono:0,stereo:0,blind:0,strong:0,bootstrap:{}};
  let ix=0;
@@ -35,7 +41,7 @@ async function run(archive,players,out){
   }
  }
  if(counts.frames!==manifest.frames)throw Error('incomplete archive');
- fs.writeFileSync(out,JSON.stringify({counts,direct,assisted,scoreEligible:false,limitations:['Full simulated ray archive, not actual sensor images.','Temporal fit conditional, not a measured point.','Track fragment IDs are not independently certified ball identity.']}));
+ fs.writeFileSync(out,JSON.stringify({mount:{side:mountSide,gap:mountGap,depth:mountDepth,geometry,measured:false},counts,direct,assisted,scoreEligible:false,limitations:['Full simulated ray archive, not actual sensor images.','Temporal fit conditional, not a measured point.','Track fragment IDs are not independently certified ball identity.']}));
  console.log(JSON.stringify({counts,direct:direct.length,assisted:assisted.length}));
 }
 run(...process.argv.slice(2)).catch(e=>{console.error(e);process.exitCode=1;});

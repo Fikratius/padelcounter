@@ -14,14 +14,15 @@ function cameras(cfg){
   const y=cfg.yaw*rad,p=cfg.pitch*rad;
   const f=[s*Math.cos(y)*Math.cos(p),k*Math.sin(y)*Math.cos(p),Math.sin(p)];
   const r=[-k*Math.sin(y),s*Math.cos(y),0],u=cross(f,r);
-  return {id:s+':'+i,side:s,o:[s*cfg.face,k*cfg.baseline/2,cfg.height],f,r,u};
+  return {id:s+':'+i,side:s,o:[cfg.mountSide?cfg.mountSide*(cfg.mountGap+(s===cfg.mountSide?cfg.mountDepth:0)):s*cfg.face,k*cfg.baseline/2,cfg.height],f,r,u};
  }));
 }
-function mesh(o,p){
+function mesh(o,p,cfg){
  const d=p[0]-o[0],t=-o[0]/d;if(!Number.isFinite(t)||t<=0||t>=1)return false;
  const q=add(o,mul(sub(p,o),t)),y=q[1],z=q[2];
  if(Math.abs(y)>5||z<0||z>.88)return false;
- return z>=.825||Math.abs(y/.047-Math.round(y/.047))*.047<.0016||Math.abs(z/.047-Math.round(z/.047))*.047<.0016;
+ const pitch=cfg.meshPitch??.047,wire=cfg.meshWire??.0032,py=y-(cfg.meshPhaseY??0),pz=z-(cfg.meshPhaseZ??0);
+ return z>=.825||Math.abs(py/pitch-Math.round(py/pitch))*pitch<wire*.5||Math.abs(pz/pitch-Math.round(pz/pitch))*pitch<wire*.5;
 }
 function body(o,p,people){
  const D=sub(p,o),a=D[0]**2+D[1]**2;if(a<1e-6)return false;
@@ -43,7 +44,7 @@ function project(c,p,people,cfg){
  const px=R*cfg.width/(depth*tx);
  if(px<cfg.minPx)return null;
  const samples=[p,add(p,mul(c.r,R*.69)),add(p,mul(c.r,-R*.69)),add(p,mul(c.u,R*.69)),add(p,mul(c.u,-R*.69))];
- const fraction=samples.filter(q=>!mesh(c.o,q)&&!body(c.o,q,people)).length/5;
+ const fraction=samples.filter(q=>!mesh(c.o,q,cfg)&&!body(c.o,q,people)).length/5;
  if(fraction<cfg.minFraction)return null;
  const U=Math.round((.5+x/(2*tx))*cfg.width*8)/8,V=Math.round((.5-y/(2*ty))*cfg.heightPx*8)/8;
  if(U<0||U>=cfg.width||V<0||V>=cfg.heightPx)return null;
