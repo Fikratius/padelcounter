@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "fps": 60,
+      "gap": 0.08,
+      "kind": "glass",
+      "detected": true,
+      "sigma": 0.013811658291526939
+    },
+    {
+      "fps": 60,
+      "gap": 0.08,
+      "kind": "flight",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 60,
+      "gap": 0.08,
+      "kind": "interiorReversal",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 60,
+      "gap": 0.16,
+      "kind": "glass",
+      "detected": true,
+      "sigma": 0.01878956143840561
+    },
+    {
+      "fps": 60,
+      "gap": 0.16,
+      "kind": "flight",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 60,
+      "gap": 0.16,
+      "kind": "interiorReversal",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 60,
+      "gap": 0.24,
+      "kind": "glass",
+      "detected": true,
+      "sigma": 0.023878661524266306
+    },
+    {
+      "fps": 60,
+      "gap": 0.24,
+      "kind": "flight",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 60,
+      "gap": 0.24,
+      "kind": "interiorReversal",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 120,
+      "gap": 0.08,
+      "kind": "glass",
+      "detected": true,
+      "sigma": 0.01878956143840561
+    },
+    {
+      "fps": 120,
+      "gap": 0.08,
+      "kind": "flight",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 120,
+      "gap": 0.08,
+      "kind": "interiorReversal",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 120,
+      "gap": 0.16,
+      "kind": "glass",
+      "detected": true,
+      "sigma": 0.029020518193004
+    },
+    {
+      "fps": 120,
+      "gap": 0.16,
+      "kind": "flight",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 120,
+      "gap": 0.16,
+      "kind": "interiorReversal",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 120,
+      "gap": 0.24,
+      "kind": "glass",
+      "detected": true,
+      "sigma": 0.039379714381416034
+    },
+    {
+      "fps": 120,
+      "gap": 0.24,
+      "kind": "flight",
+      "detected": false,
+      "sigma": null
+    },
+    {
+      "fps": 120,
+      "gap": 0.24,
+      "kind": "interiorReversal",
+      "detected": false,
+      "sigma": null
+    }
+  ],
+  "acoustic": {
+    "singleAligned": true,
+    "unrelatedRejected": true,
+    "ambiguousRejected": true,
+    "features": {
+      "rms": 0.07999100381603932,
+      "centroid": 3199.725190328234,
+      "bandFractions": [
+        0.00008724130782746213,
+        1.1684864434576603e-8,
+        0.9999127470073081
+      ],
+      "crest": 2.3841533303350655
+    },
+    "glassClassVerified": false
+  },
+  "limitations": [
+    "Exact synthetic spatial samples with assumed sigma, not measured B0224 rays.",
+    "Nominal court surface layout only.",
+    "No competing tracklet-pair evaluation or real collision recall.",
+    "Synthetic tone validates feature extraction only, not glass vs racket or floor classification.",
+    "No changes to scoring or camera configuration."
+  ]
+}
