@@ -109,6 +109,7 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
   return {...o,readyAt:guidedReady,observed:false,stereoObserved:false,confirmed:false,identityCertified:false,modelAssisted:true};
  });
  const globalOptions=typeof globalRally==='object'?globalRally:{};
+ if(globalRally&&frames.some(f=>(f.rayEvidence??[]).some(r=>r.predicted||r.provenance&&r.provenance!=='input_ray'||(r.readyAt??f.t)>f.t+1e-8)))throw Error('global research input requires timely primary rays; use standalone optimize for delayed rays');
  const historyOptions={...(typeof eventHistory==='object'?eventHistory:{}),...(globalRally&&Number.isFinite(globalOptions.asOf)?{asOf:globalOptions.asOf}:{})};
  const history=eventHistory||globalRally?reconstruct({rows,trajectory,contacts,fixedLag,retrospective:feedback?.retrospective,racketContext},historyOptions):null;
  const global=globalRally?optimize({history,rows:rows.filter(f=>f.t>=(historyOptions.rallyStart??-Infinity)&&f.t<=(historyOptions.rallyEnd??Infinity)),retrospective:feedback?.retrospective?{revisions:feedback.retrospective.revisions.filter(f=>f.t>=(historyOptions.rallyStart??-Infinity)&&f.t<=(historyOptions.rallyEnd??Infinity))}:null,cameras,calibration,visibilityFrames:frames,racketContext,playerContext}, {...globalOptions,asOf:historyOptions.asOf??Infinity}):null;

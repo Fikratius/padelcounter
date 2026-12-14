@@ -1,0 +1,276 @@
+{
+  "checks": 18,
+  "report": {
+    "beforeImpact": {
+      "status": "conditional_fit",
+      "samples": 22,
+      "candidates": 1,
+      "accepted": 1,
+      "leading": [],
+      "cost": 2.563073344262996e-23,
+      "components": {
+        "rayCost": 2.563073344262996e-23,
+        "geometryCost": 0,
+        "contextCost": 0,
+        "visibilityCost": 0,
+        "complexity": 0
+      },
+      "contextSamples": 0,
+      "conditionalWinner": null,
+      "plausibleOutcomes": [
+        null
+      ],
+      "other": [
+        {
+          "events": [],
+          "cost": 2.563073344262996e-23
+        }
+      ]
+    },
+    "afterImpact": {
+      "status": "ambiguous",
+      "samples": 68,
+      "candidates": 3,
+      "accepted": 2,
+      "leading": [
+        {
+          "kind": "ground",
+          "t": 0.2
+        }
+      ],
+      "cost": 14.737964919597205,
+      "components": {
+        "rayCost": 2.569129933440834e-7,
+        "geometryCost": 5.476055645901372e-9,
+        "contextCost": 0,
+        "visibilityCost": 0,
+        "complexity": 14.737964657208156
+      },
+      "contextSamples": 0,
+      "conditionalWinner": null,
+      "plausibleOutcomes": [
+        null
+      ],
+      "other": [
+        {
+          "events": [
+            "ground"
+          ],
+          "cost": 14.737964919597205
+        },
+        {
+          "events": [
+            "racket"
+          ],
+          "cost": 14.737964925307335
+        }
+      ]
+    },
+    "earlyAmbiguous": {
+      "status": "ambiguous",
+      "samples": 22,
+      "candidates": 3,
+      "accepted": 2,
+      "leading": [
+        {
+          "kind": "racket",
+          "t": 0.2
+        }
+      ],
+      "cost": 11.443982500231757,
+      "components": {
+        "rayCost": 0.09141359847697389,
+        "geometryCost": 0,
+        "contextCost": 0,
+        "visibilityCost": 0,
+        "complexity": 11.352568901754783
+      },
+      "contextSamples": 0,
+      "conditionalWinner": null,
+      "plausibleOutcomes": [
+        null
+      ],
+      "other": [
+        {
+          "events": [
+            "racket"
+          ],
+          "cost": 11.443982500231757
+        },
+        {
+          "events": [
+            "ground"
+          ],
+          "cost": 11.446542286725563
+        }
+      ]
+    },
+    "lateJoint": {
+      "status": "conditional_fit",
+      "samples": 85,
+      "candidates": 6,
+      "accepted": 2,
+      "leading": [
+        {
+          "kind": "ground",
+          "t": 0.2
+        },
+        {
+          "kind": "racket",
+          "t": 0.48
+        }
+      ],
+      "cost": 32.08811143045576,
+      "components": {
+        "rayCost": 1.2691470239532248,
+        "geometryCost": 0.00417378420096203,
+        "contextCost": 0,
+        "visibilityCost": 0,
+        "complexity": 30.814790622301572
+      },
+      "contextSamples": 2,
+      "conditionalWinner": null,
+      "plausibleOutcomes": [
+        null
+      ],
+      "other": [
+        {
+          "events": [
+            "ground",
+            "racket"
+          ],
+          "cost": 32.08811143045576
+        },
+        {
+          "events": [
+            "racket",
+            "racket"
+          ],
+          "cost": 49.39012595566906
+        }
+      ]
+    },
+    "withoutContext": {
+      "status": "ambiguous",
+      "samples": 85,
+      "candidates": 6,
+      "accepted": 2,
+      "leading": [
+        {
+          "kind": "racket",
+          "t": 0.2
+        },
+        {
+          "kind": "racket",
+          "t": 0.48
+        }
+      ],
+      "cost": 32.08345712950091,
+      "components": {
+        "rayCost": 1.2686665071993335,
+        "geometryCost": 0,
+        "contextCost": 0,
+        "visibilityCost": 0,
+        "complexity": 30.814790622301572
+      },
+      "contextSamples": 2,
+      "conditionalWinner": -1,
+      "plausibleOutcomes": [
+        -1,
+        null
+      ],
+      "other": [
+        {
+          "events": [
+            "racket",
+            "racket"
+          ],
+          "cost": 32.08345712950091
+        },
+        {
+          "events": [
+            "ground",
+            "racket"
+          ],
+          "cost": 32.08811143045576
+        }
+      ]
+    },
+    "incompleteContext": {
+      "status": "ambiguous",
+      "samples": 85,
+      "candidates": 6,
+      "accepted": 2,
+      "leading": [
+        {
+          "kind": "racket",
+          "t": 0.2
+        },
+        {
+          "kind": "racket",
+          "t": 0.48
+        }
+      ],
+      "cost": 32.08345712950091,
+      "components": {
+        "rayCost": 1.2686665071993335,
+        "geometryCost": 0,
+        "contextCost": 0,
+        "visibilityCost": 0,
+        "complexity": 30.814790622301572
+      },
+      "contextSamples": 2,
+      "conditionalWinner": -1,
+      "plausibleOutcomes": [
+        -1,
+        null
+      ],
+      "other": [
+        {
+          "events": [
+            "racket",
+            "racket"
+          ],
+          "cost": 32.08345712950091
+        },
+        {
+          "events": [
+            "ground",
+            "racket"
+          ],
+          "cost": 32.08811143045576
+        }
+      ]
+    },
+    "errors": [
+      {
+        "t": 0.1,
+        "early": 0.003547229746273809,
+        "late": 0.0006605180904883159
+      },
+      {
+        "t": 0.15,
+        "early": 0.008518778304810022,
+        "late": 0.008976313512395898
+      },
+      {
+        "t": 0.2,
+        "early": 0.02054842800075823,
+        "late": 0.017522598891464482
+      },
+      {
+        "t": 0.25,
+        "early": 0.014329126561231009,
+        "late": 0.014823803838315781
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic primary rays and supplied candidate contact times; no true camera imagery, no score labels.",
+    "Bounded beam of candidate histories; contact times fixed, continuous position and velocity optimized jointly within each history. No exhaustive mixed-integer solver.",
+    "Context positions supplied externally; no player/racket detector trained or validated. Far-context penalty requires two independently observed players/rackets with explicit complete-side metadata.",
+    "Gravity-only arcs with impulsive contacts; no aerodynamic drag/spin, no production covariance calibration.",
+    "12-second default window, max 12 interior impacts, 1800 deduplicated rays and 32 histories. Budget overflow abstains. No automatic rally segmentation.",
+    "No automatic score; rules applied only as conditional histories."
+  ]
+}

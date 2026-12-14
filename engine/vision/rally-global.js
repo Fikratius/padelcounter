@@ -82,7 +82,12 @@ module.exports=(function globalModule(){
     const w=Math.min(1,3/Math.max(3,residual))/sigma**2;
     for(let k=0;k<3;k++){const a=d.map((v,j)=>+(k===j)-d[k]*v),r=Array.from({length:n},(_,i)=>a.reduce((s,v,j)=>s+v*P[j][i],0));add(r,dot(a,sub(O,offset)),w);}
    }
-   for(const e of events){const w=surface(e);if(w)add(H(e.t)[w.axis],w.p-base(e.t)[w.axis],1/.035**2);}
+   for(const e of events){const w=surface(e);if(w)add(H(e.t)[w.axis],w.p-base(e.t)[w.axis],1/.035**2);
+    if(e.kind==='racket'){
+     const near=nearestContext(rackets,e.t,asOf).filter(q=>(!side(q.side)||q.side===e.side)&&norm(sub(q.xyz,e.xyz))<=.35).sort((a,b)=>norm(sub(a.xyz,e.xyz))-norm(sub(b.xyz,e.xyz)));
+     if(near.length===1){const q=near[0],M=H(e.t),off=base(e.t);for(let j=0;j<3;j++)add(M[j],q.xyz[j]-off[j],1/(q.sigma**2+.18**2));}
+    }
+   }
    // Only regularize impulses mildly; no fabricated measured positions.
    for(let i=6;i<n;i++){const a=Array(n).fill(0);a[i]=1;add(a,0,1/30**2);}
    x=solve(A,B);if(!x)return null;
@@ -100,6 +105,7 @@ module.exports=(function globalModule(){
   for(const t of checkpoints){const [a,b,z]=pos(x,t);if(a<-.05||a>10.05||b<-.05||b>20.05||z<-.035||z>7||norm(vel(x,t,false))>45||norm(vel(x,t,true))>45)return null;}
   for(const e of events){
    const p=pos(x,e.t),a=vel(x,e.t,false),b=vel(x,e.t,true),w=surface(e);
+   if(!['cross_net','net_ball'].includes(e.kind)&&Math.abs(p[1]-10)>.12&&Math.sign(p[1]-10)!==e.side)return null;
    if(w){const err=Math.abs(p[w.axis]-w.p);if(err>.12)return null;geometryCost+=huber(err/.035);}
    if(e.kind==='cross_net'){
     if(p[2]<.88+R||b[1]*e.side<=.2)return null;continue;
@@ -117,8 +123,8 @@ module.exports=(function globalModule(){
    }
    if(e.kind==='racket'){
     const rr=nearestContext(rackets,e.t,asOf).filter(q=>!side(q.side)||q.side===e.side),pp=nearestContext(players,e.t,asOf).filter(q=>!side(q.side)||q.side===e.side);
-    if(rr.length){const d=Math.min(...rr.map(q=>Math.max(0,norm(sub(p,q.xyz))-.18)/Math.max(.08,q.sigma)));contextCost+=Math.min(16,huber(d));contextSamples++;}
-    if(pp.length){const d=Math.min(...pp.map(q=>Math.hypot(p[0]-q.xyz[0],p[1]-q.xyz[1])));contextCost+=Math.min(9,huber(Math.max(0,d-1.6)/.35));contextSamples++;}
+    if(rr.length){const d=Math.min(...rr.map(q=>Math.max(0,norm(sub(p,q.xyz))-.18)/Math.max(.08,q.sigma)));if(d<=2||rr.length>=2&&rr.every(q=>q.sideCoverageComplete===true)){contextCost+=Math.min(16,huber(d));contextSamples++;}}
+    if(pp.length){const d=Math.min(...pp.map(q=>Math.hypot(p[0]-q.xyz[0],p[1]-q.xyz[1])));if(d<=1.6||pp.length>=2&&pp.every(q=>q.sideCoverageComplete===true)){contextCost+=Math.min(9,huber(Math.max(0,d-1.6)/.35));contextSamples++;}}
     if(knots.includes(e)&&norm(sub(a,b))<1.5)return null;
    }
   }
@@ -153,9 +159,9 @@ module.exports=(function globalModule(){
   result.sort((a,b)=>a.cost-b.cost||b.historyRank-a.historyRank);
   if(!result.length)return end('no_admissible_fit',{samples:samples.length,candidates:candidates.length});
   const plausible=result.filter(r=>r.cost<=result[0].cost+8);
-  const outcomes=[...new Set(plausible.map(r=>r.conditionalWinner))];
+  const outcomes=[...new Set(plausible.map(r=>r.conditionalWinner))],histories=[...new Set(plausible.map(r=>r.events.map(e=>e.kind+':'+e.side+':'+e.t.toFixed(3)).join('/')))];
   const readyAt=Math.max(...samples.map(s=>s.ready),...result.flatMap(r=>r.events.map(e=>e.readyAt)),...racketContext.concat(playerContext).filter(q=>q.observed===true&&Number.isFinite(q.readyAt)&&q.readyAt<=asOf).map(q=>q.readyAt),...visibilityFrames.flatMap(f=>Object.values(f.cameraStatus??{}).filter(q=>Number.isFinite(q.readyAt)&&q.readyAt<=asOf).map(q=>q.readyAt)));
-  return end(outcomes.length>1?'ambiguous':'conditional_fit',{samples:samples.length,candidates:candidates.length,accepted:result.length,rejected:candidates.length-result.length,readyAt,plausibleOutcomes:outcomes,leadingOutcome:result[0].conditionalWinner,hypotheses:result.map(r=>({...r,readyAt,trajectory:r.trajectory.map(p=>({...p,readyAt})),events:r.events.map(e=>({...e,readyAt}))}))});
+  return end(outcomes.length>1||histories.length>1?'ambiguous':'conditional_fit',{plausibleHistories:histories.length,samples:samples.length,candidates:candidates.length,accepted:result.length,rejected:candidates.length-result.length,readyAt,plausibleOutcomes:outcomes,leadingOutcome:result[0].conditionalWinner,hypotheses:result.map(r=>({...r,readyAt,trajectory:r.trajectory.map(p=>({...p,readyAt})),events:r.events.map(e=>({...e,readyAt}))}))});
  }
  return {optimize};
 })();

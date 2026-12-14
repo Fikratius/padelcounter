@@ -21,3 +21,4 @@ jobs:
       - run: node benchmark/source_vision/test_active_search.js
       - run: node benchmark/source_vision/test_retrospective_pixels.js
       - run: node benchmark/source_vision/test_event_history.js
+      - run: node benchmark/source_vision/test_rally_global.js
