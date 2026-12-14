@@ -7,6 +7,9 @@ on:
       - 'engine/vision/net-blind-zone-bridge.js'
       - 'benchmark/source_vision/latest_mht_score.js'
       - 'tests/net-blind-zone-bridge.test.js'
+      - 'engine/integration/match-history.js'
+      - 'engine/integration/match-intelligence.js'
+      - 'tests/match-history.test.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +26,8 @@ jobs:
           node tests/net-blind-zone-bridge.test.js
           node tests/net-centre-recovery.test.js
           node tests/contact-verification.test.js
+          node tests/match-history.test.js
+          node tests/match-intelligence.test.js
       - run: |
           set -euo pipefail
           ARCHIVE=benchmark/source_vision/results/padelvic-49226794704/replay
