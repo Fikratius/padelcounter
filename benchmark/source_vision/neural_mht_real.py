@@ -8,7 +8,7 @@ import numpy as np
 from ball_appearance_train import read,tensor,Encoder,groups,grade
 import torch
 
-def mht(frames,weight=.8,beam=24,margin=.45):
+def mht(frames,weight=.8,beam=24,margin=.45,details=False):
     states=[];out={};last=None;serial=0
     for fr,t,cs in frames:
         if last is not None and t-last>.12:states=[]
@@ -36,13 +36,13 @@ def mht(frames,weight=.8,beam=24,margin=.45):
         ranked=[]
         for s,c,delta,v in expansions:
             if c is None:
-                ranked.append({**s,'rank':s['rank']+delta,'ids':[],'path':s['path']+[(fr,None)]});continue
+                ranked.append({**s,'rank':s['rank']+delta,'ids':[],'path':s['path'][-3:]+[(fr,None)]});continue
             score=float(np.clip(c['score'],.02,.98))
             neural=weight*np.clip(np.log(score/(1-score)),-2,2)
             # Same-camera model, distinct times. Descriptors are auxiliary.
             sim=0.
             if s.get('emb') is not None and s['id']!=0 and s['last']<t:sim=.15*float(np.dot(s['emb'],c['emb'])) if weight else 0.
-            ranked.append({**s,'p':c['uv'],'v':v,'last':t,'rank':s['rank']+1+delta+neural+sim,'emb':c['emb'],'ids':[c['i']],'path':s['path']+[(fr,c['i'])]})
+            ranked.append({**s,'p':c['uv'],'v':v,'last':t,'rank':s['rank']+1+delta+neural+sim,'emb':c['emb'],'ids':[c['i']],'path':s['path'][-3:]+[(fr,c['i'])]})
         ranked.sort(key=lambda s:-s['rank'])
         states=[];keys=set();families=set()
         def add(s):
@@ -59,7 +59,7 @@ def mht(frames,weight=.8,beam=24,margin=.45):
         if not states or not states[0]['ids']:continue
         top=states[0];rival=next((s for s in states if s['ids']!=top['ids'] and (not s['ids'] or np.linalg.norm(s['p']-top['p'])>5)),None)
         if top['rank']<1 or rival is not None and top['rank']-rival['rank']<margin:continue
-        out[fr]=top['ids'][0]
+        out[fr]=dict(index=top['ids'][0],trackId=top['id'],rank=float(top['rank'])) if details else top['ids'][0]
     return out
 
 def run(a,b,weights,out):

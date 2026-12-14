@@ -1,0 +1,125 @@
+name: SWOOSH full neural end-to-end integration
+on:
+  push:
+    branches: [swoosh/central-observability]
+    paths: ['.github/workflows/full-neural-integration.yml','benchmark/source_vision/full_neural_*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  infer:
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        camera: [panasonic,gopro]
+        part: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch==2.5.1' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install 'numpy==1.26.4' 'scipy==1.15.3' 'opencv-python-headless==4.10.0.84'
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-${{ matrix.camera }}
+          run-id: ${{ matrix.camera == 'panasonic' && '49208045347' || '49179602405' }}
+          github-token: ${{ github.token }}
+          path: dist/archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: ball-appearance-evaluation
+          run-id: 49222928462
+          github-token: ${{ github.token }}
+          path: dist/weights
+      - name: Infer full original video shard
+        env:
+          CAMERA: ${{ matrix.camera }}
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          VIDEO="$RUNNER_TEMP/$CAMERA.mp4"
+          trap 'rm -f "$VIDEO"' EXIT
+          if [ "$CAMERA" = panasonic ]; then
+            URL='https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55'
+            SIZE=5604044286
+          else
+            URL='https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=1&rlkey=k3agl6p3ntigncx0dbu0jwu2e'
+            SIZE=5602807486
+          fi
+          curl -fLsS --retry 2 --connect-timeout 20 --max-time 300 --max-filesize 6500000000 "$URL" -o "$VIDEO"
+          test "$(stat -c '%s' "$VIDEO")" = "$SIZE"
+          python benchmark/source_vision/full_neural_inference.py "$VIDEO" dist/archive dist/weights/temporal-heldout-12.pt "$CAMERA" "$PART" 8 dist/scored
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neural-${{ matrix.camera }}-${{ matrix.part }}
+          path: dist/scored/
+          retention-days: 7
+  tracks:
+    needs: infer
+    strategy:
+      fail-fast: false
+      matrix:
+        camera: [panasonic,gopro]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch==2.5.1' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install 'numpy==1.26.4' 'scipy==1.15.3' 'opencv-python-headless==4.10.0.84'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: neural-${{ matrix.camera }}-*
+          path: dist/shards
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-${{ matrix.camera }}
+          run-id: ${{ matrix.camera == 'panasonic' && '49208045347' || '49179602405' }}
+          github-token: ${{ github.token }}
+          path: dist/archive
+      - run: python benchmark/source_vision/full_neural_tracks.py dist/shards dist/archive ${{ matrix.camera }} dist/tracks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-neural-tracks-${{ matrix.camera }}
+          path: |
+            dist/tracks/
+            !dist/tracks/*-scored.jsonl.gz
+          retention-days: 7
+  fusion:
+    needs: tracks
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'torch==2.5.1' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install 'numpy==1.26.4' 'scipy==1.15.3' 'opencv-python-headless==4.10.0.84'
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-neural-tracks-panasonic
+          path: dist/panasonic
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-neural-tracks-gopro
+          path: dist/gopro
+      - run: python benchmark/source_vision/full_neural_fusion.py dist/panasonic dist/gopro dist/fusion
+      - run: node benchmark/source_vision/latest_mht_score.js dist/fusion dist/panasonic dist/latest-score
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-neural-source-and-score
+          path: |
+            dist/fusion/
+            dist/latest-score/
+          retention-days: 7
