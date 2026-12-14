@@ -23,12 +23,27 @@ function collect(pre,post){
 function plausible(f,side){
  return f&&f.chi<=3&&f.peak<=5&&f.velocity.every(v=>norm(v)<=45)&&f.points.every(p=>inCourt(p)&&p[0]>=-.04&&p[0]<=10.04&&p[1]>=-.04&&p[1]<=20.04&&p[2]>=0&&Math.sign(p[1]-10)===side);
 }
-function fitMonoGlass(pre,post,{minGap=.008,maxGap=.24,step=.005,maxSigma=.30}={}){
+function fitMonoGlass(pre,post,{minGap=.008,maxGap=.24,step=.005,maxSigma=.30,anchorFrames=[]}={}){
  const lo=pre.at(-1)?.t,hi=post[0]?.t;
  if(![minGap,maxGap,step,maxSigma].every(Number.isFinite)||minGap<.001||maxGap>.24||step<.002||maxSigma<=0)throw Error('invalid mono fit limits');
  if(!(hi-lo>=minGap-1e-8&&hi-lo<=maxGap+1e-8))return {status:'gap'};
  const c=collect(pre,post);if(!c)return {status:'support'};
  const {samples,side,origin}=c,candidates=[],n=Math.ceil((hi-lo)/step);
+ // Optional earlier measured stereo rays on the SAME uninterrupted pre-arc.
+ // They are separate from mono samples and retain their actual camera origins.
+ const anchors=[];
+ if(anchorFrames.length){
+  if(!Array.isArray(anchorFrames)||anchorFrames.length<2||anchorFrames.length>20||pre[0].t-anchorFrames.at(-1).t>.05+1e-8||!(anchorFrames.at(-1).t<pre[0].t)||pre.at(-1).t-anchorFrames[0].t>.35+1e-8)return {status:'anchor_support'};
+  let previous=-Infinity,peer=null,peerOrigin=null;
+  for(const f of anchorFrames){
+   const rr=f.rayEvidence??[];
+   if(!Number.isFinite(f.t)||f.t<=previous||(previous!==-Infinity&&f.t-previous>.05+1e-8)||rr.length!==2||rr.some(q=>!valid(q)||q.side!==side||q.predicted||q.provenance==='prediction'||q.provenance==='temporal_pixel_supported')||new Set(rr.map(q=>q.camera)).size!==2)return {status:'anchor_support'};
+   const rs=rr.map(ray),a=rs.find(q=>q.camera===c.camera),b=rs.find(q=>q.camera!==c.camera);
+   if(!a||!b||norm(sub(a.origin,origin))>1e-6||norm(sub(a.origin,b.origin))<.05||(peer!==null&&(peer!==b.camera||norm(sub(peerOrigin,b.origin))>1e-6)))return {status:'anchor_support'};
+   peer=b.camera;peerOrigin=b.origin;previous=f.t;anchors.push(...rs.map(r=>({t:f.t,arc:0,r})));
+  }
+  samples.unshift(...anchors);
+ }
  for(let i=0;i<=n;i++){
   const t=lo+(hi-lo)*i/n;
   for(const w of walls){
@@ -62,7 +77,7 @@ function fitMonoGlass(pre,post,{minGap=.008,maxGap=.24,step=.005,maxSigma=.30}={
  }
  if(free&&free.cost-a.cost<12)return {status:'free_flight_competes',delta:free.cost-a.cost};
  const interiorCompetes=!!interior&&interior.cost<=a.cost+12;
- return {status:'conditional_glass',kind:'glass',surface:a.wall.id,camera:c.camera,t:a.t,xyz:a.position,sigma:a.sigma,preVelocity:a.velocity[0],postVelocity:a.velocity[1],velocitySigma:a.velocitySigma,timeInterval,cost:a.cost,interiorAlternative:interior,interiorCompetes,freeAlternative:free,rayCount:samples.length,depthCondition:'assumed_glass_plane',depthIdentified:false,observed:false,confirmed:false,identityCertified:false,scoreEligible:false,immSeedEligible:false};
+ return {status:'conditional_glass',kind:'glass',surface:a.wall.id,camera:c.camera,t:a.t,xyz:a.position,sigma:a.sigma,preVelocity:a.velocity[0],postVelocity:a.velocity[1],velocitySigma:a.velocitySigma,timeInterval,cost:a.cost,interiorAlternative:interior,interiorCompetes,freeAlternative:free,rayCount:samples.length,anchorRayCount:anchors.length,depthCondition:anchors.length?'earlier_stereo_rays_and_assumed_glass_plane':'assumed_glass_plane',depthIdentified:false,observed:false,confirmed:false,identityCertified:false,scoreEligible:false,immSeedEligible:false};
 }
 function scanMonoGlass(frames,{minGap=.025,maxGap=.24,arcSpan=.18,...opts}={}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t))||!(arcSpan>=.06&&arcSpan<=.25))throw Error('invalid mono timeline');
