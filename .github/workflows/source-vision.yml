@@ -1,7 +1,7 @@
 name: SWOOSH source vision regression
 on:
   push:
-    branches: [swoosh/source-vision]
+    branches: [swoosh/source-vision, swoosh/integrated-vision]
     paths: ['benchmark/source_vision/**','tests/source-vision-team.test.js','.github/workflows/source-vision.yml']
   workflow_dispatch:
 permissions:
