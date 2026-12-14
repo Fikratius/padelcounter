@@ -1,0 +1,54 @@
+name: SWOOSH causal neural stationary-reserve audit
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/integrated-stationary.yml','benchmark/source_vision/stationary_context.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'scipy==1.15.3'
+      - run: python benchmark/source_vision/test_stationary_context.py
+      - run: python benchmark/source_vision/test_detector_fusion.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: integrated-yolo-*
+          merge-multiple: true
+          run-id: 49187430731
+          github-token: ${{ github.token }}
+          path: dist/yolo
+      - run: mkdir -p dist/stationary
+      - run: python benchmark/source_vision/stationary_audit.py dist/yolo/panasonic.json dist/yolo/gopro.json dist/stationary/stationary.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-windows-*
+          merge-multiple: true
+          run-id: 49181746509
+          github-token: ${{ github.token }}
+          path: dist/raw
+      - run: |
+          PYTHONPATH=benchmark/source_vision python - <<'PY'
+          from stereo import load,dump
+          from detector_fusion import prepare
+          from mono_stereo import main
+          for mode in ('neural_motion','hybrid_motion'):
+              a,b=[prepare(load('dist/raw/'+c+'.json'),load('dist/yolo/'+c+'.json'),mode) for c in ('panasonic','gopro')]
+              ap,bp='dist/stationary/'+mode+'-panasonic.json','dist/stationary/'+mode+'-gopro.json'
+              dump(ap,a);dump(bp,b)
+              main(ap,bp,'dist/stationary/'+mode+'-tracks.json')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stationary-reserve-audit
+          path: dist/stationary/*.json
+          retention-days: 7

@@ -22,6 +22,10 @@ class Tests(unittest.TestCase):
         n=neural([box(200,200)])
         self.assertEqual(fuse(frame(),n,24,'neural')['candidates'],[[200,200,64]])
         self.assertEqual(fuse(frame(),n,24,'classical')['candidates'],frame()['candidates'])
+    def test_motion_priority_retains_reserve(self):
+        n=neural([dict(box(50,60,.95),persistentStationary=True),dict(box(200,200,.5),persistentStationary=False)])
+        r=fuse(frame(),n,24,'neural_motion')
+        self.assertEqual(r['candidates'],[[200,200,64],[50,60,64]])
     def test_alignment(self):
         d=dict(camera='a',fps=50,calibration_size=[1500,810],segments=[dict(id=1,frames=[frame()])])
         p=dict(d,segments=[dict(id=1,frames=[neural()])])
