@@ -109,7 +109,8 @@ function scanGlassRays(frames,{minGap=.08,maxGap=.24,arcSpan=.20,...fitOptions}=
  for(let k=1;k<fs.length;k++){
   const lo=fs[k-1].t,hi=fs[k].t,gap=hi-lo;
   if(gap<minGap-1e-8||gap>maxGap+1e-8)continue;
-  const pre=fs.slice(0,k).filter(f=>lo-f.t<=arcSpan+1e-8),post=fs.slice(k).filter(f=>f.t-hi<=arcSpan+1e-8);
+  let left=k-1,right=k;while(left>0&&lo-fs[left-1].t<=arcSpan+1e-8)left--;while(right+1<fs.length&&fs[right+1].t-hi<=arcSpan+1e-8)right++;
+  const pre=fs.slice(left,k),post=fs.slice(k,right+1);
   const o=fitGlassRays(pre,post,{...fitOptions,minGap,maxGap});status[o.status]=(status[o.status]??0)+1;
   if(o.status==='hypothesis')events.push({...o,readyAt:post.at(-1).t});
  }
