@@ -17,7 +17,7 @@ function response(f,x,y,k,noise){
  let v=0;for(const p of k){const z=sample(f,x+p.x,y+p.y);if(!Number.isFinite(z))return NaN;v+=p.w*z;}return v/noise;
 }
 function positionAt(p,f,i,t){return p.points?p.points[i]:[p.x+p.vx*(f.t-t),p.y+p.vy*(f.t-t)];}
-function detect(frames,proposals,{noise=1,threshold=5,margin=.5,minSupport=3,sigma=.85}={}){
+function rankPaths(frames,proposals,{noise=1,minSupport=3,sigma=.85}={}){
  if(!Number.isFinite(noise)||noise<=0||frames.length<3||!frames.every((f,i)=>Number.isFinite(f.t)&&(!i||f.t>frames[i-1].t)&&f.pixels.length===f.width*f.height))throw Error('invalid image sequence');
  const k=kernel(sigma),t=frames[0].t,rank=[];
  for(const p of proposals){
@@ -28,12 +28,22 @@ function detect(frames,proposals,{noise=1,threshold=5,margin=.5,minSupport=3,sig
   // Correlation and trial count affect the null distribution. This score is
   // not a probability; calibrate threshold on held-out real negative windows.
   const score=z.reduce((a,b)=>a+b,0)/Math.sqrt(z.length);
-  if(support>=minSupport)rank.push({p,score,support,peak:Math.max(...z)});
+  if(support>=minSupport)rank.push({p,score,support,peak:Math.max(...z),responses:z});
  }
- rank.sort((a,b)=>b.score-a.score);const best=rank[0];if(!best)return null;
+ return rank.sort((a,b)=>b.score-a.score);
+}
+function pathDistance(a,b,frames){const t=frames[0].t;return Math.max(...frames.map((f,i)=>Math.hypot(...positionAt(a,f,i,t).map((v,j)=>v-positionAt(b,f,i,t)[j]))));}
+function detect(frames,proposals,{threshold=5,margin=.5,...options}={}){
+ const rank=rankPaths(frames,proposals,options),t=frames[0].t,best=rank[0];if(!best)return null;
  const end=p=>positionAt(p,frames.at(-1),frames.length-1,t);
  const rival=rank.find(r=>{const indices=r.p.points||best.p.points?frames.map((_,i)=>i):[0,frames.length-1];return indices.some(i=>Math.hypot(...positionAt(r.p,frames[i],i,t).map((v,j)=>v-positionAt(best.p,frames[i],i,t)[j]))>2);});
  if(best.score<threshold||(rival&&best.score-rival.score<margin))return null;
  return {...best,xy:end(best.p),t:frames.at(-1).t,confirmed:false,identityCertified:false,observed:false,source:'temporal_pixel_hypothesis'};
 }
-module.exports={detect,response,kernel,positionAt};
+// Keep spatially distinct alternatives; near-duplicates must not crowd the beam.
+function alternatives(frames,proposals,{threshold=5,limit=8,scoreDrop=3,...options}={}){
+ const ranked=rankPaths(frames,proposals,options),out=[];
+ for(const r of ranked){if(r.score<threshold||r.score<ranked[0].score-scoreDrop)break;if(out.some(q=>pathDistance(q.p,r.p,frames)<=1.25))continue;out.push(r);if(out.length>=limit)break;}
+ return out;
+}
+module.exports={detect,response,kernel,positionAt,alternatives,pathDistance};
