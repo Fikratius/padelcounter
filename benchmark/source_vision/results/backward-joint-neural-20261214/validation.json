@@ -1,0 +1,346 @@
+{
+  "windows": [
+    {
+      "id": 12,
+      "start": 195.56,
+      "end": 197.04,
+      "variants": {
+        "geometry64": {
+          "hypotheses": 30,
+          "pairs": 30,
+          "ambiguous": 1,
+          "oracle": [
+            {
+              "correct": 0,
+              "wrong": 15,
+              "missing": 13
+            },
+            {
+              "correct": 0,
+              "wrong": 10,
+              "missing": 13
+            }
+          ],
+          "selected": [
+            {
+              "correct": 0,
+              "wrong": 13,
+              "missing": 15
+            },
+            {
+              "correct": 0,
+              "wrong": 7,
+              "missing": 16
+            }
+          ]
+        },
+        "neural64": {
+          "hypotheses": 46,
+          "pairs": 45,
+          "ambiguous": 0,
+          "oracle": [
+            {
+              "correct": 13,
+              "wrong": 7,
+              "missing": 8
+            },
+            {
+              "correct": 13,
+              "wrong": 6,
+              "missing": 4
+            }
+          ],
+          "selected": [
+            {
+              "correct": 12,
+              "wrong": 5,
+              "missing": 11
+            },
+            {
+              "correct": 11,
+              "wrong": 4,
+              "missing": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "start": 304.12,
+      "end": 304.65999999999997,
+      "variants": {
+        "geometry64": {
+          "hypotheses": 6,
+          "pairs": 7,
+          "ambiguous": 0,
+          "oracle": [
+            {
+              "correct": 0,
+              "wrong": 6,
+              "missing": 1
+            },
+            {
+              "correct": 0,
+              "wrong": 8,
+              "missing": 4
+            }
+          ],
+          "selected": [
+            {
+              "correct": 0,
+              "wrong": 5,
+              "missing": 2
+            },
+            {
+              "correct": 0,
+              "wrong": 6,
+              "missing": 6
+            }
+          ]
+        },
+        "neural64": {
+          "hypotheses": 6,
+          "pairs": 7,
+          "ambiguous": 0,
+          "oracle": [
+            {
+              "correct": 0,
+              "wrong": 6,
+              "missing": 1
+            },
+            {
+              "correct": 0,
+              "wrong": 8,
+              "missing": 4
+            }
+          ],
+          "selected": [
+            {
+              "correct": 0,
+              "wrong": 5,
+              "missing": 2
+            },
+            {
+              "correct": 0,
+              "wrong": 6,
+              "missing": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "start": 393.0,
+      "end": 394.03999999999996,
+      "variants": {
+        "geometry64": {
+          "hypotheses": 24,
+          "pairs": 24,
+          "ambiguous": 0,
+          "oracle": [
+            {
+              "correct": 6,
+              "wrong": 1,
+              "missing": 2
+            },
+            {
+              "correct": 2,
+              "wrong": 0,
+              "missing": 4
+            }
+          ],
+          "selected": [
+            {
+              "correct": 4,
+              "wrong": 0,
+              "missing": 5
+            },
+            {
+              "correct": 0,
+              "wrong": 0,
+              "missing": 6
+            }
+          ]
+        },
+        "neural64": {
+          "hypotheses": 22,
+          "pairs": 24,
+          "ambiguous": 0,
+          "oracle": [
+            {
+              "correct": 6,
+              "wrong": 0,
+              "missing": 3
+            },
+            {
+              "correct": 2,
+              "wrong": 0,
+              "missing": 4
+            }
+          ],
+          "selected": [
+            {
+              "correct": 4,
+              "wrong": 0,
+              "missing": 5
+            },
+            {
+              "correct": 0,
+              "wrong": 0,
+              "missing": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 36,
+      "start": 676.68,
+      "end": 677.88,
+      "variants": {
+        "geometry64": {
+          "hypotheses": 44,
+          "pairs": 39,
+          "ambiguous": 1,
+          "oracle": [
+            {
+              "correct": 8,
+              "wrong": 1,
+              "missing": 2
+            },
+            {
+              "correct": 10,
+              "wrong": 1,
+              "missing": 3
+            }
+          ],
+          "selected": [
+            {
+              "correct": 6,
+              "wrong": 0,
+              "missing": 5
+            },
+            {
+              "correct": 8,
+              "wrong": 0,
+              "missing": 6
+            }
+          ]
+        },
+        "neural64": {
+          "hypotheses": 46,
+          "pairs": 35,
+          "ambiguous": 0,
+          "oracle": [
+            {
+              "correct": 8,
+              "wrong": 2,
+              "missing": 1
+            },
+            {
+              "correct": 10,
+              "wrong": 2,
+              "missing": 2
+            }
+          ],
+          "selected": [
+            {
+              "correct": 6,
+              "wrong": 0,
+              "missing": 5
+            },
+            {
+              "correct": 9,
+              "wrong": 0,
+              "missing": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 52,
+      "start": 1020.12,
+      "end": 1021.6400000000001,
+      "variants": {
+        "geometry64": {
+          "hypotheses": 52,
+          "pairs": 37,
+          "ambiguous": 1,
+          "oracle": [
+            {
+              "correct": 8,
+              "wrong": 0,
+              "missing": 7
+            },
+            {
+              "correct": 11,
+              "wrong": 0,
+              "missing": 3
+            }
+          ],
+          "selected": [
+            {
+              "correct": 8,
+              "wrong": 0,
+              "missing": 7
+            },
+            {
+              "correct": 7,
+              "wrong": 0,
+              "missing": 7
+            }
+          ]
+        },
+        "neural64": {
+          "hypotheses": 61,
+          "pairs": 54,
+          "ambiguous": 0,
+          "oracle": [
+            {
+              "correct": 10,
+              "wrong": 0,
+              "missing": 5
+            },
+            {
+              "correct": 13,
+              "wrong": 0,
+              "missing": 1
+            }
+          ],
+          "selected": [
+            {
+              "correct": 10,
+              "wrong": 0,
+              "missing": 5
+            },
+            {
+              "correct": 11,
+              "wrong": 0,
+              "missing": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "totals": {
+    "geometry64": {
+      "correct": 33,
+      "wrong": 31,
+      "missing": 75
+    },
+    "neural64": {
+      "correct": 63,
+      "wrong": 20,
+      "missing": 56
+    }
+  },
+  "scoreEligible": false,
+  "limitations": [
+    "Historical development marks, not independent evaluation.",
+    "Window bounds from mark timestamps; no coordinates in inference."
+  ]
+}
