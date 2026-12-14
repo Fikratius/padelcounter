@@ -27,7 +27,21 @@ function generate(kind,fps,gap,noise,seed,mirror=false){
   }
   const f={t,rayEvidence:rays};all.push(f);if(rays.length)fs.push(f);
  }
- return {pre:fs.filter(f=>f.t<t0),post:fs.filter(f=>f.t>t0),frames:all,truth:pos(t0)};
+ const anchorFrames=[];
+ const pre=fs.filter(f=>f.t<t0),peer=cams.find(c=>c.side===camera.side&&c.camera!==camera.camera);
+ for(let i=Math.ceil((pre[0]?.t??0)*fps)-1;i>=Math.ceil((pre[0]?.t??0)*fps)-Math.floor(.10*fps);i--){
+  const t=i/fps;if(t>=pre[0].t-1e-8)continue;
+  const p=pos(t),v=[p[1]-10,p[0]-5,p[2]],rayEvidence=[];
+  for(const cam of [camera,peer]){
+   const D=v.map((x,j)=>x-cam.origin[j]),depth=dot(D,cam.f);
+   const u=profile.width/2+fx*dot(D,cam.right)/depth+noise*rand(),q=profile.height/2-fy*D[2]/depth+noise*rand();
+   if(depth<=.045||u<0||u>=profile.width||q<0||q>=profile.height)continue;
+   const h=(u-profile.width/2)/fx,vert=(profile.height/2-q)/fy;
+   rayEvidence.push({camera:cam.camera,side:cam.side,origin:cam.origin,direction:[cam.f[0]+h*cam.right[0],cam.f[1]+h*cam.right[1],vert],angularSigma:Math.max(.15,noise/Math.sqrt(3))/Math.min(fx,fy)});
+  }
+  if(rayEvidence.length!==2)break;anchorFrames.unshift({t,rayEvidence});
+ }
+ return {pre,post:fs.filter(f=>f.t>t0),frames:all,anchorFrames,truth:pos(t0)};
 }
 function run(){
  const rows=[];
