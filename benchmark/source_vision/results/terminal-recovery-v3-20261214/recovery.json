@@ -1,0 +1,1603 @@
+{
+  "windows": [
+    {
+      "id": 0,
+      "start": 0,
+      "end": 90,
+      "counts": {
+        "empty": 3459,
+        "anchored": 347,
+        "stableFlight": 191,
+        "recovered": 29
+      },
+      "paths": [
+        {
+          "xyz": [
+            4.248222319402976,
+            10.245632379370583,
+            1.3909237221695516
+          ],
+          "sep": 0.024757502930977112,
+          "clockResidual": 0.0072635561992937525,
+          "rayCondition": 23.534491068344128,
+          "transport": [
+            -0.049991976906443206,
+            0.09680535302740756,
+            -0.010456527884407398
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 85,
+          "gopro_frame": 103,
+          "a": [
+            699.267,
+            321.367
+          ],
+          "b": [
+            680.692,
+            410.231
+          ],
+          "rawIndices": [
+            7,
+            0
+          ],
+          "readyAt": 2.04,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            75,
+            80,
+            81,
+            82,
+            83,
+            84,
+            86,
+            87
+          ],
+          "fitRms": [
+            1.4419210139902012,
+            0.9421581252681454
+          ]
+        },
+        {
+          "xyz": [
+            7.694663001430253,
+            1.1413399616478772,
+            1.7654049227575157
+          ],
+          "sep": 0.0025034800625978243,
+          "clockResidual": -0.0028733931175901617,
+          "rayCondition": 14.395941558511064,
+          "transport": [
+            -0.00140650270213969,
+            -0.006548137235112233,
+            0.0027485846514047015
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 259,
+          "gopro_frame": 311,
+          "a": [
+            1074.0,
+            521.5
+          ],
+          "b": [
+            1071.81,
+            706.714
+          ],
+          "rawIndices": [
+            27,
+            0
+          ],
+          "readyAt": 5.5,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            260
+          ],
+          "fitRms": [
+            2.4607805227616004,
+            2.442012954665429
+          ]
+        },
+        {
+          "xyz": [
+            7.768938383786879,
+            1.3155883742941228,
+            1.6954521594687877
+          ],
+          "sep": 0.003834676679285057,
+          "clockResidual": 0.007172708574954001,
+          "rayCondition": 14.639471754443038,
+          "transport": [
+            0.002869868100247509,
+            0.012738320597132497,
+            -0.008660182349678414
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 261,
+          "gopro_frame": 314,
+          "a": [
+            1077.289,
+            521.533
+          ],
+          "b": [
+            1075.0,
+            703.5
+          ],
+          "rawIndices": [
+            3,
+            29
+          ],
+          "readyAt": 5.56,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            260,
+            262,
+            263
+          ],
+          "fitRms": [
+            2.5296011205284277,
+            2.4836741407767797
+          ]
+        },
+        {
+          "xyz": [
+            7.558944907619214,
+            8.370024553663363,
+            1.9765394762960604
+          ],
+          "sep": 0.07996718195658964,
+          "clockResidual": 0.007633725500403976,
+          "rayCondition": 21.616720087138535,
+          "transport": [
+            -0.0017769227257908482,
+            0.14061977365166492,
+            -0.005363635512730372
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 286,
+          "gopro_frame": 344,
+          "a": [
+            938.636,
+            309.303
+          ],
+          "b": [
+            929.208,
+            408.292
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 6.06,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            283,
+            284,
+            285,
+            287,
+            288
+          ],
+          "fitRms": [
+            2.5479096143839897,
+            2.5435848621561985
+          ]
+        },
+        {
+          "xyz": [
+            7.480713239890815,
+            9.917285221215487,
+            1.94445716806113
+          ],
+          "sep": 0.06913797637322765,
+          "clockResidual": 0.007725928885492728,
+          "rayCondition": 23.127738025693816,
+          "transport": [
+            -0.0034137130752110775,
+            0.13170661441865053,
+            -0.010359612640932063
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 291,
+          "gopro_frame": 350,
+          "a": [
+            918.038,
+            289.154
+          ],
+          "b": [
+            909.2,
+            378.067
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 6.16,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            283,
+            284,
+            285,
+            287,
+            288,
+            289,
+            290,
+            292,
+            293
+          ],
+          "fitRms": [
+            2.6320594530043735,
+            2.62395749471733
+          ]
+        },
+        {
+          "xyz": [
+            0.7519113921867575,
+            13.650415084602585,
+            1.8900254644764742
+          ],
+          "sep": 0.023207322596609053,
+          "clockResidual": 0.004779487844869479,
+          "rayCondition": 26.635550650976302,
+          "transport": [
+            -0.0023025761468233293,
+            -0.04567881203386985,
+            -0.008384802739036266
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 674,
+          "gopro_frame": 809,
+          "a": [
+            507.478,
+            251.696
+          ],
+          "b": [
+            481.926,
+            323.037
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 13.82,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            662,
+            663,
+            664,
+            665,
+            666,
+            667,
+            669,
+            672,
+            673,
+            675,
+            676
+          ],
+          "fitRms": [
+            0.6682616065505851,
+            0.6608498682947479
+          ]
+        },
+        {
+          "xyz": [
+            2.506434006782695,
+            8.203241599937078,
+            3.6423200502275725
+          ],
+          "sep": 0.01193092152969791,
+          "clockResidual": 0.008098809708105392,
+          "rayCondition": 19.568297762093767,
+          "transport": [
+            0.011785019256470576,
+            -0.06162254160384499,
+            -0.017013001705100835
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 854,
+          "gopro_frame": 1025,
+          "a": [
+            557.041,
+            188.469
+          ],
+          "b": [
+            538.397,
+            292.449
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 17.400000000000002,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            842,
+            843,
+            844,
+            845,
+            846,
+            847,
+            848,
+            849,
+            850,
+            851,
+            852,
+            853,
+            855
+          ],
+          "fitRms": [
+            0.695910801498663,
+            0.6730852654415371
+          ]
+        },
+        {
+          "xyz": [
+            2.5478532460369925,
+            8.062547466576632,
+            3.5294058879655688
+          ],
+          "sep": 0.017123424242994095,
+          "clockResidual": 0.0014628775031297891,
+          "rayCondition": 19.731436044781884,
+          "transport": [
+            0.0022339422966860217,
+            -0.011510955323189288,
+            -0.003544052964823024
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 856,
+          "gopro_frame": 1027,
+          "a": [
+            558.847,
+            198.525
+          ],
+          "b": [
+            540.633,
+            301.911
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 17.46,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            844,
+            845,
+            846,
+            847,
+            848,
+            849,
+            850,
+            851,
+            852,
+            853,
+            855,
+            858
+          ],
+          "fitRms": [
+            0.677109404624673,
+            0.673084469180236
+          ]
+        },
+        {
+          "xyz": [
+            2.6841980048638825,
+            7.299369113268279,
+            3.3234283053572353
+          ],
+          "sep": 0.0009505625472284159,
+          "clockResidual": 0.004873046990709895,
+          "rayCondition": 18.779631058406693,
+          "transport": [
+            0.008255825090816515,
+            -0.04295099263767252,
+            -0.015008727231224593
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 860,
+          "gopro_frame": 1032,
+          "a": [
+            562.319,
+            222.847
+          ],
+          "b": [
+            544.138,
+            335.05
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 17.48,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            848,
+            849,
+            850,
+            851,
+            852,
+            853,
+            855,
+            858,
+            859
+          ],
+          "fitRms": [
+            0.6571813746345646,
+            0.6630023814706133
+          ]
+        },
+        {
+          "xyz": [
+            2.771898852488138,
+            6.830185281523711,
+            3.217993588963916
+          ],
+          "sep": 0.013703599732296526,
+          "clockResidual": -0.0017628852142621554,
+          "rayCondition": 18.70078521939474,
+          "transport": [
+            -0.0030604848917640043,
+            0.015177742804805482,
+            0.006098540610465303
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 862,
+          "gopro_frame": 1034,
+          "a": [
+            563.908,
+            237.197
+          ],
+          "b": [
+            547.075,
+            350.836
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 17.48,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            850,
+            851,
+            852,
+            853,
+            855,
+            858,
+            859
+          ],
+          "fitRms": [
+            0.701263687817604,
+            0.6056461499093343
+          ]
+        },
+        {
+          "xyz": [
+            2.809599453042565,
+            6.623103039836365,
+            3.0463603041811096
+          ],
+          "sep": 0.005943110841528314,
+          "clockResidual": 0.008283216478279343,
+          "rayCondition": 17.936731662982755,
+          "transport": [
+            0.013267537257740374,
+            -0.07053343745764927,
+            -0.032080896251023915
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 864,
+          "gopro_frame": 1037,
+          "a": [
+            565.585,
+            254.049
+          ],
+          "b": [
+            549.154,
+            375.138
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 17.62,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            852,
+            853,
+            855,
+            858,
+            859,
+            866
+          ],
+          "fitRms": [
+            0.7434405429546237,
+            0.7433507507527874
+          ]
+        },
+        {
+          "xyz": [
+            5.224701544087363,
+            13.681278986470677,
+            0.9594003763041274
+          ],
+          "sep": 0.06387134475375195,
+          "clockResidual": 0.004322538201670056,
+          "rayCondition": 27.129732162523528,
+          "transport": [
+            0.000726989969444646,
+            0.047923614123146746,
+            -0.015612716976526506
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 1192,
+          "gopro_frame": 1430,
+          "a": [
+            762.727,
+            302.273
+          ],
+          "b": [
+            747.5,
+            374.0
+          ],
+          "rawIndices": [
+            17,
+            11
+          ],
+          "readyAt": 24.16,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            1180,
+            1181,
+            1182,
+            1183,
+            1184,
+            1187,
+            1189,
+            1191,
+            1193
+          ],
+          "fitRms": [
+            1.7863038916307632,
+            1.7913744762756716
+          ]
+        },
+        {
+          "xyz": [
+            4.234611669737417,
+            8.18632089215814,
+            2.010671474153988
+          ],
+          "sep": 0.025760404770594724,
+          "clockResidual": -0.0038794957890786463,
+          "rayCondition": 20.8901721067869,
+          "transport": [
+            0.005059138387708473,
+            0.05068966776933804,
+            0.00471778403784875
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 1290,
+          "gopro_frame": 1547,
+          "a": [
+            691.75,
+            310.188
+          ],
+          "b": [
+            677.333,
+            412.75
+          ],
+          "rawIndices": [
+            2,
+            0
+          ],
+          "readyAt": 26.15,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            1278,
+            1279,
+            1280,
+            1281,
+            1282,
+            1285,
+            1286,
+            1287,
+            1288,
+            1289
+          ],
+          "fitRms": [
+            1.2179153233778477,
+            1.2063109392798153
+          ]
+        },
+        {
+          "xyz": [
+            4.209686418833626,
+            8.021294550721654,
+            1.9591493926470616
+          ],
+          "sep": 0.025945695837768422,
+          "clockResidual": -0.0071974618915646715,
+          "rayCondition": 20.978374709932744,
+          "transport": [
+            0.00921281577117238,
+            0.09786170963236303,
+            0.008901017317203535
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 1291,
+          "gopro_frame": 1548,
+          "a": [
+            689.407,
+            316.593
+          ],
+          "b": [
+            675.438,
+            419.062
+          ],
+          "rawIndices": [
+            5,
+            0
+          ],
+          "readyAt": 26.15,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            1279,
+            1280,
+            1281,
+            1282,
+            1285,
+            1286,
+            1287,
+            1288,
+            1289
+          ],
+          "fitRms": [
+            1.165099874596735,
+            1.1750724043835075
+          ]
+        },
+        {
+          "xyz": [
+            4.17901370501828,
+            7.7733609587919625,
+            1.9303518249423142
+          ],
+          "sep": 0.022429068548868267,
+          "clockResidual": 0.0061666059034664045,
+          "rayCondition": 19.879345741146594,
+          "transport": [
+            -0.007998472067269505,
+            -0.08279374784513736,
+            -0.009296962871256673
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 1292,
+          "gopro_frame": 1550,
+          "a": [
+            686.121,
+            322.848
+          ],
+          "b": [
+            670.533,
+            433.133
+          ],
+          "rawIndices": [
+            2,
+            0
+          ],
+          "readyAt": 26.18,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            1280,
+            1281,
+            1282,
+            1285,
+            1286,
+            1287,
+            1288,
+            1289,
+            1294
+          ],
+          "fitRms": [
+            1.1357744548073152,
+            1.1251143839900408
+          ]
+        },
+        {
+          "xyz": [
+            6.550113205928602,
+            8.042380470528386,
+            1.3124286392154696
+          ],
+          "sep": 0.047219971913354156,
+          "clockResidual": -0.006733733444612255,
+          "rayCondition": 20.787089200616368,
+          "transport": [
+            -0.03870949079357133,
+            -0.10322745212586772,
+            0.007605894790367315
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 1678,
+          "gopro_frame": 2012,
+          "a": [
+            863.904,
+            362.75
+          ],
+          "b": [
+            852.675,
+            470.4
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 33.9,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            1674,
+            1676,
+            1677,
+            1679,
+            1680
+          ],
+          "fitRms": [
+            2.2811187334782796,
+            2.2628996691319934
+          ]
+        },
+        {
+          "xyz": [
+            5.386083910763691,
+            3.8541680596885497,
+            3.1244911366321415
+          ],
+          "sep": 0.014566098052869507,
+          "clockResidual": -0.005350682668264994,
+          "rayCondition": 15.63509985585193,
+          "transport": [
+            0.012742490480992418,
+            0.03754872988677788,
+            0.01877411409642077
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 1753,
+          "gopro_frame": 2102,
+          "a": [
+            785.732,
+            292.821
+          ],
+          "b": [
+            778.897,
+            437.966
+          ],
+          "rawIndices": [
+            2,
+            0
+          ],
+          "readyAt": 35.32,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            1741,
+            1742,
+            1743,
+            1744,
+            1745,
+            1746,
+            1747,
+            1748,
+            1749,
+            1750,
+            1751
+          ],
+          "fitRms": [
+            1.5273058766799805,
+            1.534882934797547
+          ]
+        },
+        {
+          "xyz": [
+            5.325236534270551,
+            3.79649273504761,
+            3.024250990595765
+          ],
+          "sep": 0.005603732677319204,
+          "clockResidual": 0.008013385126766082,
+          "rayCondition": 14.968456556950418,
+          "transport": [
+            -0.01933079584032861,
+            -0.055596357975459997,
+            -0.03029335443651228
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 1754,
+          "gopro_frame": 2104,
+          "a": [
+            778.667,
+            304.0
+          ],
+          "b": [
+            770.629,
+            457.742
+          ],
+          "rawIndices": [
+            24,
+            0
+          ],
+          "readyAt": 35.419999999999995,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            1742,
+            1743,
+            1744,
+            1745,
+            1746,
+            1747,
+            1748,
+            1749,
+            1750,
+            1751,
+            1756
+          ],
+          "fitRms": [
+            1.4578489051014674,
+            1.49324681178073
+          ]
+        },
+        {
+          "xyz": [
+            4.499841634744499,
+            15.672005894257449,
+            0.7473102777993343
+          ],
+          "sep": 0.047029600905725256,
+          "clockResidual": 0.0022127064305976774,
+          "rayCondition": 29.271568757199475,
+          "transport": [
+            -0.0016526757348816839,
+            0.01619900744085708,
+            -0.011460945760439122
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 2525,
+          "gopro_frame": 3028,
+          "a": [
+            724.059,
+            291.882
+          ],
+          "b": [
+            707.2,
+            355.4
+          ],
+          "rawIndices": [
+            8,
+            0
+          ],
+          "readyAt": 50.839999999999996,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            2514,
+            2515,
+            2516,
+            2517,
+            2518,
+            2519,
+            2520,
+            2521,
+            2524,
+            2526,
+            2527
+          ],
+          "fitRms": [
+            1.3302036463065463,
+            1.3292535359934308
+          ]
+        },
+        {
+          "xyz": [
+            4.424484813730556,
+            16.323886239133984,
+            0.2985900239214301
+          ],
+          "sep": 0.025984487866631698,
+          "clockResidual": 0.005622875918177783,
+          "rayCondition": 29.9838676534202,
+          "transport": [
+            -0.004063095142964605,
+            0.03908080148986822,
+            -0.0330859294010221
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 2529,
+          "gopro_frame": 3033,
+          "a": [
+            720.6,
+            307.5
+          ],
+          "b": [
+            704.5,
+            370.0
+          ],
+          "rawIndices": [
+            14,
+            0
+          ],
+          "readyAt": 50.86,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            2517,
+            2518,
+            2519,
+            2520,
+            2521,
+            2524,
+            2526,
+            2527,
+            2528
+          ],
+          "fitRms": [
+            1.284334734444402,
+            1.282047493888488
+          ]
+        },
+        {
+          "xyz": [
+            6.2506520621279025,
+            9.461349299427493,
+            1.763949055870969
+          ],
+          "sep": 0.043387319702336356,
+          "clockResidual": 0.002496095389616926,
+          "rayCondition": 22.067896343892087,
+          "transport": [
+            -0.009959098081025755,
+            -0.03253780704645916,
+            -0.003500502548872993
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 3445,
+          "gopro_frame": 4131,
+          "a": [
+            835.545,
+            307.818
+          ],
+          "b": [
+            825.182,
+            403.364
+          ],
+          "rawIndices": [
+            8,
+            0
+          ],
+          "readyAt": 69.24,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            3433,
+            3435,
+            3436,
+            3438,
+            3441,
+            3442,
+            3443,
+            3447
+          ],
+          "fitRms": [
+            2.387992026802661,
+            2.3835440163680373
+          ]
+        },
+        {
+          "xyz": [
+            6.0174593090955515,
+            8.56452363334226,
+            1.7169786723040352
+          ],
+          "sep": 0.04839519734902177,
+          "clockResidual": -0.007457802917826939,
+          "rayCondition": 21.858217632699425,
+          "transport": [
+            0.029245098698144484,
+            0.0957450478256826,
+            0.014425560405290415
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 3448,
+          "gopro_frame": 4134,
+          "a": [
+            822.921,
+            324.868
+          ],
+          "b": [
+            814.0,
+            422.833
+          ],
+          "rawIndices": [
+            5,
+            0
+          ],
+          "readyAt": 69.24,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            3436,
+            3438,
+            3441,
+            3442,
+            3443,
+            3447
+          ],
+          "fitRms": [
+            2.28448916772267,
+            2.2834564066141567
+          ]
+        },
+        {
+          "xyz": [
+            5.634502397031316,
+            10.157180573140305,
+            1.5706973086251907
+          ],
+          "sep": 0.05367597992389879,
+          "clockResidual": -0.0072693288654051,
+          "rayCondition": 22.70803373305698,
+          "transport": [
+            0.020206864194281905,
+            -0.1119293388608259,
+            0.009150342241675831
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 4001,
+          "gopro_frame": 4797,
+          "a": [
+            791.759,
+            310.724
+          ],
+          "b": [
+            780.7,
+            402.8
+          ],
+          "rawIndices": [
+            2,
+            0
+          ],
+          "readyAt": 80.36,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            3989,
+            3993,
+            3996,
+            3997,
+            3998,
+            3999,
+            4000,
+            4002,
+            4003
+          ],
+          "fitRms": [
+            2.2685621924101973,
+            2.1586741064130717
+          ]
+        },
+        {
+          "xyz": [
+            3.697671837260356,
+            9.171164611150342,
+            1.5191484266995046
+          ],
+          "sep": 0.011573361393101394,
+          "clockResidual": 0.0079401623921882,
+          "rayCondition": 22.47341560069993,
+          "transport": [
+            -0.033868660661725176,
+            0.07100244214576848,
+            0.009024821341292642
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 4283,
+          "gopro_frame": 5136,
+          "a": [
+            657.486,
+            329.297
+          ],
+          "b": [
+            639.391,
+            424.391
+          ],
+          "rawIndices": [
+            1,
+            0
+          ],
+          "readyAt": 86.0,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            4274,
+            4278,
+            4279,
+            4280,
+            4281,
+            4282,
+            4284,
+            4285
+          ],
+          "fitRms": [
+            0.9202249401054546,
+            0.8537882941087053
+          ]
+        },
+        {
+          "xyz": [
+            2.8701707103630483,
+            10.910387087888148,
+            1.5700357236630045
+          ],
+          "sep": 0.014902070555534866,
+          "clockResidual": 0.008124569162347939,
+          "rayCondition": 24.11116712564421,
+          "transport": [
+            -0.03318818456234144,
+            0.06656180530806037,
+            -0.005466839306695674
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 4293,
+          "gopro_frame": 5148,
+          "a": [
+            612.588,
+            301.0
+          ],
+          "b": [
+            591.3,
+            386.0
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 86.14,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            4281,
+            4282,
+            4284,
+            4285,
+            4286,
+            4287,
+            4288,
+            4289,
+            4291,
+            4292
+          ],
+          "fitRms": [
+            0.7783267372127687,
+            0.7848304454895555
+          ]
+        },
+        {
+          "xyz": [
+            3.7970347470758714,
+            6.539023656486748,
+            4.167083761028344
+          ],
+          "sep": 0.02266833073390797,
+          "clockResidual": 1.4738556686211268e-05,
+          "rayCondition": 17.720499513080192,
+          "transport": [
+            4.4648404644954334e-05,
+            -0.00011696958791716543,
+            -4.128852698673641e-05
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 4396,
+          "gopro_frame": 5271,
+          "a": [
+            643.391,
+            160.062
+          ],
+          "b": [
+            631.034,
+            276.0
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 88.2,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            4387,
+            4388,
+            4389,
+            4392,
+            4393,
+            4394,
+            4395
+          ],
+          "fitRms": [
+            0.6410056809753862,
+            0.6177480964157553
+          ]
+        },
+        {
+          "xyz": [
+            3.859771408916809,
+            6.47809333238889,
+            4.089770133752605
+          ],
+          "sep": 0.008089383597245883,
+          "clockResidual": -0.003303227545799814,
+          "rayCondition": 17.841404213453966,
+          "transport": [
+            -0.010006667765318411,
+            0.026215400398758956,
+            0.00984798137795369
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 4397,
+          "gopro_frame": 5272,
+          "a": [
+            649.117,
+            167.217
+          ],
+          "b": [
+            635.045,
+            282.642
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 88.2,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            4387,
+            4388,
+            4389,
+            4392,
+            4393,
+            4394,
+            4395
+          ],
+          "fitRms": [
+            0.6410056809754284,
+            0.6177480964157185
+          ]
+        },
+        {
+          "xyz": [
+            3.9160147915845602,
+            6.311920984563139,
+            4.031781972361793
+          ],
+          "sep": 0.001936823079531378,
+          "clockResidual": -0.006621193648271628,
+          "rayCondition": 17.855876690795906,
+          "transport": [
+            -0.020057983935238843,
+            0.052547770385321595,
+            0.02093122388171345
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 4398,
+          "gopro_frame": 5273,
+          "a": [
+            653.254,
+            173.763
+          ],
+          "b": [
+            638.204,
+            289.52
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 88.2,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            4387,
+            4388,
+            4389,
+            4392,
+            4393,
+            4394,
+            4395
+          ],
+          "fitRms": [
+            0.6410056809754301,
+            0.6177480964157533
+          ]
+        },
+        {
+          "xyz": [
+            4.285750483297875,
+            5.220445005472066,
+            3.6167677437205494
+          ],
+          "sep": 0.0004947181089441865,
+          "clockResidual": 0.006835077531846423,
+          "rayCondition": 16.102991956418666,
+          "transport": [
+            0.020728414974077475,
+            -0.05475337309508106,
+            -0.029316587016181592
+          ],
+          "modelAssisted": true,
+          "confirmed": false,
+          "frame": 4404,
+          "gopro_frame": 5281,
+          "a": [
+            680.841,
+            223.397
+          ],
+          "b": [
+            671.333,
+            358.667
+          ],
+          "rawIndices": [
+            0,
+            0
+          ],
+          "readyAt": 88.34,
+          "source": "model_assisted_two_source_rays",
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "anchorFrames": [
+            4392,
+            4393,
+            4394,
+            4395,
+            4401,
+            4402
+          ],
+          "fitRms": [
+            0.444994571911858,
+            0.4642429866490735
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 194.8,
+      "end": 197.0,
+      "counts": {
+        "empty": 46,
+        "anchored": 10,
+        "stableFlight": 4
+      },
+      "paths": [],
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 17,
+          "wrong": 0,
+          "missing": 11
+        },
+        "gopro": {
+          "correct": 14,
+          "wrong": 0,
+          "missing": 9
+        }
+      },
+      "updatedMarks": {
+        "panasonic": {
+          "correct": 17,
+          "wrong": 0,
+          "missing": 11
+        },
+        "gopro": {
+          "correct": 14,
+          "wrong": 0,
+          "missing": 9
+        }
+      }
+    },
+    {
+      "id": 20,
+      "start": 355.4,
+      "end": 357.6,
+      "counts": {
+        "empty": 42
+      },
+      "paths": [],
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 15,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 11,
+          "wrong": 0,
+          "missing": 11
+        }
+      },
+      "updatedMarks": {
+        "panasonic": {
+          "correct": 15,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 11,
+          "wrong": 0,
+          "missing": 11
+        }
+      }
+    },
+    {
+      "id": 52,
+      "start": 1019.6,
+      "end": 1021.7,
+      "counts": {
+        "empty": 47,
+        "anchored": 21,
+        "stableFlight": 14
+      },
+      "paths": [],
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 8,
+          "wrong": 0,
+          "missing": 6
+        }
+      },
+      "updatedMarks": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 8,
+          "wrong": 0,
+          "missing": 6
+        }
+      }
+    }
+  ],
+  "added": 29,
+  "scoreEligible": false,
+  "limitations": [
+    "Short model-assisted pair recovery, no independent identity proof.",
+    "350ms availability bound uses existing archive timestamps, not measured source runtime.",
+    "Focused first 90 seconds and three historical development intervals, not a full-game reference."
+  ]
+}

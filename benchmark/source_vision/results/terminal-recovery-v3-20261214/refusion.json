@@ -1,0 +1,324 @@
+{
+  "windows": [
+    {
+      "id": 1,
+      "start": 12.5,
+      "end": 15,
+      "counts": {
+        "geometricPairs": 13059,
+        "added": 1
+      },
+      "paths": [
+        {
+          "xyz": [
+            0.6568947083764187,
+            9.523358202964726,
+            0.40110782203199724
+          ],
+          "sep": 0.017360612078715573,
+          "a": [
+            456.66045038705136,
+            397.64787121745246
+          ],
+          "b": [
+            433.727,
+            493.955
+          ],
+          "frame": 699,
+          "gopro_frame": 839,
+          "clockResidual": 0.0052405047703167895,
+          "angle": 0.08456343044647768,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            0
+          ],
+          "neuralCue": 1.1478397571295365,
+          "readyAt": 14.260000000000002,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "rank": 1.043676084657243,
+          "recovery": "short_native_raw_refusion"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 35.8,
+      "end": 37.7,
+      "counts": {
+        "geometricPairs": 10283,
+        "added": 0
+      },
+      "paths": []
+    },
+    {
+      "id": 3,
+      "start": 56.8,
+      "end": 59.6,
+      "counts": {
+        "geometricPairs": 10748,
+        "added": 1
+      },
+      "paths": [
+        {
+          "xyz": [
+            5.467716787117277,
+            6.6171778105901184,
+            2.2518025184647605
+          ],
+          "sep": 0.04625543010228738,
+          "a": [
+            787.2370961786546,
+            317.9192106594704
+          ],
+          "b": [
+            775.321,
+            435.107
+          ],
+          "frame": 2856,
+          "gopro_frame": 3425,
+          "clockResidual": 0.004980163744050969,
+          "angle": 0.10589039043302266,
+          "source": "two_source_rays",
+          "rawIndices": [
+            10,
+            0
+          ],
+          "neuralCue": 2.0,
+          "readyAt": 57.459999999999994,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "rank": 1.7224674193862757,
+          "recovery": "short_native_raw_refusion"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 71,
+      "end": 74,
+      "counts": {
+        "geometricPairs": 11670,
+        "added": 1
+      },
+      "paths": [
+        {
+          "xyz": [
+            8.859739093817087,
+            4.0666523831711965,
+            0.49183192216008287
+          ],
+          "sep": 0.0595384234611232,
+          "a": [
+            1110.389949399266,
+            530.783995119787
+          ],
+          "b": [
+            1105.647,
+            671.529
+          ],
+          "frame": 3630,
+          "gopro_frame": 4353,
+          "clockResidual": 0.005907620637955802,
+          "angle": 0.10703430560380278,
+          "source": "two_source_rays",
+          "rawIndices": [
+            2,
+            1
+          ],
+          "neuralCue": -0.5224484903531135,
+          "readyAt": 72.92,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "rank": -0.8796790311198527,
+          "recovery": "short_native_raw_refusion"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 194.8,
+      "end": 197,
+      "counts": {
+        "geometricPairs": 8042,
+        "added": 1
+      },
+      "paths": [
+        {
+          "xyz": [
+            5.21737813939944,
+            3.4033760744083015,
+            0.7197629305328079
+          ],
+          "sep": 0.03147323195163161,
+          "a": [
+            766.3633283429201,
+            534.4335641399417
+          ],
+          "b": [
+            762.386,
+            683.86
+          ],
+          "frame": 9774,
+          "gopro_frame": 11719,
+          "clockResidual": 0.005769309733295813,
+          "angle": 0.11622239866956181,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            19
+          ],
+          "neuralCue": -1.0,
+          "readyAt": 195.76000000000002,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "rank": -1.1888393917097897,
+          "recovery": "short_native_raw_refusion"
+        }
+      ],
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 17,
+          "wrong": 0,
+          "missing": 11
+        },
+        "gopro": {
+          "correct": 14,
+          "wrong": 0,
+          "missing": 9
+        }
+      },
+      "addedMarks": {
+        "panasonic": {
+          "correct": 17,
+          "wrong": 0,
+          "missing": 11
+        },
+        "gopro": {
+          "correct": 14,
+          "wrong": 0,
+          "missing": 9
+        }
+      }
+    },
+    {
+      "id": 20,
+      "start": 355.4,
+      "end": 357.6,
+      "counts": {
+        "geometricPairs": 11993,
+        "added": 0
+      },
+      "paths": [],
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 15,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 11,
+          "wrong": 0,
+          "missing": 11
+        }
+      },
+      "addedMarks": {
+        "panasonic": {
+          "correct": 15,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 11,
+          "wrong": 0,
+          "missing": 11
+        }
+      }
+    },
+    {
+      "id": 52,
+      "start": 1019.6,
+      "end": 1021.7,
+      "counts": {
+        "geometricPairs": 9753,
+        "added": 1
+      },
+      "paths": [
+        {
+          "xyz": [
+            4.628137542891372,
+            3.773634893314447,
+            2.5611727657153214
+          ],
+          "sep": 0.017977750905768308,
+          "a": [
+            710.143179446966,
+            349.9664064420949
+          ],
+          "b": [
+            699.48,
+            498.76
+          ],
+          "frame": 51013,
+          "gopro_frame": 61160,
+          "clockResidual": 0.0022072367712553387,
+          "angle": 0.1273256658287566,
+          "source": "two_source_rays",
+          "rawIndices": [
+            10,
+            22
+          ],
+          "neuralCue": 2.0,
+          "readyAt": 1020.5799999999999,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false,
+          "rank": 1.8921334945653903,
+          "recovery": "short_native_raw_refusion"
+        }
+      ],
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 8,
+          "wrong": 0,
+          "missing": 6
+        }
+      },
+      "addedMarks": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 9,
+          "wrong": 0,
+          "missing": 5
+        }
+      }
+    }
+  ],
+  "added": 5,
+  "scoreEligible": false,
+  "limitations": [
+    "Actual native Panasonic proposals and archived raw GoPro candidates.",
+    "Two dependent beam searches and measured-anchor support; not independent identity proof.",
+    "Short availability bound from archive clocks, not measured compute latency.",
+    "Nominated development windows, no winner labels in selection."
+  ]
+}

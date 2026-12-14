@@ -23,17 +23,27 @@ function createAutomaticScoreFlow({monoNetDrop=false}={}){
     if(active)unresolved=review(f,'new_exchange_before_resolution');
     active={id:e.attemptId,t:e.t,readyAt:e.readyAt,proof:[e.id]};pending=null;counts.exchangeStarts++;
    }else if(e.kind==='exchange_candidate'&&active?.id===e.attemptId){
-    active.lastExchange=e.t;active.side=e.departures?.at(-1)?.side??null;active.proof.push(e.id);
+    active.lastExchange=e.t;active.lastSupport=f.t;active.side=e.departures?.at(-1)?.side??null;active.proof.push(e.id);
    }else if(e.kind==='serve_attempt_candidate'&&active&&e.t>active.t){unresolved=review(f,'new_serve_before_resolution');}
   }
   const rs=(f.candidates??[]).filter(r=>valid(r)&&r.provenance==='input_ray'&&!r.predicted&&finite(r.readyAt)&&r.readyAt>=f.t&&r.readyAt<=f.readyAt);
   const usable=rs.length&&rs.length<=2&&new Set(rs.map(r=>r.camera)).size===rs.length&&rs.every(r=>r.side===rs[0].side);
   const st=usable&&rs.length===2?uniqueStereo(rs):null;
+  // Direct short-interval movement can keep an already-open advisory
+  // exchange alive. Do not equate loss of a new exchange cue with a dead
+  // ball. This does not certify identity or introduce a scoring fact.
+  const prior=rows.at(-1),dt=prior?f.t-prior.t:Infinity;
+  if(active&&st&&prior?.st&&st.sigma<=.35&&prior.st.sigma<=.35&&
+    dt>=.009&&dt<=.12&&prior.rs[0].side===rs[0].side&&
+    f.t-(active.lastSupport??active.lastExchange??active.t)<=.5){
+   const speed=dist(st.xyz,prior.st.xyz)/dt;
+   if(speed>=2&&speed<=45)active.lastSupport=f.t;
+  }
   if(usable)rows.push({t:f.t,readyAt:f.readyAt,rs,st});
   rows=rows.filter(q=>f.t-q.t<=.85+1e-8);
   if(unresolved)return unresolved;
   if(!active)return null;
-  if(f.t-(active.lastExchange??active.t)>3)return review(f,'exchange_timeout_without_outcome');
+  if(f.t-Math.max(active.lastSupport??-Infinity,active.lastExchange??active.t)>3)return review(f,'exchange_timeout_without_outcome');
   if(pending){
    const h=pending.h;
    if(f.t>=h.t&&usable&&rs.some(r=>r.side!==h.side)){

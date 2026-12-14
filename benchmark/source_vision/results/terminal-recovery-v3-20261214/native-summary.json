@@ -1,0 +1,561 @@
+{
+  "windows": [
+    {
+      "id": 1,
+      "start": 12.5,
+      "end": 15,
+      "counts": {
+        "frames": 126,
+        "nativeProposals": 6772,
+        "novelProposals": 3166,
+        "goproSelectedFrames": 69,
+        "pairProposals": 101,
+        "newAgreementPairs": 3
+      },
+      "paths": [
+        {
+          "xyz": [
+            0.7030194980916189,
+            9.481324437992427,
+            0.7575230994280644
+          ],
+          "sep": 0.01859619622894266,
+          "a": [
+            457.35570397371634,
+            375.34083850931677
+          ],
+          "b": [
+            434.35,
+            471.55
+          ],
+          "frame": 694,
+          "gopro_frame": 833,
+          "clockResidual": 0.005148301385228038,
+          "angle": 0.08575379509354174,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            0
+          ],
+          "neuralCue": 1.0869565217391304,
+          "readyAt": 15.05,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            0.6608601409182127,
+            9.617609935849423,
+            0.6449520130982913
+          ],
+          "sep": 0.01764777198960619,
+          "a": [
+            457.13564316195897,
+            380.22392588614395
+          ],
+          "b": [
+            433.958,
+            475.667
+          ],
+          "frame": 695,
+          "gopro_frame": 834,
+          "clockResidual": 0.0018303352827420127,
+          "angle": 0.08491594213925927,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            0
+          ],
+          "neuralCue": 1.0810526315789475,
+          "readyAt": 15.05,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            0.6568947083764187,
+            9.523358202964726,
+            0.40110782203199724
+          ],
+          "sep": 0.017360612078715573,
+          "a": [
+            456.66045038705136,
+            397.64787121745246
+          ],
+          "b": [
+            433.727,
+            493.955
+          ],
+          "frame": 699,
+          "gopro_frame": 839,
+          "clockResidual": 0.0052405047703167895,
+          "angle": 0.08456343044647768,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            0
+          ],
+          "neuralCue": 0.8760710553814003,
+          "readyAt": 15.05,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 35.8,
+      "end": 37.7,
+      "counts": {
+        "frames": 96,
+        "nativeProposals": 8364,
+        "novelProposals": 5059,
+        "goproSelectedFrames": 60,
+        "pairProposals": 85,
+        "newAgreementPairs": 0
+      },
+      "paths": []
+    },
+    {
+      "id": 3,
+      "start": 56.8,
+      "end": 59.6,
+      "counts": {
+        "frames": 141,
+        "nativeProposals": 7990,
+        "novelProposals": 3791,
+        "goproSelectedFrames": 46,
+        "pairProposals": 60,
+        "newAgreementPairs": 4
+      },
+      "paths": [
+        {
+          "xyz": [
+            5.519055784423765,
+            6.729292647952067,
+            2.3039469032123874
+          ],
+          "sep": 0.05514405372312059,
+          "a": [
+            791.5527284272781,
+            311.77055822328936
+          ],
+          "b": [
+            779.045,
+            427.864
+          ],
+          "frame": 2855,
+          "gopro_frame": 3424,
+          "clockResidual": 0.00829812984652989,
+          "angle": 0.10541185233268656,
+          "source": "two_source_rays",
+          "rawIndices": [
+            14,
+            0
+          ],
+          "neuralCue": 0.1588235294117647,
+          "readyAt": 59.65,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            5.467716787117277,
+            6.6171778105901184,
+            2.2518025184647605
+          ],
+          "sep": 0.04625543010228738,
+          "a": [
+            787.2370961786546,
+            317.9192106594704
+          ],
+          "b": [
+            775.321,
+            435.107
+          ],
+          "frame": 2856,
+          "gopro_frame": 3425,
+          "clockResidual": 0.004980163744050969,
+          "angle": 0.10589039043302266,
+          "source": "two_source_rays",
+          "rawIndices": [
+            10,
+            0
+          ],
+          "neuralCue": 0.29797145003756575,
+          "readyAt": 59.65,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            5.155920597679914,
+            5.26937477512813,
+            1.9884512234591356
+          ],
+          "sep": 0.012340218219420504,
+          "a": [
+            761.2118480465938,
+            366.9856667243169
+          ],
+          "b": [
+            751.744,
+            497.628
+          ],
+          "frame": 2862,
+          "gopro_frame": 3432,
+          "clockResidual": 0.0017544010266519194,
+          "angle": 0.11306641593040442,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            0
+          ],
+          "neuralCue": 0.5848882896764253,
+          "readyAt": 59.65,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            5.094240206584212,
+            5.040480804969507,
+            1.9370543513746319
+          ],
+          "sep": 0.01610536798920978,
+          "a": [
+            755.9955712014536,
+            376.7172268907563
+          ],
+          "b": [
+            746.119,
+            509.81
+          ],
+          "frame": 2863,
+          "gopro_frame": 3433,
+          "clockResidual": -0.0015635650758270003,
+          "angle": 0.11428541927077998,
+          "source": "two_source_rays",
+          "rawIndices": [
+            14,
+            1
+          ],
+          "neuralCue": 0.2968841354723707,
+          "readyAt": 59.65,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 71,
+      "end": 74,
+      "counts": {
+        "frames": 151,
+        "nativeProposals": 7415,
+        "novelProposals": 3144,
+        "goproSelectedFrames": 70,
+        "pairProposals": 80,
+        "newAgreementPairs": 0
+      },
+      "paths": []
+    },
+    {
+      "id": 12,
+      "start": 194.8,
+      "end": 197,
+      "counts": {
+        "frames": 111,
+        "nativeProposals": 6076,
+        "novelProposals": 2964,
+        "goproSelectedFrames": 74,
+        "pairProposals": 89,
+        "newAgreementPairs": 0
+      },
+      "paths": [],
+      "pixelAvailability": {
+        "archived": {
+          "marked": 28,
+          "within5": 17,
+          "within15": 28
+        },
+        "native": {
+          "marked": 28,
+          "within5": 18,
+          "within15": 28
+        }
+      },
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 17,
+          "wrong": 0,
+          "missing": 11
+        },
+        "gopro": {
+          "correct": 14,
+          "wrong": 0,
+          "missing": 9
+        }
+      },
+      "addedMarks": {
+        "panasonic": {
+          "correct": 17,
+          "wrong": 0,
+          "missing": 11
+        },
+        "gopro": {
+          "correct": 14,
+          "wrong": 0,
+          "missing": 9
+        }
+      }
+    },
+    {
+      "id": 20,
+      "start": 355.4,
+      "end": 357.6,
+      "counts": {
+        "frames": 111,
+        "nativeProposals": 8238,
+        "novelProposals": 4437,
+        "goproSelectedFrames": 9,
+        "pairProposals": 4,
+        "newAgreementPairs": 0
+      },
+      "paths": [],
+      "pixelAvailability": {
+        "archived": {
+          "marked": 22,
+          "within5": 20,
+          "within15": 21
+        },
+        "native": {
+          "marked": 22,
+          "within5": 22,
+          "within15": 22
+        }
+      },
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 15,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 11,
+          "wrong": 0,
+          "missing": 11
+        }
+      },
+      "addedMarks": {
+        "panasonic": {
+          "correct": 15,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 11,
+          "wrong": 0,
+          "missing": 11
+        }
+      }
+    },
+    {
+      "id": 52,
+      "start": 1019.6,
+      "end": 1021.7,
+      "counts": {
+        "frames": 106,
+        "nativeProposals": 5695,
+        "novelProposals": 2666,
+        "goproSelectedFrames": 71,
+        "pairProposals": 102,
+        "newAgreementPairs": 4
+      },
+      "paths": [
+        {
+          "xyz": [
+            4.589766246996318,
+            4.938470546946922,
+            1.8540735727272217
+          ],
+          "sep": 0.04861646066752783,
+          "a": [
+            711.9812994431389,
+            386.3969981828348
+          ],
+          "b": [
+            697.674,
+            520.721
+          ],
+          "frame": 51017,
+          "gopro_frame": 61165,
+          "clockResidual": 0.005617406258807023,
+          "angle": 0.11450037093618358,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            0
+          ],
+          "neuralCue": 0.7802988792029887,
+          "readyAt": 1021.75,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            4.545611303837613,
+            5.080183732398739,
+            1.8704830258592298
+          ],
+          "sep": 0.0542921271156238,
+          "a": [
+            708.6453257056386,
+            381.5602026113039
+          ],
+          "b": [
+            693.622,
+            514.378
+          ],
+          "frame": 51018,
+          "gopro_frame": 61166,
+          "clockResidual": 0.0022994401563209976,
+          "angle": 0.11366090805901975,
+          "source": "two_source_rays",
+          "rawIndices": [
+            0,
+            0
+          ],
+          "neuralCue": 0.7265129682997119,
+          "readyAt": 1021.75,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            3.779052587177743,
+            9.743636466909518,
+            3.715530100161657
+          ],
+          "sep": 0.004492774888521338,
+          "a": [
+            661.800055157198,
+            169.76530612244898
+          ],
+          "b": [
+            646.346,
+            258.962
+          ],
+          "frame": 50981,
+          "gopro_frame": 61122,
+          "clockResidual": 0.008289948665719749,
+          "angle": 0.09323158566245401,
+          "source": "two_source_rays",
+          "rawIndices": [
+            19,
+            1
+          ],
+          "neuralCue": -0.5747077922077922,
+          "readyAt": 1021.75,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "xyz": [
+            3.7847380866724007,
+            9.66018037196212,
+            3.713696987155373
+          ],
+          "sep": 0.025733890913188895,
+          "a": [
+            661.0637065637065,
+            170.59183673469389
+          ],
+          "b": [
+            647.194,
+            260.258
+          ],
+          "frame": 50982,
+          "gopro_frame": 61123,
+          "clockResidual": 0.00497198256334741,
+          "angle": 0.09362120179586428,
+          "source": "two_source_rays",
+          "rawIndices": [
+            2,
+            0
+          ],
+          "neuralCue": 0.5620909090909091,
+          "readyAt": 1021.75,
+          "nativeResolutionProposal": true,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "scoreEligible": false
+        }
+      ],
+      "pixelAvailability": {
+        "archived": {
+          "marked": 15,
+          "within5": 14,
+          "within15": 15
+        },
+        "native": {
+          "marked": 15,
+          "within5": 14,
+          "within15": 15
+        }
+      },
+      "baselineMarks": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 8,
+          "wrong": 0,
+          "missing": 6
+        }
+      },
+      "addedMarks": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 8,
+          "wrong": 0,
+          "missing": 6
+        }
+      }
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Actual native Panasonic pixels; no new GoPro decode.",
+    "Nominated evaluation windows, full-window beam selection is offline.",
+    "Color/contrast/motion proposals and archived GoPro track, not a learned identity or sensor proof.",
+    "Reference pixels only evaluated after selection."
+  ]
+}

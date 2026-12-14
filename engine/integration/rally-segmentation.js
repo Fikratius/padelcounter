@@ -17,7 +17,7 @@ function supportsFlight(r,anchor,v,t){
  return depth>0&&dist(p,origin.map((x,j)=>x+depth*direction[j]))<=.08+dt*.65;
 }
 const validPlayer=p=>Array.isArray(p?.xy)&&p.xy.length===2&&p.xy.every(finite)&&p.xy[0]>=0&&p.xy[0]<=10&&p.xy[1]>=0&&p.xy[1]<=20&&[-1,1].includes(p.side)&&side(p.xy[1])===p.side;
-function createRallySegmentation({quietSeconds=.8,playerMaxGap=.35,ballMaxGap=.12}={}){
+function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.12}={}){
  let last=-Infinity,watermark=-Infinity,frames=0,phase='unknown',previousPlayers=null,quietSince=null,quietProof=[],prevBall=null,lastBall=null,active=null,lastMap=null,mapCandidate=null;
  const events=[],attempts=[],intervals=[],counts={};let interval=null;
  let lastVelocity=null,monoAt=-Infinity,firstFlight=null,priorDeparture=null,exchangePrev=null;
@@ -166,7 +166,10 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.35,ballMaxGap=.1
    const es=side(eb.xyz[1]),edt=eo?eb.t-eo.t:Infinity;
    const ev=eo&&eb.id===eo.id&&edt>0&&edt<=ballMaxGap+1e-8?eb.xyz.map((x,i)=>(x-eo.xyz[i])/edt):null;
    const speed=ev?Math.hypot(...ev):0;
-   if(speed>=2&&speed<=45)lastMoving=f.t;
+   if(speed>=2&&speed<=45){
+    lastMoving=f.t;
+    if(active?.startCandidate!=null&&!active.endCandidate&&f.t-active.lastMotion<=.5)active.lastMotion=f.t;
+   }
    if(ev&&speed>=2&&speed<=45&&es&&side(eo.xyz[1])===es&&-ev[1]*es>=3&&Math.abs(ev[1])>=.55*speed){
     if(!firstFlight||firstFlight.side!==es||firstFlight.last!==eo.t)firstFlight={t:eo.t,xyz:eo.xyz,side:es,trackId:eo.id,n:1};
     firstFlight.last=eb.t;firstFlight.n++;

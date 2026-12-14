@@ -118,3 +118,16 @@ console.log('Segmentation: tracking recovery vetoes stale endings and repeated u
  assert(seg.report().events.every(e=>!e.confirmed&&!e.scoreEligible));
  console.log('Direct pair movement survives MHT ID changes without claiming identity');
 }
+
+// Both default construction and Live Runtime must tolerate the archived
+// 500ms player cadence. Do not interpolate or invent player observations.
+{
+ const s=createRallySegmentation(),legacy=createRallySegmentation({playerMaxGap:.35});
+ for(let i=0;i<80;i++){
+  const t=i*.02,p=players(Math.floor(i/25)*.5);
+  s.push(sample(t,null,p));legacy.push(sample(t,null,p));
+ }
+ assert.equal(s.report().counts.pause_candidate,1);
+ assert.equal(legacy.report().counts.pause_candidate,undefined);
+ console.log('Default player cadence: 500ms context preserved, legacy 350ms gate loses it');
+}

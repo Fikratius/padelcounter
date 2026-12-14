@@ -45,3 +45,21 @@ assert.equal(interrupted.report.display.estimatedScore.stale,true);
 assert.equal(interrupted.report.display.estimatedScore.pointCount,1);
 assert.deepEqual(interrupted.report.display.estimatedScore.displayPoints,['0','15']);
 console.log('Mixed six-point game and missing-middle-point freeze passed');
+
+// An active candidate must not time out during a supported long flight
+// sequence simply because no new opposite-side departure is recognized.
+{
+ const {createAutomaticScoreFlow}=require('../engine/integration/automatic-score-flow');
+ const flow=createAutomaticScoreFlow();
+ for(let i=0;i<=300;i++){
+  const t=i*.02,p=[5+1.5*Math.sin(2*t),14+1.5*Math.cos(2*t),1.2];
+  const candidates=rig.filter(c=>c.side===1).map(c=>({camera:c.id,side:c.side,origin:c.o,direction:[p[1]-10-c.o[0],p[0]-5-c.o[1],p[2]-c.o[2]],angularSigma:.0005,observationId:t+'/'+c.id,provenance:'input_ray',readyAt:t+.01}));
+  const cues=i===0?[{kind:'rally_start_candidate',reason:'opposing_inward_flights',id:'s',attemptId:'long',t,readyAt:t+.01},{kind:'exchange_candidate',id:'e',attemptId:'long',t,readyAt:t+.01,departures:[{side:1}]}]:[];
+  flow.push({t,readyAt:t+.05,candidates},cues);
+ }
+ assert.equal(flow.report().counts.reviews,0);
+ assert.equal(flow.report().counts.estimates,0);
+ for(let i=301;i<=480;i++)flow.push({t:i*.02,readyAt:i*.02+.05,candidates:[]});
+ assert.equal(flow.report().counts.reviews,1);
+ console.log('Active exchange stays open on direct moving evidence; genuine observation gap leads to review, not an award');
+}
