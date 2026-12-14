@@ -1,0 +1,101 @@
+{
+  "sourceArchiveCommit": "1831c81aa31d9605fd8e56203ac4f7ae38521b7e",
+  "geometryEngineCommit": "0fffa8d387c00e4ec22061715b57908bb447bb21",
+  "method": "Independent execution of repository optical runtime in a JS isolate over both gzip journals, CRC and source frame sequence checked. CLI provided for reproduction; CLI itself not executed in this session.",
+  "frames": 219402,
+  "all": {
+    "source": 11827,
+    "nominalAny": 9898,
+    "nominalStereo": 7151,
+    "allAny": 9898,
+    "allTwo": 7151,
+    "oppositeExtra": 0,
+    "allIdealAny": 10325,
+    "nominalIdealAny": 10325,
+    "reason": {
+      "qualified": 17049,
+      "mesh": 1067,
+      "fov": 4217,
+      "sub4": 866,
+      "partial": 385,
+      "player": 69,
+      "pixel_edge": 1
+    },
+    "crossPairQualified": 0
+  },
+  "near": {
+    "source": 1104,
+    "nominalAny": 318,
+    "nominalStereo": 5,
+    "allAny": 318,
+    "allTwo": 5,
+    "oppositeExtra": 0,
+    "allIdealAny": 364,
+    "nominalIdealAny": 364,
+    "reason": {
+      "fov": 1803,
+      "mesh": 34,
+      "partial": 48,
+      "qualified": 323
+    },
+    "crossPairQualified": 0
+  },
+  "heights": {
+    "below_0.825": {
+      "source": 343,
+      "nominalAny": 196,
+      "nominalStereo": 2,
+      "allAny": 196,
+      "allTwo": 2,
+      "oppositeExtra": 0,
+      "allIdealAny": 220,
+      "nominalIdealAny": 220,
+      "reason": {
+        "partial": 26,
+        "fov": 462,
+        "qualified": 198
+      },
+      "crossPairQualified": 0
+    },
+    "tape_to_1.2": {
+      "source": 130,
+      "nominalAny": 74,
+      "nominalStereo": 3,
+      "allAny": 74,
+      "allTwo": 3,
+      "oppositeExtra": 0,
+      "allIdealAny": 84,
+      "nominalIdealAny": 84,
+      "reason": {
+        "qualified": 77,
+        "fov": 167,
+        "mesh": 6,
+        "partial": 10
+      },
+      "crossPairQualified": 0
+    },
+    "above_1.2": {
+      "source": 631,
+      "nominalAny": 48,
+      "nominalStereo": 0,
+      "allAny": 48,
+      "allTwo": 0,
+      "oppositeExtra": 0,
+      "allIdealAny": 60,
+      "nominalIdealAny": 60,
+      "reason": {
+        "fov": 1174,
+        "mesh": 28,
+        "partial": 12,
+        "qualified": 48
+      },
+      "crossPairQualified": 0
+    }
+  },
+  "limitations": [
+    "Source positions not certified ball truth; virtual geometry only.",
+    "Reason counts are per nominal camera, not per unique frame.",
+    "No evidence that expanding camera selection improves coverage on this archive.",
+    "No changes to scoring; score remains null."
+  ]
+}
