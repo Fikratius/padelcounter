@@ -1608,5 +1608,879 @@
     "fullOriginalRun": 49179602405
   },
   "fullMatchPass": false,
-  "referenceComplete": false
+  "referenceComplete": false,
+  "diversity": {
+    "run": 49182219996,
+    "total": {
+      "old8": {
+        "marks": 201,
+        "oracle": 6,
+        "correct": 0,
+        "wrong": 111,
+        "missing": 90,
+        "published": 443,
+        "tracks": 36
+      },
+      "diverse8": {
+        "marks": 201,
+        "oracle": 39,
+        "correct": 8,
+        "wrong": 109,
+        "missing": 84,
+        "published": 551,
+        "tracks": 38
+      },
+      "diverse24": {
+        "marks": 201,
+        "oracle": 72,
+        "correct": 10,
+        "wrong": 72,
+        "missing": 119,
+        "published": 360,
+        "tracks": 11
+      }
+    },
+    "rows": [
+      {
+        "id": 10,
+        "split": "real13",
+        "variant": "old8",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 1,
+        "published": 77,
+        "tracks": 6,
+        "longest": 19,
+        "marks": 18,
+        "oracle": 0,
+        "correct": 0,
+        "wrong": 10,
+        "missing": 8
+      },
+      {
+        "id": 10,
+        "split": "real13",
+        "variant": "diverse8",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 3,
+        "published": 68,
+        "tracks": 5,
+        "longest": 26,
+        "marks": 18,
+        "oracle": 1,
+        "correct": 0,
+        "wrong": 5,
+        "missing": 13
+      },
+      {
+        "id": 10,
+        "split": "real13",
+        "variant": "diverse24",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 3,
+        "published": 44,
+        "tracks": 1,
+        "longest": 44,
+        "marks": 18,
+        "oracle": 2,
+        "correct": 0,
+        "wrong": 0,
+        "missing": 18
+      },
+      {
+        "id": 12,
+        "split": "real13",
+        "variant": "old8",
+        "offset": 0.06,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 47,
+        "tracks": 3,
+        "longest": 27,
+        "marks": 51,
+        "oracle": 5,
+        "correct": 0,
+        "wrong": 19,
+        "missing": 32
+      },
+      {
+        "id": 12,
+        "split": "real13",
+        "variant": "diverse8",
+        "offset": 0.06,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 54,
+        "tracks": 5,
+        "longest": 16,
+        "marks": 51,
+        "oracle": 15,
+        "correct": 0,
+        "wrong": 18,
+        "missing": 33
+      },
+      {
+        "id": 12,
+        "split": "real13",
+        "variant": "diverse24",
+        "offset": 0.06,
+        "contacts": [],
+        "suppressedAmbiguous": 3,
+        "published": 36,
+        "tracks": 2,
+        "longest": 22,
+        "marks": 51,
+        "oracle": 30,
+        "correct": 0,
+        "wrong": 30,
+        "missing": 21
+      },
+      {
+        "id": 17,
+        "split": "real13",
+        "variant": "old8",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 30,
+        "tracks": 3,
+        "longest": 16,
+        "marks": 19,
+        "oracle": 0,
+        "correct": 0,
+        "wrong": 14,
+        "missing": 5
+      },
+      {
+        "id": 17,
+        "split": "real13",
+        "variant": "diverse8",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 67,
+        "tracks": 5,
+        "longest": 20,
+        "marks": 19,
+        "oracle": 0,
+        "correct": 0,
+        "wrong": 15,
+        "missing": 4
+      },
+      {
+        "id": 17,
+        "split": "real13",
+        "variant": "diverse24",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 5,
+        "published": 28,
+        "tracks": 1,
+        "longest": 28,
+        "marks": 19,
+        "oracle": 1,
+        "correct": 0,
+        "wrong": 16,
+        "missing": 3
+      },
+      {
+        "id": 20,
+        "split": "real13",
+        "variant": "old8",
+        "offset": 0,
+        "contacts": [
+          {
+            "kind": "wall_or_fence",
+            "t": 356.64,
+            "xyz": [
+              3.2939537421556544,
+              -0.05375278570974297,
+              2.1411034849231854
+            ],
+            "trackId": "tracklet-1",
+            "arcGap": 0.04856502769935554,
+            "preResidual": 0.056977583228957775,
+            "postResidual": 0.029700415125872678,
+            "preSpeed": 5.935570088337877,
+            "postSpeed": 1.1136670497303287,
+            "preFrames": [
+              17826,
+              17827,
+              17828,
+              17829,
+              17830,
+              17831
+            ],
+            "postFrames": [
+              17832,
+              17833,
+              17834,
+              17835,
+              17836,
+              17837
+            ],
+            "geometrySupported": true,
+            "confirmed": false
+          }
+        ],
+        "suppressedAmbiguous": 0,
+        "published": 76,
+        "tracks": 4,
+        "longest": 35,
+        "marks": 44,
+        "oracle": 0,
+        "correct": 0,
+        "wrong": 27,
+        "missing": 17
+      },
+      {
+        "id": 20,
+        "split": "real13",
+        "variant": "diverse8",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 101,
+        "tracks": 8,
+        "longest": 29,
+        "marks": 44,
+        "oracle": 4,
+        "correct": 0,
+        "wrong": 37,
+        "missing": 7
+      },
+      {
+        "id": 20,
+        "split": "real13",
+        "variant": "diverse24",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 5,
+        "published": 21,
+        "tracks": 1,
+        "longest": 21,
+        "marks": 44,
+        "oracle": 8,
+        "correct": 0,
+        "wrong": 1,
+        "missing": 43
+      },
+      {
+        "id": 22,
+        "split": "real15",
+        "variant": "old8",
+        "offset": 0.04,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 57,
+        "tracks": 5,
+        "longest": 21,
+        "marks": 15,
+        "oracle": 0,
+        "correct": 0,
+        "wrong": 9,
+        "missing": 6
+      },
+      {
+        "id": 22,
+        "split": "real15",
+        "variant": "diverse8",
+        "offset": 0.04,
+        "contacts": [],
+        "suppressedAmbiguous": 2,
+        "published": 70,
+        "tracks": 5,
+        "longest": 20,
+        "marks": 15,
+        "oracle": 4,
+        "correct": 0,
+        "wrong": 8,
+        "missing": 7
+      },
+      {
+        "id": 22,
+        "split": "real15",
+        "variant": "diverse24",
+        "offset": 0.04,
+        "contacts": [],
+        "suppressedAmbiguous": 2,
+        "published": 80,
+        "tracks": 2,
+        "longest": 68,
+        "marks": 15,
+        "oracle": 5,
+        "correct": 0,
+        "wrong": 8,
+        "missing": 7
+      },
+      {
+        "id": 36,
+        "split": "real15",
+        "variant": "old8",
+        "offset": 0.06,
+        "contacts": [
+          {
+            "kind": "wall_or_fence",
+            "t": 677.26,
+            "xyz": [
+              5.508995609501095,
+              0.13784960915749372,
+              1.5268496874504898
+            ],
+            "trackId": "tracklet-5",
+            "arcGap": 0.09233371463666062,
+            "preResidual": 0.07140198170422808,
+            "postResidual": 0.08634443382370338,
+            "preSpeed": 5.775584392289128,
+            "postSpeed": 9.690497523977752,
+            "preFrames": [
+              33856,
+              33857,
+              33858,
+              33859,
+              33861,
+              33862
+            ],
+            "postFrames": [
+              33863,
+              33864,
+              33866,
+              33868,
+              33871,
+              33872
+            ],
+            "geometrySupported": true,
+            "confirmed": false
+          }
+        ],
+        "suppressedAmbiguous": 0,
+        "published": 82,
+        "tracks": 7,
+        "longest": 20,
+        "marks": 25,
+        "oracle": 0,
+        "correct": 0,
+        "wrong": 13,
+        "missing": 12
+      },
+      {
+        "id": 36,
+        "split": "real15",
+        "variant": "diverse8",
+        "offset": 0.06,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 106,
+        "tracks": 3,
+        "longest": 56,
+        "marks": 25,
+        "oracle": 3,
+        "correct": 0,
+        "wrong": 17,
+        "missing": 8
+      },
+      {
+        "id": 36,
+        "split": "real15",
+        "variant": "diverse24",
+        "offset": 0.06,
+        "contacts": [],
+        "suppressedAmbiguous": 1,
+        "published": 111,
+        "tracks": 2,
+        "longest": 62,
+        "marks": 25,
+        "oracle": 7,
+        "correct": 0,
+        "wrong": 17,
+        "missing": 8
+      },
+      {
+        "id": 52,
+        "split": "real15",
+        "variant": "old8",
+        "offset": 0.08,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 74,
+        "tracks": 8,
+        "longest": 13,
+        "marks": 29,
+        "oracle": 1,
+        "correct": 0,
+        "wrong": 19,
+        "missing": 10
+      },
+      {
+        "id": 52,
+        "split": "real15",
+        "variant": "diverse8",
+        "offset": 0.08,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 85,
+        "tracks": 7,
+        "longest": 18,
+        "marks": 29,
+        "oracle": 12,
+        "correct": 8,
+        "wrong": 9,
+        "missing": 12
+      },
+      {
+        "id": 52,
+        "split": "real15",
+        "variant": "diverse24",
+        "offset": 0.08,
+        "contacts": [],
+        "suppressedAmbiguous": 6,
+        "published": 40,
+        "tracks": 2,
+        "longest": 20,
+        "marks": 29,
+        "oracle": 19,
+        "correct": 10,
+        "wrong": 0,
+        "missing": 19
+      },
+      {
+        "id": 2,
+        "split": "known_net_control",
+        "variant": "old8",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 0,
+        "published": 58,
+        "tracks": 2,
+        "longest": 36,
+        "nearNetControl": []
+      },
+      {
+        "id": 2,
+        "split": "known_net_control",
+        "variant": "diverse8",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 1,
+        "published": 53,
+        "tracks": 2,
+        "longest": 37,
+        "nearNetControl": []
+      },
+      {
+        "id": 2,
+        "split": "known_net_control",
+        "variant": "diverse24",
+        "offset": 0,
+        "contacts": [],
+        "suppressedAmbiguous": 1,
+        "published": 43,
+        "tracks": 1,
+        "longest": 43,
+        "nearNetControl": []
+      }
+    ],
+    "limitations": [
+      "Actual original pixels, historical per-window offsets; no independent synchronization.",
+      "All methods use full 96 raw candidates for this comparison.",
+      "Diverse 24 is offline; not the production 8-candidate engine.",
+      "Contacts are geometrically supported hypotheses only, no verified awards."
+    ],
+    "decision": "Retain as research candidate selection; much higher recall but false selected tracks remain common. Do not promote."
+  },
+  "contactBridges": {
+    "run": 49182597321,
+    "archive": {
+      "rows": [
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": [
+            {
+              "kind": "floor",
+              "t": 394.0361496576506,
+              "xyz": [
+                4.597020248712963,
+                3.890969117310436,
+                -0.00741627662301299
+              ],
+              "trackId": "tracklet-2",
+              "arcGap": 0.08391704591085876,
+              "preResidual": 0.07070493101369317,
+              "postResidual": 0.04459418825325285,
+              "preSpeed": 3.0128953421838904,
+              "postSpeed": 1.7296041054069777,
+              "preFrames": [
+                19695,
+                19697,
+                19698,
+                19699,
+                19700,
+                19701
+              ],
+              "postFrames": [
+                19702,
+                19703,
+                19704,
+                19705,
+                19706,
+                19707
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": [
+            {
+              "kind": "floor",
+              "t": 394.0361496576506,
+              "xyz": [
+                4.597020248712963,
+                3.890969117310436,
+                -0.00741627662301299
+              ],
+              "trackId": "tracklet-2",
+              "arcGap": 0.08391704591085876,
+              "preResidual": 0.07070493101369317,
+              "postResidual": 0.04459418825325285,
+              "preSpeed": 3.0128953421838904,
+              "postSpeed": 1.7296041054069777,
+              "preFrames": [
+                19695,
+                19697,
+                19698,
+                19699,
+                19700,
+                19701
+              ],
+              "postFrames": [
+                19702,
+                19703,
+                19704,
+                19705,
+                19706,
+                19707
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": []
+        }
+      ],
+      "total": {
+        "strict": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrack": 1
+        },
+        "robust": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrack": 1
+        }
+      },
+      "limitations": [
+        "Uses already selected tracklets; no proof of uninterrupted identity across a split.",
+        "Geometric support only; no clock certification, verified contact or scored point."
+      ]
+    },
+    "pilot": {
+      "rows": [
+        {
+          "id": "pilot45",
+          "split": "original_pixels",
+          "variant": "strict",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": [
+            {
+              "kind": "wall_or_fence",
+              "t": 1.9858254384619578,
+              "xyz": [
+                6.407394495767015,
+                0.12081786110198825,
+                2.196975596842374
+              ],
+              "trackId": "tracklet-4",
+              "arcGap": 0.09228065056100444,
+              "preResidual": 0.04803918672717239,
+              "postResidual": 0.033524744681838456,
+              "preSpeed": 3.282070227961967,
+              "postSpeed": 2.9298146385497814,
+              "preFrames": [
+                93,
+                94,
+                95,
+                96,
+                97,
+                98
+              ],
+              "postFrames": [
+                100,
+                102,
+                103,
+                104,
+                105,
+                106
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            },
+            {
+              "kind": "wall_or_fence",
+              "t": 16.810968567371134,
+              "xyz": [
+                5.284051844596606,
+                0.14156090682566885,
+                2.2566856844537444
+              ],
+              "trackId": "tracklet-34",
+              "arcGap": 0.06630392388877693,
+              "preResidual": 0.10427467176065049,
+              "postResidual": 0.07442316832194332,
+              "preSpeed": 2.058701963383522,
+              "postSpeed": 4.203185970432266,
+              "preFrames": [
+                831,
+                832,
+                834,
+                835,
+                837,
+                840
+              ],
+              "postFrames": [
+                841,
+                842,
+                843,
+                844,
+                845,
+                847
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ]
+        },
+        {
+          "id": "pilot45",
+          "split": "original_pixels",
+          "variant": "robust",
+          "accepted": [],
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrackContacts": [
+            {
+              "kind": "wall_or_fence",
+              "t": 1.78,
+              "xyz": [
+                6.758998955286744,
+                0.014828900688479637,
+                2.051797774944524
+              ],
+              "trackId": "tracklet-4",
+              "arcGap": 0.09479690043703541,
+              "preResidual": 0.05883971855095884,
+              "postResidual": 0.05811658701777536,
+              "preSpeed": 3.209616430049693,
+              "postSpeed": 1.6061469806986846,
+              "preFrames": [
+                83,
+                84,
+                85,
+                86,
+                87,
+                88
+              ],
+              "postFrames": [
+                89,
+                90,
+                91,
+                92,
+                93,
+                94
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            },
+            {
+              "kind": "wall_or_fence",
+              "t": 13.169558869898445,
+              "xyz": [
+                5.632681784756921,
+                0.14506799986697955,
+                3.167389017439417
+              ],
+              "trackId": "tracklet-31",
+              "arcGap": 0.008221919069275763,
+              "preResidual": 0.011397420192262338,
+              "postResidual": 0.023602521542650728,
+              "preSpeed": 2.8390924196072334,
+              "postSpeed": 0.6155556872221837,
+              "preFrames": [
+                654,
+                655,
+                656,
+                657,
+                658
+              ],
+              "postFrames": [
+                659,
+                660,
+                661,
+                662,
+                663,
+                664
+              ],
+              "geometrySupported": true,
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "total": {
+        "strict": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrack": 2
+        },
+        "robust": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "hypotheses": 0,
+          "withinTrack": 2
+        }
+      },
+      "limitations": [
+        "Uses already selected tracklets; no proof of uninterrupted identity across a split.",
+        "Geometric support only; no clock certification, verified contact or scored point."
+      ]
+    },
+    "decision": "All four synthetic test methods passed after boundary-only fix; no additional real-data bridge. All contacts remain unconfirmed."
+  }
 }
