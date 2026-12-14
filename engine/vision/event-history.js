@@ -2,7 +2,7 @@
 // Research only: conditional event histories, never referee witnesses.
 module.exports=(function sequenceModule(){
  const {triangulate}=require('../vision/tracker'),{contactCandidates}=require('../vision/contact-candidates');
- const K={ground_candidate:'ground',net_candidate:'net_ball',wall_or_fence_candidate:'boundary',possible_racket_candidate:'racket',floor:'ground',glass:'wall',net:'net_ball',racket:'racket',cross_net:'cross_net',ground:'ground',wall:'wall',fence:'fence',boundary:'boundary',net_ball:'net_ball'};
+ const K={ground_candidate:'ground',net_candidate:'net_ball',wall_or_fence_candidate:'boundary',possible_racket_candidate:'racket',floor:'ground',glass:'wall',net:'net_ball',racket:'racket',cross_net:'cross_net',ground:'ground',corner:'corner',wall:'wall',fence:'fence',boundary:'boundary',net_ball:'net_ball'};
  const side=s=>s===1||s===-1,eps=1e-8,dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
  const levels={primary_geometry:1.6,track_contact:.9,imm:.65,glass_fit:1.4,fixed_lag:1.5,retro_pixels:2.1,independent_racket:1.8};
  function event(raw,source){
@@ -10,8 +10,8 @@ module.exports=(function sequenceModule(){
   if(!kind||!Number.isFinite(t)||!Number.isFinite(readyAt)||readyAt<t-eps||!Array.isArray(xyz)||xyz.length!==3||!xyz.every(Number.isFinite)||!Object.hasOwn(levels,source))return null;
   const [x,y,z]=xyz,s=side(raw.side)?raw.side:Math.sign(y-10);
   if(x<-.25||x>10.25||y<-.25||y>20.25||z<-.05||z>7)return null;
-  if(kind==='ground'&&(z>.20||!side(s)||Math.abs(y-10)<.12))return null;
-  if((kind==='wall'||kind==='fence'||kind==='boundary')&&(Math.min(Math.abs(x),Math.abs(x-10),Math.abs(y),Math.abs(y-20))>.35||!side(s)))return null;
+  if((kind==='ground'||kind==='corner')&&(z>.20||!side(s)||Math.abs(y-10)<.12))return null;
+  if((kind==='wall'||kind==='fence'||kind==='boundary'||kind==='corner')&&(Math.min(Math.abs(x),Math.abs(x-10),Math.abs(y),Math.abs(y-20))>.35||!side(s)))return null;
   if(kind==='net_ball'&&(Math.abs(y-10)>.45||z>1.05))return null;
   if(kind==='cross_net'&&(!side(s)||Math.abs(y-10)>.15||z<.88))return null;
   if(kind==='racket'&&(!side(s)||z>3.5))return null;
@@ -70,11 +70,11 @@ module.exports=(function sequenceModule(){
   const terminal=(winner,reason)=>{q.terminal={winnerSide:winner,reason,t:e.t,confirmed:false,scoreEligible:false};return q;};
   const prior=h.events.at(-1);
   if(prior&&e.t<=prior.t+eps)return null;
-  if(e.kind==='ground'&&h.events.some(p=>p.kind==='ground'&&e.t-p.t>=0&&e.t-p.t<.075))return null;
+  if((e.kind==='ground'||e.kind==='corner')&&h.events.some(p=>(p.kind==='ground'||p.kind==='corner')&&e.t-p.t>=0&&e.t-p.t<.075))return null;
   if(h.events.some(p=>p.kind===e.kind&&p.side===e.side&&e.t-p.t>=0&&e.t-p.t<.06&&dist(p.xyz,e.xyz)<=.35))return null;
   if(e.kind==='cross_net'){if(e.side===-h.hitter)q.crossed=true;return q;}
   if(e.kind==='net_ball'){q.assumptions.push('net_touch_not_terminal');return q;}
-  if(e.kind==='ground'){
+  if(e.kind==='ground'||e.kind==='corner'){
    if(!h.bounces&&e.side===h.hitter)return terminal(-h.hitter,'own_ground');
    if(h.bounces)return terminal(h.hitter,'second_bounce');
    q.bounces=1;q.crossed=true;return q;

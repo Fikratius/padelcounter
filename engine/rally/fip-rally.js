@@ -17,6 +17,9 @@ function judgeRally({lastHitter,ballId,outsideAuthorized=null,events=[],coverage
     if(!side(e.side))return review('unknown_crossing_side',e.t);
     if(e.side===receiver)crossed=true;break;
    case 'net_ball':break;
+   // A separately verified floor-wall corner counts as a good bounce
+   // (14.1i). Uncertain order is not a verified corner.
+   case 'corner':
    case 'ground':
     if(!side(e.side))return review('unknown_bounce_side',e.t);
     if(!bounces&&e.side===hitter)return win(receiver,'own_ground',e,'13.1l');

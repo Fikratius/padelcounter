@@ -28,3 +28,6 @@ ball toward the net around 64.05. Candidate at 61.72 is consistent with
 preparation, not confirmed serve. Exact contact, fault/let and attempt
 number require continuous video review. This is a separate manual review,
 not a new scoring input.
+
+## 2026-12-14 user review update
+See [the new timecoded human review](../backward-special-shots-20261214/REVIEW.md). The user resolved several outcomes; point 22 remains disputed. Earlier historical winner labels are not confirmed by this update.

@@ -9,6 +9,7 @@ const {assess,missingPenalty,diverseOrder}=require('./observability');
 const norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const R=.0325,G=9.81;
 const modes=['flight','floor','glass','net','racket'];
+const surfaceId=(kind,axis,bound)=>kind+':'+axis+':'+bound;
 function roots(p,v,a,b,dt,tol){
  const c=p-b;
  if(Math.abs(a)<1e-10)return Math.abs(v)>1e-8?[(-c)/v].filter(t=>t>=-tol&&t<=dt+tol):[];
@@ -34,18 +35,26 @@ function collision(s,dt,axis,bound,kind,coeff,noise,t){
  at.P=at.P.map((row,i)=>row.map((v,j)=>v*scale[i]*scale[j]));
  // Uncertain impact time, restitution, and surface; do not zero depth variance.
  for(let i=0;i<6;i++)at.P[i][i]+=i<3?.0025:(kind==='net'?4:1.5);
- return {...predict(at,dt-h,noise),mode:kind,eventSupport:0,event:{kind,t:t-dt+h,xyz:at.x.slice(0,3),confirmed:false},logWeight:s.logWeight-2.2};
+ return {...predict(at,dt-h,noise),mode:kind,eventSupport:0,event:{kind,surfaceId:surfaceId(kind,axis,bound),t:t-dt+h,xyz:at.x.slice(0,3),confirmed:false},logWeight:s.logWeight-2.2};
 }
-function branches(s,dt,t,noise,racketContext){
+function branches(s,dt,t,noise,racketContext,{rapidSurfaceTransitions=false}={}){
  const p={...predict(s,dt,noise),mode:s.mode,logWeight:s.logWeight-.015};
  const out=[p];
- if(s.event&&t-s.event.t<.09)return out;
+ const refractory=!!(s.event&&t-s.event.t<.09);
+ if(refractory&&!rapidSurfaceTransitions)return out;
  for(const [axis,bound,kind,coeffs] of [[2,R,'floor',[.55,.7,.82]],[0,R,'glass',[.55,.75]],[0,10-R,'glass',[.55,.75]],[1,R,'glass',[.55,.75]],[1,20-R,'glass',[.55,.75]],[1,10,'net',[.1,.35,.55]]]){
-  for(const c of coeffs){const q=collision(s,dt,axis,bound,kind,c,noise,t);if(q)out.push(q);}
+  // Preserve a distinct surface event within the old refractory interval.
+  // Same surface (or unknown provenance) still obeys the suppression gate.
+  // No claim of simultaneous impact: a separate corner model is required.
+  if(refractory&&(!s.event.surfaceId||s.event.surfaceId===surfaceId(kind,axis,bound)))continue;
+  for(const c of coeffs){
+   const q=collision(s,dt,axis,bound,kind,c,noise,t);
+   if(q&&(!s.event||q.event.t>s.event.t+.003))out.push(q);
+  }
  }
  // Racket mode needs independent observed racket context, not a velocity
  // reversal or player proximity. It is an uncertain impulse, not a contact.
- if(racketContext?.observed===true&&Array.isArray(racketContext.xyz)&&racketContext.xyz.length===3&&racketContext.xyz.every(Number.isFinite)&&Number.isFinite(racketContext.t)&&Math.abs(racketContext.t-t)<=.025&&norm(sub(p.x.slice(0,3),racketContext.xyz))<=.45){
+ if(!refractory&&racketContext?.observed===true&&Array.isArray(racketContext.xyz)&&racketContext.xyz.length===3&&racketContext.xyz.every(Number.isFinite)&&Number.isFinite(racketContext.t)&&Math.abs(racketContext.t-t)<=.025&&norm(sub(p.x.slice(0,3),racketContext.xyz))<=.45){
   const q={...p,x:p.x.slice(),P:p.P.map(row=>row.slice()),mode:'racket',eventSupport:0,event:{kind:'racket',t,xyz:p.x.slice(0,3),confirmed:false},logWeight:s.logWeight-3};
   for(let i=3;i<6;i++)q.P[i][i]+=100;
   out.push(q);

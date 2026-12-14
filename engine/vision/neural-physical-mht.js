@@ -23,7 +23,7 @@ module.exports=(function moduleBody(){
    const q=uniqueStereo([a,b]);if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0}={},carry=null){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0,rapidSurfaceTransitions=false}={},carry=null){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
   if(!finite(sourcePriorWeight)||sourcePriorWeight<0||sourcePriorWeight>1)throw Error("invalid source prior weight");
   if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
@@ -80,7 +80,7 @@ module.exports=(function moduleBody(){
     for(let i=1;i<=n;i++){
      const now=last+i*(t-last)/n,dt=(t-last)/n;
      const rk=context.find(q=>q.observed===true&&finite(q.readyAt)&&q.readyAt>=q.t&&q.readyAt<=now&&Math.abs(q.t-now)<=.025&&Array.isArray(q.xyz)&&q.xyz.length===3&&q.xyz.every(finite));
-     ps=ps.flatMap(p=>branches(p,dt,now,2,rk).filter(q=>inCourt(q.x)&&q.x[2]>=-.015&&norm(q.x.slice(3))<=45&&uncertainty(q).maxSigma<=1.2).map(q=>({...q,rank:p.rank-(q.event?.t!==p.event?.t?1.5:0)}))).sort((a,b)=>b.rank-a.rank).slice(0,8);
+     ps=ps.flatMap(p=>branches(p,dt,now,2,rk,{rapidSurfaceTransitions}).filter(q=>inCourt(q.x)&&q.x[2]>=-.015&&norm(q.x.slice(3))<=45&&uncertainty(q).maxSigma<=1.2).map(q=>({...q,rank:p.rank-(q.event?.t!==p.event?.t?1.5:0)}))).sort((a,b)=>b.rank-a.rank).slice(0,8);
     }
     for(const p of ps){
      // Missing observation is a competing branch, not a synthetic ray.

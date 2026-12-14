@@ -1,0 +1,27 @@
+{
+  "matchId": "padelvic-panasonic",
+  "durationSeconds": 4388.04,
+  "source": "user manual video review supplied 2026-12-14",
+  "clock": "HH:MM:SS from first Panasonic video frame; ranges refer to the playback queue, not measured contact times",
+  "referenceComplete": false,
+  "teamIdentityCertified": false,
+  "scoreEligible": false,
+  "use": "human reference evaluation only; never inject these events into autonomous inference or independent_verified_sensor inputs",
+  "rallies": [
+    {"id":2,"range":["00:00:34","00:00:39"],"lastHitter":"black shirt, left","reportedEvent":"net_hit_under_white_tape_near_center","winner":"opposing team","reviewStatus":"user_resolved"},
+    {"id":10,"range":["00:02:34","00:02:40"],"lastHitter":"orange shirt","shot":"smash_or_half_smash","reportedOrder":["racket","opponent_back_glass"],"firstOpponentFloorBeforeWall":false,"winner":"team with white shirt","reviewStatus":"user_resolved","priorCauseSupersededForManualEvaluation":true},
+    {"id":12,"range":["00:03:13","00:03:19"],"lastHitter":"white shirt, right square","reportedEvent":"net_hit","winner":"team with yellow shirt","reviewStatus":"user_resolved"},
+    {"id":17,"range":["00:05:01","00:05:08"],"lastReportedHitter":"orange shirt","reportedEvent":"near_net_exchange_ball_towards_red_shirt_teammate_feet_failed_return","partnerRacketContact":null,"bodyContact":null,"winner":"team with white shirt","reviewStatus":"user_winner_resolved_contact_order_unresolved"},
+    {"id":20,"range":["00:05:53","00:06:00"],"lastHitter":"white shirt","reportedEvent":"net_then_own_ground_under_net_then_pickup","winner":"team with orange shirt","reviewStatus":"user_resolved"},
+    {"id":22,"range":["00:06:30","00:06:37"],"reportedLastHitter":"orange shirt","receiver":"black shirt","reportedAlternatives":["opponent_floor_then_glass","opponent_glass_then_floor"],"winner":null,"reviewStatus":"unresolved","additionalAnalystWindow":["00:06:33","00:06:34"],"note":"Do not reuse historical winner as truth. Exact corner also legal under FIP 14.1i."},
+    {"id":36,"range":["00:11:14","00:11:21"],"lastHitter":"right player","shot":"contrapared","reportedOrder":["racket","own_glass","own_ground_without_crossing_net"],"winner":"opposing team","reviewStatus":"user_resolved"},
+    {"id":52,"range":["00:16:57","00:17:04"],"lastHitter":"white shirt, right square","reportedEvent":"net_hit","winner":"opposing team if terminal failed return","reviewStatus":"user_confirmed_net_hit"}
+  ],
+  "services": [
+    {"id":4,"range":["00:01:00","00:01:08"],"server":"white shirt","attempt":2,"previousAttempt":"net_fault","reviewStatus":"user_resolved_attempt"},
+    {"id":17,"range":["00:04:53","00:04:57"],"server":"black shirt","direction":"left_to_right_diagonal","receiver":"orange shirt","reportedEvent":"receiver_returns_before_side_glass","reportedLegal":true,"reviewStatus":"user_resolved_description"},
+    {"id":20,"range":["00:05:46","00:05:50"],"server":"black shirt","reportedEvent":"correct_service_box_near_white_line","reportedLegal":true,"contactExactlyOnLine":null,"reviewStatus":"user_resolved_description"},
+    {"id":36,"range":["00:11:03","00:11:07"],"server":"white shirt","reportedEvent":"serve_not_rally_stroke","attempt":null,"reportedLegal":null,"reviewStatus":"user_resolved_event_type","note":"Author interval start 661.64s precedes this playback range; do not treat author boundary as verified serve time."}
+  ],
+  "limitations": ["User descriptions retained in local clothing terms; no global side-to-team mapping assumed.", "No exact contact frame or full independent match score supplied.", "Do not elevate user review to sensor confirmation."]
+}
