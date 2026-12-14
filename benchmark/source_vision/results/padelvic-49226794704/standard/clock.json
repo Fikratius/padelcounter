@@ -1,0 +1,1965 @@
+{
+  "audio": [
+    {
+      "t": 40,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 220,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 400,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 580,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 760,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 940,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 1120,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 1300,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 1480,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 1660,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 1840,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 2020,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 2200,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 2380,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 2560,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 2740,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 2920,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 3100,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 3280,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 3460,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 3640,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 3820,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 4000,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    },
+    {
+      "t": 4180,
+      "offset": -12.0,
+      "rmsOffset": -12.0,
+      "correlation": 0.0,
+      "rmsCorrelation": 0.0,
+      "margin": 0.0,
+      "accepted": false
+    }
+  ],
+  "audioModel": {
+    "accepted": false,
+    "train": 0,
+    "holdout": 0,
+    "clockCertified": false
+  },
+  "visual": [
+    {
+      "t": 10.6,
+      "offset": 0.02,
+      "score": 6.011851338036762,
+      "runner": 0.0,
+      "accepted": true,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 6.011851338036762,
+          "hypotheses": 13
+        },
+        {
+          "offset": 0.04,
+          "score": 4.715532066006979,
+          "hypotheses": 14
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 13,
+      "trackletsB": 14,
+      "longestA": 19,
+      "longestB": 20
+    },
+    {
+      "t": 360.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 12,
+      "trackletsB": 27,
+      "longestA": 17,
+      "longestB": 37
+    },
+    {
+      "t": 710.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 0,
+      "trackletsB": 0,
+      "longestA": 0,
+      "longestB": 0
+    },
+    {
+      "t": 1060.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 5,
+      "trackletsB": 0,
+      "longestA": 13,
+      "longestB": 0
+    },
+    {
+      "t": 1410.6,
+      "offset": 0.22,
+      "score": 18.855579983657737,
+      "runner": 16.490571394634163,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 5.709733139263083,
+          "hypotheses": 3
+        },
+        {
+          "offset": 0.1,
+          "score": 11.818936252408465,
+          "hypotheses": 18
+        },
+        {
+          "offset": 0.12,
+          "score": 12.620002013312368,
+          "hypotheses": 18
+        },
+        {
+          "offset": 0.14,
+          "score": 16.490571394634163,
+          "hypotheses": 18
+        },
+        {
+          "offset": 0.16,
+          "score": 11.058547137227164,
+          "hypotheses": 12
+        },
+        {
+          "offset": 0.18,
+          "score": 8.9580605354757,
+          "hypotheses": 9
+        },
+        {
+          "offset": 0.2,
+          "score": 16.26673315153371,
+          "hypotheses": 12
+        },
+        {
+          "offset": 0.22,
+          "score": 18.855579983657737,
+          "hypotheses": 17
+        },
+        {
+          "offset": 0.24,
+          "score": 13.867502661432594,
+          "hypotheses": 15
+        }
+      ],
+      "trackletsA": 24,
+      "trackletsB": 36,
+      "longestA": 30,
+      "longestB": 27
+    },
+    {
+      "t": 1760.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 0,
+      "trackletsB": 8,
+      "longestA": 0,
+      "longestB": 21
+    },
+    {
+      "t": 2110.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 0,
+      "trackletsB": 11,
+      "longestA": 0,
+      "longestB": 30
+    },
+    {
+      "t": 2460.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 0,
+      "trackletsB": 3,
+      "longestA": 0,
+      "longestB": 7
+    },
+    {
+      "t": 2810.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 5,
+      "trackletsB": 9,
+      "longestA": 18,
+      "longestB": 17
+    },
+    {
+      "t": 3160.6,
+      "offset": -0.24,
+      "score": 0.0,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 12,
+      "trackletsB": 29,
+      "longestA": 14,
+      "longestB": 24
+    },
+    {
+      "t": 3510.6,
+      "offset": 0.24,
+      "score": 5.220161787616484,
+      "runner": 0.0,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.06,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 4.803619635446789,
+          "hypotheses": 4
+        },
+        {
+          "offset": 0.24,
+          "score": 5.220161787616484,
+          "hypotheses": 7
+        }
+      ],
+      "trackletsA": 9,
+      "trackletsB": 9,
+      "longestA": 28,
+      "longestB": 20
+    },
+    {
+      "t": 3860.6,
+      "offset": -0.06,
+      "score": 4.97386815190022,
+      "runner": 3.3499412385138037,
+      "accepted": false,
+      "curve": [
+        {
+          "offset": -0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": -0.1,
+          "score": 3.319944579733992,
+          "hypotheses": 3
+        },
+        {
+          "offset": -0.08,
+          "score": 4.189045668612256,
+          "hypotheses": 5
+        },
+        {
+          "offset": -0.06,
+          "score": 4.97386815190022,
+          "hypotheses": 6
+        },
+        {
+          "offset": -0.04,
+          "score": 3.6138111945688225,
+          "hypotheses": 1
+        },
+        {
+          "offset": -0.02,
+          "score": 3.3499412385138037,
+          "hypotheses": 2
+        },
+        {
+          "offset": 0.0,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.02,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.04,
+          "score": 2.877371967782109,
+          "hypotheses": 1
+        },
+        {
+          "offset": 0.06,
+          "score": 2.1705514547204823,
+          "hypotheses": 1
+        },
+        {
+          "offset": 0.08,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.1,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.12,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.14,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.16,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.18,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.2,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.22,
+          "score": 0.0,
+          "hypotheses": 0
+        },
+        {
+          "offset": 0.24,
+          "score": 0.0,
+          "hypotheses": 0
+        }
+      ],
+      "trackletsA": 12,
+      "trackletsB": 11,
+      "longestA": 22,
+      "longestB": 22
+    }
+  ],
+  "visualModel": {
+    "accepted": false,
+    "train": 1,
+    "holdout": 0,
+    "clockCertified": false
+  },
+  "chosen": {
+    "accepted": false,
+    "source": "unresolved",
+    "clockCertified": false
+  },
+  "fusion": [
+    {
+      "t": 10,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 360,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 710,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 1060,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 1410,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 1760,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 2110,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 2460,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 2810,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 3160,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 3510,
+      "status": "clock_unresolved",
+      "published": 0
+    },
+    {
+      "t": 3860,
+      "status": "clock_unresolved",
+      "published": 0
+    }
+  ],
+  "clockCertified": false,
+  "confirmedPoints": 0,
+  "score": null,
+  "limitations": [
+    "12 fixed 1.2s windows, not full match independent tracking. Visual search within +/-240ms of audio model or nominal zero; offsets outside this range unresolved.",
+    "Clock fit validates interleaved accepted windows only; unaccepted windows are not certified. Visual tracklets and audio are not independent ball identity proof.",
+    "Stereo published only when an advisory clock passes held-out checks. No inferred positions become observations; no score."
+  ]
+}

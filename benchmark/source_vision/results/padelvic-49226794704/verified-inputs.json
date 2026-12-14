@@ -1,0 +1,322 @@
+{
+  "panasonic": {
+    "frames": 219402,
+    "candidates": 9542255,
+    "scored": 9540810,
+    "unscored": 1445,
+    "verifiedSeams": 7,
+    "nonzeroAudioRms": 0,
+    "parts": [
+      {
+        "camera": "panasonic",
+        "start": 0,
+        "end": 27425,
+        "frames": 27425,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1250857,
+        "scored": 1250501,
+        "unscored": 356,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "0": "84e2132ebccec7ec7d15af471f6dfddf62c11e801d24bc39cba8021d2404bfb3",
+          "27424": "656cf7bc5c38d3852f6a3373400e6d942888971dbf00af4bbd8f15bfcc745fdc",
+          "27425": "dfe78ab68278460998c42a3be9c6406c96fbf84a0d3ddb85810c2beca972c72a"
+        },
+        "sha256": "500aff2c53f52033611fcdcbb5baa0589e0815bd3072341e1289ef081295f7b1"
+      },
+      {
+        "camera": "panasonic",
+        "start": 27425,
+        "end": 54850,
+        "frames": 27425,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1252829,
+        "scored": 1252753,
+        "unscored": 76,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "27424": "656cf7bc5c38d3852f6a3373400e6d942888971dbf00af4bbd8f15bfcc745fdc",
+          "27425": "dfe78ab68278460998c42a3be9c6406c96fbf84a0d3ddb85810c2beca972c72a",
+          "54849": "8299b512f78c636acb1498c70cf32c2f8ccbea5f531690712b07435b1788d157",
+          "54850": "bf81099aa82449a539b4ce7f321c5daa983c0485cf77496923a02892c8533aba"
+        },
+        "sha256": "30d24b36efe10cf74c1969150a7a66022a41ad068cb41cb34bf957d97651e25a"
+      },
+      {
+        "camera": "panasonic",
+        "start": 54850,
+        "end": 82275,
+        "frames": 27425,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1188213,
+        "scored": 1187855,
+        "unscored": 358,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "54849": "8299b512f78c636acb1498c70cf32c2f8ccbea5f531690712b07435b1788d157",
+          "54850": "bf81099aa82449a539b4ce7f321c5daa983c0485cf77496923a02892c8533aba",
+          "82274": "abaa4518a8249b6d7877cf8a395be173186a9d630266d8778b2c6f4b856e9eb6",
+          "82275": "0f778d443d6af824e0294367576923a4f69c2670321656f7ae925f3479ce9142"
+        },
+        "sha256": "e288ccc1f9bbe355cad9ba668565c812f4c0f4dcbf0534146f7d4e5f61e21bca"
+      },
+      {
+        "camera": "panasonic",
+        "start": 82275,
+        "end": 109701,
+        "frames": 27426,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1154229,
+        "scored": 1154182,
+        "unscored": 47,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "82274": "abaa4518a8249b6d7877cf8a395be173186a9d630266d8778b2c6f4b856e9eb6",
+          "82275": "0f778d443d6af824e0294367576923a4f69c2670321656f7ae925f3479ce9142",
+          "109700": "4727523f6fd05aa6e9dfd04bd4277a12403ff6a3544ab18abfaaad385ca74af2",
+          "109701": "042c4549d83be6005b44e60308428695e1b0d564f2d594ca993eabecd41b85f7"
+        },
+        "sha256": "7aff7b074d1b8e3c67cc11dbd41085848f0da72d3c4a484e7f71f1c0e0958df2"
+      },
+      {
+        "camera": "panasonic",
+        "start": 109701,
+        "end": 137126,
+        "frames": 27425,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1167225,
+        "scored": 1167173,
+        "unscored": 52,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "109700": "4727523f6fd05aa6e9dfd04bd4277a12403ff6a3544ab18abfaaad385ca74af2",
+          "109701": "042c4549d83be6005b44e60308428695e1b0d564f2d594ca993eabecd41b85f7",
+          "137125": "41cb1207654afcce5c46785c60098d6c6b8654e6cb441227c3ab21d17244c0d3",
+          "137126": "87557b7c719a20e7e43cbacad18d90178ee6b0f0ed7c7d05e022c3cd40905f0e"
+        },
+        "sha256": "9b9f9b93cb213c6285de44192b52cc4e41aff856e9c1c204c3cb4464d8df3c14"
+      },
+      {
+        "camera": "panasonic",
+        "start": 137126,
+        "end": 164551,
+        "frames": 27425,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1181580,
+        "scored": 1181502,
+        "unscored": 78,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "137125": "41cb1207654afcce5c46785c60098d6c6b8654e6cb441227c3ab21d17244c0d3",
+          "137126": "87557b7c719a20e7e43cbacad18d90178ee6b0f0ed7c7d05e022c3cd40905f0e",
+          "164550": "174b109d49ac896c9fe6eb828d86b6a0e9d40981c8979f9e7e72a5cdcced259c",
+          "164551": "4bb5d28c268999893e37044f352d3572ce3147f18779087236bc644e717cc656"
+        },
+        "sha256": "2dc7553a46a8a673eb29d18d5e70be268656ecedddacd12e985587e0c0675eae"
+      },
+      {
+        "camera": "panasonic",
+        "start": 164551,
+        "end": 191976,
+        "frames": 27425,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1128551,
+        "scored": 1128502,
+        "unscored": 49,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "164550": "174b109d49ac896c9fe6eb828d86b6a0e9d40981c8979f9e7e72a5cdcced259c",
+          "164551": "4bb5d28c268999893e37044f352d3572ce3147f18779087236bc644e717cc656",
+          "191975": "5c156c301676e31a0a0de22533703cbeba2840ad745387e73b97615d2fea1557",
+          "191976": "880e55555b110b6eb85e608425cbb246af31265242a41729fea16d1005788450"
+        },
+        "sha256": "2f641f3b15d477eef42447924523d1d29a80d419091c220c51e254de80ed3c07"
+      },
+      {
+        "camera": "panasonic",
+        "start": 191976,
+        "end": 219402,
+        "frames": 27426,
+        "total": 219402,
+        "fps": 50.0,
+        "candidates": 1218771,
+        "scored": 1218342,
+        "unscored": 429,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "191975": "5c156c301676e31a0a0de22533703cbeba2840ad745387e73b97615d2fea1557",
+          "191976": "880e55555b110b6eb85e608425cbb246af31265242a41729fea16d1005788450",
+          "219401": "8f898adc14b936943391ef8d70b1754192bfb7bd2335cb64c2ad852db2e385f5"
+        },
+        "sha256": "e830e588ddb593d0018660fbe74fa274e014919f743dc79ffcd004a32e64f60d"
+      }
+    ]
+  },
+  "gopro": {
+    "frames": 263019,
+    "candidates": 12528390,
+    "scored": 11381868,
+    "unscored": 1146522,
+    "verifiedSeams": 7,
+    "nonzeroAudioRms": 0,
+    "parts": [
+      {
+        "camera": "gopro",
+        "start": 0,
+        "end": 32877,
+        "frames": 32877,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1574325,
+        "scored": 1400163,
+        "unscored": 174162,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "0": "05022771e864d35e824c9aa4713403f0297aae83960f57da96944858aa642a53",
+          "32876": "690e47d85ce80249493fb322692420e498a2ded3bd7e1d51915456ed9c216747",
+          "32877": "83e7ef624f308a4e13f5130c2c537ad8fba1f2fe4c026ce17d53d92f27026e26"
+        },
+        "sha256": "abdfa06593a5f9113ea4fa2384fb10a04b286471a4ae7ae52b1a4eca2e24ce24"
+      },
+      {
+        "camera": "gopro",
+        "start": 32877,
+        "end": 65754,
+        "frames": 32877,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1573271,
+        "scored": 1419572,
+        "unscored": 153699,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "32876": "690e47d85ce80249493fb322692420e498a2ded3bd7e1d51915456ed9c216747",
+          "32877": "83e7ef624f308a4e13f5130c2c537ad8fba1f2fe4c026ce17d53d92f27026e26",
+          "65753": "3afb4b31449afd39e91aa5553a7f7242c4fb54e2792bba4e092ad8cf98905866",
+          "65754": "d2aeb97554f111082cc2cf531d98e4ca5080047a4a57e9358a5c85ff2ec1099b"
+        },
+        "sha256": "063cb9ef3461c808334d01e39707c954990e905c1f6b081877318c75917d5bb2"
+      },
+      {
+        "camera": "gopro",
+        "start": 65754,
+        "end": 98632,
+        "frames": 32878,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1569593,
+        "scored": 1422252,
+        "unscored": 147341,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "65753": "3afb4b31449afd39e91aa5553a7f7242c4fb54e2792bba4e092ad8cf98905866",
+          "65754": "d2aeb97554f111082cc2cf531d98e4ca5080047a4a57e9358a5c85ff2ec1099b",
+          "98631": "986ddcb2b69aad8924ba9ebeddf03aa88147d97305cd997fa7bf22ef0d5dc21f",
+          "98632": "3bf958ce3e870dedada8b1b5bea7182b20da8ef87b05e232a66ba4f3a3d11787"
+        },
+        "sha256": "7dee1be41cf285f2ceabed6c56853eb0062c01cbd2a8cc0b29b256a8c1894074"
+      },
+      {
+        "camera": "gopro",
+        "start": 98632,
+        "end": 131509,
+        "frames": 32877,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1559942,
+        "scored": 1416473,
+        "unscored": 143469,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "98631": "986ddcb2b69aad8924ba9ebeddf03aa88147d97305cd997fa7bf22ef0d5dc21f",
+          "98632": "3bf958ce3e870dedada8b1b5bea7182b20da8ef87b05e232a66ba4f3a3d11787",
+          "131508": "82bc0ccae4a2e1208cbd09cc53e810c99aba3a1c0fd836a4085726b0b1d8ca6a",
+          "131509": "a679a7fb7327f60ae4ab58190b5b99d0e6fe7b075976e7e3af9e5422a83238d8"
+        },
+        "sha256": "1aafed1717b63440903e241eeb10bfe5feefca5364ebbdf6dae61cf159442b33"
+      },
+      {
+        "camera": "gopro",
+        "start": 131509,
+        "end": 164386,
+        "frames": 32877,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1563976,
+        "scored": 1422926,
+        "unscored": 141050,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "131508": "82bc0ccae4a2e1208cbd09cc53e810c99aba3a1c0fd836a4085726b0b1d8ca6a",
+          "131509": "a679a7fb7327f60ae4ab58190b5b99d0e6fe7b075976e7e3af9e5422a83238d8",
+          "164385": "e32f5015fa03dda1d469ab0061b0153cf43ca3f5776debbb2689b09cca72228f",
+          "164386": "d9a7e0db8c5030568bf0af2e196987c9001f62566d75c8ecffd86b62133f512f"
+        },
+        "sha256": "c1aab3868cb6dc753b24ae0a4900374c7cdf1738cde6f4252df40b1f3a3d5e3c"
+      },
+      {
+        "camera": "gopro",
+        "start": 164386,
+        "end": 197264,
+        "frames": 32878,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1565000,
+        "scored": 1433173,
+        "unscored": 131827,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "164385": "e32f5015fa03dda1d469ab0061b0153cf43ca3f5776debbb2689b09cca72228f",
+          "164386": "d9a7e0db8c5030568bf0af2e196987c9001f62566d75c8ecffd86b62133f512f",
+          "197263": "cfa8f03a46328cd4378a73c1ec6564f1c19f91f7166293556dbf819c98f40483",
+          "197264": "457358f07def920479a238d8abf885bf05620d46e84917b6d20ac5c8801088c1"
+        },
+        "sha256": "a0750f78b48ea8aa6143b2a859a980ef13eb01c509dc17d6e77653390b3753ec"
+      },
+      {
+        "camera": "gopro",
+        "start": 197264,
+        "end": 230141,
+        "frames": 32877,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1550967,
+        "scored": 1421194,
+        "unscored": 129773,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "197263": "cfa8f03a46328cd4378a73c1ec6564f1c19f91f7166293556dbf819c98f40483",
+          "197264": "457358f07def920479a238d8abf885bf05620d46e84917b6d20ac5c8801088c1",
+          "230140": "a3d49732255c7dca3c6254684d7964216bb86af8e12bdef4ac333775a1782265",
+          "230141": "45fa13ee5de6a40abf097fa52bac747ce5755d4c51853612339677d998b40217"
+        },
+        "sha256": "dc658cba365acd9e8c9c9a523c1784e273775b87fb99bdb3b7c87cb9fee7f50b"
+      },
+      {
+        "camera": "gopro",
+        "start": 230141,
+        "end": 263019,
+        "frames": 32878,
+        "total": 263019,
+        "fps": 59.94005994005994,
+        "candidates": 1571316,
+        "scored": 1446115,
+        "unscored": 125201,
+        "weightHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+        "boundary": {
+          "230140": "a3d49732255c7dca3c6254684d7964216bb86af8e12bdef4ac333775a1782265",
+          "230141": "45fa13ee5de6a40abf097fa52bac747ce5755d4c51853612339677d998b40217",
+          "263018": "1a76a3b88240796e049dc9730679a098894a50d2fa13cc72964a13e0bb952055"
+        },
+        "sha256": "af0099f9a6caf2123149df1426b7275203c0810e8b646b7d7b5f8591f4169ce5"
+      }
+    ]
+  }
+}

@@ -23,11 +23,11 @@ module.exports=(function moduleBody(){
    const q=uniqueStereo([a,b]);if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5}={}){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false}={}){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
   if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
   if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
-  let states=[],seeds=[],last=null,serial=0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0};
+  let states=[],seeds=[],last=null,serial=0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0,retainedStereoSeedStarts:0};
   const neutral=(t,status)=>({t,readyAt:asOf,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
   function rank(ss){
    ss.sort((a,b)=>b.rank-a.rank);const keep=[],seen=new Set(),families=new Set();
@@ -63,6 +63,7 @@ module.exports=(function moduleBody(){
     const v=h.q.xyz.map((x,i)=>(x-a.q.xyz[i])/d-(i===2?4.905*d:0));if(norm(v)>45)continue;
     const sp=Math.max(.015,h.q.sigma),sv=Math.max(.75,Math.hypot(sp,a.q.sigma)/d);if(sv>20)continue;
     const e=evidence(h.rs,t,a.bank);
+    if(retainStereoSeeds&&last!==null&&a.t<last-eps)diag.retainedStereoSeedStarts++;
     next.push({id:a.id,x:h.q.xyz.concat(v),P:Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?(i<3?sp**2:sv**2):0)),rank:a.rank+e.value+2,logWeight:0,mode:'flight',event:null,bank:e.bank,path:[a.path,entry(t,h.rs)],lastMeasured:t,lastStereo:t});
    }
    if(last!==null)for(const s of states){
@@ -88,7 +89,11 @@ module.exports=(function moduleBody(){
     }
    }
    // Retain a bounded seed reserve; input budget overflow is explicit.
-   seeds=pairs.map(h=>{const e=evidence(h.rs,t,{});return {id:++serial,t,q:h.q,bank:e.bank,rank:e.value,path:entry(t,h.rs)};}).sort((a,b)=>b.rank-a.rank).slice(0,beam);
+   const fresh=pairs.map(h=>{const e=evidence(h.rs,t,{});return {id:++serial,t,q:h.q,bank:e.bank,rank:e.value,path:entry(t,h.rs)};}).sort((a,b)=>b.rank-a.rank);
+   // A missing frame is not proof of ball disappearance. Preserve measured
+   // seed pairs for at most 100ms, without inventing rays or linking identity.
+   const old=retainStereoSeeds?seeds.filter(a=>t-a.t<=.10+eps).sort((a,b)=>b.t-a.t||b.rank-a.rank):[];
+   seeds=[...fresh,...old].slice(0,beam);
    states=rank(next);last=t;
    if(!states.length){rows.push(neutral(t,seeds.length?'seeding':'unresolved'));continue;}
    const top=states[0],k=top.path.at(-1).ids.join(','),rival=states.find(s=>s.path.at(-1).ids.join(',')!==k);
@@ -101,7 +106,7 @@ module.exports=(function moduleBody(){
   // a bounded revision journal, not a second detection or a new ray.
   const revisions=[];
   if(states.length){
-   const best=states[0],plausible=states.filter(s=>best.rank-s.rank<margin),cutoff=asOf-lag;
+   const best=states[0],plausible=states.filter(s=>best.rank-s.rank<margin),cutoff=(offlineRevisions?last:asOf)-lag;
    const maps=plausible.map(s=>new Map(s.path.map(q=>[q.t,q])));
    for(const f of rows){
     if(f.t<cutoff-eps||f.t>=last-eps)continue;

@@ -1,0 +1,9 @@
+# Fixed net-centre recovery — stage 4
+
+Original geometry is immutable: one enclosure beneath the white tape, centre of net, four B0224/OV9281 cameras 2+2, optical centres 0.76m high, 0.12m stereo baseline, 110 x 90 degrees FOV, +/-25 degrees yaw. No distributed perimeter cameras.
+
+Reopened published diagnostic full match archive from central-observability commit 1831c81aa31d9605fd8e56203ac4f7ae38521b7e. Independent JS replay of original projectFrame and stage-2 source audit over 219402 frames reproduced 11827 source positions, 9898 qualified virtual ray frames, 7151 qualified stereo frames. Of 1104 source positions within 0.5m of net plane, 318 have at least one qualified virtual ray and only 5 have qualified stereo. The source seven-sample contact verifier yielded zero supported contacts (757 inconsistent arcs, 33 no unique contact); this is not evidence that no contacts occurred. Earlier three-sample source diagnostic yielded 79 provisional contacts. Source identity/calibration and reference score remain uncertified.
+
+Stage 4 changes: optional 100ms measured stereo seed reserve across missed frames, offline event-time watermark for bounded retrospective revisions (real-time default unchanged), and a separate advisory virtual raw-pair contact lane spanning compute windows. The latter uses virtual rays only and never feeds awards. No fake rays or contact witnesses. The full neural CNN files and racket observations are still needed for the separate ball-racket audit. No automatic scoring certification.
+
+Run `node tests/net-centre-recovery.test.js`. Full offline replay: `node benchmark/source_vision/latest_mht_score.js benchmark/source_vision/results/padelvic-49226794704/replay benchmark/source_vision/results/padelvic-49226794704/replay OUTPUT_DIR`. Output also includes direct-virtual-evidence.json. The new stage's full-match results must be measured independently; equality with the unknown real score cannot yet be tested.

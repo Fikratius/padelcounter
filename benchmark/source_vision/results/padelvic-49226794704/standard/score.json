@@ -1,0 +1,121 @@
+{
+  "frames": 219402,
+  "source": 0,
+  "rayFrames": 0,
+  "stereo": 0,
+  "windows": 0,
+  "selected": 0,
+  "ambiguous": 0,
+  "revisions": 0,
+  "longestObservedRun": 0,
+  "events": 0,
+  "confirmedPoints": 0,
+  "score": null,
+  "realScore": null,
+  "reference": {
+    "rows": 54,
+    "historicalOrVerified": 8,
+    "unresolved": 46,
+    "verifiedPoints": 0,
+    "independentlyResolved": 0,
+    "lastIntervalEnd": 1052.22,
+    "uncoveredTailSeconds": 3335.8199999999997,
+    "complete": false
+  },
+  "comparison": [
+    {
+      "id": 2,
+      "t": 36.9,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 10,
+      "t": 157.2,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 12,
+      "t": 196.1,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 17,
+      "t": 304.76,
+      "historicalWinnerSide": -1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 20,
+      "t": 356.64,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 22,
+      "t": 393.58500000000004,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 36,
+      "t": 677.345,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    },
+    {
+      "id": 52,
+      "t": 1020.915,
+      "historicalWinnerSide": 1,
+      "referenceVerified": false,
+      "rayFrames": 0,
+      "selectedFrames": 0,
+      "contactCandidates": 0,
+      "swooshWinnerSide": null,
+      "status": "review"
+    }
+  ],
+  "limitations": [
+    "Full original-video source journal; virtual reprojected rays, not actual B0224 images. Source clock is not verified.",
+    "Latest MHT runs with neural/embedding weights zero: no virtual pixel scores exist. Source 2D neural audit is a separate experiment.",
+    "Bounded windows are not independently segmented points; no stable team mapping, legal serve, complete rally coverage or independently verified event witness. FIP returns review, not a point.",
+    "Score is unknown, not 0:0. Historical winner sides are not verified real match score."
+  ]
+}

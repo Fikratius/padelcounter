@@ -1,0 +1,320 @@
+{
+  "commit": "9ec25a43ea09c48106408b0f56fce4e52a925a23",
+  "inferenceRun": 49226794704,
+  "tracks": {
+    "panasonic": {
+      "camera": "panasonic",
+      "frames": 219402,
+      "candidates": 9542255,
+      "scored": 9540810,
+      "retainedForMHT": 3159636,
+      "selected": 129476,
+      "longestSameIdRun": 229,
+      "longestSameIdSeconds": 4.56,
+      "seamsVerified": 7,
+      "modelHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+      "identityCertified": false,
+      "limitations": [
+        "Full inference over archived proposals, not full-frame neural detection.",
+        "Existing MHT with 12 neural leaders and 4 raw reserves; all scores archived. Selected same-ID runs are hypotheses, not certified true ball identity.",
+        "One fixed historical fold used across entire match; seven development rallies are not an independent test."
+      ],
+      "audit": {
+        "checked": 219402,
+        "selected": 129476,
+        "longest": 229,
+        "marks": 99,
+        "within15Available": 98,
+        "totals": {
+          "wrong": 3,
+          "missing": 9,
+          "correct": 87
+        },
+        "heldout12": {
+          "correct": 28
+        },
+        "scope": "Historical sparse marks, same seven development rallies. Only group 12 excluded from training of this model. Not a full-match accuracy estimate."
+      }
+    },
+    "gopro": {
+      "camera": "gopro",
+      "frames": 263019,
+      "candidates": 12528390,
+      "scored": 11381868,
+      "retainedForMHT": 3792385,
+      "selected": 127221,
+      "longestSameIdRun": 168,
+      "longestSameIdSeconds": 2.7861166666666666,
+      "seamsVerified": 7,
+      "modelHash": "0ae02e88e775e512c1516750d2e94c665e40f83b6daa262c6478aa543140eccb",
+      "identityCertified": false,
+      "limitations": [
+        "Full inference over archived proposals, not full-frame neural detection.",
+        "Existing MHT with 12 neural leaders and 4 raw reserves; all scores archived. Selected same-ID runs are hypotheses, not certified true ball identity.",
+        "One fixed historical fold used across entire match; seven development rallies are not an independent test."
+      ],
+      "audit": {
+        "checked": 263019,
+        "selected": 127221,
+        "longest": 168,
+        "marks": 102,
+        "within15Available": 94,
+        "totals": {
+          "wrong": 4,
+          "missing": 39,
+          "correct": 59
+        },
+        "heldout12": {
+          "correct": 18,
+          "wrong": 2,
+          "missing": 3
+        },
+        "scope": "Historical sparse marks, same seven development rallies. Only group 12 excluded from training of this model. Not a full-match accuracy estimate."
+      }
+    }
+  },
+  "officialPipeline": {
+    "fusion": {
+      "frames": 219402,
+      "positions": 0,
+      "fitWindows": 0,
+      "suppressedAmbiguous": 0,
+      "clock": {
+        "accepted": false,
+        "source": "unresolved",
+        "clockCertified": false
+      },
+      "status": "blocked_clock",
+      "identityCertified": false,
+      "limitations": [
+        "Clock pilot uses held-out sampled windows; no synchronization certificate.",
+        "Two-second chunks, no linking across chunk boundaries. Source positions are measured-pair hypotheses.",
+        "No zero-offset fallback. No scoring."
+      ]
+    },
+    "acceptedAudio": 0,
+    "acceptedVisual": 1,
+    "score": null
+  },
+  "diagnostic": {
+    "motionRun": 49228766276,
+    "clock": {
+      "accepted": true,
+      "train": 12,
+      "holdout": 12,
+      "clockCertified": false,
+      "center": 2020.0,
+      "offset": 0.16833333333333336,
+      "drift": 7.789432789432791e-05,
+      "holdoutErrors": [
+        0.00812354312354312,
+        0.003834498834498823,
+        0.024207459207459217,
+        0.012249417249417263,
+        0.0002913752913752954,
+        0.00833333333333336,
+        0.0036247086247085947,
+        0.004417249417249441,
+        0.007540792540792485,
+        0.0005011655011655236,
+        0.008543123543123643,
+        0.01658508158508165
+      ],
+      "trainInliers": 12,
+      "span": 3960.0
+    },
+    "maxHoldoutErrorMs": 24.207459207459216,
+    "medianHoldoutErrorMs": 7.832167832167802,
+    "fusion": {
+      "frames": 219402,
+      "positions": 11827,
+      "fitWindows": 771,
+      "suppressedAmbiguous": 0,
+      "clock": {
+        "accepted": true,
+        "train": 12,
+        "holdout": 12,
+        "clockCertified": false,
+        "center": 2020.0,
+        "offset": 0.16833333333333336,
+        "drift": 7.789432789432791e-05,
+        "holdoutErrors": [
+          0.00812354312354312,
+          0.003834498834498823,
+          0.024207459207459217,
+          0.012249417249417263,
+          0.0002913752913752954,
+          0.00833333333333336,
+          0.0036247086247085947,
+          0.004417249417249441,
+          0.007540792540792485,
+          0.0005011655011655236,
+          0.008543123543123643,
+          0.01658508158508165
+        ],
+        "trainInliers": 12,
+        "span": 3960.0,
+        "source": "independent_player_motion_diagnostic_only"
+      },
+      "status": "advisory_fusion",
+      "identityCertified": false,
+      "limitations": [
+        "Clock pilot uses held-out sampled windows; no synchronization certificate.",
+        "Two-second chunks, no linking across chunk boundaries. Source positions are measured-pair hypotheses.",
+        "No zero-offset fallback. No scoring.",
+        "Independent player-motion clock. Hypotheses only. Not eligible for confirmed scoring."
+      ],
+      "diagnostic": true
+    },
+    "verification": {
+      "verifiedPairs": 11827,
+      "longestConsecutiveFrames": 33,
+      "medianRaySeparationCm": 3.8257662756216315,
+      "medianAbsResidualMs": 3.986050893445281
+    },
+    "consistency": {
+      "identicalFrames": 15400,
+      "identicalPositions": 952
+    },
+    "contactCandidates": {
+      "net": 35,
+      "floor": 44
+    },
+    "measuredMarks": {
+      "projectedMeasuredPixels": {
+        "panasonic": {
+          "missing": 89,
+          "correct": 10
+        },
+        "gopro": {
+          "missing": 93,
+          "correct": 9
+        }
+      },
+      "limitations": [
+        "Checks original-camera pixel agreement with sparse marks only, not XYZ accuracy. Seven historical development windows."
+      ]
+    },
+    "scoreReplay": {
+      "frames": 219402,
+      "source": 11827,
+      "rayFrames": 9898,
+      "stereo": 7151,
+      "windows": 718,
+      "selected": 4571,
+      "ambiguous": 1282,
+      "revisions": 0,
+      "longestObservedRun": 12,
+      "events": 0,
+      "confirmedPoints": 0,
+      "score": null,
+      "realScore": null,
+      "reference": {
+        "rows": 54,
+        "historicalOrVerified": 8,
+        "unresolved": 46,
+        "verifiedPoints": 0,
+        "independentlyResolved": 0,
+        "lastIntervalEnd": 1052.22,
+        "uncoveredTailSeconds": 3335.8199999999997,
+        "complete": false
+      },
+      "comparison": [
+        {
+          "id": 2,
+          "t": 36.9,
+          "historicalWinnerSide": 1,
+          "referenceVerified": false,
+          "rayFrames": 6,
+          "selectedFrames": 0,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        },
+        {
+          "id": 10,
+          "t": 157.2,
+          "historicalWinnerSide": 1,
+          "referenceVerified": false,
+          "rayFrames": 0,
+          "selectedFrames": 0,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        },
+        {
+          "id": 12,
+          "t": 196.1,
+          "historicalWinnerSide": 1,
+          "referenceVerified": false,
+          "rayFrames": 0,
+          "selectedFrames": 0,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        },
+        {
+          "id": 17,
+          "t": 304.76,
+          "historicalWinnerSide": -1,
+          "referenceVerified": false,
+          "rayFrames": 11,
+          "selectedFrames": 6,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        },
+        {
+          "id": 20,
+          "t": 356.64,
+          "historicalWinnerSide": 1,
+          "referenceVerified": false,
+          "rayFrames": 0,
+          "selectedFrames": 0,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        },
+        {
+          "id": 22,
+          "t": 393.58500000000004,
+          "historicalWinnerSide": 1,
+          "referenceVerified": false,
+          "rayFrames": 9,
+          "selectedFrames": 5,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        },
+        {
+          "id": 36,
+          "t": 677.345,
+          "historicalWinnerSide": 1,
+          "referenceVerified": false,
+          "rayFrames": 9,
+          "selectedFrames": 0,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        },
+        {
+          "id": 52,
+          "t": 1020.915,
+          "historicalWinnerSide": 1,
+          "referenceVerified": false,
+          "rayFrames": 18,
+          "selectedFrames": 7,
+          "contactCandidates": 0,
+          "swooshWinnerSide": null,
+          "status": "review"
+        }
+      ],
+      "limitations": [
+        "Full original-video source journal; virtual reprojected rays, not actual B0224 images. Source clock is not verified.",
+        "Latest MHT runs with neural/embedding weights zero: no virtual pixel scores exist. Source 2D neural audit is a separate experiment.",
+        "Bounded windows are not independently segmented points; no stable team mapping, legal serve, complete rally coverage or independently verified event witness. FIP returns review, not a point.",
+        "Score is unknown, not 0:0. Historical winner sides are not verified real match score."
+      ]
+    }
+  }
+}
