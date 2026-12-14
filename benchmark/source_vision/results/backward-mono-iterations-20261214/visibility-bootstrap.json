@@ -1,0 +1,228 @@
+{
+  "frames": 219402,
+  "results": [
+    {
+      "id": 10,
+      "start": 155.2,
+      "end": 158.5,
+      "reason": {
+        "mesh_or_fov": 25,
+        "sub4": 29,
+        "qualified": 79,
+        "fov": 3
+      },
+      "variants": {
+        "qualified": {
+          "source": 68,
+          "mono": 33,
+          "stereo": 23,
+          "blind": 110,
+          "usableStereo": 23,
+          "monoRetained": 10,
+          "monoPosition": 0,
+          "stereoPosition": 17,
+          "bootstrap": {
+            "support": 19,
+            "no_physical_fit": 14
+          }
+        },
+        "partial": {
+          "source": 68,
+          "mono": 26,
+          "stereo": 41,
+          "blind": 99,
+          "usableStereo": 24,
+          "monoRetained": 10,
+          "monoPosition": 0,
+          "stereoPosition": 18,
+          "bootstrap": {
+            "support": 24,
+            "no_physical_fit": 19
+          }
+        },
+        "ideal": {
+          "source": 68,
+          "mono": 26,
+          "stereo": 41,
+          "blind": 99,
+          "usableStereo": 24,
+          "monoRetained": 10,
+          "monoPosition": 0,
+          "stereoPosition": 18,
+          "bootstrap": {
+            "support": 24,
+            "no_physical_fit": 19
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "start": 354.64,
+      "end": 357.9,
+      "reason": {
+        "mesh_or_fov": 24,
+        "qualified": 28,
+        "sub4": 9,
+        "fov": 26,
+        "partial_ball": 3
+      },
+      "variants": {
+        "qualified": {
+          "source": 45,
+          "mono": 28,
+          "stereo": 0,
+          "blind": 136,
+          "usableStereo": 0,
+          "monoRetained": 0,
+          "monoPosition": 0,
+          "stereoPosition": 0,
+          "bootstrap": {
+            "support": 28
+          }
+        },
+        "partial": {
+          "source": 45,
+          "mono": 22,
+          "stereo": 9,
+          "blind": 133,
+          "usableStereo": 0,
+          "monoRetained": 0,
+          "monoPosition": 0,
+          "stereoPosition": 0,
+          "bootstrap": {
+            "support": 31
+          }
+        },
+        "ideal": {
+          "source": 45,
+          "mono": 22,
+          "stereo": 9,
+          "blind": 133,
+          "usableStereo": 0,
+          "monoRetained": 0,
+          "monoPosition": 0,
+          "stereoPosition": 0,
+          "bootstrap": {
+            "support": 31
+          }
+        }
+      }
+    },
+    {
+      "id": 36,
+      "start": 675.345,
+      "end": 678.345,
+      "reason": {
+        "known_player": 20,
+        "sub4": 56,
+        "qualified": 45,
+        "partial_ball": 2,
+        "mesh_or_fov": 7
+      },
+      "variants": {
+        "qualified": {
+          "source": 65,
+          "mono": 15,
+          "stereo": 15,
+          "blind": 120,
+          "usableStereo": 13,
+          "monoRetained": 1,
+          "monoPosition": 0,
+          "stereoPosition": 8,
+          "bootstrap": {
+            "support": 17
+          }
+        },
+        "partial": {
+          "source": 65,
+          "mono": 3,
+          "stereo": 50,
+          "blind": 97,
+          "usableStereo": 13,
+          "monoRetained": 0,
+          "monoPosition": 0,
+          "stereoPosition": 8,
+          "bootstrap": {
+            "support": 33,
+            "no_physical_fit": 7
+          }
+        },
+        "ideal": {
+          "source": 65,
+          "mono": 3,
+          "stereo": 60,
+          "blind": 87,
+          "usableStereo": 13,
+          "monoRetained": 0,
+          "monoPosition": 0,
+          "stereoPosition": 8,
+          "bootstrap": {
+            "support": 34,
+            "no_physical_fit": 16
+          }
+        }
+      }
+    },
+    {
+      "id": 52,
+      "start": 1018.915,
+      "end": 1021.915,
+      "reason": {
+        "qualified": 99,
+        "mesh_or_fov": 36,
+        "fov": 28,
+        "partial_ball": 3
+      },
+      "variants": {
+        "qualified": {
+          "source": 83,
+          "mono": 27,
+          "stereo": 36,
+          "blind": 87,
+          "usableStereo": 36,
+          "monoRetained": 19,
+          "monoPosition": 1,
+          "stereoPosition": 26,
+          "bootstrap": {
+            "support": 15,
+            "no_physical_fit": 12
+          }
+        },
+        "partial": {
+          "source": 83,
+          "mono": 30,
+          "stereo": 36,
+          "blind": 84,
+          "usableStereo": 36,
+          "monoRetained": 19,
+          "monoPosition": 1,
+          "stereoPosition": 26,
+          "bootstrap": {
+            "support": 18,
+            "no_physical_fit": 12
+          }
+        },
+        "ideal": {
+          "source": 83,
+          "mono": 30,
+          "stereo": 36,
+          "blind": 84,
+          "usableStereo": 36,
+          "monoRetained": 19,
+          "monoPosition": 1,
+          "stereoPosition": 26,
+          "bootstrap": {
+            "support": 18,
+            "no_physical_fit": 12
+          }
+        }
+      }
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Partial includes below-size or occlusion-quality threshold, ideal removes known-player occlusions. These are geometric upper bounds, not recovered sensor observations.",
+    "No camera geometry or scoring thresholds changed."
+  ]
+}

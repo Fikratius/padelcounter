@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "07_independent_reference": {
+      "passed": false,
+      "authorIntervals": 54,
+      "historicalWinnerSides": 8
+    },
+    "06_verified_game_events": {
+      "passed": false,
+      "verifiedEvents": 0,
+      "verifiedInputPoints": 0,
+      "reason": "unverified_match_start_or_roster"
+    },
+    "05_roster": {
+      "passed": false,
+      "rosterInitialized": true,
+      "conditionalAssociations": 1,
+      "counts": {
+        "missing_descriptors": 0,
+        "incomplete_players": 6149,
+        "ambiguous": 2992,
+        "uninitialized": 2,
+        "conditional": 1
+      }
+    },
+    "05_serve_and_rally": {
+      "passed": false,
+      "attempts": 0,
+      "counts": {}
+    },
+    "04_physical_events": {
+      "passed": false,
+      "verifiedContacts": 0,
+      "racketCandidates": 1
+    },
+    "03_ball_coverage": {
+      "passed": false,
+      "frames": 219402,
+      "virtualRays": 27935,
+      "stereo": 11902,
+      "selected": 9159,
+      "mono": 16033
+    },
+    "05_player_sampling": {
+      "passed": false,
+      "playerSamples": 9144,
+      "completeFormationSamples": 604,
+      "gaps": {
+        "above350ms": 8684,
+        "atMost350ms": 459
+      },
+      "reason": "sampling diagnostic; no certified identity or motion coverage"
+    }
+  },
+  "officialScore": null,
+  "confirmedPoints": 0,
+  "accepted": false,
+  "limitations": [
+    "Readiness diagnostics do not replace independent pointwise validation.",
+    "A score cannot be accepted from this simulated archive; verified events and reference are missing."
+  ]
+}

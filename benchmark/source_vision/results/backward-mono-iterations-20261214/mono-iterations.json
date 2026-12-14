@@ -1,0 +1,2186 @@
+{
+  "frames": 219402,
+  "totals": {
+    "frames": 8150,
+    "mono": 871,
+    "stereo": 619,
+    "strongStereo": 586,
+    "blind": 6660,
+    "variants": {
+      "base": {
+        "stereoPosition": 388,
+        "monoRetained": 50,
+        "monoPosition": 21,
+        "proxyWithin25cm": 12,
+        "proxyOutside25cm": 9
+      },
+      "temporal": {
+        "stereoPosition": 388,
+        "monoRetained": 50,
+        "monoPosition": 21,
+        "proxyWithin25cm": 12,
+        "proxyOutside25cm": 9
+      },
+      "age": {
+        "stereoPosition": 393,
+        "monoRetained": 72,
+        "monoPosition": 33,
+        "proxyWithin25cm": 13,
+        "proxyOutside25cm": 20
+      },
+      "mixture": {
+        "stereoPosition": 392,
+        "monoRetained": 81,
+        "monoPosition": 10,
+        "proxyWithin25cm": 5,
+        "depthAmbiguous": 59,
+        "proxyOutside25cm": 5
+      }
+    },
+    "gravity": {
+      "short": {
+        "support": 543,
+        "mixed": 263,
+        "no_physical_fit": 65
+      },
+      "long": {
+        "support": 465,
+        "mixed": 383,
+        "no_physical_fit": 23
+      }
+    },
+    "lag": {
+      "windows": 0,
+      "positions": 0,
+      "contacts": 0,
+      "status": {
+        "window_limits": 26
+      }
+    }
+  },
+  "windows": [
+    {
+      "id": 1,
+      "start": 12.04,
+      "end": 15.04,
+      "frames": 151,
+      "mono": 21,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 130,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 16,
+          "mixed": 5
+        },
+        "long": {
+          "support": 11,
+          "mixed": 10
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 2,
+      "start": 34.9,
+      "end": 37.9,
+      "frames": 151,
+      "mono": 9,
+      "stereo": 16,
+      "strongStereo": 16,
+      "blind": 126,
+      "variants": {
+        "base": {
+          "stereoPosition": 10,
+          "monoRetained": 7,
+          "monoPosition": 3,
+          "proxyWithin25cm": 1,
+          "proxyOutside25cm": 2
+        },
+        "temporal": {
+          "stereoPosition": 10,
+          "monoRetained": 7,
+          "monoPosition": 3,
+          "proxyWithin25cm": 1,
+          "proxyOutside25cm": 2
+        },
+        "age": {
+          "stereoPosition": 11,
+          "monoRetained": 7,
+          "monoPosition": 3,
+          "proxyWithin25cm": 1,
+          "proxyOutside25cm": 2
+        },
+        "mixture": {
+          "stereoPosition": 11,
+          "monoRetained": 8,
+          "monoPosition": 2,
+          "proxyWithin25cm": 1,
+          "depthAmbiguous": 4,
+          "proxyOutside25cm": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 9
+        },
+        "long": {
+          "mixed": 9
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 3,
+      "start": 56.4,
+      "end": 59.4,
+      "frames": 151,
+      "mono": 1,
+      "stereo": 2,
+      "strongStereo": 2,
+      "blind": 148,
+      "variants": {
+        "base": {
+          "stereoPosition": 1
+        },
+        "temporal": {
+          "stereoPosition": 1
+        },
+        "age": {
+          "stereoPosition": 1
+        },
+        "mixture": {
+          "stereoPosition": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 1
+        },
+        "long": {
+          "support": 1
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 4,
+      "start": 62.64,
+      "end": 65.64,
+      "frames": 151,
+      "mono": 12,
+      "stereo": 19,
+      "strongStereo": 11,
+      "blind": 120,
+      "variants": {
+        "base": {
+          "stereoPosition": 8
+        },
+        "temporal": {
+          "stereoPosition": 8
+        },
+        "age": {
+          "stereoPosition": 8
+        },
+        "mixture": {
+          "stereoPosition": 8
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 4,
+          "support": 8
+        },
+        "long": {
+          "mixed": 9,
+          "support": 3
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 5,
+      "start": 70.6,
+      "end": 73.6,
+      "frames": 151,
+      "mono": 36,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 115,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 29,
+          "no_physical_fit": 7
+        },
+        "long": {
+          "support": 36
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 6,
+      "start": 89.52,
+      "end": 92.52,
+      "frames": 151,
+      "mono": 25,
+      "stereo": 35,
+      "strongStereo": 35,
+      "blind": 91,
+      "variants": {
+        "base": {
+          "stereoPosition": 24
+        },
+        "temporal": {
+          "stereoPosition": 24
+        },
+        "age": {
+          "stereoPosition": 24,
+          "monoRetained": 1,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 24,
+          "monoRetained": 1,
+          "depthAmbiguous": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 13,
+          "support": 12
+        },
+        "long": {
+          "mixed": 15,
+          "support": 10
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 2
+        }
+      }
+    },
+    {
+      "id": 7,
+      "start": 102.64,
+      "end": 105.64,
+      "frames": 151,
+      "mono": 14,
+      "stereo": 20,
+      "strongStereo": 8,
+      "blind": 117,
+      "variants": {
+        "base": {
+          "stereoPosition": 5
+        },
+        "temporal": {
+          "stereoPosition": 5
+        },
+        "age": {
+          "stereoPosition": 5
+        },
+        "mixture": {
+          "stereoPosition": 5
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 8,
+          "mixed": 6
+        },
+        "long": {
+          "support": 6,
+          "mixed": 8
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 8,
+      "start": 113.94,
+      "end": 116.94,
+      "frames": 151,
+      "mono": 2,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 149,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 2
+        },
+        "long": {
+          "support": 2
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 9,
+      "start": 132.64,
+      "end": 135.64,
+      "frames": 151,
+      "mono": 8,
+      "stereo": 12,
+      "strongStereo": 12,
+      "blind": 131,
+      "variants": {
+        "base": {
+          "stereoPosition": 8,
+          "monoRetained": 3,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1
+        },
+        "temporal": {
+          "stereoPosition": 8,
+          "monoRetained": 3,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1
+        },
+        "age": {
+          "stereoPosition": 8,
+          "monoRetained": 3,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 7,
+          "monoRetained": 3,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1,
+          "depthAmbiguous": 2
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 5,
+          "mixed": 3
+        },
+        "long": {
+          "support": 5,
+          "mixed": 3
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "start": 155.2,
+      "end": 158.2,
+      "frames": 151,
+      "mono": 23,
+      "stereo": 23,
+      "strongStereo": 23,
+      "blind": 105,
+      "variants": {
+        "base": {
+          "stereoPosition": 17,
+          "monoRetained": 7,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1
+        },
+        "temporal": {
+          "stereoPosition": 17,
+          "monoRetained": 7,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1
+        },
+        "age": {
+          "stereoPosition": 17,
+          "monoRetained": 8,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 17,
+          "monoRetained": 8,
+          "depthAmbiguous": 5
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 15,
+          "mixed": 8
+        },
+        "long": {
+          "support": 10,
+          "mixed": 13
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 2
+        }
+      }
+    },
+    {
+      "id": 11,
+      "start": 170.14,
+      "end": 173.14,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 12,
+      "start": 194.1,
+      "end": 197.1,
+      "frames": 151,
+      "mono": 12,
+      "stereo": 40,
+      "strongStereo": 40,
+      "blind": 99,
+      "variants": {
+        "base": {
+          "stereoPosition": 30,
+          "monoRetained": 5,
+          "monoPosition": 2,
+          "proxyWithin25cm": 2
+        },
+        "temporal": {
+          "stereoPosition": 30,
+          "monoRetained": 5,
+          "monoPosition": 2,
+          "proxyWithin25cm": 2
+        },
+        "age": {
+          "stereoPosition": 30,
+          "monoRetained": 5,
+          "monoPosition": 2,
+          "proxyWithin25cm": 2
+        },
+        "mixture": {
+          "stereoPosition": 30,
+          "monoRetained": 7,
+          "depthAmbiguous": 3,
+          "monoPosition": 2,
+          "proxyWithin25cm": 2
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 7,
+          "support": 5
+        },
+        "long": {
+          "mixed": 11,
+          "support": 1
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 13,
+      "start": 221.76,
+      "end": 224.76,
+      "frames": 151,
+      "mono": 5,
+      "stereo": 20,
+      "strongStereo": 17,
+      "blind": 126,
+      "variants": {
+        "base": {
+          "stereoPosition": 11
+        },
+        "temporal": {
+          "stereoPosition": 11
+        },
+        "age": {
+          "stereoPosition": 11
+        },
+        "mixture": {
+          "stereoPosition": 11
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 2,
+          "mixed": 3
+        },
+        "long": {
+          "support": 1,
+          "mixed": 4
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 2
+        }
+      }
+    },
+    {
+      "id": 14,
+      "start": 235.86,
+      "end": 238.86,
+      "frames": 151,
+      "mono": 12,
+      "stereo": 6,
+      "strongStereo": 6,
+      "blind": 133,
+      "variants": {
+        "base": {
+          "stereoPosition": 4
+        },
+        "temporal": {
+          "stereoPosition": 4
+        },
+        "age": {
+          "stereoPosition": 4
+        },
+        "mixture": {
+          "stereoPosition": 4
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 9,
+          "no_physical_fit": 3
+        },
+        "long": {
+          "support": 9,
+          "no_physical_fit": 3
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 15,
+      "start": 248,
+      "end": 251,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 16,
+      "start": 283.6,
+      "end": 286.6,
+      "frames": 151,
+      "mono": 5,
+      "stereo": 12,
+      "strongStereo": 12,
+      "blind": 134,
+      "variants": {
+        "base": {
+          "stereoPosition": 8
+        },
+        "temporal": {
+          "stereoPosition": 8
+        },
+        "age": {
+          "stereoPosition": 8
+        },
+        "mixture": {
+          "stereoPosition": 8
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 5
+        },
+        "long": {
+          "mixed": 1,
+          "support": 4
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 2
+        }
+      }
+    },
+    {
+      "id": 17,
+      "start": 302.76,
+      "end": 305.76,
+      "frames": 151,
+      "mono": 35,
+      "stereo": 4,
+      "strongStereo": 4,
+      "blind": 112,
+      "variants": {
+        "base": {
+          "stereoPosition": 2,
+          "monoRetained": 1,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        },
+        "temporal": {
+          "stereoPosition": 2,
+          "monoRetained": 1,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        },
+        "age": {
+          "stereoPosition": 2,
+          "monoRetained": 2,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 2,
+          "monoRetained": 2,
+          "depthAmbiguous": 2
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 25,
+          "no_physical_fit": 2,
+          "mixed": 8
+        },
+        "long": {
+          "support": 17,
+          "no_physical_fit": 2,
+          "mixed": 16
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 18,
+      "start": 331.36,
+      "end": 334.36,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 4,
+      "strongStereo": 4,
+      "blind": 147,
+      "variants": {
+        "base": {
+          "stereoPosition": 3
+        },
+        "temporal": {
+          "stereoPosition": 3
+        },
+        "age": {
+          "stereoPosition": 3
+        },
+        "mixture": {
+          "stereoPosition": 3
+        }
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 19,
+      "start": 341.64,
+      "end": 344.64,
+      "frames": 151,
+      "mono": 23,
+      "stereo": 41,
+      "strongStereo": 40,
+      "blind": 87,
+      "variants": {
+        "base": {
+          "stereoPosition": 26
+        },
+        "temporal": {
+          "stereoPosition": 26
+        },
+        "age": {
+          "stereoPosition": 28,
+          "monoRetained": 1,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 28,
+          "monoRetained": 1,
+          "depthAmbiguous": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 10,
+          "mixed": 13
+        },
+        "long": {
+          "support": 8,
+          "mixed": 15
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 4
+        }
+      }
+    },
+    {
+      "id": 20,
+      "start": 354.64,
+      "end": 357.64,
+      "frames": 151,
+      "mono": 28,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 123,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 28
+        },
+        "long": {
+          "support": 28
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 21,
+      "start": 366.02,
+      "end": 369.02,
+      "frames": 151,
+      "mono": 6,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 145,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 6
+        },
+        "long": {
+          "support": 6
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 22,
+      "start": 391.58500000000004,
+      "end": 394.58500000000004,
+      "frames": 150,
+      "mono": 13,
+      "stereo": 8,
+      "strongStereo": 7,
+      "blind": 129,
+      "variants": {
+        "base": {
+          "stereoPosition": 3
+        },
+        "temporal": {
+          "stereoPosition": 3
+        },
+        "age": {
+          "stereoPosition": 3
+        },
+        "mixture": {
+          "stereoPosition": 3
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 7,
+          "mixed": 6
+        },
+        "long": {
+          "support": 4,
+          "mixed": 9
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 23,
+      "start": 405.2,
+      "end": 408.2,
+      "frames": 151,
+      "mono": 29,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 122,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 25,
+          "no_physical_fit": 4
+        },
+        "long": {
+          "support": 29
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 24,
+      "start": 442.2,
+      "end": 445.2,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 25,
+      "start": 466.38,
+      "end": 469.38,
+      "frames": 151,
+      "mono": 8,
+      "stereo": 8,
+      "strongStereo": 7,
+      "blind": 135,
+      "variants": {
+        "base": {
+          "stereoPosition": 4
+        },
+        "temporal": {
+          "stereoPosition": 4
+        },
+        "age": {
+          "stereoPosition": 4,
+          "monoRetained": 1,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 4,
+          "monoRetained": 1,
+          "depthAmbiguous": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 8
+        },
+        "long": {
+          "mixed": 8
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 26,
+      "start": 477.4,
+      "end": 480.4,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 27,
+      "start": 486.3,
+      "end": 489.3,
+      "frames": 151,
+      "mono": 5,
+      "stereo": 4,
+      "strongStereo": 4,
+      "blind": 142,
+      "variants": {
+        "base": {
+          "stereoPosition": 3
+        },
+        "temporal": {
+          "stereoPosition": 3
+        },
+        "age": {
+          "stereoPosition": 3
+        },
+        "mixture": {
+          "stereoPosition": 3
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 4,
+          "mixed": 1
+        },
+        "long": {
+          "support": 4,
+          "mixed": 1
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 28,
+      "start": 511.20000000000005,
+      "end": 514.2,
+      "frames": 150,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 150,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 29,
+      "start": 522.68,
+      "end": 525.68,
+      "frames": 151,
+      "mono": 11,
+      "stereo": 21,
+      "strongStereo": 21,
+      "blind": 119,
+      "variants": {
+        "base": {
+          "stereoPosition": 15
+        },
+        "temporal": {
+          "stereoPosition": 15
+        },
+        "age": {
+          "stereoPosition": 15
+        },
+        "mixture": {
+          "stereoPosition": 15
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 11
+        },
+        "long": {
+          "mixed": 11
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 30,
+      "start": 529.8,
+      "end": 532.8,
+      "frames": 151,
+      "mono": 16,
+      "stereo": 27,
+      "strongStereo": 27,
+      "blind": 108,
+      "variants": {
+        "base": {
+          "stereoPosition": 18,
+          "monoRetained": 1
+        },
+        "temporal": {
+          "stereoPosition": 18,
+          "monoRetained": 1
+        },
+        "age": {
+          "stereoPosition": 18,
+          "monoRetained": 1
+        },
+        "mixture": {
+          "stereoPosition": 18,
+          "monoRetained": 1,
+          "depthAmbiguous": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 14,
+          "mixed": 2
+        },
+        "long": {
+          "support": 11,
+          "mixed": 5
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 31,
+      "start": 576.14,
+      "end": 579.14,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 32,
+      "start": 594.9,
+      "end": 597.9,
+      "frames": 151,
+      "mono": 19,
+      "stereo": 22,
+      "strongStereo": 22,
+      "blind": 110,
+      "variants": {
+        "base": {
+          "stereoPosition": 15,
+          "monoRetained": 2
+        },
+        "temporal": {
+          "stereoPosition": 15,
+          "monoRetained": 2
+        },
+        "age": {
+          "stereoPosition": 15,
+          "monoRetained": 4
+        },
+        "mixture": {
+          "stereoPosition": 15,
+          "monoRetained": 6,
+          "depthAmbiguous": 5
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 18,
+          "support": 1
+        },
+        "long": {
+          "mixed": 19
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 33,
+      "start": 616.28,
+      "end": 619.28,
+      "frames": 151,
+      "mono": 37,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 114,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 35,
+          "no_physical_fit": 2
+        },
+        "long": {
+          "support": 35,
+          "no_physical_fit": 2
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 34,
+      "start": 643.24,
+      "end": 646.24,
+      "frames": 151,
+      "mono": 20,
+      "stereo": 21,
+      "strongStereo": 21,
+      "blind": 110,
+      "variants": {
+        "base": {
+          "stereoPosition": 14,
+          "monoRetained": 8,
+          "monoPosition": 2,
+          "proxyOutside25cm": 1,
+          "proxyWithin25cm": 1
+        },
+        "temporal": {
+          "stereoPosition": 14,
+          "monoRetained": 8,
+          "monoPosition": 2,
+          "proxyOutside25cm": 1,
+          "proxyWithin25cm": 1
+        },
+        "age": {
+          "stereoPosition": 14,
+          "monoRetained": 10,
+          "monoPosition": 2,
+          "proxyOutside25cm": 1,
+          "proxyWithin25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 14,
+          "monoRetained": 12,
+          "depthAmbiguous": 7,
+          "monoPosition": 4,
+          "proxyOutside25cm": 3,
+          "proxyWithin25cm": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 15,
+          "support": 5
+        },
+        "long": {
+          "mixed": 20
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 35,
+      "start": 654.24,
+      "end": 657.24,
+      "frames": 151,
+      "mono": 4,
+      "stereo": 29,
+      "strongStereo": 29,
+      "blind": 118,
+      "variants": {
+        "base": {
+          "stereoPosition": 20
+        },
+        "temporal": {
+          "stereoPosition": 20
+        },
+        "age": {
+          "stereoPosition": 20
+        },
+        "mixture": {
+          "stereoPosition": 20
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 4
+        },
+        "long": {
+          "mixed": 4
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 36,
+      "start": 675.345,
+      "end": 678.345,
+      "frames": 150,
+      "mono": 15,
+      "stereo": 15,
+      "strongStereo": 13,
+      "blind": 120,
+      "variants": {
+        "base": {
+          "stereoPosition": 8
+        },
+        "temporal": {
+          "stereoPosition": 8
+        },
+        "age": {
+          "stereoPosition": 8,
+          "monoRetained": 1,
+          "monoPosition": 1,
+          "proxyWithin25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 8,
+          "monoRetained": 1,
+          "depthAmbiguous": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 14,
+          "mixed": 1
+        },
+        "long": {
+          "support": 12,
+          "mixed": 3
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 37,
+      "start": 691.14,
+      "end": 694.14,
+      "frames": 151,
+      "mono": 10,
+      "stereo": 19,
+      "strongStereo": 19,
+      "blind": 122,
+      "variants": {
+        "base": {
+          "stereoPosition": 11
+        },
+        "temporal": {
+          "stereoPosition": 11
+        },
+        "age": {
+          "stereoPosition": 12
+        },
+        "mixture": {
+          "stereoPosition": 12
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 6,
+          "mixed": 4
+        },
+        "long": {
+          "support": 6,
+          "mixed": 4
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 38,
+      "start": 713.46,
+      "end": 716.46,
+      "frames": 151,
+      "mono": 4,
+      "stereo": 15,
+      "strongStereo": 15,
+      "blind": 132,
+      "variants": {
+        "base": {
+          "stereoPosition": 8
+        },
+        "temporal": {
+          "stereoPosition": 8
+        },
+        "age": {
+          "stereoPosition": 8
+        },
+        "mixture": {
+          "stereoPosition": 8
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 2,
+          "support": 2
+        },
+        "long": {
+          "mixed": 2,
+          "support": 2
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 39,
+      "start": 730.3,
+      "end": 733.3,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 40,
+      "start": 750.3,
+      "end": 753.3,
+      "frames": 151,
+      "mono": 19,
+      "stereo": 42,
+      "strongStereo": 42,
+      "blind": 90,
+      "variants": {
+        "base": {
+          "stereoPosition": 31
+        },
+        "temporal": {
+          "stereoPosition": 31
+        },
+        "age": {
+          "stereoPosition": 31
+        },
+        "mixture": {
+          "stereoPosition": 31
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 8,
+          "support": 11
+        },
+        "long": {
+          "mixed": 17,
+          "support": 2
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 3
+        }
+      }
+    },
+    {
+      "id": 41,
+      "start": 770.24,
+      "end": 773.24,
+      "frames": 151,
+      "mono": 47,
+      "stereo": 1,
+      "strongStereo": 1,
+      "blind": 103,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "mixed": 8,
+          "support": 26,
+          "no_physical_fit": 13
+        },
+        "long": {
+          "mixed": 11,
+          "support": 30,
+          "no_physical_fit": 6
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 42,
+      "start": 789.14,
+      "end": 792.14,
+      "frames": 151,
+      "mono": 26,
+      "stereo": 13,
+      "strongStereo": 13,
+      "blind": 112,
+      "variants": {
+        "base": {
+          "stereoPosition": 6
+        },
+        "temporal": {
+          "stereoPosition": 6
+        },
+        "age": {
+          "stereoPosition": 6
+        },
+        "mixture": {
+          "stereoPosition": 6
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 15,
+          "mixed": 11
+        },
+        "long": {
+          "support": 10,
+          "mixed": 16
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 43,
+      "start": 822.6,
+      "end": 825.6,
+      "frames": 151,
+      "mono": 28,
+      "stereo": 23,
+      "strongStereo": 22,
+      "blind": 100,
+      "variants": {
+        "base": {
+          "stereoPosition": 13
+        },
+        "temporal": {
+          "stereoPosition": 13
+        },
+        "age": {
+          "stereoPosition": 13
+        },
+        "mixture": {
+          "stereoPosition": 13
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 7,
+          "mixed": 21
+        },
+        "long": {
+          "support": 1,
+          "mixed": 27
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 2
+        }
+      }
+    },
+    {
+      "id": 44,
+      "start": 840.64,
+      "end": 843.64,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 45,
+      "start": 852.04,
+      "end": 855.04,
+      "frames": 151,
+      "mono": 59,
+      "stereo": 7,
+      "strongStereo": 7,
+      "blind": 85,
+      "variants": {
+        "base": {
+          "stereoPosition": 5
+        },
+        "temporal": {
+          "stereoPosition": 5
+        },
+        "age": {
+          "stereoPosition": 5
+        },
+        "mixture": {
+          "stereoPosition": 5
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 41,
+          "mixed": 3,
+          "no_physical_fit": 15
+        },
+        "long": {
+          "support": 47,
+          "mixed": 7,
+          "no_physical_fit": 5
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 46,
+      "start": 874.64,
+      "end": 877.64,
+      "frames": 151,
+      "mono": 23,
+      "stereo": 15,
+      "strongStereo": 15,
+      "blind": 113,
+      "variants": {
+        "base": {
+          "stereoPosition": 10
+        },
+        "temporal": {
+          "stereoPosition": 10
+        },
+        "age": {
+          "stereoPosition": 10,
+          "monoRetained": 1,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 10,
+          "monoRetained": 3,
+          "depthAmbiguous": 3
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 15,
+          "mixed": 8
+        },
+        "long": {
+          "support": 4,
+          "mixed": 19
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 47,
+      "start": 883.42,
+      "end": 886.42,
+      "frames": 151,
+      "mono": 42,
+      "stereo": 2,
+      "strongStereo": 2,
+      "blind": 107,
+      "variants": {
+        "base": {
+          "stereoPosition": 1,
+          "monoRetained": 5,
+          "monoPosition": 3,
+          "proxyOutside25cm": 2,
+          "proxyWithin25cm": 1
+        },
+        "temporal": {
+          "stereoPosition": 1,
+          "monoRetained": 5,
+          "monoPosition": 3,
+          "proxyOutside25cm": 2,
+          "proxyWithin25cm": 1
+        },
+        "age": {
+          "stereoPosition": 1,
+          "monoRetained": 5,
+          "monoPosition": 3,
+          "proxyOutside25cm": 2,
+          "proxyWithin25cm": 1
+        },
+        "mixture": {
+          "stereoPosition": 1,
+          "monoRetained": 5,
+          "depthAmbiguous": 5
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 31,
+          "mixed": 8,
+          "no_physical_fit": 3
+        },
+        "long": {
+          "support": 24,
+          "mixed": 18
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 48,
+      "start": 909.66,
+      "end": 912.66,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 49,
+      "start": 927.9,
+      "end": 930.9,
+      "frames": 151,
+      "mono": 41,
+      "stereo": 4,
+      "strongStereo": 1,
+      "blind": 106,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 23,
+          "mixed": 12,
+          "no_physical_fit": 6
+        },
+        "long": {
+          "support": 25,
+          "mixed": 12,
+          "no_physical_fit": 4
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 50,
+      "start": 957.02,
+      "end": 960.02,
+      "frames": 151,
+      "mono": 2,
+      "stereo": 1,
+      "strongStereo": 0,
+      "blind": 148,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {
+          "support": 2
+        },
+        "long": {
+          "support": 2
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 51,
+      "start": 981.64,
+      "end": 984.64,
+      "frames": 151,
+      "mono": 0,
+      "stereo": 0,
+      "strongStereo": 0,
+      "blind": 151,
+      "variants": {
+        "base": {},
+        "temporal": {},
+        "age": {},
+        "mixture": {}
+      },
+      "gravity": {
+        "short": {},
+        "long": {}
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 52,
+      "start": 1018.915,
+      "end": 1021.915,
+      "frames": 150,
+      "mono": 27,
+      "stereo": 36,
+      "strongStereo": 36,
+      "blind": 87,
+      "variants": {
+        "base": {
+          "stereoPosition": 25,
+          "monoRetained": 8,
+          "monoPosition": 6,
+          "proxyWithin25cm": 3,
+          "proxyOutside25cm": 3
+        },
+        "temporal": {
+          "stereoPosition": 25,
+          "monoRetained": 8,
+          "monoPosition": 6,
+          "proxyWithin25cm": 3,
+          "proxyOutside25cm": 3
+        },
+        "age": {
+          "stereoPosition": 26,
+          "monoRetained": 19,
+          "monoPosition": 13,
+          "proxyWithin25cm": 3,
+          "proxyOutside25cm": 10
+        },
+        "mixture": {
+          "stereoPosition": 26,
+          "monoRetained": 19,
+          "depthAmbiguous": 16,
+          "monoPosition": 1,
+          "proxyOutside25cm": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 15,
+          "support": 12
+        },
+        "long": {
+          "mixed": 21,
+          "support": 6
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {
+          "window_limits": 1
+        }
+      }
+    },
+    {
+      "id": 53,
+      "start": 1031.98,
+      "end": 1034.98,
+      "frames": 151,
+      "mono": 60,
+      "stereo": 13,
+      "strongStereo": 13,
+      "blind": 78,
+      "variants": {
+        "base": {
+          "stereoPosition": 8,
+          "monoRetained": 1
+        },
+        "temporal": {
+          "stereoPosition": 8,
+          "monoRetained": 1
+        },
+        "age": {
+          "stereoPosition": 8,
+          "monoRetained": 1
+        },
+        "mixture": {
+          "stereoPosition": 8,
+          "monoRetained": 1
+        }
+      },
+      "gravity": {
+        "short": {
+          "mixed": 5,
+          "support": 45,
+          "no_physical_fit": 10
+        },
+        "long": {
+          "mixed": 11,
+          "support": 48,
+          "no_physical_fit": 1
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    },
+    {
+      "id": 54,
+      "start": 1050.22,
+      "end": 1053.22,
+      "frames": 151,
+      "mono": 29,
+      "stereo": 19,
+      "strongStereo": 19,
+      "blind": 103,
+      "variants": {
+        "base": {
+          "stereoPosition": 13,
+          "monoRetained": 2,
+          "monoPosition": 2,
+          "proxyWithin25cm": 2
+        },
+        "temporal": {
+          "stereoPosition": 13,
+          "monoRetained": 2,
+          "monoPosition": 2,
+          "proxyWithin25cm": 2
+        },
+        "age": {
+          "stereoPosition": 13,
+          "monoRetained": 2,
+          "monoPosition": 2,
+          "proxyWithin25cm": 2
+        },
+        "mixture": {
+          "stereoPosition": 13,
+          "monoRetained": 2,
+          "depthAmbiguous": 2
+        }
+      },
+      "gravity": {
+        "short": {
+          "support": 16,
+          "mixed": 13
+        },
+        "long": {
+          "support": 5,
+          "mixed": 24
+        }
+      },
+      "lag": {
+        "windows": 0,
+        "positions": 0,
+        "contacts": 0,
+        "status": {}
+      }
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Targeted windows, not a match-wide tracker replay.",
+    "Proxy XYZ generated the virtual rays: agreement is circular, not independent accuracy.",
+    "IMM variants evaluated in capture order offline; actual availability checked only by fixed-lag module.",
+    "No verified contacts or score."
+  ]
+}
