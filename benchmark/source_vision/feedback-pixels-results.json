@@ -1,0 +1,519 @@
+{
+  "profile": {
+    "id": "swoosh-original-b0224-12cm",
+    "camera": "Arducam B0224 / OV9281",
+    "count": 4,
+    "perHalf": 2,
+    "width": 1280,
+    "height": 800,
+    "hfov": 110,
+    "vfov": 90,
+    "baselineMeters": 0.12,
+    "mountHeightMeters": 0.76,
+    "yawDegrees": 25,
+    "mount": "mesh",
+    "nominalSensorFps": 120,
+    "simulationFps": [
+      60,
+      120
+    ],
+    "archiveSourceFps": 50,
+    "source": "docs/ARCHITECTURE.md; src/blocks/08-runtime.js makeSwoosh11(.12); real14/layout.js makeSwoosh14(.12,25)",
+    "notes": "Original PadelVic 2+2 benchmark geometry, not standalone makeCameras UI default (22 cm). Sensor throughput and physical recording not verified."
+  },
+  "total": {
+    "cases": 16,
+    "weakRays": 72,
+    "correct": 66,
+    "wrong": 6,
+    "immPrior": 0,
+    "imagePrior": 78,
+    "noPrior": 34,
+    "before": 168,
+    "after": 202,
+    "falseRays": 0,
+    "coldRays": 0
+  },
+  "cases": [
+    {
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 8,
+      "seed": 71,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 2,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 8,
+      "seed": 931,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 2,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 16,
+      "seed": 71,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 2,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 16,
+      "seed": 931,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 2,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 8,
+      "seed": 71,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 2,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 8,
+      "seed": 931,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 2,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 16,
+      "seed": 71,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 2,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 16,
+      "seed": 931,
+      "batches": 6,
+      "immPrior": 0,
+      "imagePrior": 5,
+      "noPrior": 1,
+      "accepted": 1,
+      "rejected": 4,
+      "weakRays": 3,
+      "unsupported": 2,
+      "suppressed": 0,
+      "proposals": 1125,
+      "correct": 2,
+      "wrong": 1,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 10,
+        "correct": 10,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 8,
+      "seed": 71,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 8,
+      "seed": 931,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 16,
+      "seed": 71,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 7,
+      "noPrior": 1,
+      "accepted": 5,
+      "rejected": 2,
+      "weakRays": 24,
+      "unsupported": 11,
+      "suppressed": 0,
+      "proposals": 1575,
+      "correct": 23,
+      "wrong": 1,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 21,
+        "correct": 21,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 16,
+      "seed": 931,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 6,
+      "noPrior": 2,
+      "accepted": 2,
+      "rejected": 4,
+      "weakRays": 9,
+      "unsupported": 5,
+      "suppressed": 0,
+      "proposals": 1350,
+      "correct": 9,
+      "wrong": 0,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 19,
+        "correct": 19,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 8,
+      "seed": 71,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 7,
+      "noPrior": 1,
+      "accepted": 3,
+      "rejected": 4,
+      "weakRays": 10,
+      "unsupported": 11,
+      "suppressed": 0,
+      "proposals": 1575,
+      "correct": 9,
+      "wrong": 1,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 21,
+        "correct": 21,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 8,
+      "seed": 931,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 4,
+      "noPrior": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "weakRays": 0,
+      "unsupported": 0,
+      "suppressed": 0,
+      "proposals": 900,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 16,
+      "seed": 71,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 7,
+      "noPrior": 1,
+      "accepted": 3,
+      "rejected": 4,
+      "weakRays": 16,
+      "unsupported": 5,
+      "suppressed": 0,
+      "proposals": 1575,
+      "correct": 13,
+      "wrong": 3,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 21,
+        "correct": 21,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 16,
+      "seed": 931,
+      "batches": 8,
+      "immPrior": 0,
+      "imagePrior": 6,
+      "noPrior": 2,
+      "accepted": 2,
+      "rejected": 4,
+      "weakRays": 10,
+      "unsupported": 4,
+      "suppressed": 0,
+      "proposals": 1350,
+      "correct": 10,
+      "wrong": 0,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 19,
+        "correct": 19,
+        "wrong": 0
+      }
+    }
+  ],
+  "controls": [
+    {
+      "fps": 60,
+      "seed": 71,
+      "falseRays": 0,
+      "coldRays": 0
+    },
+    {
+      "fps": 60,
+      "seed": 931,
+      "falseRays": 0,
+      "coldRays": 0
+    },
+    {
+      "fps": 120,
+      "seed": 71,
+      "falseRays": 0,
+      "coldRays": 0
+    },
+    {
+      "fps": 120,
+      "seed": 931,
+      "falseRays": 0,
+      "coldRays": 0
+    }
+  ],
+  "limitations": [
+    "Synthetic noisy Gaussian spots in fixed camera tiles, no actual B0224 imagery.",
+    "Initial primary optical rays generated with small noise; no oracle motion proposals or target-centred crops after initialization.",
+    "Same controlled flight across seeds and parameters, not independent match scenarios.",
+    "No automatic scoring or verified contacts."
+  ]
+}
