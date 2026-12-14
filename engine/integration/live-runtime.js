@@ -2,6 +2,8 @@
 // V1 streaming integration. All graph outputs are advisory. A separate
 // verified-event producer is required; this module never manufactures proof.
 const {performance}=require('node:perf_hooks');
+const {evaluate:resolveOrdinaryPoint}=require('./rally-outcome');
+const {createBasicScoreboard}=require('./basic-scoreboard');
 const {createContinuousMHT}=require('../vision/neural-physical-mht');
 const {camerasForMount,profile}=require('../vision/observability');
 const {collect,reconstruct}=require('../vision/event-history');
@@ -15,9 +17,10 @@ const {createLiveRacketAudit}=require('../vision/live-racket-contact');
 const {createPoseSwing}=require('../vision/pose-swing');
 const {evaluate:assessServiceMotion}=require('../rally/service-motion-geometry');
 const copy=x=>JSON.parse(JSON.stringify(x));
-function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},mhtOptions={}}={}){
+function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={}}={}){
  if(![-1,1].includes(mountSide)||!(lag>=.2&&lag<=.5)||!(graphPeriod>=.1&&graphPeriod<=1)||!(windowSeconds>=lag&&windowSeconds<=2)||!Number.isInteger(graphPaths)||graphPaths<1||graphPaths>4)throw Error('invalid live limits');
  const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
+ const basic=createBasicScoreboard(basicScoreConfig);
  const tracker=createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
  const segmentation=createRallySegmentation(),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing();
  let last=-Infinity,watermark=-Infinity,lastGraph=-Infinity,ring=[],graph=null,staleReason=null,official=null,graphLog=[],segmentsSeen=0;
@@ -109,7 +112,18 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   if(q.event)submitVerified(q.event);
   return q;
  }
- function connectionLost(){staleReason='connection_lost';return display();}
+ function submitOrdinaryOutcome(input){
+  if(staleReason)return {status:'review',reason:'coverage_requires_review',scoreEligible:false};
+  const q=resolveOrdinaryPoint({...input,asOf:watermark});
+  if(q.status==='ordinary_point_resolved')basic.submit(q);
+  return {...q,scoreState:basic.snapshot()};
+ }
+ function submitOrdinarySideMap(e){
+  if(!Number.isFinite(e?.readyAt)||e.readyAt>watermark||e.kind!=='side_map')throw Error('unavailable side map');
+  return basic.submit(e);
+ }
+ function markOrdinaryGap(){return basic.freeze('unresolved_score_continuity');}
+ function connectionLost(){staleReason='connection_lost';basic.freeze('connection_lost');return display();}
  function connectionRestored(){if(staleReason==='connection_lost')staleReason='coverage_requires_review';return display();}
  function display(){
   const s=official?.lastKnownState??null,reason=official?.reason;
@@ -117,12 +131,12 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   const status=staleReason??(!s?'await_verified_start':blocked?'review':official.complete?'finished':s.phase);
   const p=s?.points;
   const format=(i)=>s.tiebreak?String(p[i]):p[0]>=3&&p[1]>=3?(p[i]>p[1-i]?'AD':'40'):String([0,15,30,40][Math.min(3,p[i])]);
-  return {status,stale:blocked,points:s?[format(0),format(1)]:null,games:s?.games??null,sets:s?.sets??null,server:s?.server??null,attempt:s?.attempt??null,pointId:s?.pointId??null,lastDecision:official?.points.at(-1)??null,autonomousScoreCertified:false};
+  return {status,stale:blocked,points:s?[format(0),format(1)]:null,games:s?.games??null,sets:s?.sets??null,server:s?.server??null,attempt:s?.attempt??null,pointId:s?.pointId??null,lastDecision:official?.points.at(-1)??null,autonomousScoreCertified:false,ordinaryScore:basic.snapshot()};
  }
  function report(){
   const seg=segmentation.report(),stats=a=>{const x=a.slice().sort((a,b)=>a-b);return {count:x.length,p50:x[Math.floor(.5*(x.length-1))]??null,p95:x[Math.floor(.95*(x.length-1))]??null,p99:x[Math.floor(.99*(x.length-1))]??null,max:x.at(-1)??null,total:x.reduce((s,v)=>s+v,0)};};
   return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
  }
- return {push,submitVerified,submitServiceFacts,submitRallyClosure,assessServiceMotion,display,connectionLost,connectionRestored,report};
+ return {push,submitVerified,submitServiceFacts,submitRallyClosure,submitOrdinaryOutcome,submitOrdinarySideMap,markOrdinaryGap,assessServiceMotion,display,connectionLost,connectionRestored,report};
 }
 module.exports={createLiveRuntime};

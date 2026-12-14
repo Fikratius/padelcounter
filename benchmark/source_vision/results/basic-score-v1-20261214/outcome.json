@@ -1,0 +1,89 @@
+{
+  "frames": 219402,
+  "physicalSeeds": 687,
+  "scanned": 516,
+  "localFits": 1,
+  "cases": [
+    {
+      "timecode": "00:03:55",
+      "event": {
+        "kind": "net_candidate",
+        "surface": {
+          "axis": 1,
+          "p": 9.9675
+        },
+        "t": 235.78,
+        "xyz": [
+          5.0462851493699645,
+          9.9675,
+          0.7568109292465692
+        ],
+        "side": -1,
+        "sigma": 0.05021381449101089,
+        "trainChi": 0.3209173001862599,
+        "testRms": 3.1787360807291627,
+        "cost": 3.851007602235119,
+        "gap": 0.020000000000010232,
+        "confirmed": false,
+        "scoreEligible": false,
+        "readyAt": 236.54000000000002,
+        "seedKind": "wall"
+      },
+      "observedOwnGroundProxies": 0,
+      "continuedMotionAlternatives": [
+        {
+          "start": 236.08,
+          "end": 236.16,
+          "xyz": [
+            4.253514284064932,
+            6.0222949898368885,
+            2.114381186663516
+          ]
+        },
+        {
+          "start": 236.14,
+          "end": 236.2,
+          "xyz": [
+            4.548007587482738,
+            6.867533172130029,
+            2.126699167863292
+          ]
+        },
+        {
+          "start": 236.16,
+          "end": 236.22,
+          "xyz": [
+            4.649792061388041,
+            7.005307171465761,
+            2.1727893497365343
+          ]
+        },
+        {
+          "start": 236.2,
+          "end": 236.24,
+          "xyz": [
+            4.764563140446125,
+            7.289315355249174,
+            2.1768713623853264
+          ]
+        }
+      ],
+      "decision": {
+        "id": "local:0",
+        "status": "review",
+        "reason": "live_rally_not_established",
+        "winnerSide": null,
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      "reviewReason": "continued_play_alternative",
+      "scoreEligible": false
+    }
+  ],
+  "ordinaryPoints": 0,
+  "officialScore": null,
+  "limitations": [
+    "No independently confirmed live exchange or decisive suffix. Continued motion can be a different ball; it is a veto alternative, not a confirmed continuation.",
+    "Reference outcomes not used. Offline full-clock seed scan, not live point recognition."
+  ]
+}

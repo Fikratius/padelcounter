@@ -74,3 +74,5 @@ Build with `python3 tools/build.py --v2`. See [unified engine and import instruc
 
 ## Match Benchmark
 Compare prepared observations and independent point journals: [instructions and limitations](docs/MATCH-BENCHMARK.md). CI includes a Panasonic partial-reference report.
+
+**Приоритет SWOOSH Score:** обычные розыгрыши и непрерывный счёт прежде полного судейства и точных спорных решений. [Basic Score V1](benchmark/source_vision/results/basic-score-v1-20261214/README.md). Автономные очки реального архива пока не подтверждены.
