@@ -1,0 +1,21 @@
+{
+  "source": "raw Panasonic dense review artifact 16716590808",
+  "intervalId": 9,
+  "reviewedFrames": [
+    6632,
+    6788
+  ],
+  "time": [
+    132.64,
+    135.76
+  ],
+  "observations": [
+    "Four visible players; near side black and white, far side red and orange at this interval.",
+    "At 133.92–134.32 a yellow object consistent with ball moves toward near court. White-shirt player approaches it at 134.48–135.12; apparent collection sequence.",
+    "Sampled images do not establish whether preceding stroke was legal, whether ball was already dead, exact bounce count or point winner."
+  ],
+  "winnerTeam": null,
+  "verified": false,
+  "teamMappingVerified": false,
+  "blockReviewed": false
+}
