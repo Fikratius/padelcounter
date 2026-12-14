@@ -43,7 +43,8 @@ function run(){
  const cases=[];
  for(const fps of [60,120])for(const diameter of [2,3])for(const contrast of [8,16])for(const seed of [71,931]){
   const input=synth({fps,diameter,contrast,seed}),o=runFeedbackPixels(input);
-  cases.push({fps,diameter,contrast,seed,...o.diagnostics,...grade(input,o)});
+  const imageOnly=runFeedbackPixels({...input,immFeedback:false});
+  cases.push({fps,diameter,contrast,seed,...o.diagnostics,...grade(input,o),imageOnly:grade(input,imageOnly)});
  }
  const controls=[];
  for(const fps of [60,120])for(const seed of [71,931]){
@@ -51,7 +52,7 @@ function run(){
   controls.push({fps,seed,falseRays:o.diagnostics.weakRays,coldRays:cold.diagnostics.weakRays});
  }
  const sum=(k)=>cases.reduce((a,b)=>a+b[k],0);
- const total={cases:cases.length,weakRays:sum('weakRays'),correct:sum('correct'),wrong:sum('wrong'),immPrior:sum('immPrior'),imagePrior:sum('imagePrior'),noPrior:sum('noPrior'),before:cases.reduce((a,b)=>a+b.before.correct,0),after:cases.reduce((a,b)=>a+b.after.correct,0),falseRays:controls.reduce((a,b)=>a+b.falseRays,0),coldRays:controls.reduce((a,b)=>a+b.coldRays,0)};
+ const total={cases:cases.length,weakRays:sum('weakRays'),correct:sum('correct'),wrong:sum('wrong'),immPrior:sum('immPrior'),imagePrior:sum('imagePrior'),noPrior:sum('noPrior'),before:cases.reduce((a,b)=>a+b.before.correct,0),after:cases.reduce((a,b)=>a+b.after.correct,0),imageOnlyCorrect:cases.reduce((a,b)=>a+b.imageOnly.correct,0),imageOnlyWrong:cases.reduce((a,b)=>a+b.imageOnly.wrong,0),imageOnlyTrajectory:cases.reduce((a,b)=>a+b.imageOnly.after.correct,0),falseRays:controls.reduce((a,b)=>a+b.falseRays,0),coldRays:controls.reduce((a,b)=>a+b.coldRays,0)};
  return {profile,total,cases,controls,limitations:['Synthetic noisy Gaussian spots in fixed camera tiles, no actual B0224 imagery.','Initial primary optical rays generated with small noise; no oracle motion proposals or target-centred crops after initialization.','Same controlled flight across seeds and parameters, not independent match scenarios.','No automatic scoring or verified contacts.']};
 }
 if(require.main===module)console.log(JSON.stringify(run(),null,2));
