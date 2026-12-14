@@ -1,0 +1,98 @@
+{
+  "checks": 23,
+  "report": [
+    {
+      "opt": {},
+      "correct": 21,
+      "wrong": 0,
+      "missing": 9,
+      "diagnostics": {
+        "input": 120,
+        "available": 120,
+        "stereoPairs": 90,
+        "branches": 1725,
+        "neuralCues": 2614,
+        "embeddingCues": 2380,
+        "pruned": 1859,
+        "overflows": 0
+      }
+    },
+    {
+      "opt": {
+        "gap": true
+      },
+      "correct": 15,
+      "wrong": 0,
+      "missing": 15,
+      "diagnostics": {
+        "input": 92,
+        "available": 92,
+        "stereoPairs": 69,
+        "branches": 1146,
+        "neuralCues": 1730,
+        "embeddingCues": 1561,
+        "pruned": 1243,
+        "overflows": 0
+      }
+    },
+    {
+      "opt": {
+        "bounce": true
+      },
+      "correct": 21,
+      "wrong": 1,
+      "missing": 8,
+      "diagnostics": {
+        "input": 120,
+        "available": 120,
+        "stereoPairs": 90,
+        "branches": 1880,
+        "neuralCues": 2787,
+        "embeddingCues": 2567,
+        "pruned": 2158,
+        "overflows": 0
+      }
+    },
+    {
+      "opt": {
+        "handoff": true
+      },
+      "correct": 15,
+      "wrong": 0,
+      "missing": 15,
+      "diagnostics": {
+        "input": 81,
+        "available": 81,
+        "stereoPairs": 52,
+        "branches": 1002,
+        "neuralCues": 1515,
+        "embeddingCues": 1332,
+        "pruned": 1103,
+        "overflows": 0
+      }
+    },
+    {
+      "opt": {
+        "delayed": true
+      },
+      "correct": 21,
+      "wrong": 0,
+      "missing": 9,
+      "diagnostics": {
+        "input": 120,
+        "available": 120,
+        "stereoPairs": 90,
+        "branches": 1725,
+        "neuralCues": 2614,
+        "embeddingCues": 2380,
+        "pruned": 1859,
+        "overflows": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic rays and classifier scores, not learned model inference. Bounded replay up to 300 frames default; no real-time performance validation.",
+    "Soft neural score is heuristic, same-camera embedding only. Original four camera geometry. ReID request journal is advisory; no automatic identity rewrite.",
+    "Delayed replay filters by availability, no production fixed-lag scheduler or automatic pixel re-search. No score."
+  ]
+}

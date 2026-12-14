@@ -1,0 +1,103 @@
+'use strict';
+// Bounded neural-physical multiple-hypothesis tracker. Research only.
+module.exports=(function moduleBody(){
+ const {branches}=require('./imm-flight'),{valid,ray,uniqueStereo,tangentUpdate,uncertainty,inCourt}=require('./ray-flight'),{cameras,project}=require('./observability'),{associate}=require('./temporal-reid');
+ const cm=new Map(cameras.map(c=>[c.id,c])),norm=x=>Math.hypot(...x),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),eps=1e-8,finite=Number.isFinite,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const normalized=x=>Array.isArray(x)&&x.length===32&&x.every(finite)&&norm(x)>eps?x.map(v=>v/norm(x)):null;
+ function admissible(r,t,asOf){
+  const c=cm.get(r.camera);
+  if(!c||!valid(r)||r.side!==c.side||norm(sub(r.origin,c.o))>1e-6||r.predicted||r.provenance!=='input_ray'||typeof r.observationId!=='string'||!r.observationId||!finite(r.readyAt)||r.readyAt<t-eps||r.readyAt>asOf+eps)return false;
+  const d=dot(r.direction,c.f);
+  return d>.001&&Math.abs(dot(r.direction,c.r)/d)<=Math.tan(55*Math.PI/180)&&Math.abs(r.direction[2]/d)<=1;
+ }
+ function cue(r,t,asOf){
+  const a=r.appearance;
+  if(!a||a.pixelSupported!==true||a.observationId!==r.observationId||!finite(a.readyAt)||a.readyAt<t-eps||a.readyAt>asOf+eps||typeof a.modelId!=='string'||!a.modelId||!finite(a.score)||a.score<0||a.score>1)return null;
+  return {score:a.score,modelId:a.modelId,vector:normalized(a.vector)};
+ }
+ function visible(p,r){const q=project(cm.get(r.camera),p);return q.inFrame&&!q.tape&&Math.sign(p[1]-10)===r.side;}
+ function hypotheses(raw){
+  const out=raw.map(r=>({rs:[r],q:null}));
+  for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++){
+   const a=raw[i],b=raw[j];if(a.side!==b.side||a.camera===b.camera)continue;
+   const q=uniqueStereo([a,b]);if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
+  }return out;
+ }
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[]}={}){
+  if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
+  if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
+  let states=[],seeds=[],last=null,serial=0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0};
+  const neutral=(t,status)=>({t,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
+  function rank(ss){
+   ss.sort((a,b)=>b.rank-a.rank);const keep=[],seen=new Set(),families=new Set();
+   const add=s=>{const key=s.id+'/'+s.mode+'/'+s.path.slice(-4).map(q=>q.ids.join(',')).join('/')+'/'+s.x.map(x=>Math.round(x*20)).join(',');if(seen.has(key)||keep.length>=beam)return;seen.add(key);keep.push(s);};
+   for(const s of ss){const k=s.mode+'/'+s.path.at(-1)?.ids.join(',')+'/'+Math.round(s.x[1]*2);if(!families.has(k)){families.add(k);add(s);}if(keep.length>=Math.floor(beam/2))break;}
+   for(const s of ss)add(s);diag.pruned+=Math.max(0,ss.length-keep.length);return keep.sort((a,b)=>b.rank-a.rank);
+  }
+  function evidence(rs,t,previous){
+   let value=0;const bank={...previous};
+   for(const r of rs){const a=cue(r,t,asOf);if(!a)continue;diag.neuralCues++;
+    // bounded soft score, no hard classifier threshold; same camera
+    // descriptor only, never compare different model folds or cameras.
+    value+=neuralWeight*clamp(Math.log(clamp(a.score,.02,.98)/(1-clamp(a.score,.02,.98))),-2,2);
+    const old=previous[r.camera];if(old&&old.modelId===a.modelId&&old.vector&&a.vector&&t-old.t<=maxGap){value+=embeddingWeight*clamp(dot(old.vector,a.vector),-1,1);diag.embeddingCues++;}
+    if(a.vector&&a.score>=.5)bank[r.camera]={modelId:a.modelId,vector:a.vector,t};
+   }
+   return {value,bank};
+  }
+  const entry=(t,rs)=>({t,ids:rs.map(r=>r.observationId).sort(),cameras:rs.map(r=>r.camera),observed:rs.length>0,confirmed:false});
+  for(const f of frames){
+   if(f.t>asOf+eps)break;const t=f.t,raw=f.candidates??[];
+   if(!Array.isArray(raw))throw Error('invalid candidates');
+   diag.input+=raw.length;
+   const available=raw.filter(r=>admissible(r,t,asOf));
+   if(new Set(available.map(r=>r.observationId)).size!==available.length)throw Error('duplicate measured id');
+   if(cameras.some(c=>available.filter(r=>r.camera===c.id).length>maxPerCamera)){diag.overflows++;states=[];seeds=[];last=t;rows.push(neutral(t,'candidate_budget_exceeded'));continue;}
+   diag.available+=available.length;const hs=hypotheses(available),pairs=hs.filter(h=>h.q);diag.stereoPairs+=pairs.length;
+   if(last!==null&&t-last>maxGap){states=[];seeds=[];}
+   const next=[];
+   // Seed multiple spatial candidates from two measured stereo fixes.
+   for(const h of pairs)for(const a of seeds){
+    const d=t-a.t;if(d<.008||d>.10)continue;
+    const v=h.q.xyz.map((x,i)=>(x-a.q.xyz[i])/d-(i===2?4.905*d:0));if(norm(v)>45)continue;
+    const sp=Math.max(.015,h.q.sigma),sv=Math.max(.75,Math.hypot(sp,a.q.sigma)/d);if(sv>20)continue;
+    const e=evidence(h.rs,t,a.bank);
+    next.push({id:a.id,x:h.q.xyz.concat(v),P:Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?(i<3?sp**2:sv**2):0)),rank:a.rank+e.value+2,logWeight:0,mode:'flight',event:null,bank:e.bank,path:[a.path,entry(t,h.rs)],lastMeasured:t,lastStereo:t});
+   }
+   if(last!==null)for(const s of states){
+    if(t-s.lastMeasured>maxGap+eps)continue;
+    let ps=[s];const n=Math.ceil((t-last)/.015);
+    for(let i=1;i<=n;i++){
+     const now=last+i*(t-last)/n,dt=(t-last)/n;
+     const rk=context.find(q=>q.observed===true&&finite(q.readyAt)&&q.readyAt>=q.t&&q.readyAt<=now&&Math.abs(q.t-now)<=.025&&Array.isArray(q.xyz)&&q.xyz.length===3&&q.xyz.every(finite));
+     ps=ps.flatMap(p=>branches(p,dt,now,2,rk).filter(q=>inCourt(q.x)&&q.x[2]>=-.015&&norm(q.x.slice(3))<=45&&uncertainty(q).maxSigma<=1.2).map(q=>({...q,rank:p.rank-(q.event?.t!==p.event?.t?1.5:0)}))).sort((a,b)=>b.rank-a.rank).slice(0,8);
+    }
+    for(const p of ps){
+     // Missing observation is a competing branch, not a synthetic ray.
+     next.push({...p,rank:p.rank-1.6*(t-last)/.02,path:[...p.path,entry(t,[])]});
+     for(const h of hs){
+      if(h.rs.some(r=>!visible(p.x,r)))continue;
+      let v=p,nis=0;
+      for(const r of h.rs){v=tangentUpdate(v,ray(r),9.21);if(!v)break;nis+=v.nis;}
+      if(!v||!inCourt(v.x)||norm(v.x.slice(3))>45||h.q&&norm(sub(v.x.slice(0,3),h.q.xyz))>Math.max(.10,3*h.q.sigma))continue;
+      const e=evidence(h.rs,t,p.bank);
+      const rank=p.rank+1.5*h.rs.length-.5*nis+e.value;
+      next.push({...v,rank,bank:e.bank,path:[...p.path,entry(t,h.rs)],lastMeasured:t,lastStereo:h.q?t:p.lastStereo});diag.branches++;
+     }
+    }
+   }
+   // Retain a bounded seed reserve; input budget overflow is explicit.
+   seeds=pairs.map(h=>{const e=evidence(h.rs,t,{});return {id:++serial,t,q:h.q,bank:e.bank,rank:e.value,path:entry(t,h.rs)};}).sort((a,b)=>b.rank-a.rank).slice(0,beam);
+   states=rank(next);last=t;
+   if(!states.length){rows.push(neutral(t,seeds.length?'seeding':'unresolved'));continue;}
+   const top=states[0],k=top.path.at(-1).ids.join(','),rival=states.find(s=>s.path.at(-1).ids.join(',')!==k);
+   const alternatives=states.map(s=>({trackId:s.id,rank:s.rank,mode:s.mode,event:s.event,xyz:s.x.slice(0,3),sigma:uncertainty(s).maxSigma,observationIds:s.path.at(-1).ids,observed:s.path.at(-1).observed,confirmed:false,identityCertified:false,scoreEligible:false}));
+   const status=rival&&top.rank-rival.rank<margin?'ambiguous':!k?'coast':'hypothesis';
+   rows.push({...neutral(t,status),alternatives,selected:status==='hypothesis'?alternatives[0]:null});
+  }
+  // Existing delayed ReID is advisory and does not create new measurements.
+  const reidentification=reidRequests.filter(q=>finite(q.asOf)&&q.asOf<=asOf).map(q=>associate({...q,context,crossCameraValidated:false}));
+  return {rows,diagnostics:diag,paths:states.map(s=>({trackId:s.id,rank:s.rank,path:s.path,confirmed:false,identityCertified:false,scoreEligible:false})),reidentification,asOf,confirmed:false,identityCertified:false,scoreEligible:false};
+ }
+ return {run};
+})();
