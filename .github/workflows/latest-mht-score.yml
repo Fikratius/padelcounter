@@ -1,0 +1,44 @@
+name: SWOOSH latest MHT score evidence replay
+on:
+  push:
+    branches: [swoosh/central-observability]
+    paths: ['.github/workflows/latest-mht-score.yml','benchmark/source_vision/latest_mht_score.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-match-source-and-virtual
+          run-id: 49208045347
+          github-token: ${{ github.token }}
+          path: dist/archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-panasonic
+          run-id: 49208045347
+          github-token: ${{ github.token }}
+          path: dist/panasonic
+      - run: |
+          set -euo pipefail
+          SOURCE=$(find dist/archive -name source-manifest.json -print -quit)
+          JOURNAL=$(find dist/archive -name source-and-virtual.jsonl.gz -print -quit)
+          PEOPLE=$(find dist/panasonic -name panasonic-players.jsonl.gz -print -quit)
+          test -n "$SOURCE"; test -n "$JOURNAL"; test -n "$PEOPLE"
+          mkdir -p dist/replay
+          cp "$SOURCE" "$JOURNAL" dist/replay/
+          node benchmark/source_vision/latest_mht_score.js dist/replay "$(dirname "$PEOPLE")" dist/latest-score
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latest-mht-score-evidence
+          path: dist/latest-score/
+          retention-days: 7

@@ -1,0 +1,75 @@
+'use strict';
+// Latest bounded replay of the archived virtual rays. Source reference
+// outcomes are applied ONLY after tracking. No optical witness is fabricated.
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),readline=require('node:readline');
+const {optics,projectFrame}=require('./optical_recovery_full');
+const {cameras:nominal}=require('../../engine/vision/observability');
+const {run}=require('../../engine/vision/neural-physical-mht');
+const {reconstruct}=require('../../engine/vision/event-history');
+const {judgeRally}=require('../../engine/rally/fip-rally');
+const {validateReference}=require('./reference_gate');
+const reference=require('./reference_inventory.json');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+async function* records(p){for await(const s of readline.createInterface({input:fs.createReadStream(p).pipe(zlib.createGunzip()),crlfDelay:Infinity}))if(s)yield JSON.parse(s);}
+function geometry(api,cs){
+ const ids=new Map();
+ for(const c of cs){
+  const o=[c.position.x,c.position.y,c.position.z],f=[c.forward.x,c.forward.y,c.forward.z],r=[c.right.x,c.right.y,c.right.z];
+  const q=nominal.find(k=>k.side===c.s&&[[o,k.o],[f,k.f],[r,k.r]].every(([a,b])=>Math.hypot(...a.map((v,i)=>v-b[i]))<1e-6));
+  if(!q||[...ids.values()].includes(q.id))throw Error('original geometry mismatch');ids.set(c.id,q.id);
+ }
+ if(ids.size!==4||api.W!==1280||api.H!==800)throw Error('invalid camera geometry');return ids;
+}
+async function replay(archive,players,out){
+ const manifest=read(path.join(archive,'source-manifest.json')),api=optics(),cs=api.makeSwoosh14(.12,25),ids=geometry(api,cs);
+ const people=[];for await(const f of records(path.join(players,'panasonic-players.jsonl.gz')))people.push({...f,valid:f.players.length===4&&f.players.filter(p=>p.side===-1).length===2});
+ const ledger=[],events=[],selectedTimes=[],rayTimes=[];let index=0,frames=0,source=0,rayFrames=0,stereo=0,selected=0,revisions=0,windows=0,ambiguous=0,longest=0,seg=[],runLength=0,previous=-Infinity;
+ function flush(){
+  if(!seg.length)return;
+  // Do not infer identity across independent compute windows.
+  const asOf=Math.max(...seg.map(f=>f.readyAt)),r=run(seg,{asOf,neuralWeight:0,embeddingWeight:0,beam:24});
+  const byTime=new Map(seg.map(f=>[f.t,f]));
+  const rows=[],trajectory=[];
+  for(const f of r.rows){
+   if(f.status==='ambiguous')ambiguous++;
+   if(f.selected){selected++;selectedTimes.push(f.t);runLength++;longest=Math.max(longest,runLength);
+    const raw=byTime.get(f.t).candidates.filter(q=>f.selected.observationIds.includes(q.observationId));
+    rows.push({t:f.t,readyAt:asOf,rayEvidence:raw});
+   }else{runLength=0;}
+   trajectory.push({t:f.t,readyAt:asOf,hypotheses:f.alternatives.map(q=>({event:q.event,weight:1/Math.max(1,f.alternatives.length)}))});
+  }
+  revisions+=r.revisions.length;
+  const h=reconstruct({rows,trajectory},{beam:12,maxGroups:30,asOf});
+  // A conditional hypothesis is NOT an independent contact witness.
+  const leading=h.hypotheses?.[0]?.events??[];
+  for(const e of leading)events.push({t:e.t,kind:e.kind,side:e.side,confirmed:false});
+  const decision=judgeRally({events:leading.map(e=>({...e,confirmed:false})),coverageComplete:false});
+  ledger.push({start:seg[0].t,end:seg.at(-1).t,frames:seg.length,selected:r.rows.filter(f=>f.selected).length,history:h.status,conditionalWinner:h.leadingOutcome??null,decision});
+  windows++;seg=[];runLength=0;
+ }
+ for await(const row of records(path.join(archive,'source-and-virtual.jsonl.gz'))){
+  if(row.frame!==frames++||row.t<=previous)throw Error('source clock mismatch');previous=row.t;
+  const t=row.t,z=row.modes?.['rate-aware']?.source,xyz=z?.p?.xyz;
+  while(index+1<people.length&&Math.abs(people[index+1].t-t)<=Math.abs(people[index].t-t))index++;
+  const raw=xyz?projectFrame(api,cs,xyz,people[index],t).qualified:[];
+  source+=+!!xyz;rayFrames+=+(raw.length>0);stereo+=+(raw.length===2);
+  if(raw.length)rayTimes.push(t);
+  const readyAt=Math.max(t+.25+(manifest.sourceDelay??0),z?.p?.readyAt??t);
+  const f={t,readyAt,candidates:raw.map(r=>({...r,camera:ids.get(r.camera),observationId:row.frame+'/'+ids.get(r.camera),readyAt}))};
+  if(seg.length&&(seg.length>=100||t-seg.filter(q=>q.candidates.length).at(-1).t>.5))flush();
+  if(seg.length||raw.length)seg.push(f);
+  if(frames%40000===0)console.log('LATEST_SCORE_PROGRESS '+JSON.stringify({frames,source,rayFrames,selected,windows}));
+ }
+ flush();if(frames!==manifest.frames)throw Error('incomplete match');
+ const comparison=reference.rows.filter(q=>q.outcome).map(q=>{
+  const t=q.outcome.terminalTime,near=x=>Math.abs(x-t)<=.75;
+  const decisions=ledger.filter(w=>w.start<=t+.75&&w.end>=t-.75).map(w=>w.decision);
+  const awards=decisions.filter(w=>w.status==='terminal');
+  return {id:q.id,t,historicalWinnerSide:q.outcome.winnerSide,referenceVerified:false,rayFrames:rayTimes.filter(near).length,selectedFrames:selectedTimes.filter(near).length,contactCandidates:events.filter(e=>near(e.t)&&e.kind!=='cross_net').length,swooshWinnerSide:awards.length===1?awards[0].winnerSide:null,status:awards.length===1?'terminal':'review'};
+ });
+ const confirmed=ledger.filter(w=>w.decision.status==='terminal');
+ const report={frames,source,rayFrames,stereo,windows,selected,ambiguous,revisions,longestObservedRun:longest,events:events.length,confirmedPoints:confirmed.length,score:null,realScore:null,reference:validateReference(reference),comparison,limitations:['Full original-video source journal; virtual reprojected rays, not actual B0224 images. Source clock is not verified.','Latest MHT runs with neural/embedding weights zero: no virtual pixel scores exist. Source 2D neural audit is a separate experiment.','Bounded windows are not independently segmented points; no stable team mapping, legal serve, complete rally coverage or independently verified event witness. FIP returns review, not a point.','Score is unknown, not 0:0. Historical winner sides are not verified real match score.']};
+ fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));fs.writeFileSync(path.join(out,'window-ledger.json'),JSON.stringify(ledger));console.log('LATEST_SCORE_REPLAY '+JSON.stringify(report));
+}
+module.exports={geometry,replay};
+if(require.main===module)replay(...process.argv.slice(2)).catch(e=>{console.error(e);process.exitCode=1;});
