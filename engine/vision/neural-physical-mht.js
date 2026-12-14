@@ -23,11 +23,11 @@ module.exports=(function moduleBody(){
    const q=uniqueStereo([a,b]);if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false}={}){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false}={},carry=null){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
   if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
   if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
-  let states=[],seeds=[],last=null,serial=0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0,retainedStereoSeedStarts:0};
+  let states=carry?.states??[],seeds=carry?.seeds??[],last=carry?.last??null,serial=carry?.serial??0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0,retainedStereoSeedStarts:0};
   const neutral=(t,status)=>({t,readyAt:asOf,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
   function rank(ss){
    ss.sort((a,b)=>b.rank-a.rank);const keep=[],seen=new Set(),families=new Set();
@@ -49,6 +49,7 @@ module.exports=(function moduleBody(){
   const entry=(t,rs)=>({t,ids:rs.map(r=>r.observationId).sort(),cameras:rs.map(r=>r.camera),observed:rs.length>0,confirmed:false});
   for(const f of frames){
    if(f.t>asOf+eps)break;const t=f.t,raw=f.candidates??[];
+   if(last!==null&&t<=last)throw Error('nonmonotonic continuous MHT clock');
    if(!Array.isArray(raw))throw Error('invalid candidates');
    diag.input+=raw.length;
    const available=raw.filter(r=>admissible(r,t,asOf));
@@ -95,6 +96,8 @@ module.exports=(function moduleBody(){
    const old=retainStereoSeeds?seeds.filter(a=>t-a.t<=.10+eps).sort((a,b)=>b.t-a.t||b.rank-a.rank):[];
    seeds=[...fresh,...old].slice(0,beam);
    states=rank(next);last=t;
+   // Keep bounded retrospective path context, not 73 minutes in each beam state.
+   if(carry)for(const s of states){s.path=s.path.filter((q,i)=>q.t>=t-lag-eps||i>=s.path.length-4).slice(-128);}
    if(!states.length){rows.push(neutral(t,seeds.length?'seeding':'unresolved'));continue;}
    const top=states[0],k=top.path.at(-1).ids.join(','),rival=states.find(s=>s.path.at(-1).ids.join(',')!==k);
    const alternatives=states.map(s=>({trackId:s.id,rank:s.rank,mode:s.mode,event:s.event,xyz:s.x.slice(0,3),sigma:uncertainty(s).maxSigma,observationIds:s.path.at(-1).ids,observed:s.path.at(-1).observed,confirmed:false,identityCertified:false,scoreEligible:false}));
@@ -108,7 +111,7 @@ module.exports=(function moduleBody(){
   if(states.length){
    const best=states[0],plausible=states.filter(s=>best.rank-s.rank<margin),cutoff=(offlineRevisions?last:asOf)-lag;
    const maps=plausible.map(s=>new Map(s.path.map(q=>[q.t,q])));
-   for(const f of rows){
+   for(const f of carry?[...carry.recent,...rows]:rows){
     if(f.t<cutoff-eps||f.t>=last-eps)continue;
     const q=maps[0].get(f.t);if(!q?.ids.length)continue;
     if(!maps.every(m=>m.get(f.t)?.ids.join(',')===q.ids.join(',')))continue;
@@ -116,8 +119,38 @@ module.exports=(function moduleBody(){
     revisions.push({t:f.t,readyAt:asOf,observationIds:q.ids.slice(),previousObservationIds:f.selected?.observationIds??[],source:'delayed_mht_path_consensus',newMeasurement:false,confirmed:false,identityCertified:false,scoreEligible:false});
    }
   }
+  if(carry){carry.states=states;carry.seeds=seeds;carry.last=last;carry.serial=serial;carry.recent=[...carry.recent,...rows.map(f=>({t:f.t,selected:f.selected?{observationIds:f.selected.observationIds.slice()}:null}))].filter(f=>last===null||f.t>=last-lag-eps).slice(-128);}
   const reidentification=reidRequests.filter(q=>finite(q.asOf)&&q.asOf<=asOf).map(q=>associate({...q,context,crossCameraValidated:false}));
   return {rows,revisions,diagnostics:diag,paths:states.map(s=>({trackId:s.id,rank:s.rank,path:s.path,confirmed:false,identityCertified:false,scoreEligible:false})),reidentification,asOf,confirmed:false,identityCertified:false,scoreEligible:false};
  }
- return {run};
+ // A single session owns the beam across arbitrary input chunks.
+ // Frame-level availability watermarks make partitioning irrelevant; delayed
+ // inputs are not retroactively inserted as new rays.
+ function createContinuousMHT(options={}){
+  const carry={states:[],seeds:[],last:null,serial:0,recent:[]};
+  const {asOf:ignored,...opts}=options;
+  let watermark=-Infinity,previous=-Infinity,framesProcessed=0;
+  const revisionKeys=new Map();
+  function push(frames){
+   if(!Array.isArray(frames)||!frames.length||frames.length>1000)throw Error('invalid continuous batch');
+   let prior=previous;
+   for(const f of frames){if(!finite(f.t)||f.t<=prior||!finite(f.readyAt)||f.readyAt<f.t||!Array.isArray(f.candidates))throw Error('invalid continuous frame clock');prior=f.t;}
+   const rows=[],revisions=[],diagnostics={};let result=null;
+   for(const f of frames){
+    watermark=Math.max(watermark,f.readyAt);
+    result=run([f],{...opts,asOf:watermark,offlineRevisions:true},carry);
+    for(const [k,v] of Object.entries(result.diagnostics))diagnostics[k]=(diagnostics[k]??0)+v;
+    rows.push(...result.rows);
+    for(const r of result.revisions){
+     const key=r.observationIds.join(',');
+     if(revisionKeys.get(r.t)!==key){revisionKeys.set(r.t,key);revisions.push(r);}
+    }
+    for(const t of revisionKeys.keys())if(t<f.t-(opts.lag??.5)-eps)revisionKeys.delete(t);
+    previous=f.t;framesProcessed++;
+   }
+   return {...result,rows,revisions,diagnostics,asOf:watermark,framesProcessed,continuous:true,activeTracks:carry.states.length,retainedPathEntries:carry.states.reduce((n,s)=>n+s.path.length,0)};
+  }
+  return {push,snapshot:()=>({framesProcessed,last:carry.last,watermark:finite(watermark)?watermark:null,activeTracks:carry.states.length,seedCount:carry.seeds.length,trackSerial:carry.serial,retainedPathEntries:carry.states.reduce((n,s)=>n+s.path.length,0),confirmed:false,identityCertified:false,scoreEligible:false})};
+ }
+ return {run,createContinuousMHT};
 })();
