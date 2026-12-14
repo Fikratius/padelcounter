@@ -17,6 +17,8 @@ on:
       - 'engine/vision/neural-physical-mht.js'
       - 'engine/integration/match-history.js'
       - 'tests/continuous-rally-tracking.test.js'
+      - 'engine/integration/rally-segmentation.js'
+      - 'tests/rally-segmentation.test.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,6 +40,7 @@ jobs:
           node tests/persistent-game-state.test.js
           node tests/joint-ball-game.test.js
           node tests/continuous-rally-tracking.test.js
+          node tests/rally-segmentation.test.js
       - run: |
           set -euo pipefail
           ARCHIVE=benchmark/source_vision/results/padelvic-49226794704/replay
