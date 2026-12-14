@@ -37,3 +37,5 @@ function tests({associate,cameras,project},check){
  return report;
 }
 const report=tests({associate,...o},(x,msg)=>assert(x,msg));console.log('TEMPORAL_REID '+JSON.stringify(report));
+
+const {runMultimodal}=require('../../engine/integration/multimodal');const a=runMultimodal(),b=runMultimodal({reidRequests:[{anchor:null,candidates:[],asOf:0}]});assert.deepEqual(a.trajectory,b.trajectory);assert.deepEqual(a.contacts,b.contacts);assert.equal(b.reidentification[0].status,'insufficient_anchor');assert.equal(b.scoreEligible,false);

@@ -11,9 +11,10 @@ const {runFeedbackPixels}=require('../vision/feedback-pixels');
 const {smoothFixedLag}=require('../vision/fixed-lag');
 const {reconstruct}=require('../vision/event-history');
 const {optimize}=require('../vision/rally-global');
+const {associate:associateIdentity}=require('../vision/temporal-reid');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
-function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,impactFeedback=false,jointFeedback=false,calibration=null,audio=null,immOptions={},glassOptions={},monoGlassResearch=false,fixedLagResearch=false,activeSearch=false,retrospective=false,eventHistory=false,racketContext=[],playerContext=[],globalRally=false}={}){
+function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,impactFeedback=false,jointFeedback=false,calibration=null,audio=null,immOptions={},glassOptions={},monoGlassResearch=false,fixedLagResearch=false,activeSearch=false,retrospective=false,eventHistory=false,racketContext=[],playerContext=[],globalRally=false,reidRequests=[]}={}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid multimodal timeline');
  const index=new Map(frames.map((f,i)=>[f.t,i])),by=new Map(cameras.map(c=>[c.id,c]));
  if(by.size!==cameras.length)throw Error('duplicate camera calibration');
@@ -113,6 +114,10 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
  const historyOptions={...(typeof eventHistory==='object'?eventHistory:{}),...(globalRally&&Number.isFinite(globalOptions.asOf)?{asOf:globalOptions.asOf}:{})};
  const history=eventHistory||globalRally?reconstruct({rows,trajectory,contacts,fixedLag,retrospective:feedback?.retrospective,racketContext},historyOptions):null;
  const global=globalRally?optimize({history,rows:rows.filter(f=>f.t>=(historyOptions.rallyStart??-Infinity)&&f.t<=(historyOptions.rallyEnd??Infinity)),retrospective:feedback?.retrospective?{revisions:feedback.retrospective.revisions.filter(f=>f.t>=(historyOptions.rallyStart??-Infinity)&&f.t<=(historyOptions.rallyEnd??Infinity))}:null,cameras,calibration,visibilityFrames:frames,racketContext,playerContext}, {...globalOptions,asOf:historyOptions.asOf??Infinity}):null;
- return {diagnostics,...(globalRally?{globalRally:global}:{}),...(eventHistory||globalRally?{eventHistory:history}:{}),...(feedback?.retrospective?{retrospective:feedback.retrospective}:{}),...(fixedLagResearch?{fixedLag}:{}),...(monoGlassResearch?{monoGlass}:{}),...(feedback?{feedback:{diagnostics:feedback.diagnostics,journal:feedback.journal}}:{}),trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
+ // Separate advisory association journal. Candidate observations are supplied
+ // by an external candidate generator; never feed them into the score path.
+ if(!Array.isArray(reidRequests)||reidRequests.length>128)throw Error('invalid reid requests');
+ const reidentification=reidRequests.map(q=>associateIdentity({...q,context:racketContext,crossCameraValidated:false}));
+ return {diagnostics,...(reidRequests.length?{reidentification}:{}),...(globalRally?{globalRally:global}:{}),...(eventHistory||globalRally?{eventHistory:history}:{}),...(feedback?.retrospective?{retrospective:feedback.retrospective}:{}),...(fixedLagResearch?{fixedLag}:{}),...(monoGlassResearch?{monoGlass}:{}),...(feedback?{feedback:{diagnostics:feedback.diagnostics,journal:feedback.journal}}:{}),trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
 }
 module.exports={runMultimodal};
