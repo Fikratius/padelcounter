@@ -1,12 +1,20 @@
 'use strict';
 // Delayed fixed-lag ray refit, separate from the causal IMM output.
 // Reuse each measured ray once; no filtered state is used as another observation.
-const {ray,valid,uniqueStereo}=require('./ray-flight');
+const {ray,valid}=require('./ray-flight');
+const {triangulate}=require('./tracker');
 const {solve,physical,walls}=require('./glass-ray-fit');
 const R=.0325,G=9.81;
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const surfaces=[...walls.map(w=>({...w,kind:'glass'})),{id:'floor',axis:2,p:R,kind:'floor',sign:1},{id:'net',axis:1,p:10,kind:'net',sign:0}];
-const strong=f=>f.rayEvidence.length===2&&f.rayEvidence.every(r=>!r.predicted&&r.provenance!=='prediction'&&r.provenance!=='temporal_pixel_supported')&&!!uniqueStereo(f.rayEvidence);
+// A returning pair may be individually weak in depth. Require genuine
+// calibrated primary rays and plausible pair geometry, then jointly fit
+// the whole window. This does not turn weak pairs into stereo fixes.
+function strong(f){
+ const rs=f.rayEvidence;if(rs.length!==2||rs[0].side!==rs[1].side||!rs[0].side||rs.some(r=>!valid(r)||r.predicted||r.provenance==='prediction'||r.provenance==='temporal_pixel_supported')||dist(rs[0].origin,rs[1].origin)<.05)return false;
+ const q=triangulate(rs,{minAngle:.003,maxGap:.08,maxSigma:3});
+ return !!q&&Math.sign(q.position[0])===rs[0].side;
+}
 function point(f,t,at,kink){const d=t-at,v=f.velocity[kink&&d>0?1:0];return f.position.map((x,j)=>x+v[j]*d-(j===2?G*d*d/2:0));}
 function admissible(f){return f&&f.chi<=3&&f.peak<=5&&f.velocity.every(v=>norm(v)<=45)&&f.points.every(([x,y,z])=>x>=-.04&&x<=10.04&&y>=-.04&&y<=20.04&&z>=0&&z<=7);}
 function impactOK(f,w){
