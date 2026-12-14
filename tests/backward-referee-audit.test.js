@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {audit}=require('../benchmark/source_vision/backward_referee_audit');
+const e=(t,side)=>({t,side,xyz:[5,side===1?10.4:9.6,.0325],kind:'contact_candidate',contactKind:'ground',source:'imm',strength:.65,readyAt:t+.1,confirmed:false});
+let r=audit([e(1,-1),e(1.004,-1),e(1.01,-1)]);
+assert.equal(r.eventGroups.length,1);assert.equal(r.eventGroups[0].alternatives.length,1);
+assert.deepEqual(r.conditionalGroundOutcomes,['live','winner:-1','winner:1']);
+assert.equal(r.scoreEligible,false);
+r=audit([e(1,-1),e(1,1)]);
+assert.equal(r.eventGroups.length,1);assert.equal(r.eventGroups[0].alternatives.length,2);
+assert.equal(audit([]).conditionalGroundOutcomes.length,0);
+console.log('Backward referee audit: duplicate, conflicting and absent evidence tests passed');

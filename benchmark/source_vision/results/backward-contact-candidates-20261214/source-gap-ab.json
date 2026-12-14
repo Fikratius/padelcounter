@@ -1,0 +1,261 @@
+{
+  "mode": "offline_advisory_ab",
+  "baseline": {
+    "frames": 219402,
+    "stereo": 38943,
+    "usable": 33160,
+    "allowSingleMissing": false,
+    "bridgedMissing": 0,
+    "usableFraction": 0.1511380935451819,
+    "longestUsableRun": 90,
+    "maxInternalGap": 48.799999999999955,
+    "contacts": [],
+    "racketCandidates": [
+      {
+        "status": "impulse_only",
+        "reason": "racket_pixels_unavailable",
+        "evidence": {
+          "kind": "racket_impulse_candidate",
+          "t": 2655.9,
+          "readyAt": 2656.26,
+          "xyz": [
+            3.629215375235277,
+            12.080056877520391,
+            2.141349921681724
+          ],
+          "side": 1,
+          "source": "original_stereo_impulse_check",
+          "proof": [
+            "panasonic:132792:667.222,248.833",
+            "gopro:159204:651,321.565",
+            "panasonic:132793:666.438,249.125",
+            "gopro:159205:650,323.565",
+            "panasonic:132794:665.471,250.882",
+            "gopro:159207:648.556,327.111",
+            "panasonic:132795:664.625,251.938",
+            "gopro:159208:647.882,329.706",
+            "panasonic:132796:663.5,253.5",
+            "gopro:159209:647.318,331.955",
+            "panasonic:132797:662.5,255.286",
+            "gopro:159210:646.577,334",
+            "panasonic:132798:660.933,257.6",
+            "gopro:159211:645.261,337"
+          ],
+          "confirmed": false,
+          "scoreEligible": false,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "deltaVelocity": 12.94565663158483,
+          "velocityErrorBound": 3.0618621784817575,
+          "preVelocity": [
+            0.1857478163559991,
+            -16.688258534851645,
+            1.532979263848284
+          ],
+          "postVelocity": [
+            -0.6951891907559065,
+            -3.948048542367604,
+            -0.5885826512998096
+          ],
+          "racketSupport": []
+        }
+      }
+    ],
+    "racketReasons": {
+      "inconsistent_measured_arcs": 9768,
+      "impulse_below_uncertainty_bound": 823,
+      "surface_or_net_ambiguity": 457,
+      "racket_pixels_unavailable": 1
+    },
+    "reasons": {
+      "inconsistent_measured_arcs": 5133,
+      "no_unique_physical_contact": 549
+    },
+    "verifiedContacts": 0,
+    "identityCertified": false,
+    "coverageComplete": false,
+    "limitations": [
+      "Original stereo evidence only; no calibration, surface or identity certificates in current archive.",
+      "Frame coverage is not rally coverage.",
+      "No automatic racket legality or service verification from these inputs."
+    ]
+  },
+  "gapAware": {
+    "frames": 219402,
+    "stereo": 38943,
+    "usable": 33160,
+    "allowSingleMissing": true,
+    "bridgedMissing": 1517,
+    "usableFraction": 0.1511380935451819,
+    "longestUsableRun": 90,
+    "maxInternalGap": 48.799999999999955,
+    "contacts": [],
+    "racketCandidates": [
+      {
+        "status": "impulse_only",
+        "reason": "racket_pixels_unavailable",
+        "evidence": {
+          "kind": "racket_impulse_candidate",
+          "t": 2655.9,
+          "readyAt": 2656.26,
+          "xyz": [
+            3.629215375235277,
+            12.080056877520391,
+            2.141349921681724
+          ],
+          "side": 1,
+          "source": "original_stereo_impulse_check",
+          "proof": [
+            "panasonic:132792:667.222,248.833",
+            "gopro:159204:651,321.565",
+            "panasonic:132793:666.438,249.125",
+            "gopro:159205:650,323.565",
+            "panasonic:132794:665.471,250.882",
+            "gopro:159207:648.556,327.111",
+            "panasonic:132795:664.625,251.938",
+            "gopro:159208:647.882,329.706",
+            "panasonic:132796:663.5,253.5",
+            "gopro:159209:647.318,331.955",
+            "panasonic:132797:662.5,255.286",
+            "gopro:159210:646.577,334",
+            "panasonic:132798:660.933,257.6",
+            "gopro:159211:645.261,337"
+          ],
+          "confirmed": false,
+          "scoreEligible": false,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "deltaVelocity": 12.94565663158483,
+          "velocityErrorBound": 3.0618621784817575,
+          "preVelocity": [
+            0.1857478163559991,
+            -16.688258534851645,
+            1.532979263848284
+          ],
+          "postVelocity": [
+            -0.6951891907559065,
+            -3.948048542367604,
+            -0.5885826512998096
+          ],
+          "racketSupport": []
+        }
+      },
+      {
+        "status": "impulse_only",
+        "reason": "racket_pixels_unavailable",
+        "evidence": {
+          "kind": "racket_impulse_candidate",
+          "t": 2860.16,
+          "readyAt": 2860.54,
+          "xyz": [
+            2.5284846601437807,
+            10.69998739493714,
+            2.2058351254050512
+          ],
+          "side": 1,
+          "source": "original_stereo_impulse_check",
+          "proof": [
+            "panasonic:143005:585.368,274.184",
+            "gopro:171449:565.875,360.875",
+            "panasonic:143006:586,270.207",
+            "gopro:171450:566.4,356.8",
+            "panasonic:143007:586.414,266.724",
+            "gopro:171451:567,352.75",
+            "panasonic:143008:587.167,263.2",
+            "gopro:171452:567,349.286",
+            "panasonic:143009:587.906,260.875",
+            "gopro:171453:567.429,344.571",
+            "panasonic:143011:589.045,255.591",
+            "gopro:171456:568.786,335.143",
+            "panasonic:143012:589.227,254.909",
+            "gopro:171457:568.694,332.972"
+          ],
+          "confirmed": false,
+          "scoreEligible": false,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "deltaVelocity": 14.984676628001054,
+          "velocityErrorBound": 2.533160746413382,
+          "preVelocity": [
+            0.30401182691118694,
+            1.818206781963349,
+            2.1659486919566033
+          ],
+          "postVelocity": [
+            -1.61561299570051,
+            16.40056131050235,
+            -0.699450161636406
+          ],
+          "racketSupport": []
+        }
+      },
+      {
+        "status": "impulse_only",
+        "reason": "racket_pixels_unavailable",
+        "evidence": {
+          "kind": "racket_impulse_candidate",
+          "t": 4255.7,
+          "readyAt": 4256.08,
+          "xyz": [
+            2.3108362112675573,
+            1.7431630172577828,
+            0.49750679739648573
+          ],
+          "side": -1,
+          "source": "original_stereo_impulse_check",
+          "proof": [
+            "panasonic:212782:450.5,626.25",
+            "gopro:255104:440.556,795.556",
+            "panasonic:212783:448.5,626.75",
+            "gopro:255105:440.25,795.75",
+            "panasonic:212784:448,627.333",
+            "gopro:255106:440,796.2",
+            "panasonic:212785:448,627.333",
+            "gopro:255107:439.5,797",
+            "panasonic:212786:449,627.2",
+            "gopro:255109:439,793.5",
+            "panasonic:212787:448.667,627.667",
+            "gopro:255110:438.833,790.333",
+            "panasonic:212789:449.5,634",
+            "gopro:255112:437.833,791.333"
+          ],
+          "confirmed": false,
+          "scoreEligible": false,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "deltaVelocity": 11.544946866582915,
+          "velocityErrorBound": 2.5331607464198926,
+          "preVelocity": [
+            -0.36017610039141706,
+            -0.013624664414557045,
+            -0.6105360068926211
+          ],
+          "postVelocity": [
+            -2.688692316256618,
+            10.028362988890047,
+            -5.808833262297835
+          ],
+          "racketSupport": []
+        }
+      }
+    ],
+    "racketReasons": {
+      "inconsistent_measured_arcs": 12159,
+      "impulse_below_uncertainty_bound": 934,
+      "surface_or_net_ambiguity": 490,
+      "racket_pixels_unavailable": 3
+    },
+    "reasons": {
+      "inconsistent_measured_arcs": 6376,
+      "no_unique_physical_contact": 624
+    },
+    "verifiedContacts": 0,
+    "identityCertified": false,
+    "coverageComplete": false,
+    "limitations": [
+      "Original stereo evidence only; no calibration, surface or identity certificates in current archive.",
+      "Frame coverage is not rally coverage.",
+      "No automatic racket legality or service verification from these inputs."
+    ]
+  }
+}

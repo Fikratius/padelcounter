@@ -19,15 +19,16 @@ module.exports=(function moduleBody(){
  function hypotheses(raw){
   const out=raw.map(r=>({rs:[r],q:null}));
   for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++){
-   const a=raw[i],b=raw[j];if(a.side!==b.side||a.camera===b.camera)continue;
+   const a=raw[i],b=raw[j];if(a.side!==b.side||a.camera===b.camera||((a.sourceHypothesisId!==undefined||b.sourceHypothesisId!==undefined)&&a.sourceHypothesisId!==b.sourceHypothesisId))continue;
    const q=uniqueStereo([a,b]);if(q&&[a,b].every(r=>visible(q.xyz,r)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false}={},carry=null){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0}={},carry=null){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
+  if(!finite(sourcePriorWeight)||sourcePriorWeight<0||sourcePriorWeight>1)throw Error("invalid source prior weight");
   if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
   if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
-  let states=carry?.states??[],seeds=carry?.seeds??[],last=carry?.last??null,serial=carry?.serial??0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0,retainedStereoSeedStarts:0};
+  let states=carry?.states??[],seeds=carry?.seeds??[],last=carry?.last??null,serial=carry?.serial??0;const rows=[],diag={input:0,available:0,stereoPairs:0,branches:0,neuralCues:0,embeddingCues:0,pruned:0,overflows:0,retainedStereoSeedStarts:0,sourcePriorUses:0};
   const neutral=(t,status)=>({t,readyAt:asOf,status,selected:null,alternatives:[],confirmed:false,identityCertified:false,scoreEligible:false});
   function rank(ss){
    ss.sort((a,b)=>b.rank-a.rank);const keep=[],seen=new Set(),families=new Set();
@@ -35,7 +36,7 @@ module.exports=(function moduleBody(){
    for(const s of ss){const k=s.mode+'/'+s.path.at(-1)?.ids.join(',')+'/'+Math.round(s.x[1]*2);if(!families.has(k)){families.add(k);add(s);}if(keep.length>=Math.floor(beam/2))break;}
    for(const s of ss)add(s);diag.pruned+=Math.max(0,ss.length-keep.length);return keep.sort((a,b)=>b.rank-a.rank);
   }
-  function evidence(rs,t,previous){
+  function evidence(rs,t,previous,prior){
    let value=0;const bank={...previous};
    for(const r of rs){const a=cue(r,t,asOf);if(!a)continue;diag.neuralCues++;
     // bounded soft score, no hard classifier threshold; same camera
@@ -43,6 +44,12 @@ module.exports=(function moduleBody(){
     value+=neuralWeight*clamp(Math.log(clamp(a.score,.02,.98)/(1-clamp(a.score,.02,.98))),-2,2);
     const old=previous[r.camera];if(old&&old.modelId===a.modelId&&old.vector&&a.vector&&t-old.t<=maxGap){value+=embeddingWeight*clamp(dot(old.vector,a.vector),-1,1);diag.embeddingCues++;}
     if(a.vector&&a.score>=.5)bank[r.camera]={modelId:a.modelId,vector:a.vector,t};
+   }
+   // Shared source hypothesis prior, once per branch, never per virtual camera.
+   // Source evidence cannot create rays or certify identity.
+   if(rs.some(r=>r.sourceHypothesisId!==undefined)){const id=rs[0].sourceHypothesisId;prior=rs.every(r=>r.sourceHypothesisId===id)?rs[0].sourceNeuralPrior:null;}
+   if(sourcePriorWeight>0&&rs.length&&prior?.kind==='archived_source_pair_prior'&&prior.certified===false&&finite(prior.readyAt)&&prior.readyAt>=t-eps&&prior.readyAt<=asOf+eps&&Array.isArray(prior.sources)&&prior.sources.length===2&&new Set(prior.sources.map(q=>q.camera)).size===2&&prior.sources.every(q=>['panasonic','gopro'].includes(q.camera)&&Number.isInteger(q.frame)&&Number.isInteger(q.index)&&finite(q.score)&&q.score>=0&&q.score<=1)&&finite(prior.score)&&Math.abs(prior.score-(prior.sources[0].score+prior.sources[1].score)/2)<1e-8){
+    const p=clamp(prior.score,.02,.98);value+=sourcePriorWeight*clamp(Math.log(p/(1-p)),-2,2);diag.sourcePriorUses++;
    }
    return {value,bank};
   }
@@ -63,7 +70,7 @@ module.exports=(function moduleBody(){
     const d=t-a.t;if(d<.008||d>.10)continue;
     const v=h.q.xyz.map((x,i)=>(x-a.q.xyz[i])/d-(i===2?4.905*d:0));if(norm(v)>45)continue;
     const sp=Math.max(.015,h.q.sigma),sv=Math.max(.75,Math.hypot(sp,a.q.sigma)/d);if(sv>20)continue;
-    const e=evidence(h.rs,t,a.bank);
+    const e=evidence(h.rs,t,a.bank,f.sourceNeuralPrior);
     if(retainStereoSeeds&&last!==null&&a.t<last-eps)diag.retainedStereoSeedStarts++;
     next.push({id:a.id,x:h.q.xyz.concat(v),P:Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?(i<3?sp**2:sv**2):0)),rank:a.rank+e.value+2,logWeight:0,mode:'flight',event:null,bank:e.bank,path:[a.path,entry(t,h.rs)],lastMeasured:t,lastStereo:t});
    }
@@ -83,14 +90,14 @@ module.exports=(function moduleBody(){
       let v=p,nis=0;
       for(const r of h.rs){v=tangentUpdate(v,ray(r),9.21);if(!v)break;nis+=v.nis;}
       if(!v||!inCourt(v.x)||norm(v.x.slice(3))>45||h.q&&norm(sub(v.x.slice(0,3),h.q.xyz))>Math.max(.10,3*h.q.sigma))continue;
-      const e=evidence(h.rs,t,p.bank);
+      const e=evidence(h.rs,t,p.bank,f.sourceNeuralPrior);
       const rank=p.rank+1.5*h.rs.length-.5*nis+e.value;
       next.push({...v,rank,bank:e.bank,path:[...p.path,entry(t,h.rs)],lastMeasured:t,lastStereo:h.q?t:p.lastStereo});diag.branches++;
      }
     }
    }
    // Retain a bounded seed reserve; input budget overflow is explicit.
-   const fresh=pairs.map(h=>{const e=evidence(h.rs,t,{});return {id:++serial,t,q:h.q,bank:e.bank,rank:e.value,path:entry(t,h.rs)};}).sort((a,b)=>b.rank-a.rank);
+   const fresh=pairs.map(h=>{const e=evidence(h.rs,t,{},f.sourceNeuralPrior);return {id:++serial,t,q:h.q,bank:e.bank,rank:e.value,path:entry(t,h.rs)};}).sort((a,b)=>b.rank-a.rank);
    // A missing frame is not proof of ball disappearance. Preserve measured
    // seed pairs for at most 100ms, without inventing rays or linking identity.
    const old=retainStereoSeeds?seeds.filter(a=>t-a.t<=.10+eps).sort((a,b)=>b.t-a.t||b.rank-a.rank):[];

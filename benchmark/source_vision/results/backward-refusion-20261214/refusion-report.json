@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "frames": 219402,
+    "old": 11787,
+    "geometricPairs": 54218,
+    "refused": 38943,
+    "newOnly": 30436,
+    "oldOnly": 3280
+  },
+  "windows": {
+    "36": {
+      "old": 25,
+      "new": 25
+    },
+    "52": {
+      "old": 30,
+      "new": 38
+    }
+  },
+  "scoreEligible": false,
+  "identityCertified": false,
+  "limitations": [
+    "One preselected 2D candidate per camera frame; no raw neural candidate alternatives.",
+    "Local flight gate not independently validated, may lose impacts.",
+    "Prior clock and approximate calibration not certified.",
+    "Offline fit uses neighboring future frames."
+  ]
+}

@@ -86,19 +86,35 @@ function assessRacketImpulse(rows,{racketObservations=[]}={}){
 }
 // Full frame census; frame completeness is separate from coverage of game
 // events. A gap or unresolved identity blocks the latter.
-function createSourceAudit(){
+function createSourceAudit({allowSingleMissing=false}={}){
  let frames=0,stereo=0,usable=0,run=[],longest=0,current=0,last=-Infinity,lastGood=null,maxGap=0;
- const contacts=[],reasons={},racketCandidates=[],racketReasons={};let lastEvent=-Infinity,lastRacket=-Infinity;
+ const contacts=[],reasons={},racketCandidates=[],racketReasons={};let lastEvent=-Infinity,lastRacket=-Infinity,bridgedMissing=0;
  function push(row){
   if(row.frame!==frames||!finite(row.t)||row.t<=last)throw Error('noncontiguous source census');
   frames++;last=row.t;
   const p=row.modes?.['rate-aware']?.source?.p;
   if(p)stereo++;
-  if(!raw(p)){run=[];current=0;return;}
+  if(!raw(p)){
+   // A missing frame is not an observation. Keep the prior measured rows
+   // for at most one absent frame, never across a rejected measurement.
+   current=0;
+   if(!(allowSingleMissing&&!p&&run.length&&row.frame-run.at(-1).p.frame===1&&row.t-run.at(-1).t<=.025))run=[];
+   return;
+  }
   if(p.frame!==row.frame){reasons.source_frame_mismatch=(reasons.source_frame_mismatch??0)+1;run=[];current=0;return;}
   usable++;if(lastGood!==null)maxGap=Math.max(maxGap,row.t-lastGood);lastGood=row.t;
   const q={t:row.t,readyAt:Math.max(row.t,p.readyAt??row.t),p};
   if(run.length&&(q.t-run.at(-1).t>.045||p.gopro_frame<=run.at(-1).p.gopro_frame)){run=[];current=0;}
+  if(run.length&&q.p.frame-run.at(-1).p.frame>1){
+   const prev=run.at(-1).p;
+   // For recovered rows require same local pair IDs. They are conditional,
+   // never an independent identity certificate.
+   if(!allowSingleMissing||q.p.frame-prev.frame!==2||
+      !Array.isArray(prev.trackIds)||!Array.isArray(p.trackIds)||
+      prev.trackIds.length!==2||p.trackIds.length!==2||
+      !prev.trackIds.every((id,i)=>Number.isInteger(id)&&id===p.trackIds[i]))run=[];
+   else bridgedMissing++;
+  }
   current++;longest=Math.max(longest,current);run.push(q);if(run.length>7)run.shift();
   if(run.length<7)return;
   const rr=assessRacketImpulse(run);racketReasons[rr.reason??rr.status]=(racketReasons[rr.reason??rr.status]??0)+1;
@@ -109,7 +125,7 @@ function createSourceAudit(){
   const r=assessContact(run);reasons[r.reason??r.status]=(reasons[r.reason??r.status]??0)+1;
   if(r.evidence&&r.evidence.t-lastEvent>.09){contacts.push(r);lastEvent=r.evidence.t;}
  }
- function report(){return {frames,stereo,usable,usableFraction:frames?usable/frames:0,longestUsableRun:longest,maxInternalGap:maxGap,contacts:contacts.slice(),racketCandidates:racketCandidates.slice(),racketReasons:{...racketReasons},reasons:{...reasons},verifiedContacts:0,identityCertified:false,coverageComplete:false,limitations:['Original stereo evidence only; no calibration, surface or identity certificates in current archive.','Frame coverage is not rally coverage.','No automatic racket legality or service verification from these inputs.']};}
+ function report(){return {frames,stereo,usable,allowSingleMissing,bridgedMissing,usableFraction:frames?usable/frames:0,longestUsableRun:longest,maxInternalGap:maxGap,contacts:contacts.slice(),racketCandidates:racketCandidates.slice(),racketReasons:{...racketReasons},reasons:{...reasons},verifiedContacts:0,identityCertified:false,coverageComplete:false,limitations:['Original stereo evidence only; no calibration, surface or identity certificates in current archive.','Frame coverage is not rally coverage.','No automatic racket legality or service verification from these inputs.']};}
  return {push,report};
 }
 // Verified service fact adapter. Values remain unknown unless supported by

@@ -1,0 +1,150 @@
+[
+  {
+    "id": 10,
+    "tracklets": [
+      241,
+      71
+    ],
+    "hypotheses": [
+      27,
+      105
+    ],
+    "scores": {
+      "monoOracle": [
+        {
+          "correct": 6,
+          "wrong": 1,
+          "missing": 0
+        },
+        {
+          "correct": 10,
+          "wrong": 1,
+          "missing": 0
+        }
+      ],
+      "stereoOracle": [
+        {
+          "correct": 2,
+          "wrong": 1,
+          "missing": 4
+        },
+        {
+          "correct": 2,
+          "wrong": 5,
+          "missing": 4
+        }
+      ],
+      "selectedStereo": [
+        {
+          "correct": 0,
+          "wrong": 1,
+          "missing": 6
+        },
+        {
+          "correct": 0,
+          "wrong": 3,
+          "missing": 8
+        }
+      ],
+      "wideStereoOracle": [
+        {
+          "correct": 3,
+          "wrong": 1,
+          "missing": 3
+        },
+        {
+          "correct": 3,
+          "wrong": 4,
+          "missing": 4
+        }
+      ],
+      "wideSelectedStereo": [
+        {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 6
+        },
+        {
+          "correct": 0,
+          "wrong": 2,
+          "missing": 9
+        }
+      ]
+    },
+    "confirmed": false
+  },
+  {
+    "id": 20,
+    "tracklets": [
+      258,
+      48
+    ],
+    "hypotheses": [
+      16,
+      33
+    ],
+    "scores": {
+      "monoOracle": [
+        {
+          "correct": 21,
+          "wrong": 1,
+          "missing": 0
+        },
+        {
+          "correct": 21,
+          "wrong": 1,
+          "missing": 0
+        }
+      ],
+      "stereoOracle": [
+        {
+          "correct": 0,
+          "wrong": 3,
+          "missing": 19
+        },
+        {
+          "correct": 0,
+          "wrong": 6,
+          "missing": 16
+        }
+      ],
+      "selectedStereo": [
+        {
+          "correct": 0,
+          "wrong": 1,
+          "missing": 21
+        },
+        {
+          "correct": 0,
+          "wrong": 5,
+          "missing": 17
+        }
+      ],
+      "wideStereoOracle": [
+        {
+          "correct": 13,
+          "wrong": 3,
+          "missing": 6
+        },
+        {
+          "correct": 8,
+          "wrong": 5,
+          "missing": 9
+        }
+      ],
+      "wideSelectedStereo": [
+        {
+          "correct": 11,
+          "wrong": 1,
+          "missing": 10
+        },
+        {
+          "correct": 6,
+          "wrong": 5,
+          "missing": 11
+        }
+      ]
+    },
+    "confirmed": false
+  }
+]

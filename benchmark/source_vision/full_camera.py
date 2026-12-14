@@ -4,7 +4,7 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 from pixels import candidates
-from players import PlayerProposals
+from players import PlayerProposals,YoloPlayerProposals
 ROOT=Path(__file__).resolve().parents[2]/'research/padelvic-pilot'
 
 def line(out,x):out.write(json.dumps(x,separators=(',',':'),allow_nan=False)+'\n')
@@ -25,7 +25,7 @@ def audio(path,out):
     rms=np.concatenate(parts);np.savez_compressed(out,rms=rms,hz=100)
     return {'available':True,'samples':len(rms),'hz':100}
 
-def run(path,cam,out,limit=0,player_hz=2.):
+def run(path,cam,out,limit=0,player_hz=2.,player_weights=None,player_device="cpu"):
     out.mkdir(parents=True,exist_ok=True)
     height=810 if cam=='panasonic' else 1000
     cap=cv.VideoCapture(str(path))
@@ -35,7 +35,9 @@ def run(path,cam,out,limit=0,player_hz=2.):
     cal=json.loads((ROOT/'calibration.json').read_text())
     detector=None;player_detector_status='not_requested'
     if cam=='panasonic' and player_hz>0:
-        try:detector=PlayerProposals(cal[0]);player_detector_status='hog_unvalidated'
+        try:
+            detector=YoloPlayerProposals(cal[0],player_weights,player_device) if player_weights else PlayerProposals(cal[0])
+            player_detector_status='yolo_unvalidated' if player_weights else 'hog_unvalidated'
         except (AttributeError,cv.error) as e:
             player_detector_status='unavailable: '+str(e);print('PLAYER_DETECTOR_DISABLED '+player_detector_status,flush=True)
     stride=max(1,round(fps/player_hz)) if detector else 1
@@ -72,4 +74,4 @@ def run(path,cam,out,limit=0,player_hz=2.):
     (out/(cam+'-manifest.json')).write_text(json.dumps(meta,indent=2));print('FULL_CAMERA '+json.dumps(meta),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('camera',choices=['panasonic','gopro']);p.add_argument('output',type=Path);p.add_argument('--limit',type=int,default=0);p.add_argument('--player-hz',type=float,default=2);a=p.parse_args();run(a.video,a.camera,a.output,a.limit,a.player_hz)
+    p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('camera',choices=['panasonic','gopro']);p.add_argument('output',type=Path);p.add_argument('--limit',type=int,default=0);p.add_argument('--player-hz',type=float,default=2);p.add_argument('--player-weights',type=Path);p.add_argument('--player-device',default='cpu');a=p.parse_args();run(a.video,a.camera,a.output,a.limit,a.player_hz,a.player_weights,a.player_device)

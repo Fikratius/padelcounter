@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {contactCandidates}=require('../engine/vision/contact-candidates');
+const points=[[5,7,1],[5,7.4,1],[5,6.9,1]].map((xyz,i)=>({t:i*.04,readyAt:i*.04+.06,xyz,sigma:.01}));
+assert.equal(contactCandidates(points,{racketSigmaMultiplier:1})[0]?.kind,'possible_racket_candidate');
+const d={};
+const noisy=points.map(p=>({...p,sigma:.3}));
+assert.equal(contactCandidates(noisy).length,1);
+assert.equal(contactCandidates(noisy,{racketSigmaMultiplier:1,racketDiagnostics:d}).length,0);
+assert.deepEqual(d,{evaluated:1,rejected:1});
+assert.equal(contactCandidates(points.map(({sigma,...p})=>p),{racketSigmaMultiplier:1}).length,0);
+const bounce=[[5,8,.35],[5,8.2,.04],[5,8.4,.28]].map((xyz,i)=>({...noisy[i],xyz}));
+assert.equal(contactCandidates(bounce,{racketSigmaMultiplier:1})[0]?.kind,'ground_candidate');
+console.log('Racket uncertainty: five checks passed; no certification');

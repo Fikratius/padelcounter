@@ -1,0 +1,2734 @@
+{
+  "landmarks": [
+    [
+      "far_top_left",
+      [
+        0,
+        20,
+        4
+      ],
+      [
+        520,
+        107
+      ],
+      [
+        493,
+        145
+      ],
+      3
+    ],
+    [
+      "far_top_right",
+      [
+        10,
+        20,
+        4
+      ],
+      [
+        978,
+        105
+      ],
+      [
+        976,
+        143
+      ],
+      3
+    ],
+    [
+      "near_top_left",
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        19,
+        284
+      ],
+      [
+        10,
+        506
+      ],
+      4
+    ],
+    [
+      "near_top_right",
+      [
+        10,
+        0,
+        4
+      ],
+      [
+        1484,
+        277
+      ],
+      [
+        1490,
+        498
+      ],
+      4
+    ],
+    [
+      "near_glass_top_left",
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        48,
+        419
+      ],
+      [
+        43,
+        635
+      ],
+      5
+    ],
+    [
+      "near_glass_top_right",
+      [
+        10,
+        0,
+        3
+      ],
+      [
+        1455,
+        416
+      ],
+      [
+        1456,
+        635
+      ],
+      5
+    ],
+    [
+      "far_floor_left",
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        522,
+        278
+      ],
+      [
+        491,
+        332
+      ],
+      5
+    ],
+    [
+      "far_floor_right",
+      [
+        10,
+        20,
+        0
+      ],
+      [
+        980,
+        277
+      ],
+      [
+        978,
+        332
+      ],
+      5
+    ],
+    [
+      "near_floor_left",
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        109,
+        786
+      ],
+      [
+        108,
+        982
+      ],
+      7
+    ],
+    [
+      "near_floor_right",
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        1393,
+        787
+      ],
+      [
+        1390,
+        983
+      ],
+      7
+    ],
+    [
+      "near_serve_left",
+      [
+        0,
+        3.05,
+        0
+      ],
+      [
+        252,
+        612
+      ],
+      [
+        239,
+        768
+      ],
+      5
+    ],
+    [
+      "near_serve_right",
+      [
+        10,
+        3.05,
+        0
+      ],
+      [
+        1241,
+        616
+      ],
+      [
+        1246,
+        770
+      ],
+      5
+    ],
+    [
+      "far_serve_left",
+      [
+        0,
+        16.95,
+        0
+      ],
+      [
+        494,
+        315
+      ],
+      [
+        469,
+        375
+      ],
+      7
+    ],
+    [
+      "far_serve_right",
+      [
+        10,
+        16.95,
+        0
+      ],
+      [
+        1000,
+        316
+      ],
+      [
+        998,
+        375
+      ],
+      5
+    ],
+    [
+      "near_serve_center",
+      [
+        5,
+        3.05,
+        0
+      ],
+      [
+        748,
+        616
+      ],
+      [
+        740,
+        772
+      ],
+      2
+    ],
+    [
+      "far_serve_center",
+      [
+        5,
+        16.95,
+        0
+      ],
+      [
+        751,
+        316
+      ],
+      [
+        736,
+        375
+      ],
+      2
+    ],
+    [
+      "net_top_center",
+      [
+        5,
+        10,
+        0.88
+      ],
+      [
+        751,
+        361
+      ],
+      [
+        737,
+        454
+      ],
+      3
+    ],
+    [
+      "far_top_post_2",
+      [
+        2,
+        20,
+        4
+      ],
+      [
+        613,
+        107
+      ],
+      [
+        592,
+        145
+      ],
+      4
+    ],
+    [
+      "far_top_post_4",
+      [
+        4,
+        20,
+        4
+      ],
+      [
+        703,
+        107
+      ],
+      [
+        687,
+        145
+      ],
+      4
+    ],
+    [
+      "far_top_post_6",
+      [
+        6,
+        20,
+        4
+      ],
+      [
+        795,
+        107
+      ],
+      [
+        783,
+        145
+      ],
+      4
+    ],
+    [
+      "far_top_post_8",
+      [
+        8,
+        20,
+        4
+      ],
+      [
+        886,
+        106
+      ],
+      [
+        878,
+        143
+      ],
+      4
+    ],
+    [
+      "near_top_post_2",
+      [
+        2,
+        0,
+        4
+      ],
+      [
+        302,
+        283
+      ],
+      [
+        303,
+        503
+      ],
+      4
+    ],
+    [
+      "near_top_post_4",
+      [
+        4,
+        0,
+        4
+      ],
+      [
+        596,
+        281
+      ],
+      [
+        594,
+        502
+      ],
+      4
+    ],
+    [
+      "near_top_post_6",
+      [
+        6,
+        0,
+        4
+      ],
+      [
+        892,
+        280
+      ],
+      [
+        890,
+        502
+      ],
+      4
+    ],
+    [
+      "near_top_post_8",
+      [
+        8,
+        0,
+        4
+      ],
+      [
+        1187,
+        279
+      ],
+      [
+        1179,
+        500
+      ],
+      4
+    ],
+    [
+      "far_glass_top_left",
+      [
+        0,
+        20,
+        3
+      ],
+      [
+        521,
+        151
+      ],
+      [
+        495,
+        193
+      ],
+      4
+    ],
+    [
+      "far_glass_top_right",
+      [
+        10,
+        20,
+        3
+      ],
+      [
+        977,
+        151
+      ],
+      [
+        976,
+        193
+      ],
+      4
+    ],
+    [
+      "near_glass_top_2",
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        329,
+        419
+      ],
+      [
+        319,
+        636
+      ],
+      5
+    ],
+    [
+      "near_glass_top_4",
+      [
+        4,
+        0,
+        3
+      ],
+      [
+        603,
+        419
+      ],
+      [
+        599,
+        636
+      ],
+      5
+    ],
+    [
+      "near_glass_top_6",
+      [
+        6,
+        0,
+        3
+      ],
+      [
+        887,
+        419
+      ],
+      [
+        882,
+        636
+      ],
+      5
+    ],
+    [
+      "near_glass_top_8",
+      [
+        8,
+        0,
+        3
+      ],
+      [
+        1168,
+        418
+      ],
+      [
+        1160,
+        636
+      ],
+      5
+    ]
+  ],
+  "results": {
+    "legacy": {
+      "cameras": [
+        {
+          "camera": 0,
+          "train": {
+            "median": 4.796976185202192,
+            "rms": 8.507429002388331,
+            "maximum": 19.843480786920075
+          },
+          "holdout": {
+            "median": 3.5277527763256873,
+            "rms": 5.040198436960826,
+            "maximum": 10.90929505853425
+          },
+          "ambiguous": {
+            "median": 9.492695771902012,
+            "rms": 19.42671169547809,
+            "maximum": 29.984463278014214
+          },
+          "center": [
+            5.021486883039839,
+            -9.340843344390736,
+            5.8069701514694
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 4.705512058083123,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 6.011887899007196,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 5.456019303420429,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 4.625821227582441,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 5.264526507336029,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 5.49499782123711,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 9.318043907336456,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 9.492695771902012,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 27.64479886174225,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 29.984463278014214,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 12.445126485420603,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 19.263082099301297,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 6.837066552434706,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 1.2753604382078145,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 1.8328070210751186,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 1.0525865403736783,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 2.739201086871964,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 4.463460166218131,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 3.5277527763256873,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 4.053423545915447,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 4.796976185202192,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 19.843480786920075,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 10.90929505853425,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 2.7440824384975238,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 10.657346889703483,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 1.925994682959644,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 4.4445682370248,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 4.341830858418292,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 8.431757515254835,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 3.826606101128614,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 3.510466064263943,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        },
+        {
+          "camera": 1,
+          "train": {
+            "median": 9.142889672710368,
+            "rms": 25.66253322522341,
+            "maximum": 54.457221898352905
+          },
+          "holdout": {
+            "median": 7.531462924340227,
+            "rms": 14.745425558445337,
+            "maximum": 27.01771787984243
+          },
+          "ambiguous": {
+            "median": 3.241651070870714,
+            "rms": 24.370545939918546,
+            "maximum": 41.42599286341562
+          },
+          "center": [
+            4.9156868451402715,
+            -7.581615470817562,
+            6.882516963605863
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 8.842360827094199,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 8.242396868414565,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 7.472863222893477,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 2.9641242480428085,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 3.840926203902163,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 8.941278647613288,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 3.241651070870714,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 2.984080318793675,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 41.42599286341562,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 34.98651525388436,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 19.565741799658404,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 16.617375414088823,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 3.1678661120802603,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 5.208849757234453,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 17.01517360829447,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 2.567415363394982,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 4.581180710129578,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 10.229578806081188,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 7.531462924340227,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 7.14876072359627,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 8.187033715031527,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 48.87236335595573,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 19.320938562605715,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 24.850698829840216,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 54.457221898352905,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 9.142889672710368,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 6.7021916471149146,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 44.868652342894805,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 20.676661410809707,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 27.01771787984243,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 52.93828751228542,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        }
+      ],
+      "stereo": [
+        {
+          "name": "near_serve_center",
+          "world": [
+            5.0,
+            3.05,
+            0.0
+          ],
+          "xyz": [
+            4.98458216157983,
+            4.186079495114246,
+            -0.5337595285265553
+          ],
+          "error": 1.2553141293132495,
+          "zError": -0.5337595285265553,
+          "gap": 0.012950155539822737
+        },
+        {
+          "name": "far_serve_center",
+          "world": [
+            5.0,
+            16.95,
+            0.0
+          ],
+          "xyz": [
+            5.019946688209488,
+            16.382257635202013,
+            0.1171964158134915
+          ],
+          "error": 0.5800553965238711,
+          "zError": 0.1171964158134915,
+          "gap": 0.0008434008891746923
+        },
+        {
+          "name": "net_top_center",
+          "world": [
+            5.0,
+            10.0,
+            0.88
+          ],
+          "xyz": [
+            5.010337202221075,
+            9.702396078968079,
+            0.918154970045268
+          ],
+          "error": 0.3002178430781369,
+          "zError": 0.03815497004526802,
+          "gap": 0.01568229501467634
+        },
+        {
+          "name": "far_top_post_4",
+          "world": [
+            4.0,
+            20.0,
+            4.0
+          ],
+          "xyz": [
+            4.080162323100815,
+            18.48066533984776,
+            4.025666411475084
+          ],
+          "error": 1.5216644085549378,
+          "zError": 0.025666411475084416,
+          "gap": 0.05870281442232349
+        },
+        {
+          "name": "near_top_post_4",
+          "world": [
+            4.0,
+            0.0,
+            4.0
+          ],
+          "xyz": [
+            4.042345721884061,
+            -0.22992775670379384,
+            4.050171678956209
+          ],
+          "error": 0.23911739968895235,
+          "zError": 0.05017167895620922,
+          "gap": 0.18419388048697535
+        },
+        {
+          "name": "far_glass_top_right",
+          "world": [
+            10.0,
+            20.0,
+            3.0
+          ],
+          "xyz": [
+            9.913538346929435,
+            20.10023040218942,
+            2.938389510356272
+          ],
+          "error": 0.14600549102306987,
+          "zError": -0.06161048964372817,
+          "gap": 0.045219871246518224
+        },
+        {
+          "name": "near_glass_top_6",
+          "world": [
+            6.0,
+            0.0,
+            3.0
+          ],
+          "xyz": [
+            5.990775680681427,
+            0.5803822824795537,
+            2.7908170417120948
+          ],
+          "error": 0.616997724405161,
+          "zError": -0.20918295828790523,
+          "gap": 0.1530534939110044
+        }
+      ],
+      "stereoError": {
+        "median": 0.5800553965238711,
+        "rms": 0.82609685336867,
+        "maximum": 1.5216644085549378
+      },
+      "verticalError": {
+        "median": 0.06161048964372817,
+        "rms": 0.22386837983546345,
+        "maximum": 0.5337595285265553
+      }
+    },
+    "radial": {
+      "cameras": [
+        {
+          "camera": 0,
+          "train": {
+            "median": 1.9504000367436318,
+            "rms": 3.2226456827811925,
+            "maximum": 6.382838076772496
+          },
+          "holdout": {
+            "median": 1.4285293003639514,
+            "rms": 1.9978956111056299,
+            "maximum": 3.8268316330735614
+          },
+          "ambiguous": {
+            "median": 11.38452459065165,
+            "rms": 9.92343955442343,
+            "maximum": 14.03141355452688
+          },
+          "center": [
+            5.048496276307278,
+            -8.583502757442924,
+            5.6437330128425724
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 0.22111105398843942,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 0.5609176004139098,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 1.9476971234582126,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 1.7606686680005024,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 3.308966679463599,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 3.0955398127599025,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 12.283608374164453,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 14.03141355452688,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 2.4974888744842927,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 2.959866735200887,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 3.5339898701995387,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 3.5719670108823114,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 11.38452459065165,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 6.226896137311831,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 1.4285293003639514,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 2.1335077263267688,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 3.8268316330735614,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 1.7051934597859448,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 1.1074971064374657,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 1.5978907424945343,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 1.0664627537343472,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 5.907536388052231,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 2.0157937992573736,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 1.4322939173780536,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 1.9504000367436318,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 3.097684026764496,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 1.0044119269194691,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 6.382838076772496,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 0.7672524735079469,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 0.6364737081052505,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 2.689763386830629,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        },
+        {
+          "camera": 1,
+          "train": {
+            "median": 3.06020326076187,
+            "rms": 3.5468017883155136,
+            "maximum": 5.913575896001531
+          },
+          "holdout": {
+            "median": 1.4891580305574337,
+            "rms": 3.9263631595545374,
+            "maximum": 8.600345899820764
+          },
+          "ambiguous": {
+            "median": 10.442359942981422,
+            "rms": 9.388848596871531,
+            "maximum": 13.561773768865505
+          },
+          "center": [
+            4.9576373077448235,
+            -8.690239616906268,
+            7.439562281384761
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 1.808858285006951,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 3.06020326076187,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 0.8741932956774922,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 4.431623585649978,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 5.4161611613461496,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 2.7457071724518696,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 13.561773768865505,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 10.442359942981422,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 4.93189840786517,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 2.7592346730934656,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 4.000448257445622,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 5.412280139427145,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 10.763401091267895,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 5.605950185097895,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 8.600345899820764,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 1.306035337658244,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 4.7240120037952185,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 3.2737853468760383,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 1.0276934310308843,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 0.8510127719968,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 3.069937745612384,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 1.605267673490508,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 1.4891580305574337,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 3.6405651208325334,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 2.8546392189848224,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 2.4728386438946224,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 0.9516904641295401,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 1.6181033337399926,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 1.9569486750086607,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 2.3972622187611377,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 5.913575896001531,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        }
+      ],
+      "stereo": [
+        {
+          "name": "near_serve_center",
+          "world": [
+            5.0,
+            3.05,
+            0.0
+          ],
+          "xyz": [
+            5.011193318200169,
+            2.469699283509592,
+            0.27391436689628224
+          ],
+          "error": 0.6417969245203672,
+          "zError": 0.27391436689628224,
+          "gap": 0.0062008053715043076
+        },
+        {
+          "name": "far_serve_center",
+          "world": [
+            5.0,
+            16.95,
+            0.0
+          ],
+          "xyz": [
+            5.025969335287559,
+            16.69560328668944,
+            0.04996665240719711
+          ],
+          "error": 0.260554716847103,
+          "zError": 0.04996665240719711,
+          "gap": 0.034677845725485705
+        },
+        {
+          "name": "net_top_center",
+          "world": [
+            5.0,
+            10.0,
+            0.88
+          ],
+          "xyz": [
+            5.024823881638598,
+            9.661607126941949,
+            0.9283671256192614
+          ],
+          "error": 0.34273217018068064,
+          "zError": 0.048367125619261375,
+          "gap": 0.038168920323652905
+        },
+        {
+          "name": "far_top_post_4",
+          "world": [
+            4.0,
+            20.0,
+            4.0
+          ],
+          "xyz": [
+            3.999357181596983,
+            20.350875527462627,
+            3.9567930822034727
+          ],
+          "error": 0.35352635931872417,
+          "zError": -0.0432069177965273,
+          "gap": 0.02065100097521087
+        },
+        {
+          "name": "near_top_post_4",
+          "world": [
+            4.0,
+            0.0,
+            4.0
+          ],
+          "xyz": [
+            3.9838898802820877,
+            0.08878967207708843,
+            3.9751982469719787
+          ],
+          "error": 0.09358562271067779,
+          "zError": -0.024801753028021345,
+          "gap": 0.012395515440131408
+        },
+        {
+          "name": "far_glass_top_right",
+          "world": [
+            10.0,
+            20.0,
+            3.0
+          ],
+          "xyz": [
+            9.919915806852966,
+            19.491423108192897,
+            3.059585580730671
+          ],
+          "error": 0.5182802082881383,
+          "zError": 0.059585580730670884,
+          "gap": 0.017233480735016515
+        },
+        {
+          "name": "near_glass_top_6",
+          "world": [
+            6.0,
+            0.0,
+            3.0
+          ],
+          "xyz": [
+            5.9929206917941515,
+            -0.10181412574950865,
+            3.034202794099211
+          ],
+          "error": 0.1076385801235002,
+          "zError": 0.0342027940992109,
+          "gap": 0.0015836487377955122
+        }
+      ],
+      "stereoError": {
+        "median": 0.34273217018068064,
+        "rms": 0.3800746142944137,
+        "maximum": 0.6417969245203672
+      },
+      "verticalError": {
+        "median": 0.048367125619261375,
+        "rms": 0.1115266546228718,
+        "maximum": 0.27391436689628224
+      }
+    },
+    "pinhole": {
+      "cameras": [
+        {
+          "camera": 0,
+          "train": {
+            "median": 2.0223313822233724,
+            "rms": 3.27610667806904,
+            "maximum": 6.6987094035248935
+          },
+          "holdout": {
+            "median": 1.9450631395758917,
+            "rms": 2.100715118285502,
+            "maximum": 3.7256551472349857
+          },
+          "ambiguous": {
+            "median": 11.907285258408074,
+            "rms": 10.315239870387707,
+            "maximum": 14.498717233979265
+          },
+          "center": [
+            5.047643766731176,
+            -8.590842258626523,
+            5.646283665519777
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 0.18246245638631176,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 0.690245137026076,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 2.0223313822233724,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 1.9846888968378629,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 3.5690620903289556,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 3.1326580862826736,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 12.757250900176704,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 14.498717233979265,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 2.724028457224283,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 3.1395609082106337,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 3.4727178966794443,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 3.856880011092547,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 11.907285258408074,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 6.6987094035248935,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 1.9450631395758917,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 2.189768936087978,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 3.7256551472349857,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 1.6187592781210747,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 0.9117691281774715,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 1.4481179125062238,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 0.9998043859435254,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 6.072203768471019,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 2.2745647863742593,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 1.5064261356219406,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 1.8110586930557417,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 3.2526458239188716,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 1.0801887325880135,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 5.913928211362012,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 0.971338310535791,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 1.122669836737524,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 2.5279695396727284,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        },
+        {
+          "camera": 1,
+          "train": {
+            "median": 2.9846829258806977,
+            "rms": 3.9791620230381564,
+            "maximum": 8.63053305042914
+          },
+          "holdout": {
+            "median": 1.5005673417535368,
+            "rms": 3.6268926249127738,
+            "maximum": 7.698837045110975
+          },
+          "ambiguous": {
+            "median": 10.427221168262164,
+            "rms": 9.951760008089149,
+            "maximum": 13.623899009797269
+          },
+          "center": [
+            4.953009956473283,
+            -8.598254801825483,
+            7.4038447196913015
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 1.8372792497111108,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 2.9846829258806977,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 2.248583511547039,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 6.416836265841684,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 4.090500129171481,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 1.2406012591215831,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 13.623899009797269,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 10.427221168262164,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 6.953804549096615,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 6.005409138282157,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 3.989958894701956,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 5.315452010242258,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 10.79026107871369,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 5.562828500724082,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 7.698837045110975,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 1.420512197602899,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 4.884461312066787,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 3.2644456368753714,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 1.0585320198174542,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 0.9313514000844987,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 3.027449746832901,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 1.915929478111941,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 1.5005673417535368,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 2.1352288953748384,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 6.020722437047949,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 2.527422370652229,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 1.0656834331830496,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 1.3058954582635853,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 1.0894962821187857,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 1.5571346007525715,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 8.63053305042914,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        }
+      ],
+      "stereo": [
+        {
+          "name": "near_serve_center",
+          "world": [
+            5.0,
+            3.05,
+            0.0
+          ],
+          "xyz": [
+            5.010285223615913,
+            2.5942567914205146,
+            0.2050117020399176
+          ],
+          "error": 0.49983742953530147,
+          "zError": 0.2050117020399176,
+          "gap": 0.007639530626298581
+        },
+        {
+          "name": "far_serve_center",
+          "world": [
+            5.0,
+            16.95,
+            0.0
+          ],
+          "xyz": [
+            5.026907709568441,
+            16.56037702140881,
+            0.08704706254209205
+          ],
+          "error": 0.40013407925056277,
+          "zError": 0.08704706254209205,
+          "gap": 0.0360591374772618
+        },
+        {
+          "name": "net_top_center",
+          "world": [
+            5.0,
+            10.0,
+            0.88
+          ],
+          "xyz": [
+            5.024856846981839,
+            9.601249396274595,
+            0.9473739217088504
+          ],
+          "error": 0.4051655860752294,
+          "zError": 0.06737392170885037,
+          "gap": 0.04020061327267088
+        },
+        {
+          "name": "far_top_post_4",
+          "world": [
+            4.0,
+            20.0,
+            4.0
+          ],
+          "xyz": [
+            4.00252874576807,
+            20.26505935465139,
+            3.9660854607873692
+          ],
+          "error": 0.2672322061679259,
+          "zError": -0.03391453921263077,
+          "gap": 0.02109871570083765
+        },
+        {
+          "name": "near_top_post_4",
+          "world": [
+            4.0,
+            0.0,
+            4.0
+          ],
+          "xyz": [
+            3.9864481816537873,
+            0.06692076417599502,
+            3.98291686706174
+          ],
+          "error": 0.07038376154607073,
+          "zError": -0.017083132938259915,
+          "gap": 0.019256239178805146
+        },
+        {
+          "name": "far_glass_top_right",
+          "world": [
+            10.0,
+            20.0,
+            3.0
+          ],
+          "xyz": [
+            9.914114511813503,
+            19.452291397991026,
+            3.063046485019601
+          ],
+          "error": 0.5579748104251523,
+          "zError": 0.06304648501960086,
+          "gap": 0.019024836703124513
+        },
+        {
+          "name": "near_glass_top_6",
+          "world": [
+            6.0,
+            0.0,
+            3.0
+          ],
+          "xyz": [
+            5.993671577855789,
+            -0.0678745248552497,
+            3.0237031271344685
+          ],
+          "error": 0.07217228198632787,
+          "zError": 0.023703127134468538,
+          "gap": 0.012073196481901178
+        }
+      ],
+      "stereoError": {
+        "median": 0.40013407925056277,
+        "rms": 0.37167872892376264,
+        "maximum": 0.5579748104251523
+      },
+      "verticalError": {
+        "median": 0.06304648501960086,
+        "rms": 0.09267836957318881,
+        "maximum": 0.2050117020399176
+      }
+    },
+    "height_prior": {
+      "cameras": [
+        {
+          "camera": 0,
+          "train": {
+            "median": 2.028758258784199,
+            "rms": 3.2248822658793905,
+            "maximum": 6.277677846052207
+          },
+          "holdout": {
+            "median": 1.4217273997624886,
+            "rms": 2.0021129009587915,
+            "maximum": 3.8264079463704226
+          },
+          "ambiguous": {
+            "median": 11.370996338086114,
+            "rms": 9.891070054010868,
+            "maximum": 14.003319198172125
+          },
+          "center": [
+            5.0482657077737105,
+            -8.588385187111488,
+            5.6457116956490925
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 0.18747685238023415,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 0.5849575192884325,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 1.9385873250495336,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 1.7697742924585498,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 3.324668966672911,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 3.115639987181322,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 12.253122820811315,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 14.003319198172125,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 2.3214058051809614,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 2.8715647312700483,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 3.5137122515694537,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 3.6312600460101843,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 11.370996338086114,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 6.218325166258627,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 1.4217273997624886,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 2.134161253700678,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 3.8264079463704226,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 1.7194583101329868,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 1.1346025796768746,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 1.623704413814927,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 1.0945530322935082,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 6.016590192850468,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 2.0389411044344157,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 1.3948422245241079,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 2.028758258784199,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 3.0596963613375,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 0.9752913715129028,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 6.277677846052207,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 0.7893839867928879,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 0.6678656666657153,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 2.6312668102686825,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        },
+        {
+          "camera": 1,
+          "train": {
+            "median": 3.0639097046202903,
+            "rms": 3.545183770818989,
+            "maximum": 5.893834719036439
+          },
+          "holdout": {
+            "median": 1.4964281084621591,
+            "rms": 3.9281277372223022,
+            "maximum": 8.599701089988441
+          },
+          "ambiguous": {
+            "median": 10.437489916951563,
+            "rms": 9.391718309544205,
+            "maximum": 13.555698031535417
+          },
+          "center": [
+            4.957658700508984,
+            -8.691774343964562,
+            7.440302159393303
+          ],
+          "rows": [
+            {
+              "name": "far_top_left",
+              "err": 1.8032736947899781,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_right",
+              "err": 3.0639097046202903,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_left",
+              "err": 0.8747196840426412,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_right",
+              "err": 4.447671792355556,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_left",
+              "err": 5.423926799298014,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_right",
+              "err": 2.7490618988345474,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_floor_left",
+              "err": 13.555698031535417,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_floor_right",
+              "err": 10.437489916951563,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_left",
+              "err": 4.947102845317778,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_floor_right",
+              "err": 2.8433207139343692,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "near_serve_left",
+              "err": 3.9844768529716816,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_right",
+              "err": 5.395711219467536,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_left",
+              "err": 10.759433995153325,
+              "held": false,
+              "ambiguous": true
+            },
+            {
+              "name": "far_serve_right",
+              "err": 5.605265555893828,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_serve_center",
+              "err": 8.599701089988441,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_serve_center",
+              "err": 1.3114397962491426,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "net_top_center",
+              "err": 4.726283567002535,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_2",
+              "err": 3.2728778922745283,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_4",
+              "err": 1.0279486466991572,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_6",
+              "err": 0.856343096398151,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_top_post_8",
+              "err": 3.069488335789158,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_2",
+              "err": 1.6252697946102472,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_4",
+              "err": 1.4964281084621591,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_6",
+              "err": 3.6584584141363954,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_top_post_8",
+              "err": 2.833176870607993,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_left",
+              "err": 2.4635039686499405,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "far_glass_top_right",
+              "err": 0.9603574748417618,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_2",
+              "err": 1.6272364989251331,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_4",
+              "err": 1.9629906374699826,
+              "held": false,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_6",
+              "err": 2.4042797516019574,
+              "held": true,
+              "ambiguous": false
+            },
+            {
+              "name": "near_glass_top_8",
+              "err": 5.893834719036439,
+              "held": false,
+              "ambiguous": false
+            }
+          ]
+        }
+      ],
+      "stereo": [
+        {
+          "name": "near_serve_center",
+          "world": [
+            5.0,
+            3.05,
+            0.0
+          ],
+          "xyz": [
+            5.01110426431982,
+            2.470939930728014,
+            0.2731124678032919
+          ],
+          "error": 0.6403313896577032,
+          "zError": 0.2731124678032919,
+          "gap": 0.006003112218145995
+        },
+        {
+          "name": "far_serve_center",
+          "world": [
+            5.0,
+            16.95,
+            0.0
+          ],
+          "xyz": [
+            5.025954616284119,
+            16.69934977524479,
+            0.04876109617430213
+          ],
+          "error": 0.2566648043195871,
+          "zError": 0.04876109617430213,
+          "gap": 0.03462649207598292
+        },
+        {
+          "name": "net_top_center",
+          "world": [
+            5.0,
+            10.0,
+            0.88
+          ],
+          "xyz": [
+            5.024779754375659,
+            9.662213040919926,
+            0.928117251063624
+          ],
+          "error": 0.34209550684187756,
+          "zError": 0.04811725106362397,
+          "gap": 0.038062056961157255
+        },
+        {
+          "name": "far_top_post_4",
+          "world": [
+            4.0,
+            20.0,
+            4.0
+          ],
+          "xyz": [
+            3.99909630863406,
+            20.358580350549314,
+            3.9557390051606633
+          ],
+          "error": 0.36130280945810744,
+          "zError": -0.044260994839336654,
+          "gap": 0.02067297439950505
+        },
+        {
+          "name": "near_top_post_4",
+          "world": [
+            4.0,
+            0.0,
+            4.0
+          ],
+          "xyz": [
+            3.9838824002096915,
+            0.08614785018133286,
+            3.976264721608583
+          ],
+          "error": 0.09079973873411742,
+          "zError": -0.02373527839141687,
+          "gap": 0.012833653816900763
+        },
+        {
+          "name": "far_glass_top_right",
+          "world": [
+            10.0,
+            20.0,
+            3.0
+          ],
+          "xyz": [
+            9.921373288452983,
+            19.50037086639845,
+            3.0580333131642297
+          ],
+          "error": 0.5090965491426479,
+          "zError": 0.05803331316422966,
+          "gap": 0.01708233406962008
+        },
+        {
+          "name": "near_glass_top_6",
+          "world": [
+            6.0,
+            0.0,
+            3.0
+          ],
+          "xyz": [
+            5.992939449936088,
+            -0.1027363854466321,
+            3.034649165436446
+          ],
+          "error": 0.10865164944576847,
+          "zError": 0.034649165436445806,
+          "gap": 0.0015062247070619303
+        }
+      ],
+      "stereoError": {
+        "median": 0.34209550684187756,
+        "rms": 0.37847423692496135,
+        "maximum": 0.6403313896577032
+      },
+      "verticalError": {
+        "median": 0.04811725106362397,
+        "rms": 0.11108179973488591,
+        "maximum": 0.2731124678032919
+      }
+    }
+  },
+  "certified": false
+}

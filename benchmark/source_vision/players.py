@@ -43,3 +43,26 @@ class PlayerProposals:
             hist=np.sqrt(hist/hist.sum())
             out.append(dict(side=-1 if p[1]<10 else 1,xy=p,appearance=hist.tolist(),box=boxes[j],score=scores[j],source='hog_unvalidated'))
         return out
+
+
+class YoloPlayerProposals(PlayerProposals):
+    """Optional pixel detector; same court and appearance schema as HOG."""
+    def __init__(self, cal, weights, device='cpu', imgsz=960, confidence=.25):
+        from ultralytics import YOLO
+        self.cal={k:np.asarray(v) for k,v in cal.items()}
+        self.model=YOLO(str(weights)); self.device=device
+        self.imgsz=imgsz; self.confidence=confidence
+
+    def detect(self,img):
+        H,W=img.shape[:2]; out=[]
+        result=self.model.predict(img,device=self.device,classes=[0],imgsz=self.imgsz,conf=self.confidence,verbose=False)[0]
+        for (x,y,x2,y2),score in zip(result.boxes.xyxy.cpu().tolist(),result.boxes.conf.cpu().tolist()):
+            w=x2-x; h=y2-y; p=self.position(x+w/2,y2-2)
+            if p is None:continue
+            crop=img[max(0,int(y+h*.18)):min(H,int(y+h*.52)),max(0,int(x+w*.24)):min(W,int(x+w*.76))]
+            if crop.size<30:continue
+            hsv=cv.cvtColor(crop,cv.COLOR_BGR2HSV)
+            hist=cv.calcHist([hsv],[0,1,2],None,[8,3,3],[0,180,0,256,0,256]).ravel()
+            if hist.sum()<=0:continue
+            out.append(dict(side=-1 if p[1]<10 else 1,xy=p,appearance=np.sqrt(hist/hist.sum()).tolist(),box=[x,y,w,h],score=score,source='yolo_unvalidated'))
+        return out

@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {run}=require('../engine/vision/neural-physical-mht');
+const {cameras,project}=require('../engine/vision/observability');
+const t=0,cs=cameras.filter(c=>c.side===1);
+const mk=(c,p,id)=>({camera:c.id,side:c.side,origin:c.o,direction:project(c,p).vec,angularSigma:.0001,observationId:id+'/'+c.id,readyAt:t,provenance:'input_ray',sourceHypothesisId:id});
+const p=[5,14,1.3];
+const a=cs.map(c=>mk(c,p,'a')),b=cs.map(c=>mk(c,p,'b'));
+const q=run([{t,candidates:[...a,...b]}],{asOf:0});
+assert.equal(q.diagnostics.stereoPairs,2,'only within-candidate stereo');
+const r=run([{t,candidates:[a[0],b[1]]}],{asOf:0});assert.equal(r.diagnostics.stereoPairs,0,'mixed rays forbidden');
+console.log('Source alternative MHT tests passed');

@@ -1,0 +1,154 @@
+{
+  "counts": {
+    "frames": 219402,
+    "added": 45
+  },
+  "windows": [
+    {
+      "id": 10,
+      "start": 156.4,
+      "end": 158.0,
+      "models": {
+        "selected": {
+          "tracklets": [
+            12,
+            19
+          ],
+          "hypotheses": 0,
+          "selectedPairs": 0,
+          "candidateFrames": 0,
+          "ambiguous": 0
+        },
+        "raw_bank": {
+          "tracklets": [
+            241,
+            71
+          ],
+          "hypotheses": 27,
+          "selectedPairs": 15,
+          "candidateFrames": 38,
+          "ambiguous": 2
+        }
+      },
+      "marks": {
+        "panasonic": {
+          "selected": {
+            "correct": 0,
+            "wrong": 3,
+            "missing": 4,
+            "outside": 0
+          },
+          "rawBank": {
+            "correct": 7,
+            "wrong": 0,
+            "missing": 0,
+            "outside": 0
+          },
+          "allRaw": {
+            "correct": 7,
+            "wrong": 0,
+            "missing": 0,
+            "outside": 0
+          }
+        },
+        "gopro": {
+          "selected": {
+            "correct": 5,
+            "wrong": 1,
+            "missing": 5,
+            "outside": 0
+          },
+          "rawBank": {
+            "correct": 11,
+            "wrong": 0,
+            "missing": 0,
+            "outside": 0
+          },
+          "allRaw": {
+            "correct": 11,
+            "wrong": 0,
+            "missing": 0,
+            "outside": 0
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "start": 355.8,
+      "end": 357.5,
+      "models": {
+        "selected": {
+          "tracklets": [
+            19,
+            0
+          ],
+          "hypotheses": 0,
+          "selectedPairs": 0,
+          "candidateFrames": 0,
+          "ambiguous": 0
+        },
+        "raw_bank": {
+          "tracklets": [
+            258,
+            48
+          ],
+          "hypotheses": 16,
+          "selectedPairs": 30,
+          "candidateFrames": 34,
+          "ambiguous": 0
+        }
+      },
+      "marks": {
+        "panasonic": {
+          "selected": {
+            "correct": 20,
+            "wrong": 0,
+            "missing": 2,
+            "outside": 0
+          },
+          "rawBank": {
+            "correct": 21,
+            "wrong": 1,
+            "missing": 0,
+            "outside": 0
+          },
+          "allRaw": {
+            "correct": 21,
+            "wrong": 1,
+            "missing": 0,
+            "outside": 0
+          }
+        },
+        "gopro": {
+          "selected": {
+            "correct": 0,
+            "wrong": 1,
+            "missing": 21,
+            "outside": 0
+          },
+          "rawBank": {
+            "correct": 22,
+            "wrong": 0,
+            "missing": 0,
+            "outside": 0
+          },
+          "allRaw": {
+            "correct": 22,
+            "wrong": 0,
+            "missing": 0,
+            "outside": 0
+          }
+        }
+      }
+    }
+  ],
+  "confirmed": false,
+  "scoreEligible": false,
+  "limitations": [
+    "Two historical development windows.",
+    "Raw bank reuses archived scores; no new model training.",
+    "Window-end readyAt is offline latency, not real-time guarantee.",
+    "No known winner used in reconstruction."
+  ]
+}

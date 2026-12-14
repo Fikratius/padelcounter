@@ -1,0 +1,19 @@
+{
+  "anchorTrackIds": [
+    459015,
+    578530
+  ],
+  "anchorPairs": 12,
+  "counts": {
+    "frames": 21,
+    "missingAnchorTrackB": 1,
+    "missingAnchorTrackA": 4,
+    "pairedPixels": 16,
+    "geometryRejected": 16
+  },
+  "rawPairAudit": [],
+  "start": 677.3,
+  "end": 677.7,
+  "confirmed": false,
+  "scoreEligible": false
+}

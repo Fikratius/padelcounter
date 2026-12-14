@@ -18,7 +18,7 @@ module.exports=(function sequenceModule(){
   if(!['net_ball','cross_net'].includes(kind)&&s!==Math.sign(y-10))return null;
   return {kind,t,readyAt,xyz:xyz.slice(),side:s,source,strength:levels[source],confirmed:false,scoreEligible:false};
  }
- function collect({rows=[],trajectory=[],contacts=[],fixedLag=null,retrospective=null,racketContext=[]}={}){
+ function collect({rows=[],trajectory=[],contacts=[],fixedLag=null,retrospective=null,racketContext=[],racketSigmaMultiplier=0,racketDiagnostics=null}={}){
   const out=[],points=[];
   const push=(r,s)=>{const e=event(r,s);if(e)out.push(e);};
   for(const f of rows){
@@ -28,7 +28,7 @@ module.exports=(function sequenceModule(){
    const q=triangulate(raw);if(!q||!side(raw[0].side)||Math.sign(q.position[0])!==raw[0].side)continue;
    points.push({t:f.t,readyAt:Math.max(f.t,f.readyAt??f.t,...raw.map(r=>r.readyAt??f.t)),xyz:[q.position[1]+5,q.position[0]+10,q.position[2]],sigma:q.sigma});
   }
-  for(const p of contactCandidates(points))push(p,'track_contact');
+  for(const p of contactCandidates(points,{racketSigmaMultiplier,racketDiagnostics}))push(p,'track_contact');
   for(let i=1;i<points.length;i++){
    const a=points[i-1],b=points[i],dt=b.t-a.t,sa=Math.sign(a.xyz[1]-10),sb=Math.sign(b.xyz[1]-10);
    if(dt<=0||dt>.12||!side(sa)||!side(sb)||sa===sb||Math.abs(a.xyz[1]-10)<=2*a.sigma||Math.abs(b.xyz[1]-10)<=2*b.sigma||dist(a.xyz,b.xyz)>45*dt)continue;

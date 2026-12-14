@@ -1,0 +1,204 @@
+{
+  "mac-joint-track-refusion": {
+    "byPoint": {
+      "12": {
+        "panasonic": {
+          "correct": 12,
+          "wrong": 0,
+          "missing": 16
+        },
+        "gopro": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 13
+        }
+      },
+      "10": {
+        "panasonic": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 11
+        }
+      },
+      "17": {
+        "panasonic": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 12
+        }
+      },
+      "20": {
+        "panasonic": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 22
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 22
+        }
+      },
+      "22": {
+        "panasonic": {
+          "correct": 3,
+          "wrong": 0,
+          "missing": 6
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 6
+        }
+      },
+      "36": {
+        "panasonic": {
+          "correct": 9,
+          "wrong": 0,
+          "missing": 2
+        },
+        "gopro": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 4
+        }
+      },
+      "52": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 8,
+          "wrong": 0,
+          "missing": 6
+        }
+      }
+    },
+    "totals": {
+      "panasonic": {
+        "correct": 34,
+        "wrong": 0,
+        "missing": 65
+      },
+      "gopro": {
+        "correct": 28,
+        "wrong": 0,
+        "missing": 74
+      }
+    },
+    "thresholdPx": 15
+  },
+  "mac-terminal-candidate-10-20": {
+    "byPoint": {
+      "12": {
+        "panasonic": {
+          "correct": 12,
+          "wrong": 0,
+          "missing": 16
+        },
+        "gopro": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 13
+        }
+      },
+      "10": {
+        "panasonic": {
+          "correct": 0,
+          "wrong": 1,
+          "missing": 6
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 3,
+          "missing": 8
+        }
+      },
+      "17": {
+        "panasonic": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 7
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 12
+        }
+      },
+      "20": {
+        "panasonic": {
+          "correct": 0,
+          "wrong": 1,
+          "missing": 21
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 5,
+          "missing": 17
+        }
+      },
+      "22": {
+        "panasonic": {
+          "correct": 3,
+          "wrong": 0,
+          "missing": 6
+        },
+        "gopro": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 6
+        }
+      },
+      "36": {
+        "panasonic": {
+          "correct": 9,
+          "wrong": 0,
+          "missing": 2
+        },
+        "gopro": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 4
+        }
+      },
+      "52": {
+        "panasonic": {
+          "correct": 10,
+          "wrong": 0,
+          "missing": 5
+        },
+        "gopro": {
+          "correct": 8,
+          "wrong": 0,
+          "missing": 6
+        }
+      }
+    },
+    "totals": {
+      "panasonic": {
+        "correct": 34,
+        "wrong": 2,
+        "missing": 63
+      },
+      "gopro": {
+        "correct": 28,
+        "wrong": 8,
+        "missing": 66
+      }
+    },
+    "thresholdPx": 15
+  }
+}
