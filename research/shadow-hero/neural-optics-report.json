@@ -1,0 +1,131 @@
+{
+  "schema": "shadow-neural-optics/0.1",
+  "source": "held-out real mocap with synthetic SWOOSH projections",
+  "rows": [
+    {
+      "clip": "144/144_15",
+      "distanceM": 3,
+      "windows": 1100,
+      "coverage": 1,
+      "accepted": 1100,
+      "failures": {},
+      "planeRoot": 0.1483320705665779,
+      "neuralRoot": 0.11865900023408431,
+      "planeAbs": 0.20994166986758647,
+      "neuralAbs": 0.19492356927645865,
+      "planeElbow": 18.42024169896483,
+      "neuralElbow": 12.101889524023218
+    },
+    {
+      "clip": "144/144_15",
+      "distanceM": 5,
+      "windows": 1100,
+      "coverage": 1,
+      "accepted": 1100,
+      "failures": {},
+      "planeRoot": 0.15357173812920227,
+      "neuralRoot": 0.12417478737748867,
+      "planeAbs": 0.44844681653868274,
+      "neuralAbs": 0.44262959023718695,
+      "planeElbow": 18.91391326562074,
+      "neuralElbow": 12.747492940545865
+    },
+    {
+      "clip": "144/144_15",
+      "distanceM": 7,
+      "windows": 1100,
+      "coverage": 0.99,
+      "accepted": 1089,
+      "failures": {
+        "root-stereo": 11
+      },
+      "planeRoot": 0.16092054220299348,
+      "neuralRoot": 0.1328284950615861,
+      "planeAbs": 0.8481486140015391,
+      "neuralAbs": 0.8497397462907259,
+      "planeElbow": 19.42698281931008,
+      "neuralElbow": 13.702166270902678
+    },
+    {
+      "clip": "144/144_15",
+      "distanceM": 9,
+      "windows": 1100,
+      "coverage": 0.7072727272727273,
+      "accepted": 778,
+      "failures": {
+        "root-stereo": 322
+      },
+      "planeRoot": 0.1645605267685463,
+      "neuralRoot": 0.13579646862850334,
+      "planeAbs": 1.2463351830667986,
+      "neuralAbs": 1.245683076100934,
+      "planeElbow": 20.171663438889766,
+      "neuralElbow": 15.16064925738107
+    },
+    {
+      "clip": "143/143_40",
+      "distanceM": 3,
+      "windows": 320,
+      "coverage": 1,
+      "accepted": 320,
+      "failures": {},
+      "planeRoot": 0.10893942580424164,
+      "neuralRoot": 0.09342339035931434,
+      "planeAbs": 0.1903792471179006,
+      "neuralAbs": 0.18479561695190244,
+      "planeElbow": 15.777923603180131,
+      "neuralElbow": 7.771336444192563
+    },
+    {
+      "clip": "143/143_40",
+      "distanceM": 5,
+      "windows": 320,
+      "coverage": 1,
+      "accepted": 320,
+      "failures": {},
+      "planeRoot": 0.11552085319543302,
+      "neuralRoot": 0.1009008938216607,
+      "planeAbs": 0.4561397501403631,
+      "neuralAbs": 0.4578157400912109,
+      "planeElbow": 15.757857417479268,
+      "neuralElbow": 8.213047175059687
+    },
+    {
+      "clip": "143/143_40",
+      "distanceM": 7,
+      "windows": 320,
+      "coverage": 0.99375,
+      "accepted": 318,
+      "failures": {
+        "root-stereo": 2
+      },
+      "planeRoot": 0.12437620104207456,
+      "neuralRoot": 0.11138921145025464,
+      "planeAbs": 0.8890154237191378,
+      "neuralAbs": 0.8934384453295198,
+      "planeElbow": 16.123587488441494,
+      "neuralElbow": 8.838066039572826
+    },
+    {
+      "clip": "143/143_40",
+      "distanceM": 9,
+      "windows": 320,
+      "coverage": 0.69375,
+      "accepted": 222,
+      "failures": {
+        "root-stereo": 98
+      },
+      "planeRoot": 0.12846147751285222,
+      "neuralRoot": 0.11139562677313848,
+      "planeAbs": 1.2471099183921337,
+      "neuralAbs": 1.2510757761856828,
+      "planeElbow": 15.216945404832426,
+      "neuralElbow": 9.869290072656746
+    }
+  ],
+  "limitations": [
+    "Root translation fixed at each distance and yaw; recorded local motion only. All subjects scaled to declared 0.8m average thigh+shin length in virtual scene, not measured physical dimensions.",
+    "1px independent noise, zero simulated dropout or occlusion, no RGB inference. Requires stereo pelvis in all three frames and one complete camera view; abstains otherwise.",
+    "Single-view learned depths on rays; no joint-angle optimization, calibrated uncertainty or coaching. Comparison on identical accepted windows."
+  ]
+}
