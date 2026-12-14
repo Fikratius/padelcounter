@@ -138,6 +138,23 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   states=[{id:++id,x:xyz.concat(velocity),P,stereoT:t,measurementT:t,logWeight:0,mode:'glass',event:null,status:'glass_model_seed',temporalAnchor:true}];seed=null;
   return {...output(t,states,[]),observed:false,stereoObserved:false,rayObserved:false,modelAssisted:true,confirmed:false,identityCertified:false};
  }
- return {step,seedGlassModel};
+ // Read-only physical forecasts for image search. Propagate each branch's
+ // full covariance; never update the clock, weights or observation history.
+ function forecastWindow(t0,t1){
+  if(!Number.isFinite(t0)||!Number.isFinite(t1)||!(last<t0&&t0<t1&&t1-last<=.15+1e-8))return [];
+  const out=[];
+  for(const s of states){
+   if(last-s.measurementT>.08||last-s.stereoT>maxStereoAge||s.logWeight<Math.log(.08))continue;
+   for(const a of branches(s,t0-last,t0,accelNoise,null))for(const b of branches(a,t1-t0,t1,accelNoise,null)){
+    // The pixel detector fits one linear image segment, not a kink inside
+    // the window. Keep pre-window bounce alternatives separate instead.
+    if((b.event?.t??-Infinity)>t0+1e-8&&(b.event?.t??Infinity)<=t1+1e-8)continue;
+    if(!inCourt(a.x)||!inCourt(b.x)||norm(a.x.slice(3))>45||norm(b.x.slice(3))>45)continue;
+    out.push({start:a.x.slice(0,3),end:b.x.slice(0,3),startCov:a.P.slice(0,3).map(r=>r.slice(0,3)),endCov:b.P.slice(0,3).map(r=>r.slice(0,3)),mode:b.mode,weight:Math.exp(b.logWeight),confirmed:false});
+   }
+  }
+  return out.sort((a,b)=>b.weight-a.weight).slice(0,8);
+ }
+ return {step,seedGlassModel,forecastWindow};
 }
 module.exports={createIMMFlightTracker,modes,branches};
