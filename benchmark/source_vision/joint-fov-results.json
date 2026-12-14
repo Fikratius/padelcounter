@@ -1,0 +1,771 @@
+{
+  "profile": {
+    "id": "swoosh-original-b0224-12cm",
+    "camera": "Arducam B0224 / OV9281",
+    "count": 4,
+    "perHalf": 2,
+    "width": 1280,
+    "height": 800,
+    "hfov": 110,
+    "vfov": 90,
+    "baselineMeters": 0.12,
+    "mountHeightMeters": 0.76,
+    "yawDegrees": 25,
+    "mount": "mesh",
+    "nominalSensorFps": 120,
+    "simulationFps": [
+      60,
+      120
+    ],
+    "archiveSourceFps": 50,
+    "source": "docs/ARCHITECTURE.md; src/blocks/08-runtime.js makeSwoosh11(.12); real14/layout.js makeSwoosh14(.12,25)",
+    "notes": "Original PadelVic 2+2 benchmark geometry, not standalone makeCameras UI default (22 cm). Sensor throughput and physical recording not verified."
+  },
+  "summary": {
+    "floor": {
+      "cases": 6,
+      "removedInitialRays": 0,
+      "one": 0,
+      "both": 138,
+      "neither": 0,
+      "baseCorrect": 62,
+      "jointCorrect": 62,
+      "base3D": 94,
+      "joint3D": 94,
+      "paired": 5
+    },
+    "glass": {
+      "cases": 6,
+      "removedInitialRays": 63,
+      "one": 138,
+      "both": 0,
+      "neither": 0,
+      "baseCorrect": 24,
+      "jointCorrect": 24,
+      "base3D": 0,
+      "joint3D": 0,
+      "paired": 0
+    },
+    "flight": {
+      "cases": 6,
+      "removedInitialRays": 0,
+      "one": 0,
+      "both": 138,
+      "neither": 0,
+      "baseCorrect": 228,
+      "jointCorrect": 228,
+      "base3D": 138,
+      "joint3D": 138,
+      "paired": 18
+    }
+  },
+  "rows": [
+    {
+      "kind": "floor",
+      "fps": 60,
+      "seed": 71,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 14,
+      "one": 0,
+      "both": 16,
+      "neither": 0,
+      "base": {
+        "correct": 10,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 12,
+          "correct": 12,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 10,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 12,
+          "correct": 12,
+          "wrong": 0
+        }
+      },
+      "paired": 1
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "seed": 931,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 14,
+      "one": 0,
+      "both": 16,
+      "neither": 0,
+      "base": {
+        "correct": 0,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 0,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        }
+      },
+      "paired": 0
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "seed": 2026,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 14,
+      "one": 0,
+      "both": 16,
+      "neither": 0,
+      "base": {
+        "correct": 10,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 12,
+          "correct": 12,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 10,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 12,
+          "correct": 12,
+          "wrong": 0
+        }
+      },
+      "paired": 1
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "seed": 71,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 28,
+      "one": 0,
+      "both": 30,
+      "neither": 0,
+      "base": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
+      "paired": 1
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "seed": 931,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 28,
+      "one": 0,
+      "both": 30,
+      "neither": 0,
+      "base": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
+      "paired": 1
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "seed": 2026,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 28,
+      "one": 0,
+      "both": 30,
+      "neither": 0,
+      "base": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
+      "paired": 1
+    },
+    {
+      "kind": "glass",
+      "fps": 60,
+      "seed": 71,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 7,
+      "one": 16,
+      "both": 0,
+      "neither": 0,
+      "base": {
+        "correct": 3,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 3,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "paired": 0
+    },
+    {
+      "kind": "glass",
+      "fps": 60,
+      "seed": 931,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 7,
+      "one": 16,
+      "both": 0,
+      "neither": 0,
+      "base": {
+        "correct": 3,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 3,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "paired": 0
+    },
+    {
+      "kind": "glass",
+      "fps": 60,
+      "seed": 2026,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 7,
+      "one": 16,
+      "both": 0,
+      "neither": 0,
+      "base": {
+        "correct": 0,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 0,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "paired": 0
+    },
+    {
+      "kind": "glass",
+      "fps": 120,
+      "seed": 71,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 14,
+      "one": 30,
+      "both": 0,
+      "neither": 0,
+      "base": {
+        "correct": 6,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 6,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "paired": 0
+    },
+    {
+      "kind": "glass",
+      "fps": 120,
+      "seed": 931,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 14,
+      "one": 30,
+      "both": 0,
+      "neither": 0,
+      "base": {
+        "correct": 6,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 6,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "paired": 0
+    },
+    {
+      "kind": "glass",
+      "fps": 120,
+      "seed": 2026,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 14,
+      "one": 30,
+      "both": 0,
+      "neither": 0,
+      "base": {
+        "correct": 6,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 6,
+        "wrong": 0,
+        "before": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "after": {
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "paired": 0
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "seed": 71,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 14,
+      "one": 0,
+      "both": 16,
+      "neither": 0,
+      "base": {
+        "correct": 21,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 16,
+          "correct": 16,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 21,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 16,
+          "correct": 16,
+          "wrong": 0
+        }
+      },
+      "paired": 2
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "seed": 931,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 14,
+      "one": 0,
+      "both": 16,
+      "neither": 0,
+      "base": {
+        "correct": 23,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 16,
+          "correct": 16,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 23,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 16,
+          "correct": 16,
+          "wrong": 0
+        }
+      },
+      "paired": 2
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "seed": 2026,
+      "initialRaysBefore": 14,
+      "initialRaysAfter": 14,
+      "one": 0,
+      "both": 16,
+      "neither": 0,
+      "base": {
+        "correct": 22,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 16,
+          "correct": 16,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 22,
+        "wrong": 0,
+        "before": {
+          "available": 7,
+          "correct": 7,
+          "wrong": 0
+        },
+        "after": {
+          "available": 16,
+          "correct": 16,
+          "wrong": 0
+        }
+      },
+      "paired": 2
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "seed": 71,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 28,
+      "one": 0,
+      "both": 30,
+      "neither": 0,
+      "base": {
+        "correct": 55,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 55,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "paired": 4
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "seed": 931,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 28,
+      "one": 0,
+      "both": 30,
+      "neither": 0,
+      "base": {
+        "correct": 53,
+        "wrong": 1,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 53,
+        "wrong": 1,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "paired": 4
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "seed": 2026,
+      "initialRaysBefore": 28,
+      "initialRaysAfter": 28,
+      "one": 0,
+      "both": 30,
+      "neither": 0,
+      "base": {
+        "correct": 54,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "joint": {
+        "correct": 54,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "paired": 4
+    }
+  ],
+  "limitations": [
+    "Original synthetic impact generator allowed primary rays outside image bounds; this audit filters those rays before both paired runs.",
+    "Coverage is projection-only, not a physical visibility or detector guarantee.",
+    "No camera geometry or scoring changes."
+  ]
+}
