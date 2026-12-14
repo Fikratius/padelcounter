@@ -1,0 +1,136 @@
+name: SWOOSH complete Panasonic shard replay
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/panasonic-shards.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'imageio-ffmpeg==0.6.0'
+      - run: python benchmark/source_vision/test_panasonic_shards.py
+  shards:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {start: 0, end: 55000}
+          - {start: 55000, end: 110000}
+          - {start: 110000, end: 165000}
+          - {start: 165000, end: 219402}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'imageio-ffmpeg==0.6.0'
+      - name: Acquire original and decode assigned range
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          set -euo pipefail
+          VIDEO="$RUNNER_TEMP/panasonic.mp4"
+          trap 'rm -f "$VIDEO"' EXIT
+          curl -fLsS --retry 2 --connect-timeout 20 --max-time 1200 --max-filesize 6500000000 'https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55' -o "$VIDEO"
+          test "$(stat -c '%s' "$VIDEO")" = 5604044286
+          args=()
+          if [ "$START" = 0 ]; then args+=(--audio); fi
+          python benchmark/source_vision/panasonic_shards.py extract "$VIDEO" dist/shard "$START" "$END" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panasonic-shard-${{ matrix.start }}
+          path: dist/shard/
+          retention-days: 7
+  merge:
+    needs: shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: panasonic-shard-*
+          path: dist/shards
+      - run: python benchmark/source_vision/panasonic_shards.py merge dist/shards dist/panasonic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-camera-panasonic
+          path: dist/panasonic/
+          retention-days: 7
+  stereo:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6'
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-panasonic
+          path: dist/camera/panasonic
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-gopro
+          run-id: 49179602405
+          github-token: ${{ github.token }}
+          path: dist/camera/gopro
+      - run: python benchmark/source_vision/full_stereo.py dist/camera/panasonic dist/camera/gopro dist/full-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-source-candidates
+          path: dist/full-source/
+          retention-days: 7
+  replay:
+    needs: stereo
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-panasonic
+          path: dist/camera/panasonic
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-source-candidates
+          path: dist/full-source
+      - run: node benchmark/source_vision/full_replay.js dist/full-source dist/camera/panasonic dist/full-replay
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-match-source-and-virtual
+          path: |
+            dist/full-source/source-manifest.json
+            dist/full-replay/
+          retention-days: 7
+      - run: node benchmark/source_vision/latest_full_journal.js dist/full-source dist/full-replay dist/latest-full/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latest-full-journal
+          path: dist/latest-full/
+          retention-days: 7
