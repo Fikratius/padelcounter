@@ -6,6 +6,7 @@ const {predict,tangentUpdate,uncertainty,ray,valid,inCourt,uniqueStereo}=require
 const {fitRecentTemporal}=require('./temporal-ray');
 const {splitDepth,mixtureSummary}=require('./depth-mixture');
 const {assess,missingPenalty,diverseOrder}=require('./observability');
+const {surfaceKinds}=require('./court-surface');
 const norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const R=.0325,G=9.81;
 const modes=['flight','floor','glass','net','racket'];
@@ -16,39 +17,45 @@ function roots(p,v,a,b,dt,tol){
  const d=v*v-2*a*c;if(d<0)return [];
  return [(-v-Math.sqrt(d))/a,(-v+Math.sqrt(d))/a].filter(t=>t>=-tol&&t<=dt+tol);
 }
-function collision(s,dt,axis,bound,kind,coeff,noise,t){
+function collision(s,dt,axis,bound,kind,coeff,noise,t,topology=false){
  const a=axis===2?-G:0,velocity=s.x[axis+3];
  const tau=roots(s.x[axis],velocity,a,bound,dt,.012).sort((a,b)=>Math.abs(a-dt/2)-Math.abs(b-dt/2))[0];
  if(tau===undefined)return null;
  const h=Math.max(0,Math.min(dt,tau)),at=predict(s,h,noise);
  if(kind==='floor'&&at.x[5]>=-.5)return null;
- if(kind==='glass'&&((bound<1&&at.x[axis+3]>=-1)||(bound>9&&at.x[axis+3]<=1)))return null;
- if(kind==='glass'&&(at.x[2]<R||at.x[2]>3||at.x[0]<-.05||at.x[0]>10.05||at.x[1]<-.05||at.x[1]>20.05))return null;
+ if((kind==='glass'||kind==='fence')&&((bound<1&&at.x[axis+3]>=-1)||(bound>9&&at.x[axis+3]<=1)))return null;
+ if(!topology&&kind==='glass'&&(at.x[2]<R||at.x[2]>3||at.x[0]<-.05||at.x[0]>10.05||at.x[1]<-.05||at.x[1]>20.05))return null;
  // Side walls are glass only in the end zones of the nominal court;
  // the precise enclosure must eventually come from court calibration.
- if(kind==='glass'&&axis===0&&at.x[1]>4&&at.x[1]<16)return null;
+ if(!topology&&kind==='glass'&&axis===0&&at.x[1]>4&&at.x[1]<16)return null;
+ if(topology&&(kind==='glass'||kind==='fence')&&!surfaceKinds(axis,at.x.slice(0,3)).includes(kind))return null;
  if(kind==='net'&&(at.x[2]<R||at.x[2]>.88+R||at.x[0]<0||at.x[0]>10||Math.abs(at.x[4])<1))return null;
  at.x[axis]=bound;
  const scale=[1,1,1,1,1,1];scale[axis+3]=-coeff;
  at.x[axis+3]*=-coeff;
+ // Mesh has variable restitution and tangential deflection. Broad
+ // heuristic priors, not measured material parameters.
+ if(kind==='fence'){for(let j=0;j<3;j++)if(j!==axis){at.x[j+3]*=.72;scale[j+3]=.72;}}
  if(kind==='net'){at.x[3]*=.65;at.x[5]*=.7;scale[3]=.65;scale[5]=.7;}
  at.P=at.P.map((row,i)=>row.map((v,j)=>v*scale[i]*scale[j]));
  // Uncertain impact time, restitution, and surface; do not zero depth variance.
- for(let i=0;i<6;i++)at.P[i][i]+=i<3?.0025:(kind==='net'?4:1.5);
+ for(let i=0;i<6;i++)at.P[i][i]+=i<3?.0025:(kind==='fence'?9:kind==='net'?4:1.5);
  return {...predict(at,dt-h,noise),mode:kind,eventSupport:0,event:{kind,surfaceId:surfaceId(kind,axis,bound),t:t-dt+h,xyz:at.x.slice(0,3),confirmed:false},logWeight:s.logWeight-2.2};
 }
-function branches(s,dt,t,noise,racketContext,{rapidSurfaceTransitions=false}={}){
+function branches(s,dt,t,noise,racketContext,{rapidSurfaceTransitions=false,courtTopology=false}={}){
  const p={...predict(s,dt,noise),mode:s.mode,logWeight:s.logWeight-.015};
  const out=[p];
  const refractory=!!(s.event&&t-s.event.t<.09);
  if(refractory&&!rapidSurfaceTransitions)return out;
- for(const [axis,bound,kind,coeffs] of [[2,R,'floor',[.55,.7,.82]],[0,R,'glass',[.55,.75]],[0,10-R,'glass',[.55,.75]],[1,R,'glass',[.55,.75]],[1,20-R,'glass',[.55,.75]],[1,10,'net',[.1,.35,.55]]]){
+ const surfaces=[[2,R,'floor',[.55,.7,.82]],[0,R,'glass',[.55,.75]],[0,10-R,'glass',[.55,.75]],[1,R,'glass',[.55,.75]],[1,20-R,'glass',[.55,.75]],[1,10,'net',[.1,.35,.55]]];
+ if(courtTopology)for(const [axis,bound] of [[0,R],[0,10-R],[1,R],[1,20-R]])surfaces.push([axis,bound,'fence',[.2,.45,.7]]);
+ for(const [axis,bound,kind,coeffs] of surfaces){
   // Preserve a distinct surface event within the old refractory interval.
   // Same surface (or unknown provenance) still obeys the suppression gate.
   // No claim of simultaneous impact: a separate corner model is required.
   if(refractory&&(!s.event.surfaceId||s.event.surfaceId===surfaceId(kind,axis,bound)))continue;
   for(const c of coeffs){
-   const q=collision(s,dt,axis,bound,kind,c,noise,t);
+   const q=collision(s,dt,axis,bound,kind,c,noise,t,courtTopology);
    if(q&&(!s.event||q.event.t>s.event.t+.003))out.push(q);
   }
  }
