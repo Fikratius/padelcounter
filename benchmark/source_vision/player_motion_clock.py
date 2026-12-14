@@ -7,6 +7,7 @@ from scipy.signal import correlate
 from scipy.ndimage import gaussian_filter1d
 from stereo import ROOT,load
 from source_clock_track_first import fit_clock
+from subframe_peak import refine_peak
 
 def extract(video,cam,out):
     cv.setNumThreads(1)
@@ -58,7 +59,10 @@ def anchor(a,b):
     if len(curves)<3:return dict(t=mid,accepted=False)
     score=np.mean(curves,axis=0);k=int(np.argmax(score));mask=np.abs(np.arange(len(score))-k)>10
     margin=float(score[k]-np.max(score[mask]));support=sum(abs(int(np.argmax(q))-k)<=3 and q[k]>=.35 for q in curves)
-    return dict(t=mid,offset=(k-lag)*.02,correlation=float(score[k]),margin=margin,quadrantAgreement=int(support),accepted=bool(score[k]>=.45 and margin>=.035 and support>=3 and 0<k<len(score)-1))
+    accepted=bool(score[k]>=.45 and margin>=.035 and support>=3 and 0<k<len(score)-1)
+    correction=refine_peak(score,k) if accepted else None
+    offset=(k-lag)*.02
+    return dict(t=mid,offset=offset,correlation=float(score[k]),margin=margin,quadrantAgreement=int(support),accepted=accepted,subframeOffset=offset+correction if correction is not None else None,subframeCorrection=correction)
 
 def audit(a,b,out):
     A=load(a)['windows'];B=load(b)['windows']
@@ -66,7 +70,11 @@ def audit(a,b,out):
     rows=[anchor(x,y) for x,y in zip(A,B)];clock=fit_clock(rows,tol=.03)
     accepted=[q for q in rows if q.get('accepted')]
     clock['accepted']=bool(clock.get('accepted') and len(accepted)>=8 and accepted[0]['t']<600 and accepted[-1]['t']>3800)
-    report=dict(anchors=rows,model=clock,clockCertified=False,limitations=['Motion energy on nominal torso-height plane, not identified player trajectories.','20ms grid, +/-12s, sampled windows and holdout.','Advisory only, no automatic clock override.'])
+    refined=[dict(q,offset=q.get('subframeOffset'),accepted=q.get('accepted',False) and q.get('subframeOffset') is not None) for q in rows]
+    subframe=fit_clock(refined,tol=.03)
+    kept=[q for q in refined if q['accepted']]
+    subframe['accepted']=bool(subframe.get('accepted') and len(kept)>=8 and kept[0]['t']<600 and kept[-1]['t']>3800)
+    report=dict(anchors=rows,model=clock,subframeDiagnosticModel=subframe,clockCertified=False,limitations=['Motion energy on nominal torso-height plane, not identified player trajectories.','20ms grid, +/-12s, sampled windows and holdout.','Advisory only, no automatic clock override.'])
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,indent=2));print('PLAYER_CLOCK_AUDIT '+json.dumps(report),flush=True)
 if __name__=='__main__':
     if sys.argv[1]=='extract':extract(Path(sys.argv[2]),sys.argv[3],Path(sys.argv[4]))
