@@ -79,7 +79,7 @@ function fitMonoGlass(pre,post,{minGap=.008,maxGap=.24,step=.005,maxSigma=.30,an
  const interiorCompetes=!!interior&&interior.cost<=a.cost+12;
  return {status:'conditional_glass',kind:'glass',surface:a.wall.id,camera:c.camera,t:a.t,xyz:a.position,sigma:a.sigma,preVelocity:a.velocity[0],postVelocity:a.velocity[1],velocitySigma:a.velocitySigma,timeInterval,cost:a.cost,interiorAlternative:interior,interiorCompetes,freeAlternative:free,rayCount:samples.length,anchorRayCount:anchors.length,depthCondition:anchors.length?'earlier_stereo_rays_and_assumed_glass_plane':'assumed_glass_plane',depthIdentified:false,observed:false,confirmed:false,identityCertified:false,scoreEligible:false,immSeedEligible:false};
 }
-function scanMonoGlass(frames,{minGap=.025,maxGap=.24,arcSpan=.18,...opts}={}){
+function scanMonoGlass(frames,{minGap=.025,maxGap=.24,arcSpan=.18,useEarlierStereo=true,...opts}={}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t))||!(arcSpan>=.06&&arcSpan<=.25))throw Error('invalid mono timeline');
  const fs=frames.filter(f=>f.rayEvidence?.length),events=[],status={};
  // Scan gaps and (optionally) continuously visible impacts. Do not mix
@@ -89,9 +89,16 @@ function scanMonoGlass(frames,{minGap=.025,maxGap=.24,arcSpan=.18,...opts}={}){
   if(fs[k-1].rayEvidence.length!==1||fs[k].rayEvidence.length!==1||fs[k-1].rayEvidence[0].camera!==fs[k].rayEvidence[0].camera)continue;
   let left=k-1,right=k;while(left>0&&lo-fs[left-1].t<=arcSpan+1e-8&&fs[left-1].rayEvidence.length===1&&fs[left-1].rayEvidence[0].camera===fs[k].rayEvidence[0].camera)left--;
   while(right+1<fs.length&&fs[right+1].t-hi<=arcSpan+1e-8&&fs[right+1].rayEvidence.length===1&&fs[right+1].rayEvidence[0].camera===fs[k].rayEvidence[0].camera)right++;
-  const pre=fs.slice(left,k),post=fs.slice(k,right+1),q=fitMonoGlass(pre,post,{minGap,maxGap,...opts});
+  const pre=fs.slice(left,k),post=fs.slice(k,right+1),anchorFrames=[];
+  if(useEarlierStereo)for(let j=left-1;j>=0&&pre[0].t-fs[j].t<=.10+1e-8&&anchorFrames.length<20;j--){
+   const f=fs[j],next=anchorFrames[0]??pre[0],rs=f.rayEvidence;
+   if(next.t-f.t>.05+1e-8||rs.length!==2||!rs.some(r=>r.camera===pre[0].rayEvidence[0].camera)||rs.some(r=>r.provenance==='temporal_pixel_supported'||r.predicted||r.provenance==='prediction'))break;
+   anchorFrames.unshift(f);
+  }
+  const anchors=anchorFrames.length>=2?anchorFrames:[];
+  const q=fitMonoGlass(pre,post,{...opts,minGap,maxGap,anchorFrames:anchors});
   status[q.status]=(status[q.status]??0)+1;
-  if(q.status==='conditional_glass')events.push({...q,readyAt:Math.max(...[...pre,...post].map(f=>Math.max(f.t,f.readyAt??f.t)))});
+  if(q.status==='conditional_glass')events.push({...q,readyAt:Math.max(...[...anchors,...pre,...post].map(f=>Math.max(f.t,f.readyAt??f.t)))});
  }
  return {events,status,confirmed:false,scoreEligible:false};
 }
