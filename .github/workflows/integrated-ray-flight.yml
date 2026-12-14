@@ -1,0 +1,39 @@
+name: SWOOSH mono ray flight continuity
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/integrated-ray-flight.yml','engine/vision/ray-flight.js','benchmark/source_vision/ray_flight_ab.js','benchmark/source_vision/test_ray_flight.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ray:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node benchmark/source_vision/test_ray_flight.js
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-neural-fallback
+          run-id: 49189310084
+          github-token: ${{ github.token }}
+          path: dist/short
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-neural-continuity
+          run-id: 49188896399
+          github-token: ${{ github.token }}
+          path: dist/long
+      - run: node benchmark/source_vision/ray_flight_ab.js dist/short/selective.json dist/short/ray-flight.json
+      - run: node benchmark/source_vision/ray_flight_ab.js dist/long/reserve-stereo.json dist/long/ray-flight.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mono-ray-flight-audit
+          path: dist/*/ray-flight.json
+          retention-days: 7

@@ -135,5 +135,5 @@ function main(inp,out){
  for(const r of synthetic){const k=[r.config,r.fps,r.amp,r.mask].join('|'),q=groups[k]??={matched:0,expected:0,falseEvents:0,stereo:0,frames:0};q.expected+=+(r.kind!=='flythrough');q.matched+=+r.matched;q.falseEvents+=r.falseEvents;q.stereo+=r.stereo;q.frames+=r.frames;}
  console.log('VIRTUAL_FOUR '+JSON.stringify({groups,source:source.map(r=>({...r,rawContacts:r.rawContacts.length,modes:Object.fromEntries(Object.entries(r.modes).map(([k,v])=>[k,{...v,contacts:v.contacts.length,arcContacts:v.arcContacts.length}]))}))}));
 }
-module.exports={arcs,flight,synthetic,replay,runSynthetic};
+module.exports={arcs,flight,synthetic,replay,runSynthetic,packets,sourceRows,configs};
 if(require.main===module)main(...process.argv.slice(2));
