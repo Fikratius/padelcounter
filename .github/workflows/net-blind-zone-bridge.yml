@@ -12,6 +12,8 @@ on:
       - 'tests/match-history.test.js'
       - 'engine/integration/persistent-game-state.js'
       - 'tests/persistent-game-state.test.js'
+      - 'engine/integration/joint-ball-game.js'
+      - 'tests/joint-ball-game.test.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,6 +33,7 @@ jobs:
           node tests/match-history.test.js
           node tests/match-intelligence.test.js
           node tests/persistent-game-state.test.js
+          node tests/joint-ball-game.test.js
       - run: |
           set -euo pipefail
           ARCHIVE=benchmark/source_vision/results/padelvic-49226794704/replay
