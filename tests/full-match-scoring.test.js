@@ -29,3 +29,25 @@ assert.equal(r.autonomousScoreCertified,false);
 const broken=events.filter(e=>e.id!==events.find(e=>e.kind==='serve_facts').id);
 assert.equal(replayMatchTimeline(broken,cfg).score,null);
 console.log('Synthetic full match: 48 points, 12 games, 2 sets, side changes; missing serve evidence blocks score');
+
+// Live scoreboard contract using the same synthetic verified evidence,
+// delivered in availability order. No reference data in camera inference.
+const {createLiveRuntime}=require('../engine/integration/live-runtime');
+const live=createLiveRuntime({matchConfig:cfg});
+let lastId=1,updates=0;
+for(const e of events){
+ live.push({t:e.t,readyAt:e.readyAt,candidates:[]});
+ const d=live.submitVerified(e);
+ if(d.pointId>lastId){
+  updates++;
+  const expected=r.points[updates-1].scoreAfter;
+  assert.equal(d.pointId,expected.pointId);
+  assert.deepEqual(d.games,expected.games);
+  assert.deepEqual(d.sets,expected.sets);
+  lastId=d.pointId;
+ }
+}
+assert.equal(updates,48);
+assert.equal(live.display().status,'finished');
+assert.deepEqual(live.report().officialScore,r.score);
+console.log('Live verified-input display: 48 updates, 12 games, 2 sets, no duplicate awards');

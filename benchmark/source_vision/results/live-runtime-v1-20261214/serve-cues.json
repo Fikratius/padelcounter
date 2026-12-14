@@ -1,0 +1,124 @@
+{
+  "frames": 219402,
+  "counts": {
+    "departures": 269,
+    "missingContext": 265,
+    "incomingAlternative": 0,
+    "candidates": 4
+  },
+  "events": [
+    {
+      "t": 61.7,
+      "xyz": [
+        4.382207358211964,
+        2.476713218528542,
+        0.4379376512245823
+      ],
+      "side": -1,
+      "velocity": [
+        -1.0492548668143105,
+        4.084407190636207,
+        1.9152328821849445
+      ],
+      "fitResidual": 0.08666918916879235,
+      "readyAt": 62.09,
+      "serverXY": [
+        4.132101114169591,
+        2.3523430209208076
+      ],
+      "playerTracklet": 23,
+      "kind": "serve_departure_candidate",
+      "confirmed": false,
+      "identityCertified": false,
+      "scoreEligible": false,
+      "legal": null,
+      "attempt": null
+    },
+    {
+      "t": 66.86,
+      "xyz": [
+        4.661716901108209,
+        2.5330712653419067,
+        0.752033409288001
+      ],
+      "side": -1,
+      "velocity": [
+        0.555567143822287,
+        4.436955633980869,
+        -1.1141447699476321
+      ],
+      "fitResidual": 0.037623999876104555,
+      "readyAt": 67.25,
+      "serverXY": [
+        4.062893411191413,
+        2.075821903625968
+      ],
+      "playerTracklet": 23,
+      "kind": "serve_departure_candidate",
+      "confirmed": false,
+      "identityCertified": false,
+      "scoreEligible": false,
+      "legal": null,
+      "attempt": null
+    },
+    {
+      "t": 100.62,
+      "xyz": [
+        4.350892843917976,
+        2.815176061999807,
+        1.3363204890277576
+      ],
+      "side": -1,
+      "velocity": [
+        -0.5533560679057742,
+        4.316365748166448,
+        0.17542658015846876
+      ],
+      "fitResidual": 0.05560337508176812,
+      "readyAt": 101.00999999999999,
+      "serverXY": [
+        4.207003471179805,
+        2.295178700983156
+      ],
+      "playerTracklet": 86,
+      "kind": "serve_departure_candidate",
+      "confirmed": false,
+      "identityCertified": false,
+      "scoreEligible": false,
+      "legal": null,
+      "attempt": null
+    },
+    {
+      "t": 177.6,
+      "xyz": [
+        3.5905494069994854,
+        17.17118229261435,
+        0.7784232963013877
+      ],
+      "side": 1,
+      "velocity": [
+        0.5791879785746518,
+        -9.357298897887366,
+        2.4161510415205636
+      ],
+      "fitResidual": 0.04659407870075814,
+      "readyAt": 177.98999999999998,
+      "serverXY": [
+        4.021635315908318,
+        17.913226336141918
+      ],
+      "playerTracklet": 150,
+      "kind": "serve_departure_candidate",
+      "confirmed": false,
+      "identityCertified": false,
+      "scoreEligible": false,
+      "legal": null,
+      "attempt": null
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Assumed source/player delivery and virtual bearings, not hardware.",
+    "Departure cue not legal service, identity or score."
+  ]
+}

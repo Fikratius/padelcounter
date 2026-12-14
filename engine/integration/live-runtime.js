@@ -1,0 +1,125 @@
+'use strict';
+// V1 streaming integration. All graph outputs are advisory. A separate
+// verified-event producer is required; this module never manufactures proof.
+const {performance}=require('node:perf_hooks');
+const {createContinuousMHT}=require('../vision/neural-physical-mht');
+const {camerasForMount,profile}=require('../vision/observability');
+const {collect,reconstruct}=require('../vision/event-history');
+const {optimize}=require('../vision/rally-global');
+const {createRallySegmentation}=require('./rally-segmentation');
+const {createEventTimeline,replayMatchTimeline}=require('./match-intelligence');
+const {verifyServiceFacts}=require('./contact-verification');
+const {verifyTerminal}=require('./terminal-verification');
+const {createLiveServeCues}=require('./live-serve-cues');
+const copy=x=>JSON.parse(JSON.stringify(x));
+function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},mhtOptions={}}={}){
+ if(![-1,1].includes(mountSide)||!(lag>=.2&&lag<=.5)||!(graphPeriod>=.1&&graphPeriod<=1)||!(windowSeconds>=lag&&windowSeconds<=2)||!Number.isInteger(graphPaths)||graphPaths<1||graphPaths>4)throw Error('invalid live limits');
+ const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
+ const tracker=createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
+ const segmentation=createRallySegmentation(),verified=createEventTimeline(),serveCues=createLiveServeCues();
+ let last=-Infinity,watermark=-Infinity,lastGraph=-Infinity,ring=[],graph=null,staleReason=null,official=null,graphLog=[],segmentsSeen=0;
+ const metrics={frames:0,lateRays:0,receivedRays:0,selected:0,monoSelected:0,graphUpdates:0,graphAccepted:0,graphAmbiguous:0,graphNoSupport:0,revisionCount:0,graphCorrections:0,peakRing:0,peakPathEntries:0,overflows:0};
+ const timing={frames:[],graph:[]},hist=new Map();
+ function solveWindow(result,t,asOf){
+  lastGraph=t;metrics.graphUpdates++;
+  const then=performance.now(),byTime=new Map(ring.map(f=>[f.t,f]));
+  const alternatives=[],seen=new Set(),distinct=new Set((result.paths??[]).map(p=>p.path.map(q=>q.ids.join(',')).join('/')));
+  for(const p of result.paths??[]){
+   const key=p.path.map(q=>q.ids.join(',')).join('/');
+   if(seen.has(key))continue;seen.add(key);
+   const rows=p.path.flatMap(q=>{
+    const f=byTime.get(q.t);if(!f||!q.ids.length)return [];
+    const rays=f.candidates.filter(r=>q.ids.includes(r.observationId));
+    if(rays.length!==q.ids.length||new Set(rays.map(r=>r.camera)).size!==rays.length)return [];
+    return [{t:f.t,readyAt:f.readyAt,rayEvidence:rays}];
+   });
+   if(rows.length<6)continue;
+   const playerContext=[...new Map(ring.flatMap(f=>f.players?.players?.map(p=>({t:f.players.t,readyAt:f.players.readyAt,xyz:[...p.xy,0],side:p.side,playerId:p.id??p.trackletId,observed:true,sigma:.2,sideCoverageComplete:false}))??[]).map(q=>[q.t+'/'+q.playerId+'/'+q.xyz.join(','),q])).values()];
+   const racketContext=ring.flatMap(f=>f.rackets??[]);
+   const candidates=collect({rows,racketContext});
+   const history=reconstruct(candidates,{asOf,offline:true,beam:8,maxGroups:30});
+   const fit=optimize({history,rows,cameras,calibration:profile,playerContext,racketContext},{asOf,mountSide,mountGap,mountDepth,maxDuration:2,maxKnots:6,maxSamples:400,maxHistories:8});
+   alternatives.push({trackId:p.trackId,rank:p.rank,status:fit.status,fit});
+   if(alternatives.length>=graphPaths)break;
+  }
+  const accepted=alternatives.filter(q=>['conditional_fit','ambiguous'].includes(q.status));
+  // Do not compare absolute costs across different observation associations.
+  // Distinct accepted association paths remain separate hypotheses.
+  const budgetLimited=distinct.size>seen.size;
+  const status=!accepted.length?'insufficient_or_rejected':budgetLimited||accepted.length>1||accepted.some(q=>q.status==='ambiguous')?'ambiguous':'conditional_fit';
+  if(accepted.length)metrics.graphAccepted++;else metrics.graphNoSupport++;
+  if(status==='ambiguous')metrics.graphAmbiguous++;
+  let revisions=0;
+  if(accepted.length===1&&status==='conditional_fit'){
+   const h=accepted[0].fit.hypotheses[0];
+   for(const p of h.trajectory){
+    if(t-p.t>lag+1e-8||p.t>t||asOf-p.t>lag+1e-8)continue;
+    const k=p.t.toFixed(8),old=hist.get(k);
+    if(old&&Math.hypot(...old.xyz.map((x,j)=>x-p.xyz[j]))>.02)revisions++;
+    hist.set(k,{...p,readyAt:asOf,observed:false,confirmed:false,scoreEligible:false});
+   }
+  }
+  for(const [k,p] of hist)if(t-p.t>lag)hist.delete(k);
+  metrics.graphCorrections+=revisions;
+  timing.graph.push(performance.now()-then);
+  graph={t,readyAt:asOf,status,budgetLimited,paths:alternatives.length,accepted:accepted.length,revisions,alternatives:alternatives.map(q=>({trackId:q.trackId,status:q.status,samples:q.fit.samples??0,plausibleOutcomes:q.fit.plausibleOutcomes??[],events:q.fit.hypotheses?.[0]?.events??[]})),scoreEligible:false};
+  graphLog.push(graph);
+ }
+ function push(f){
+  const begin=performance.now();
+  if(!Number.isFinite(f.t)||f.t<=last||!Number.isFinite(f.readyAt)||f.readyAt<f.t||f.readyAt<watermark||!Array.isArray(f.candidates))throw Error('invalid live frame clock');
+  // Caller advances a monotonic availability watermark. Never process
+  // a late historical observation at its original acquisition time.
+  last=f.t;watermark=f.readyAt;metrics.frames++;
+  metrics.receivedRays+=f.candidates.length;
+  const candidates=f.candidates.filter(r=>Number.isFinite(r.readyAt)&&r.readyAt>=f.t&&r.readyAt<=watermark&&r.readyAt-f.t<=lag+1e-8&&watermark-f.t<=lag+1e-8);
+  metrics.lateRays+=f.candidates.length-candidates.length;
+  const players=f.players&&Number.isFinite(f.players.readyAt)&&f.players.readyAt<=watermark&&f.players.t<=f.t?f.players:null;
+  const rackets=(f.rackets??[]).filter(r=>r.observed===true&&r.readyAt<=watermark&&r.readyAt>=r.t&&r.t<=f.t);
+  const frame={t:f.t,readyAt:watermark,candidates,players,rackets};
+  ring.push(frame);while(ring.length&&ring[0].t<f.t-windowSeconds-1e-8)ring.shift();
+  const r=tracker.push([frame]),q=r.rows[0];
+  metrics.selected+=+!!q.selected;metrics.monoSelected+=+(q.selected?.observationIds.length===1);metrics.revisionCount+=r.revisions.filter(x=>x.readyAt-x.t<=lag+1e-8).length;
+  metrics.overflows+=r.diagnostics.overflows;metrics.peakRing=Math.max(metrics.peakRing,ring.length);metrics.peakPathEntries=Math.max(metrics.peakPathEntries,r.retainedPathEntries);
+  segmentation.push({t:f.t,readyAt:watermark,selected:q.selected,players});
+  const serveCue=serveCues.push(frame);
+  if(f.t-lastGraph>=graphPeriod-1e-8)solveWindow(r,f.t,watermark);
+  timing.frames.push(performance.now()-begin);
+  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,scoreEligible:false};
+ }
+ // Explicit verified-input boundary, separate from the vision path.
+ // Only evidence available by the live watermark can enter the journal.
+ function submitVerified(e){
+  if(staleReason)throw Error('score frozen: coverage requires review');
+  if(e?.confirmed!==true||e.source!=='independent_verified_sensor'||!Array.isArray(e.proof)||!e.proof.length||e.proof.some(p=>typeof p!=='string'||!p)||!Number.isFinite(e.readyAt)||e.readyAt>watermark)throw Error('unavailable or unverified referee input');
+  verified.append(e);official=replayMatchTimeline(verified.snapshot().events,matchConfig);
+  return display();
+ }
+ function submitServiceFacts(input){
+  const q=verifyServiceFacts(input);
+  if(q.event&&q.event.readyAt<=watermark)submitVerified(q.event);
+  else if(q.event)return {status:'review',reason:'unavailable_service_evidence'};
+  return q;
+ }
+ function submitRallyClosure(input){
+  const q=verifyTerminal({...input,asOf:watermark});
+  if(q.event)submitVerified(q.event);
+  return q;
+ }
+ function connectionLost(){staleReason='connection_lost';return display();}
+ function connectionRestored(){if(staleReason==='connection_lost')staleReason='coverage_requires_review';return display();}
+ function display(){
+  const s=official?.lastKnownState??null,reason=official?.reason;
+  const blocked=!!staleReason||!!reason&&!['missing_verified_match_end','unresolved_rally'].includes(reason);
+  const status=staleReason??(!s?'await_verified_start':blocked?'review':official.complete?'finished':s.phase);
+  const p=s?.points;
+  const format=(i)=>s.tiebreak?String(p[i]):p[0]>=3&&p[1]>=3?(p[i]>p[1-i]?'AD':'40'):String([0,15,30,40][Math.min(3,p[i])]);
+  return {status,stale:blocked,points:s?[format(0),format(1)]:null,games:s?.games??null,sets:s?.sets??null,server:s?.server??null,attempt:s?.attempt??null,pointId:s?.pointId??null,lastDecision:official?.points.at(-1)??null,autonomousScoreCertified:false};
+ }
+ function report(){
+  const seg=segmentation.report(),stats=a=>{const x=a.slice().sort((a,b)=>a-b);return {count:x.length,p50:x[Math.floor(.5*(x.length-1))]??null,p95:x[Math.floor(.95*(x.length-1))]??null,p99:x[Math.floor(.99*(x.length-1))]??null,max:x.at(-1)??null,total:x.reduce((s,v)=>s+v,0)};};
+  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
+ }
+ return {push,submitVerified,submitServiceFacts,submitRallyClosure,display,connectionLost,connectionRestored,report};
+}
+module.exports={createLiveRuntime};

@@ -1,0 +1,38 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {createLiveRuntime}=require('../engine/integration/live-runtime');
+const {camerasForMount}=require('../engine/vision/observability');
+const cfg={players:[{id:'A',team:0},{id:'B',team:1},{id:'C',team:0},{id:'D',team:1}],nearTeam:0,teamIds:['A-team','B-team'],rosterVerified:true,startVerified:true,setsToWin:2};
+const r=createLiveRuntime({matchConfig:cfg,graphPeriod:.1});
+const cs=camerasForMount(1).filter(c=>c.side===1);
+let n=0;
+for(let i=0;i<60;i++){
+ const t=i*.02,p=[4.5+.2*t,13+2*t,1.3+2*t-4.905*t*t];
+ const candidates=cs.map(c=>({camera:c.id,side:c.side,origin:c.o,direction:[p[1]-10-c.o[0],p[0]-5-c.o[1],p[2]-c.o[2]],angularSigma:.0005,observationId:'s'+i+'/'+c.id,provenance:'input_ray',readyAt:t+.02}));
+ if(i===20)candidates[0].readyAt=t+.8;
+ r.push({t,readyAt:t+.05,candidates});n+=candidates.length;
+ if(i<59)assert.equal(r.display().points,null);
+}
+let rep=r.report();
+assert.equal(rep.metrics.receivedRays,n);assert.equal(rep.metrics.lateRays,1);
+assert(rep.metrics.graphAccepted>0,JSON.stringify(rep.metrics));
+assert(rep.metrics.peakRing<=51);
+assert.equal(rep.verifiedPoints,0);
+const e=(id,kind,t,extra={})=>({id,kind,t,readyAt:t+.02,confirmed:true,source:'independent_verified_sensor',proof:['synthetic-control:'+id],...extra});
+const ballId='b',facts={receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
+assert.throws(()=>r.submitVerified(e('late','serve',10,{playerId:'A',court:'right',ballId})));
+r.submitVerified(e('s','serve',.1,{playerId:'A',court:'right',ballId}));
+r.submitVerified(e('l','serve_facts',.2,{ballId,coverageComplete:true,facts}));
+r.submitVerified(e('b','contact',.3,{ballId,contactKind:'ground',side:1}));
+const end=e('e','rally_end',.4,{ballId,coverageComplete:true});
+assert.deepEqual(r.submitVerified(end).points,['15','0']);
+assert.deepEqual(r.submitVerified(end).points,['15','0']);
+assert.equal(r.report().verifiedPoints,1);
+assert.equal(r.connectionLost().stale,true);
+assert.deepEqual(r.connectionRestored().points,['15','0']);
+assert.equal(r.display().status,'coverage_requires_review');
+assert.throws(()=>r.submitVerified(end));
+assert.equal(r.submitServiceFacts({}).status,'review');
+assert.equal(r.submitRallyClosure({}).status,'review');
+assert.throws(()=>r.submitVerified({...end,id:'fake',confirmed:false}));
+console.log('Live runtime: bounded graph, late input rejection, synthetic point, duplicate protection and stale display passed');

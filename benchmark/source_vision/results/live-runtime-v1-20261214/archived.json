@@ -1,0 +1,116 @@
+{
+  "mode": "archived",
+  "source": 39532,
+  "rayFrames": 31574,
+  "deadlineExcluded": 31574,
+  "elapsedSeconds": 1.710766677,
+  "metrics": {
+    "frames": 219402,
+    "lateRays": 45850,
+    "receivedRays": 45850,
+    "selected": 0,
+    "monoSelected": 0,
+    "graphUpdates": 8777,
+    "graphAccepted": 0,
+    "graphAmbiguous": 0,
+    "graphNoSupport": 8777,
+    "revisionCount": 0,
+    "graphCorrections": 0,
+    "peakRing": 51,
+    "peakPathEntries": 0,
+    "overflows": 0
+  },
+  "timingMs": {
+    "push": {
+      "count": 219402,
+      "p50": 0.003367000000025655,
+      "p95": 0.00790099999994709,
+      "p99": 0.02082600000005641,
+      "max": 1.4524830000000293,
+      "total": 917.8243309999608
+    },
+    "graph": {
+      "count": 8777,
+      "p50": 0.0043140000000221335,
+      "p95": 0.005653999999935877,
+      "p99": 0.024559999999951287,
+      "max": 0.14707399999997506,
+      "total": 42.44280800000496
+    }
+  },
+  "segmentation": {
+    "frames": 219402,
+    "phase": "pause_candidate",
+    "events": [
+      {
+        "id": "seg:0",
+        "kind": "pause_candidate",
+        "t": 22.42,
+        "readyAt": 22.92,
+        "quietSince": 21.6,
+        "playerEvidence": [
+          "players:21.8",
+          "players:22",
+          "players:22.2",
+          "players:22.4"
+        ],
+        "lastBallTime": null,
+        "alternatives": [
+          "between_points",
+          "between_attempts",
+          "unobserved_live_rally"
+        ],
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "rally_segmentation_advisory"
+      }
+    ],
+    "attempts": [],
+    "intervals": [
+      {
+        "phase": "unknown",
+        "start": 0,
+        "end": 22.42
+      },
+      {
+        "phase": "pause_candidate",
+        "start": 22.42,
+        "end": 4388.02
+      }
+    ],
+    "counts": {
+      "pause_candidate": 1
+    },
+    "officialScore": null,
+    "scoreEligible": false,
+    "limitations": [
+      "Position-only player proposals cannot establish player identities or legal service.",
+      "Pause and rally boundaries are candidates, never certified points.",
+      "No future reference winners are used."
+    ]
+  },
+  "display": {
+    "status": "await_verified_start",
+    "stale": false,
+    "points": null,
+    "games": null,
+    "sets": null,
+    "server": null,
+    "attempt": null,
+    "pointId": null,
+    "lastDecision": null,
+    "autonomousScoreCertified": false
+  },
+  "verifiedPoints": 0,
+  "officialScore": null,
+  "scoreEligible": false,
+  "limitations": [
+    "Virtual rays from reconstructed source positions, no physical camera pixels.",
+    "Optimistic lane assumes 100ms nominal delivery, but retains stored late pair availability; not measured latency.",
+    "Player positions from existing offline detector; 100ms assumed availability; no identity labels supplied.",
+    "Archived lane uses old nominal .25s + sourceDelay delivery.",
+    "No automatic verified event producer. CPU timings exclude image inference, network and actual display."
+  ],
+  "variant": "initial_500ms",
+  "serveCuePassSeparate": true
+}

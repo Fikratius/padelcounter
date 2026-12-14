@@ -1,5 +1,6 @@
 'use strict';
 const tracker=require('./vision/tracker');
+const {createLiveRuntime}=require('./integration/live-runtime');
 const {createRayFlightTracker}=require('./vision/ray-flight');
 const {createIMMFlightTracker}=require('./vision/imm-flight');
 const {fitGlassRays,scanGlassRays}=require('./vision/glass-ray-fit');
@@ -64,4 +65,4 @@ function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples
 function unifiedStateAt(result,t){
  return {mht:result.mht.filter(p=>p.readyAt<=t).at(-1)??null,contacts:result.contacts.filter(p=>p.readyAt<=t),count:result.mht.filter(p=>p.readyAt<=t).length};
 }
-module.exports={runMultimodal,fitGlassRays,scanGlassRays,createIMMFlightTracker,createRayFlightTracker,...tracker,...match,...optical,runSwoosh,unifiedStateAt,packetCandidates,judgeRally,judgeService,detectServeAttempts,clearanceEnvelope,recoverSourceCandidates,contactCandidates,createMHT:mht.createMHT};
+module.exports={createLiveRuntime,runMultimodal,fitGlassRays,scanGlassRays,createIMMFlightTracker,createRayFlightTracker,...tracker,...match,...optical,runSwoosh,unifiedStateAt,packetCandidates,judgeRally,judgeService,detectServeAttempts,clearanceEnvelope,recoverSourceCandidates,contactCandidates,createMHT:mht.createMHT};
