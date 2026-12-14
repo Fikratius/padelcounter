@@ -1,0 +1,1683 @@
+{
+  "baseline": 3,
+  "neuralContinuity": {
+    "run": 49188896206,
+    "summary": {
+      "panasonic": [
+        {
+          "id": 12,
+          "frames": 103,
+          "observed": 74,
+          "predicted": 26,
+          "maxPredictionSeconds": 0.12000000000000455,
+          "ambiguous": 0,
+          "hypothesisIds": 3
+        },
+        {
+          "id": 2,
+          "frames": 73,
+          "observed": 50,
+          "predicted": 14,
+          "maxPredictionSeconds": 0.11999999999999744,
+          "ambiguous": 0,
+          "hypothesisIds": 2
+        }
+      ],
+      "gopro": [
+        {
+          "id": 12,
+          "frames": 125,
+          "observed": 68,
+          "predicted": 27,
+          "maxPredictionSeconds": 0.11678333333333057,
+          "ambiguous": 0,
+          "hypothesisIds": 3
+        },
+        {
+          "id": 2,
+          "frames": 88,
+          "observed": 14,
+          "predicted": 7,
+          "maxPredictionSeconds": 0.11678333333333057,
+          "ambiguous": 0,
+          "hypothesisIds": 1
+        }
+      ]
+    },
+    "monoAudit": {
+      "marks": 51,
+      "correct": 40,
+      "wrong": 0,
+      "missing": 11
+    },
+    "stereo": {
+      "reserve": {
+        "strict": {
+          "marks": 51,
+          "monoOracle": 35,
+          "stereoOracle": 13,
+          "correct": 13,
+          "wrong": 0,
+          "missing": 38,
+          "published": 26,
+          "tracks": 3
+        },
+        "moderate": {
+          "marks": 51,
+          "monoOracle": 35,
+          "stereoOracle": 22,
+          "correct": 18,
+          "wrong": 0,
+          "missing": 33,
+          "published": 33,
+          "tracks": 2
+        }
+      },
+      "selected": {
+        "strict": {
+          "marks": 51,
+          "monoOracle": 36,
+          "stereoOracle": 13,
+          "correct": 13,
+          "wrong": 0,
+          "missing": 38,
+          "published": 26,
+          "tracks": 2
+        },
+        "moderate": {
+          "marks": 51,
+          "monoOracle": 36,
+          "stereoOracle": 22,
+          "correct": 22,
+          "wrong": 0,
+          "missing": 29,
+          "published": 43,
+          "tracks": 4
+        }
+      }
+    },
+    "fullMatchPass": false,
+    "limitations": [
+      "Causal fixed-lag mono hypothesis tracking; stereo association offline.",
+      "Predictions during gaps never enter stereo or contacts.",
+      "No verified physical identity or score."
+    ]
+  },
+  "artificialOcclusion": {
+    "run": 49189094861,
+    "total": {
+      "maskedMarks": 35,
+      "forecast": 21,
+      "forecastAt5": 15,
+      "forecastAt15": 20,
+      "observedInMask": 0,
+      "unmaskedMarks": 169,
+      "unmaskedCorrect": 134,
+      "unmaskedWrong": 0,
+      "unmaskedMissing": 35,
+      "maskRuns": 54,
+      "comparableRuns": 29,
+      "sameHypothesis": 21
+    },
+    "rows": [
+      {
+        "camera": "panasonic",
+        "id": 12,
+        "phase": 0.18,
+        "maskedMarks": 7,
+        "forecast": 5,
+        "forecastAt5": 2,
+        "forecastAt15": 4,
+        "observedInMask": 0,
+        "unmaskedMarks": 21,
+        "unmaskedCorrect": 19,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 2,
+        "maskRuns": 4,
+        "comparableRuns": 3,
+        "sameHypothesis": 3
+      },
+      {
+        "camera": "panasonic",
+        "id": 12,
+        "phase": 0.28,
+        "maskedMarks": 5,
+        "forecast": 5,
+        "forecastAt5": 4,
+        "forecastAt15": 5,
+        "observedInMask": 0,
+        "unmaskedMarks": 23,
+        "unmaskedCorrect": 21,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 2,
+        "maskRuns": 4,
+        "comparableRuns": 4,
+        "sameHypothesis": 3
+      },
+      {
+        "camera": "panasonic",
+        "id": 12,
+        "phase": 0.38,
+        "maskedMarks": 3,
+        "forecast": 3,
+        "forecastAt5": 3,
+        "forecastAt15": 3,
+        "observedInMask": 0,
+        "unmaskedMarks": 25,
+        "unmaskedCorrect": 18,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 7,
+        "maskRuns": 4,
+        "comparableRuns": 2,
+        "sameHypothesis": 2
+      },
+      {
+        "camera": "panasonic",
+        "id": 12,
+        "phase": 0.48,
+        "maskedMarks": 3,
+        "forecast": 3,
+        "forecastAt5": 2,
+        "forecastAt15": 3,
+        "observedInMask": 0,
+        "unmaskedMarks": 25,
+        "unmaskedCorrect": 23,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 2,
+        "maskRuns": 4,
+        "comparableRuns": 3,
+        "sameHypothesis": 3
+      },
+      {
+        "camera": "panasonic",
+        "id": 2,
+        "phase": 0.18,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 3,
+        "comparableRuns": 2,
+        "sameHypothesis": 1
+      },
+      {
+        "camera": "panasonic",
+        "id": 2,
+        "phase": 0.28,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 3,
+        "comparableRuns": 2,
+        "sameHypothesis": 1
+      },
+      {
+        "camera": "panasonic",
+        "id": 2,
+        "phase": 0.38,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 3,
+        "comparableRuns": 2,
+        "sameHypothesis": 1
+      },
+      {
+        "camera": "panasonic",
+        "id": 2,
+        "phase": 0.48,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 2,
+        "comparableRuns": 2,
+        "sameHypothesis": 1
+      },
+      {
+        "camera": "gopro",
+        "id": 12,
+        "phase": 0.18,
+        "maskedMarks": 7,
+        "forecast": 2,
+        "forecastAt5": 2,
+        "forecastAt15": 2,
+        "observedInMask": 0,
+        "unmaskedMarks": 16,
+        "unmaskedCorrect": 12,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 4,
+        "maskRuns": 4,
+        "comparableRuns": 1,
+        "sameHypothesis": 1
+      },
+      {
+        "camera": "gopro",
+        "id": 12,
+        "phase": 0.28,
+        "maskedMarks": 3,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 20,
+        "unmaskedCorrect": 13,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 7,
+        "maskRuns": 4,
+        "comparableRuns": 2,
+        "sameHypothesis": 2
+      },
+      {
+        "camera": "gopro",
+        "id": 12,
+        "phase": 0.38,
+        "maskedMarks": 3,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 20,
+        "unmaskedCorrect": 10,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 10,
+        "maskRuns": 4,
+        "comparableRuns": 1,
+        "sameHypothesis": 0
+      },
+      {
+        "camera": "gopro",
+        "id": 12,
+        "phase": 0.48,
+        "maskedMarks": 4,
+        "forecast": 3,
+        "forecastAt5": 2,
+        "forecastAt15": 3,
+        "observedInMask": 0,
+        "unmaskedMarks": 19,
+        "unmaskedCorrect": 18,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 1,
+        "maskRuns": 4,
+        "comparableRuns": 2,
+        "sameHypothesis": 2
+      },
+      {
+        "camera": "gopro",
+        "id": 2,
+        "phase": 0.18,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 3,
+        "comparableRuns": 0,
+        "sameHypothesis": 0
+      },
+      {
+        "camera": "gopro",
+        "id": 2,
+        "phase": 0.28,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 3,
+        "comparableRuns": 2,
+        "sameHypothesis": 1
+      },
+      {
+        "camera": "gopro",
+        "id": 2,
+        "phase": 0.38,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 3,
+        "comparableRuns": 1,
+        "sameHypothesis": 0
+      },
+      {
+        "camera": "gopro",
+        "id": 2,
+        "phase": 0.48,
+        "maskedMarks": 0,
+        "forecast": 0,
+        "forecastAt5": 0,
+        "forecastAt15": 0,
+        "observedInMask": 0,
+        "unmaskedMarks": 0,
+        "unmaskedCorrect": 0,
+        "unmaskedWrong": 0,
+        "unmaskedMissing": 0,
+        "maskRuns": 2,
+        "comparableRuns": 0,
+        "sameHypothesis": 0
+      }
+    ],
+    "limitations": [
+      "Same marked frames repeated across artificial mask phases; counts are not independent samples.",
+      "Forecast accuracy measured separately, never counts as observed contact.",
+      "Same hypothesis ID is not proof of actual physical identity.",
+      "No true player occlusion ground truth or full score."
+    ]
+  },
+  "virtualFour": {
+    "run": 49188797862,
+    "scenarios": 324,
+    "aggregate": {
+      "matched": 25,
+      "expected": 243,
+      "falseEvents": 0
+    },
+    "groups": {
+      "0.12/1280/110/25/1280/110/25|60|0|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 56,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 56,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|1.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 43,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 42,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 42,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|120|0|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 112,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 111,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 111,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 109,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 108,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 108,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|1.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 81,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 80,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 80,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|240|0|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 223,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 219,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 219,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|0.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 218,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 214,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 214,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|1.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 161,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 158,
+        "frames": 484
+      },
+      "0.12/1280/110/25/1280/110/25|240|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 158,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|60|0|none": {
+        "matched": 1,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 81,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|0.5|none": {
+        "matched": 1,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 81,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|1.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 72,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 70,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|60|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 70,
+        "frames": 124
+      },
+      "0.3/2560/110/0/2560/110/0|120|0|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 160,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|0.5|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 160,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|1.5|none": {
+        "matched": 1,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 142,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 136,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|120|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 136,
+        "frames": 244
+      },
+      "0.3/2560/110/0/2560/110/0|240|0|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 317,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|0.5|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 317,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|1.5|none": {
+        "matched": 1,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 284,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 272,
+        "frames": 484
+      },
+      "0.3/2560/110/0/2560/110/0|240|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 272,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|60|0|none": {
+        "matched": 1,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 81,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|0.5|none": {
+        "matched": 1,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 81,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|1.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 79,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|60|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 74,
+        "frames": 124
+      },
+      "0.3/3840/130/0/3840/130/0|120|0|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 160,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|0.5|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 160,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 147,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|1.5|none": {
+        "matched": 1,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 158,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 146,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|120|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 146,
+        "frames": 244
+      },
+      "0.3/3840/130/0/3840/130/0|240|0|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 317,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|0.5|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 317,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 289,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|1.5|none": {
+        "matched": 2,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 313,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 288,
+        "frames": 484
+      },
+      "0.3/3840/130/0/3840/130/0|240|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 288,
+        "frames": 484
+      }
+    },
+    "source": [
+      {
+        "clip": 12,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "historical_players",
+        "frames": 57,
+        "sourceAvailable": 33,
+        "sourceWithPeople": 24,
+        "any": 14,
+        "stereo": 0,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "ideal_no_players",
+        "frames": 57,
+        "sourceAvailable": 33,
+        "sourceWithPeople": 33,
+        "any": 18,
+        "stereo": 0,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "historical_players",
+        "frames": 57,
+        "sourceAvailable": 33,
+        "sourceWithPeople": 24,
+        "any": 9,
+        "stereo": 9,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "ideal_no_players",
+        "frames": 57,
+        "sourceAvailable": 33,
+        "sourceWithPeople": 33,
+        "any": 9,
+        "stereo": 9,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "historical_players",
+        "frames": 57,
+        "sourceAvailable": 33,
+        "sourceWithPeople": 24,
+        "any": 9,
+        "stereo": 9,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "ideal_no_players",
+        "frames": 57,
+        "sourceAvailable": 33,
+        "sourceWithPeople": 33,
+        "any": 9,
+        "stereo": 9,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "historical_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 20,
+        "any": 11,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 3,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 3
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "ideal_no_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 26,
+        "any": 11,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 3,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 3
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "historical_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 20,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "ideal_no_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 26,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "historical_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 20,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "ideal_no_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 26,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      }
+    ]
+  },
+  "selectiveFallback": {
+    "run": 49189310084,
+    "total": {
+      "strict": {
+        "marks": 51,
+        "correct": 13,
+        "wrong": 0,
+        "missing": 38
+      },
+      "moderate": {
+        "marks": 51,
+        "correct": 22,
+        "wrong": 0,
+        "missing": 29
+      }
+    },
+    "rows": [
+      {
+        "id": 12,
+        "variant": "strict",
+        "mode": "selected",
+        "tracks": 2,
+        "published": 26,
+        "contacts": 0,
+        "confirmedContacts": 0,
+        "marks": 51,
+        "correct": 13,
+        "wrong": 0,
+        "missing": 38
+      },
+      {
+        "id": 12,
+        "variant": "moderate",
+        "mode": "selected",
+        "tracks": 4,
+        "published": 43,
+        "contacts": 0,
+        "confirmedContacts": 0,
+        "marks": 51,
+        "correct": 22,
+        "wrong": 0,
+        "missing": 29
+      },
+      {
+        "id": 2,
+        "variant": "strict",
+        "mode": "reserve",
+        "tracks": 2,
+        "published": 26,
+        "contacts": 0,
+        "confirmedContacts": 0
+      },
+      {
+        "id": 2,
+        "variant": "moderate",
+        "mode": "reserve",
+        "tracks": 2,
+        "published": 26,
+        "contacts": 0,
+        "confirmedContacts": 0
+      }
+    ],
+    "limitations": [
+      "Offline whole-window fallback, not causal production switching.",
+      "No mixed tracks, no certified ball identity or contacts.",
+      "Fallback rule chosen after reviewing these development controls; requires independent test."
+    ],
+    "virtual": [
+      {
+        "clip": 12,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "historical_players",
+        "frames": 58,
+        "sourceAvailable": 43,
+        "sourceWithPeople": 33,
+        "any": 18,
+        "stereo": 0,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "ideal_no_players",
+        "frames": 58,
+        "sourceAvailable": 43,
+        "sourceWithPeople": 43,
+        "any": 23,
+        "stereo": 0,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "historical_players",
+        "frames": 58,
+        "sourceAvailable": 43,
+        "sourceWithPeople": 33,
+        "any": 13,
+        "stereo": 9,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "ideal_no_players",
+        "frames": 58,
+        "sourceAvailable": 43,
+        "sourceWithPeople": 43,
+        "any": 13,
+        "stereo": 9,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "historical_players",
+        "frames": 58,
+        "sourceAvailable": 43,
+        "sourceWithPeople": 33,
+        "any": 13,
+        "stereo": 13,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "ideal_no_players",
+        "frames": 58,
+        "sourceAvailable": 43,
+        "sourceWithPeople": 43,
+        "any": 13,
+        "stereo": 13,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "historical_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 20,
+        "any": 11,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 3,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 3
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "ideal_no_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 26,
+        "any": 11,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 3,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 3
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "historical_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 20,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/2560/110/0/2560/110/0",
+        "mode": "ideal_no_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 26,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "historical_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 20,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.3/3840/130/0/3840/130/0",
+        "mode": "ideal_no_players",
+        "frames": 30,
+        "sourceAvailable": 26,
+        "sourceWithPeople": 26,
+        "any": 10,
+        "stereo": 7,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          }
+        }
+      }
+    ]
+  },
+  "longOriginal": {
+    "run": 49188896399,
+    "intervalsSeconds": [
+      [
+        33,
+        41
+      ],
+      [
+        192,
+        200
+      ],
+      [
+        1800,
+        1805
+      ]
+    ],
+    "plannedFrames": {
+      "panasonic": 1050,
+      "gopro": 1259
+    },
+    "statusAtWrite": "running"
+  },
+  "fullMatchRun": 49179602405,
+  "fullMatchPass": false,
+  "confirmedRealContacts": 0,
+  "notes": [
+    "Initial neural test failed because a list shadowed built-in next; fixed in 10d30c4 and tests passed.",
+    "Selective fallback is offline and chosen after development control inspection.",
+    "Virtual geometric rays are not raw images or independent contact witnesses."
+  ]
+}
