@@ -93,6 +93,8 @@ function smoothFixedLag(frames,{lag=.5,anchorCount=3,minMono=.08,step=.005,maxSi
   let seen=window[0].t,tooLong=false;
   for(const r of window)if(r.rayEvidence.length){if(r.t-seen>.12+1e-8)tooLong=true;seen=r.t;}
   if(tooLong){mark('observation_gap');continue;}
+  const available=Math.max(...window.map(r=>Math.max(r.t,r.readyAt??r.t)));
+  if(!Number.isFinite(available)||available-frames[left].t>lag+1e-8){mark('availability_limit');continue;}
   const q=fitWindow(window,from,to,{step,maxSigma});mark(q.status);
   windows.push({from,to,readyAt:q.readyAt??f.t,status:q.status,model:q.model??null});
   if(q.positions)positions.push(...q.positions);if(q.contact)contacts.push(q.contact);
