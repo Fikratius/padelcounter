@@ -1,7 +1,7 @@
 'use strict';
 // Delayed causal feedback: each disjoint pixel batch uses only rays from
 // earlier batches. Forecasts guide search but never become measurements.
-const {detect,response,kernel}=require('./temporal-pixel');
+const {detect,response,kernel,positionAt}=require('./temporal-pixel');
 const {createIMMFlightTracker}=require('./imm-flight');
 const {valid}=require('./ray-flight');
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
@@ -57,7 +57,25 @@ function proposalBank(prior,frames,roi){
  }
  return bank;
 }
-function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true}){
+// Physical path bank: offsets vary across the window but never invent
+// a discontinuous position. A collision remains only a search hypothesis.
+function impactBank(cam,paths,frames,roi){
+ const out=[],seen=new Set(),span=frames.at(-1).t-frames[0].t;
+ for(const h of paths){
+  const pp=h.points.map(x=>cam.projectXYZ(x));if(pp.some(x=>!x))continue;
+  const s0=projectedSigma(cam,h.points[0],h.startCov),s1=projectedSigma(cam,h.points.at(-1),h.endCov);
+  if(!Number.isFinite(s0+s1)||s0>8||s1>24)continue;
+  const r=Math.max(1,Math.min(5,2*s0)),v=Math.max(1,Math.min(6,s1));
+  for(const dx of [-r,0,r])for(const dy of [-r,0,r])for(const ex of [-v,0,v])for(const ey of [-v,0,v]){
+   const points=pp.map((p,i)=>{const a=(frames[i].t-frames[0].t)/span;return [p[0]+dx+a*ex-roi[0],p[1]+dy+a*ey-roi[1]];});
+   if(points.some(([x,y],i)=>x<4||y<4||x>=frames[i].width-4||y>=frames[i].height-4))continue;
+   const key=points.flat().map(x=>Math.round(x*2)).join('/');if(seen.has(key))continue;seen.add(key);
+   out.push({points,mode:h.mode,eventTime:h.event.t,source:'imm_impact_path'});
+  }
+ }
+ return out;
+}
+function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true,impactFeedback=false}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid timeline');
  if(!calibration||!Number.isInteger(calibration.width)||!Number.isInteger(calibration.height)||calibration.width<=0||calibration.height<=0||!(calibration.hfov>0&&calibration.hfov<180&&calibration.vfov>0&&calibration.vfov<180))throw Error('invalid calibration');
  const models=new Map(cameras.map(c=>[c.id,cameraModel(c,calibration)])),index=new Map(frames.map((f,i)=>[f.t,i]));
@@ -71,7 +89,7 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
   if(list.some(x=>x.camera===b.camera))throw Error('duplicate camera batch');list.push(b);batches.set(key,list);
  }
  const blocks=[...batches.values()].sort((a,b)=>a[0].frames[0].t-b[0].frames[0].t);
- const tr=createIMMFlightTracker({...immOptions,temporal:true}),history=new Map(),strongAt=new Map(),diag={batches:pixelBatches.length,immPrior:0,imagePrior:0,noPrior:0,accepted:0,rejected:0,weakRays:0,unsupported:0,suppressed:0,proposals:0},journal=[];
+ const tr=createIMMFlightTracker({...immOptions,temporal:true}),history=new Map(),strongAt=new Map(),diag={batches:pixelBatches.length,immPrior:0,imagePrior:0,noPrior:0,accepted:0,rejected:0,weakRays:0,unsupported:0,suppressed:0,proposals:0,impactPrior:0,impactProposals:0,impactAccepted:0},journal=[];
  let state=null,cursor=0,previousEnd=-Infinity;
  function advance(end){
   while(cursor<rows.length&&rows[cursor].t<=end){
@@ -96,25 +114,29 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
    const globalStrong=Math.max(-Infinity,...strongAt.values());
    const forecast=immFeedback&&t0-globalStrong<=.18?tr.forecastWindow(t0,t1):[];
    const ps=t0-globalStrong<=.24?priors(cam,forecast,t0-lastStrong<=.24?h:[],t0,t1):[];
-   if(!ps.length){diag.noPrior++;continue;}
+   const paths=impactFeedback&&immFeedback&&t0-globalStrong<=.18?tr.forecastImpactPaths(b.frames.map(f=>f.t)):[];
+   const impact=impactBank(cam,paths,b.frames,b.roi);
+   if(impact.length)diag.impactPrior++;
+   diag.impactProposals+=impact.length;
+   if(!ps.length&&!impact.length){diag.noPrior++;continue;}
    diag.immPrior+=+ps.some(p=>p.source==='imm');diag.imagePrior+=+ps.some(p=>p.source==='2d_history');
-   const proposals=proposalBank(ps,b.frames,b.roi);diag.proposals+=proposals.length;
+   const proposals=[...proposalBank(ps,b.frames,b.roi),...impact];diag.proposals+=proposals.length;
    if(!proposals.length){diag.rejected++;continue;}
    const hit=detect(b.frames,proposals,{noise:b.noise});if(!hit){diag.rejected++;continue;}
-   diag.accepted++;let emitted=0;const k=kernel();
-   for(const f of b.frames){
-    const dt=f.t-t0,x=hit.p.x+hit.p.vx*dt,y=hit.p.y+hit.p.vy*dt,z=response(f,x,y,k,b.noise);
+   diag.accepted++;diag.impactAccepted+=+!!hit.p.points;let emitted=0;const k=kernel();
+   for(const [i,f] of b.frames.entries()){
+    const [x,y]=positionAt(hit.p,f,i,t0),z=response(f,x,y,k,b.noise);
     if(!(z>=2)){diag.unsupported++;continue;}
     const row=rows[index.get(f.t)];
     if(row.rayEvidence.some(r=>r.camera===cam.id||r.side!==cam.side)){diag.suppressed++;continue;}
     const r={...cam.ray(x+b.roi[0],y+b.roi[1]),angularSigma:Math.max(1.5,Math.sqrt(b.frames.length)*.75)/Math.min(cam.fx,cam.fy),provenance:'temporal_pixel_supported',pixelResponse:z,windowScore:hit.score,readyAt:t1,confirmed:false};
     if(!valid(r))throw Error('invalid weak ray');row.rayEvidence.push(r);row.readyAt=Math.max(row.readyAt,t1);diag.weakRays++;emitted++;
    }
-   journal.push({camera:cam.id,start:t0,readyAt:t1,priorSources:[...new Set(ps.map(p=>p.source))],proposals:proposals.length,emitted});
+   journal.push({camera:cam.id,start:t0,readyAt:t1,priorSources:[...new Set([...ps.map(p=>p.source),...(impact.length?['imm_impact_path']:[])])],selectedMode:hit.p.mode??'linear',proposals:proposals.length,emitted});
   }
   advance(t1);
  }
  advance(Infinity);
  return {rows,diagnostics:diag,journal,confirmed:false,identityCertified:false};
 }
-module.exports={runFeedbackPixels,cameraModel,imagePrior,proposalBank};
+module.exports={runFeedbackPixels,cameraModel,imagePrior,proposalBank,impactBank};
