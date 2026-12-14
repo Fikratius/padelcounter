@@ -31,4 +31,7 @@ assert.equal(verifyServiceFacts({...input,coverage:{...input.coverage,complete:f
 assert.equal(verifyServiceFacts({...input,facts:{...input.facts,heightLegal:{...input.facts.heightLegal,observed:false}}}).reason,'service_motion_unknown');
 assert.equal(verifyServiceFacts({...input,facts:{...input.facts,feetLegal:{...input.facts.feetLegal,value:false}}}).decision.status,'fault');
 assert.equal(verifyServiceFacts({...input,facts:{...input.facts,firstBounce:{...input.facts.firstBounce,ballId:'other'}}}).reason,'first_bounce_unknown');
+const conflict={...input,facts:{...input.facts,heightLegal:[input.facts.heightLegal,{...input.facts.heightLegal,value:false,proof:'contradictory_view'}]}};
+assert.equal(verifyServiceFacts(conflict).reason,'conflicting_service_evidence:heightLegal');
+assert.equal(verifyServiceFacts({...conflict,facts:{...conflict.facts,heightLegal:[input.facts.heightLegal,{...input.facts.heightLegal,value:false,readyAt:4}]}}).decision.status,'legal');
 console.log('Contact verification component checks passed');
