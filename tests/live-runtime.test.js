@@ -19,7 +19,7 @@ assert(rep.metrics.graphAccepted>0,JSON.stringify(rep.metrics));
 assert(rep.metrics.peakRing<=51);
 assert.equal(rep.verifiedPoints,0);
 const e=(id,kind,t,extra={})=>({id,kind,t,readyAt:t+.02,confirmed:true,source:'independent_verified_sensor',proof:['synthetic-control:'+id],...extra});
-const ballId='b',facts={receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
+const ballId='b',facts={receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,preHitBallInBox:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
 assert.throws(()=>r.submitVerified(e('late','serve',10,{playerId:'A',court:'right',ballId})));
 r.submitVerified(e('s','serve',.1,{playerId:'A',court:'right',ballId}));
 r.submitVerified(e('l','serve_facts',.2,{ballId,coverageComplete:true,facts}));

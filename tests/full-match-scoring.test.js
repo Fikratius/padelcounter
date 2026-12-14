@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {createMatchEngine}=require('../engine/rally/match');
 const {replayMatchTimeline}=require('../engine/integration/match-intelligence');
 const cfg={players:[{id:'A',team:0},{id:'B',team:1},{id:'C',team:0},{id:'D',team:1}],nearTeam:0,teamIds:['A-team','B-team'],rosterVerified:true,startVerified:true,setsToWin:2,duration:1000};
-const facts={receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
+const facts={receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,preHitBallInBox:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
 const events=[],m=createMatchEngine(cfg);let t=0,serial=0;
 const add=(kind,extra={})=>{const e={id:'synthetic-'+(++serial),kind,t:++t,readyAt:t+.1,confirmed:true,source:'independent_verified_sensor',proof:['synthetic-control:'+serial],...extra};events.push(e);return e;};
 const consume=(e,kind,extra)=>m.consume({...e,kind,...extra});

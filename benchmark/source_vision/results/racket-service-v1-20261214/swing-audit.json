@@ -1,0 +1,126 @@
+{
+  "windows": [
+    {
+      "id": "prep",
+      "frames": 26,
+      "events": [],
+      "proximity": [
+        {
+          "t": 61.8,
+          "associatedSwing": false,
+          "confirmed": false
+        }
+      ],
+      "scoreEligible": false
+    },
+    {
+      "id": "serve_64",
+      "frames": 31,
+      "events": [
+        {
+          "kind": "pose_swing_candidate",
+          "t": 63.82,
+          "end": 63.94,
+          "readyAt": 64.03999999999999,
+          "camera": "panasonic",
+          "tracklet": 23,
+          "wrist": 10,
+          "speed": 6.427540692525561,
+          "confirmed": false,
+          "identityCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "pose_swing_candidate",
+          "t": 63.94,
+          "end": 64.06,
+          "readyAt": 64.16,
+          "camera": "panasonic",
+          "tracklet": 23,
+          "wrist": 9,
+          "speed": 6.620497815926129,
+          "confirmed": false,
+          "identityCertified": false,
+          "scoreEligible": false
+        }
+      ],
+      "proximity": [
+        {
+          "t": 63.98,
+          "associatedSwing": true,
+          "confirmed": false
+        }
+      ],
+      "scoreEligible": false
+    },
+    {
+      "id": "departure_66",
+      "frames": 26,
+      "events": [
+        {
+          "kind": "pose_swing_candidate",
+          "t": 66.8,
+          "end": 66.92,
+          "readyAt": 67.02,
+          "camera": "panasonic",
+          "tracklet": 23,
+          "wrist": 10,
+          "speed": 8.171408245779428,
+          "confirmed": false,
+          "identityCertified": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "pose_swing_candidate",
+          "t": 67.08,
+          "end": 67.2,
+          "readyAt": 67.3,
+          "camera": "panasonic",
+          "tracklet": 23,
+          "wrist": 10,
+          "speed": 6.92295616559877,
+          "confirmed": false,
+          "identityCertified": false,
+          "scoreEligible": false
+        }
+      ],
+      "proximity": [],
+      "scoreEligible": false
+    },
+    {
+      "id": "departure_100",
+      "frames": 26,
+      "events": [],
+      "proximity": [],
+      "scoreEligible": false
+    },
+    {
+      "id": "serve_177",
+      "frames": 26,
+      "events": [
+        {
+          "kind": "pose_swing_candidate",
+          "t": 177.72,
+          "end": 177.84,
+          "readyAt": 177.94,
+          "camera": "panasonic",
+          "tracklet": 150,
+          "wrist": 10,
+          "speed": 8.776286321246674,
+          "confirmed": false,
+          "identityCertified": false,
+          "scoreEligible": false
+        }
+      ],
+      "proximity": [],
+      "scoreEligible": false
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Pose swing thresholds tested on nominated development clips, no independent validation set.",
+    "Only external Panasonic image plane; torso normalization does not give 3D velocities.",
+    "Pose inference timing assumed 100ms; actual product latency unknown.",
+    "Proximity and motion are cues, not verified contact."
+  ]
+}

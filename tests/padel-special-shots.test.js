@@ -41,7 +41,7 @@ assert.equal(surfaceOrder({floorInterval:[1,1.01],wallInterval:[1.02,1.03]}).ord
 assert.equal(surfaceOrder({floorInterval:[1.02,1.03],wallInterval:[1,1.01]}).orders[0],'wall_first');
 assert.equal(surfaceOrder({floorInterval:[1,1.03],wallInterval:[1.02,1.04]}).status,'unresolved_order');
 assert.equal(surfaceOrder({floorInterval:[1,1.03],wallInterval:[1.02,1.04],cornerWitness:true}).orders.length,3);
-const base={confirmed:true,coverageComplete:true,receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:line.firstBounce,fenceBeforeSecondBounce:false,directDoorExit:false};
+const base={confirmed:true,coverageComplete:true,receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,preHitBallInBox:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:line.firstBounce,fenceBeforeSecondBounce:false,directDoorExit:false};
 assert.equal(judgeService(base).status,'legal');
 assert.equal(judgeService({...base,netTouched:true,firstBounce:'own'}).status,'fault');
 assert.equal(judgeService({...base,netTouched:true}).status,'let');

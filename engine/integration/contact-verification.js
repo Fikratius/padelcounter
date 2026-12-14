@@ -135,7 +135,7 @@ function verifyServiceFacts({id,t,readyAt,ballId,facts,coverage}={}){
  const review=reason=>({status:'review',reason});
  if(typeof id!=='string'||!id||typeof ballId!=='string'||!ballId||!finite(t)||!finite(readyAt)||readyAt<t||!coverage||coverage.complete!==true||coverage.ballId!==ballId||coverage.source!=='independent_rally_coverage'||!finite(coverage.start)||!finite(coverage.end)||coverage.start>=t||coverage.end<t||coverage.end>readyAt||!coverage.proof)return review('service_coverage_unverified');
  const values={},refs=[coverage.proof];
- const keys=['receiverReady','receiverAttemptedReturn','feetLegal','preHitBounceLegal','heightLegal','footGrounded','missedIntentionalSwing','netTouched','playerHitAfterNet','serverTeamBodyHit','receiverHitBeforeBounce','firstBounce','fenceBeforeSecondBounce','directDoorExit','outsideAuthorized'];
+ const keys=['receiverReady','receiverAttemptedReturn','feetLegal','preHitBounceLegal','preHitBallInBox','heightLegal','footGrounded','missedIntentionalSwing','netTouched','playerHitAfterNet','serverTeamBodyHit','receiverHitBeforeBounce','firstBounce','fenceBeforeSecondBounce','directDoorExit','outsideAuthorized'];
  for(const k of keys){
   const supplied=facts?.[k],observations=Array.isArray(supplied)?supplied:[supplied];
   const valid=observations.filter(q=>q?.observed===true&&q.source==='independent_service_observation'&&q.ballId===ballId&&finite(q.t)&&q.t>=coverage.start&&q.t<=coverage.end&&finite(q.readyAt)&&q.readyAt>=q.t&&q.readyAt<=readyAt&&typeof q.proof==='string'&&q.proof&&(k==='firstBounce'?['correct_box','wrong_box','own'].includes(q.value):typeof q.value==='boolean'));

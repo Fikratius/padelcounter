@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {createEventTimeline,replayMatchTimeline}=require('../engine/integration/match-intelligence');
 const cfg={players:[{id:'A',team:0},{id:'B',team:1},{id:'C',team:0},{id:'D',team:1}],nearTeam:0,teamIds:['A-team','B-team'],rosterVerified:true,startVerified:true,setsToWin:1,duration:100};
-const facts={receiverReady:true,receiverAttemptedReturn:false,feetLegal:true,preHitBounceLegal:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
+const facts={receiverReady:true,receiverAttemptedReturn:false,feetLegal:true,preHitBounceLegal:true,preHitBallInBox:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
 let serial=0;
 const ev=(kind,t,x={})=>({id:'e'+(++serial),kind,t,readyAt:t+.8,source:'independent_verified_sensor',confirmed:true,proof:['raw:'+t],...x});
 const serve=(t,ballId='b',court='right',playerId='A')=>ev('serve',t,{playerId,court,ballId});

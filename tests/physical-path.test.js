@@ -14,7 +14,7 @@ assert(interpret([a,{kind:'exit',t:2,xyz:[5,20,4.2],route:'end'}],{lastHitter:-1
 assert.equal(c.scoreEligible,false);
 console.log('Physical path: uncertainty-aware line calls, competing contact order and shot conditions passed');
 const {judgeService}=require('../engine/rally/fip-service');
-const facts={confirmed:true,coverageComplete:true,receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,fenceBeforeSecondBounce:false,directDoorExit:false};
+const facts={confirmed:true,coverageComplete:true,receiverReady:true,receiverAttemptedReturn:true,feetLegal:true,preHitBounceLegal:true,preHitBallInBox:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,fenceBeforeSecondBounce:false,directDoorExit:false};
 const geometry={contact:{kind:'floor',xyz:[6,16.975,.0325]},box,positionErrorBound:0,clockErrorBound:0,surveyCertified:true,contactCertified:true};
 assert.equal(judgeService({...facts,firstBounceGeometry:geometry}).status,'legal');
 assert.equal(judgeService({...facts,firstBounceGeometry:{...geometry,positionErrorBound:.02}}).status,'review');

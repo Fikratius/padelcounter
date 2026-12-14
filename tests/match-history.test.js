@@ -14,7 +14,7 @@ assert.equal(r.blindRuns[0].nextObservedAt,.06);assert.equal(r.blindRuns[1].next
 assert.equal([...h.records()][0].selectedIds.length,0);assert.equal([...h.records()][2].tracking,'not_processed');
 assert.throws(()=>h.observe(obs(7)));assert.throws(()=>h.report({expectedFrames:7}));assert.throws(()=>h.trackWindow({id:2,asOf:.3,rows:[{t:.06,status:'coast'}]}));
 const cfg={players:[{id:'A',team:0},{id:'B',team:1},{id:'C',team:0},{id:'D',team:1}],nearTeam:0,teamIds:['A-team','B-team'],rosterVerified:true,startVerified:true,setsToWin:1,duration:100};
-const facts={receiverReady:true,receiverAttemptedReturn:false,feetLegal:true,preHitBounceLegal:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
+const facts={receiverReady:true,receiverAttemptedReturn:false,feetLegal:true,preHitBounceLegal:true,preHitBallInBox:true,heightLegal:true,footGrounded:true,missedIntentionalSwing:false,netTouched:false,playerHitAfterNet:false,serverTeamBodyHit:false,receiverHitBeforeBounce:false,firstBounce:'correct_box',fenceBeforeSecondBounce:false,directDoorExit:false};
 const ev=(kind,t,x={})=>({id:kind+':'+t,kind,t,readyAt:t+.8,source:'independent_verified_sensor',confirmed:true,proof:['raw:'+t],...x});
 const s=ev('serve',1,{playerId:'A',court:'right',ballId:'b'});
 const f=ev('serve_facts',1.5,{ballId:'b',coverageComplete:true,facts});

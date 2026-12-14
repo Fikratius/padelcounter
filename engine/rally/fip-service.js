@@ -8,7 +8,9 @@ function judgeService(f={}){
  if(f.coverageComplete!==true||f.confirmed!==true)return review('unverified_service');
  if(f.receiverReady===false&&f.receiverAttemptedReturn!==true)return result('let','9.2a','receiver_not_ready');
  if(f.receiverReady!==true&&f.receiverAttemptedReturn!==true)return review('receiver_readiness_unknown');
- const checks=['feetLegal','preHitBounceLegal','heightLegal','footGrounded'];
+ // FIP 2026 Rule 6.2: the ball must remain within the server's box
+ // between the preparatory bounce and contact. Separate from bounce position.
+ const checks=['feetLegal','preHitBounceLegal','preHitBallInBox','heightLegal','footGrounded'];
  if(f.missedIntentionalSwing===true)return result('fault','7.1b','missed_swing');
  if(checks.some(k=>f[k]===false))return result('fault','7.1a','illegal_service_motion');
  if(checks.some(k=>f[k]!==true)||f.missedIntentionalSwing!==false)return review('service_motion_unknown');

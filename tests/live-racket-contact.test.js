@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {assess}=require('../engine/vision/live-racket-contact');
+const {evaluate}=require('../engine/rally/service-motion-geometry');
+const rows=Array.from({length:7},(_,i)=>{
+ const d=(i-3)*.02,t=1+d;
+ return {t,readyAt:t+.04,xyz:[4,3+(d<0?-3:10)*d,1-4.905*d*d],errorBound:.003};
+});
+const h={t:1,readyAt:1.04,xyz:[4,2.965,1],normal:[0,1,0],radius:.12,errorBound:.005,side:-1,playerId:'A',observed:true,source:'measured_racket_head',proof:['cam-a:head','cam-b:head']};
+const q=assess(rows,[h],1.2);
+assert.equal(q.status,'supported_unverified',JSON.stringify(q));assert.equal(q.playerId,'A');assert.equal(q.confirmed,false);
+assert.equal(assess(rows,[],1.2).reason,'missing_measured_racket_head');
+assert.equal(assess(rows,[{...h,source:'player_box'}],1.2).reason,'missing_measured_racket_head');
+assert.equal(assess(rows,[{...h,xyz:[5,3,1]}],1.2).reason,'racket_head_geometry_mismatch');
+assert.equal(assess(rows,[h,{...h,playerId:'B'}],1.2).reason,'competing_racket_owners');
+assert.equal(assess(rows,[{...h,readyAt:2}],1.2).reason,'missing_measured_racket_head');
+assert.equal(assess(rows.map(r=>({...r,errorBound:.12})),[h],1.2).reason,'impulse_not_resolved');
+const box={x:[0,5],y:[0,3.05]};
+const base={ballHeight:[.75,.80],waistHeight:[.91,1.02],bounce:{observed:true,x:[3,3.1],y:[2,2.1]},preHit:[{observed:true,x:[3,3.1],y:[2,2.1]}],servingBox:box,preHitCoverageComplete:true,feet:{observed:true,leftGrounded:true,touchesServiceLine:false,touchesCentralLine:false,footBehindThroughout:true}};
+assert.deepEqual(evaluate(base).facts,{heightLegal:true,preHitBounceLegal:true,preHitBallInBox:true,feetLegal:true,footGrounded:true});
+assert.equal(evaluate({...base,waistHeight:[.77,.85]}).facts.heightLegal,null);
+assert.equal(evaluate({...base,ballHeight:[1.1,1.2]}).facts.heightLegal,false);
+assert.equal(evaluate({...base,preHitCoverageComplete:false}).facts.preHitBallInBox,null);
+assert.equal(evaluate({...base,preHit:[{observed:true,x:[3,3.1],y:[3.2,3.3]}]}).facts.preHitBallInBox,false);
+assert.equal(evaluate({...base,feet:{observed:true,leftGrounded:false,rightGrounded:false}}).facts.footGrounded,false);
+console.log('Racket contact: impulse, measured head, ambiguity and time controls; 2026 service interval geometry passed');
