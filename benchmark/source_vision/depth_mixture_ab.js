@@ -10,7 +10,7 @@ function generate({kind='flight',fps=120,seed=71,noise=.25,drop=.30,blank=false}
  const start=.15,end=start+drop,impact=.32,frames=[],truth=[];
  for(let i=0;i<=Math.floor((end+.15)*fps);i++){
   const t=i/fps,d=t-impact;
-  const p=kind==='floor'?[5+.35*t,12.4+2*t,.0325+(d<0?-3:2.1)*d-4.905*d*d]:kind==='back'?[5+.3*d,19.9675+(d<0?5:-3.5)*d,1.3+.5*d-4.905*d*d]:[5+.35*t,12.4+3*t,1.5+2.5*t-4.905*t*t];
+  const p=kind==='net'?[5.06,10.0325+(d<0?-5:1.75)*d,.76+.12*d-4.905*d*d]:kind==='inside'?[5+.35*t,12.4+2*t,.9+(d<0?-3:2.1)*d-4.905*d*d]:kind==='floor'?[5+.35*t,12.4+2*t,.0325+(d<0?-3:2.1)*d-4.905*d*d]:kind==='back'?[5+.3*d,19.9675+(d<0?5:-3.5)*d,1.3+.5*d-4.905*d*d]:[5+.35*t,12.4+3*t,1.5+2.5*t-4.905*t*t];
   const v=[p[1]-10,p[0]-5,p[2]],raw=[];
   for(const cam of cameras.filter(c=>c.side===1)){
    const D=v.map((x,j)=>x-cam.origin[j]),depth=dot(D,cam.f);
