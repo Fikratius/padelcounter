@@ -1,0 +1,34 @@
+name: SWOOSH original camera multi-model physics
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['engine/vision/imm-flight.js','benchmark/source_vision/imm_ab.js','benchmark/source_vision/test_imm_flight.js','.github/workflows/integrated-imm.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  imm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node benchmark/source_vision/test_imm_flight.js
+      - run: node benchmark/source_vision/test_ray_flight.js
+      - run: mkdir -p dist/imm && node benchmark/source_vision/imm_archive_ab.js dist/imm/archive.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-neural-continuity
+          run-id: 49188896399
+          github-token: ${{ github.token }}
+          path: dist/long
+      - run: node benchmark/source_vision/imm_ab.js dist/long/reserve-stereo.json dist/imm/ab.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-imm-results
+          path: dist/imm/*.json
+          retention-days: 7

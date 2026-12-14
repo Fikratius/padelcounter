@@ -50,7 +50,7 @@ function tangentUpdate(s,r,gate=9.21){
  const A=eye(6).map((row,i)=>sub(row,KH[i]));
  // Joseph covariance update avoids negative variance due to cancellation.
  const P=sym(plus(mm(mm(A,s.P),transpose(A)),mm(mm(K,R),transpose(K))));
- return {...s,x,P,nis};
+ return {...s,x,P,nis,innovationLogDet:Math.log(den)};
 }
 function uncertainty(s,r=null){
  const P=s.P.slice(0,3).map(row=>row.slice(0,3));
@@ -119,4 +119,4 @@ function createRayFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
  }
  return {step};
 }
-module.exports={createRayFlightTracker,uniqueStereo,predict};
+module.exports={createRayFlightTracker,uniqueStereo,predict,tangentUpdate,uncertainty,ray,valid,inCourt};

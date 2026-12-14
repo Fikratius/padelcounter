@@ -1,0 +1,117 @@
+'use strict';
+// Event-conditioned Gaussian-sum tracker (IMM-style, not moment-mixed IMM).
+// Keep alternative impact histories separate; never average across surfaces.
+// No branch is a verified physical contact or a scoring witness.
+const {predict,tangentUpdate,uncertainty,ray,valid,inCourt,uniqueStereo}=require('./ray-flight');
+const norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const R=.0325,G=9.81;
+const modes=['flight','floor','glass','net','racket'];
+function roots(p,v,a,b,dt,tol){
+ const c=p-b;
+ if(Math.abs(a)<1e-10)return Math.abs(v)>1e-8?[(-c)/v].filter(t=>t>=-tol&&t<=dt+tol):[];
+ const d=v*v-2*a*c;if(d<0)return [];
+ return [(-v-Math.sqrt(d))/a,(-v+Math.sqrt(d))/a].filter(t=>t>=-tol&&t<=dt+tol);
+}
+function collision(s,dt,axis,bound,kind,coeff,noise,t){
+ const a=axis===2?-G:0,velocity=s.x[axis+3];
+ const tau=roots(s.x[axis],velocity,a,bound,dt,.012).sort((a,b)=>Math.abs(a-dt/2)-Math.abs(b-dt/2))[0];
+ if(tau===undefined)return null;
+ const h=Math.max(0,Math.min(dt,tau)),at=predict(s,h,noise);
+ if(kind==='floor'&&at.x[5]>=-.5)return null;
+ if(kind==='glass'&&((bound<1&&at.x[axis+3]>=-1)||(bound>9&&at.x[axis+3]<=1)))return null;
+ if(kind==='glass'&&(at.x[2]<R||at.x[2]>3||at.x[0]<-.05||at.x[0]>10.05||at.x[1]<-.05||at.x[1]>20.05))return null;
+ if(kind==='net'&&(at.x[2]<R||at.x[2]>.88+R||at.x[0]<0||at.x[0]>10||Math.abs(at.x[4])<1))return null;
+ at.x[axis]=bound;
+ const scale=[1,1,1,1,1,1];scale[axis+3]=-coeff;
+ at.x[axis+3]*=-coeff;
+ if(kind==='net'){at.x[3]*=.65;at.x[5]*=.7;scale[3]=.65;scale[5]=.7;}
+ at.P=at.P.map((row,i)=>row.map((v,j)=>v*scale[i]*scale[j]));
+ // Uncertain impact time, restitution, and surface; do not zero depth variance.
+ for(let i=0;i<6;i++)at.P[i][i]+=i<3?.0025:(kind==='net'?4:1.5);
+ return {...predict(at,dt-h,noise),mode:kind,event:{kind,t:t-dt+h,xyz:at.x.slice(0,3),confirmed:false},logWeight:s.logWeight-2.2};
+}
+function branches(s,dt,t,noise,racketContext){
+ const p={...predict(s,dt,noise),mode:s.mode,logWeight:s.logWeight-.015};
+ const out=[p];
+ if(s.event&&t-s.event.t<.09)return out;
+ for(const [axis,bound,kind,coeffs] of [[2,R,'floor',[.55,.7,.82]],[0,R,'glass',[.55,.75]],[0,10-R,'glass',[.55,.75]],[1,R,'glass',[.55,.75]],[1,20-R,'glass',[.55,.75]],[1,10,'net',[.1,.35,.55]]]){
+  for(const c of coeffs){const q=collision(s,dt,axis,bound,kind,c,noise,t);if(q)out.push(q);}
+ }
+ // Racket mode needs independent observed racket context, not a velocity
+ // reversal or player proximity. It is an uncertain impulse, not a contact.
+ if(racketContext?.observed===true&&Array.isArray(racketContext.xyz)&&racketContext.xyz.length===3&&racketContext.xyz.every(Number.isFinite)&&Number.isFinite(racketContext.t)&&Math.abs(racketContext.t-t)<=.025&&norm(sub(p.x.slice(0,3),racketContext.xyz))<=.45){
+  const q={...p,x:p.x.slice(),P:p.P.map(row=>row.slice()),mode:'racket',event:{kind:'racket',t,xyz:p.x.slice(0,3),confirmed:false},logWeight:s.logWeight-3};
+  for(let i=3;i<6;i++)q.P[i][i]+=100;
+  out.push(q);
+ }
+ return out;
+}
+function likelihood(q){return -.5*(q.nis+q.innovationLogDet);}
+function update(p,raw,stereo,t){
+ if(stereo){
+  const a=ray(stereo.rays[0]),b=ray(stereo.rays[1]);
+  const u=tangentUpdate(p,a),v=u&&tangentUpdate(u,b);
+  if(!v||norm(sub(v.x.slice(0,3),stereo.xyz))>Math.max(.15,3*stereo.sigma))return null;
+  return {...v,logWeight:p.logWeight+likelihood(u)+likelihood(v),stereoT:t,measurementT:t,status:'stereo'};
+ }
+ if(raw.length===1){
+  const r=ray(raw[0]),v=tangentUpdate(p,{...r,angularSigma:r.angularSigma*1.5});
+  if(!v||(r.side!==0&&Math.sign(v.x[1]-10)!==r.side&&Math.abs(v.x[1]-10)>.12))return null;
+  return {...v,logWeight:p.logWeight+likelihood(v),measurementT:t,status:'mono'};
+ }
+ return {...p,status:'coast'};
+}
+function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,beam=24}={}){
+ let states=[],seed=null,last=-Infinity,id=0;
+ function empty(t,status){return {t,status,confirmed:false,identityCertified:false,hypotheses:[]};}
+ function start(t,q){
+  if(!q)return empty(t,'uninitialized');
+  if(!seed||t-seed.t>.10){seed={t,...q};return empty(t,'seeding');}
+  const dt=t-seed.t,v=q.xyz.map((x,i)=>(x-seed.xyz[i])/dt-(i===2?G*dt/2:0));
+  if(norm(v)>45){seed={t,...q};return empty(t,'seeding');}
+  const sp=Math.max(.012,q.sigma),sv=Math.max(1,Math.hypot(sp,seed.sigma)/dt);
+  const P=Array.from({length:6},()=>Array(6).fill(0));
+  for(let i=0;i<3;i++){P[i][i]=sp**2;P[i+3][i+3]=sv**2+sp**2/dt**2;P[i][i+3]=P[i+3][i]=sp**2/dt;}
+  states=[{id:++id,x:q.xyz.concat(v),P,stereoT:t,measurementT:t,logWeight:0,mode:'flight',event:null,status:'stereo'}];seed=null;
+  return output(t,states,[]);
+ }
+ function output(t,ss,raw){
+  const best=ss[0],r=raw.length===1?ray(raw[0]):null,u=uncertainty(best,r);
+  const hs=ss.map(s=>({mode:s.mode,xyz:s.x.slice(0,3),velocity:s.x.slice(3),weight:Math.exp(s.logWeight),event:s.event,confirmed:false}));
+  const competing=ss.some(s=>s!==best&&s.logWeight>=best.logWeight-2&&norm(sub(s.x.slice(0,3),best.x.slice(0,3)))>.18);
+  const ambiguousEvent=ss.some(s=>s!==best&&s.logWeight>=best.logWeight-2&&(s.event?.kind??null)!==(best.event?.kind??null));
+  // No point estimate when comparable physical paths diverge.
+  return {t,status:competing?'ambiguous':best.status,trackId:best.id,...(!competing?{xyz:best.x.slice(0,3),velocity:best.x.slice(3)}:{}),...u,
+   mode:best.mode,eventHypothesis:ambiguousEvent?null:best.event,ambiguousEvent,hypotheses:hs,
+   stereoAge:t-best.stereoT,measurementAge:t-best.measurementT,
+   observed:!competing&&best.status==='stereo',stereoObserved:!competing&&best.status==='stereo',rayObserved:!competing&&best.status==='mono',
+   predicted:best.status==='coast',modelAssisted:true,confirmed:false,identityCertified:false};
+ }
+ function step(f){
+  const t=f.t,dt=t-last;if(!Number.isFinite(t)||dt<=0)throw Error('nonmonotonic clock');last=t;
+  const raw=f.rayEvidence??[];if(!Array.isArray(raw)||raw.length>8||raw.some(r=>!valid(r)))throw Error('invalid rays');
+  const q=uniqueStereo(raw);
+  states=states.filter(s=>dt<=maxGap+1e-8&&t-s.stereoT<=maxStereoAge+1e-8&&t-s.measurementT<=maxGap+1e-8);
+  if(!states.length)return start(t,q);
+  let next=[];
+  for(const s of states)for(const p of branches(s,dt,t,accelNoise,f.racketContext)){
+   let v=update(p,raw,q,t);
+   // Rejected single-ray measurement remains a coast, never a new observation.
+   if(!v&&!q)v={...p,status:'coast',logWeight:p.logWeight-4};
+   if(v&&inCourt(v.x)&&norm(v.x.slice(3))<=45&&(v.status==='stereo'||uncertainty(v).maxSigma<=maxSigma))next.push(v);
+  }
+  if(!next.length){states=[];seed=null;return start(t,q);}
+  next.sort((a,b)=>b.logWeight-a.logWeight);
+  const kept=[];
+  for(const s of next){
+   if(s.logWeight<next[0].logWeight-12)continue;
+   if(kept.some(k=>k.mode===s.mode&&norm(sub(k.x,s.x))<.08&&Math.abs((k.event?.t??0)-(s.event?.t??0))<.02))continue;
+   kept.push(s);if(kept.length>=beam)break;
+  }
+  const max=kept[0].logWeight,logZ=max+Math.log(kept.reduce((n,s)=>n+Math.exp(s.logWeight-max),0));
+  states=kept.map(s=>({...s,logWeight:s.logWeight-logZ}));
+  return output(t,states,raw);
+ }
+ return {step};
+}
+module.exports={createIMMFlightTracker,modes,branches};
