@@ -1,0 +1,548 @@
+{
+  "controls": {
+    "run": 49184403367,
+    "results": [
+      {
+        "id": 2,
+        "monoStereo": {
+          "total": {},
+          "rows": [
+            {
+              "id": 2,
+              "split": "known_net_control",
+              "variant": "strict",
+              "offset": 0,
+              "suppressedAmbiguous": 10,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoTracksA": 985,
+              "monoTracksB": 1001,
+              "hypotheses": 1709,
+              "published": 0,
+              "tracks": 0,
+              "longest": 0,
+              "longestSeconds": 0,
+              "nearNetControl": []
+            },
+            {
+              "id": 2,
+              "split": "known_net_control",
+              "variant": "moderate",
+              "offset": 0,
+              "suppressedAmbiguous": 8,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoTracksA": 985,
+              "monoTracksB": 1001,
+              "hypotheses": 2787,
+              "published": 0,
+              "tracks": 0,
+              "longest": 0,
+              "longestSeconds": 0,
+              "nearNetControl": []
+            }
+          ],
+          "limitations": [
+            "Independent 2D hypotheses before stereo; real raw pixels from eight original windows.",
+            "Historical clock offsets not independently certified.",
+            "No invented observations during occlusion; 3D model used for association only.",
+            "Per-view anchors do not prove complete ball identity; no FIP points."
+          ]
+        },
+        "identity": {
+          "total": {
+            "marks": 0,
+            "chainOracle": 0,
+            "monoTracklets": 0,
+            "monoChains": 0,
+            "multiFragmentChains": 0,
+            "jointTracks": 0,
+            "jointTracksWithChanges": 0
+          },
+          "rows": [
+            {
+              "id": 2,
+              "split": "known_net_control",
+              "jointTracks": 0,
+              "jointTracksWithChanges": 0,
+              "cameras": {
+                "1": {
+                  "tracklets": 985,
+                  "chains": 590,
+                  "multiFragmentChains": 202,
+                  "ambiguous": 157,
+                  "longestSeconds": 0.8000000000000043,
+                  "longestObservations": 41
+                },
+                "2": {
+                  "tracklets": 1001,
+                  "chains": 624,
+                  "multiFragmentChains": 191,
+                  "ambiguous": 167,
+                  "longestSeconds": 0.7674333333333365,
+                  "longestObservations": 44
+                }
+              }
+            }
+          ],
+          "limitations": [
+            "Independent 2D chain audit; no second camera is used in chain association.",
+            "Joint-track chain changes are possible identity breaks, not known switches to false balls.",
+            "All candidates retain measured source pixels; identity not certified."
+          ]
+        },
+        "chainReplay": {
+          "total": {},
+          "rows": [
+            {
+              "id": 2,
+              "split": "known_net_control",
+              "variant": "strict",
+              "mode": "original",
+              "suppressedAmbiguous": 10,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 590,
+              "monoChainsB": 624,
+              "published": 0,
+              "tracks": 0,
+              "longestSeconds": 0,
+              "longestObservations": 0,
+              "nearNetControl": []
+            },
+            {
+              "id": 2,
+              "split": "known_net_control",
+              "variant": "strict",
+              "mode": "chain_gate",
+              "suppressedAmbiguous": 8,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 590,
+              "monoChainsB": 624,
+              "published": 0,
+              "tracks": 0,
+              "longestSeconds": 0,
+              "longestObservations": 0,
+              "nearNetControl": []
+            },
+            {
+              "id": 2,
+              "split": "known_net_control",
+              "variant": "moderate",
+              "mode": "original",
+              "suppressedAmbiguous": 8,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 590,
+              "monoChainsB": 624,
+              "published": 0,
+              "tracks": 0,
+              "longestSeconds": 0,
+              "longestObservations": 0,
+              "nearNetControl": []
+            },
+            {
+              "id": 2,
+              "split": "known_net_control",
+              "variant": "moderate",
+              "mode": "chain_gate",
+              "suppressedAmbiguous": 8,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 590,
+              "monoChainsB": 624,
+              "published": 0,
+              "tracks": 0,
+              "longestSeconds": 0,
+              "longestObservations": 0,
+              "nearNetControl": []
+            }
+          ],
+          "limitations": [
+            "Same joint hypotheses; identity gate only affects stitching.",
+            "Per-view marks, not certified real ball identity.",
+            "No automatic confirmed contact or point."
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "monoStereo": {
+          "total": {
+            "strict": {
+              "marks": 51,
+              "monoOracle": 42,
+              "stereoOracle": 24,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51,
+              "published": 0,
+              "tracks": 0
+            },
+            "moderate": {
+              "marks": 51,
+              "monoOracle": 42,
+              "stereoOracle": 32,
+              "correct": 0,
+              "wrong": 13,
+              "missing": 38,
+              "published": 27,
+              "tracks": 1
+            }
+          },
+          "rows": [
+            {
+              "id": 12,
+              "split": "real13",
+              "variant": "strict",
+              "offset": 0.06,
+              "suppressedAmbiguous": 13,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoTracksA": 1436,
+              "monoTracksB": 1420,
+              "hypotheses": 3698,
+              "published": 0,
+              "tracks": 0,
+              "longest": 0,
+              "longestSeconds": 0,
+              "marks": 51,
+              "monoOracle": 42,
+              "stereoOracle": 24,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51
+            },
+            {
+              "id": 12,
+              "split": "real13",
+              "variant": "moderate",
+              "offset": 0.06,
+              "suppressedAmbiguous": 11,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoTracksA": 1436,
+              "monoTracksB": 1420,
+              "hypotheses": 5940,
+              "published": 27,
+              "tracks": 1,
+              "longest": 27,
+              "longestSeconds": 0.5200000000000102,
+              "marks": 51,
+              "monoOracle": 42,
+              "stereoOracle": 32,
+              "correct": 0,
+              "wrong": 13,
+              "missing": 38
+            }
+          ],
+          "limitations": [
+            "Independent 2D hypotheses before stereo; real raw pixels from eight original windows.",
+            "Historical clock offsets not independently certified.",
+            "No invented observations during occlusion; 3D model used for association only.",
+            "Per-view anchors do not prove complete ball identity; no FIP points."
+          ]
+        },
+        "identity": {
+          "total": {
+            "marks": 51,
+            "chainOracle": 42,
+            "monoTracklets": 2856,
+            "monoChains": 1863,
+            "multiFragmentChains": 527,
+            "jointTracks": 0,
+            "jointTracksWithChanges": 0
+          },
+          "rows": [
+            {
+              "id": 12,
+              "split": "real13",
+              "jointTracks": 0,
+              "jointTracksWithChanges": 0,
+              "cameras": {
+                "1": {
+                  "tracklets": 1436,
+                  "chains": 972,
+                  "multiFragmentChains": 273,
+                  "ambiguous": 196,
+                  "longestSeconds": 0.8000000000000114,
+                  "longestObservations": 41,
+                  "marks": 28,
+                  "chainOracle": 25
+                },
+                "2": {
+                  "tracklets": 1420,
+                  "chains": 891,
+                  "multiFragmentChains": 254,
+                  "ambiguous": 240,
+                  "longestSeconds": 0.7841166666666481,
+                  "longestObservations": 46,
+                  "marks": 23,
+                  "chainOracle": 17
+                }
+              }
+            }
+          ],
+          "limitations": [
+            "Independent 2D chain audit; no second camera is used in chain association.",
+            "Joint-track chain changes are possible identity breaks, not known switches to false balls.",
+            "All candidates retain measured source pixels; identity not certified."
+          ]
+        },
+        "chainReplay": {
+          "total": {
+            "strict/original": {
+              "marks": 51,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51,
+              "published": 0,
+              "tracks": 0
+            },
+            "strict/chain_gate": {
+              "marks": 51,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51,
+              "published": 0,
+              "tracks": 0
+            },
+            "moderate/original": {
+              "marks": 51,
+              "correct": 0,
+              "wrong": 13,
+              "missing": 38,
+              "published": 27,
+              "tracks": 1
+            },
+            "moderate/chain_gate": {
+              "marks": 51,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51,
+              "published": 0,
+              "tracks": 0
+            }
+          },
+          "rows": [
+            {
+              "id": 12,
+              "split": "real13",
+              "variant": "strict",
+              "mode": "original",
+              "suppressedAmbiguous": 13,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 972,
+              "monoChainsB": 891,
+              "published": 0,
+              "tracks": 0,
+              "longestSeconds": 0,
+              "longestObservations": 0,
+              "marks": 51,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51
+            },
+            {
+              "id": 12,
+              "split": "real13",
+              "variant": "strict",
+              "mode": "chain_gate",
+              "suppressedAmbiguous": 13,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 972,
+              "monoChainsB": 891,
+              "published": 0,
+              "tracks": 0,
+              "longestSeconds": 0,
+              "longestObservations": 0,
+              "marks": 51,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51
+            },
+            {
+              "id": 12,
+              "split": "real13",
+              "variant": "moderate",
+              "mode": "original",
+              "suppressedAmbiguous": 11,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 972,
+              "monoChainsB": 891,
+              "published": 27,
+              "tracks": 1,
+              "longestSeconds": 0.5200000000000102,
+              "longestObservations": 27,
+              "marks": 51,
+              "correct": 0,
+              "wrong": 13,
+              "missing": 38
+            },
+            {
+              "id": 12,
+              "split": "real13",
+              "variant": "moderate",
+              "mode": "chain_gate",
+              "suppressedAmbiguous": 13,
+              "contacts": [],
+              "bridges": {
+                "accepted": [],
+                "ambiguous": 0,
+                "hypotheses": 0
+              },
+              "monoChainsA": 972,
+              "monoChainsB": 891,
+              "published": 0,
+              "tracks": 0,
+              "longestSeconds": 0,
+              "longestObservations": 0,
+              "marks": 51,
+              "correct": 0,
+              "wrong": 0,
+              "missing": 51
+            }
+          ],
+          "limitations": [
+            "Same joint hypotheses; identity gate only affects stitching.",
+            "Per-view marks, not certified real ball identity.",
+            "No automatic confirmed contact or point."
+          ]
+        }
+      }
+    ],
+    "decision": "Independent 2D-first architecture is not ready; large candidate pools generate excessive ambiguous tracks. Chain gate removes false track in clip12 but restores no correct observation."
+  },
+  "rawLocalDiagnostic": {
+    "sourceRun": 49181746509,
+    "marks": 201,
+    "panasonic": {
+      "marks": 99,
+      "recallFull": {
+        "px3": 69,
+        "px5": 82,
+        "px15": 98
+      },
+      "recallTop24": {
+        "px3": 69,
+        "px5": 82,
+        "px15": 97
+      },
+      "medianNearestRank": 1,
+      "medianNearestArea": 21,
+      "medianAllArea": 4
+    },
+    "gopro": {
+      "marks": 102,
+      "recallFull": {
+        "px3": 66,
+        "px5": 83,
+        "px15": 98
+      },
+      "recallTop24": {
+        "px3": 62,
+        "px5": 78,
+        "px15": 90
+      },
+      "medianNearestRank": 1,
+      "medianNearestArea": 26,
+      "medianAllArea": 4
+    },
+    "limitations": [
+      "Nearest candidate to existing mark is an oracle, not ground-truth identity. Pixel radius 15 is generous and can match clutter.",
+      "These development anchors informed the decision to test cap24; not held-out validation."
+    ]
+  },
+  "calibrationSensitivity": {
+    "source": "archived calibration.json, synthetic y-axis positions x=5 z=1 m",
+    "goProPerturbation": "maximum over +/-1 px in either axis, Panasonic exact",
+    "rows": [
+      {
+        "y": 2,
+        "angleDeg": 8.59,
+        "onePixelErrorMaxCm": 5.4,
+        "async8msErrorCm": 78.8
+      },
+      {
+        "y": 5,
+        "angleDeg": 6.54,
+        "onePixelErrorMaxCm": 8.9,
+        "async8msErrorCm": 85.9
+      },
+      {
+        "y": 10,
+        "angleDeg": 4.55,
+        "onePixelErrorMaxCm": 17,
+        "async8msErrorCm": 96.3
+      },
+      {
+        "y": 15,
+        "angleDeg": 3.44,
+        "onePixelErrorMaxCm": 28.4,
+        "async8msErrorCm": 105.6
+      },
+      {
+        "y": 18,
+        "angleDeg": 2.99,
+        "onePixelErrorMaxCm": 36.7,
+        "async8msErrorCm": 110.8
+      }
+    ],
+    "velocity": [
+      3,
+      24,
+      2
+    ],
+    "limitations": "Ideal synthetic projection/triangulation, not real measurement. Time transport uses known exact model in synthetic test."
+  },
+  "fullMatchPass": false,
+  "referenceComplete": false
+}
