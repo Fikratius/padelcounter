@@ -49,7 +49,12 @@ function solve(samples,t,wall=null,kink=true){
   const i=axes.length+(kink?3*arc:0);
   return Math.sqrt(Math.max(0,...P.slice(i,i+3).map(row=>row.slice(i,i+3).reduce((a,v)=>a+Math.abs(v),0)))*2*Math.max(1,chi)/T**2+1);
  });
- return {position,velocity,velocitySigma,cost,chi,sigma,peak:Math.max(...residual),points};
+ // Covariance of a fitted position at any time on the selected arc.
+ function positionSigma(time,arc=0){
+  const {H}=model({t:time,arc}),M=H.map(a=>H.map(b=>a.reduce((s,v,i)=>s+v*dot(P[i],b),0)));
+  return Math.sqrt(Math.max(0,...M.map(row=>row.reduce((s,v)=>s+Math.abs(v),0)))*2*Math.max(1,chi)+.0025);
+ }
+ return {position,velocity,velocitySigma,cost,chi,sigma,peak:Math.max(...residual),points,positionSigma};
 }
 function collect(pre,post){
  const samples=[],origins=new Map();let last=-Infinity,side=null;
