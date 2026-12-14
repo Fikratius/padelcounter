@@ -4,12 +4,13 @@
 const {detect,response,kernel}=require('../vision/temporal-pixel');
 const {createIMMFlightTracker}=require('../vision/imm-flight');
 const {scanGlassRays}=require('../vision/glass-ray-fit');
+const {scanMonoGlass}=require('../vision/mono-glass-fit');
 const {audioFeatures,associateAudioInterval}=require('../vision/impact-audio');
 const {valid}=require('../vision/ray-flight');
 const {runFeedbackPixels}=require('../vision/feedback-pixels');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
-function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,impactFeedback=false,jointFeedback=false,calibration=null,audio=null,immOptions={},glassOptions={}}={}){
+function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,impactFeedback=false,jointFeedback=false,calibration=null,audio=null,immOptions={},glassOptions={},monoGlassResearch=false}={}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid multimodal timeline');
  const index=new Map(frames.map((f,i)=>[f.t,i])),by=new Map(cameras.map(c=>[c.id,c]));
  if(by.size!==cameras.length)throw Error('duplicate camera calibration');
@@ -68,6 +69,10 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
  const glass=scanGlassRays(rows,glassOptions);
  // Time alignment is supplied by caller, never inferred from collision truth.
  const events=Array.isArray(audio?.events)?audio.events.map(e=>({...e,features:e.pcm?audioFeatures(e.pcm,e.hz):e.features??null})).filter(e=>e.observed===true&&Number.isFinite(e.t)&&Number.isFinite(e.readyAt)&&e.readyAt>=e.t&&e.readyAt<=audio.availableThrough):[];
+ const monoGlass=monoGlassResearch?(()=>{const m=scanMonoGlass(rows,typeof monoGlassResearch==='object'?monoGlassResearch:{});return {...m,events:m.events.map(e=>{
+  const acoustic=audio?.clockCertified===true?associateAudioInterval(e,events,audio):null;
+  return {...e,readyAt:acoustic?Math.max(e.readyAt,acoustic.readyAt):e.readyAt,acoustic,depthIdentified:false,immSeedEligible:false,confirmed:false,scoreEligible:false};
+ })};})():null;
  const contacts=glass.events.map(e=>{
   const span=glassOptions.arcSpan??.20;
   const support=rows.filter(f=>f.t>=e.t-(glassOptions.maxGap??.24)-span&&f.t<=e.readyAt);
@@ -99,6 +104,6 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
   }
   return {...o,readyAt:guidedReady,observed:false,stereoObserved:false,confirmed:false,identityCertified:false,modelAssisted:true};
  });
- return {diagnostics,...(feedback?{feedback:{diagnostics:feedback.diagnostics,journal:feedback.journal}}:{}),trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
+ return {diagnostics,...(monoGlassResearch?{monoGlass}:{}),...(feedback?{feedback:{diagnostics:feedback.diagnostics,journal:feedback.journal}}:{}),trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
 }
 module.exports={runMultimodal};
