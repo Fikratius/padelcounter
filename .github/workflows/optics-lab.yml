@@ -1,0 +1,34 @@
+name: SWOOSH optics lab
+on:
+  push:
+    branches: [swoosh/optics-lab]
+    paths:
+      - 'research/optics-lab/**'
+      - '.github/workflows/optics-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p dist/optics-lab
+          node research/optics-lab/sweep.js dist/optics-lab/geometry.json
+          node research/optics-lab/score-ab.js dist/optics-lab/score.json
+      - run: node research/optics-lab/check-results.js dist/optics-lab/geometry.json dist/optics-lab/score.json
+      - run: |
+          node research/optics-lab/asymmetric.js dist/optics-lab/asymmetric.json
+          node research/optics-lab/noise-ab.js dist/optics-lab/noise.json
+          node research/optics-lab/camera-model-ab.js dist/optics-lab/cameras.json
+          node research/optics-lab/native-fps.js dist/optics-lab/native-fps.json
+      - run: node -e "const a=require('./dist/optics-lab/cameras.json'),b=require('./dist/optics-lab/native-fps.json');if(a.search.rows.length!==576||a.validation.length!==64||b.rows.length!==12)throw Error('camera sweep incomplete')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SWOOSH-optics-lab
+          path: dist/optics-lab/*.json

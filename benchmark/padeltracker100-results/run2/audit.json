@@ -1,0 +1,300 @@
+{
+  "sources": [
+    {
+      "match": "2022_BCN_FinalM_1",
+      "ballSHA256": "069bccb3e87cd53ffc0c2ea598f7e9513a65c19b861ffb3f6fb12d45d22d7f92",
+      "predictionsSHA256": "a1b324724daa281eeed4ee40175c41acaac200b6a41275e27da2eab2f483216a",
+      "lastBallFrame": 21472,
+      "videoFrames": 53953,
+      "missingImageIDs": [
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389
+      ]
+    },
+    {
+      "match": "2022_BCN_FinalF_1",
+      "ballSHA256": "e2de44abd3de0c3056ce1e8783fde1f067440aa6d20e9bce4d3729ba3f1cafc6",
+      "predictionsSHA256": "ff184baf31d4f56fb6ebb1d7333468a05b03ab00e705a6c490546fe59ec065e4",
+      "lastBallFrame": 45933,
+      "videoFrames": 45934,
+      "missingImageIDs": []
+    }
+  ],
+  "tolerances": [
+    5,
+    10,
+    15
+  ],
+  "M": {
+    "counts": {
+      "positive": 105,
+      "unknown": 194,
+      "missing": 1,
+      "ambiguous": 0
+    },
+    "models": {
+      "color_motion": {
+        "hits": [
+          22,
+          28,
+          29
+        ],
+        "noCenter": 66,
+        "wrongAt10": 11,
+        "beyond200": 9,
+        "medianPx": 2.6348861455478425,
+        "onlyAt10": 23,
+        "predictionsWithoutBallLabel": 50
+      },
+      "yolov8n_coco": {
+        "hits": [
+          12,
+          15,
+          15
+        ],
+        "noCenter": 88,
+        "wrongAt10": 2,
+        "beyond200": 2,
+        "medianPx": 2.0487591879161977,
+        "onlyAt10": 10,
+        "predictionsWithoutBallLabel": 31
+      }
+    },
+    "fallbackAt10": [
+      {
+        "first": "color_motion",
+        "backup": "yolov8n_coco",
+        "extraHits": 9,
+        "extraWrong": 1,
+        "extraUnknown": 19,
+        "totalHits": 37
+      },
+      {
+        "first": "yolov8n_coco",
+        "backup": "color_motion",
+        "extraHits": 22,
+        "extraWrong": 10,
+        "extraUnknown": 38,
+        "totalHits": 37
+      }
+    ],
+    "anyCorrectAt10": 38
+  },
+  "F": {
+    "counts": {
+      "positive": 252,
+      "unknown": 48,
+      "missing": 0,
+      "ambiguous": 0
+    },
+    "models": {
+      "color_motion": {
+        "hits": [
+          52,
+          62,
+          62
+        ],
+        "noCenter": 181,
+        "wrongAt10": 9,
+        "beyond200": 9,
+        "medianPx": 2.8824165209074257,
+        "onlyAt10": 52,
+        "predictionsWithoutBallLabel": 9
+      },
+      "yolov8n_coco": {
+        "hits": [
+          37,
+          45,
+          46
+        ],
+        "noCenter": 193,
+        "wrongAt10": 14,
+        "beyond200": 7,
+        "medianPx": 3.7698577812163356,
+        "onlyAt10": 35,
+        "predictionsWithoutBallLabel": 4
+      }
+    },
+    "fallbackAt10": [
+      {
+        "first": "color_motion",
+        "backup": "yolov8n_coco",
+        "extraHits": 35,
+        "extraWrong": 10,
+        "extraUnknown": 2,
+        "totalHits": 97
+      },
+      {
+        "first": "yolov8n_coco",
+        "backup": "color_motion",
+        "extraHits": 48,
+        "extraWrong": 9,
+        "extraUnknown": 7,
+        "totalHits": 93
+      }
+    ],
+    "anyCorrectAt10": 97
+  },
+  "all": {
+    "counts": {
+      "positive": 357,
+      "unknown": 242,
+      "missing": 1,
+      "ambiguous": 0
+    },
+    "models": {
+      "color_motion": {
+        "hits": [
+          74,
+          90,
+          91
+        ],
+        "noCenter": 247,
+        "wrongAt10": 20,
+        "beyond200": 18,
+        "medianPx": 2.721959272001205,
+        "onlyAt10": 75,
+        "predictionsWithoutBallLabel": 59
+      },
+      "yolov8n_coco": {
+        "hits": [
+          49,
+          60,
+          61
+        ],
+        "noCenter": 281,
+        "wrongAt10": 16,
+        "beyond200": 9,
+        "medianPx": 3.444193055476979,
+        "onlyAt10": 45,
+        "predictionsWithoutBallLabel": 35
+      }
+    },
+    "fallbackAt10": [
+      {
+        "first": "color_motion",
+        "backup": "yolov8n_coco",
+        "extraHits": 44,
+        "extraWrong": 11,
+        "extraUnknown": 21,
+        "totalHits": 134
+      },
+      {
+        "first": "yolov8n_coco",
+        "backup": "color_motion",
+        "extraHits": 70,
+        "extraWrong": 19,
+        "extraUnknown": 45,
+        "totalHits": 130
+      }
+    ],
+    "anyCorrectAt10": 135
+  },
+  "subgroups": {
+    "under20px": {
+      "n": 233,
+      "hitsAt10": {
+        "color_motion": 59,
+        "yolov8n_coco": 45
+      }
+    },
+    "atLeast20px": {
+      "n": 119,
+      "hitsAt10": {
+        "color_motion": 30,
+        "yolov8n_coco": 15
+      }
+    },
+    "noPrevious": {
+      "n": 5,
+      "hitsAt10": {
+        "color_motion": 1,
+        "yolov8n_coco": 0
+      }
+    },
+    "shotWindow": {
+      "n": 88,
+      "hitsAt10": {
+        "color_motion": 23,
+        "yolov8n_coco": 12
+      }
+    },
+    "outsideShotWindow": {
+      "n": 133,
+      "hitsAt10": {
+        "color_motion": 34,
+        "yolov8n_coco": 24
+      }
+    },
+    "noShotLabel": {
+      "n": 136,
+      "hitsAt10": {
+        "color_motion": 33,
+        "yolov8n_coco": 24
+      }
+    }
+  }
+}

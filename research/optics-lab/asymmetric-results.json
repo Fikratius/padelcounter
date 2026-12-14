@@ -1,0 +1,1069 @@
+{
+  "search": {
+    "seed": 42,
+    "fps": 20,
+    "frames": 6481,
+    "points": 66,
+    "rows": [
+      {
+        "id": "0.3/3840/130/0/3840/130/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5811,
+        "stereo": 5128,
+        "usable": 5058,
+        "nearTotal": 607,
+        "nearMono": 286,
+        "nearUsable": 239,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1713,
+        "endTotal": 66,
+        "endUsable": 38,
+        "monoPct": 89.66208918376793,
+        "usablePct": 78.04351180373399,
+        "nearMonoPct": 47.1169686985173,
+        "nearPct": 39.373970345963755,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 77.51131221719457,
+        "endPct": 57.57575757575758,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/130/0/3840/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5798,
+        "stereo": 5018,
+        "usable": 5013,
+        "nearTotal": 607,
+        "nearMono": 277,
+        "nearUsable": 185,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1778,
+        "endTotal": 66,
+        "endUsable": 47,
+        "monoPct": 89.46150285449777,
+        "usablePct": 77.34917451010647,
+        "nearMonoPct": 45.634266886326195,
+        "nearPct": 30.477759472817134,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.4524886877828,
+        "endPct": 71.21212121212122,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/110/0/3840/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5711,
+        "stereo": 4966,
+        "usable": 4966,
+        "nearTotal": 607,
+        "nearMono": 237,
+        "nearUsable": 149,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1783,
+        "endTotal": 66,
+        "endUsable": 48,
+        "monoPct": 88.11911742015121,
+        "usablePct": 76.6239777812066,
+        "nearMonoPct": 39.04448105436573,
+        "nearPct": 24.546952224052717,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.67873303167421,
+        "endPct": 72.72727272727273,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/130/14/3840/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 14
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5822,
+        "stereo": 4927,
+        "usable": 4922,
+        "nearTotal": 607,
+        "nearMono": 305,
+        "nearUsable": 127,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1778,
+        "endTotal": 66,
+        "endUsable": 47,
+        "monoPct": 89.83181607776578,
+        "usablePct": 75.94507020521525,
+        "nearMonoPct": 50.24711696869852,
+        "nearPct": 20.922570016474463,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.4524886877828,
+        "endPct": 71.21212121212122,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/130/0/3840/90/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5765,
+        "stereo": 4860,
+        "usable": 4855,
+        "nearTotal": 607,
+        "nearMono": 269,
+        "nearUsable": 134,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1778,
+        "endTotal": 66,
+        "endUsable": 47,
+        "monoPct": 88.95232217250424,
+        "usablePct": 74.91127912359204,
+        "nearMonoPct": 44.316309719934104,
+        "nearPct": 22.075782537067546,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.4524886877828,
+        "endPct": 71.21212121212122,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/110/0/3840/90/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5633,
+        "stereo": 4853,
+        "usable": 4853,
+        "nearTotal": 607,
+        "nearMono": 200,
+        "nearUsable": 127,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1783,
+        "endTotal": 66,
+        "endUsable": 48,
+        "monoPct": 86.91559944453016,
+        "usablePct": 74.8804196883197,
+        "nearMonoPct": 32.948929159802304,
+        "nearPct": 20.922570016474463,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.67873303167421,
+        "endPct": 72.72727272727273,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/110/14/3840/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 14
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5772,
+        "stereo": 4842,
+        "usable": 4842,
+        "nearTotal": 607,
+        "nearMono": 283,
+        "nearUsable": 111,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1783,
+        "endTotal": 66,
+        "endUsable": 48,
+        "monoPct": 89.06033019595742,
+        "usablePct": 74.71069279432186,
+        "nearMonoPct": 46.62273476112026,
+        "nearPct": 18.28665568369028,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.67873303167421,
+        "endPct": 72.72727272727273,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/130/14/3840/90/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 14
+          },
+          "b": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5727,
+        "stereo": 4831,
+        "usable": 4826,
+        "nearTotal": 607,
+        "nearMono": 266,
+        "nearUsable": 107,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1778,
+        "endTotal": 66,
+        "endUsable": 47,
+        "monoPct": 88.3659929023299,
+        "usablePct": 74.46381731214319,
+        "nearMonoPct": 43.82207578253707,
+        "nearPct": 17.627677100494235,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.4524886877828,
+        "endPct": 71.21212121212122,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/90/0/3840/90/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5515,
+        "stereo": 4804,
+        "usable": 4804,
+        "nearTotal": 607,
+        "nearMono": 166,
+        "nearUsable": 106,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1783,
+        "endTotal": 66,
+        "endUsable": 48,
+        "monoPct": 85.09489276346243,
+        "usablePct": 74.12436352414751,
+        "nearMonoPct": 27.347611202635914,
+        "nearPct": 17.462932454695224,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.67873303167421,
+        "endPct": 72.72727272727273,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.2/3840/110/0/3840/110/0",
+        "config": {
+          "baseline": 0.2,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5690,
+        "stereo": 5002,
+        "usable": 4794,
+        "nearTotal": 607,
+        "nearMono": 228,
+        "nearUsable": 167,
+        "farTotal": 2210,
+        "farMono": 1992,
+        "farUsable": 1544,
+        "endTotal": 66,
+        "endUsable": 20,
+        "monoPct": 87.7950933497917,
+        "usablePct": 73.97006634778583,
+        "nearMonoPct": 37.56177924217463,
+        "nearPct": 27.512355848434925,
+        "farMonoPct": 90.13574660633485,
+        "farPct": 69.86425339366515,
+        "endPct": 30.303030303030305,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/2560/110/0/2560/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 2560,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 2560,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5711,
+        "stereo": 4966,
+        "usable": 4759,
+        "nearTotal": 607,
+        "nearMono": 237,
+        "nearUsable": 149,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1576,
+        "endTotal": 66,
+        "endUsable": 27,
+        "monoPct": 88.11911742015121,
+        "usablePct": 73.43002623051999,
+        "nearMonoPct": 39.04448105436573,
+        "nearPct": 24.546952224052717,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 71.31221719457014,
+        "endPct": 40.90909090909091,
+        "rawMonoMBps120": 1966.08
+      },
+      {
+        "id": "0.3/3840/110/14/3840/90/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 14
+          },
+          "b": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5667,
+        "stereo": 4756,
+        "usable": 4756,
+        "nearTotal": 607,
+        "nearMono": 244,
+        "nearUsable": 91,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1783,
+        "endTotal": 66,
+        "endUsable": 48,
+        "monoPct": 87.44020984415985,
+        "usablePct": 73.38373707761149,
+        "nearMonoPct": 40.19769357495881,
+        "nearPct": 14.99176276771005,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.67873303167421,
+        "endPct": 72.72727272727273,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.2/3840/110/0/3840/90/0",
+        "config": {
+          "baseline": 0.2,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5623,
+        "stereo": 4891,
+        "usable": 4683,
+        "nearTotal": 607,
+        "nearMono": 198,
+        "nearUsable": 133,
+        "farTotal": 2210,
+        "farMono": 1992,
+        "farUsable": 1544,
+        "endTotal": 66,
+        "endUsable": 20,
+        "monoPct": 86.76130226816849,
+        "usablePct": 72.25736769017126,
+        "nearMonoPct": 32.61943986820428,
+        "nearPct": 21.911037891268535,
+        "farMonoPct": 90.13574660633485,
+        "farPct": 69.86425339366515,
+        "endPct": 30.303030303030305,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.2/3840/110/14/3840/110/0",
+        "config": {
+          "baseline": 0.2,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 14
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5759,
+        "stereo": 4873,
+        "usable": 4665,
+        "nearTotal": 607,
+        "nearMono": 279,
+        "nearUsable": 121,
+        "farTotal": 2210,
+        "farMono": 1992,
+        "farUsable": 1544,
+        "endTotal": 66,
+        "endUsable": 20,
+        "monoPct": 88.85974386668724,
+        "usablePct": 71.97963277272027,
+        "nearMonoPct": 45.96375617792422,
+        "nearPct": 19.934102141680395,
+        "farMonoPct": 90.13574660633485,
+        "farPct": 69.86425339366515,
+        "endPct": 30.303030303030305,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/110/0/3840/75/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 75,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5604,
+        "stereo": 4660,
+        "usable": 4660,
+        "nearTotal": 607,
+        "nearMono": 193,
+        "nearUsable": 91,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1783,
+        "endTotal": 66,
+        "endUsable": 48,
+        "monoPct": 86.46813763308131,
+        "usablePct": 71.90248418453942,
+        "nearMonoPct": 31.795716639209225,
+        "nearPct": 14.99176276771005,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.67873303167421,
+        "endPct": 72.72727272727273,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.2/3840/90/0/3840/90/0",
+        "config": {
+          "baseline": 0.2,
+          "a": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5483,
+        "stereo": 4864,
+        "usable": 4656,
+        "nearTotal": 607,
+        "nearMono": 148,
+        "nearUsable": 121,
+        "farTotal": 2210,
+        "farMono": 1992,
+        "farUsable": 1544,
+        "endTotal": 66,
+        "endUsable": 20,
+        "monoPct": 84.60114179910508,
+        "usablePct": 71.84076531399475,
+        "nearMonoPct": 24.382207578253706,
+        "nearPct": 19.934102141680395,
+        "farMonoPct": 90.13574660633485,
+        "farPct": 69.86425339366515,
+        "endPct": 30.303030303030305,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/130/0/3840/75/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 75,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5743,
+        "stereo": 4660,
+        "usable": 4655,
+        "nearTotal": 607,
+        "nearMono": 269,
+        "nearUsable": 91,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1778,
+        "endTotal": 66,
+        "endUsable": 47,
+        "monoPct": 88.61286838450856,
+        "usablePct": 71.82533559635858,
+        "nearMonoPct": 44.316309719934104,
+        "nearPct": 14.99176276771005,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.4524886877828,
+        "endPct": 71.21212121212122,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/2560/110/0/2560/90/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 2560,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 2560,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5633,
+        "stereo": 4853,
+        "usable": 4646,
+        "nearTotal": 607,
+        "nearMono": 200,
+        "nearUsable": 127,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1576,
+        "endTotal": 66,
+        "endUsable": 27,
+        "monoPct": 86.91559944453016,
+        "usablePct": 71.68646813763309,
+        "nearMonoPct": 32.948929159802304,
+        "nearPct": 20.922570016474463,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 71.31221719457014,
+        "endPct": 40.90909090909091,
+        "rawMonoMBps120": 1966.08
+      },
+      {
+        "id": "0.3/3840/90/0/3840/75/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 90,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 75,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5451,
+        "stereo": 4646,
+        "usable": 4646,
+        "nearTotal": 607,
+        "nearMono": 152,
+        "nearUsable": 77,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1783,
+        "endTotal": 66,
+        "endUsable": 48,
+        "monoPct": 84.10739083474772,
+        "usablePct": 71.68646813763309,
+        "nearMonoPct": 25.041186161449755,
+        "nearPct": 12.685337726523889,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.67873303167421,
+        "endPct": 72.72727272727273,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/3840/130/14/3840/75/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 14
+          },
+          "b": {
+            "width": 3840,
+            "fov": 75,
+            "yaw": 0
+          }
+        },
+        "total": 6481,
+        "monoOrStereo": 5692,
+        "stereo": 4644,
+        "usable": 4639,
+        "nearTotal": 607,
+        "nearMono": 254,
+        "nearUsable": 76,
+        "farTotal": 2210,
+        "farMono": 1998,
+        "farUsable": 1778,
+        "endTotal": 66,
+        "endUsable": 47,
+        "monoPct": 87.82595278506403,
+        "usablePct": 71.5784601141799,
+        "nearMonoPct": 41.845140032948926,
+        "nearPct": 12.520593080724877,
+        "farMonoPct": 90.40723981900453,
+        "farPct": 80.4524886877828,
+        "endPct": 71.21212121212122,
+        "rawMonoMBps120": 4423.68
+      }
+    ],
+    "configurations": 345
+  },
+  "validation": {
+    "seed": 137,
+    "fps": 120,
+    "rows": [
+      {
+        "id": "0.12/1280/110/25/1280/110/25",
+        "config": {
+          "baseline": 0.12,
+          "a": {
+            "width": 1280,
+            "fov": 110,
+            "yaw": 25
+          },
+          "b": {
+            "width": 1280,
+            "fov": 110,
+            "yaw": 25
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 28806,
+        "stereo": 13327,
+        "usable": 5203,
+        "nearTotal": 4085,
+        "nearMono": 2459,
+        "nearUsable": 387,
+        "farTotal": 14715,
+        "farMono": 3824,
+        "farUsable": 0,
+        "endTotal": 458,
+        "endUsable": 0,
+        "monoPct": 66.20547000689497,
+        "usablePct": 11.958170535509078,
+        "nearMonoPct": 60.195838433292536,
+        "nearPct": 9.473684210526315,
+        "farMonoPct": 25.98708800543663,
+        "farPct": 0,
+        "endPct": 0,
+        "rawMonoMBps120": 491.52
+      },
+      {
+        "id": "0.3/2560/110/0/2560/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 2560,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 2560,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 37870,
+        "stereo": 32988,
+        "usable": 31669,
+        "nearTotal": 4085,
+        "nearMono": 1377,
+        "nearUsable": 951,
+        "farTotal": 14715,
+        "farMono": 13188,
+        "farUsable": 10398,
+        "endTotal": 458,
+        "endUsable": 178,
+        "monoPct": 87.03746265226384,
+        "usablePct": 72.7855665364284,
+        "nearMonoPct": 33.70869033047735,
+        "nearPct": 23.28029375764994,
+        "farMonoPct": 89.62283384301733,
+        "farPct": 70.66258919469928,
+        "endPct": 38.8646288209607,
+        "rawMonoMBps120": 1966.08
+      },
+      {
+        "id": "0.3/3840/130/0/3840/130/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 38552,
+        "stereo": 33957,
+        "usable": 33536,
+        "nearTotal": 4085,
+        "nearMono": 1676,
+        "nearUsable": 1354,
+        "farTotal": 14715,
+        "farMono": 13188,
+        "farUsable": 11296,
+        "endTotal": 458,
+        "endUsable": 280,
+        "monoPct": 88.60491840956102,
+        "usablePct": 77.07653413008504,
+        "nearMonoPct": 41.028151774785805,
+        "nearPct": 33.145654834761324,
+        "farMonoPct": 89.62283384301733,
+        "farPct": 76.76520557254503,
+        "endPct": 61.1353711790393,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/2560/130/0/2560/130/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 2560,
+            "fov": 130,
+            "yaw": 0
+          },
+          "b": {
+            "width": 2560,
+            "fov": 130,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 38398,
+        "stereo": 33843,
+        "usable": 23869,
+        "nearTotal": 4085,
+        "nearMono": 1676,
+        "nearUsable": 1354,
+        "farTotal": 14715,
+        "farMono": 13034,
+        "farUsable": 1774,
+        "endTotal": 458,
+        "endUsable": 10,
+        "monoPct": 88.25097678694553,
+        "usablePct": 54.85865318317628,
+        "nearMonoPct": 41.028151774785805,
+        "nearPct": 33.145654834761324,
+        "farMonoPct": 88.57628270472307,
+        "farPct": 12.055725450220864,
+        "endPct": 2.183406113537118,
+        "rawMonoMBps120": 1966.08
+      },
+      {
+        "id": "0.3/2560/110/0/2560/90/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 2560,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 2560,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 37427,
+        "stereo": 32238,
+        "usable": 30919,
+        "nearTotal": 4085,
+        "nearMono": 1226,
+        "nearUsable": 812,
+        "farTotal": 14715,
+        "farMono": 13188,
+        "farUsable": 10398,
+        "endTotal": 458,
+        "endUsable": 178,
+        "monoPct": 86.01930590668812,
+        "usablePct": 71.06182486784647,
+        "nearMonoPct": 30.012239902080783,
+        "nearPct": 19.877600979192167,
+        "farMonoPct": 89.62283384301733,
+        "farPct": 70.66258919469928,
+        "endPct": 38.8646288209607,
+        "rawMonoMBps120": 1966.08
+      },
+      {
+        "id": "0.3/3840/130/0/3840/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 3840,
+            "fov": 130,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 38424,
+        "stereo": 33270,
+        "usable": 33200,
+        "nearTotal": 4085,
+        "nearMono": 1592,
+        "nearUsable": 1089,
+        "farTotal": 14715,
+        "farMono": 13188,
+        "farUsable": 11647,
+        "endTotal": 458,
+        "endUsable": 305,
+        "monoPct": 88.31073316478971,
+        "usablePct": 76.30429786256033,
+        "nearMonoPct": 38.971848225214195,
+        "nearPct": 26.658506731946144,
+        "farMonoPct": 89.62283384301733,
+        "farPct": 79.15052667346245,
+        "endPct": 66.5938864628821,
+        "rawMonoMBps120": 4423.68
+      },
+      {
+        "id": "0.3/1280/110/0/3840/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 1280,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 3840,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 37392,
+        "stereo": 19508,
+        "usable": 19366,
+        "nearTotal": 4085,
+        "nearMono": 1377,
+        "nearUsable": 951,
+        "farTotal": 14715,
+        "farMono": 12807,
+        "farUsable": 0,
+        "endTotal": 458,
+        "endUsable": 10,
+        "monoPct": 85.93886462882097,
+        "usablePct": 44.50930820501034,
+        "nearMonoPct": 33.70869033047735,
+        "nearPct": 23.28029375764994,
+        "farMonoPct": 87.03363914373088,
+        "farPct": 0,
+        "endPct": 2.183406113537118,
+        "rawMonoMBps120": 2457.6
+      },
+      {
+        "id": "0.3/1280/150/14/1280/110/0",
+        "config": {
+          "baseline": 0.3,
+          "a": {
+            "width": 1280,
+            "fov": 150,
+            "yaw": 14
+          },
+          "b": {
+            "width": 1280,
+            "fov": 110,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 22709,
+        "stereo": 6241,
+        "usable": 6121,
+        "nearTotal": 4085,
+        "nearMono": 1832,
+        "nearUsable": 885,
+        "farTotal": 14715,
+        "farMono": 0,
+        "farUsable": 0,
+        "endTotal": 458,
+        "endUsable": 0,
+        "monoPct": 52.19259940243622,
+        "usablePct": 14.068030337853367,
+        "nearMonoPct": 44.847001223990205,
+        "nearPct": 21.664626682986537,
+        "farMonoPct": 0,
+        "farPct": 0,
+        "endPct": 0,
+        "rawMonoMBps120": 491.52
+      },
+      {
+        "id": "0.4/1280/110/0/1280/90/0",
+        "config": {
+          "baseline": 0.4,
+          "a": {
+            "width": 1280,
+            "fov": 110,
+            "yaw": 0
+          },
+          "b": {
+            "width": 1280,
+            "fov": 90,
+            "yaw": 0
+          }
+        },
+        "total": 43510,
+        "monoOrStereo": 22269,
+        "stereo": 18120,
+        "usable": 17957,
+        "nearTotal": 4085,
+        "nearMono": 1264,
+        "nearUsable": 780,
+        "farTotal": 14715,
+        "farMono": 0,
+        "farUsable": 0,
+        "endTotal": 458,
+        "endUsable": 13,
+        "monoPct": 51.18133762353482,
+        "usablePct": 41.27097219030108,
+        "nearMonoPct": 30.94247246022032,
+        "nearPct": 19.094247246022032,
+        "farMonoPct": 0,
+        "farPct": 0,
+        "endPct": 2.8384279475982535,
+        "rawMonoMBps120": 491.52
+      }
+    ]
+  },
+  "limitations": [
+    "Same synthetic trajectories and five-ray model as first experiment; no pixels or actual optics.",
+    "Same-side two cameras only. Independent horizontal/vertical rectilinear FOV; vertical 90 degrees even for narrow horizontal lens, not a sensor SKU.",
+    "Asymmetric pixel uncertainty uses each camera focal length. Criteria: 4px diameter, 3/5 visible rays, blur <= diameter, .5px assumed error, sin(angle)>=.015 and sigma<=.25m.",
+    "Mono coverage is not 3D or scoring coverage.",
+    "Layout search uses seed 42, validation seed 137; same simulator, not independent real matches.",
+    "Mixed resolution is not an equal bandwidth comparison to identical 2560 cameras."
+  ]
+}

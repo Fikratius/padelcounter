@@ -1,0 +1,1199 @@
+{
+  "baseline": [
+    {
+      "match": "2022_BCN_FinalM_1",
+      "ballSHA256": "069bccb3e87cd53ffc0c2ea598f7e9513a65c19b861ffb3f6fb12d45d22d7f92",
+      "predictionsSHA256": "8582ec013eb73262035f8f6f7e350a31cfc1d4e90804a2af09ebf6a36bc70283",
+      "lastBallFrame": 21472,
+      "videoFrames": 53953,
+      "missingImageIDs": [
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389
+      ]
+    },
+    {
+      "match": "2022_BCN_FinalF_1",
+      "ballSHA256": "e2de44abd3de0c3056ce1e8783fde1f067440aa6d20e9bce4d3729ba3f1cafc6",
+      "predictionsSHA256": "afcd24032794b2715ce74d61a3776f78262a74a7020c29d10de7842864df8d56",
+      "lastBallFrame": 45933,
+      "videoFrames": 45934,
+      "missingImageIDs": []
+    }
+  ],
+  "padel": [
+    {
+      "match": "2022_BCN_FinalM_1",
+      "ballSHA256": "069bccb3e87cd53ffc0c2ea598f7e9513a65c19b861ffb3f6fb12d45d22d7f92",
+      "predictionsSHA256": "0dce7933a3c18d32c189ca7ef620646957e09c5d783b4a787cb2f42434e2858c",
+      "lastBallFrame": 21472,
+      "videoFrames": 53953,
+      "missingImageIDs": [
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389
+      ]
+    },
+    {
+      "match": "2022_BCN_FinalF_1",
+      "ballSHA256": "e2de44abd3de0c3056ce1e8783fde1f067440aa6d20e9bce4d3729ba3f1cafc6",
+      "predictionsSHA256": "b4e462a91df3f11593141112078a896b850a4f7eb8387b220422c79fcb252237",
+      "lastBallFrame": 45933,
+      "videoFrames": 45934,
+      "missingImageIDs": []
+    }
+  ],
+  "splitSizesAndPositives": {
+    "train": [
+      24780,
+      18365
+    ],
+    "val": [
+      3097,
+      2311
+    ],
+    "test": [
+      3098,
+      2299
+    ]
+  },
+  "msPerTarget": 1597.4219918915817,
+  "tolerances": [
+    5,
+    10,
+    15
+  ],
+  "groups": {
+    "all": {
+      "counts": {
+        "positive": 355,
+        "unknown": 244,
+        "missing": 1,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            83,
+            99,
+            102
+          ],
+          "noCenter": 241,
+          "wrongAt10": 15,
+          "beyond200": 12,
+          "medianPx": 2.641488496603386,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 52
+        },
+        "yolov8n_coco": {
+          "hits": [
+            44,
+            52,
+            53
+          ],
+          "noCenter": 292,
+          "wrongAt10": 11,
+          "beyond200": 6,
+          "medianPx": 3.3055801073988205,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 37
+        },
+        "wasb_tennis": {
+          "hits": [
+            183,
+            219,
+            235
+          ],
+          "noCenter": 110,
+          "wrongAt10": 26,
+          "beyond200": 3,
+          "medianPx": 2.807926111449922,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 103
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            228,
+            277,
+            299
+          ],
+          "noCenter": 33,
+          "wrongAt10": 45,
+          "beyond200": 9,
+          "medianPx": 2.8018677438506687,
+          "onlyAt10": 7,
+          "predictionsWithoutBallLabel": 144
+        },
+        "yolov8n_padel": {
+          "hits": [
+            318,
+            326,
+            331
+          ],
+          "noCenter": 20,
+          "wrongAt10": 9,
+          "beyond200": 0,
+          "medianPx": 0.45041701839171056,
+          "onlyAt10": 36,
+          "predictionsWithoutBallLabel": 19
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 26,
+          "extraWrong": 1,
+          "extraUnknown": 3,
+          "totalHits": 303
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 11,
+          "extraWrong": 3,
+          "extraUnknown": 128,
+          "totalHits": 337
+        }
+      ],
+      "anyCorrectAt10": 343,
+      "positiveNearTrain": 355,
+      "pairedAt10": {
+        "both": 262,
+        "onlyPadel": 64,
+        "neither": 14,
+        "onlyTrackNet": 15
+      }
+    },
+    "estimatedTrain": {
+      "counts": {
+        "positive": 128,
+        "unknown": 33,
+        "missing": 0,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            37,
+            42,
+            45
+          ],
+          "noCenter": 81,
+          "wrongAt10": 5,
+          "beyond200": 2,
+          "medianPx": 2.758373615013012,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 7
+        },
+        "yolov8n_coco": {
+          "hits": [
+            16,
+            18,
+            18
+          ],
+          "noCenter": 108,
+          "wrongAt10": 2,
+          "beyond200": 1,
+          "medianPx": 3.2423637426220657,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 3
+        },
+        "wasb_tennis": {
+          "hits": [
+            67,
+            85,
+            90
+          ],
+          "noCenter": 35,
+          "wrongAt10": 8,
+          "beyond200": 0,
+          "medianPx": 2.860441197197219,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 12
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            82,
+            99,
+            109
+          ],
+          "noCenter": 12,
+          "wrongAt10": 17,
+          "beyond200": 4,
+          "medianPx": 2.924281720012233,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 16
+        },
+        "yolov8n_padel": {
+          "hits": [
+            116,
+            120,
+            121
+          ],
+          "noCenter": 6,
+          "wrongAt10": 2,
+          "beyond200": 0,
+          "medianPx": 0.4360142904385332,
+          "onlyAt10": 15,
+          "predictionsWithoutBallLabel": 2
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 9,
+          "extraWrong": 0,
+          "extraUnknown": 1,
+          "totalHits": 108
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 3,
+          "extraWrong": 0,
+          "extraUnknown": 15,
+          "totalHits": 123
+        }
+      ],
+      "anyCorrectAt10": 124,
+      "positiveNearTrain": 128,
+      "pairedAt10": {
+        "both": 95,
+        "onlyPadel": 25,
+        "neither": 4,
+        "onlyTrackNet": 4
+      }
+    },
+    "estimatedVal": {
+      "counts": {
+        "positive": 13,
+        "unknown": 4,
+        "missing": 0,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            5,
+            5,
+            5
+          ],
+          "noCenter": 7,
+          "wrongAt10": 1,
+          "beyond200": 1,
+          "medianPx": 3.239678623700517,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 1
+        },
+        "yolov8n_coco": {
+          "hits": [
+            0,
+            1,
+            1
+          ],
+          "noCenter": 12,
+          "wrongAt10": 0,
+          "beyond200": 0,
+          "medianPx": 6.033686146739187,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 0
+        },
+        "wasb_tennis": {
+          "hits": [
+            4,
+            5,
+            7
+          ],
+          "noCenter": 6,
+          "wrongAt10": 2,
+          "beyond200": 0,
+          "medianPx": 1.7908356072730094,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 0
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            7,
+            9,
+            11
+          ],
+          "noCenter": 2,
+          "wrongAt10": 2,
+          "beyond200": 0,
+          "medianPx": 2.171779224507006,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 1
+        },
+        "yolov8n_padel": {
+          "hits": [
+            12,
+            13,
+            13
+          ],
+          "noCenter": 0,
+          "wrongAt10": 0,
+          "beyond200": 0,
+          "medianPx": 0.4247810586604845,
+          "onlyAt10": 3,
+          "predictionsWithoutBallLabel": 1
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 2,
+          "extraWrong": 0,
+          "extraUnknown": 1,
+          "totalHits": 11
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 0,
+          "extraWrong": 0,
+          "extraUnknown": 1,
+          "totalHits": 13
+        }
+      ],
+      "anyCorrectAt10": 13,
+      "positiveNearTrain": 13,
+      "pairedAt10": {
+        "onlyPadel": 4,
+        "both": 9
+      }
+    },
+    "outsideTrainVal": {
+      "counts": {
+        "positive": 214,
+        "unknown": 207,
+        "missing": 1,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            41,
+            52,
+            52
+          ],
+          "noCenter": 153,
+          "wrongAt10": 9,
+          "beyond200": 9,
+          "medianPx": 2.5963917269934726,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 44
+        },
+        "yolov8n_coco": {
+          "hits": [
+            28,
+            33,
+            34
+          ],
+          "noCenter": 172,
+          "wrongAt10": 9,
+          "beyond200": 5,
+          "medianPx": 3.393189096707194,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 34
+        },
+        "wasb_tennis": {
+          "hits": [
+            112,
+            129,
+            138
+          ],
+          "noCenter": 69,
+          "wrongAt10": 16,
+          "beyond200": 3,
+          "medianPx": 2.767506607497745,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 91
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            139,
+            169,
+            179
+          ],
+          "noCenter": 19,
+          "wrongAt10": 26,
+          "beyond200": 5,
+          "medianPx": 2.6867266329122534,
+          "onlyAt10": 6,
+          "predictionsWithoutBallLabel": 127
+        },
+        "yolov8n_padel": {
+          "hits": [
+            190,
+            193,
+            197
+          ],
+          "noCenter": 14,
+          "wrongAt10": 7,
+          "beyond200": 0,
+          "medianPx": 0.46720495352478564,
+          "onlyAt10": 18,
+          "predictionsWithoutBallLabel": 16
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 15,
+          "extraWrong": 1,
+          "extraUnknown": 1,
+          "totalHits": 184
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 8,
+          "extraWrong": 3,
+          "extraUnknown": 112,
+          "totalHits": 201
+        }
+      ],
+      "anyCorrectAt10": 206,
+      "positiveNearTrain": 214,
+      "pairedAt10": {
+        "both": 158,
+        "onlyPadel": 35,
+        "neither": 10,
+        "onlyTrackNet": 11
+      }
+    },
+    "allM": {
+      "counts": {
+        "positive": 103,
+        "unknown": 196,
+        "missing": 1,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            25,
+            29,
+            31
+          ],
+          "noCenter": 66,
+          "wrongAt10": 8,
+          "beyond200": 6,
+          "medianPx": 3.3285319586869573,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 44
+        },
+        "yolov8n_coco": {
+          "hits": [
+            12,
+            14,
+            14
+          ],
+          "noCenter": 88,
+          "wrongAt10": 1,
+          "beyond200": 0,
+          "medianPx": 2.1520458728557865,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 33
+        },
+        "wasb_tennis": {
+          "hits": [
+            52,
+            62,
+            65
+          ],
+          "noCenter": 37,
+          "wrongAt10": 4,
+          "beyond200": 0,
+          "medianPx": 2.7630524090315167,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 93
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            62,
+            74,
+            82
+          ],
+          "noCenter": 14,
+          "wrongAt10": 15,
+          "beyond200": 3,
+          "medianPx": 2.773589731737563,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 130
+        },
+        "yolov8n_padel": {
+          "hits": [
+            91,
+            95,
+            96
+          ],
+          "noCenter": 5,
+          "wrongAt10": 3,
+          "beyond200": 0,
+          "medianPx": 0.47696812475926176,
+          "onlyAt10": 14,
+          "predictionsWithoutBallLabel": 12
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 11,
+          "extraWrong": 0,
+          "extraUnknown": 0,
+          "totalHits": 85
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 1,
+          "extraWrong": 1,
+          "extraUnknown": 118,
+          "totalHits": 96
+        }
+      ],
+      "anyCorrectAt10": 96,
+      "positiveNearTrain": 103,
+      "pairedAt10": {
+        "both": 73,
+        "onlyPadel": 22,
+        "neither": 7,
+        "onlyTrackNet": 1
+      }
+    },
+    "allF": {
+      "counts": {
+        "positive": 252,
+        "unknown": 48,
+        "missing": 0,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            58,
+            70,
+            71
+          ],
+          "noCenter": 175,
+          "wrongAt10": 7,
+          "beyond200": 6,
+          "medianPx": 2.4421814019437718,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 8
+        },
+        "yolov8n_coco": {
+          "hits": [
+            32,
+            38,
+            39
+          ],
+          "noCenter": 204,
+          "wrongAt10": 10,
+          "beyond200": 6,
+          "medianPx": 3.7312040278533933,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 4
+        },
+        "wasb_tennis": {
+          "hits": [
+            131,
+            157,
+            170
+          ],
+          "noCenter": 73,
+          "wrongAt10": 22,
+          "beyond200": 3,
+          "medianPx": 2.8382492637261776,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 10
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            166,
+            203,
+            217
+          ],
+          "noCenter": 19,
+          "wrongAt10": 30,
+          "beyond200": 6,
+          "medianPx": 2.8301457559637746,
+          "onlyAt10": 6,
+          "predictionsWithoutBallLabel": 14
+        },
+        "yolov8n_padel": {
+          "hits": [
+            227,
+            231,
+            235
+          ],
+          "noCenter": 15,
+          "wrongAt10": 6,
+          "beyond200": 0,
+          "medianPx": 0.4342616109706747,
+          "onlyAt10": 22,
+          "predictionsWithoutBallLabel": 7
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 15,
+          "extraWrong": 1,
+          "extraUnknown": 3,
+          "totalHits": 218
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 10,
+          "extraWrong": 2,
+          "extraUnknown": 10,
+          "totalHits": 241
+        }
+      ],
+      "anyCorrectAt10": 247,
+      "positiveNearTrain": 252,
+      "pairedAt10": {
+        "both": 189,
+        "neither": 7,
+        "onlyPadel": 42,
+        "onlyTrackNet": 14
+      }
+    },
+    "allFast": {
+      "counts": {
+        "positive": 125,
+        "unknown": 0,
+        "missing": 0,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            14,
+            29,
+            32
+          ],
+          "noCenter": 90,
+          "wrongAt10": 6,
+          "beyond200": 3,
+          "medianPx": 5.700464893322271,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 0
+        },
+        "yolov8n_coco": {
+          "hits": [
+            7,
+            14,
+            14
+          ],
+          "noCenter": 106,
+          "wrongAt10": 5,
+          "beyond200": 2,
+          "medianPx": 6.033686146739187,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 0
+        },
+        "wasb_tennis": {
+          "hits": [
+            40,
+            58,
+            71
+          ],
+          "noCenter": 48,
+          "wrongAt10": 19,
+          "beyond200": 2,
+          "medianPx": 4.919728313590745,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 0
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            66,
+            88,
+            102
+          ],
+          "noCenter": 8,
+          "wrongAt10": 29,
+          "beyond200": 6,
+          "medianPx": 4.090870934165464,
+          "onlyAt10": 3,
+          "predictionsWithoutBallLabel": 0
+        },
+        "yolov8n_padel": {
+          "hits": [
+            105,
+            108,
+            112
+          ],
+          "noCenter": 9,
+          "wrongAt10": 8,
+          "beyond200": 0,
+          "medianPx": 0.40391531584785845,
+          "onlyAt10": 15,
+          "predictionsWithoutBallLabel": 0
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 5,
+          "extraWrong": 1,
+          "extraUnknown": 0,
+          "totalHits": 93
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 4,
+          "extraWrong": 3,
+          "extraUnknown": 0,
+          "totalHits": 112
+        }
+      ],
+      "anyCorrectAt10": 117,
+      "positiveNearTrain": 125,
+      "pairedAt10": {
+        "both": 81,
+        "onlyPadel": 27,
+        "neither": 10,
+        "onlyTrackNet": 7
+      }
+    },
+    "outsideTrainValM": {
+      "counts": {
+        "positive": 48,
+        "unknown": 185,
+        "missing": 1,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            9,
+            10,
+            10
+          ],
+          "noCenter": 33,
+          "wrongAt10": 5,
+          "beyond200": 5,
+          "medianPx": 2.6084957350933498,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 41
+        },
+        "yolov8n_coco": {
+          "hits": [
+            6,
+            7,
+            7
+          ],
+          "noCenter": 40,
+          "wrongAt10": 1,
+          "beyond200": 0,
+          "medianPx": 1.854031581745691,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 32
+        },
+        "wasb_tennis": {
+          "hits": [
+            26,
+            29,
+            29
+          ],
+          "noCenter": 19,
+          "wrongAt10": 0,
+          "beyond200": 0,
+          "medianPx": 2.3703107672097237,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 87
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            30,
+            34,
+            37
+          ],
+          "noCenter": 7,
+          "wrongAt10": 7,
+          "beyond200": 1,
+          "medianPx": 2.5967527799157946,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 121
+        },
+        "yolov8n_padel": {
+          "hits": [
+            43,
+            44,
+            45
+          ],
+          "noCenter": 2,
+          "wrongAt10": 2,
+          "beyond200": 0,
+          "medianPx": 0.6051120674421184,
+          "onlyAt10": 6,
+          "predictionsWithoutBallLabel": 12
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 6,
+          "extraWrong": 0,
+          "extraUnknown": 0,
+          "totalHits": 40
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 0,
+          "extraWrong": 1,
+          "extraUnknown": 109,
+          "totalHits": 44
+        }
+      ],
+      "anyCorrectAt10": 44,
+      "positiveNearTrain": 48,
+      "pairedAt10": {
+        "both": 34,
+        "onlyPadel": 10,
+        "neither": 4
+      }
+    },
+    "outsideTrainValF": {
+      "counts": {
+        "positive": 166,
+        "unknown": 22,
+        "missing": 0,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            32,
+            42,
+            42
+          ],
+          "noCenter": 120,
+          "wrongAt10": 4,
+          "beyond200": 4,
+          "medianPx": 2.411625250570724,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 3
+        },
+        "yolov8n_coco": {
+          "hits": [
+            22,
+            26,
+            27
+          ],
+          "noCenter": 132,
+          "wrongAt10": 8,
+          "beyond200": 5,
+          "medianPx": 3.6027056748881296,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 2
+        },
+        "wasb_tennis": {
+          "hits": [
+            86,
+            100,
+            109
+          ],
+          "noCenter": 50,
+          "wrongAt10": 16,
+          "beyond200": 3,
+          "medianPx": 2.8172769439359895,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 4
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            109,
+            135,
+            142
+          ],
+          "noCenter": 12,
+          "wrongAt10": 19,
+          "beyond200": 4,
+          "medianPx": 2.722099150472193,
+          "onlyAt10": 6,
+          "predictionsWithoutBallLabel": 6
+        },
+        "yolov8n_padel": {
+          "hits": [
+            147,
+            149,
+            152
+          ],
+          "noCenter": 12,
+          "wrongAt10": 5,
+          "beyond200": 0,
+          "medianPx": 0.442293509545099,
+          "onlyAt10": 12,
+          "predictionsWithoutBallLabel": 4
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 9,
+          "extraWrong": 1,
+          "extraUnknown": 1,
+          "totalHits": 144
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 8,
+          "extraWrong": 2,
+          "extraUnknown": 3,
+          "totalHits": 157
+        }
+      ],
+      "anyCorrectAt10": 162,
+      "positiveNearTrain": 166,
+      "pairedAt10": {
+        "neither": 6,
+        "both": 124,
+        "onlyPadel": 25,
+        "onlyTrackNet": 11
+      }
+    },
+    "outsideTrainValFast": {
+      "counts": {
+        "positive": 81,
+        "unknown": 0,
+        "missing": 0,
+        "ambiguous": 0
+      },
+      "models": {
+        "color_motion": {
+          "hits": [
+            7,
+            17,
+            17
+          ],
+          "noCenter": 62,
+          "wrongAt10": 2,
+          "beyond200": 2,
+          "medianPx": 5.971090771375053,
+          "onlyAt10": 1,
+          "predictionsWithoutBallLabel": 0
+        },
+        "yolov8n_coco": {
+          "hits": [
+            4,
+            8,
+            8
+          ],
+          "noCenter": 68,
+          "wrongAt10": 5,
+          "beyond200": 2,
+          "medianPx": 6.497526610259521,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 0
+        },
+        "wasb_tennis": {
+          "hits": [
+            28,
+            36,
+            44
+          ],
+          "noCenter": 32,
+          "wrongAt10": 13,
+          "beyond200": 2,
+          "medianPx": 4.475963940923855,
+          "onlyAt10": 0,
+          "predictionsWithoutBallLabel": 0
+        },
+        "tracknetv3_detector": {
+          "hits": [
+            45,
+            60,
+            65
+          ],
+          "noCenter": 6,
+          "wrongAt10": 15,
+          "beyond200": 4,
+          "medianPx": 3.6416514111045757,
+          "onlyAt10": 2,
+          "predictionsWithoutBallLabel": 0
+        },
+        "yolov8n_padel": {
+          "hits": [
+            64,
+            66,
+            70
+          ],
+          "noCenter": 8,
+          "wrongAt10": 7,
+          "beyond200": 0,
+          "medianPx": 0.42178902951003155,
+          "onlyAt10": 7,
+          "predictionsWithoutBallLabel": 0
+        }
+      },
+      "fallbackAt10": [
+        {
+          "first": "tracknetv3_detector",
+          "backup": "yolov8n_padel",
+          "extraHits": 3,
+          "extraWrong": 1,
+          "extraUnknown": 0,
+          "totalHits": 63
+        },
+        {
+          "first": "yolov8n_padel",
+          "backup": "tracknetv3_detector",
+          "extraHits": 3,
+          "extraWrong": 3,
+          "extraUnknown": 0,
+          "totalHits": 69
+        }
+      ],
+      "anyCorrectAt10": 74,
+      "positiveNearTrain": 81,
+      "pairedAt10": {
+        "both": 54,
+        "onlyPadel": 12,
+        "neither": 9,
+        "onlyTrackNet": 6
+      }
+    }
+  }
+}

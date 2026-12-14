@@ -1,0 +1,133 @@
+{
+  "pilot": {
+    "M": {
+      "shared": [],
+      "color_motion": {
+        "identical": 0,
+        "jointDetections": 0,
+        "different": []
+      },
+      "yolov8n_coco": {
+        "identical": 0,
+        "jointDetections": 0,
+        "different": []
+      }
+    },
+    "F": {
+      "shared": [
+        3540,
+        7380
+      ],
+      "color_motion": {
+        "identical": 2,
+        "jointDetections": 2,
+        "different": []
+      },
+      "yolov8n_coco": {
+        "identical": 2,
+        "jointDetections": 1,
+        "different": []
+      }
+    }
+  },
+  "run2": {
+    "M": {
+      "shared": [
+        43847,
+        45110,
+        46012,
+        46373,
+        46914,
+        47275,
+        47636,
+        48177,
+        48538,
+        48899,
+        49079,
+        49440,
+        49801,
+        49981,
+        50162,
+        50342,
+        50703,
+        51064,
+        51244,
+        51425,
+        51605,
+        51966,
+        52146,
+        52327,
+        52507,
+        52688,
+        52868,
+        53048,
+        53229,
+        53409,
+        53590,
+        53770,
+        53951
+      ],
+      "color_motion": {
+        "identical": 33,
+        "jointDetections": 6,
+        "different": []
+      },
+      "yolov8n_coco": {
+        "identical": 32,
+        "jointDetections": 3,
+        "different": [
+          50703
+        ]
+      }
+    },
+    "F": {
+      "shared": [
+        38405,
+        38866,
+        39173,
+        39634,
+        39941,
+        40402,
+        40709,
+        41170,
+        41477,
+        41938,
+        42245,
+        42399,
+        42552,
+        42706,
+        43013,
+        43167,
+        43320,
+        43474,
+        43781,
+        43935,
+        44088,
+        44242,
+        44549,
+        44703,
+        44856,
+        45010,
+        45317,
+        45471,
+        45624,
+        45778,
+        45932
+      ],
+      "color_motion": {
+        "identical": 31,
+        "jointDetections": 10,
+        "different": []
+      },
+      "yolov8n_coco": {
+        "identical": 28,
+        "jointDetections": 6,
+        "different": [
+          39634,
+          43013,
+          44088
+        ]
+      }
+    }
+  }
+}
