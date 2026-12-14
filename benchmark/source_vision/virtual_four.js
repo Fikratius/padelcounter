@@ -8,7 +8,11 @@ const {packetCandidates,contactCandidates}=require('../../engine/index');
 const {createMHT,createRateAwareMHT}=require('../../engine/vision/mht-v2');
 const root=path.resolve(__dirname,'../..');
 const api=standAPI(fs.readFileSync(path.join(root,'src/blocks/01-runtime.js'),'utf8'));
-const configs=[cfg(.12,1280,110,25,1280,110,25),cfg(.3,2560,110,0,2560,110,0),cfg(.3,3840,130,0,3840,130,0)];
+const profile=require('./original-profile.json');
+const originalConfig=cfg(profile.baselineMeters,profile.width,profile.hfov,profile.yawDegrees,profile.width,profile.hfov,profile.yawDegrees);
+// Hardware comparisons are opt-in, never the default validation profile.
+const configs=process.env.SWOOSH_OPTICS_RESEARCH==='1'?[originalConfig,cfg(.3,2560,110,0,2560,110,0),cfg(.3,3840,130,0,3840,130,0)]:[originalConfig];
+const testFps=process.env.SWOOSH_OPTICS_RESEARCH==='1'?[60,120,240]:profile.simulationFps;
 const vec=p=>({x:p[1]-10,y:p[0]-5,z:p[2]});
 const norm=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
 function noise(i,j,k){let x=Math.imul(i+1,0x9e3779b1)^Math.imul(j+1,0x85ebca6b)^Math.imul(k+1,0xc2b2ae35);x=Math.imul(x^(x>>>16),0x7feb352d);return 2*((x^(x>>>16))>>>0)/4294967296-1;}
@@ -94,7 +98,7 @@ function synthetic(kind,fps){
 }
 function runSynthetic(){
  const output=[];
- for(const c of configs)for(const fps of [60,120,240])for(const amp of [0,.5,1.5])for(const kind of ['floor','net','wall_or_fence','flythrough'])for(const mask of ['none','one_camera_80ms','both_80ms']){
+ for(const c of configs)for(const fps of testFps)for(const amp of [0,.5,1.5])for(const kind of ['floor','net','wall_or_fence','flythrough'])for(const mask of ['none','one_camera_80ms','both_80ms']){
   const rows=synthetic(kind,fps),drop=(r,j)=>Math.abs(r.t-.25)<.04&&(mask==='both_80ms'||mask==='one_camera_80ms'&&j%2===0);
   const r=replay(rows,c,amp,drop,'ideal'),e=r.rawContacts;
   output.push({config:id(c),fps,amp,kind,mask,...r,matched:e.some(q=>q.kind===kind&&Math.abs(q.t-.25)<=.045),falseEvents:e.filter(q=>q.kind!==kind||Math.abs(q.t-.25)>.045).length});
@@ -135,5 +139,5 @@ function main(inp,out){
  for(const r of synthetic){const k=[r.config,r.fps,r.amp,r.mask].join('|'),q=groups[k]??={matched:0,expected:0,falseEvents:0,stereo:0,frames:0};q.expected+=+(r.kind!=='flythrough');q.matched+=+r.matched;q.falseEvents+=r.falseEvents;q.stereo+=r.stereo;q.frames+=r.frames;}
  console.log('VIRTUAL_FOUR '+JSON.stringify({groups,source:source.map(r=>({...r,rawContacts:r.rawContacts.length,modes:Object.fromEntries(Object.entries(r.modes).map(([k,v])=>[k,{...v,contacts:v.contacts.length,arcContacts:v.arcContacts.length}]))}))}));
 }
-module.exports={arcs,flight,synthetic,replay,runSynthetic,packets,sourceRows,configs};
+module.exports={arcs,flight,synthetic,replay,runSynthetic,packets,sourceRows,configs,originalConfig,testFps};
 if(require.main===module)main(...process.argv.slice(2));

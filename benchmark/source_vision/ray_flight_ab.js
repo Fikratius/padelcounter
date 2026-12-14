@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const {createRayFlightTracker,uniqueStereo}=require('../../engine/vision/ray-flight');
-const {packets,sourceRows,configs,synthetic}=require('./virtual_four');
+const {packets,sourceRows,configs,synthetic,originalConfig,testFps}=require('./virtual_four');
 const {id}=require('../../research/optics-lab/asymmetric');
 const norm=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
 function evaluate(rows,c,amp,drop,peopleMode){
@@ -29,7 +29,7 @@ function main(inp,out){
  const cases=[];
  // Smooth flight in one half, so one-camera blackout is controlled and
  // not confounded by side handover or a physical impact.
- for(const c of configs)for(const fps of [60,120,240])for(const amp of [.5,1.5])for(const mask of ['none','one_80ms','both_80ms','one_160ms']){
+ for(const c of configs)for(const fps of testFps)for(const amp of [.5,1.5])for(const mask of ['none','one_80ms','both_80ms','one_160ms']){
   const rows=[];const truth=t=>[5+1.5*t,13+5*t,1.1+3*t-4.905*t*t];
   for(let i=0;i<=Math.floor(.5*fps);i++){const t=i/fps;rows.push({t,xyz:truth(t),prev:truth(t-.0005),next:truth(t+.0005),people:[]});}
   const drop=(r,j)=>mask!=='none'&&Math.abs(r.t-.25)<(mask==='one_160ms'?.08:.04)&&(mask==='both_80ms'||j%2===0);
@@ -40,7 +40,7 @@ function main(inp,out){
  const impacts=[];
  for(const kind of ['floor','net','wall_or_fence','flythrough'])for(const mask of ['none','one_80ms','both_80ms']){
   const rows=synthetic(kind,120),drop=(r,j)=>mask!=='none'&&Math.abs(r.t-.25)<.04&&(mask==='both_80ms'||j%2===0);
-  impacts.push({kind,mask,...evaluate(rows,configs[2],.5,drop,'ideal')});
+  impacts.push({kind,mask,...evaluate(rows,originalConfig,.5,drop,'ideal')});
  }
  const source=[];
  for(const s of JSON.parse(fs.readFileSync(inp)).filter(x=>x.variant==='moderate')){

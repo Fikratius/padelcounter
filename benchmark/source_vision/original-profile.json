@@ -1,0 +1,22 @@
+{
+  "id": "swoosh-original-b0224-12cm",
+  "camera": "Arducam B0224 / OV9281",
+  "count": 4,
+  "perHalf": 2,
+  "width": 1280,
+  "height": 800,
+  "hfov": 110,
+  "vfov": 90,
+  "baselineMeters": 0.12,
+  "mountHeightMeters": 0.76,
+  "yawDegrees": 25,
+  "mount": "mesh",
+  "nominalSensorFps": 120,
+  "simulationFps": [
+    60,
+    120
+  ],
+  "archiveSourceFps": 50,
+  "source": "docs/ARCHITECTURE.md; src/blocks/08-runtime.js makeSwoosh11(.12); real14/layout.js makeSwoosh14(.12,25)",
+  "notes": "Original PadelVic 2+2 benchmark geometry, not standalone makeCameras UI default (22 cm). Sensor throughput and physical recording not verified."
+}
