@@ -1,0 +1,51 @@
+name: SWOOSH latest complete source journal replay
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/latest-full-journal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require existing original-video source journal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 120); do
+            status=$(gh api repos/${{ github.repository }}/actions/runs/49179602405 --jq .status)
+            if [ "$status" = completed ]; then
+              conclusion=$(gh api repos/${{ github.repository }}/actions/runs/49179602405 --jq .conclusion)
+              if [ "$conclusion" != success ]; then echo "Original source run failed: $conclusion"; exit 1; fi
+              exit 0
+            fi
+            sleep 30
+          done
+          echo 'Original source journal unavailable within this run budget'; exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-match-source-and-virtual
+          run-id: 49179602405
+          github-token: ${{ github.token }}
+          path: dist/original
+      - name: Replay latest spatial vision over the entire journal
+        run: |
+          set -euo pipefail
+          SOURCE=$(find dist/original -name source-manifest.json -print -quit)
+          REPLAY=$(find dist/original -name full-replay-report.json -print -quit)
+          test -n "$SOURCE"; test -n "$REPLAY"
+          node benchmark/source_vision/latest_full_journal.js "$(dirname "$SOURCE")" "$(dirname "$REPLAY")" dist/latest-full/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latest-full-journal
+          path: dist/latest-full/
+          retention-days: 7
