@@ -1,0 +1,152 @@
+{
+  "matchId": "padelvic-panasonic",
+  "duration": 4388.04,
+  "sourceFps": 50,
+  "complete": false,
+  "teamIdentityVerified": false,
+  "finalScore": null,
+  "teams": [],
+  "blocks": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 300,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 2,
+      "start": 300,
+      "end": 600,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 3,
+      "start": 600,
+      "end": 900,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 4,
+      "start": 900,
+      "end": 1200,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 5,
+      "start": 1200,
+      "end": 1500,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 6,
+      "start": 1500,
+      "end": 1800,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 7,
+      "start": 1800,
+      "end": 2100,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 8,
+      "start": 2100,
+      "end": 2400,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 9,
+      "start": 2400,
+      "end": 2700,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 10,
+      "start": 2700,
+      "end": 3000,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 11,
+      "start": 3000,
+      "end": 3300,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 12,
+      "start": 3300,
+      "end": 3600,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 13,
+      "start": 3600,
+      "end": 3900,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 14,
+      "start": 3900,
+      "end": 4200,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 15,
+      "start": 4200,
+      "end": 4388.04,
+      "reviewed": false,
+      "reviewer": null,
+      "notes": null
+    }
+  ],
+  "points": [],
+  "pointSchema": {
+    "id": "unique",
+    "t": "terminal time seconds on original Panasonic clock",
+    "teamId": "independently tracked stable team",
+    "verified": false,
+    "teamMappingVerified": false,
+    "evidence": [
+      "raw video time / frame",
+      "independent review evidence"
+    ],
+    "serveAttempts": "first/second/let/fault",
+    "scoreBefore": null,
+    "scoreAfter": null
+  },
+  "instructions": [
+    "Review all blocks in temporal order from raw video, without seeing SWOOSH decisions.",
+    "Record every actual point, including double faults, and distinguish lets and interrupted rallies. Carry team identity through side changes.",
+    "Keep unresolved intervals unreviewed. Historical eight outcomes are not inserted as verified labels.",
+    "Final score only after full review; never infer 0:0 from an empty ledger."
+  ]
+}

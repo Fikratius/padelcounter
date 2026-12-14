@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),{compare}=require('./compare_match_points');
+const base={duration:30,blocks:[{start:0,end:30,reviewed:true}],complete:true,teamIdentityVerified:true,finalScore:{sets:[1,0]},points:[{id:'p1',t:10,teamId:'A',verified:true,teamMappingVerified:true,evidence:['raw camera time','independent review']},{id:'p2',t:20,teamId:'B',verified:true,teamMappingVerified:true,evidence:['raw camera time','independent review']}]};
+const pred={complete:true,finalScore:{sets:[1,0]},points:base.points.map(p=>({...p,confirmed:true,status:'terminal'}))};
+assert(compare(base,pred).fullMatchPass);
+assert.equal(compare(base,{points:[]}).counts.missed,2);
+assert.equal(compare(base,{...pred,points:pred.points.map(p=>({...p,teamId:'A'}))}).counts.wrongTeam,1);
+assert.equal(compare({...base,complete:false},pred).accuracy,null);
+assert.equal(compare({...base,blocks:[{start:0,end:10,reviewed:true},{start:11,end:30,reviewed:true}]},pred).referenceComplete,false);
+assert.equal(compare(base,{...pred,points:pred.points.map(p=>({...p,confirmed:false}))}).counts.confirmedPredictions,0);
+assert.equal(compare(base,{...pred,points:[...pred.points,{...pred.points[0],id:'rival',t:10.2}]}).counts.ambiguous,1);
+console.log('POINT_COMPARISON_TEST PASS');
