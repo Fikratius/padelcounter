@@ -5,6 +5,7 @@ const {detect,response,kernel,positionAt,alternatives}=require('./temporal-pixel
 const {createIMMFlightTracker}=require('./imm-flight');
 const {valid}=require('./ray-flight');
 const {associate}=require('./pixel-pair-association');
+const {plan:activePlan}=require('./active-search');
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
 function cameraModel(c,p){
@@ -76,7 +77,7 @@ function impactBank(cam,paths,frames,roi){
  }
  return out;
 }
-function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true,impactFeedback=false,jointFeedback=false}){
+function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true,impactFeedback=false,jointFeedback=false,activeSearch=false}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid timeline');
  if(!calibration||!Number.isInteger(calibration.width)||!Number.isInteger(calibration.height)||calibration.width<=0||calibration.height<=0||!(calibration.hfov>0&&calibration.hfov<180&&calibration.vfov>0&&calibration.vfov<180))throw Error('invalid calibration');
  const models=new Map(cameras.map(c=>[c.id,cameraModel(c,calibration)])),index=new Map(frames.map((f,i)=>[f.t,i]));
@@ -90,7 +91,7 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
   if(list.some(x=>x.camera===b.camera))throw Error('duplicate camera batch');list.push(b);batches.set(key,list);
  }
  const blocks=[...batches.values()].sort((a,b)=>a[0].frames[0].t-b[0].frames[0].t);
- const tr=createIMMFlightTracker({...immOptions,temporal:true}),history=new Map(),strongAt=new Map(),diag={batches:pixelBatches.length,immPrior:0,imagePrior:0,noPrior:0,accepted:0,rejected:0,weakRays:0,unsupported:0,suppressed:0,proposals:0,impactPrior:0,impactProposals:0,impactAccepted:0,jointPaired:0,jointAmbiguous:0,jointIncompatible:0,jointRescued:0},journal=[];
+ const tr=createIMMFlightTracker({...immOptions,temporal:true,...(activeSearch?{observability:true,depthMixture:true}:{})}),history=new Map(),strongAt=new Map(),diag={batches:pixelBatches.length,immPrior:0,imagePrior:0,noPrior:0,accepted:0,rejected:0,weakRays:0,unsupported:0,suppressed:0,proposals:0,impactPrior:0,impactProposals:0,impactAccepted:0,jointPaired:0,jointAmbiguous:0,jointIncompatible:0,jointRescued:0,activeAttempts:0,activeProposals:0,activeAccepted:0,activePartial:0,activeHandoff:0,activeSubFour:0,activeNoPlan:0},journal=[];
  let state=null,cursor=0,previousEnd=-Infinity;
  function advance(end){
   while(cursor<rows.length&&rows[cursor].t<=end){
@@ -114,19 +115,30 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
    // of the camera or a recent spatial state anchored by primary rays.
    const lastStrong=strongAt.get(b.camera)??-Infinity;
    const globalStrong=Math.max(-Infinity,...strongAt.values());
-   const forecast=immFeedback&&t0-globalStrong<=.18?tr.forecastWindow(t0,t1):[];
+   const forecast=immFeedback&&t0-globalStrong<=(activeSearch ? .24 : .18)?tr.forecastWindow(t0,t1,{allowBlind:activeSearch}):[];
    const ps=t0-globalStrong<=.24?priors(cam,forecast,t0-lastStrong<=.24?h:[],t0,t1):[];
    const paths=impactFeedback&&immFeedback&&t0-globalStrong<=.18?tr.forecastImpactPaths(b.frames.map(f=>f.t)):[];
    const impact=impactBank(cam,paths,b.frames,b.roi);
    if(impact.length)diag.impactPrior++;
    diag.impactProposals+=impact.length;
-   if(!ps.length&&!impact.length){diag.noPrior++;continue;}
+   if(!ps.length&&!impact.length){diag.noPrior++;if(!activeSearch)continue;}
    diag.immPrior+=+ps.some(p=>p.source==='imm');diag.imagePrior+=+ps.some(p=>p.source==='2d_history');
-   const proposals=[...proposalBank(ps,b.frames,b.roi),...impact];diag.proposals+=proposals.length;
+   let proposals=[...proposalBank(ps,b.frames,b.roi),...impact],batch=b,active=false;
+   diag.proposals+=proposals.length;
+   let hit=proposals.length?detect(b.frames,proposals,{noise:b.noise}):null;
+   let alts=jointFeedback&&proposals.length?alternatives(b.frames,proposals,{noise:b.noise}):[];
+   if(activeSearch&&!hit&&t0-globalStrong<=.24){
+    diag.activeAttempts++;
+    const ap=activePlan(cam,calibration,forecast,paths,b);
+    if(ap.proposals.length){
+     diag.activeProposals+=ap.proposals.length;diag.activePartial+=+ap.partial;diag.activeHandoff+=+ap.handoff;diag.activeSubFour+=+ap.subFour;
+     const opt={noise:b.noise,threshold:6,margin:.8};
+     const ah=detect(ap.frames,ap.proposals,opt);
+     if(ah){batch={...b,frames:ap.frames};proposals=ap.proposals;hit=ah;alts=jointFeedback?alternatives(ap.frames,ap.proposals,opt):[];active=true;}
+    }else diag.activeNoPlan++;
+   }
    if(!proposals.length){diag.rejected++;continue;}
-   const hit=detect(b.frames,proposals,{noise:b.noise});
-   const alts=jointFeedback?alternatives(b.frames,proposals,{noise:b.noise}):[];
-   pending.push({batch:b,cam,ps,impact,proposals,hit,alts});
+   pending.push({batch,cam,ps,impact,proposals,hit,alts,active});
   }
   if(jointFeedback)for(const side of [-1,1]){
    const pair=pending.filter(p=>p.cam.side===side&&p.alts.length);
@@ -143,9 +155,9 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
    }
   }
   for(const item of pending){
-   const {batch:b,cam,ps,impact,proposals,hit}=item;
+   const {batch:b,cam,ps,impact,proposals,hit,active}=item;
    if(!hit){diag.rejected++;continue;}
-   diag.accepted++;diag.impactAccepted+=+!!hit.p.points;let emitted=0;const k=kernel();
+   diag.accepted++;diag.activeAccepted+=+!!active;diag.impactAccepted+=+(!!hit.p.points&&hit.p.source!=='observability_active');let emitted=0;const k=kernel();
    for(const [i,f] of b.frames.entries()){
     const [x,y]=positionAt(hit.p,f,i,t0),z=response(f,x,y,k,b.noise);
     if(!(z>=2)){diag.unsupported++;continue;}
@@ -154,7 +166,7 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
     const r={...cam.ray(x+b.roi[0],y+b.roi[1]),angularSigma:Math.max(1.5,Math.sqrt(b.frames.length)*.75)/Math.min(cam.fx,cam.fy),provenance:'temporal_pixel_supported',pixelResponse:z,windowScore:hit.score,readyAt:t1,confirmed:false};
     if(!valid(r))throw Error('invalid weak ray');row.rayEvidence.push(r);row.readyAt=Math.max(row.readyAt,t1);diag.weakRays++;emitted++;
    }
-   journal.push({camera:cam.id,start:t0,readyAt:t1,priorSources:[...new Set([...ps.map(p=>p.source),...(impact.length?['imm_impact_path']:[])])],selectedMode:hit.p.mode??'linear',proposals:proposals.length,emitted});
+   journal.push({camera:cam.id,start:t0,readyAt:t1,priorSources:[...new Set([...ps.map(p=>p.source),...(impact.length?['imm_impact_path']:[]),...(active?['observability_active']:[])])],selectedMode:hit.p.mode??'linear',proposals:proposals.length,emitted});
   }
   advance(t1);
  }

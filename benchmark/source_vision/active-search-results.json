@@ -1,0 +1,297 @@
+{
+  "checks": 23,
+  "controls": [
+    {
+      "id": "-1:0",
+      "side": -1,
+      "frames": 6,
+      "proposals": 80,
+      "hit": true,
+      "negative": false,
+      "first": 0,
+      "last": 0.041666666666666664
+    },
+    {
+      "id": "-1:1",
+      "side": -1,
+      "frames": 6,
+      "proposals": 80,
+      "hit": true,
+      "negative": false,
+      "first": 0,
+      "last": 0.041666666666666664
+    },
+    {
+      "id": "1:0",
+      "side": 1,
+      "frames": 5,
+      "proposals": 80,
+      "hit": true,
+      "negative": false,
+      "first": 0.08333333333333333,
+      "last": 0.11666666666666667
+    },
+    {
+      "id": "1:1",
+      "side": 1,
+      "frames": 5,
+      "proposals": 80,
+      "hit": true,
+      "negative": false,
+      "first": 0.08333333333333333,
+      "last": 0.11666666666666667
+    }
+  ],
+  "cases": [
+    {
+      "kind": "flight",
+      "seed": 71,
+      "visible": true,
+      "baseline": {
+        "correct": 53,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "active": {
+        "correct": 53,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "baselineRays": 53,
+      "activeRays": 53,
+      "diagnostics": {
+        "batches": 8,
+        "immPrior": 8,
+        "imagePrior": 8,
+        "noPrior": 0,
+        "accepted": 8,
+        "rejected": 0,
+        "weakRays": 53,
+        "unsupported": 3,
+        "suppressed": 0,
+        "proposals": 5400,
+        "impactPrior": 0,
+        "impactProposals": 0,
+        "impactAccepted": 0,
+        "jointPaired": 4,
+        "jointAmbiguous": 0,
+        "jointIncompatible": 0,
+        "jointRescued": 0,
+        "activeAttempts": 0,
+        "activeProposals": 0,
+        "activeAccepted": 0,
+        "activePartial": 0,
+        "activeHandoff": 0,
+        "activeSubFour": 0,
+        "activeNoPlan": 0
+      }
+    },
+    {
+      "kind": "floor",
+      "seed": 931,
+      "visible": true,
+      "baseline": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
+      "active": {
+        "correct": 56,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
+      "baselineRays": 14,
+      "activeRays": 56,
+      "diagnostics": {
+        "batches": 8,
+        "immPrior": 6,
+        "imagePrior": 8,
+        "noPrior": 0,
+        "accepted": 8,
+        "rejected": 0,
+        "weakRays": 56,
+        "unsupported": 0,
+        "suppressed": 0,
+        "proposals": 5211,
+        "impactPrior": 2,
+        "impactProposals": 486,
+        "impactAccepted": 2,
+        "jointPaired": 4,
+        "jointAmbiguous": 0,
+        "jointIncompatible": 0,
+        "jointRescued": 0,
+        "activeAttempts": 2,
+        "activeProposals": 768,
+        "activeAccepted": 2,
+        "activePartial": 0,
+        "activeHandoff": 0,
+        "activeSubFour": 0,
+        "activeNoPlan": 0
+      }
+    },
+    {
+      "kind": "glass",
+      "seed": 71,
+      "visible": true,
+      "baseline": {
+        "correct": 26,
+        "wrong": 0,
+        "before": {
+          "available": 12,
+          "correct": 10,
+          "wrong": 2
+        },
+        "after": {
+          "available": 15,
+          "correct": 15,
+          "wrong": 0
+        }
+      },
+      "active": {
+        "correct": 27,
+        "wrong": 0,
+        "before": {
+          "available": 12,
+          "correct": 10,
+          "wrong": 2
+        },
+        "after": {
+          "available": 15,
+          "correct": 15,
+          "wrong": 0
+        }
+      },
+      "baselineRays": 26,
+      "activeRays": 27,
+      "diagnostics": {
+        "batches": 8,
+        "immPrior": 5,
+        "imagePrior": 6,
+        "noPrior": 1,
+        "accepted": 4,
+        "rejected": 4,
+        "weakRays": 27,
+        "unsupported": 1,
+        "suppressed": 0,
+        "proposals": 4716,
+        "impactPrior": 2,
+        "impactProposals": 216,
+        "impactAccepted": 1,
+        "jointPaired": 0,
+        "jointAmbiguous": 0,
+        "jointIncompatible": 0,
+        "jointRescued": 0,
+        "activeAttempts": 4,
+        "activeProposals": 0,
+        "activeAccepted": 0,
+        "activePartial": 0,
+        "activeHandoff": 0,
+        "activeSubFour": 0,
+        "activeNoPlan": 4
+      }
+    },
+    {
+      "kind": "flight",
+      "seed": 2026,
+      "visible": false,
+      "baseline": {
+        "correct": 0,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        }
+      },
+      "active": {
+        "correct": 0,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        }
+      },
+      "baselineRays": 0,
+      "activeRays": 0,
+      "diagnostics": {
+        "batches": 8,
+        "immPrior": 2,
+        "imagePrior": 4,
+        "noPrior": 4,
+        "accepted": 0,
+        "rejected": 8,
+        "weakRays": 0,
+        "unsupported": 0,
+        "suppressed": 0,
+        "proposals": 1350,
+        "impactPrior": 0,
+        "impactProposals": 0,
+        "impactAccepted": 0,
+        "jointPaired": 0,
+        "jointAmbiguous": 0,
+        "jointIncompatible": 0,
+        "jointRescued": 0,
+        "activeAttempts": 8,
+        "activeProposals": 580,
+        "activeAccepted": 0,
+        "activePartial": 0,
+        "activeHandoff": 0,
+        "activeSubFour": 0,
+        "activeNoPlan": 4
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic Gaussian residual images and idealized warm-up rays; no physical camera imagery or scoring evidence.",
+    "Forecast covariance linearly interpolated between endpoints; nominal tape and FOV model, no real occlusion or exposure calibration.",
+    "Active search works only in supplied tiles; not a full-frame acquisition scheduler. Existing baseline retained as fallback comparator; active mode also enables observability-aware IMM and depth mixture.",
+    "Partial windows follow same-side geometry; no cross-side stereo. No earlier completed batches are revised. Thresholds uncalibrated."
+  ]
+}

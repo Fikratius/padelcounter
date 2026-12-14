@@ -162,11 +162,11 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
  }
  // Read-only physical forecasts for image search. Propagate each branch's
  // full covariance; never update the clock, weights or observation history.
- function forecastWindow(t0,t1){
+ function forecastWindow(t0,t1,{allowBlind=false}={}){
   if(!Number.isFinite(t0)||!Number.isFinite(t1)||!(last<t0&&t0<t1&&t1-last<=.15+1e-8))return [];
   const out=[];
   for(const s of states){
-   if(last-s.measurementT>.08||last-s.stereoT>((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)||s.logWeight<Math.log(.08))continue;
+   if(last-s.measurementT>((allowBlind&&observability&&s.blindCoast)?Math.min(maxBlindGap,.18):.08)||last-s.stereoT>((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)||s.logWeight<Math.log(.08))continue;
    for(const a of branches(s,t0-last,t0,accelNoise,null))for(const b of branches(a,t1-t0,t1,accelNoise,null)){
     // The pixel detector fits one linear image segment, not a kink inside
     // the window. Keep pre-window bounce alternatives separate instead.
