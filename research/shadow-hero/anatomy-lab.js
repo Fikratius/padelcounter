@@ -18,7 +18,7 @@ const AnatomyLab = (function AnatomyLab(B){
    if(grounded)for(const j of ["la","ra"])for(const {c,r} of rays[j]){const p=at(c,r,2,ankle);if(p&&side*p[0]>.2&&side*p[0]<12)foot.push(p[0])}
    for(const j of names){const p=B.reconstruct(obs[j]||[],cams);if(p&&side*p.xyz[0]>.2&&side*p.xyz[0]<12)stereo.push(p.xyz[0])}
    // If feet are not declared grounded, do not force them to the floor.
-   let depth=median(foot)??previous?.joints?.pelvis?.xyz?.[0]??median(stereo);
+   let depth=options.rootDepth??median(foot)??previous?.joints?.pelvis?.xyz?.[0]??median(stereo);
    if(depth===null||depth===undefined||side*depth<=0)return {joints:{},status:"unavailable"};
    const points={};for(const j of names){const ps=rays[j].flatMap(({c,r})=>{const p=at(c,r,0,depth);return p?[p]:[]});if(ps.length)points[j]=mul(ps.reduce(add,[0,0,0]),1/ps.length);else if(previous?.joints?.[j])points[j]=previous.joints[j].xyz.slice()}
    // Missing joints may be initialized from the last frame only; never invented from reference.
@@ -28,9 +28,13 @@ const AnatomyLab = (function AnatomyLab(B){
       const A=[[.003,0,0],[0,.003,0],[0,0,.003]],g=[0,0,0];
       function residual(v,e,w){for(let a=0;a<3;a++){g[a]+=w*v[a]*e;for(let b=0;b<3;b++)A[a][b]+=w*v[a]*v[b]}}
       for(const {c,r} of rays[j]){const d=sub(p,c.origin),q=sub(d,mul(r,dot(d,r)));for(let a=0;a<3;a++){const v=[0,0,0].map((_,b)=>(a===b?1:0)-r[a]*r[b]);residual(v,q[a],1)}}
-      for(const [k,l] of neighbors[j])if(points[k]){const d=sub(p,points[k]),n=norm(d);if(n>1e-8)residual(mul(d,1/n),n-l*scale,2.4)}
+      for(const [k,l] of neighbors[j])if(points[k]){const d=sub(p,points[k]),n=norm(d);if(n>1e-8)residual(mul(d,1/n),n-(options.segmentLengths?.[j+':'+k]??options.segmentLengths?.[k+':'+j]??l*scale),2.4)}
       const prev=previous?.joints?.[j]?.xyz;
       if(prev)for(let a=0;a<3;a++){const v=[0,0,0];v[a]=1;residual(v,p[a]-prev[a],temporal)}
+      // Optional learned relative pose and independently estimated root anchor.
+      const target=options.learned?.[j]?.xyz;
+      if(target)for(let a=0;a<3;a++){const v=[0,0,0];v[a]=1;residual(v,p[a]-target[a],options.learnedWeight??.12)}
+      if(j==='pelvis'&&Number.isFinite(options.rootDepth))residual([1,0,0],p[0]-options.rootDepth,1.5);
       // weak shared-depth stabilizer, not a hard depth plane.
       residual([1,0,0],p[0]-depth,.025);
       if(grounded&&["la","ra"].includes(j))residual([0,0,1],p[2]-ankle,2);
