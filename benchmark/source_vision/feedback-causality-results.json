@@ -1,0 +1,83 @@
+{
+  "checks": {
+    "causalPrefix": true,
+    "forecastReadOnly": true,
+    "fusedRayCount": 54,
+    "forecastCount": 22,
+    "noScoring": true
+  },
+  "floor": [
+    {
+      "fps": 60,
+      "seed": 71,
+      "immPrior": 2,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 60,
+      "seed": 931,
+      "immPrior": 2,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      },
+      "after": {
+        "available": 7,
+        "correct": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "seed": 71,
+      "immPrior": 2,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      }
+    },
+    {
+      "fps": 120,
+      "seed": 931,
+      "immPrior": 2,
+      "correct": 0,
+      "wrong": 0,
+      "before": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      },
+      "after": {
+        "available": 14,
+        "correct": 14,
+        "wrong": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic primary rays and fixed image tiles; floor trajectory uses same nominal camera geometry, not a measured match.",
+    "No independent real video or scoring labels; test confirms software behavior only."
+  ]
+}
