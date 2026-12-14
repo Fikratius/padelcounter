@@ -1,0 +1,32 @@
+name: SWOOSH four virtual camera contact and occlusion benchmark
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/integrated-virtual-four.yml','benchmark/source_vision/virtual_four.js','benchmark/source_vision/test_virtual_four.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  four:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node benchmark/source_vision/test_virtual_four.js
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-source-comparison
+          run-id: 49187430731
+          github-token: ${{ github.token }}
+          path: dist/integrated
+      - run: node benchmark/source_vision/virtual_four.js dist/integrated/neural-tracks.json dist/integrated/virtual-four.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-camera-contact-audit
+          path: dist/integrated/virtual-four.json
+          retention-days: 7
