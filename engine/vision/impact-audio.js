@@ -24,4 +24,17 @@ function associateAudio(contact,events,{micXYZ,clockSigma,soundSpeed=343}={}){
  return {expectedArrival:expected,arrival:matches[0].t,residual:matches[0].t-expected,window,features:matches[0].features??null,
  acousticCoincidence:true,glassClassVerified:false,confirmed:false};
 }
-module.exports={audioFeatures,associateAudio};
+// The glass fit's profile interval is a range of plausible times, not a
+// standard deviation. Expand its boundaries by independent clock uncertainty.
+function associateAudioInterval(contact,events,{micXYZ,clockSigma,soundSpeed=343,availableThrough}={}){
+ if(!contact||!Array.isArray(contact.xyz)||!contact.xyz.every(Number.isFinite)||!Array.isArray(contact.timeInterval)||contact.timeInterval.length!==2||!contact.timeInterval.every(Number.isFinite)||contact.timeInterval[1]<contact.timeInterval[0]||!Number.isFinite(contact.sigma)||contact.sigma<=0||!Array.isArray(micXYZ)||micXYZ.length!==3||!micXYZ.every(Number.isFinite)||!Number.isFinite(clockSigma)||clockSigma<0||!Number.isFinite(soundSpeed)||soundSpeed<=0||!Number.isFinite(availableThrough))return null;
+ const delay=norm(contact.xyz.map((x,i)=>x-micXYZ[i]))/soundSpeed;
+ const pad=Math.max(.006,3*Math.hypot(clockSigma,contact.sigma/soundSpeed));
+ const lo=contact.timeInterval[0]+delay-pad,hi=contact.timeInterval[1]+delay+pad;
+ if(hi-lo>.16||availableThrough<hi)return null;
+ const matches=events.filter(e=>e.observed===true&&Number.isFinite(e.t)&&e.t>=lo&&e.t<=hi&&Number.isFinite(e.readyAt)&&e.readyAt>=e.t&&e.readyAt<=availableThrough);
+ if(matches.length!==1)return null;
+ const e=matches[0];
+ return {expectedArrival:contact.t+delay,arrival:e.t,arrivalInterval:[lo,hi],residual:e.t-contact.t-delay,readyAt:Math.max(hi,e.readyAt),features:e.features??null,acousticCoincidence:true,glassClassVerified:false,confirmed:false};
+}
+module.exports={audioFeatures,associateAudio,associateAudioInterval};
