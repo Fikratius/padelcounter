@@ -1,0 +1,64 @@
+name: SWOOSH independent player motion clock
+on:
+  push:
+    branches: [swoosh/central-observability]
+    paths: ['.github/workflows/player-motion-clock.yml','benchmark/source_vision/player_motion_clock.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  motion:
+    strategy:
+      fail-fast: false
+      matrix:
+        camera: [panasonic,gopro]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'opencv-python-headless==4.12.0.88'
+      - run: python benchmark/source_vision/test_player_motion_clock.py
+      - name: Acquire original recording and extract weakly supervised patches
+        env:
+          CAMERA: ${{ matrix.camera }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/crops
+          VIDEO="$RUNNER_TEMP/$CAMERA.mp4"
+          trap 'rm -f "$VIDEO"' EXIT
+          if [ "$CAMERA" = panasonic ]; then
+            URL='https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55'
+            SIZE=5604044286
+          else
+            URL='https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=1&rlkey=k3agl6p3ntigncx0dbu0jwu2e'
+            SIZE=5602807486
+          fi
+          curl -fLsS --connect-timeout 20 --max-time 300 --max-filesize 6500000000 "$URL" -o "$VIDEO"
+          test "$(stat -c '%s' "$VIDEO")" = "$SIZE"
+          python benchmark/source_vision/player_motion_clock.py extract "$VIDEO" "$CAMERA" "dist/motion/$CAMERA.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-motion-${{ matrix.camera }}
+          path: dist/motion/
+  compare:
+    needs: motion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'opencv-python-headless==4.12.0.88'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: player-motion-*
+          merge-multiple: true
+          path: dist/motion
+      - run: python benchmark/source_vision/player_motion_clock.py audit dist/motion/panasonic.json dist/motion/gopro.json dist/clock/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-motion-clock-report
+          path: dist/clock/
