@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "id": 2,
+      "terminalAnchor": 36.9,
+      "referenceWinner": 1,
+      "frames": 44,
+      "source": 26,
+      "rays": 12,
+      "stereo": 9,
+      "selected": 7,
+      "maxBlindFrames": 22,
+      "contactCandidates": 0
+    },
+    {
+      "id": 10,
+      "terminalAnchor": 157.2,
+      "referenceWinner": 1,
+      "frames": 41,
+      "source": 4,
+      "rays": 0,
+      "stereo": 0,
+      "selected": 0,
+      "maxBlindFrames": 41,
+      "contactCandidates": 2
+    },
+    {
+      "id": 12,
+      "terminalAnchor": 196.1,
+      "referenceWinner": 1,
+      "frames": 41,
+      "source": 32,
+      "rays": 20,
+      "stereo": 16,
+      "selected": 10,
+      "maxBlindFrames": 12,
+      "contactCandidates": 7
+    },
+    {
+      "id": 17,
+      "terminalAnchor": 304.76,
+      "referenceWinner": -1,
+      "frames": 50,
+      "source": 8,
+      "rays": 8,
+      "stereo": 4,
+      "selected": 7,
+      "maxBlindFrames": 38,
+      "contactCandidates": 4
+    },
+    {
+      "id": 20,
+      "terminalAnchor": 356.64,
+      "referenceWinner": 1,
+      "frames": 44,
+      "source": 29,
+      "rays": 20,
+      "stereo": 0,
+      "selected": 0,
+      "maxBlindFrames": 14,
+      "contactCandidates": 0
+    },
+    {
+      "id": 22,
+      "terminalAnchor": 393.58500000000004,
+      "referenceWinner": 1,
+      "frames": 49,
+      "source": 15,
+      "rays": 6,
+      "stereo": 4,
+      "selected": 0,
+      "maxBlindFrames": 29,
+      "contactCandidates": 8
+    },
+    {
+      "id": 36,
+      "terminalAnchor": 677.345,
+      "referenceWinner": 1,
+      "frames": 71,
+      "source": 35,
+      "rays": 14,
+      "stereo": 10,
+      "selected": 5,
+      "maxBlindFrames": 29,
+      "contactCandidates": 0
+    },
+    {
+      "id": 52,
+      "terminalAnchor": 1020.915,
+      "referenceWinner": 1,
+      "frames": 42,
+      "source": 36,
+      "rays": 29,
+      "stereo": 19,
+      "selected": 19,
+      "maxBlindFrames": 7,
+      "contactCandidates": 1
+    }
+  ],
+  "sums": {
+    "frames": 382,
+    "source": 185,
+    "rays": 109,
+    "stereo": 62,
+    "selected": 48
+  },
+  "referenceQuality": "historical, not complete or freshly verified",
+  "scoreEligible": false
+}

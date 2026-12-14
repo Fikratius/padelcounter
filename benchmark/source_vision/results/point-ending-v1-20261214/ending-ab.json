@@ -1,0 +1,1897 @@
+{
+  "frames": 219402,
+  "strict": {
+    "counts": {
+      "frames": 219402,
+      "validPlayerSamples": 3878,
+      "quietSamples": 961,
+      "motionPairs": 10857,
+      "candidates": 5,
+      "continuedMotionVeto": 2,
+      "unresolved": 5
+    },
+    "events": [
+      {
+        "start": 149.35,
+        "end": 150.22,
+        "t": 149.5,
+        "detectedAt": 150.22,
+        "lastMotion": 149.5,
+        "quietSince": 149.6,
+        "ballMotionSamples": 13,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:0",
+        "readyAt": 150.82999999999998,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 369.97,
+        "end": 371,
+        "t": 370.12,
+        "detectedAt": 371,
+        "lastMotion": 370.12,
+        "quietSince": 370,
+        "ballMotionSamples": 16,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:1",
+        "readyAt": 371.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 938.21,
+        "end": 940,
+        "t": 938.36,
+        "detectedAt": 940,
+        "lastMotion": 938.36,
+        "quietSince": 939,
+        "ballMotionSamples": 11,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:2",
+        "readyAt": 940.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1065.83,
+        "end": 1066.34,
+        "t": 1065.98,
+        "detectedAt": 1066.34,
+        "lastMotion": 1065.98,
+        "quietSince": 1064.5,
+        "ballMotionSamples": 5,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:3",
+        "readyAt": 1066.9499999999998,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2212.69,
+        "end": 2215,
+        "t": 2212.84,
+        "detectedAt": 2215,
+        "lastMotion": 2212.84,
+        "quietSince": 2214,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:4",
+        "readyAt": 2215.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    ],
+    "confirmedPoints": 0,
+    "scoreEligible": false
+  },
+  "relaxed": {
+    "counts": {
+      "frames": 219402,
+      "validPlayerSamples": 4412,
+      "quietSamples": 2141,
+      "motionPairs": 10857,
+      "candidates": 67,
+      "continuedMotionVeto": 15,
+      "unresolved": 67
+    },
+    "events": [
+      {
+        "start": 70.16999999999999,
+        "end": 72.62,
+        "t": 70.32,
+        "detectedAt": 72.62,
+        "lastMotion": 70.32,
+        "quietSince": 72.2,
+        "ballMotionSamples": 21,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:0",
+        "readyAt": 73.22999999999999,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 90.83,
+        "end": 92,
+        "t": 90.98,
+        "detectedAt": 92,
+        "lastMotion": 90.98,
+        "quietSince": 91.6,
+        "ballMotionSamples": 42,
+        "sideObservations": [
+          1,
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:1",
+        "readyAt": 92.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 99.71,
+        "end": 100.22,
+        "t": 99.86,
+        "detectedAt": 100.22,
+        "lastMotion": 99.86,
+        "quietSince": 99.8,
+        "ballMotionSamples": 35,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:2",
+        "readyAt": 100.83,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 100.57,
+        "end": 102.62,
+        "t": 100.72,
+        "detectedAt": 102.62,
+        "lastMotion": 100.72,
+        "quietSince": 102.2,
+        "ballMotionSamples": 16,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:3",
+        "readyAt": 103.22999999999999,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 146.03,
+        "end": 146.54,
+        "t": 146.18,
+        "detectedAt": 146.54,
+        "lastMotion": 146.18,
+        "quietSince": 145.8,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:4",
+        "readyAt": 147.15,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 149.35,
+        "end": 149.86,
+        "t": 149.5,
+        "detectedAt": 149.86,
+        "lastMotion": 149.5,
+        "quietSince": 149.2,
+        "ballMotionSamples": 14,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:5",
+        "readyAt": 150.47,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 162.07,
+        "end": 163.5,
+        "t": 162.22,
+        "detectedAt": 163.5,
+        "lastMotion": 162.22,
+        "quietSince": 163,
+        "ballMotionSamples": 25,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:6",
+        "readyAt": 164.10999999999999,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 284.87,
+        "end": 285.5,
+        "t": 285.02,
+        "detectedAt": 285.5,
+        "lastMotion": 285.02,
+        "quietSince": 285,
+        "ballMotionSamples": 15,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:7",
+        "readyAt": 286.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 344.57000000000005,
+        "end": 347.02,
+        "t": 344.72,
+        "detectedAt": 347.02,
+        "lastMotion": 344.72,
+        "quietSince": 346.6,
+        "ballMotionSamples": 19,
+        "sideObservations": [
+          1,
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:8",
+        "readyAt": 347.63,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 369.97,
+        "end": 370.48,
+        "t": 370.12,
+        "detectedAt": 370.48,
+        "lastMotion": 370.12,
+        "quietSince": 368.5,
+        "ballMotionSamples": 16,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:9",
+        "readyAt": 371.09000000000003,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 377.21000000000004,
+        "end": 377.72,
+        "t": 377.36,
+        "detectedAt": 377.72,
+        "lastMotion": 377.36,
+        "quietSince": 377,
+        "ballMotionSamples": 6,
+        "sideObservations": [
+          1,
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:10",
+        "readyAt": 378.33000000000004,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 420.91,
+        "end": 421.42,
+        "t": 421.06,
+        "detectedAt": 421.42,
+        "lastMotion": 421.06,
+        "quietSince": 419.5,
+        "ballMotionSamples": 11,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:11",
+        "readyAt": 422.03000000000003,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 432.55,
+        "end": 435,
+        "t": 432.7,
+        "detectedAt": 435,
+        "lastMotion": 432.7,
+        "quietSince": 434.5,
+        "ballMotionSamples": 6,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:12",
+        "readyAt": 435.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 532.75,
+        "end": 534,
+        "t": 532.9,
+        "detectedAt": 534,
+        "lastMotion": 532.9,
+        "quietSince": 533.5,
+        "ballMotionSamples": 28,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:13",
+        "readyAt": 534.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 644.83,
+        "end": 645.5,
+        "t": 644.98,
+        "detectedAt": 645.5,
+        "lastMotion": 644.98,
+        "quietSince": 645,
+        "ballMotionSamples": 18,
+        "sideObservations": [
+          1,
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:14",
+        "readyAt": 646.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 655.77,
+        "end": 657.5,
+        "t": 655.92,
+        "detectedAt": 657.5,
+        "lastMotion": 655.92,
+        "quietSince": 657,
+        "ballMotionSamples": 25,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:15",
+        "readyAt": 658.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 657.99,
+        "end": 660,
+        "t": 658.14,
+        "detectedAt": 660,
+        "lastMotion": 658.14,
+        "quietSince": 659.5,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:16",
+        "readyAt": 660.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 686.99,
+        "end": 687.5,
+        "t": 687.14,
+        "detectedAt": 687.5,
+        "lastMotion": 687.14,
+        "quietSince": 687,
+        "ballMotionSamples": 5,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:17",
+        "readyAt": 688.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 693.8100000000001,
+        "end": 695.5,
+        "t": 693.96,
+        "detectedAt": 695.5,
+        "lastMotion": 693.96,
+        "quietSince": 695,
+        "ballMotionSamples": 15,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:18",
+        "readyAt": 696.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 753.21,
+        "end": 754.5,
+        "t": 753.36,
+        "detectedAt": 754.5,
+        "lastMotion": 753.36,
+        "quietSince": 754,
+        "ballMotionSamples": 37,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:19",
+        "readyAt": 755.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 819.25,
+        "end": 819.76,
+        "t": 819.4,
+        "detectedAt": 819.76,
+        "lastMotion": 819.4,
+        "quietSince": 818.5,
+        "ballMotionSamples": 13,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:20",
+        "readyAt": 820.37,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 875.87,
+        "end": 876.5,
+        "t": 876.02,
+        "detectedAt": 876.5,
+        "lastMotion": 876.02,
+        "quietSince": 876,
+        "ballMotionSamples": 21,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:21",
+        "readyAt": 877.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 925.01,
+        "end": 928,
+        "t": 925.16,
+        "detectedAt": 928,
+        "lastMotion": 925.16,
+        "quietSince": 927.5,
+        "ballMotionSamples": 9,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:22",
+        "readyAt": 928.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 938.21,
+        "end": 939.5,
+        "t": 938.36,
+        "detectedAt": 939.5,
+        "lastMotion": 938.36,
+        "quietSince": 939,
+        "ballMotionSamples": 16,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:23",
+        "readyAt": 940.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 988.19,
+        "end": 989,
+        "t": 988.34,
+        "detectedAt": 989,
+        "lastMotion": 988.34,
+        "quietSince": 988.5,
+        "ballMotionSamples": 31,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:24",
+        "readyAt": 989.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1023.13,
+        "end": 1025,
+        "t": 1023.28,
+        "detectedAt": 1025,
+        "lastMotion": 1023.28,
+        "quietSince": 1024.5,
+        "ballMotionSamples": 7,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:25",
+        "readyAt": 1025.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1048.37,
+        "end": 1048.88,
+        "t": 1048.52,
+        "detectedAt": 1048.88,
+        "lastMotion": 1048.52,
+        "quietSince": 1047,
+        "ballMotionSamples": 12,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:26",
+        "readyAt": 1049.49,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1055.4699999999998,
+        "end": 1055.98,
+        "t": 1055.62,
+        "detectedAt": 1055.98,
+        "lastMotion": 1055.62,
+        "quietSince": 1055,
+        "ballMotionSamples": 58,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:27",
+        "readyAt": 1056.59,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1065.83,
+        "end": 1066.34,
+        "t": 1065.98,
+        "detectedAt": 1066.34,
+        "lastMotion": 1065.98,
+        "quietSince": 1064,
+        "ballMotionSamples": 5,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:28",
+        "readyAt": 1066.9499999999998,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1109.55,
+        "end": 1110.06,
+        "t": 1109.7,
+        "detectedAt": 1110.06,
+        "lastMotion": 1109.7,
+        "quietSince": 1109.5,
+        "ballMotionSamples": 37,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:29",
+        "readyAt": 1110.6699999999998,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1112.3899999999999,
+        "end": 1114.5,
+        "t": 1112.54,
+        "detectedAt": 1114.5,
+        "lastMotion": 1112.54,
+        "quietSince": 1114,
+        "ballMotionSamples": 19,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:30",
+        "readyAt": 1115.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1230.81,
+        "end": 1232.5,
+        "t": 1230.96,
+        "detectedAt": 1232.5,
+        "lastMotion": 1230.96,
+        "quietSince": 1232,
+        "ballMotionSamples": 10,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:31",
+        "readyAt": 1233.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1580.99,
+        "end": 1582.5,
+        "t": 1581.14,
+        "detectedAt": 1582.5,
+        "lastMotion": 1581.14,
+        "quietSince": 1582,
+        "ballMotionSamples": 55,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:32",
+        "readyAt": 1583.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1680.61,
+        "end": 1681.12,
+        "t": 1680.76,
+        "detectedAt": 1681.12,
+        "lastMotion": 1680.76,
+        "quietSince": 1680.5,
+        "ballMotionSamples": 41,
+        "sideObservations": [
+          1,
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:33",
+        "readyAt": 1681.73,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1816.6699999999998,
+        "end": 1817.18,
+        "t": 1816.82,
+        "detectedAt": 1817.18,
+        "lastMotion": 1816.82,
+        "quietSince": 1816.5,
+        "ballMotionSamples": 25,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:34",
+        "readyAt": 1817.79,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 1920.1299999999999,
+        "end": 1921,
+        "t": 1920.28,
+        "detectedAt": 1921,
+        "lastMotion": 1920.28,
+        "quietSince": 1920.5,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:35",
+        "readyAt": 1921.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2205.27,
+        "end": 2205.78,
+        "t": 2205.42,
+        "detectedAt": 2205.78,
+        "lastMotion": 2205.42,
+        "quietSince": 2205,
+        "ballMotionSamples": 53,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:36",
+        "readyAt": 2206.39,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2212.69,
+        "end": 2214.5,
+        "t": 2212.84,
+        "detectedAt": 2214.5,
+        "lastMotion": 2212.84,
+        "quietSince": 2214,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:37",
+        "readyAt": 2215.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2230.77,
+        "end": 2232.5,
+        "t": 2230.92,
+        "detectedAt": 2232.5,
+        "lastMotion": 2230.92,
+        "quietSince": 2232,
+        "ballMotionSamples": 11,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:38",
+        "readyAt": 2233.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2479.79,
+        "end": 2480.5,
+        "t": 2479.94,
+        "detectedAt": 2480.5,
+        "lastMotion": 2479.94,
+        "quietSince": 2480,
+        "ballMotionSamples": 21,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:39",
+        "readyAt": 2481.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2504.69,
+        "end": 2506.5,
+        "t": 2504.84,
+        "detectedAt": 2506.5,
+        "lastMotion": 2504.84,
+        "quietSince": 2506,
+        "ballMotionSamples": 19,
+        "sideObservations": [
+          1,
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:40",
+        "readyAt": 2507.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2556.63,
+        "end": 2559,
+        "t": 2556.78,
+        "detectedAt": 2559,
+        "lastMotion": 2556.78,
+        "quietSince": 2558.5,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:41",
+        "readyAt": 2559.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2571.65,
+        "end": 2572.16,
+        "t": 2571.8,
+        "detectedAt": 2572.16,
+        "lastMotion": 2571.8,
+        "quietSince": 2571,
+        "ballMotionSamples": 54,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:42",
+        "readyAt": 2572.77,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2694.5699999999997,
+        "end": 2696.5,
+        "t": 2694.72,
+        "detectedAt": 2696.5,
+        "lastMotion": 2694.72,
+        "quietSince": 2696,
+        "ballMotionSamples": 12,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:43",
+        "readyAt": 2697.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2745.95,
+        "end": 2749,
+        "t": 2746.1,
+        "detectedAt": 2749,
+        "lastMotion": 2746.1,
+        "quietSince": 2748.5,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:44",
+        "readyAt": 2749.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2763.33,
+        "end": 2763.84,
+        "t": 2763.48,
+        "detectedAt": 2763.84,
+        "lastMotion": 2763.48,
+        "quietSince": 2761.5,
+        "ballMotionSamples": 6,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:45",
+        "readyAt": 2764.45,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2841.13,
+        "end": 2842.5,
+        "t": 2841.28,
+        "detectedAt": 2842.5,
+        "lastMotion": 2841.28,
+        "quietSince": 2842,
+        "ballMotionSamples": 12,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:46",
+        "readyAt": 2843.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 2924.0299999999997,
+        "end": 2925.5,
+        "t": 2924.18,
+        "detectedAt": 2925.5,
+        "lastMotion": 2924.18,
+        "quietSince": 2925,
+        "ballMotionSamples": 54,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:47",
+        "readyAt": 2926.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3004.33,
+        "end": 3005,
+        "t": 3004.48,
+        "detectedAt": 3005,
+        "lastMotion": 3004.48,
+        "quietSince": 3004.5,
+        "ballMotionSamples": 11,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:48",
+        "readyAt": 3005.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3090.5299999999997,
+        "end": 3091.04,
+        "t": 3090.68,
+        "detectedAt": 3091.04,
+        "lastMotion": 3090.68,
+        "quietSince": 3090.5,
+        "ballMotionSamples": 90,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:49",
+        "readyAt": 3091.65,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3113.79,
+        "end": 3114.3,
+        "t": 3113.94,
+        "detectedAt": 3114.3,
+        "lastMotion": 3113.94,
+        "quietSince": 3113.5,
+        "ballMotionSamples": 41,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:50",
+        "readyAt": 3114.91,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3215.69,
+        "end": 3216.5,
+        "t": 3215.84,
+        "detectedAt": 3216.5,
+        "lastMotion": 3215.84,
+        "quietSince": 3216,
+        "ballMotionSamples": 4,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:51",
+        "readyAt": 3217.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3444.5099999999998,
+        "end": 3445.5,
+        "t": 3444.66,
+        "detectedAt": 3445.5,
+        "lastMotion": 3444.66,
+        "quietSince": 3445,
+        "ballMotionSamples": 21,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:52",
+        "readyAt": 3446.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3636.0299999999997,
+        "end": 3636.54,
+        "t": 3636.18,
+        "detectedAt": 3636.54,
+        "lastMotion": 3636.18,
+        "quietSince": 3635.5,
+        "ballMotionSamples": 22,
+        "sideObservations": [
+          1,
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:53",
+        "readyAt": 3637.15,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3684.13,
+        "end": 3686.5,
+        "t": 3684.28,
+        "detectedAt": 3686.5,
+        "lastMotion": 3684.28,
+        "quietSince": 3686,
+        "ballMotionSamples": 11,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:54",
+        "readyAt": 3687.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3692.33,
+        "end": 3692.84,
+        "t": 3692.48,
+        "detectedAt": 3692.84,
+        "lastMotion": 3692.48,
+        "quietSince": 3691.5,
+        "ballMotionSamples": 38,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:55",
+        "readyAt": 3693.45,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3724.5099999999998,
+        "end": 3726,
+        "t": 3724.66,
+        "detectedAt": 3726,
+        "lastMotion": 3724.66,
+        "quietSince": 3725.5,
+        "ballMotionSamples": 8,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:56",
+        "readyAt": 3726.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3736.0299999999997,
+        "end": 3737,
+        "t": 3736.18,
+        "detectedAt": 3737,
+        "lastMotion": 3736.18,
+        "quietSince": 3736.5,
+        "ballMotionSamples": 29,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:57",
+        "readyAt": 3737.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3759.79,
+        "end": 3762,
+        "t": 3759.94,
+        "detectedAt": 3762,
+        "lastMotion": 3759.94,
+        "quietSince": 3761.5,
+        "ballMotionSamples": 7,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:58",
+        "readyAt": 3762.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3767.35,
+        "end": 3769.5,
+        "t": 3767.5,
+        "detectedAt": 3769.5,
+        "lastMotion": 3767.5,
+        "quietSince": 3769,
+        "ballMotionSamples": 7,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:59",
+        "readyAt": 3770.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3943.61,
+        "end": 3946,
+        "t": 3943.76,
+        "detectedAt": 3946,
+        "lastMotion": 3943.76,
+        "quietSince": 3945.5,
+        "ballMotionSamples": 11,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:60",
+        "readyAt": 3946.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3978.21,
+        "end": 3980.5,
+        "t": 3978.36,
+        "detectedAt": 3980.5,
+        "lastMotion": 3978.36,
+        "quietSince": 3980,
+        "ballMotionSamples": 11,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:61",
+        "readyAt": 3981.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 3997.77,
+        "end": 3999,
+        "t": 3997.92,
+        "detectedAt": 3999,
+        "lastMotion": 3997.92,
+        "quietSince": 3998.5,
+        "ballMotionSamples": 23,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:62",
+        "readyAt": 3999.61,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 4010.67,
+        "end": 4012.5,
+        "t": 4010.82,
+        "detectedAt": 4012.5,
+        "lastMotion": 4010.82,
+        "quietSince": 4012,
+        "ballMotionSamples": 17,
+        "sideObservations": [
+          -1,
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:63",
+        "readyAt": 4013.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 4086.67,
+        "end": 4087.5,
+        "t": 4086.82,
+        "detectedAt": 4087.5,
+        "lastMotion": 4086.82,
+        "quietSince": 4087,
+        "ballMotionSamples": 5,
+        "sideObservations": [
+          -1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:64",
+        "readyAt": 4088.11,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 4288.09,
+        "end": 4290,
+        "t": 4288.24,
+        "detectedAt": 4290,
+        "lastMotion": 4288.24,
+        "quietSince": 4289.5,
+        "ballMotionSamples": 18,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:65",
+        "readyAt": 4290.610000000001,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "start": 4322.71,
+        "end": 4325.5,
+        "t": 4322.86,
+        "detectedAt": 4325.5,
+        "lastMotion": 4322.86,
+        "quietSince": 4325,
+        "ballMotionSamples": 9,
+        "sideObservations": [
+          1
+        ],
+        "alternatives": [
+          "point_finished",
+          "serve_fault_or_let",
+          "unobserved_continuation",
+          "preparation"
+        ],
+        "id": "ending:66",
+        "readyAt": 4326.110000000001,
+        "status": "point_end_candidate",
+        "winnerSide": null,
+        "reason": "player_quiet_after_ball_motion",
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    ],
+    "confirmedPoints": 0,
+    "scoreEligible": false
+  },
+  "physics": {
+    "counts": {
+      "windows": 2251,
+      "bounces": 2,
+      "doubleBounce": 0,
+      "brokenContinuity": 1151
+    },
+    "events": [
+      {
+        "kind": "ground_bounce_candidate",
+        "t": 717.16,
+        "xyz": [
+          5.024081146735046,
+          8.317186597466822,
+          0.05347043267611612
+        ],
+        "side": -1,
+        "readyAt": 717.59,
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      {
+        "kind": "ground_bounce_candidate",
+        "t": 2719.4,
+        "xyz": [
+          5.972392422750719,
+          7.432152421807233,
+          0.12263292191095276
+        ],
+        "side": -1,
+        "readyAt": 2719.81,
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    ],
+    "confirmedPoints": 0,
+    "scoreEligible": false
+  },
+  "limitations": [
+    "Virtual bearings, offline player detector and assumed availability.",
+    "Behavioral candidates not confirmed boundaries or points.",
+    "No reference loaded during inference."
+  ]
+}

@@ -2,6 +2,8 @@
 // V1 streaming integration. All graph outputs are advisory. A separate
 // verified-event producer is required; this module never manufactures proof.
 const {performance}=require('node:perf_hooks');
+const {createPointEnding}=require('./point-ending');
+const {createTerminalBounceCues}=require('../vision/terminal-bounce-cues');
 const {evaluate:resolveOrdinaryPoint}=require('./rally-outcome');
 const {createBasicScoreboard}=require('./basic-scoreboard');
 const {createContinuousMHT}=require('../vision/neural-physical-mht');
@@ -22,7 +24,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
  const basic=createBasicScoreboard(basicScoreConfig);
  const tracker=createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
- const segmentation=createRallySegmentation(),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing();
+ const segmentation=createRallySegmentation(),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing(),pointEnding=createPointEnding(),terminalBounce=createTerminalBounceCues();
  let last=-Infinity,watermark=-Infinity,lastGraph=-Infinity,ring=[],graph=null,staleReason=null,official=null,graphLog=[],segmentsSeen=0;
  const metrics={frames:0,lateRays:0,receivedRays:0,selected:0,monoSelected:0,graphUpdates:0,graphAccepted:0,graphAmbiguous:0,graphNoSupport:0,revisionCount:0,graphCorrections:0,peakRing:0,peakPathEntries:0,overflows:0};
  const timing={frames:[],graph:[]},hist=new Map();
@@ -88,10 +90,11 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   metrics.selected+=+!!q.selected;metrics.monoSelected+=+(q.selected?.observationIds.length===1);metrics.revisionCount+=r.revisions.filter(x=>x.readyAt-x.t<=lag+1e-8).length;
   metrics.overflows+=r.diagnostics.overflows;metrics.peakRing=Math.max(metrics.peakRing,ring.length);metrics.peakPathEntries=Math.max(metrics.peakPathEntries,r.retainedPathEntries);
   segmentation.push({t:f.t,readyAt:watermark,selected:q.selected,players});
+  const endingCue=pointEnding.push(frame),bounceCue=terminalBounce.push(frame);
   const serveCue=serveCues.push(frame),racketCue=racketAudit.push(frame),swingCues=poseSwing.push({t:f.t,readyAt:watermark,samples:(f.poseSamples??[]).filter(p=>rig.some(c=>c.id===p.camera))});
   if(f.t-lastGraph>=graphPeriod-1e-8)solveWindow(r,f.t,watermark);
   timing.frames.push(performance.now()-begin);
-  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,scoreEligible:false};
+  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,scoreEligible:false};
  }
  // Explicit verified-input boundary, separate from the vision path.
  // Only evidence available by the live watermark can enter the journal.
@@ -135,7 +138,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  }
  function report(){
   const seg=segmentation.report(),stats=a=>{const x=a.slice().sort((a,b)=>a-b);return {count:x.length,p50:x[Math.floor(.5*(x.length-1))]??null,p95:x[Math.floor(.95*(x.length-1))]??null,p99:x[Math.floor(.99*(x.length-1))]??null,max:x.at(-1)??null,total:x.reduce((s,v)=>s+v,0)};};
-  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
+  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),pointEnding:pointEnding.report(),terminalBounce:terminalBounce.report(),graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
  }
  return {push,submitVerified,submitServiceFacts,submitRallyClosure,submitOrdinaryOutcome,submitOrdinarySideMap,markOrdinaryGap,assessServiceMotion,display,connectionLost,connectionRestored,report};
 }
