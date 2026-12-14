@@ -39,13 +39,13 @@ def track(frames,*,gap=.12,lag=.08,beam=32):
         if t<=last:raise ValueError('bad time')
         last=t
         ds=[{**p,'frame':fr,'t':t,'index':i} for i,p in enumerate(f['detections']) if p['confidence']>=.25]
-        next=[]
+        proposals=[]
         for h in paths:
             dt=t-h.last['t']
             if dt>gap+1e-8:continue
             guess,vel,err=model(h,t)
             # Retain short hidden intervals without a new measured point.
-            next.append(Path(h.obs,h.score-.12,h.born))
+            proposals.append(Path(h.obs,h.score-.12,h.born))
             for p in ds:
                 d=np.linalg.norm(position(p)-position(h.last))
                 if d>2300*dt+4:continue
@@ -57,14 +57,14 @@ def track(frames,*,gap=.12,lag=.08,beam=32):
                 else:penalty=.08
                 ratio=abs(math.log(max(1,p['w']*p['h'])/max(1,h.last['w']*h.last['h'])))
                 if ratio>2.2:continue
-                score=h.score+quality(p)-penalty-.07*ratio-.8*max(0,dt-.025)
-                next.append(Path((h.obs+(p,))[-32:],score,h.born))
-        for p in ds:next.append(Path((p,),quality(p)-2.5,fr*16+p['index']))
+                score=h.score*(31/32 if len(h.obs)==32 else 1)+quality(p)-penalty-.07*ratio-.8*max(0,dt-.025)
+                proposals.append(Path((h.obs+(p,))[-32:],score,h.born))
+        for p in ds:proposals.append(Path((p,),quality(p)-2.5,fr*16+p['index']))
         # Normalize long histories so a mature path cannot permanently
         # suppress a fresh path after a contact. Retain independent endings.
         def rank(h):return h.score/max(5,len(h.obs))+.12*min(len(h.obs),10)-.4*(t-h.last['t'])/gap
-        next.sort(key=lambda h:-rank(h));paths=[];seen=set();ends={}
-        for h in next:
+        proposals.sort(key=lambda h:-rank(h));paths=[];seen=set();ends={}
+        for h in proposals:
             key=tuple((p['frame'],p['index']) for p in h.obs[-6:])
             end=(h.last['frame'],h.last['index'])
             if key in seen or ends.get(end,0)>=4:continue

@@ -1,0 +1,78 @@
+name: SWOOSH consecutive neural original windows
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/integrated-long-neural.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  infer:
+    strategy:
+      fail-fast: false
+      matrix:
+        camera: [panasonic,gopro]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch==2.5.1' 'torchvision==0.20.1' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install 'ultralytics==8.3.40' 'numpy==1.26.4' 'opencv-python==4.10.0.84'
+      - name: Acquire original and infer every native frame in all windows
+        env:
+          CAMERA: ${{ matrix.camera }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/yolo
+          WEIGHTS="$RUNNER_TEMP/padel_ball_best.pt"
+          VIDEO="$RUNNER_TEMP/$CAMERA.mp4"
+          trap 'rm -f "$VIDEO" "$WEIGHTS"' EXIT
+          curl -fLsS --max-time 120 'https://raw.githubusercontent.com/HugoFernandezz/PadelTracker/176f47ca22ad6ebe97431bed8c4a44ab8286054e/models/padel_ball_best.pt' -o "$WEIGHTS"
+          echo "daf1e042edb1a7dcfec797ace3a05210f27132e8d678cf9a869b56fb360e295c  $WEIGHTS" | sha256sum -c
+          if [ "$CAMERA" = panasonic ]; then
+            URL='https://www.dropbox.com/scl/fi/hrzytt71wc92zaq8oq0fh/panasonic_final.mp4?dl=1&rlkey=vhj3rp9xbmxhemmx24bkfnu55'
+            SIZE=5604044286
+          else
+            URL='https://www.dropbox.com/scl/fi/pnzk74zghdxtybd9zb62a/gopro.mp4?dl=1&rlkey=k3agl6p3ntigncx0dbu0jwu2e'
+            SIZE=5602807486
+          fi
+          curl -fLsS --connect-timeout 20 --max-time 240 --max-filesize 6500000000 "$URL" -o "$VIDEO"
+          test "$(stat -c '%s' "$VIDEO")" = "$SIZE"
+          python benchmark/source_vision/continuous_windows.py "$CAMERA" dist/windows.json
+          python benchmark/source_vision/yolo_source.py "$VIDEO" "$WEIGHTS" dist/windows.json dist/yolo/"$CAMERA".json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-yolo-${{ matrix.camera }}
+          path: dist/yolo/*.json
+          retention-days: 7
+  compare:
+    needs: infer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'scipy==1.15.3'
+      - run: python benchmark/source_vision/test_neural_beam.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: long-yolo-*
+          merge-multiple: true
+          path: dist/yolo
+      - run: python benchmark/source_vision/neural_continuity_ab.py dist/yolo/panasonic.json dist/yolo/gopro.json dist/continuity
+      - run: node benchmark/source_vision/virtual_four.js dist/continuity/reserve-stereo.json dist/continuity/virtual-four.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-neural-continuity
+          path: dist/continuity/*.json
+          retention-days: 7
