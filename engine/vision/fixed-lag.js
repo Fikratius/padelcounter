@@ -6,7 +6,7 @@ const {triangulate}=require('./tracker');
 const {solve,physical,walls}=require('./glass-ray-fit');
 const R=.0325,G=9.81;
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
-const surfaces=[...walls.map(w=>({...w,kind:'glass'})),{id:'floor',axis:2,p:R,kind:'floor',sign:1},{id:'net',axis:1,p:10,kind:'net',sign:0}];
+const surfaces=[...walls.map(w=>({...w,kind:'glass'})),{id:'floor',axis:2,p:R,kind:'floor',sign:1},{id:'net_positive',axis:1,p:10+R,kind:'net',sign:1},{id:'net_negative',axis:1,p:10-R,kind:'net',sign:-1}];
 // A returning pair may be individually weak in depth. Require genuine
 // calibrated primary rays and plausible pair geometry, then jointly fit
 // the whole window. This does not turn weak pairs into stereo fixes.
@@ -22,7 +22,7 @@ function impactOK(f,w){
  const [a,b]=f.velocity,axis=w.axis,ratio=-b[axis]/a[axis];
  if(!(ratio>=.08&&ratio<=1.05))return false;
  if(w.kind==='floor')return a[2]<-1&&b[2]>.5&&Math.abs(a[0]-b[0])<=4&&Math.abs(a[1]-b[1])<=4;
- return Math.abs(a[1])>1&&Math.abs(b[1])>.1&&f.position[2]>=R&&f.position[2]<=.88+R;
+ return a[1]*w.sign<-1&&b[1]*w.sign>.1&&f.position[2]>=R&&f.position[2]<=.88+R;
 }
 function fitWindow(window,from,to,{step=.005,maxSigma=.25}={}){
  const samples=[],origins=new Map();let side=null;
@@ -50,7 +50,7 @@ function fitWindow(window,from,to,{step=.005,maxSigma=.25}={}){
  candidates.sort((a,b)=>a.score-b.score);const best=candidates[0];
  if(!best)return {status:'no_physical_fit'};
  if(best.kink&&f0&&f0.cost-best.f.cost<20)return {status:'free_competes'};
- if(best.kink&&generic.some(q=>q.score<best.score-8))return {status:'interior_competes'};
+ if(generic.some(q=>q.score<best.score-8))return {status:'interior_competes'};
  const near=candidates.filter(q=>q.score<=best.score+6);
  if(near.some(q=>q.kind!==best.kind||q.surface!==best.surface||best.kink&&Math.abs(q.t-best.t)>.035))return {status:'model_ambiguous'};
  // Never assert a wall when a comparable unconstrained impulse well away
