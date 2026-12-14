@@ -1,0 +1,2750 @@
+{
+  "run": 49193615103,
+  "initialFailedRun": 49193376531,
+  "groups": {
+    "floor": {
+      "cases": 8,
+      "frames": 368,
+      "any": 312,
+      "one": 0,
+      "two": 312,
+      "usable": 174,
+      "small": 0,
+      "samples": 736,
+      "baseline": 268,
+      "temporal": 296,
+      "boot": 4,
+      "weak": 74
+    },
+    "net": {
+      "cases": 8,
+      "frames": 368,
+      "any": 294,
+      "one": 146,
+      "two": 148,
+      "usable": 148,
+      "small": 0,
+      "samples": 720,
+      "baseline": 234,
+      "temporal": 234,
+      "boot": 0,
+      "weak": 0
+    },
+    "flythrough": {
+      "cases": 8,
+      "frames": 368,
+      "any": 252,
+      "one": 0,
+      "two": 252,
+      "usable": 252,
+      "small": 0,
+      "samples": 720,
+      "baseline": 320,
+      "temporal": 320,
+      "boot": 0,
+      "weak": 0
+    },
+    "sideGlass": {
+      "cases": 8,
+      "frames": 368,
+      "any": 44,
+      "one": 44,
+      "two": 0,
+      "usable": 0,
+      "small": 368,
+      "samples": 736,
+      "baseline": 0,
+      "temporal": 0,
+      "boot": 0,
+      "weak": 0
+    },
+    "backGlass": {
+      "cases": 8,
+      "frames": 368,
+      "any": 148,
+      "one": 0,
+      "two": 148,
+      "usable": 10,
+      "small": 440,
+      "samples": 736,
+      "baseline": 6,
+      "temporal": 46,
+      "boot": 0,
+      "weak": 36
+    },
+    "farFlight": {
+      "cases": 8,
+      "frames": 368,
+      "any": 332,
+      "one": 120,
+      "two": 212,
+      "usable": 0,
+      "small": 164,
+      "samples": 736,
+      "baseline": 0,
+      "temporal": 124,
+      "boot": 12,
+      "weak": 65
+    }
+  },
+  "archive": {
+    "totals": {
+      "clips": 59,
+      "frames": 14217,
+      "rayFrames": 671,
+      "oneRay": 172,
+      "mht": 49,
+      "contacts": 2,
+      "legacy": 1,
+      "fipConfirmed": 0,
+      "mono": {
+        "stereo": 150,
+        "mono": 5,
+        "coast": 118,
+        "unavailable": 13944,
+        "tracks": 76
+      },
+      "coast": {
+        "stereo": 150,
+        "mono": 0,
+        "coast": 121,
+        "unavailable": 13946,
+        "tracks": 76
+      },
+      "imm": {
+        "stereo": 151,
+        "mono": 5,
+        "coast": 120,
+        "unavailable": 13941,
+        "tracks": 75,
+        "temporal": 0,
+        "weak": 0
+      }
+    },
+    "coverage": {
+      "duration": 4388.04,
+      "coveredSeconds": 540.4599999999998,
+      "uncoveredSeconds": 3847.58
+    }
+  },
+  "ab": {
+    "cases": [
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 31,
+          "any": 26,
+          "one": 0,
+          "two": 26,
+          "usableStereo": 22,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 56,
+          "small": 0,
+          "blur": 0,
+          "qualified": 52
+        },
+        "modes": {
+          "baseline": {
+            "available": 30,
+            "compared": 30,
+            "correct25": 30,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 21,
+            "mono": 0,
+            "coast": 9,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.251514560914764,
+                "xyz": [
+                  5.00673887817878,
+                  13.997301070758315,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 30,
+            "compared": 30,
+            "correct25": 30,
+            "temporal": 0,
+            "weak": 4,
+            "stereo": 21,
+            "mono": 0,
+            "coast": 5,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.251514560914764,
+                "xyz": [
+                  5.00673887817878,
+                  13.997301070758315,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 31,
+          "any": 26,
+          "one": 0,
+          "two": 26,
+          "usableStereo": 22,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 56,
+          "small": 0,
+          "blur": 0,
+          "qualified": 52
+        },
+        "modes": {
+          "baseline": {
+            "available": 30,
+            "compared": 30,
+            "correct25": 30,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 21,
+            "mono": 0,
+            "coast": 9,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.251514560914764,
+                "xyz": [
+                  5.00673887817878,
+                  13.997301070758315,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 30,
+            "compared": 30,
+            "correct25": 30,
+            "temporal": 0,
+            "weak": 4,
+            "stereo": 21,
+            "mono": 0,
+            "coast": 5,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.251514560914764,
+                "xyz": [
+                  5.00673887817878,
+                  13.997301070758315,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 31,
+          "any": 25,
+          "one": 12,
+          "two": 13,
+          "usableStereo": 13,
+          "cameraSamples": 60,
+          "inFrame": 43,
+          "visible": 43,
+          "small": 0,
+          "blur": 0,
+          "qualified": 38
+        },
+        "modes": {
+          "baseline": {
+            "available": 23,
+            "compared": 23,
+            "correct25": 20,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 12,
+            "mono": 5,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25014535812792543,
+                "xyz": [
+                  4.999640707461169,
+                  10,
+                  0.6490505246560101
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 23,
+            "compared": 23,
+            "correct25": 20,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 12,
+            "mono": 5,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25014535812792543,
+                "xyz": [
+                  4.999640707461169,
+                  10,
+                  0.6490505246560101
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 31,
+          "any": 25,
+          "one": 13,
+          "two": 12,
+          "usableStereo": 12,
+          "cameraSamples": 60,
+          "inFrame": 43,
+          "visible": 43,
+          "small": 0,
+          "blur": 0,
+          "qualified": 38
+        },
+        "modes": {
+          "baseline": {
+            "available": 21,
+            "compared": 21,
+            "correct25": 18,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 11,
+            "mono": 4,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25,
+                "xyz": [
+                  5.000613163981197,
+                  10,
+                  0.6507101497920975
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 21,
+            "compared": 21,
+            "correct25": 18,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 11,
+            "mono": 4,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25,
+                "xyz": [
+                  5.000613163981197,
+                  10,
+                  0.6507101497920975
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 31,
+          "any": 21,
+          "one": 0,
+          "two": 21,
+          "usableStereo": 21,
+          "cameraSamples": 60,
+          "inFrame": 44,
+          "visible": 44,
+          "small": 0,
+          "blur": 0,
+          "qualified": 42
+        },
+        "modes": {
+          "baseline": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 31,
+          "any": 21,
+          "one": 0,
+          "two": 21,
+          "usableStereo": 21,
+          "cameraSamples": 60,
+          "inFrame": 44,
+          "visible": 44,
+          "small": 0,
+          "blur": 0,
+          "qualified": 42
+        },
+        "modes": {
+          "baseline": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 4,
+          "one": 4,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 35,
+          "visible": 35,
+          "small": 31,
+          "blur": 0,
+          "qualified": 4
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 4,
+          "one": 4,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 35,
+          "visible": 35,
+          "small": 31,
+          "blur": 0,
+          "qualified": 4
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 13,
+          "one": 0,
+          "two": 13,
+          "usableStereo": 2,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 36,
+          "blur": 0,
+          "qualified": 26
+        },
+        "modes": {
+          "baseline": {
+            "available": 1,
+            "compared": 1,
+            "correct25": 1,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 1,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 7,
+            "compared": 7,
+            "correct25": 4,
+            "temporal": 0,
+            "weak": 6,
+            "stereo": 1,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 13,
+          "one": 0,
+          "two": 13,
+          "usableStereo": 2,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 36,
+          "blur": 0,
+          "qualified": 26
+        },
+        "modes": {
+          "baseline": {
+            "available": 1,
+            "compared": 1,
+            "correct25": 1,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 1,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 7,
+            "compared": 7,
+            "correct25": 4,
+            "temporal": 0,
+            "weak": 6,
+            "stereo": 1,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 31,
+          "any": 28,
+          "one": 8,
+          "two": 20,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 14,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 15,
+            "compared": 15,
+            "correct25": 15,
+            "temporal": 2,
+            "weak": 9,
+            "stereo": 0,
+            "mono": 4,
+            "coast": 0,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 31,
+          "any": 28,
+          "one": 13,
+          "two": 15,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 14,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 12,
+            "compared": 12,
+            "correct25": 12,
+            "temporal": 3,
+            "weak": 3,
+            "stereo": 0,
+            "mono": 6,
+            "coast": 0,
+            "events": [],
+            "tracks": 3
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 31,
+          "any": 26,
+          "one": 0,
+          "two": 26,
+          "usableStereo": 9,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 56,
+          "small": 0,
+          "blur": 0,
+          "qualified": 52
+        },
+        "modes": {
+          "baseline": {
+            "available": 17,
+            "compared": 17,
+            "correct25": 16,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 8,
+            "mono": 0,
+            "coast": 9,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 22,
+            "compared": 22,
+            "correct25": 21,
+            "temporal": 1,
+            "weak": 8,
+            "stereo": 8,
+            "mono": 0,
+            "coast": 5,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.2543542318743126,
+                "xyz": [
+                  5.01171323250463,
+                  13.920654046721673,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 31,
+          "any": 26,
+          "one": 0,
+          "two": 26,
+          "usableStereo": 9,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 56,
+          "small": 0,
+          "blur": 0,
+          "qualified": 52
+        },
+        "modes": {
+          "baseline": {
+            "available": 17,
+            "compared": 17,
+            "correct25": 16,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 8,
+            "mono": 0,
+            "coast": 9,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 22,
+            "compared": 22,
+            "correct25": 21,
+            "temporal": 1,
+            "weak": 8,
+            "stereo": 8,
+            "mono": 0,
+            "coast": 5,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.2543542318743126,
+                "xyz": [
+                  5.01171323250463,
+                  13.920654046721673,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 31,
+          "any": 25,
+          "one": 12,
+          "two": 13,
+          "usableStereo": 13,
+          "cameraSamples": 60,
+          "inFrame": 43,
+          "visible": 43,
+          "small": 0,
+          "blur": 0,
+          "qualified": 38
+        },
+        "modes": {
+          "baseline": {
+            "available": 23,
+            "compared": 23,
+            "correct25": 20,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 12,
+            "mono": 5,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25042712050181004,
+                "xyz": [
+                  4.999077179667603,
+                  10,
+                  0.6471376733623319
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 23,
+            "compared": 23,
+            "correct25": 20,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 12,
+            "mono": 5,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25042712050181004,
+                "xyz": [
+                  4.999077179667603,
+                  10,
+                  0.6471376733623319
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 31,
+          "any": 25,
+          "one": 13,
+          "two": 12,
+          "usableStereo": 12,
+          "cameraSamples": 60,
+          "inFrame": 43,
+          "visible": 43,
+          "small": 0,
+          "blur": 0,
+          "qualified": 38
+        },
+        "modes": {
+          "baseline": {
+            "available": 21,
+            "compared": 21,
+            "correct25": 18,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 11,
+            "mono": 4,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25,
+                "xyz": [
+                  5.002014079951112,
+                  10,
+                  0.6521364041805484
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 21,
+            "compared": 21,
+            "correct25": 18,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 11,
+            "mono": 4,
+            "coast": 6,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25,
+                "xyz": [
+                  5.002014079951112,
+                  10,
+                  0.6521364041805484
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 31,
+          "any": 21,
+          "one": 0,
+          "two": 21,
+          "usableStereo": 21,
+          "cameraSamples": 60,
+          "inFrame": 44,
+          "visible": 44,
+          "small": 0,
+          "blur": 0,
+          "qualified": 42
+        },
+        "modes": {
+          "baseline": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 31,
+          "any": 21,
+          "one": 0,
+          "two": 21,
+          "usableStereo": 21,
+          "cameraSamples": 60,
+          "inFrame": 44,
+          "visible": 44,
+          "small": 0,
+          "blur": 0,
+          "qualified": 42
+        },
+        "modes": {
+          "baseline": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 26,
+            "compared": 26,
+            "correct25": 26,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 19,
+            "mono": 0,
+            "coast": 7,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 4,
+          "one": 4,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 35,
+          "visible": 35,
+          "small": 31,
+          "blur": 0,
+          "qualified": 4
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 4,
+          "one": 4,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 35,
+          "visible": 35,
+          "small": 31,
+          "blur": 0,
+          "qualified": 4
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 13,
+          "one": 0,
+          "two": 13,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 36,
+          "blur": 0,
+          "qualified": 26
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 31,
+          "any": 13,
+          "one": 0,
+          "two": 13,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 36,
+          "blur": 0,
+          "qualified": 26
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 31,
+          "any": 28,
+          "one": 8,
+          "two": 20,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 14,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 31,
+          "any": 28,
+          "one": 13,
+          "two": 15,
+          "usableStereo": 0,
+          "cameraSamples": 62,
+          "inFrame": 62,
+          "visible": 62,
+          "small": 14,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 61,
+          "any": 52,
+          "one": 0,
+          "two": 52,
+          "usableStereo": 42,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 108,
+          "small": 0,
+          "blur": 0,
+          "qualified": 104
+        },
+        "modes": {
+          "baseline": {
+            "available": 60,
+            "compared": 60,
+            "correct25": 60,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 41,
+            "mono": 0,
+            "coast": 19,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.009236486079002,
+                  14.119743876324607,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 60,
+            "compared": 60,
+            "correct25": 60,
+            "temporal": 0,
+            "weak": 10,
+            "stereo": 41,
+            "mono": 0,
+            "coast": 9,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.009236486079002,
+                  14.119743876324607,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 61,
+          "any": 52,
+          "one": 0,
+          "two": 52,
+          "usableStereo": 42,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 108,
+          "small": 0,
+          "blur": 0,
+          "qualified": 104
+        },
+        "modes": {
+          "baseline": {
+            "available": 60,
+            "compared": 60,
+            "correct25": 60,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 41,
+            "mono": 0,
+            "coast": 19,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.009236486079002,
+                  14.119743876324607,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 60,
+            "compared": 60,
+            "correct25": 60,
+            "temporal": 0,
+            "weak": 10,
+            "stereo": 41,
+            "mono": 0,
+            "coast": 9,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.009236486079002,
+                  14.119743876324607,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 61,
+          "any": 49,
+          "one": 24,
+          "two": 25,
+          "usableStereo": 25,
+          "cameraSamples": 120,
+          "inFrame": 83,
+          "visible": 83,
+          "small": 0,
+          "blur": 0,
+          "qualified": 74
+        },
+        "modes": {
+          "baseline": {
+            "available": 47,
+            "compared": 47,
+            "correct25": 41,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 24,
+            "mono": 11,
+            "coast": 12,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.003482066080251,
+                  10,
+                  0.641481734982321
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 47,
+            "compared": 47,
+            "correct25": 41,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 24,
+            "mono": 11,
+            "coast": 12,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.003482066080251,
+                  10,
+                  0.641481734982321
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 61,
+          "any": 48,
+          "one": 24,
+          "two": 24,
+          "usableStereo": 24,
+          "cameraSamples": 120,
+          "inFrame": 83,
+          "visible": 83,
+          "small": 0,
+          "blur": 0,
+          "qualified": 74
+        },
+        "modes": {
+          "baseline": {
+            "available": 44,
+            "compared": 44,
+            "correct25": 38,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 23,
+            "mono": 8,
+            "coast": 13,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.002986969429808,
+                  10,
+                  0.6407500240275378
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 44,
+            "compared": 44,
+            "correct25": 38,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 23,
+            "mono": 8,
+            "coast": 13,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.002986969429808,
+                  10,
+                  0.6407500240275378
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 61,
+          "any": 42,
+          "one": 0,
+          "two": 42,
+          "usableStereo": 42,
+          "cameraSamples": 120,
+          "inFrame": 86,
+          "visible": 86,
+          "small": 0,
+          "blur": 0,
+          "qualified": 84
+        },
+        "modes": {
+          "baseline": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 61,
+          "any": 42,
+          "one": 0,
+          "two": 42,
+          "usableStereo": 42,
+          "cameraSamples": 120,
+          "inFrame": 86,
+          "visible": 86,
+          "small": 0,
+          "blur": 0,
+          "qualified": 84
+        },
+        "modes": {
+          "baseline": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 7,
+          "one": 7,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 68,
+          "visible": 68,
+          "small": 61,
+          "blur": 0,
+          "qualified": 7
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 7,
+          "one": 7,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 68,
+          "visible": 68,
+          "small": 61,
+          "blur": 0,
+          "qualified": 7
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 24,
+          "one": 0,
+          "two": 24,
+          "usableStereo": 3,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 74,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 2,
+            "compared": 2,
+            "correct25": 2,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 2,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 19,
+            "compared": 19,
+            "correct25": 19,
+            "temporal": 0,
+            "weak": 12,
+            "stereo": 2,
+            "mono": 0,
+            "coast": 5,
+            "events": [],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 24,
+          "one": 0,
+          "two": 24,
+          "usableStereo": 3,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 74,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 2,
+            "compared": 2,
+            "correct25": 2,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 2,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 19,
+            "compared": 19,
+            "correct25": 19,
+            "temporal": 0,
+            "weak": 12,
+            "stereo": 2,
+            "mono": 0,
+            "coast": 5,
+            "events": [],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "none",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 61,
+          "any": 55,
+          "one": 15,
+          "two": 40,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 27,
+          "blur": 0,
+          "qualified": 95
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 44,
+            "compared": 44,
+            "correct25": 44,
+            "temporal": 2,
+            "weak": 26,
+            "stereo": 0,
+            "mono": 15,
+            "coast": 1,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one80",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 61,
+          "any": 55,
+          "one": 24,
+          "two": 31,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 27,
+          "blur": 0,
+          "qualified": 95
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 41,
+            "compared": 41,
+            "correct25": 39,
+            "temporal": 2,
+            "weak": 17,
+            "stereo": 0,
+            "mono": 22,
+            "coast": 0,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 61,
+          "any": 52,
+          "one": 0,
+          "two": 52,
+          "usableStereo": 14,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 108,
+          "small": 0,
+          "blur": 0,
+          "qualified": 104
+        },
+        "modes": {
+          "baseline": {
+            "available": 29,
+            "compared": 29,
+            "correct25": 28,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 13,
+            "mono": 0,
+            "coast": 16,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 38,
+            "compared": 38,
+            "correct25": 37,
+            "temporal": 1,
+            "weak": 15,
+            "stereo": 13,
+            "mono": 0,
+            "coast": 9,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.25,
+                "xyz": [
+                  4.985608290734335,
+                  14.167098547750795,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "floor",
+        "diagnostics": {
+          "frames": 61,
+          "any": 52,
+          "one": 0,
+          "two": 52,
+          "usableStereo": 14,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 108,
+          "small": 0,
+          "blur": 0,
+          "qualified": 104
+        },
+        "modes": {
+          "baseline": {
+            "available": 29,
+            "compared": 29,
+            "correct25": 28,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 13,
+            "mono": 0,
+            "coast": 16,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 38,
+            "compared": 38,
+            "correct25": 37,
+            "temporal": 1,
+            "weak": 15,
+            "stereo": 13,
+            "mono": 0,
+            "coast": 9,
+            "events": [
+              {
+                "kind": "floor",
+                "t": 0.25,
+                "xyz": [
+                  4.985608290734335,
+                  14.167098547750795,
+                  0.0325
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 61,
+          "any": 49,
+          "one": 24,
+          "two": 25,
+          "usableStereo": 25,
+          "cameraSamples": 120,
+          "inFrame": 83,
+          "visible": 83,
+          "small": 0,
+          "blur": 0,
+          "qualified": 74
+        },
+        "modes": {
+          "baseline": {
+            "available": 47,
+            "compared": 47,
+            "correct25": 41,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 24,
+            "mono": 11,
+            "coast": 12,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.003853666015961,
+                  10,
+                  0.6418676056102106
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 47,
+            "compared": 47,
+            "correct25": 41,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 24,
+            "mono": 11,
+            "coast": 12,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.003853666015961,
+                  10,
+                  0.6418676056102106
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "net",
+        "diagnostics": {
+          "frames": 61,
+          "any": 48,
+          "one": 24,
+          "two": 24,
+          "usableStereo": 24,
+          "cameraSamples": 120,
+          "inFrame": 83,
+          "visible": 83,
+          "small": 0,
+          "blur": 0,
+          "qualified": 74
+        },
+        "modes": {
+          "baseline": {
+            "available": 44,
+            "compared": 44,
+            "correct25": 38,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 23,
+            "mono": 8,
+            "coast": 13,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.002018573647994,
+                  10,
+                  0.6391225601498587
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 44,
+            "compared": 44,
+            "correct25": 38,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 23,
+            "mono": 8,
+            "coast": 13,
+            "events": [
+              {
+                "kind": "net",
+                "t": 0.25833333333333336,
+                "xyz": [
+                  5.002018573647994,
+                  10,
+                  0.6391225601498587
+                ],
+                "confirmed": false
+              }
+            ],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 61,
+          "any": 42,
+          "one": 0,
+          "two": 42,
+          "usableStereo": 42,
+          "cameraSamples": 120,
+          "inFrame": 86,
+          "visible": 86,
+          "small": 0,
+          "blur": 0,
+          "qualified": 84
+        },
+        "modes": {
+          "baseline": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "flythrough",
+        "diagnostics": {
+          "frames": 61,
+          "any": 42,
+          "one": 0,
+          "two": 42,
+          "usableStereo": 42,
+          "cameraSamples": 120,
+          "inFrame": 86,
+          "visible": 86,
+          "small": 0,
+          "blur": 0,
+          "qualified": 84
+        },
+        "modes": {
+          "baseline": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          },
+          "temporal": {
+            "available": 54,
+            "compared": 54,
+            "correct25": 54,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 7,
+          "one": 7,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 68,
+          "visible": 68,
+          "small": 61,
+          "blur": 0,
+          "qualified": 7
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "sideGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 7,
+          "one": 7,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 68,
+          "visible": 68,
+          "small": 61,
+          "blur": 0,
+          "qualified": 7
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 24,
+          "one": 0,
+          "two": 24,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 74,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "backGlass",
+        "diagnostics": {
+          "frames": 61,
+          "any": 24,
+          "one": 0,
+          "two": 24,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 74,
+          "blur": 0,
+          "qualified": 48
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "none",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 61,
+          "any": 55,
+          "one": 15,
+          "two": 40,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 27,
+          "blur": 0,
+          "qualified": 95
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 14,
+            "compared": 14,
+            "correct25": 14,
+            "temporal": 1,
+            "weak": 9,
+            "stereo": 0,
+            "mono": 4,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one80",
+        "kind": "farFlight",
+        "diagnostics": {
+          "frames": 61,
+          "any": 55,
+          "one": 24,
+          "two": 31,
+          "usableStereo": 0,
+          "cameraSamples": 122,
+          "inFrame": 122,
+          "visible": 122,
+          "small": 27,
+          "blur": 0,
+          "qualified": 95
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 6,
+            "compared": 6,
+            "correct25": 0,
+            "temporal": 2,
+            "weak": 1,
+            "stereo": 0,
+            "mono": 3,
+            "coast": 0,
+            "events": [],
+            "tracks": 2
+          }
+        }
+      }
+    ],
+    "source": [
+      {
+        "id": 2,
+        "kind": "source",
+        "diagnostics": {
+          "frames": 313,
+          "any": 22,
+          "one": 3,
+          "two": 19,
+          "usableStereo": 9,
+          "cameraSamples": 48,
+          "inFrame": 43,
+          "visible": 42,
+          "small": 0,
+          "blur": 0,
+          "qualified": 41
+        },
+        "modes": {
+          "baseline": {
+            "available": 8,
+            "compared": 8,
+            "correct25": 8,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 5,
+            "mono": 2,
+            "coast": 1,
+            "events": [],
+            "tracks": 3
+          },
+          "temporal": {
+            "available": 8,
+            "compared": 8,
+            "correct25": 8,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 5,
+            "mono": 2,
+            "coast": 1,
+            "events": [],
+            "tracks": 3
+          }
+        }
+      },
+      {
+        "id": 12,
+        "kind": "source",
+        "diagnostics": {
+          "frames": 355,
+          "any": 18,
+          "one": 6,
+          "two": 12,
+          "usableStereo": 3,
+          "cameraSamples": 46,
+          "inFrame": 32,
+          "visible": 31,
+          "small": 0,
+          "blur": 0,
+          "qualified": 30
+        },
+        "modes": {
+          "baseline": {
+            "available": 2,
+            "compared": 2,
+            "correct25": 2,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 2,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          },
+          "temporal": {
+            "available": 2,
+            "compared": 2,
+            "correct25": 2,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 2,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 1
+          }
+        }
+      },
+      {
+        "id": 1000,
+        "kind": "source",
+        "diagnostics": {
+          "frames": 0,
+          "any": 0,
+          "one": 0,
+          "two": 0,
+          "usableStereo": 0,
+          "cameraSamples": 0,
+          "inFrame": 0,
+          "visible": 0,
+          "small": 0,
+          "blur": 0,
+          "qualified": 0
+        },
+        "modes": {
+          "baseline": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          },
+          "temporal": {
+            "available": 0,
+            "compared": 0,
+            "correct25": 0,
+            "temporal": 0,
+            "weak": 0,
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "events": [],
+            "tracks": 0
+          }
+        }
+      }
+    ],
+    "fullMatchPass": false,
+    "confirmedContacts": 0,
+    "limitations": [
+      "Original virtual cameras only; no new camera or resolution.",
+      "4px visibility gate unchanged.",
+      "Temporal fit assumes one ballistic arc; cannot establish real physical identity.",
+      "Source proxy coordinates are not independent ground truth."
+    ]
+  },
+  "unit": {
+    "frames": 31,
+    "standaloneStereo": 0,
+    "fitSigma": 0.1701341580534742,
+    "temporal": 1,
+    "weak": 18
+  },
+  "decision": "Optional research mode only. No actual source improvement; cannot infer points or real contacts.",
+  "fullMatchPass": false
+}
