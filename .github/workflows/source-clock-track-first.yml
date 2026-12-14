@@ -1,0 +1,38 @@
+name: SWOOSH source clock and track-first pilot
+on:
+  push:
+    branches: [swoosh/central-observability]
+    paths: ['.github/workflows/source-clock-track-first.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'opencv-python-headless==4.12.0.88'
+      - run: python benchmark/source_vision/test_source_clock_track_first.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-panasonic
+          run-id: 49208045347
+          github-token: ${{ github.token }}
+          path: dist/panasonic
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-gopro
+          run-id: 49179602405
+          github-token: ${{ github.token }}
+          path: dist/gopro
+      - run: python benchmark/source_vision/source_clock_track_first.py dist/panasonic dist/gopro dist/clock-track-first
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-clock-track-first
+          path: dist/clock-track-first/
+          retention-days: 7
