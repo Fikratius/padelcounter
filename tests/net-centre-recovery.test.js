@@ -7,5 +7,7 @@ assert.equal(a.rows[2].selected,null);assert(b.rows[2].selected);assert(b.diagno
 assert.equal(b.rows[1].selected,null);assert(b.rows.every(r=>!r.confirmed&&!r.scoreEligible));
 const far=run([fixture(0),fixture(.02,false),fixture(.12)],{asOf:.67,retainStereoSeeds:true});assert.equal(far.rows[2].selected,null);
 const future=run(fs,{asOf:.56,retainStereoSeeds:true,offlineRevisions:true});assert(future.rows.every(r=>!r.selected));
+assert.equal(a.revisions.length,0);assert(b.revisions.some(r=>r.t===0&&!r.newMeasurement&&!r.scoreEligible));
+assert.equal(cameras.length,4);for(const side of [-1,1]){const pair=cameras.filter(c=>c.side===side);assert.equal(pair.length,2);assert(Math.abs(Math.hypot(...pair[0].o.map((v,i)=>v-pair[1].o[i]))-.12)<1e-8);for(const c of pair){assert.equal(c.o[2],.76);assert(Math.abs(c.o[0]+side*.045)<1e-8);assert(Math.abs(Math.abs(c.o[1])-.06)<1e-8);assert(Math.abs(c.f[0]-side*Math.cos(25*Math.PI/180))<1e-8);assert(Math.abs(Math.abs(c.f[1])-Math.sin(25*Math.PI/180))<1e-8);}}
 assert(b.paths.every(p=>p.path.every(f=>f.ids.every(id=>fs.find(q=>q.t===f.t).candidates.some(r=>r.observationId===id)))));
 console.log('Net-centre interrupted stereo seed tests passed');

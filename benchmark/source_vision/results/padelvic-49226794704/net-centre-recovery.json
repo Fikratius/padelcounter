@@ -1,0 +1,97 @@
+{
+  "sourceArchiveCommit": "1831c81aa31d9605fd8e56203ac4f7ae38521b7e",
+  "testedEngineCommit": "3b14979cab7de291199e4af01d4a8943aa199c4b",
+  "comparisonEngineCommit": "9ec25a43ea09c48106408b0f56fce4e52a925a23",
+  "method": "Full offline JS execution of original projection, updated neural-physical MHT and event-history modules against the published gzip source/player journals. Same 100-frame window policy and qualified virtual ray input as previous published report. Baseline numbers from the published local report, not rerun here.",
+  "geometry": {
+    "mount": "single enclosure at net centre below white tape",
+    "count": 4,
+    "perHalf": 2,
+    "baselineM": 0.12,
+    "heightM": 0.76,
+    "hfov": 110,
+    "vfov": 90,
+    "yawDegrees": 25
+  },
+  "frames": 219402,
+  "duration": 4388.04,
+  "sourcePositions": 11827,
+  "virtualRayFrames": 9898,
+  "virtualStereo": 7151,
+  "windows": 718,
+  "baseline": {
+    "selected": 4571,
+    "ambiguous": 1282,
+    "revisions": 0,
+    "longestObservedRun": 12,
+    "leadingHistoryEvents": 0
+  },
+  "recovery": {
+    "selected": 5148,
+    "ambiguous": 1267,
+    "revisions": 112,
+    "longestObservedRun": 12,
+    "retainedStereoSeedStarts": 13781,
+    "leadingHistoryEvents": 874,
+    "historyWindows": {
+      "liveHypothesis": 227,
+      "ambiguous": 491
+    }
+  },
+  "delta": {
+    "selected": 577,
+    "selectedPercent": 12.623058411726099,
+    "ambiguous": -15,
+    "revisions": 112,
+    "longestObservedRun": 0
+  },
+  "geometryAudit": {
+    "idealAny": 10325,
+    "partialAny": 10289,
+    "qualifiedAny": 9898,
+    "nearNetWithinM": 0.5,
+    "nearNetSourcePositions": 1104,
+    "nearNetQualifiedAny": 318,
+    "nearNetQualifiedStereo": 5,
+    "reasonsPerCamera": {
+      "qualified": 17050,
+      "mesh_or_fov": 4520,
+      "fov": 764,
+      "sub4": 866,
+      "partial_ball": 385,
+      "known_player": 69
+    }
+  },
+  "sourceStrictAudit": {
+    "usableStereo": 8317,
+    "longestUsableRun": 31,
+    "maxInternalGapSeconds": 67.02,
+    "supportedContacts": 0,
+    "reasons": {
+      "inconsistent_measured_arcs": 757,
+      "no_unique_physical_contact": 33
+    }
+  },
+  "rawVirtualCandidates": {
+    "total": 2711,
+    "racketLikeUnresolved": 2662,
+    "ground": 43,
+    "crossNet": 6,
+    "net": 0,
+    "wall": 0,
+    "nonRacketCandidates": 49,
+    "allConfirmed": false
+  },
+  "score": null,
+  "realScore": null,
+  "confirmedPoints": 0,
+  "referenceComplete": false,
+  "limitations": [
+    "The 5148 selected virtual observations are not verified correct ball locations; longer run did not improve.",
+    "The 112 revisions are advisory observation-ID revisions, not 112 extra independent detections.",
+    "Racket-like impulses are largely unvalidated, may be triangulation noise and are retained only in diagnostic output; no racket pixels available.",
+    "The reference point journal is incomplete, and neither original source clock nor ball identity is certified.",
+    "No real B0224 frames; no true hardware detection or match-scoring accuracy claim.",
+    "This replay did not use full CNN scores or external racket detections, which are absent from the published archive."
+  ]
+}
