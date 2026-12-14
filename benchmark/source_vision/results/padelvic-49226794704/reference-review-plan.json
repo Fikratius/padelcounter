@@ -1,0 +1,722 @@
+{
+  "durationSeconds": 4388.04,
+  "episodeCount": 54,
+  "reviewJobs": [
+    {
+      "start": 0,
+      "end": 1.2,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 1.2,
+      "end": 14.04,
+      "kind": "review_episode",
+      "episodeId": 1,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 14.04,
+      "end": 23,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 23,
+      "end": 37.02,
+      "kind": "review_episode",
+      "episodeId": 2,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 37.02,
+      "end": 47.22,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 47.22,
+      "end": 58.4,
+      "kind": "review_episode",
+      "episodeId": 3,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 58.4,
+      "end": 64.02,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 64.02,
+      "end": 64.64,
+      "kind": "review_episode",
+      "episodeId": 4,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 64.64,
+      "end": 66.92,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 66.92,
+      "end": 72.6,
+      "kind": "review_episode",
+      "episodeId": 5,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 72.6,
+      "end": 79.52,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 79.52,
+      "end": 91.52,
+      "kind": "review_episode",
+      "episodeId": 6,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 91.52,
+      "end": 104.08,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 104.08,
+      "end": 104.64,
+      "kind": "review_episode",
+      "episodeId": 7,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 104.64,
+      "end": 112.52,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 112.52,
+      "end": 115.94,
+      "kind": "review_episode",
+      "episodeId": 8,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 115.94,
+      "end": 126.24,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 126.24,
+      "end": 134.64,
+      "kind": "review_episode",
+      "episodeId": 9,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 134.64,
+      "end": 146.24,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 146.24,
+      "end": 157.26,
+      "kind": "review_episode",
+      "episodeId": 10,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 157.26,
+      "end": 165.74,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 165.74,
+      "end": 172.14,
+      "kind": "review_episode",
+      "episodeId": 11,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 172.14,
+      "end": 177.86,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 177.86,
+      "end": 196.16,
+      "kind": "review_episode",
+      "episodeId": 12,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 196.16,
+      "end": 213.06,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 213.06,
+      "end": 223.76,
+      "kind": "review_episode",
+      "episodeId": 13,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 223.76,
+      "end": 229.2,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 229.2,
+      "end": 237.86,
+      "kind": "review_episode",
+      "episodeId": 14,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 237.86,
+      "end": 246.5,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 246.5,
+      "end": 250,
+      "kind": "review_episode",
+      "episodeId": 15,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 250,
+      "end": 274.54,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 274.54,
+      "end": 285.6,
+      "kind": "review_episode",
+      "episodeId": 16,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 285.6,
+      "end": 294.94,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 294.94,
+      "end": 305,
+      "kind": "review_episode",
+      "episodeId": 17,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 305,
+      "end": 322.3,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 322.3,
+      "end": 333.36,
+      "kind": "review_episode",
+      "episodeId": 18,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 333.36,
+      "end": 339.8,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 339.8,
+      "end": 343.64,
+      "kind": "review_episode",
+      "episodeId": 19,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 343.64,
+      "end": 347.96,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 347.96,
+      "end": 356.76,
+      "kind": "review_episode",
+      "episodeId": 20,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 356.76,
+      "end": 367.14,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 367.14,
+      "end": 368.02,
+      "kind": "review_episode",
+      "episodeId": 21,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 368.02,
+      "end": 373.24,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 373.24,
+      "end": 393.8,
+      "kind": "review_episode",
+      "episodeId": 22,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 393.8,
+      "end": 404.46,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 404.46,
+      "end": 407.2,
+      "kind": "review_episode",
+      "episodeId": 23,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 407.2,
+      "end": 418.3,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 418.3,
+      "end": 444.2,
+      "kind": "review_episode",
+      "episodeId": 24,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 444.2,
+      "end": 466.54,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 466.54,
+      "end": 468.38,
+      "kind": "review_episode",
+      "episodeId": 25,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 468.38,
+      "end": 475.26,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 475.26,
+      "end": 479.4,
+      "kind": "review_episode",
+      "episodeId": 26,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 479.4,
+      "end": 487,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 487,
+      "end": 488.3,
+      "kind": "review_episode",
+      "episodeId": 27,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 488.3,
+      "end": 493.12,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 493.12,
+      "end": 513.2,
+      "kind": "review_episode",
+      "episodeId": 28,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 513.2,
+      "end": 522.4,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 522.4,
+      "end": 524.68,
+      "kind": "review_episode",
+      "episodeId": 29,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 524.68,
+      "end": 529.66,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 529.66,
+      "end": 531.8,
+      "kind": "review_episode",
+      "episodeId": 30,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 531.8,
+      "end": 536.4,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 536.4,
+      "end": 578.14,
+      "kind": "review_episode",
+      "episodeId": 31,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 578.14,
+      "end": 591.5,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 591.5,
+      "end": 596.9,
+      "kind": "review_episode",
+      "episodeId": 32,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 596.9,
+      "end": 607.36,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 607.36,
+      "end": 618.28,
+      "kind": "review_episode",
+      "episodeId": 33,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 618.28,
+      "end": 640.7,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 640.7,
+      "end": 645.24,
+      "kind": "review_episode",
+      "episodeId": 34,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 645.24,
+      "end": 653,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 653,
+      "end": 656.24,
+      "kind": "review_episode",
+      "episodeId": 35,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 656.24,
+      "end": 661.64,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 661.64,
+      "end": 678,
+      "kind": "review_episode",
+      "episodeId": 36,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 678,
+      "end": 690.3,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 690.3,
+      "end": 693.14,
+      "kind": "review_episode",
+      "episodeId": 37,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 693.14,
+      "end": 714.24,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 714.24,
+      "end": 715.46,
+      "kind": "review_episode",
+      "episodeId": 38,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 715.46,
+      "end": 717.62,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 717.62,
+      "end": 732.3,
+      "kind": "review_episode",
+      "episodeId": 39,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 732.3,
+      "end": 741.94,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 741.94,
+      "end": 752.3,
+      "kind": "review_episode",
+      "episodeId": 40,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 752.3,
+      "end": 763.42,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 763.42,
+      "end": 772.24,
+      "kind": "review_episode",
+      "episodeId": 41,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 772.24,
+      "end": 779.8,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 779.8,
+      "end": 791.14,
+      "kind": "review_episode",
+      "episodeId": 42,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 791.14,
+      "end": 812.6,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 812.6,
+      "end": 824.6,
+      "kind": "review_episode",
+      "episodeId": 43,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 824.6,
+      "end": 833.48,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 833.48,
+      "end": 842.64,
+      "kind": "review_episode",
+      "episodeId": 44,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 842.64,
+      "end": 849.62,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 849.62,
+      "end": 854.04,
+      "kind": "review_episode",
+      "episodeId": 45,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 854.04,
+      "end": 874.6,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 874.6,
+      "end": 876.64,
+      "kind": "review_episode",
+      "episodeId": 46,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 876.64,
+      "end": 884.18,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 884.18,
+      "end": 885.42,
+      "kind": "review_episode",
+      "episodeId": 47,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 885.42,
+      "end": 892.76,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 892.76,
+      "end": 911.66,
+      "kind": "review_episode",
+      "episodeId": 48,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 911.66,
+      "end": 929.22,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 929.22,
+      "end": 929.9,
+      "kind": "review_episode",
+      "episodeId": 49,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 929.9,
+      "end": 937.24,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 937.24,
+      "end": 959.02,
+      "kind": "review_episode",
+      "episodeId": 50,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 959.02,
+      "end": 977.88,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 977.88,
+      "end": 983.64,
+      "kind": "review_episode",
+      "episodeId": 51,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 983.64,
+      "end": 992.42,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 992.42,
+      "end": 1021,
+      "kind": "review_episode",
+      "episodeId": 52,
+      "reason": "historical_winner_requires_reverification"
+    },
+    {
+      "start": 1021,
+      "end": 1030.18,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 1030.18,
+      "end": 1033.98,
+      "kind": "review_episode",
+      "episodeId": 53,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 1033.98,
+      "end": 1048.76,
+      "kind": "unreviewed_interval",
+      "reason": "inventory_has_no_continuous_coverage"
+    },
+    {
+      "start": 1048.76,
+      "end": 1052.22,
+      "kind": "review_episode",
+      "episodeId": 54,
+      "reason": "outcome_unknown"
+    },
+    {
+      "start": 1052.22,
+      "end": 4388.04,
+      "kind": "unreviewed_interval",
+      "reason": "uncovered_recording_tail"
+    }
+  ],
+  "unreviewedSeconds": 3890.7800000000007,
+  "unresolvedEpisodeSeconds": 497.25999999999954,
+  "referenceComplete": false,
+  "score": null,
+  "limitations": [
+    "Jobs are review intervals, not a count of actual missed points.",
+    "No independent video review was performed by this audit."
+  ]
+}
