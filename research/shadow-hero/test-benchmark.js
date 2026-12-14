@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict"),B=require("./human-benchmark.js"),D=require("./body-depth-lab.js"),E=require("./evaluate-reference.js");
+const p=[5,.3,1.4],pair=B.cameras().filter(c=>c.side===1),obs=pair.map(c=>({id:c.id,...B.project(c,p)}));
+assert.ok(Math.hypot(...B.reconstruct(obs).xyz.map((x,i)=>x-p[i]))<1e-8);
+assert.equal(B.reconstruct(obs.slice(0,1)),null);assert.equal(B.reconstruct([obs[0],obs[0]]),null);
+const r=B.run();assert.equal(r.rows.length,48);assert.ok(r.rows.filter(x=>x.sigmaPx===0&&x.dropout===0).every(x=>x.mpjpeM<1e-7));
+assert.equal(D.estimate({},"ground-plane").depth,null);
+const d=D.run();assert.equal(d.rows.length,12);
+assert.throws(()=>E.validate({}));assert.throws(()=>E.validate({schema:"shadow-evaluation/0.1",captureMode:"synthetic",referenceIndependent:true}));
+const fixture={schema:"shadow-evaluation/0.1",captureMode:"virtual-image",matchId:"unit-fixture",clockId:"unit-clock",calibrationId:"nominal",referenceIndependent:true,samples:[{t:0,playerId:"unit",reference:{head:p},observations:{head:obs}}]};
+assert.ok(E.run(fixture).mpjpeM<1e-8);assert.throws(()=>E.validate({...fixture,referenceIndependent:false}));assert.throws(()=>E.validate({...fixture,samples:[fixture.samples[0],fixture.samples[0]]}));
+console.log("Shadow human benchmark regression checks passed");
