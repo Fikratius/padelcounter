@@ -1,0 +1,1767 @@
+{
+  "run": 49190776213,
+  "archive": {
+    "totals": {
+      "clips": 59,
+      "frames": 14217,
+      "rayFrames": 671,
+      "oneRay": 172,
+      "mht": 49,
+      "contacts": 2,
+      "legacy": 1,
+      "fipConfirmed": 0,
+      "mono": {
+        "stereo": 150,
+        "mono": 5,
+        "coast": 118,
+        "unavailable": 13944,
+        "tracks": 76
+      },
+      "coast": {
+        "stereo": 150,
+        "mono": 0,
+        "coast": 121,
+        "unavailable": 13946,
+        "tracks": 76
+      }
+    },
+    "coverage": {
+      "duration": 4388.04,
+      "coveredSeconds": 540.4599999999998,
+      "uncoveredSeconds": 3847.58
+    }
+  },
+  "ray": {
+    "cases": [
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "none",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 19,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 18,
+            "mono": 0,
+            "coast": 9,
+            "unavailable": 4,
+            "within25": 27,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 27,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.043110314703977706,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 18,
+            "mono": 0,
+            "coast": 9,
+            "unavailable": 4,
+            "within25": 27,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 27,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.043110314703977706,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one_80ms",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 16,
+        "monoFrames": 5,
+        "modes": {
+          "coast_only": {
+            "stereo": 15,
+            "mono": 0,
+            "coast": 12,
+            "unavailable": 4,
+            "within25": 27,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 27,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 5,
+            "monoWindowWithin25": 5,
+            "tracks": 1,
+            "medianError": 0.03786203848221081,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.015829671475266108
+          },
+          "mono": {
+            "stereo": 15,
+            "mono": 5,
+            "coast": 7,
+            "unavailable": 4,
+            "within25": 27,
+            "monoWithin25": 5,
+            "monoCompared": 5,
+            "compared": 27,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 5,
+            "monoWindowWithin25": 5,
+            "tracks": 1,
+            "medianError": 0.04406745225171874,
+            "medianDepthSigma": 0.16881133824427025,
+            "medianMonoWindowError": 0.012383137081036036
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "both_80ms",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 16,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 15,
+            "mono": 0,
+            "coast": 12,
+            "unavailable": 4,
+            "within25": 27,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 27,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.03786203848221081,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 15,
+            "mono": 0,
+            "coast": 12,
+            "unavailable": 4,
+            "within25": 27,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 27,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.03786203848221081,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 0.5,
+        "mask": "one_160ms",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 12,
+        "monoFrames": 9,
+        "modes": {
+          "coast_only": {
+            "stereo": 10,
+            "mono": 0,
+            "coast": 7,
+            "unavailable": 14,
+            "within25": 17,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 17,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 7,
+            "monoWindowWithin25": 7,
+            "tracks": 1,
+            "medianError": 0.03149518859606988,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.018631225719910407
+          },
+          "mono": {
+            "stereo": 11,
+            "mono": 9,
+            "coast": 7,
+            "unavailable": 4,
+            "within25": 27,
+            "monoWithin25": 9,
+            "monoCompared": 9,
+            "compared": 27,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 9,
+            "monoWindowWithin25": 9,
+            "tracks": 1,
+            "medianError": 0.030866237419366446,
+            "medianDepthSigma": 0.21585233733129683,
+            "medianMonoWindowError": 0.01570766080600151
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "none",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 8,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 7,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 19,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 7,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 19,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one_80ms",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 8,
+        "monoFrames": 5,
+        "modes": {
+          "coast_only": {
+            "stereo": 7,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 19,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 7,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 19,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "both_80ms",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 8,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 7,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 19,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 7,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 19,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 60,
+        "amp": 1.5,
+        "mask": "one_160ms",
+        "frames": 31,
+        "sourceAvailable": 31,
+        "rawStereo": 8,
+        "monoFrames": 9,
+        "modes": {
+          "coast_only": {
+            "stereo": 7,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 19,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 2,
+            "monoWindowWithin25": 2,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.24898381588579538
+          },
+          "mono": {
+            "stereo": 7,
+            "mono": 2,
+            "coast": 3,
+            "unavailable": 19,
+            "within25": 10,
+            "monoWithin25": 1,
+            "monoCompared": 2,
+            "compared": 12,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 2,
+            "monoWindowWithin25": 1,
+            "tracks": 1,
+            "medianError": 0.23167299271471697,
+            "medianDepthSigma": 0.39038107802958233,
+            "medianMonoWindowError": 0.2713937223872457
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "none",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 41,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 15,
+            "unavailable": 6,
+            "within25": 55,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 55,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.047607914616179116,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 15,
+            "unavailable": 6,
+            "within25": 55,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 55,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.047607914616179116,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 32,
+        "monoFrames": 9,
+        "modes": {
+          "coast_only": {
+            "stereo": 31,
+            "mono": 0,
+            "coast": 24,
+            "unavailable": 6,
+            "within25": 55,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 55,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 9,
+            "monoWindowWithin25": 9,
+            "tracks": 1,
+            "medianError": 0.041923396661387544,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.07584694670617864
+          },
+          "mono": {
+            "stereo": 31,
+            "mono": 9,
+            "coast": 15,
+            "unavailable": 6,
+            "within25": 55,
+            "monoWithin25": 9,
+            "monoCompared": 9,
+            "compared": 55,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 9,
+            "monoWindowWithin25": 9,
+            "tracks": 1,
+            "medianError": 0.041923396661387544,
+            "medianDepthSigma": 0.1273832481450696,
+            "medianMonoWindowError": 0.08093369105321462
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "both_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 32,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 31,
+            "mono": 0,
+            "coast": 24,
+            "unavailable": 6,
+            "within25": 55,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 55,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.041923396661387544,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 31,
+            "mono": 0,
+            "coast": 24,
+            "unavailable": 6,
+            "within25": 55,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 55,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.041923396661387544,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 0.5,
+        "mask": "one_160ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 22,
+        "monoFrames": 19,
+        "modes": {
+          "coast_only": {
+            "stereo": 20,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 27,
+            "within25": 34,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 34,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 14,
+            "monoWindowWithin25": 14,
+            "tracks": 1,
+            "medianError": 0.0643160588061454,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.11561797216451364
+          },
+          "mono": {
+            "stereo": 21,
+            "mono": 19,
+            "coast": 15,
+            "unavailable": 6,
+            "within25": 55,
+            "monoWithin25": 19,
+            "monoCompared": 19,
+            "compared": 55,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 19,
+            "monoWindowWithin25": 19,
+            "tracks": 1,
+            "medianError": 0.054255913983474104,
+            "medianDepthSigma": 0.174802618283361,
+            "medianMonoWindowError": 0.12018666879200363
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "none",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 13,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 12,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.07496165325440678,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 12,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.07496165325440678,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 13,
+        "monoFrames": 9,
+        "modes": {
+          "coast_only": {
+            "stereo": 12,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 1,
+            "monoWindowWithin25": 1,
+            "tracks": 1,
+            "medianError": 0.07496165325440678,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.024422902175534292
+          },
+          "mono": {
+            "stereo": 12,
+            "mono": 1,
+            "coast": 13,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 1,
+            "monoCompared": 1,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 1,
+            "monoWindowWithin25": 1,
+            "tracks": 1,
+            "medianError": 0.07496165325440678,
+            "medianDepthSigma": 0.4089814349520442,
+            "medianMonoWindowError": 0.013570268695699253
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "both_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 13,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 12,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.07496165325440678,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 12,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.07496165325440678,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "config": "0.12/1280/110/25/1280/110/25",
+        "fps": 120,
+        "amp": 1.5,
+        "mask": "one_160ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 13,
+        "monoFrames": 19,
+        "modes": {
+          "coast_only": {
+            "stereo": 12,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 6,
+            "monoWindowWithin25": 6,
+            "tracks": 1,
+            "medianError": 0.07496165325440678,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.033701233482157464
+          },
+          "mono": {
+            "stereo": 12,
+            "mono": 6,
+            "coast": 8,
+            "unavailable": 35,
+            "within25": 25,
+            "monoWithin25": 6,
+            "monoCompared": 6,
+            "compared": 26,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 6,
+            "monoWindowWithin25": 6,
+            "tracks": 1,
+            "medianError": 0.08746425676153503,
+            "medianDepthSigma": 0.36409522552521123,
+            "medianMonoWindowError": 0.08746425676153503
+          }
+        }
+      }
+    ],
+    "impacts": [
+      {
+        "kind": "floor",
+        "mask": "none",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 42,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 16,
+            "unavailable": 5,
+            "within25": 56,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 56,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.053518303938921014,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 16,
+            "unavailable": 5,
+            "within25": 56,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 56,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.053518303938921014,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "floor",
+        "mask": "one_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 42,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 16,
+            "unavailable": 5,
+            "within25": 56,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 56,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.053518303938921014,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 16,
+            "unavailable": 5,
+            "within25": 56,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 56,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.053518303938921014,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "floor",
+        "mask": "both_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 42,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 16,
+            "unavailable": 5,
+            "within25": 56,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 56,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.053518303938921014,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 16,
+            "unavailable": 5,
+            "within25": 56,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 56,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.053518303938921014,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "net",
+        "mask": "none",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 25,
+        "monoFrames": 24,
+        "modes": {
+          "coast_only": {
+            "stereo": 24,
+            "mono": 0,
+            "coast": 16,
+            "unavailable": 21,
+            "within25": 32,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 40,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 4,
+            "monoWindowWithin25": 2,
+            "tracks": 1,
+            "medianError": 0.006785219445139141,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.8112720538394999
+          },
+          "mono": {
+            "stereo": 24,
+            "mono": 2,
+            "coast": 16,
+            "unavailable": 19,
+            "within25": 32,
+            "monoWithin25": 2,
+            "monoCompared": 2,
+            "compared": 42,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 6,
+            "monoWindowWithin25": 2,
+            "tracks": 1,
+            "medianError": 0.007411660217485672,
+            "medianDepthSigma": 0.01109163617808555,
+            "medianMonoWindowError": 0.9025764736847218
+          }
+        }
+      },
+      {
+        "kind": "net",
+        "mask": "one_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 24,
+        "monoFrames": 24,
+        "modes": {
+          "coast_only": {
+            "stereo": 23,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 24,
+            "within25": 32,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 37,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 2,
+            "monoWindowWithin25": 2,
+            "tracks": 1,
+            "medianError": 0.0049702266043349435,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.0022477602882712187
+          },
+          "mono": {
+            "stereo": 23,
+            "mono": 2,
+            "coast": 17,
+            "unavailable": 19,
+            "within25": 32,
+            "monoWithin25": 2,
+            "monoCompared": 2,
+            "compared": 42,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 6,
+            "monoWindowWithin25": 2,
+            "tracks": 1,
+            "medianError": 0.007411660217485672,
+            "medianDepthSigma": 0.02541239823000327,
+            "medianMonoWindowError": 0.9006273661097053
+          }
+        }
+      },
+      {
+        "kind": "net",
+        "mask": "both_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 24,
+        "monoFrames": 22,
+        "modes": {
+          "coast_only": {
+            "stereo": 23,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 24,
+            "within25": 32,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 37,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.0049702266043349435,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 23,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 24,
+            "within25": 32,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 37,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.0049702266043349435,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "wall_or_fence",
+        "mask": "none",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 0,
+        "monoFrames": 26,
+        "modes": {
+          "coast_only": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 61,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 61,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "wall_or_fence",
+        "mask": "one_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 0,
+        "monoFrames": 26,
+        "modes": {
+          "coast_only": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 61,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 61,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "wall_or_fence",
+        "mask": "both_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 0,
+        "monoFrames": 26,
+        "modes": {
+          "coast_only": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 61,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 61,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "flythrough",
+        "mask": "none",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 42,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 7,
+            "within25": 54,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 54,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.005439182057738211,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 7,
+            "within25": 54,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 54,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.005439182057738211,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "flythrough",
+        "mask": "one_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 42,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 7,
+            "within25": 54,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 54,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.005439182057738211,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 7,
+            "within25": 54,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 54,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.005439182057738211,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "kind": "flythrough",
+        "mask": "both_80ms",
+        "frames": 61,
+        "sourceAvailable": 61,
+        "rawStereo": 42,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 7,
+            "within25": 54,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 54,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.005439182057738211,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 40,
+            "mono": 0,
+            "coast": 14,
+            "unavailable": 7,
+            "within25": 54,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 54,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 2,
+            "medianError": 0.005439182057738211,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      }
+    ],
+    "source": [
+      {
+        "clip": 2,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "frames": 313,
+        "sourceAvailable": 52,
+        "rawStereo": 9,
+        "monoFrames": 3,
+        "modes": {
+          "coast_only": {
+            "stereo": 6,
+            "mono": 0,
+            "coast": 5,
+            "unavailable": 302,
+            "within25": 11,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 11,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 2,
+            "monoWindowWithin25": 2,
+            "tracks": 2,
+            "medianError": 0.03203704740280275,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": 0.04908820458848403
+          },
+          "mono": {
+            "stereo": 5,
+            "mono": 2,
+            "coast": 1,
+            "unavailable": 305,
+            "within25": 8,
+            "monoWithin25": 2,
+            "monoCompared": 2,
+            "compared": 8,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 2,
+            "monoWindowWithin25": 2,
+            "tracks": 3,
+            "medianError": 0.016546397475840822,
+            "medianDepthSigma": 0.14003314553820864,
+            "medianMonoWindowError": 0.0499606124230052
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "frames": 355,
+        "sourceAvailable": 63,
+        "rawStereo": 3,
+        "monoFrames": 6,
+        "modes": {
+          "coast_only": {
+            "stereo": 2,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 353,
+            "within25": 2,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 2,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.07982816126917389,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 2,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 353,
+            "within25": 2,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 2,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 1,
+            "medianError": 0.07982816126917389,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      },
+      {
+        "clip": 1000,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "frames": 0,
+        "sourceAvailable": 0,
+        "rawStereo": 0,
+        "monoFrames": 0,
+        "modes": {
+          "coast_only": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 0,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          },
+          "mono": {
+            "stereo": 0,
+            "mono": 0,
+            "coast": 0,
+            "unavailable": 0,
+            "within25": 0,
+            "monoWithin25": 0,
+            "monoCompared": 0,
+            "compared": 0,
+            "hiddenOutputs": 0,
+            "monoWindowCompared": 0,
+            "monoWindowWithin25": 0,
+            "tracks": 0,
+            "medianError": null,
+            "medianDepthSigma": null,
+            "medianMonoWindowError": null
+          }
+        }
+      }
+    ],
+    "fullMatchPass": false,
+    "confirmedContacts": 0,
+    "limitations": [
+      "Only geometry and deterministic noise, no rendered detector pixels.",
+      "Source replay errors relative to selected source hypotheses, not independently measured ball truth.",
+      "Coast and mono estimates are not stereo observations; never fed to contact or scoring.",
+      "Fixed assumed process and pixel noise; no empirical covariance calibration."
+    ]
+  },
+  "virtual": {
+    "groups": {
+      "0.12/1280/110/25/1280/110/25|60|0|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 56,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 56,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 55,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|1.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 43,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 42,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|60|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 42,
+        "frames": 124
+      },
+      "0.12/1280/110/25/1280/110/25|120|0|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 112,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 111,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 111,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 109,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 108,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|0.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 108,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|1.5|none": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 81,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|1.5|one_camera_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 80,
+        "frames": 244
+      },
+      "0.12/1280/110/25/1280/110/25|120|1.5|both_80ms": {
+        "matched": 0,
+        "expected": 3,
+        "falseEvents": 0,
+        "stereo": 80,
+        "frames": 244
+      }
+    },
+    "source": [
+      {
+        "clip": 2,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "historical_players",
+        "frames": 313,
+        "sourceAvailable": 52,
+        "sourceWithPeople": 40,
+        "any": 22,
+        "stereo": 9,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 2,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 2
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      },
+      {
+        "clip": 2,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "ideal_no_players",
+        "frames": 313,
+        "sourceAvailable": 52,
+        "sourceWithPeople": 52,
+        "any": 29,
+        "stereo": 16,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 3,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 3
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "historical_players",
+        "frames": 355,
+        "sourceAvailable": 63,
+        "sourceWithPeople": 35,
+        "any": 18,
+        "stereo": 3,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      },
+      {
+        "clip": 12,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "ideal_no_players",
+        "frames": 355,
+        "sourceAvailable": 63,
+        "sourceWithPeople": 63,
+        "any": 30,
+        "stereo": 6,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          },
+          "rate-aware": {
+            "observed": 1,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 1
+          }
+        }
+      },
+      {
+        "clip": 1000,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "historical_players",
+        "frames": 0,
+        "sourceAvailable": 0,
+        "sourceWithPeople": 0,
+        "any": 0,
+        "stereo": 0,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      },
+      {
+        "clip": 1000,
+        "config": "0.12/1280/110/25/1280/110/25",
+        "mode": "ideal_no_players",
+        "frames": 0,
+        "sourceAvailable": 0,
+        "sourceWithPeople": 0,
+        "any": 0,
+        "stereo": 0,
+        "rawContacts": 0,
+        "modes": {
+          "v2": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          },
+          "rate-aware": {
+            "observed": 0,
+            "contacts": 0,
+            "arcContacts": 0,
+            "within25cm": 0
+          }
+        }
+      }
+    ]
+  },
+  "totals": {
+    "none": {
+      "cases": 4,
+      "frames": 184,
+      "monoFrames": 0,
+      "monoAccepted": 0,
+      "monoWithin25": 0,
+      "coastWithin25": 118,
+      "monoAllWithin25": 118
+    },
+    "one_80ms": {
+      "cases": 4,
+      "frames": 184,
+      "monoFrames": 28,
+      "monoAccepted": 15,
+      "monoWithin25": 15,
+      "coastWithin25": 118,
+      "monoAllWithin25": 118
+    },
+    "both_80ms": {
+      "cases": 4,
+      "frames": 184,
+      "monoFrames": 0,
+      "monoAccepted": 0,
+      "monoWithin25": 0,
+      "coastWithin25": 118,
+      "monoAllWithin25": 118
+    },
+    "one_160ms": {
+      "cases": 4,
+      "frames": 184,
+      "monoFrames": 56,
+      "monoAccepted": 36,
+      "monoWithin25": 35,
+      "coastWithin25": 87,
+      "monoAllWithin25": 117
+    }
+  },
+  "decision": "Original hardware and source data locked; no production promotion or verified score."
+}
