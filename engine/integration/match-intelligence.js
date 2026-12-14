@@ -35,7 +35,9 @@ function createEventTimeline(){
 function replayMatchTimeline(events,config={}){
  if(!Array.isArray(events))throw Error('invalid match timeline');
  const audit=[],setScores=[],points=[];
- const result=(status,reason,state=null,complete=false)=>({status,reason,complete,score:complete?{sets:state.sets,setScores:copy(setScores)}:null,confirmedPrefix:state&&points.length?{sets:state.sets,games:state.games,points:state.points,setScores:copy(setScores)}:null,points:copy(points),audit:copy(audit),mode:'verified_input_replay',autonomousScoreCertified:false});
+ let rally=null,ended=false,priorVerified=-Infinity;
+ const stateView=s=>({phase:s.phase,pointId:s.pointId,attempt:s.attempt,server:s.server,serverTeam:s.serverTeam,serviceCourt:s.serviceCourt,nearTeam:s.nearTeam,sideMapConfirmed:s.sideMapConfirmed,ballId:s.ballId,points:s.points.slice(),games:s.games.slice(),sets:s.sets.slice(),tiebreak:s.tiebreak,receivingSide:s.receivingSide});
+ const result=(status,reason,state=null,complete=false)=>({status,reason,complete,score:complete?{sets:state.sets,setScores:copy(setScores)}:null,confirmedPrefix:state&&points.length?{sets:state.sets,games:state.games,points:state.points,setScores:copy(setScores)}:null,points:copy(points),audit:copy(audit),lastKnownState:state?stateView(state):null,openRally:rally?copy(rally):null,mode:'verified_input_replay',autonomousScoreCertified:false});
  // Initial roster, service order and start must be observed, not inferred from desired score.
  if(config.rosterVerified!==true||config.startVerified!==true)return result('review','unverified_match_start_or_roster');
  const ids=config.teamIds;
@@ -43,19 +45,18 @@ function replayMatchTimeline(events,config={}){
  const engine=createMatchEngine(config),timeline=createEventTimeline();
  for(const e of events)timeline.append(e);
  const ordered=timeline.snapshot().events;
- let rally=null,ended=false,priorVerified=-Infinity;
  function stop(reason){return result('review',reason,engine.snapshot());}
  function consume(e,kind,extra={}){
   const before=engine.snapshot();
   const after=engine.consume({id:e.id+':'+kind,t:e.t,confirmed:true,kind,...extra});
   if(after.pointId>before.pointId){
    const p=engine.journal().at(-1);
-   points.push({id:String(p.pointId),t:p.t,teamId:ids[p.team],teamMappingVerified:true,confirmed:true,status:'terminal',reason:p.reason,evidence:extra.proof??e.proof});
+   points.push({id:String(p.pointId),t:p.t,teamId:ids[p.team],teamMappingVerified:true,confirmed:true,status:'terminal',reason:p.reason,scoreBefore:stateView(before),scoreAfter:stateView(after),evidence:extra.proof??e.proof});
    if(after.sets[p.team]>before.sets[p.team]){
     const games=before.games.slice();games[p.team]++;setScores.push(games);
    }
   }
-  audit.push({id:e.id,kind,t:e.t,readyAt:e.readyAt,phase:after.phase,reason:after.reason});
+  audit.push({id:e.id,kind,t:e.t,readyAt:e.readyAt,phase:after.phase,reason:after.reason,before:stateView(before),after:stateView(after)});
   return after;
  }
  for(const e of ordered){
@@ -69,7 +70,7 @@ function replayMatchTimeline(events,config={}){
   if(e.kind==='coverage_gap')return stop('unresolved_coverage_gap:'+e.id);
   if(e.kind==='match_end'){
    if(state.phase!=='finished'||rally||e.coverageComplete!==true||!finite(config.duration)||config.duration<=0||!finite(e.coverageEnd)||Math.abs(e.coverageEnd-config.duration)>1e-6||e.t>config.duration)return stop('unverified_match_end');
-   ended=true;continue;
+   audit.push({id:e.id,kind:e.kind,t:e.t,readyAt:e.readyAt,before:stateView(state),after:stateView(state)});ended=true;continue;
   }
   if(state.phase==='finished')return stop('unexpected_event_after_finished_match');
   if(e.kind==='side_map'){
@@ -91,6 +92,7 @@ function replayMatchTimeline(events,config={}){
   }else if(e.kind==='contact'){
    if(!rally||state.phase!=='rally'||e.ballId!==rally.ballId||e.t<=rally.serveLegalAt||typeof e.contactKind!=='string')return stop('contact_without_live_context');
    rally.contacts.push({id:e.id,t:e.t,kind:e.contactKind,side:e.side,ballId:e.ballId,confirmed:true,legalContact:e.legalContact,route:e.route,proof:e.proof,readyAt:e.readyAt});
+   audit.push({id:e.id,kind:'contact_observed',contactKind:e.contactKind,t:e.t,readyAt:e.readyAt,ballId:e.ballId,side:e.side,pointId:state.pointId,pendingAdjudication:true});
   }else if(e.kind==='rally_end'){
    if(!rally||state.phase!=='rally'||e.ballId!==rally.ballId||e.coverageComplete!==true)return stop('missing_complete_rally_context');
    const d=judgeRally({lastHitter:rally.serverSide,ballId:rally.ballId,initialBounces:1,initialCrossed:true,outsideAuthorized:config.outsideAuthorized??null,coverageComplete:true,events:rally.contacts});
@@ -102,7 +104,7 @@ function replayMatchTimeline(events,config={}){
    }
    const proof=[...new Set([...rally.serveProof,...rally.contacts.filter(c=>c.t<=d.t).flatMap(c=>c.proof),...e.proof])];
    if(consume({...e,t:d.t},'terminal',{ballId:rally.ballId,winnerSide:d.winnerSide,reason:d.reason,proof}).phase==='review')return stop('invalid_terminal_transition');
-   rally=null;
+   audit.push({id:e.id,kind:'rally_closed',t:e.t,readyAt:e.readyAt,terminalTime:d.t,pointId:state.pointId});rally=null;
   }else return stop('unsupported_verified_event:'+e.kind);
  }
  const state=engine.snapshot();
