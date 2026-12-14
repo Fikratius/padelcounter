@@ -120,4 +120,4 @@ function scanGlassRays(frames,{minGap=.08,maxGap=.24,arcSpan=.20,...fitOptions}=
  }
  return {events,status,confirmed:false,identityCertified:false};
 }
-module.exports={fitGlassRays,scanGlassRays};
+module.exports={fitGlassRays,scanGlassRays,solve,glassZone,physical,walls};
