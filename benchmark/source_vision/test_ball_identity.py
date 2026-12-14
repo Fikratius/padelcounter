@@ -12,7 +12,7 @@ def fixture():
     hs=[]
     for j,o in enumerate(obs):
         t=np.array([p['t'] for p in o]);c=float(t.mean());coef=poly_fit(t,np.array([p['uv'] for p in o]),c)
-        hs.append(dict(id=str(j),observations=o,coef=coef.tolist(),center=c,score=.9 if j else .85,residual=0.))
+        hs.append(dict(id=str(j),observations=o,coef=coef.tolist(),center=c,score=.9 if j else .85,residual=0.,start=float(t[0]),end=float(t[-1])))
     return rows,hs
 class Tests(unittest.TestCase):
  def test_identity(self):
