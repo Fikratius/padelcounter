@@ -4,7 +4,7 @@
 const {detect,response,kernel}=require('../vision/temporal-pixel');
 const {createIMMFlightTracker}=require('../vision/imm-flight');
 const {scanGlassRays}=require('../vision/glass-ray-fit');
-const {audioFeatures,associateAudio}=require('../vision/impact-audio');
+const {audioFeatures,associateAudioInterval}=require('../vision/impact-audio');
 const {valid}=require('../vision/ray-flight');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
@@ -62,15 +62,30 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],calibration=null,au
   // IMM uses the same rays: agreement is diagnostic, not independent evidence.
   const relevant=trajectory.filter(q=>q.readyAt<=opticalReady&&q.eventHypothesis&&Math.abs(q.eventHypothesis.t-e.t)<=.06&&dist(q.eventHypothesis.xyz,e.xyz)<=.35);
   const immStatus=relevant.some(q=>q.eventHypothesis.kind==='glass')?'consistent':relevant.some(q=>q.eventHypothesis.kind!=='glass')?'competing':'unavailable';
-  const timeSigma=Math.max(.005,(e.timeInterval[1]-e.timeInterval[0])/2);
-  const sound=audio?.clockCertified===true&&Number.isFinite(audio.availableThrough)?associateAudio({...e,timeSigma},events,audio):null;
-  // Require the whole coincidence window to have elapsed before declaring
-  // a unique acoustic match. A match never establishes the material class.
-  const acoustic=sound&&audio.availableThrough>=sound.expectedArrival+sound.window?sound:null;
-  const matching=acoustic?events.filter(q=>q.t===acoustic.arrival):[];
-  const readyAt=acoustic?Math.max(opticalReady,acoustic.expectedArrival+acoustic.window,...matching.map(q=>q.readyAt)):opticalReady;
-  return {...e,readyAt,weakPixelRaysInContext:weak,immStatus,acoustic,classification:acoustic?'geometry_and_acoustic_coincidence':'geometry_only',confirmed:false,identityCertified:false,scoreEligible:false};
+  const acoustic=audio?.clockCertified===true?associateAudioInterval(e,events,audio):null;
+  const readyAt=acoustic?Math.max(opticalReady,acoustic.readyAt):opticalReady;
+  return {...e,opticalReadyAt:opticalReady,readyAt,weakPixelRaysInContext:weak,immStatus,acoustic,classification:acoustic?'geometry_and_acoustic_coincidence':'geometry_only',confirmed:false,identityCertified:false,scoreEligible:false};
  });
- return {diagnostics,trajectory,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
+ // Second pass: a geometrically supported contact may initialize a separate
+ // IMM track only when the full optical fit is available and the tracker has
+ // no state. It is not retroactive, and the original trajectory is retained.
+ const guided=createIMMFlightTracker({...immOptions,temporal:true}),seeded=new Set();let guidedReady=-Infinity;
+ const contactGuidedTrajectory=rows.map(f=>{
+  guidedReady=Math.max(guidedReady,f.readyAt);
+  let o=guided.step(f);
+  const candidates=contacts.filter((e,i)=>!seeded.has(i)&&e.opticalReadyAt<=f.t&&f.t-e.opticalReadyAt<=.08);
+  if(!o.xyz&&candidates.length===1){
+   const e=candidates[0],dt=f.t-e.t,v=e.postVelocity;
+   const ts=Math.max(Math.abs(e.t-e.timeInterval[0]),Math.abs(e.timeInterval[1]-e.t));
+   if(Array.isArray(v)&&v.length===3&&Number.isFinite(e.velocitySigma?.[1])){
+    const xyz=e.xyz.map((x,j)=>x+v[j]*dt-(j===2?4.905*dt*dt:0)),vel=v.map((x,j)=>x-(j===2?9.81*dt:0));
+    const ps=e.sigma+dt*e.velocitySigma[1]+norm(vel)*ts;
+    const seed=guided.seedGlassModel({t:f.t,xyz,velocity:vel,positionSigma:ps,velocitySigma:e.velocitySigma[1]+9.81*ts});
+    if(seed){o=seed;seeded.add(contacts.indexOf(e));}
+   }
+  }
+  return {...o,readyAt:guidedReady,observed:false,stereoObserved:false,confirmed:false,identityCertified:false,modelAssisted:true};
+ });
+ return {diagnostics,trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
 }
 module.exports={runMultimodal};
