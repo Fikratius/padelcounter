@@ -35,3 +35,7 @@ jobs:
       - run: python benchmark/source_vision/test_contact_bridge.py
       - run: python benchmark/test_padeltracker_yolo.py
       - run: python benchmark/source_vision/test_uncertainty.py
+      - run: python benchmark/source_vision/test_neural_beam.py
+      - run: python benchmark/source_vision/test_stationary_context.py
+      - run: python benchmark/source_vision/test_selective_replay.py
+      - run: node benchmark/source_vision/test_virtual_four.js
