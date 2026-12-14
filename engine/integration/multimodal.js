@@ -9,7 +9,7 @@ const {valid}=require('../vision/ray-flight');
 const {runFeedbackPixels}=require('../vision/feedback-pixels');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
-function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,calibration=null,audio=null,immOptions={},glassOptions={}}={}){
+function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,impactFeedback=false,calibration=null,audio=null,immOptions={},glassOptions={}}={}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid multimodal timeline');
  const index=new Map(frames.map((f,i)=>[f.t,i])),by=new Map(cameras.map(c=>[c.id,c]));
  if(by.size!==cameras.length)throw Error('duplicate camera calibration');
@@ -50,7 +50,7 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
  let feedback=null;
  if(pixelBatches.length){
   if(pixelWindows.length)throw Error('choose either causal feedback or supplied pixel proposals');
-  feedback=runFeedbackPixels({frames,cameras,calibration,pixelBatches,immOptions,immFeedback});
+  feedback=runFeedbackPixels({frames,cameras,calibration,pixelBatches,immOptions,immFeedback,impactFeedback});
   rows=feedback.rows;
   diagnostics.windows=feedback.diagnostics.batches;
   diagnostics.acceptedWindows=feedback.diagnostics.accepted;
