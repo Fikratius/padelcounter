@@ -1,0 +1,2305 @@
+{
+  "run": 49192252990,
+  "firstRun": 49191431643,
+  "failedDiagnosticRun": 49191907091,
+  "groups": {
+    "floor": {
+      "cases": 12,
+      "frames": 552,
+      "flight": 381,
+      "imm": 402,
+      "postFlight": 75,
+      "postIMM": 96,
+      "matched": 6,
+      "false": 0
+    },
+    "wall_or_fence": {
+      "cases": 12,
+      "frames": 552,
+      "flight": 0,
+      "imm": 0,
+      "postFlight": 0,
+      "postIMM": 0,
+      "matched": 0,
+      "false": 0
+    },
+    "net": {
+      "cases": 12,
+      "frames": 552,
+      "flight": 288,
+      "imm": 330,
+      "postFlight": 18,
+      "postIMM": 60,
+      "matched": 8,
+      "false": 0
+    },
+    "flythrough": {
+      "cases": 12,
+      "frames": 552,
+      "flight": 480,
+      "imm": 480,
+      "postFlight": 120,
+      "postIMM": 120,
+      "matched": 0,
+      "false": 0
+    },
+    "racket": {
+      "cases": 12,
+      "frames": 552,
+      "flight": 491,
+      "imm": 501,
+      "postFlight": 131,
+      "postIMM": 141,
+      "matched": 8,
+      "false": 0
+    }
+  },
+  "archive": {
+    "totals": {
+      "clips": 59,
+      "frames": 14217,
+      "rayFrames": 671,
+      "oneRay": 172,
+      "mht": 49,
+      "contacts": 2,
+      "legacy": 1,
+      "fipConfirmed": 0,
+      "mono": {
+        "stereo": 150,
+        "mono": 5,
+        "coast": 118,
+        "unavailable": 13944,
+        "tracks": 76
+      },
+      "coast": {
+        "stereo": 150,
+        "mono": 0,
+        "coast": 121,
+        "unavailable": 13946,
+        "tracks": 76
+      },
+      "imm": {
+        "stereo": 151,
+        "mono": 5,
+        "coast": 120,
+        "unavailable": 13941,
+        "tracks": 75
+      }
+    },
+    "coverage": {
+      "duration": 4388.04,
+      "coveredSeconds": 540.4599999999998,
+      "uncoveredSeconds": 3847.58
+    }
+  },
+  "ab": {
+    "cases": [
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "floor",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 28,
+          "accurate": 28,
+          "post": 8,
+          "postAccurate": 8,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 30,
+          "accurate": 30,
+          "post": 10,
+          "postAccurate": 10,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "floor",
+              "t": 0.251514560914764,
+              "xyz": [
+                5.00673887817878,
+                13.997301070758315,
+                0.0325
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "floor",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 28,
+          "accurate": 28,
+          "post": 8,
+          "postAccurate": 8,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 30,
+          "accurate": 30,
+          "post": 10,
+          "postAccurate": 10,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "floor",
+              "t": 0.251514560914764,
+              "xyz": [
+                5.00673887817878,
+                13.997301070758315,
+                0.0325
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "floor",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 28,
+          "accurate": 28,
+          "post": 8,
+          "postAccurate": 8,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 30,
+          "accurate": 30,
+          "post": 10,
+          "postAccurate": 10,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "floor",
+              "t": 0.251514560914764,
+              "xyz": [
+                5.00673887817878,
+                13.997301070758315,
+                0.0325
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "wall_or_fence",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "wall_or_fence",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "wall_or_fence",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "net",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 21,
+          "accurate": 16,
+          "post": 6,
+          "postAccurate": 1,
+          "mono": 1,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 23,
+          "accurate": 20,
+          "post": 8,
+          "postAccurate": 5,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25014535812792543,
+              "xyz": [
+                4.999640707461169,
+                10,
+                0.6490505246560101
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "net",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 21,
+          "accurate": 16,
+          "post": 6,
+          "postAccurate": 1,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 21,
+          "accurate": 18,
+          "post": 6,
+          "postAccurate": 3,
+          "mono": 4,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25,
+              "xyz": [
+                5.000613163981197,
+                10,
+                0.6507101497920975
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "net",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 18,
+          "accurate": 16,
+          "post": 3,
+          "postAccurate": 1,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 18,
+          "accurate": 16,
+          "post": 3,
+          "postAccurate": 1,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "flythrough",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "flythrough",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "flythrough",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "racket",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 29,
+          "accurate": 29,
+          "post": 9,
+          "postAccurate": 9,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 30,
+          "accurate": 30,
+          "post": 10,
+          "postAccurate": 10,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                5.003768407094236,
+                13.997667680018017,
+                1.4002589924705615
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "racket",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 29,
+          "accurate": 27,
+          "post": 9,
+          "postAccurate": 7,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 30,
+          "accurate": 29,
+          "post": 10,
+          "postAccurate": 9,
+          "mono": 7,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                5.00232055344736,
+                13.998595188556662,
+                1.4011729120271463
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 0.5,
+        "kind": "racket",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 29,
+          "accurate": 27,
+          "post": 9,
+          "postAccurate": 7,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 30,
+          "accurate": 28,
+          "post": 10,
+          "postAccurate": 8,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                5.002160860551398,
+                13.996855672846747,
+                1.4014743048093425
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "floor",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 16,
+          "accurate": 15,
+          "post": 1,
+          "postAccurate": 1,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 17,
+          "accurate": 16,
+          "post": 2,
+          "postAccurate": 2,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "floor",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 16,
+          "accurate": 15,
+          "post": 1,
+          "postAccurate": 1,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 17,
+          "accurate": 16,
+          "post": 2,
+          "postAccurate": 2,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "floor",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 16,
+          "accurate": 15,
+          "post": 1,
+          "postAccurate": 1,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 17,
+          "accurate": 16,
+          "post": 2,
+          "postAccurate": 2,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "wall_or_fence",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "wall_or_fence",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "wall_or_fence",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "net",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 21,
+          "accurate": 16,
+          "post": 6,
+          "postAccurate": 1,
+          "mono": 1,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 23,
+          "accurate": 20,
+          "post": 8,
+          "postAccurate": 5,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25042712050181004,
+              "xyz": [
+                4.999077179667603,
+                10,
+                0.6471376733623319
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "net",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 21,
+          "accurate": 16,
+          "post": 6,
+          "postAccurate": 1,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 21,
+          "accurate": 18,
+          "post": 6,
+          "postAccurate": 3,
+          "mono": 4,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25,
+              "xyz": [
+                5.002014079951112,
+                10,
+                0.6521364041805484
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "net",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 18,
+          "accurate": 16,
+          "post": 3,
+          "postAccurate": 1,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 18,
+          "accurate": 16,
+          "post": 3,
+          "postAccurate": 1,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "flythrough",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "flythrough",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "flythrough",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 26,
+          "accurate": 26,
+          "post": 6,
+          "postAccurate": 6,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "racket",
+        "mask": "none",
+        "frames": 31,
+        "flight": {
+          "total": 27,
+          "accurate": 25,
+          "post": 7,
+          "postAccurate": 5,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 27,
+          "accurate": 25,
+          "post": 7,
+          "postAccurate": 5,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "racket",
+        "mask": "one80",
+        "frames": 31,
+        "flight": {
+          "total": 29,
+          "accurate": 25,
+          "post": 9,
+          "postAccurate": 5,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 29,
+          "accurate": 25,
+          "post": 9,
+          "postAccurate": 5,
+          "mono": 6,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 60,
+        "amp": 1.5,
+        "kind": "racket",
+        "mask": "both80",
+        "frames": 31,
+        "flight": {
+          "total": 27,
+          "accurate": 25,
+          "post": 7,
+          "postAccurate": 5,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 27,
+          "accurate": 25,
+          "post": 7,
+          "postAccurate": 5,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "floor",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 56,
+          "accurate": 56,
+          "post": 16,
+          "postAccurate": 16,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 60,
+          "accurate": 60,
+          "post": 20,
+          "postAccurate": 20,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "floor",
+              "t": 0.25833333333333336,
+              "xyz": [
+                5.009236486079002,
+                14.119743876324607,
+                0.0325
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "floor",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 56,
+          "accurate": 56,
+          "post": 16,
+          "postAccurate": 16,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 60,
+          "accurate": 60,
+          "post": 20,
+          "postAccurate": 20,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "floor",
+              "t": 0.25833333333333336,
+              "xyz": [
+                5.009236486079002,
+                14.119743876324607,
+                0.0325
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "floor",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 56,
+          "accurate": 56,
+          "post": 16,
+          "postAccurate": 16,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 60,
+          "accurate": 60,
+          "post": 20,
+          "postAccurate": 20,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "floor",
+              "t": 0.25833333333333336,
+              "xyz": [
+                5.009236486079002,
+                14.119743876324607,
+                0.0325
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "wall_or_fence",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "wall_or_fence",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "wall_or_fence",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "net",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 42,
+          "accurate": 32,
+          "post": 12,
+          "postAccurate": 2,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 47,
+          "accurate": 41,
+          "post": 17,
+          "postAccurate": 11,
+          "mono": 11,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25833333333333336,
+              "xyz": [
+                5.003482066080251,
+                10,
+                0.641481734982321
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "net",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 42,
+          "accurate": 32,
+          "post": 12,
+          "postAccurate": 2,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 44,
+          "accurate": 38,
+          "post": 14,
+          "postAccurate": 8,
+          "mono": 8,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25833333333333336,
+              "xyz": [
+                5.002986969429808,
+                10,
+                0.6407500240275378
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "net",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 37,
+          "accurate": 32,
+          "post": 7,
+          "postAccurate": 2,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 37,
+          "accurate": 32,
+          "post": 7,
+          "postAccurate": 2,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "flythrough",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "flythrough",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "flythrough",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "racket",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 59,
+          "accurate": 59,
+          "post": 19,
+          "postAccurate": 19,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 60,
+          "accurate": 60,
+          "post": 20,
+          "postAccurate": 20,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                4.999427323339789,
+                14.067409778900194,
+                1.4062937816016912
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "racket",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 59,
+          "accurate": 56,
+          "post": 19,
+          "postAccurate": 16,
+          "mono": 10,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 60,
+          "accurate": 57,
+          "post": 20,
+          "postAccurate": 17,
+          "mono": 14,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                5.000108452042571,
+                14.071016392298528,
+                1.4072432620169504
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 0.5,
+        "kind": "racket",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 59,
+          "accurate": 56,
+          "post": 19,
+          "postAccurate": 16,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 60,
+          "accurate": 57,
+          "post": 20,
+          "postAccurate": 17,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                4.993966362491554,
+                14.065203957428738,
+                1.4088027331965607
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "floor",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 29,
+          "accurate": 28,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 29,
+          "accurate": 28,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "floor",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 29,
+          "accurate": 28,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 29,
+          "accurate": 28,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "floor",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 29,
+          "accurate": 28,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 29,
+          "accurate": 28,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "wall_or_fence",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "wall_or_fence",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "wall_or_fence",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "net",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 42,
+          "accurate": 32,
+          "post": 12,
+          "postAccurate": 2,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 47,
+          "accurate": 41,
+          "post": 17,
+          "postAccurate": 11,
+          "mono": 11,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25833333333333336,
+              "xyz": [
+                5.003853666015961,
+                10,
+                0.6418676056102106
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "net",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 42,
+          "accurate": 32,
+          "post": 12,
+          "postAccurate": 2,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 44,
+          "accurate": 38,
+          "post": 14,
+          "postAccurate": 8,
+          "mono": 8,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "net",
+              "t": 0.25833333333333336,
+              "xyz": [
+                5.002018573647994,
+                10,
+                0.6391225601498587
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "net",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 37,
+          "accurate": 32,
+          "post": 7,
+          "postAccurate": 2,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 37,
+          "accurate": 32,
+          "post": 7,
+          "postAccurate": 2,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "flythrough",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "flythrough",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "flythrough",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 54,
+          "accurate": 54,
+          "post": 14,
+          "postAccurate": 14,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "racket",
+        "mask": "none",
+        "frames": 61,
+        "flight": {
+          "total": 57,
+          "accurate": 54,
+          "post": 17,
+          "postAccurate": 14,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 60,
+          "accurate": 57,
+          "post": 20,
+          "postAccurate": 17,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                5.004634208854685,
+                13.988611693219312,
+                1.3820020331051108
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "racket",
+        "mask": "one80",
+        "frames": 61,
+        "flight": {
+          "total": 59,
+          "accurate": 54,
+          "post": 19,
+          "postAccurate": 14,
+          "mono": 10,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 56,
+          "accurate": 54,
+          "post": 16,
+          "postAccurate": 14,
+          "mono": 13,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [
+            {
+              "kind": "racket",
+              "t": 0.25,
+              "xyz": [
+                5.002075063397865,
+                14.082975372511715,
+                1.4034333865425048
+              ],
+              "confirmed": false
+            }
+          ],
+          "matchedHypothesis": true,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "fps": 120,
+        "amp": 1.5,
+        "kind": "racket",
+        "mask": "both80",
+        "frames": 61,
+        "flight": {
+          "total": 57,
+          "accurate": 54,
+          "post": 17,
+          "postAccurate": 14,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 57,
+          "accurate": 54,
+          "post": 17,
+          "postAccurate": 14,
+          "mono": 5,
+          "ambiguity": 0,
+          "tracks": 2,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      }
+    ],
+    "source": [
+      {
+        "id": 2,
+        "frames": 313,
+        "flight": {
+          "total": 8,
+          "accurate": 8,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 3,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 8,
+          "accurate": 8,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 2,
+          "ambiguity": 0,
+          "tracks": 3,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "id": 12,
+        "frames": 355,
+        "flight": {
+          "total": 2,
+          "accurate": 2,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 2,
+          "accurate": 2,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 1,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      },
+      {
+        "id": 1000,
+        "frames": 0,
+        "flight": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        },
+        "imm": {
+          "total": 0,
+          "accurate": 0,
+          "post": 0,
+          "postAccurate": 0,
+          "mono": 0,
+          "ambiguity": 0,
+          "tracks": 0,
+          "events": [],
+          "matchedHypothesis": false,
+          "falseHypotheses": 0
+        }
+      }
+    ],
+    "fullMatchPass": false,
+    "confirmedContacts": 0,
+    "limitations": [
+      "Original virtual B0224 geometry only.",
+      "Racket context supplied by synthetic fixture only; real racket evidence unavailable.",
+      "Events are competing model hypotheses, not confirmed contacts.",
+      "Source positions are not independent ground truth."
+    ]
+  },
+  "glass": {
+    "accurate": 53,
+    "baseAccurate": 49,
+    "frames": 61,
+    "tracks": 1,
+    "found": true,
+    "limitations": "Exact rays bypass visibility and pixel noise; physics-only test"
+  },
+  "confirmedContacts": 0,
+  "fullMatchPass": false
+}
