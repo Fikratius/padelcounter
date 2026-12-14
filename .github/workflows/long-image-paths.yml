@@ -1,0 +1,38 @@
+name: SWOOSH independent long image paths
+on:
+  push:
+    branches: [swoosh/central-observability]
+    paths: ['.github/workflows/long-image-paths.yml','benchmark/source_vision/long_image_paths.py','benchmark/source_vision/test_long_image_paths.py','benchmark/source_vision/long_image_pilot.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'opencv-python-headless==4.12.0.88'
+      - run: python benchmark/source_vision/test_long_image_paths.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-panasonic
+          run-id: 49208045347
+          github-token: ${{ github.token }}
+          path: dist/panasonic
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-camera-gopro
+          run-id: 49179602405
+          github-token: ${{ github.token }}
+          path: dist/gopro
+      - run: python benchmark/source_vision/long_image_pilot.py dist/panasonic dist/gopro dist/long-image
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-image-paths
+          path: dist/long-image/
+          retention-days: 7
