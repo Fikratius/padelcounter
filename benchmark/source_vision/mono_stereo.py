@@ -113,7 +113,7 @@ def relation(a,b):
     va=ca[3:]+G*(t-a['center']);vb=cb[3:]+G*(t-b['center'])
     return np.linalg.norm(va-vb)<6 and np.linalg.norm(trajectory(ca,t,a['center'])-trajectory(cb,t,b['center']))<.18
 
-def assemble(hypotheses):
+def assemble(hypotheses,require_chain=False):
     # Link only with several shared measured pairs and consistent velocities.
     # No union through a transitive conflicting measurement.
     hs=sorted(hypotheses,key=lambda q:(-q['score'],q['start']))
@@ -122,13 +122,14 @@ def assemble(hypotheses):
         obs={o['frame']:o for o in h['observations']}
         matches=[]
         for i,g in enumerate(groups):
+            if require_chain and (h.get('chainPair') is None or h['chainPair']!=g.get('chainPair')):continue
             if h['start']>g['end'] or h['end']<g['start']:continue
             if any(key(obs[k])!=key(g['map'][k]) for k in obs.keys()&g['map'].keys()):continue
             if any(relation(h,q) for q in g['members']):matches.append(i)
         if len(matches)==1:
             g=groups[matches[0]];g['map'].update(obs);g['members'].append(h);g['start']=min(g['start'],h['start']);g['end']=max(g['end'],h['end'])
         else:
-            groups.append(dict(map=obs,members=[h],start=h['start'],end=h['end']))
+            groups.append(dict(map=obs,members=[h],start=h['start'],end=h['end'],chainPair=h.get('chainPair')))
     for g in groups:
         g['score']=len(g['map'])*(.85-.035*min(q['reprojectionMean'] for q in g['members']))
     # Non-overlapping choices; abstain where comparably strong paths conflict.
@@ -156,7 +157,7 @@ def assemble(hypotheses):
         if conflict:ambiguous+=1;continue
         tid=f'mono-stereo-{len(result)+1}'
         rows=[{**o,'trackId':tid,'identityCertified':False} for _,o in sorted(g['map'].items())]
-        result.append(dict(id=tid,observations=rows,start=g['start'],end=g['end'],score=float(g['score']),identityCertified=False))
+        result.append(dict(id=tid,observations=rows,start=g['start'],end=g['end'],score=float(g['score']),chainPair=g['chainPair'],identityCertified=False))
     return result,ambiguous
 
 def main(ap,bp,out):
