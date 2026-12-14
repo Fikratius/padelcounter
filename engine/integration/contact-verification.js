@@ -121,8 +121,10 @@ function verifyServiceFacts({id,t,readyAt,ballId,facts,coverage}={}){
  const values={},refs=[coverage.proof];
  const keys=['receiverReady','receiverAttemptedReturn','feetLegal','preHitBounceLegal','heightLegal','footGrounded','missedIntentionalSwing','netTouched','playerHitAfterNet','serverTeamBodyHit','receiverHitBeforeBounce','firstBounce','fenceBeforeSecondBounce','directDoorExit','outsideAuthorized'];
  for(const k of keys){
-  const q=facts?.[k];
-  if(q?.observed===true&&q.source==='independent_service_observation'&&q.ballId===ballId&&finite(q.t)&&q.t>=coverage.start&&q.t<=coverage.end&&finite(q.readyAt)&&q.readyAt>=q.t&&q.readyAt<=readyAt&&typeof q.proof==='string'&&q.proof&&(k==='firstBounce'?['correct_box','wrong_box','own'].includes(q.value):typeof q.value==='boolean')){values[k]=q.value;refs.push(q.proof);}
+  const supplied=facts?.[k],observations=Array.isArray(supplied)?supplied:[supplied];
+  const valid=observations.filter(q=>q?.observed===true&&q.source==='independent_service_observation'&&q.ballId===ballId&&finite(q.t)&&q.t>=coverage.start&&q.t<=coverage.end&&finite(q.readyAt)&&q.readyAt>=q.t&&q.readyAt<=readyAt&&typeof q.proof==='string'&&q.proof&&(k==='firstBounce'?['correct_box','wrong_box','own'].includes(q.value):typeof q.value==='boolean'));
+  if(new Set(valid.map(q=>q.value)).size>1)return review('conflicting_service_evidence:'+k);
+  if(valid.length){values[k]=valid[0].value;refs.push(...valid.map(q=>q.proof));}
  }
  const d=require('../rally/fip-service').judgeService({...values,confirmed:true,coverageComplete:true});
  if(d.status==='review')return review(d.reason);
