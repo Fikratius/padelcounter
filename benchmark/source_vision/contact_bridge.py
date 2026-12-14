@@ -23,7 +23,7 @@ def bridges(tracklets):
             left=aa[-6:];right=bb[:6]
             rows=[{**q,'trackId':tag} for q in left+right]
             af={q['frame'] for q in left};bf={q['frame'] for q in right}
-            es=[e for e in surface_contacts([{'id':tag,'observations':rows}])
+            es=[e for e in surface_contacts([{'id':tag,'observations':rows}],boundary_only=len(left))
                 if set(e['preFrames']).issubset(af) and set(e['postFrames']).issubset(bf)]
             if not es:continue
             e=min(es,key=lambda q:q['arcGap']+q['preResidual']+q['postResidual'])
