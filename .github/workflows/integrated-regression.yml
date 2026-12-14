@@ -9,7 +9,18 @@ jobs:
   integrated:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: write
     steps:
+      - name: Stop superseded unpinned neural benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(gh api repos/${{ github.repository }}/actions/runs/49187356728 --jq .status)
+          if [ "$status" != completed ]; then
+            gh api --method POST repos/${{ github.repository }}/actions/runs/49187356728/cancel || echo 'Cancellation not permitted'
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:

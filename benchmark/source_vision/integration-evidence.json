@@ -1,0 +1,2054 @@
+{
+  "mergedHeads": {
+    "source": "19021ea20dc4282cee15c08d5587d81c12000e1e",
+    "rally": "294abdf70b6f626a5c86be58c5ae1aaca383f2b9",
+    "optics": "cece473c459242a42a3c5b25940e96384f48cca2"
+  },
+  "baseline": {
+    "run": 49184966109,
+    "mono": {
+      "total": {
+        "strict": {
+          "marks": 201,
+          "monoOracle": 166,
+          "stereoOracle": 53,
+          "correct": 41,
+          "wrong": 34,
+          "missing": 126,
+          "published": 379,
+          "tracks": 41
+        },
+        "moderate": {
+          "marks": 201,
+          "monoOracle": 166,
+          "stereoOracle": 66,
+          "correct": 46,
+          "wrong": 26,
+          "missing": 129,
+          "published": 413,
+          "tracks": 43
+        }
+      },
+      "rows": [
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "strict",
+          "offset": 0,
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1134,
+          "monoTracksB": 152,
+          "hypotheses": 84,
+          "published": 36,
+          "tracks": 4,
+          "longest": 10,
+          "longestSeconds": 0.3199999999999932,
+          "marks": 18,
+          "monoOracle": 15,
+          "stereoOracle": 0,
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        },
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "moderate",
+          "offset": 0,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1134,
+          "monoTracksB": 152,
+          "hypotheses": 136,
+          "published": 56,
+          "tracks": 5,
+          "longest": 18,
+          "longestSeconds": 0.3599999999999852,
+          "marks": 18,
+          "monoOracle": 15,
+          "stereoOracle": 0,
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "strict",
+          "offset": 0.06,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 636,
+          "monoTracksB": 77,
+          "hypotheses": 156,
+          "published": 71,
+          "tracks": 7,
+          "longest": 20,
+          "longestSeconds": 0.4000000000000057,
+          "marks": 51,
+          "monoOracle": 37,
+          "stereoOracle": 17,
+          "correct": 11,
+          "wrong": 18,
+          "missing": 22
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "moderate",
+          "offset": 0.06,
+          "suppressedAmbiguous": 4,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 636,
+          "monoTracksB": 77,
+          "hypotheses": 212,
+          "published": 47,
+          "tracks": 4,
+          "longest": 20,
+          "longestSeconds": 0.4000000000000057,
+          "marks": 51,
+          "monoOracle": 37,
+          "stereoOracle": 22,
+          "correct": 11,
+          "wrong": 1,
+          "missing": 39
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "strict",
+          "offset": 0,
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 879,
+          "monoTracksB": 117,
+          "hypotheses": 189,
+          "published": 65,
+          "tracks": 6,
+          "longest": 16,
+          "longestSeconds": 0.36000000000001364,
+          "marks": 19,
+          "monoOracle": 8,
+          "stereoOracle": 0,
+          "correct": 0,
+          "wrong": 1,
+          "missing": 18
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "moderate",
+          "offset": 0,
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 879,
+          "monoTracksB": 117,
+          "hypotheses": 264,
+          "published": 61,
+          "tracks": 7,
+          "longest": 15,
+          "longestSeconds": 0.3199999999999932,
+          "marks": 19,
+          "monoOracle": 8,
+          "stereoOracle": 0,
+          "correct": 0,
+          "wrong": 13,
+          "missing": 6
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "strict",
+          "offset": 0,
+          "suppressedAmbiguous": 5,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1180,
+          "monoTracksB": 156,
+          "hypotheses": 193,
+          "published": 31,
+          "tracks": 5,
+          "longest": 7,
+          "longestSeconds": 0.18000000000000682,
+          "marks": 44,
+          "monoOracle": 40,
+          "stereoOracle": 7,
+          "correct": 7,
+          "wrong": 3,
+          "missing": 34
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "moderate",
+          "offset": 0,
+          "suppressedAmbiguous": 6,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1180,
+          "monoTracksB": 156,
+          "hypotheses": 285,
+          "published": 32,
+          "tracks": 5,
+          "longest": 7,
+          "longestSeconds": 0.17999999999994998,
+          "marks": 44,
+          "monoOracle": 40,
+          "stereoOracle": 7,
+          "correct": 7,
+          "wrong": 3,
+          "missing": 34
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "strict",
+          "offset": 0.04,
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1002,
+          "monoTracksB": 107,
+          "hypotheses": 75,
+          "published": 27,
+          "tracks": 4,
+          "longest": 8,
+          "longestSeconds": 0.19999999999998863,
+          "marks": 15,
+          "monoOracle": 12,
+          "stereoOracle": 6,
+          "correct": 2,
+          "wrong": 0,
+          "missing": 13
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "moderate",
+          "offset": 0.04,
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1002,
+          "monoTracksB": 107,
+          "hypotheses": 122,
+          "published": 49,
+          "tracks": 6,
+          "longest": 14,
+          "longestSeconds": 0.28000000000002956,
+          "marks": 15,
+          "monoOracle": 12,
+          "stereoOracle": 6,
+          "correct": 4,
+          "wrong": 0,
+          "missing": 11
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "strict",
+          "offset": 0.06,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1007,
+          "monoTracksB": 140,
+          "hypotheses": 73,
+          "published": 67,
+          "tracks": 7,
+          "longest": 15,
+          "longestSeconds": 0.2999999999999545,
+          "marks": 25,
+          "monoOracle": 25,
+          "stereoOracle": 8,
+          "correct": 8,
+          "wrong": 3,
+          "missing": 14
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "moderate",
+          "offset": 0.06,
+          "suppressedAmbiguous": 3,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1007,
+          "monoTracksB": 140,
+          "hypotheses": 149,
+          "published": 58,
+          "tracks": 6,
+          "longest": 15,
+          "longestSeconds": 0.2999999999999545,
+          "marks": 25,
+          "monoOracle": 25,
+          "stereoOracle": 8,
+          "correct": 8,
+          "wrong": 0,
+          "missing": 17
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "strict",
+          "offset": 0.08,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1076,
+          "monoTracksB": 116,
+          "hypotheses": 73,
+          "published": 82,
+          "tracks": 8,
+          "longest": 26,
+          "longestSeconds": 0.5199999999999818,
+          "marks": 29,
+          "monoOracle": 29,
+          "stereoOracle": 15,
+          "correct": 13,
+          "wrong": 5,
+          "missing": 11
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "moderate",
+          "offset": 0.08,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 1076,
+          "monoTracksB": 116,
+          "hypotheses": 229,
+          "published": 110,
+          "tracks": 10,
+          "longest": 27,
+          "longestSeconds": 0.5399999999999636,
+          "marks": 29,
+          "monoOracle": 29,
+          "stereoOracle": 23,
+          "correct": 16,
+          "wrong": 5,
+          "missing": 8
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "strict",
+          "offset": 0,
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 459,
+          "monoTracksB": 64,
+          "hypotheses": 56,
+          "published": 20,
+          "tracks": 2,
+          "longest": 13,
+          "longestSeconds": 0.240000000000002,
+          "nearNetControl": [
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499938
+              ],
+              "trackId": "mono-stereo-1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "moderate",
+          "offset": 0,
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 459,
+          "monoTracksB": 64,
+          "hypotheses": 69,
+          "published": 20,
+          "tracks": 2,
+          "longest": 13,
+          "longestSeconds": 0.240000000000002,
+          "nearNetControl": [
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499938
+              ],
+              "trackId": "mono-stereo-1"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Independent 2D hypotheses before stereo; real raw pixels from eight original windows.",
+        "Historical clock offsets not independently certified.",
+        "No invented observations during occlusion; 3D model used for association only.",
+        "Per-view anchors do not prove complete ball identity; no FIP points."
+      ]
+    },
+    "chain": {
+      "total": {
+        "strict/original": {
+          "marks": 201,
+          "correct": 41,
+          "wrong": 34,
+          "missing": 126,
+          "published": 379,
+          "tracks": 41
+        },
+        "strict/chain_gate": {
+          "marks": 201,
+          "correct": 39,
+          "wrong": 38,
+          "missing": 124,
+          "published": 349,
+          "tracks": 43
+        },
+        "moderate/original": {
+          "marks": 201,
+          "correct": 46,
+          "wrong": 26,
+          "missing": 129,
+          "published": 413,
+          "tracks": 43
+        },
+        "moderate/chain_gate": {
+          "marks": 201,
+          "correct": 38,
+          "wrong": 37,
+          "missing": 126,
+          "published": 399,
+          "tracks": 42
+        }
+      },
+      "rows": [
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 728,
+          "monoChainsB": 86,
+          "published": 36,
+          "tracks": 4,
+          "longestSeconds": 0.3199999999999932,
+          "longestObservations": 10,
+          "marks": 18,
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        },
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 728,
+          "monoChainsB": 86,
+          "published": 30,
+          "tracks": 4,
+          "longestSeconds": 0.3199999999999932,
+          "longestObservations": 10,
+          "marks": 18,
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        },
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 728,
+          "monoChainsB": 86,
+          "published": 56,
+          "tracks": 5,
+          "longestSeconds": 0.3599999999999852,
+          "longestObservations": 18,
+          "marks": 18,
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        },
+        {
+          "id": 10,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 728,
+          "monoChainsB": 86,
+          "published": 42,
+          "tracks": 5,
+          "longestSeconds": 0.3400000000000034,
+          "longestObservations": 11,
+          "marks": 18,
+          "correct": 0,
+          "wrong": 4,
+          "missing": 14
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 379,
+          "monoChainsB": 44,
+          "published": 71,
+          "tracks": 7,
+          "longestSeconds": 0.4000000000000057,
+          "longestObservations": 20,
+          "marks": 51,
+          "correct": 11,
+          "wrong": 18,
+          "missing": 22
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 379,
+          "monoChainsB": 44,
+          "published": 68,
+          "tracks": 8,
+          "longestSeconds": 0.29999999999998295,
+          "longestObservations": 15,
+          "marks": 51,
+          "correct": 11,
+          "wrong": 17,
+          "missing": 23
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 4,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 379,
+          "monoChainsB": 44,
+          "published": 47,
+          "tracks": 4,
+          "longestSeconds": 0.4000000000000057,
+          "longestObservations": 20,
+          "marks": 51,
+          "correct": 11,
+          "wrong": 1,
+          "missing": 39
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 5,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 379,
+          "monoChainsB": 44,
+          "published": 41,
+          "tracks": 4,
+          "longestSeconds": 0.29999999999998295,
+          "longestObservations": 15,
+          "marks": 51,
+          "correct": 7,
+          "wrong": 8,
+          "missing": 36
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 570,
+          "monoChainsB": 59,
+          "published": 65,
+          "tracks": 6,
+          "longestSeconds": 0.36000000000001364,
+          "longestObservations": 16,
+          "marks": 19,
+          "correct": 0,
+          "wrong": 1,
+          "missing": 18
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 3,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 570,
+          "monoChainsB": 59,
+          "published": 53,
+          "tracks": 7,
+          "longestSeconds": 0.3199999999999932,
+          "longestObservations": 15,
+          "marks": 19,
+          "correct": 0,
+          "wrong": 6,
+          "missing": 13
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 570,
+          "monoChainsB": 59,
+          "published": 61,
+          "tracks": 7,
+          "longestSeconds": 0.3199999999999932,
+          "longestObservations": 15,
+          "marks": 19,
+          "correct": 0,
+          "wrong": 13,
+          "missing": 6
+        },
+        {
+          "id": 17,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 3,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 570,
+          "monoChainsB": 59,
+          "published": 58,
+          "tracks": 6,
+          "longestSeconds": 0.3199999999999932,
+          "longestObservations": 15,
+          "marks": 19,
+          "correct": 0,
+          "wrong": 13,
+          "missing": 6
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 5,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 764,
+          "monoChainsB": 83,
+          "published": 31,
+          "tracks": 5,
+          "longestSeconds": 0.18000000000000682,
+          "longestObservations": 7,
+          "marks": 44,
+          "correct": 7,
+          "wrong": 3,
+          "missing": 34
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 6,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 764,
+          "monoChainsB": 83,
+          "published": 31,
+          "tracks": 5,
+          "longestSeconds": 0.18000000000000682,
+          "longestObservations": 7,
+          "marks": 44,
+          "correct": 7,
+          "wrong": 3,
+          "missing": 34
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 6,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 764,
+          "monoChainsB": 83,
+          "published": 32,
+          "tracks": 5,
+          "longestSeconds": 0.17999999999994998,
+          "longestObservations": 7,
+          "marks": 44,
+          "correct": 7,
+          "wrong": 3,
+          "missing": 34
+        },
+        {
+          "id": 20,
+          "split": "real13",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 6,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 764,
+          "monoChainsB": 83,
+          "published": 32,
+          "tracks": 5,
+          "longestSeconds": 0.17999999999994998,
+          "longestObservations": 7,
+          "marks": 44,
+          "correct": 7,
+          "wrong": 3,
+          "missing": 34
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 634,
+          "monoChainsB": 53,
+          "published": 27,
+          "tracks": 4,
+          "longestSeconds": 0.19999999999998863,
+          "longestObservations": 8,
+          "marks": 15,
+          "correct": 2,
+          "wrong": 0,
+          "missing": 13
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 634,
+          "monoChainsB": 53,
+          "published": 26,
+          "tracks": 4,
+          "longestSeconds": 0.19999999999998863,
+          "longestObservations": 7,
+          "marks": 15,
+          "correct": 2,
+          "wrong": 0,
+          "missing": 13
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 634,
+          "monoChainsB": 53,
+          "published": 49,
+          "tracks": 6,
+          "longestSeconds": 0.28000000000002956,
+          "longestObservations": 14,
+          "marks": 15,
+          "correct": 4,
+          "wrong": 0,
+          "missing": 11
+        },
+        {
+          "id": 22,
+          "split": "real15",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 3,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 634,
+          "monoChainsB": 53,
+          "published": 47,
+          "tracks": 6,
+          "longestSeconds": 0.2599999999999909,
+          "longestObservations": 14,
+          "marks": 15,
+          "correct": 2,
+          "wrong": 0,
+          "missing": 13
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 653,
+          "monoChainsB": 79,
+          "published": 67,
+          "tracks": 7,
+          "longestSeconds": 0.2999999999999545,
+          "longestObservations": 15,
+          "marks": 25,
+          "correct": 8,
+          "wrong": 3,
+          "missing": 14
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 653,
+          "monoChainsB": 79,
+          "published": 65,
+          "tracks": 6,
+          "longestSeconds": 0.2799999999999727,
+          "longestObservations": 14,
+          "marks": 25,
+          "correct": 8,
+          "wrong": 3,
+          "missing": 14
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 3,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 653,
+          "monoChainsB": 79,
+          "published": 58,
+          "tracks": 6,
+          "longestSeconds": 0.2999999999999545,
+          "longestObservations": 15,
+          "marks": 25,
+          "correct": 8,
+          "wrong": 0,
+          "missing": 17
+        },
+        {
+          "id": 36,
+          "split": "real15",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 653,
+          "monoChainsB": 79,
+          "published": 67,
+          "tracks": 6,
+          "longestSeconds": 0.2999999999999545,
+          "longestObservations": 15,
+          "marks": 25,
+          "correct": 8,
+          "wrong": 4,
+          "missing": 13
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 684,
+          "monoChainsB": 70,
+          "published": 82,
+          "tracks": 8,
+          "longestSeconds": 0.5199999999999818,
+          "longestObservations": 26,
+          "marks": 29,
+          "correct": 13,
+          "wrong": 5,
+          "missing": 11
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 684,
+          "monoChainsB": 70,
+          "published": 76,
+          "tracks": 9,
+          "longestSeconds": 0.2799999999999727,
+          "longestObservations": 15,
+          "marks": 29,
+          "correct": 11,
+          "wrong": 5,
+          "missing": 13
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 684,
+          "monoChainsB": 70,
+          "published": 110,
+          "tracks": 10,
+          "longestSeconds": 0.5399999999999636,
+          "longestObservations": 27,
+          "marks": 29,
+          "correct": 16,
+          "wrong": 5,
+          "missing": 8
+        },
+        {
+          "id": 52,
+          "split": "real15",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 684,
+          "monoChainsB": 70,
+          "published": 112,
+          "tracks": 10,
+          "longestSeconds": 0.34000000000003183,
+          "longestObservations": 16,
+          "marks": 29,
+          "correct": 14,
+          "wrong": 5,
+          "missing": 10
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "strict",
+          "mode": "original",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 269,
+          "monoChainsB": 31,
+          "published": 20,
+          "tracks": 2,
+          "longestSeconds": 0.240000000000002,
+          "longestObservations": 13,
+          "nearNetControl": [
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499938
+              ],
+              "trackId": "mono-stereo-1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "strict",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 269,
+          "monoChainsB": 31,
+          "published": 20,
+          "tracks": 2,
+          "longestSeconds": 0.240000000000002,
+          "longestObservations": 13,
+          "nearNetControl": [
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499938
+              ],
+              "trackId": "mono-stereo-1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "moderate",
+          "mode": "original",
+          "suppressedAmbiguous": 2,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 269,
+          "monoChainsB": 31,
+          "published": 20,
+          "tracks": 2,
+          "longestSeconds": 0.240000000000002,
+          "longestObservations": 13,
+          "nearNetControl": [
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-1"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499938
+              ],
+              "trackId": "mono-stereo-1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "moderate",
+          "mode": "chain_gate",
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoChainsA": 269,
+          "monoChainsB": 31,
+          "published": 27,
+          "tracks": 3,
+          "longestSeconds": 0.240000000000002,
+          "longestObservations": 13,
+          "nearNetControl": [
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499938
+              ],
+              "trackId": "mono-stereo-2"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Same joint hypotheses; identity gate only affects stitching.",
+        "Per-view marks, not certified real ball identity.",
+        "No automatic confirmed contact or point."
+      ]
+    },
+    "raw": {
+      "cap": 24,
+      "diagnostics": {
+        "1": {
+          "marks": 99,
+          "caps": {
+            "12": {
+              "3": 66,
+              "5": 77,
+              "15": 90
+            },
+            "24": {
+              "3": 69,
+              "5": 82,
+              "15": 97
+            },
+            "36": {
+              "3": 69,
+              "5": 82,
+              "15": 98
+            },
+            "48": {
+              "3": 69,
+              "5": 82,
+              "15": 98
+            },
+            "96": {
+              "3": 69,
+              "5": 82,
+              "15": 98
+            }
+          },
+          "medianNearestRank": 1,
+          "medianNearestArea": 21,
+          "medianAllArea": 4,
+          "meanCandidates": 83.48484848484848
+        },
+        "2": {
+          "marks": 102,
+          "caps": {
+            "12": {
+              "3": 60,
+              "5": 74,
+              "15": 87
+            },
+            "24": {
+              "3": 62,
+              "5": 78,
+              "15": 90
+            },
+            "36": {
+              "3": 64,
+              "5": 79,
+              "15": 91
+            },
+            "48": {
+              "3": 66,
+              "5": 82,
+              "15": 94
+            },
+            "96": {
+              "3": 66,
+              "5": 83,
+              "15": 98
+            }
+          },
+          "medianNearestRank": 1,
+          "medianNearestArea": 26,
+          "medianAllArea": 4,
+          "meanCandidates": 95.87254901960785
+        }
+      }
+    },
+    "decision": "Use moderate cap24 as development baseline, keep chain gate experimental; not production score."
+  },
+  "wpt": {
+    "positive": 355,
+    "thresholdPx": 10,
+    "yolo": 326,
+    "tracknet": 277,
+    "yoloThenTracknet": 337,
+    "confidenceBins": [
+      {
+        "lo": 0.25,
+        "hi": 0.5,
+        "n": 28,
+        "hits": 23
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.75,
+        "n": 77,
+        "hits": 73
+      },
+      {
+        "lo": 0.75,
+        "hi": 1.01,
+        "n": 230,
+        "hits": 230
+      }
+    ],
+    "outsideEstimatedTrainVal": [
+      {
+        "lo": 0.25,
+        "hi": 0.5,
+        "n": 20,
+        "hits": 16
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.75,
+        "n": 35,
+        "hits": 32
+      },
+      {
+        "lo": 0.75,
+        "hi": 1.01,
+        "n": 145,
+        "hits": 145
+      }
+    ],
+    "limitations": "Training and adjacent-frame overlap; visible positives only. Not calibrated confidence, false-positive or held-out test."
+  },
+  "regressionRuns": [
+    49187430811,
+    49187430691,
+    49187430788,
+    49187430926
+  ],
+  "transferRun": 49187430731,
+  "fullMatchRun": 49179602405,
+  "fullMatchPass": false
+}

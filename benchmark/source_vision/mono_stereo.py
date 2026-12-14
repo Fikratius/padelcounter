@@ -11,6 +11,8 @@ from mono_tracks import generate,predict,same_track
 from stereo import ROOT,load,dump,rays,pair
 from continuous_track import surface_contacts
 from contact_bridge import bridges
+from uncertainty import estimate
+from async_rays import triangulate
 
 G=np.array([0.,0.,-9.81])
 def trajectory(coef,t,center):
@@ -80,7 +82,7 @@ def joint_fit(a,b,cal,offset,*,threshold=5.0):
         if not cs:continue
         c=cs[0]
         if np.linalg.norm(np.asarray(c['xyz'])-trajectory(coef,p['t'],center))>.38:continue
-        c.update(monoA=a['id'],monoB=b['id'],monoIndexA=p['index'],monoIndexB=q['index'])
+        c.update(monoA=a['id'],monoB=b['id'],monoIndexA=p['index'],monoIndexB=q['index'],flightCoef=coef.tolist(),flightCenter=center)
         obs.append(dict(frame=p['frame'],t=p['t'],source=c,confirmed=False))
     if len(obs)<5 or obs[-1]['t']-obs[0]['t']<.075:return None
     err=float(np.mean([np.mean(e) for e in errors]))
@@ -113,7 +115,7 @@ def relation(a,b):
     va=ca[3:]+G*(t-a['center']);vb=cb[3:]+G*(t-b['center'])
     return np.linalg.norm(va-vb)<6 and np.linalg.norm(trajectory(ca,t,a['center'])-trajectory(cb,t,b['center']))<.18
 
-def assemble(hypotheses,require_chain=False):
+def assemble(hypotheses,require_chain=False,cal=None):
     # Link only with several shared measured pairs and consistent velocities.
     # No union through a transitive conflicting measurement.
     hs=sorted(hypotheses,key=lambda q:(-q['score'],q['start']))
@@ -157,6 +159,15 @@ def assemble(hypotheses,require_chain=False):
         if conflict:ambiguous+=1;continue
         tid=f'mono-stereo-{len(result)+1}'
         rows=[{**o,'trackId':tid,'identityCertified':False} for _,o in sorted(g['map'].items())]
+        if cal is not None:
+            # Apply optics diagnostics only to selected tracks, not thousands of
+            # proposals. Preserve raw stereo measurements; compensated positions
+            # remain advisory, with explicitly assumed uncertainty.
+            for o in rows:
+                c={**o['source']};o['source']=c
+                ta=o['t'];tb=ta+c['clockResidual'];coef=c.get('flightCoef');center=c.get('flightCenter')
+                c['uncertainty']=estimate(c['a'],c['b'],cal,ta,tb,coef=coef,center=center)
+                c['modelAssistedEstimate']=triangulate(c['a'],c['b'],cal,ta,tb,coef,center) if coef is not None else None
         result.append(dict(id=tid,observations=rows,start=g['start'],end=g['end'],score=float(g['score']),chainPair=g['chainPair'],identityCertified=False))
     return result,ambiguous
 
@@ -170,7 +181,7 @@ def main(ap,bp,out):
         ma,mb=generate(a),generate(b)
         for name,threshold in [('strict',3.5),('moderate',5.)]:
             hs=stereo_hypotheses(ma,mb,cal,off,threshold)
-            tracks,amb=assemble(hs)
+            tracks,amb=assemble(hs,cal=cal)
             result.append(dict(id=rid,split=folder,variant=name,offset=off,monoA=ma,monoB=mb,hypotheses=hs,tracks=tracks,suppressedAmbiguous=amb,contacts=surface_contacts(tracks),bridges=bridges(tracks)))
         print('MONO_WINDOW '+json.dumps({'id':rid,'monoA':len(ma),'monoB':len(mb),'stereo':[len(q['hypotheses']) for q in result[-2:]],'tracks':[len(q['tracks']) for q in result[-2:]]}),flush=True)
     dump(out,result)
@@ -179,6 +190,8 @@ def main(ap,bp,out):
         ref=refs.get(s['split'],{}).get(str(s['id']));obs=[o for tr in s['tracks'] for o in tr['observations']]
         row={k:v for k,v in s.items() if k not in ('monoA','monoB','hypotheses','tracks')}
         row.update(monoTracksA=len(s['monoA']),monoTracksB=len(s['monoB']),hypotheses=len(s['hypotheses']),published=len(obs),tracks=len(s['tracks']),longest=max((len(t['observations']) for t in s['tracks']),default=0),longestSeconds=max((t['end']-t['start'] for t in s['tracks']),default=0))
+        sigmas=[o['source']['uncertainty']['maxSigma'] for o in obs if o['source'].get('uncertainty')]
+        row['opticsDiagnostics']={'observations':len(sigmas),'medianMaxSigma':float(np.median(sigmas)) if sigmas else None,'assumedPixelSigma':.5,'assumedClockSigmaSeconds':.002,'certified':False}
         if ref:
             indexes=[]
             mono={1:defaultdict(list),2:defaultdict(list)}

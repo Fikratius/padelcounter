@@ -27,9 +27,11 @@ class Tests(unittest.TestCase):
         hs=[joint_fit(x,y,CAL,.02,threshold=3.5) for x in ma for y in mb]
         hs=[h for h in hs if h]
         self.assertTrue(hs)
-        tr,amb=assemble(hs);self.assertTrue(tr)
+        tr,amb=assemble(hs,cal=CAL);self.assertTrue(tr)
         obs=[o for t in tr for o in t['observations']]
         self.assertTrue(all(o['source']['a']==a[o['frame']]['candidates'][o['source']['monoIndexA']][:2] for o in obs))
         self.assertTrue(all(not o['confirmed'] for o in obs))
+        self.assertTrue(all(o['source']['uncertainty'] and not o['source']['uncertainty']['certified'] for o in obs))
+        self.assertTrue(all(o['source']['modelAssistedEstimate'] and not o['source']['modelAssistedEstimate']['confirmed'] for o in obs))
         self.assertLess(min(np.linalg.norm(np.asarray(h['coef'][3:])-np.array([2,12,2-9.81*h['center']])) for h in hs),1.)
 if __name__=='__main__':unittest.main()
