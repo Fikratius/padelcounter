@@ -116,7 +116,8 @@ async function replay(archive,players,out,jointInputFile=null){
  // The archive lacks independently verified roster/start and adjudicated
  // game-state events. Do not initialize a fictitious 0:0 match or use reference outcomes.
  const jointInput=jointInputFile?read(jointInputFile):null;
- const persistentState=jointInput?replayPersistentGameState(jointInput.events,jointInput.config):replayPersistentGameState([],{});
+ // Advisory segmentation events share the history but cannot act as verified game transitions.
+ const persistentState=jointInput?replayPersistentGameState([...jointInput.events,...segmentationReport.events],jointInput.config):replayPersistentGameState(segmentationReport.events,{});
  const groups=jointInput?.physicalGroups??[];
  // Validate candidate observation references against the full frame journal.
  // Membership is not a certificate of identity, contact, or legal play.
