@@ -1,0 +1,734 @@
+{
+  "checked": 263019,
+  "selected": 127221,
+  "longest": 168,
+  "marks": 102,
+  "within15Available": 94,
+  "totals": {
+    "wrong": 4,
+    "missing": 39,
+    "correct": 59
+  },
+  "heldout12": {
+    "correct": 18,
+    "wrong": 2,
+    "missing": 3
+  },
+  "rows": [
+    {
+      "group": "10",
+      "frame": 9400,
+      "distancePx": 429.89814971106813,
+      "status": "wrong",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9404,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9408,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9412,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9416,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9420,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9424,
+      "distancePx": 5.2320069762950805,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9428,
+      "distancePx": 7.213858884120224,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9432,
+      "distancePx": 4.620468590954816,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9436,
+      "distancePx": 5.526027325303398,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "10",
+      "frame": 9440,
+      "distancePx": 6.755105032492101,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11736,
+      "distancePx": 5.480243972671348,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11738,
+      "distancePx": 6.009346886309722,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11740,
+      "distancePx": 2.534167516167785,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11742,
+      "distancePx": 5.6529529451429035,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11744,
+      "distancePx": 1.5941104102288366,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11746,
+      "distancePx": 1.903531454954191,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11748,
+      "distancePx": 0.9812991388970151,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11750,
+      "distancePx": 1.015369883343019,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11752,
+      "distancePx": 1.118033988749895,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11754,
+      "distancePx": 1.8476052067473758,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11756,
+      "distancePx": 0.5043252918503985,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11758,
+      "distancePx": 0.41011339895204896,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11760,
+      "distancePx": 0.9101131797749039,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11762,
+      "distancePx": 1.3620297353582158,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11764,
+      "distancePx": 0.6986794687121926,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11766,
+      "distancePx": 1.4127625419723224,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11768,
+      "distancePx": 0.9607497072598683,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11788,
+      "distancePx": 99.0152292579278,
+      "status": "wrong",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11790,
+      "distancePx": 98.34173523484318,
+      "status": "wrong",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11792,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11794,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "12",
+      "frame": 11796,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "12",
+      "frame": 11798,
+      "distancePx": 1.222867531664799,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "17",
+      "frame": 18240,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "17",
+      "frame": 18242,
+      "distancePx": 1.0167487398566126,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "17",
+      "frame": 18243,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "17",
+      "frame": 18244,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "17",
+      "frame": 18245,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "17",
+      "frame": 18246,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "17",
+      "frame": 18247,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "17",
+      "frame": 18248,
+      "distancePx": 0.7071067811865476,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "17",
+      "frame": 18249,
+      "distancePx": 2.692582403567252,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "17",
+      "frame": 18250,
+      "distancePx": 1.2747548783981961,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "17",
+      "frame": 18251,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "17",
+      "frame": 18252,
+      "distancePx": null,
+      "status": "missing",
+      "available": false
+    },
+    {
+      "group": "20",
+      "frame": 21364,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21366,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21368,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21370,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21372,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21374,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21376,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21378,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21380,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21382,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21384,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21386,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21388,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21390,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21392,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21408,
+      "distancePx": 643.2530606223339,
+      "status": "wrong",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21410,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21412,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21414,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21420,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21426,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "20",
+      "frame": 21432,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "22",
+      "frame": 23568,
+      "distancePx": 2.8999049984438954,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "22",
+      "frame": 23572,
+      "distancePx": 1.5349726381926363,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "22",
+      "frame": 23576,
+      "distancePx": 2.657553197962352,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "22",
+      "frame": 23580,
+      "distancePx": 6.276457041994288,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "22",
+      "frame": 23584,
+      "distancePx": 0.49757913943407794,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "22",
+      "frame": 23588,
+      "distancePx": 2.819899466293098,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40572,
+      "distancePx": 2.7771388153998022,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40576,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40580,
+      "distancePx": 2.944622216855629,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40584,
+      "distancePx": 4.034669379267705,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40588,
+      "distancePx": 2.353040586135326,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40592,
+      "distancePx": 2.044056016844918,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40596,
+      "distancePx": 2.7282816936672747,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40600,
+      "distancePx": 3.2034746760353476,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40604,
+      "distancePx": 1.8928713638279895,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40608,
+      "distancePx": 1.7270741153755242,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40612,
+      "distancePx": 2.341877238456436,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40620,
+      "distancePx": 0.48041648597859,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40624,
+      "distancePx": 3.0392900486791325,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "36",
+      "frame": 40628,
+      "distancePx": 5.407002589235614,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61156,
+      "distancePx": 1.520752774122114,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61160,
+      "distancePx": 2.531402773167461,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61164,
+      "distancePx": null,
+      "status": "missing",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61172,
+      "distancePx": 2.1023796041628335,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61176,
+      "distancePx": 1.5538960711707641,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61180,
+      "distancePx": 3.784712670732055,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61184,
+      "distancePx": 3.609413387241772,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61188,
+      "distancePx": 3.3468858659954366,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61192,
+      "distancePx": 3.7500833324074323,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61196,
+      "distancePx": 1.8957410160673136,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61200,
+      "distancePx": 2.8950000000000387,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61204,
+      "distancePx": 2.3214273626370727,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61208,
+      "distancePx": 1.760454486773221,
+      "status": "correct",
+      "available": true
+    },
+    {
+      "group": "52",
+      "frame": 61212,
+      "distancePx": 2.6682917756497417,
+      "status": "correct",
+      "available": true
+    }
+  ],
+  "scope": "Historical sparse marks, same seven development rallies. Only group 12 excluded from training of this model. Not a full-match accuracy estimate."
+}

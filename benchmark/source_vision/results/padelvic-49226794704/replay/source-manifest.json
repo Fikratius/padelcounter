@@ -1,0 +1,33 @@
+{
+  "frames": 219402,
+  "duration": 4388.04,
+  "sourceDelay": 0.3,
+  "clockCertified": false,
+  "clock": {
+    "accepted": true,
+    "train": 12,
+    "holdout": 12,
+    "clockCertified": false,
+    "center": 2020.0,
+    "offset": 0.16833333333333336,
+    "drift": 7.789432789432791e-05,
+    "holdoutErrors": [
+      0.00812354312354312,
+      0.003834498834498823,
+      0.024207459207459217,
+      0.012249417249417263,
+      0.0002913752913752954,
+      0.00833333333333336,
+      0.0036247086247085947,
+      0.004417249417249441,
+      0.007540792540792485,
+      0.0005011655011655236,
+      0.008543123543123643,
+      0.01658508158508165
+    ],
+    "trainInliers": 12,
+    "span": 3960.0,
+    "source": "independent_player_motion_diagnostic_only"
+  },
+  "sourceCoverageCertified": false
+}

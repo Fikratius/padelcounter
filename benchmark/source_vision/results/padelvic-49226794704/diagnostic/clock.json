@@ -1,0 +1,227 @@
+{
+  "anchors": [
+    {
+      "t": 40,
+      "offset": 0.02,
+      "correlation": 0.930231292447766,
+      "margin": 0.2239227564611327,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 220,
+      "offset": 0.02,
+      "correlation": 0.9563545531232829,
+      "margin": 0.25288279198180086,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 400,
+      "offset": 0.04,
+      "correlation": 0.8846213721383183,
+      "margin": 0.1622947813372453,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 580,
+      "offset": 0.06,
+      "correlation": 0.9334262252185024,
+      "margin": 0.2598350078378744,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 760,
+      "offset": 0.06,
+      "correlation": 0.9167641311381238,
+      "margin": 0.24429274614948282,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 940,
+      "offset": 0.06,
+      "correlation": 0.9480479400031345,
+      "margin": 0.22687766790310793,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 1120,
+      "offset": 0.1,
+      "correlation": 0.9128707094889384,
+      "margin": 0.17768795242650193,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 1300,
+      "offset": 0.1,
+      "correlation": 0.9401844434517278,
+      "margin": 0.21355044200986018,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 1480,
+      "offset": 0.12,
+      "correlation": 0.9315184648878152,
+      "margin": 0.2817404869918617,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 1660,
+      "offset": 0.14,
+      "correlation": 0.9605135627370952,
+      "margin": 0.2435473040338033,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 1840,
+      "offset": 0.16,
+      "correlation": 0.9514800715435938,
+      "margin": 0.21739480084299778,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 2020,
+      "offset": 0.16,
+      "correlation": 0.9545904781538244,
+      "margin": 0.17291390725407674,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 2200,
+      "offset": 0.18,
+      "correlation": 0.8750275492422782,
+      "margin": 0.1937741735262909,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 2380,
+      "offset": 0.2,
+      "correlation": 0.929156708984277,
+      "margin": 0.254210566120588,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 2560,
+      "offset": 0.22,
+      "correlation": 0.9348460798177334,
+      "margin": 0.22948998710596658,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 2740,
+      "offset": 0.22,
+      "correlation": 0.7304342520846316,
+      "margin": 0.08358417737722401,
+      "quadrantAgreement": 3,
+      "accepted": true
+    },
+    {
+      "t": 2920,
+      "offset": 0.24,
+      "correlation": 0.9583568083674565,
+      "margin": 0.18115690724468625,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 3100,
+      "offset": 0.26,
+      "correlation": 0.9501494675006876,
+      "margin": 0.22239438687444135,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 3280,
+      "offset": 0.28,
+      "correlation": 0.9721248788974899,
+      "margin": 0.17944578112892828,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 3460,
+      "offset": 0.28,
+      "correlation": 0.9561974466955131,
+      "margin": 0.13303325366247176,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 3640,
+      "offset": 0.28,
+      "correlation": 0.9495687546018774,
+      "margin": 0.24549262625712176,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 3820,
+      "offset": 0.3,
+      "correlation": 0.9431759485309198,
+      "margin": 0.18837993149610688,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 4000,
+      "offset": 0.32,
+      "correlation": 0.9433707182877988,
+      "margin": 0.22880396900535382,
+      "quadrantAgreement": 4,
+      "accepted": true
+    },
+    {
+      "t": 4180,
+      "offset": 0.32,
+      "correlation": 0.900873940719325,
+      "margin": 0.21186996613682663,
+      "quadrantAgreement": 4,
+      "accepted": true
+    }
+  ],
+  "model": {
+    "accepted": true,
+    "train": 12,
+    "holdout": 12,
+    "clockCertified": false,
+    "center": 2020.0,
+    "offset": 0.16833333333333336,
+    "drift": 7.789432789432791e-05,
+    "holdoutErrors": [
+      0.00812354312354312,
+      0.003834498834498823,
+      0.024207459207459217,
+      0.012249417249417263,
+      0.0002913752913752954,
+      0.00833333333333336,
+      0.0036247086247085947,
+      0.004417249417249441,
+      0.007540792540792485,
+      0.0005011655011655236,
+      0.008543123543123643,
+      0.01658508158508165
+    ],
+    "trainInliers": 12,
+    "span": 3960.0
+  },
+  "clockCertified": false,
+  "limitations": [
+    "Motion energy on nominal torso-height plane, not identified player trajectories.",
+    "20ms grid, +/-12s, sampled windows and holdout.",
+    "Advisory only, no automatic clock override."
+  ]
+}
