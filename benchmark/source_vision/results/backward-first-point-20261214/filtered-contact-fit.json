@@ -1,0 +1,119 @@
+{
+  "base": [
+    {
+      "kind": "floor",
+      "start": 178.4,
+      "end": 178.9,
+      "frames": 10,
+      "rays": 20,
+      "fit": null,
+      "confirmed": false,
+      "scoreEligible": false,
+      "freeTestRms": 79.14703341934579,
+      "attempts": 12,
+      "valid": 0,
+      "status": "review",
+      "limitations": [
+        "Candidate time chosen using training residual only; interleaved rays held out, same archive not independent sensor.",
+        "Approximate optics and source reconstruction.",
+        "No complete contact context or ball identity."
+      ]
+    },
+    {
+      "kind": "net",
+      "start": 195.7,
+      "end": 196.35,
+      "frames": 5,
+      "rays": 5,
+      "fit": null,
+      "confirmed": false,
+      "scoreEligible": false
+    },
+    {
+      "kind": "net",
+      "start": 195.5,
+      "end": 196.35,
+      "frames": 7,
+      "rays": 9,
+      "fit": null,
+      "confirmed": false,
+      "scoreEligible": false
+    }
+  ],
+  "consensus": [
+    {
+      "kind": "floor",
+      "start": 178.4,
+      "end": 178.9,
+      "frames": 17,
+      "rays": 34,
+      "fit": {
+        "t": 178.65999999999983,
+        "xyz": [
+          5.994523360952795,
+          3.844729046282655,
+          0.0325
+        ],
+        "velocity": [
+          [
+            3.594522078858311,
+            -20.924083540380778,
+            -6.2200203056536205
+          ],
+          [
+            0.6976894487951313,
+            -6.93776055865321,
+            4.348892461117042
+          ]
+        ],
+        "sigma": 0.17983263458245677,
+        "trainChi": 39.70932736178163,
+        "testRms": 13.097430890886688,
+        "trainCounts": [
+          4,
+          8
+        ]
+      },
+      "confirmed": false,
+      "scoreEligible": false,
+      "freeTestRms": null,
+      "attempts": 56,
+      "valid": 21,
+      "status": "review",
+      "limitations": [
+        "Candidate time chosen using training residual only; interleaved rays held out, same archive not independent sensor.",
+        "Approximate optics and source reconstruction.",
+        "No complete contact context or ball identity."
+      ]
+    },
+    {
+      "kind": "net",
+      "start": 195.7,
+      "end": 196.35,
+      "frames": 7,
+      "rays": 7,
+      "fit": null,
+      "confirmed": false,
+      "scoreEligible": false
+    },
+    {
+      "kind": "net",
+      "start": 195.5,
+      "end": 196.35,
+      "frames": 9,
+      "rays": 11,
+      "fit": null,
+      "confirmed": false,
+      "scoreEligible": false,
+      "freeTestRms": 386.11745717599246,
+      "attempts": 28,
+      "valid": 0,
+      "status": "review",
+      "limitations": [
+        "Candidate time chosen using training residual only; interleaved rays held out, same archive not independent sensor.",
+        "Approximate optics and source reconstruction.",
+        "No complete contact context or ball identity."
+      ]
+    }
+  ]
+}

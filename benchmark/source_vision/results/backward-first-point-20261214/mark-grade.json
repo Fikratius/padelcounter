@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "panasonic": {
+      "correct": 12,
+      "wrong": 0,
+      "missing": 16
+    },
+    "gopro": {
+      "correct": 10,
+      "wrong": 0,
+      "missing": 13
+    }
+  },
+  "merged": {
+    "panasonic": {
+      "correct": 14,
+      "wrong": 2,
+      "missing": 12
+    },
+    "gopro": {
+      "correct": 13,
+      "wrong": 0,
+      "missing": 10
+    }
+  },
+  "newPairs": 80,
+  "total": 325,
+  "historicalMarks": 51,
+  "scoreEligible": false
+}

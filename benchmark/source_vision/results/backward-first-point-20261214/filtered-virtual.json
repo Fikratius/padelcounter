@@ -1,0 +1,203 @@
+{
+  "counts": {
+    "frames": 1051,
+    "newPairs": 46,
+    "disputed": 46
+  },
+  "lanes": {
+    "base": {
+      "rayFrames": 156,
+      "stereoFrames": 99,
+      "maxStereoGap": 7.719999999999999,
+      "netFits": [],
+      "perSecond": {
+        "176": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "177": {
+          "ray": 7,
+          "stereo": 7
+        },
+        "178": {
+          "ray": 10,
+          "stereo": 10
+        },
+        "179": {
+          "ray": 3,
+          "stereo": 0
+        },
+        "180": {
+          "ray": 10,
+          "stereo": 6
+        },
+        "181": {
+          "ray": 16,
+          "stereo": 16
+        },
+        "182": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "183": {
+          "ray": 2,
+          "stereo": 0
+        },
+        "184": {
+          "ray": 8,
+          "stereo": 0
+        },
+        "185": {
+          "ray": 9,
+          "stereo": 3
+        },
+        "186": {
+          "ray": 25,
+          "stereo": 15
+        },
+        "187": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "188": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "189": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "190": {
+          "ray": 4,
+          "stereo": 0
+        },
+        "191": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "192": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "193": {
+          "ray": 8,
+          "stereo": 0
+        },
+        "194": {
+          "ray": 26,
+          "stereo": 19
+        },
+        "195": {
+          "ray": 27,
+          "stereo": 23
+        },
+        "196": {
+          "ray": 1,
+          "stereo": 0
+        },
+        "197": {
+          "ray": 0,
+          "stereo": 0
+        }
+      }
+    },
+    "consensus": {
+      "rayFrames": 195,
+      "stereoFrames": 110,
+      "maxStereoGap": 5.219999999999999,
+      "netFits": [],
+      "perSecond": {
+        "176": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "177": {
+          "ray": 7,
+          "stereo": 7
+        },
+        "178": {
+          "ray": 17,
+          "stereo": 17
+        },
+        "179": {
+          "ray": 3,
+          "stereo": 0
+        },
+        "180": {
+          "ray": 11,
+          "stereo": 6
+        },
+        "181": {
+          "ray": 16,
+          "stereo": 16
+        },
+        "182": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "183": {
+          "ray": 10,
+          "stereo": 1
+        },
+        "184": {
+          "ray": 11,
+          "stereo": 0
+        },
+        "185": {
+          "ray": 10,
+          "stereo": 3
+        },
+        "186": {
+          "ray": 25,
+          "stereo": 15
+        },
+        "187": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "188": {
+          "ray": 5,
+          "stereo": 3
+        },
+        "189": {
+          "ray": 4,
+          "stereo": 0
+        },
+        "190": {
+          "ray": 4,
+          "stereo": 0
+        },
+        "191": {
+          "ray": 0,
+          "stereo": 0
+        },
+        "192": {
+          "ray": 2,
+          "stereo": 0
+        },
+        "193": {
+          "ray": 9,
+          "stereo": 0
+        },
+        "194": {
+          "ray": 26,
+          "stereo": 19
+        },
+        "195": {
+          "ray": 29,
+          "stereo": 23
+        },
+        "196": {
+          "ray": 6,
+          "stereo": 0
+        },
+        "197": {
+          "ray": 0,
+          "stereo": 0
+        }
+      }
+    }
+  },
+  "filter": "one_mono",
+  "scoreEligible": false
+}
