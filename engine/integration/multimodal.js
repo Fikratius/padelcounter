@@ -6,13 +6,14 @@ const {createIMMFlightTracker}=require('../vision/imm-flight');
 const {scanGlassRays}=require('../vision/glass-ray-fit');
 const {audioFeatures,associateAudioInterval}=require('../vision/impact-audio');
 const {valid}=require('../vision/ray-flight');
+const {runFeedbackPixels}=require('../vision/feedback-pixels');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
-function runMultimodal({frames=[],cameras=[],pixelWindows=[],calibration=null,audio=null,immOptions={},glassOptions={}}={}){
+function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,calibration=null,audio=null,immOptions={},glassOptions={}}={}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid multimodal timeline');
  const index=new Map(frames.map((f,i)=>[f.t,i])),by=new Map(cameras.map(c=>[c.id,c]));
  if(by.size!==cameras.length)throw Error('duplicate camera calibration');
- const rows=frames.map(f=>({t:f.t,readyAt:f.t,rayEvidence:(f.rayEvidence??[]).map(r=>({...r,origin:r.origin.slice(),direction:r.direction.slice(),provenance:'input_ray',readyAt:f.t}))}));
+ let rows=frames.map(f=>({t:f.t,readyAt:f.t,rayEvidence:(f.rayEvidence??[]).map(r=>({...r,origin:r.origin.slice(),direction:r.direction.slice(),provenance:'input_ray',readyAt:f.t}))}));
  const diagnostics={windows:pixelWindows.length,acceptedWindows:0,rejectedWindows:0,weakRays:0,weakSuppressed:0,unsupportedPixels:0,overlappingWindows:0},ends=new Map();
  if(pixelWindows.length){
   const c=calibration;if(!c||!Number.isInteger(c.width)||!Number.isInteger(c.height)||c.width<=0||c.height<=0||!(c.hfov>0&&c.hfov<180&&c.vfov>0&&c.vfov<180))throw Error('missing pixel calibration');
@@ -45,6 +46,18 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],calibration=null,au
     row.rayEvidence.push(r);row.readyAt=Math.max(row.readyAt,end);diagnostics.weakRays++;
    }
   }
+ }
+ let feedback=null;
+ if(pixelBatches.length){
+  if(pixelWindows.length)throw Error('choose either causal feedback or supplied pixel proposals');
+  feedback=runFeedbackPixels({frames,cameras,calibration,pixelBatches,immOptions,immFeedback});
+  rows=feedback.rows;
+  diagnostics.windows=feedback.diagnostics.batches;
+  diagnostics.acceptedWindows=feedback.diagnostics.accepted;
+  diagnostics.rejectedWindows=feedback.diagnostics.rejected;
+  diagnostics.weakRays=feedback.diagnostics.weakRays;
+  diagnostics.weakSuppressed=feedback.diagnostics.suppressed;
+  diagnostics.unsupportedPixels=feedback.diagnostics.unsupported;
  }
  const imm=createIMMFlightTracker({...immOptions,temporal:true});let ready=-Infinity;
  const trajectory=rows.map(f=>{
@@ -86,6 +99,6 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],calibration=null,au
   }
   return {...o,readyAt:guidedReady,observed:false,stereoObserved:false,confirmed:false,identityCertified:false,modelAssisted:true};
  });
- return {diagnostics,trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
+ return {diagnostics,...(feedback?{feedback:{diagnostics:feedback.diagnostics,journal:feedback.journal}}:{}),trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
 }
 module.exports={runMultimodal};
