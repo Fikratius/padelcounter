@@ -3,6 +3,7 @@
 // Keep alternative impact histories separate; never average across surfaces.
 // No branch is a verified physical contact or a scoring witness.
 const {predict,tangentUpdate,uncertainty,ray,valid,inCourt,uniqueStereo}=require('./ray-flight');
+const {fitTemporal}=require('./temporal-ray');
 const norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const R=.0325,G=9.81;
 const modes=['flight','floor','glass','net','racket'];
@@ -64,11 +65,16 @@ function update(p,raw,stereo,t){
  }
  return {...p,status:'coast'};
 }
-function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,beam=24}={}){
- let states=[],seed=null,last=-Infinity,id=0;
+function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,beam=24,temporal=false}={}){
+ let states=[],seed=null,last=-Infinity,id=0,history=[];
  function empty(t,status){return {t,status,confirmed:false,identityCertified:false,hypotheses:[]};}
  function start(t,q){
-  if(!q)return empty(t,'uninitialized');
+  if(!q){
+   const f=temporal?fitTemporal(history,{maxSigma}):null;
+   if(!f)return empty(t,'uninitialized');
+   states=[{id:++id,x:f.x,P:f.P,stereoT:t,measurementT:t,logWeight:0,mode:'flight',event:null,status:'temporal',temporalAnchor:true}];seed=null;
+   return output(t,states,[]);
+  }
   if(!seed||t-seed.t>.10){seed={t,...q};return empty(t,'seeding');}
   const dt=t-seed.t,v=q.xyz.map((x,i)=>(x-seed.xyz[i])/dt-(i===2?G*dt/2:0));
   if(norm(v)>45){seed={t,...q};return empty(t,'seeding');}
@@ -88,18 +94,26 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   return {t,status:competing?'ambiguous':best.status,trackId:best.id,...(!competing?{xyz:best.x.slice(0,3),velocity:best.x.slice(3)}:{}),...u,
    mode:best.mode,modeWeights,eventHypothesis:ambiguousEvent||!(best.eventSupport>=2)||modeWeights[best.mode]<.6?null:best.event,ambiguousEvent,hypotheses:hs,
    stereoAge:t-best.stereoT,measurementAge:t-best.measurementT,
-   observed:!competing&&best.status==='stereo',stereoObserved:!competing&&best.status==='stereo',rayObserved:!competing&&best.status==='mono',
+   observed:!competing&&best.status==='stereo',stereoObserved:!competing&&best.status==='stereo',rayObserved:!competing&&['mono','weak_stereo','temporal'].includes(best.status),temporalAnchor:!!best.temporalAnchor,
    predicted:best.status==='coast',modelAssisted:true,confirmed:false,identityCertified:false};
  }
  function step(f){
   const t=f.t,dt=t-last;if(!Number.isFinite(t)||dt<=0)throw Error('nonmonotonic clock');last=t;
   const raw=f.rayEvidence??[];if(!Array.isArray(raw)||raw.length>8||raw.some(r=>!valid(r)))throw Error('invalid rays');
   const q=uniqueStereo(raw);
+  history.push({t,rayEvidence:raw});history=history.filter(f=>t-f.t<=.28+1e-8);
   states=states.filter(s=>dt<=maxGap+1e-8&&t-s.stereoT<=maxStereoAge+1e-8&&t-s.measurementT<=maxGap+1e-8);
   if(!states.length)return start(t,q);
   let next=[];
   for(const s of states)for(const p of branches(s,dt,t,accelNoise,f.racketContext)){
    let v=update(p,raw,q,t);
+   // Two weak rays may update an existing spatial hypothesis without
+   // promoting them to a standalone stereo observation or resetting its age.
+   if(temporal&&!q&&raw.length===2&&raw[0].camera!==raw[1].camera&&raw[0].side===raw[1].side){
+    const a=ray(raw[0]),b=ray(raw[1]),u=tangentUpdate(p,a),w=u&&tangentUpdate(u,b);
+    if(w&&(a.side===0||Math.sign(w.x[1]-10)===a.side||Math.abs(w.x[1]-10)<.12))v={...w,status:'weak_stereo',measurementT:t,logWeight:p.logWeight+likelihood(u)+likelihood(w),eventSupport:(p.eventSupport??0)+ +(!!p.event&&t>p.event.t+1e-8)};
+    else v=null;
+   }
    // Rejected single-ray measurement remains a coast, never a new observation.
    if(!v&&!q)v={...p,status:'coast',logWeight:p.logWeight-4};
    if(v&&inCourt(v.x)&&norm(v.x.slice(3))<=45&&(v.status==='stereo'||uncertainty(v).maxSigma<=maxSigma))next.push(v);

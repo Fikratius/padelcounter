@@ -1,0 +1,33 @@
+name: SWOOSH original camera temporal ray geometry
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['engine/vision/temporal-ray.js','benchmark/source_vision/test_temporal_ray.js','benchmark/source_vision/temporal_ab.js','.github/workflows/integrated-temporal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  temporal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node benchmark/source_vision/test_temporal_ray.js
+      - run: mkdir -p dist/temporal && node benchmark/source_vision/temporal_archive_ab.js dist/temporal/archive.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-neural-continuity
+          run-id: 49188896399
+          github-token: ${{ github.token }}
+          path: dist/long
+      - run: node benchmark/source_vision/temporal_ab.js dist/long/reserve-stereo.json dist/temporal/ab.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-temporal-results
+          path: dist/temporal/*.json
+          retention-days: 7
