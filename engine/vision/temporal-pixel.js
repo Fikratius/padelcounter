@@ -16,12 +16,13 @@ function sample(f,x,y){
 function response(f,x,y,k,noise){
  let v=0;for(const p of k){const z=sample(f,x+p.x,y+p.y);if(!Number.isFinite(z))return NaN;v+=p.w*z;}return v/noise;
 }
+function positionAt(p,f,i,t){return p.points?p.points[i]:[p.x+p.vx*(f.t-t),p.y+p.vy*(f.t-t)];}
 function detect(frames,proposals,{noise=1,threshold=5,margin=.5,minSupport=3,sigma=.85}={}){
  if(!Number.isFinite(noise)||noise<=0||frames.length<3||!frames.every((f,i)=>Number.isFinite(f.t)&&(!i||f.t>frames[i-1].t)&&f.pixels.length===f.width*f.height))throw Error('invalid image sequence');
  const k=kernel(sigma),t=frames[0].t,rank=[];
  for(const p of proposals){
-  if(![p.x,p.y,p.vx,p.vy].every(Number.isFinite))continue;
-  const z=frames.map(f=>response(f,p.x+p.vx*(f.t-t),p.y+p.vy*(f.t-t),k,noise));
+  if(p.points?(!Array.isArray(p.points)||p.points.length!==frames.length||p.points.some(q=>!Array.isArray(q)||q.length!==2||!q.every(Number.isFinite))):![p.x,p.y,p.vx,p.vy].every(Number.isFinite))continue;
+  const z=frames.map((f,i)=>response(f,...positionAt(p,f,i,t),k,noise));
   if(z.some(x=>!Number.isFinite(x)))continue;
   const support=z.filter(x=>x>1).length;
   // Correlation and trial count affect the null distribution. This score is
@@ -30,9 +31,9 @@ function detect(frames,proposals,{noise=1,threshold=5,margin=.5,minSupport=3,sig
   if(support>=minSupport)rank.push({p,score,support,peak:Math.max(...z)});
  }
  rank.sort((a,b)=>b.score-a.score);const best=rank[0];if(!best)return null;
- const end=p=>[p.x+p.vx*(frames.at(-1).t-t),p.y+p.vy*(frames.at(-1).t-t)];
- const rival=rank.find(r=>Math.hypot(r.p.x-best.p.x,r.p.y-best.p.y)>2||Math.hypot(...end(r.p).map((v,i)=>v-end(best.p)[i]))>2);
+ const end=p=>positionAt(p,frames.at(-1),frames.length-1,t);
+ const rival=rank.find(r=>{const indices=r.p.points||best.p.points?frames.map((_,i)=>i):[0,frames.length-1];return indices.some(i=>Math.hypot(...positionAt(r.p,frames[i],i,t).map((v,j)=>v-positionAt(best.p,frames[i],i,t)[j]))>2);});
  if(best.score<threshold||(rival&&best.score-rival.score<margin))return null;
  return {...best,xy:end(best.p),t:frames.at(-1).t,confirmed:false,identityCertified:false,observed:false,source:'temporal_pixel_hypothesis'};
 }
-module.exports={detect,response,kernel};
+module.exports={detect,response,kernel,positionAt};
