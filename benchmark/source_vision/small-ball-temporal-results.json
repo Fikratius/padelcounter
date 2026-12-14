@@ -1,0 +1,65 @@
+{
+  "result": [
+    {
+      "diameter": 1.5,
+      "fps": 60,
+      "trials": 40,
+      "correctSequence": 4,
+      "correctSequenceWithSingleFrameAbove5": 0,
+      "wrongSequence": 0,
+      "negativeDetections": 0
+    },
+    {
+      "diameter": 1.5,
+      "fps": 120,
+      "trials": 40,
+      "correctSequence": 1,
+      "correctSequenceWithSingleFrameAbove5": 0,
+      "wrongSequence": 0,
+      "negativeDetections": 0
+    },
+    {
+      "diameter": 2,
+      "fps": 60,
+      "trials": 40,
+      "correctSequence": 12,
+      "correctSequenceWithSingleFrameAbove5": 0,
+      "wrongSequence": 1,
+      "negativeDetections": 0
+    },
+    {
+      "diameter": 2,
+      "fps": 120,
+      "trials": 40,
+      "correctSequence": 13,
+      "correctSequenceWithSingleFrameAbove5": 0,
+      "wrongSequence": 0,
+      "negativeDetections": 0
+    },
+    {
+      "diameter": 3,
+      "fps": 60,
+      "trials": 40,
+      "correctSequence": 25,
+      "correctSequenceWithSingleFrameAbove5": 0,
+      "wrongSequence": 1,
+      "negativeDetections": 0
+    },
+    {
+      "diameter": 3,
+      "fps": 120,
+      "trials": 40,
+      "correctSequence": 28,
+      "correctSequenceWithSingleFrameAbove5": 0,
+      "wrongSequence": 1,
+      "negativeDetections": 0
+    }
+  ],
+  "limitations": [
+    "Synthetic Gaussian spots in 48x32 residual ROIs, not actual B0224 frames.",
+    "Diameter is Gaussian FWHM; contrast and noise are illustrative, not calibrated.",
+    "Proposal bank bounded by ROI and motion prior; no full-frame search.",
+    "Single-frame count is within successful sequence hypotheses, not a separate baseline detector.",
+    "No camera or scoring changes."
+  ]
+}
