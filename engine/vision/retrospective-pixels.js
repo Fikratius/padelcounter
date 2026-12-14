@@ -28,7 +28,7 @@ module.exports=(function retroModule(){
   if(!(lag>=.2&&lag<=.5&&minGap>=.06&&minGap<lag&&Number.isInteger(anchorCount)&&anchorCount>=4&&anchorCount<=8))throw Error('invalid retrospective limits');
   if(models.size!==4||[...models.values()].some(c=>!fixedCamera(c,calibration))||new Set([...models.values()].map(c=>fixedCamera(c,calibration).id)).size!==4)throw Error('requires original four cameras');
   if(frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid clock');
-  const revisions=[],contacts=[],windows=[],used=new Set(),base=new Map(baseRows.map(f=>[f.t,f])),stats={attempted:0,fit:0,searched:0,proposals:0,paired:0,recovered:0,rejected:0},k=kernel();
+  const revisions=[],contacts=[],windows=[],used=new Set(),base=new Map(baseRows.map(f=>[f.t,f])),stats={attempted:0,fit:0,searched:0,proposals:0,paired:0,recovered:0,reexamined:0,reused:0,rejected:0},k=kernel();
   // Offline bounded lookback over supplied tiles; only previously available
   // rays and complete pixel batches may participate. Never mutate causal rows.
   const batches=pixelBatches.filter(b=>Array.isArray(b.frames)&&b.frames.length>=3&&b.frames.length<=15).slice().sort((a,b)=>a.frames[0].t-b.frames[0].t);
@@ -46,12 +46,13 @@ module.exports=(function retroModule(){
    const left=fi;let start=left;while(start>0&&frames[start-1].t>=before[0].t-eps)start--;
    const interval=frames.slice(start,fi+1);if(interval.some((r,i)=>i&&r.t-interval[i-1].t>.05+eps))continue;
    stats.attempted++;
-   const hs=candidates(before,post),journal={from:lo,to:hi,readyAt,models:hs.map(h=>({kind:h.kind,t:h.t,score:h.score})),recovered:0,status:hs.length?'searched':'no_fit'};windows.push(journal);if(!hs.length)continue;stats.fit++;
-   const pending=new Map(),add=new Map(),known=t=>(base.get(t)?.rayEvidence??[]).filter(r=>(r.readyAt??t)<=readyAt+eps);
+   const hs=candidates(before,post),journal={from:lo,to:hi,readyAt,models:hs.map(h=>({kind:h.kind,t:h.t,score:h.score})),recovered:0,supported:0,status:hs.length?'searched':'no_fit'};windows.push(journal);if(!hs.length)continue;stats.fit++;
+   const pending=new Map(),add=new Map(),support=new Map(),known=t=>(base.get(t)?.rayEvidence??[]).filter(r=>(r.readyAt??t)<=readyAt+eps);
    for(let bi=lower(readyAt-lag-.15);bi<batches.length&&batches[bi].frames[0].t<hi;bi++){
     const b=batches[bi],cam=models.get(b.camera);if(!cam||cam.side!==post[0].rayEvidence[0].side||!(b.noise>0))continue;
     const fs=b.frames.filter(x=>x.t>lo+eps&&x.t<hi-eps);if(fs.length<3||fs.length>15||b.frames.at(-1).t>readyAt+eps||readyAt-fs[0].t>lag+eps)continue;
-    if(fs.every(x=>known(x.t).some(r=>r.camera===cam.id)))continue;
+    // Previously detected weak pixels may be re-examined, but must not be published twice.
+    if(fs.every(x=>known(x.t).some(r=>r.camera===cam.id&&(r.provenance===undefined||r.provenance==='input_ray'))))continue;
     const paths=hs.map(h=>{const points=fs.map(x=>at(h,x.t)),C=t=>{const s=h.f.positionSigma(t,+(h.kink&&t>h.t));return Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>i===j?s*s:0));};return {points,start:points[0],end:points.at(-1),startCov:C(fs[0].t),endCov:C(fs.at(-1).t),weight:Math.exp(-(h.score-hs[0].score)/2),mode:h.kind};});
     const ap=plan(cam,calibration,paths,[],{...b,frames:fs},{budget});if(!ap.proposals.length)continue;
     stats.searched++;stats.proposals+=ap.proposals.length;
@@ -66,26 +67,31 @@ module.exports=(function retroModule(){
     for(let j=0;j<2;j++){const {batch:b,cam}=list[j],hit=q.hits[j];
      for(const [i,x] of b.frames.entries()){
       const [u,v]=positionAt(hit.p,x,i,b.frames[0].t),z=response(x,u,v,k,b.noise),key=x.t+'/'+cam.id;
-      if(!(z>=2.5)||used.has(key)||known(x.t).some(r=>r.camera===cam.id||r.side!==cam.side))continue;
+      if(!(z>=2.5)||known(x.t).some(r=>r.side!==cam.side))continue;
       const r={...cam.ray(u+b.roi[0],v+b.roi[1]),angularSigma:Math.max(1.5,Math.sqrt(b.frames.length)*.75)/Math.min(cam.fx,cam.fy),t:x.t,readyAt,provenance:'retrospective_pixel_supported',pixelResponse:z,windowScore:hit.score,confirmed:false,identityCertified:false,scoreEligible:false};
-      if(!valid(r))continue;const a=add.get(x.t)??[];if(!a.some(q=>q.camera===r.camera))a.push(r);add.set(x.t,a);
+      if(!valid(r))continue;
+      const ss=support.get(x.t)??[];
+      if(ss.some(q=>q.camera===r.camera))continue;
+      ss.push(r);support.set(x.t,ss);stats.reexamined++;journal.supported++;
+      if(used.has(key)||known(x.t).some(q=>q.camera===cam.id)){stats.reused++;continue;}
+      const a=add.get(x.t)??[];a.push(r);add.set(x.t,a);
      }
     }
    }
    for(const [t,rs] of add)for(const r of rs){const key=t+'/'+r.camera;if(used.has(key))continue;used.add(key);revisions.push(r);journal.recovered++;stats.recovered++;}
    // Refit once: primary rays plus recovered pixel measurements. The latter
    // were selected using the model, not independent referee confirmation.
-   if(journal.recovered){
-    const rows=interval.map(x=>{const raw=(x.rayEvidence??[]).filter(r=>!r.predicted&&(r.provenance===undefined||r.provenance==='input_ray')&&(r.readyAt??x.t)<=readyAt+eps),extra=(add.get(x.t)??[]).filter(r=>!raw.some(q=>q.camera===r.camera));return {t:x.t,readyAt:extra.length?readyAt:x.t,rayEvidence:[...raw,...extra]};});
+   if(journal.supported){
+    const rows=interval.map(x=>{const raw=(x.rayEvidence??[]).filter(r=>!r.predicted&&(r.provenance===undefined||r.provenance==='input_ray')&&(r.readyAt??x.t)<=readyAt+eps),extra=(support.get(x.t)??[]).filter(r=>!raw.some(q=>q.camera===r.camera));return {t:x.t,readyAt:extra.length?readyAt:x.t,rayEvidence:[...raw,...extra]};});
     if(rows.every(x=>x.rayEvidence.length<=2)){
      const refined=fitWindow(rows,lo,hi,{step:.01,maxSigma:.25});journal.refit=refined.status;
      const c=refined.contact;if(c){
-      const pairs=[...add].filter(([t,rs])=>rs.length===2&&new Set(rs.map(r=>r.camera)).size===2&&Math.abs(t-c.t)<=.06);
+      const pairs=[...support].filter(([t,rs])=>rs.length===2&&new Set(rs.map(r=>r.camera)).size===2&&Math.abs(t-c.t)<=.06);
       if(pairs.some(([t])=>t<c.t)&&pairs.some(([t])=>t>c.t))contacts.push({...c,readyAt,confirmed:false,scoreEligible:false,identityCertified:false,source:'retrospective_pixel_refit',nearbyPairedFrames:pairs.length});
      }
     }
    }
-   journal.status=journal.recovered?'recovered':'no_pixel_support';
+   journal.status=journal.recovered?'recovered':journal.supported?'reexamined':'no_pixel_support';
   }
   return {revisions,contacts,windows,stats,confirmed:false,scoreEligible:false};
  }
