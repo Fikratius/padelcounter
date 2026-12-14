@@ -86,6 +86,7 @@
     "near": {
       "any": 0.9999999999999999,
       "stereo": 0.9999999999999999,
+      "reliableStereo": 0.9999999999999999,
       "cameras": {
         "-1:0": {
           "inFrame": 0,
@@ -112,6 +113,7 @@
     "far": {
       "any": 0,
       "stereo": 0,
+      "reliableStereo": 0,
       "cameras": {
         "-1:0": {
           "inFrame": 0,
@@ -138,6 +140,7 @@
     "net": {
       "any": 0,
       "stereo": 0,
+      "reliableStereo": 0,
       "cameras": {
         "-1:0": {
           "inFrame": 0,
@@ -160,11 +163,83 @@
       "weakStereo": true,
       "nearHandoff": true,
       "confirmed": false
+    },
+    "sevenMeters": {
+      "any": 0.9999999999999999,
+      "stereo": 0.9999999999999999,
+      "reliableStereo": 0,
+      "cameras": {
+        "-1:0": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "-1:1": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "1:0": {
+          "inFrame": 0.9999999999999999,
+          "qualified": 0.9999999999999999
+        },
+        "1:1": {
+          "inFrame": 0.9999999999999999,
+          "qualified": 0.9999999999999999
+        }
+      },
+      "weakAny": false,
+      "weakStereo": true,
+      "nearHandoff": false,
+      "confirmed": false
     }
   },
   "limitations": [
     "Exact nominal pinhole geometry and approximate marginal sigma samples; ignores mesh phase, blur and player occlusion except explicit clear metadata.",
     "Synthetic seeded-state no-ray experiment, no actual video, no scoring evaluation.",
-    "Opt-in IMM only; gap extension bounded by existing covariance/stereo age, never creates observed points."
+    "Opt-in IMM only; gap extension bounded by existing covariance/stereo age, never creates observed points.",
+    "Reacquisition control uses an ideal measured-ray proxy after forced dropout; no rendered pixels. Weak stereo uses conservative ray-angle and 0.25 m sigma proxy, not calibrated recall."
+  ],
+  "reacquisition": [
+    {
+      "fps": 60,
+      "baseline": {
+        "status": "uninitialized",
+        "trackId": null,
+        "rayObserved": false,
+        "confirmed": false,
+        "xyz": null
+      },
+      "aware": {
+        "status": "mono",
+        "trackId": 1,
+        "rayObserved": true,
+        "confirmed": false,
+        "xyz": [
+          5,
+          19,
+          0.7896375000000001
+        ]
+      }
+    },
+    {
+      "fps": 120,
+      "baseline": {
+        "status": "uninitialized",
+        "trackId": null,
+        "rayObserved": false,
+        "confirmed": false,
+        "xyz": null
+      },
+      "aware": {
+        "status": "mono",
+        "trackId": 1,
+        "rayObserved": true,
+        "confirmed": false,
+        "xyz": [
+          5,
+          19,
+          0.7896375000000001
+        ]
+      }
+    }
   ]
 }

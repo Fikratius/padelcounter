@@ -112,9 +112,10 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   states=states.filter(s=>{
    if(dt>maxGap+1e-8||t-s.stereoT>((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)+1e-8)return false;
    if(t-s.measurementT<=maxGap+1e-8)return true;
-   if(!observability||raw.length||t-s.measurementT>maxBlindGap+1e-8)return false;
+   if(!observability||t-s.measurementT>maxBlindGap+1e-8)return false;
    const p=predict(s,dt,accelNoise),a=assess(p.x,p.P);
-   if(!a.weakAny)return false;
+   // Returning rays still have to pass the normal innovation test.
+   if(raw.length?!(s.status==='coast'&&s.blindCoast===true):!a.weakAny)return false;
    diag.blindRetentions++;return true;
   });
   if(!states.length)return start(t,q);
@@ -132,7 +133,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
    if(!v&&!q)v={...p,status:'coast',logWeight:p.logWeight-4};
    if(depthMixture&&v?.status==='mono'&&raw.length===1){const r=ray(raw[0]),d=r.direction.reduce((a,x,i)=>a+x*(p.x[i]-r.origin[i]),0);if(d>.045)v={...v,logWeight:v.logWeight+2*Math.log(d)};}
    if(v&&inCourt(v.x)&&norm(v.x.slice(3))<=45&&(v.status==='stereo'||uncertainty(v).maxSigma<=((depthMixture||depthAgeOnly)?maxBranchSigma:maxSigma))){
-    if(observability&&v.status==='coast'){const penalty=missingPenalty(assess(v.x,v.P),f,dt);if(penalty){v={...v,logWeight:v.logWeight-penalty};diag.negativeEvidenceUpdates++;}}
+    if(observability){const a=assess(v.x,v.P);v={...v,blindCoast:v.status==='coast'&&a.weakAny};if(v.status==='coast'){const penalty=missingPenalty(a,f,dt);if(penalty){v.logWeight-=penalty;diag.negativeEvidenceUpdates++;}}}
     next.push(v);
    }
   }
