@@ -45,7 +45,11 @@ function solve(samples,t,wall=null,kink=true){
  }
  const cost=residual.reduce((a,b)=>a+b*b,0),chi=cost/Math.max(1,2*samples.length-n);
  const sigma=Math.sqrt(Math.max(0,...P.slice(0,axes.length).map(r=>r.slice(0,axes.length).reduce((a,v)=>a+Math.abs(v),0)))*2*Math.max(1,chi)+.0025);
- return {position,velocity,cost,chi,sigma,peak:Math.max(...residual),points};
+ const velocitySigma=velocity.map((_,arc)=>{
+  const i=axes.length+(kink?3*arc:0);
+  return Math.sqrt(Math.max(0,...P.slice(i,i+3).map(row=>row.slice(i,i+3).reduce((a,v)=>a+Math.abs(v),0)))*2*Math.max(1,chi)/T**2+1);
+ });
+ return {position,velocity,velocitySigma,cost,chi,sigma,peak:Math.max(...residual),points};
 }
 function collect(pre,post){
  const samples=[],origins=new Map();let last=-Infinity,side=null;
@@ -98,7 +102,7 @@ function fitGlassRays(pre,post,{maxGap=.24,minGap=.025,step=.005,maxSigma=.25,ma
  if(interior<a.cost-12)return {status:'alternative_kink',delta};
  const near=candidates.filter(b=>b.cost<=a.cost+6);
  if(near.some(b=>b.wall!==a.wall||norm(sub(a.position,b.position))>.30)||Math.max(...near.map(b=>b.t))-Math.min(...near.map(b=>b.t))>maxTimeSpan)return {status:'ambiguous',delta};
- return {status:'hypothesis',kind:'glass',surface:a.wall,t:a.t,xyz:a.position,sigma:a.sigma,timeInterval:[Math.min(...near.map(b=>b.t)),Math.max(...near.map(b=>b.t))],cost:a.cost,freeCost:free.cost,delta,rayCount:samples.length,observed:false,confirmed:false,identityCertified:false};
+ return {status:'hypothesis',kind:'glass',surface:a.wall,t:a.t,xyz:a.position,sigma:a.sigma,preVelocity:a.velocity[0],postVelocity:a.velocity[1],velocitySigma:a.velocitySigma,timeInterval:[Math.min(...near.map(b=>b.t)),Math.max(...near.map(b=>b.t))],cost:a.cost,freeCost:free.cost,delta,rayCount:samples.length,observed:false,confirmed:false,identityCertified:false};
 }
 // Offline advisory gap scanner. Availability is the last measured post-arc
 // frame, never the inferred impact time. Never feed into contacts or FIP.
