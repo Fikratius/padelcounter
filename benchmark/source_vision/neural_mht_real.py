@@ -12,16 +12,16 @@ def mht(frames,weight=.8,beam=24,margin=.45):
     states=[];out={};last=None;serial=0
     for fr,t,cs in frames:
         if last is not None and t-last>.12:states=[]
-        next=[]
+        expansions=[]
         for c in cs:
             # Seeds are competing hypotheses. No hard neural rejection.
             serial+=1
             q=dict(id=serial,p=c['uv'],v=None,t=t,last=t,rank=0.,path=[],ids=[])
-            next.append((q,c,0.,None))
+            expansions.append((q,c,0.,None))
         for s in states:
             dt=t-s['last']
             if dt>.12:continue
-            next.append((s,None,-1.2*(t-last)/.02,s['v']))
+            expansions.append((s,None,-1.2*(t-last)/.02,s['v']))
             for c in cs:
                 v=(c['uv']-s['p'])/dt
                 if np.linalg.norm(v)>2400:continue
@@ -32,9 +32,9 @@ def mht(frames,weight=.8,beam=24,margin=.45):
                     # classified surface contact. Position stays continuous.
                     cost=min(.5*(err/(2+45*dt))**2,4.0+err/(4+400*dt))
                     if cost>7:continue
-                next.append((s,c,-cost,v))
+                expansions.append((s,c,-cost,v))
         ranked=[]
-        for s,c,delta,v in next:
+        for s,c,delta,v in expansions:
             if c is None:
                 ranked.append({**s,'rank':s['rank']+delta,'ids':[],'path':s['path']+[(fr,None)]});continue
             score=float(np.clip(c['score'],.02,.98))
