@@ -74,4 +74,21 @@ function fitTemporal(frames,{minSpan=.10,maxSpan=.28,maxSigma=.45}={}){
  if(!Number.isFinite(sigma)||sigma>maxSigma)return null;
  return {x,P:cov,t,sigma,rayCount:samples.length,span:t-times[0],chi,confirmed:false};
 }
-module.exports={fitTemporal};
+
+ // Reacquire from the longest valid recent uninterrupted segment after a
+ // discontinuity. Never join it to the old identity or confirm a contact.
+function fitRecentTemporal(frames,options={}){
+ const full=fitTemporal(frames,options);if(full)return full;
+ const t=frames.at(-1)?.t,minSpan=Math.max(.12,options.minSpan??.10);
+ if(!Number.isFinite(t)||!frames.at(-1)?.rayEvidence?.length||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)))return null;
+ const recent=frames.filter(f=>t-f.t<=(options.maxSpan??.28)+1e-8);
+ for(let i=1;i<recent.length-1;i++){
+  if(t-recent[i+1].t<minSpan-1e-8)break;
+  // Overlapping fits are a stability check, not independent evidence.
+  const a=fitTemporal(recent.slice(i),{...options,minSpan}),b=a&&fitTemporal(recent.slice(i+1),{...options,minSpan});
+  if(a&&b&&norm(a.x.slice(0,3).map((v,j)=>v-b.x[j]))<=.12&&norm(a.x.slice(3).map((v,j)=>v-b.x[j+3]))<=3)
+   return {...a,reacquired:true,discardedFrames:i};
+ }
+ return null;
+}
+module.exports={fitTemporal,fitRecentTemporal};
