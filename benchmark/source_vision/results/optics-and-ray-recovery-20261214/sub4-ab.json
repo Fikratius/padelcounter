@@ -1,0 +1,147 @@
+{
+  "result": [
+    {
+      "diameter": 1.5,
+      "contrast": 7,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 3,
+          "wrong": 0,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 1,
+          "wrong": 0,
+          "negative": 0
+        }
+      }
+    },
+    {
+      "diameter": 1.5,
+      "contrast": 10,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 16,
+          "wrong": 0,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 8,
+          "wrong": 0,
+          "negative": 0
+        }
+      }
+    },
+    {
+      "diameter": 2,
+      "contrast": 7,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 15,
+          "wrong": 1,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 13,
+          "wrong": 1,
+          "negative": 0
+        }
+      }
+    },
+    {
+      "diameter": 2,
+      "contrast": 10,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 22,
+          "wrong": 0,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 22,
+          "wrong": 0,
+          "negative": 0
+        }
+      }
+    },
+    {
+      "diameter": 3,
+      "contrast": 7,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 19,
+          "wrong": 0,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 18,
+          "wrong": 1,
+          "negative": 0
+        }
+      }
+    },
+    {
+      "diameter": 3,
+      "contrast": 10,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 22,
+          "wrong": 0,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 21,
+          "wrong": 0,
+          "negative": 0
+        }
+      }
+    },
+    {
+      "diameter": 4,
+      "contrast": 7,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 14,
+          "wrong": 0,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 21,
+          "wrong": 0,
+          "negative": 0
+        }
+      }
+    },
+    {
+      "diameter": 4,
+      "contrast": 10,
+      "trials": 24,
+      "counts": {
+        "singleScale": {
+          "correct": 21,
+          "wrong": 0,
+          "negative": 0
+        },
+        "scaleBank": {
+          "correct": 22,
+          "wrong": 0,
+          "negative": 0
+        }
+      }
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Synthetic residual ROIs with Gaussian FWHM, illustrative contrast/noise, bounded motion bank.",
+    "No actual B0224 pixels, real PSF, sensor gain, shutter or calibrated false-positive rate.",
+    "Scale selection uses shared pixels; threshold not empirically calibrated.",
+    "No automatic score or production threshold change."
+  ]
+}

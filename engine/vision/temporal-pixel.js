@@ -46,4 +46,17 @@ function alternatives(frames,proposals,{threshold=5,limit=8,scoreDrop=3,...optio
  for(const r of ranked){if(r.score<threshold||r.score<ranked[0].score-scoreDrop)break;if(out.some(q=>pathDistance(q.p,r.p,frames)<=1.25))continue;out.push(r);if(out.length>=limit)break;}
  return out;
 }
-module.exports={detect,response,kernel,positionAt,alternatives,pathDistance};
+// Optional size bank. Multiple scales search the same pixels, not
+// independent evidence. Extra score margin is a conservative prior and
+// requires actual-camera null calibration before production use.
+function detectScaleBank(frames,proposals,{scales=[.65,.85,1.25],threshold=5,scalePenalty=.45,margin=.5,...options}={}){
+ if(!Array.isArray(scales)||!scales.length||scales.length>5||scales.some(x=>!Number.isFinite(x)||x<.45||x>2)||!Number.isFinite(scalePenalty)||scalePenalty<0)throw Error('invalid scale bank');
+ const rank=scales.flatMap(sigma=>rankPaths(frames,proposals,{...options,sigma}).map(q=>({...q,sigma}))).sort((a,b)=>b.score-a.score);
+ const best=rank[0],cutoff=threshold+scalePenalty*Math.log2(scales.length);
+ if(!best||best.score<cutoff)return null;
+ const rival=rank.find(r=>pathDistance(best.p,r.p,frames)>2);
+ if(rival&&best.score-rival.score<margin)return null;
+ const t=frames[0].t,last=frames.at(-1);
+ return {...best,xy:positionAt(best.p,last,frames.length-1,t),t:last.t,confirmed:false,identityCertified:false,observed:false,source:'multiscale_temporal_pixel_hypothesis'};
+}
+module.exports={detect,detectScaleBank,response,kernel,positionAt,alternatives,pathDistance};

@@ -1,0 +1,542 @@
+{
+  "frames": 219402,
+  "lanes": {
+    "base": {
+      "cfg": {
+        "baseline": 0.12,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "source": 39262,
+        "any": 28081,
+        "mono": 16129,
+        "stereo": 11440,
+        "nearSource": 4884,
+        "nearAny": 2131,
+        "nearStereo": 133
+      },
+      "windows": [
+        {
+          "id": 2,
+          "start": 34,
+          "end": 39,
+          "range": [
+            "00:00:34",
+            "00:00:39"
+          ],
+          "source": 101,
+          "any": 37,
+          "stereo": 23,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 10,
+          "start": 154,
+          "end": 160,
+          "range": [
+            "00:02:34",
+            "00:02:40"
+          ],
+          "source": 142,
+          "any": 123,
+          "stereo": 23,
+          "events": [
+            {
+              "kind": "net_candidate",
+              "surface": {
+                "axis": 1,
+                "p": 9.9675
+              },
+              "t": 154.3,
+              "xyz": [
+                5.025142711426168,
+                9.9675,
+                0.7478394373485742
+              ],
+              "side": -1,
+              "sigma": 0.05165825872460905,
+              "trainChi": 1.7452522392710572,
+              "testRms": 3.7429869253297454,
+              "cost": 6.981008957084229,
+              "gap": 0.020000000000010232,
+              "confirmed": false,
+              "scoreEligible": false,
+              "timecode": "00:02:34"
+            },
+            {
+              "kind": "net_candidate",
+              "surface": {
+                "axis": 1,
+                "p": 9.9675
+              },
+              "t": 154.716,
+              "xyz": [
+                5.023477071510802,
+                9.9675,
+                0.7429552187368151
+              ],
+              "side": -1,
+              "sigma": 0.05071203010256374,
+              "trainChi": 2.9139128869287525,
+              "testRms": 3.1142920295711813,
+              "cost": 34.96695464314503,
+              "gap": 0.040000000000020464,
+              "confirmed": false,
+              "scoreEligible": false,
+              "timecode": "00:02:34"
+            }
+          ],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 12,
+          "start": 193,
+          "end": 199,
+          "range": [
+            "00:03:13",
+            "00:03:19"
+          ],
+          "source": 100,
+          "any": 70,
+          "stereo": 42,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 20,
+          "start": 353,
+          "end": 360,
+          "range": [
+            "00:05:53",
+            "00:06:00"
+          ],
+          "source": 71,
+          "any": 48,
+          "stereo": 7,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 22,
+          "start": 390,
+          "end": 397,
+          "range": [
+            "00:06:30",
+            "00:06:37"
+          ],
+          "source": 52,
+          "any": 31,
+          "stereo": 12,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 36,
+          "start": 674,
+          "end": 681,
+          "range": [
+            "00:11:14",
+            "00:11:21"
+          ],
+          "source": 140,
+          "any": 93,
+          "stereo": 40,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 52,
+          "start": 1017,
+          "end": 1024,
+          "range": [
+            "00:16:57",
+            "00:17:04"
+          ],
+          "source": 146,
+          "any": 109,
+          "stereo": 44,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 43,
+          "start": 2622,
+          "end": 2627,
+          "range": [
+            "00:43:42",
+            "00:43:47"
+          ],
+          "source": 56,
+          "any": 41,
+          "stereo": 0,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 61,
+          "start": 3669,
+          "end": 3674,
+          "range": [
+            "01:01:09",
+            "01:01:14"
+          ],
+          "source": 35,
+          "any": 29,
+          "stereo": 0,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        }
+      ]
+    },
+    "face": {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "source": 39262,
+        "any": 31791,
+        "mono": 17556,
+        "stereo": 13693,
+        "nearSource": 4884,
+        "nearAny": 2235,
+        "nearStereo": 108
+      },
+      "windows": [
+        {
+          "id": 2,
+          "start": 34,
+          "end": 39,
+          "range": [
+            "00:00:34",
+            "00:00:39"
+          ],
+          "source": 101,
+          "any": 36,
+          "stereo": 24,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 10,
+          "start": 154,
+          "end": 160,
+          "range": [
+            "00:02:34",
+            "00:02:40"
+          ],
+          "source": 142,
+          "any": 125,
+          "stereo": 29,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 12,
+          "start": 193,
+          "end": 199,
+          "range": [
+            "00:03:13",
+            "00:03:19"
+          ],
+          "source": 100,
+          "any": 72,
+          "stereo": 49,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 20,
+          "start": 353,
+          "end": 360,
+          "range": [
+            "00:05:53",
+            "00:06:00"
+          ],
+          "source": 71,
+          "any": 53,
+          "stereo": 7,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 22,
+          "start": 390,
+          "end": 397,
+          "range": [
+            "00:06:30",
+            "00:06:37"
+          ],
+          "source": 52,
+          "any": 37,
+          "stereo": 13,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 36,
+          "start": 674,
+          "end": 681,
+          "range": [
+            "00:11:14",
+            "00:11:21"
+          ],
+          "source": 140,
+          "any": 102,
+          "stereo": 52,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 52,
+          "start": 1017,
+          "end": 1024,
+          "range": [
+            "00:16:57",
+            "00:17:04"
+          ],
+          "source": 146,
+          "any": 116,
+          "stereo": 48,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 43,
+          "start": 2622,
+          "end": 2627,
+          "range": [
+            "00:43:42",
+            "00:43:47"
+          ],
+          "source": 56,
+          "any": 40,
+          "stereo": 0,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 61,
+          "start": 3669,
+          "end": 3674,
+          "range": [
+            "01:01:09",
+            "01:01:14"
+          ],
+          "source": 35,
+          "any": 29,
+          "stereo": 0,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        }
+      ]
+    },
+    "relaxed": {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "source": 39262,
+        "any": 30871,
+        "mono": 512,
+        "stereo": 28653,
+        "nearSource": 4884,
+        "nearAny": 626,
+        "nearStereo": 413
+      },
+      "windows": [
+        {
+          "id": 2,
+          "start": 34,
+          "end": 39,
+          "range": [
+            "00:00:34",
+            "00:00:39"
+          ],
+          "source": 101,
+          "any": 54,
+          "stereo": 45,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 10,
+          "start": 154,
+          "end": 160,
+          "range": [
+            "00:02:34",
+            "00:02:40"
+          ],
+          "source": 142,
+          "any": 102,
+          "stereo": 58,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 12,
+          "start": 193,
+          "end": 199,
+          "range": [
+            "00:03:13",
+            "00:03:19"
+          ],
+          "source": 100,
+          "any": 56,
+          "stereo": 55,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 20,
+          "start": 353,
+          "end": 360,
+          "range": [
+            "00:05:53",
+            "00:06:00"
+          ],
+          "source": 71,
+          "any": 35,
+          "stereo": 35,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 22,
+          "start": 390,
+          "end": 397,
+          "range": [
+            "00:06:30",
+            "00:06:37"
+          ],
+          "source": 52,
+          "any": 31,
+          "stereo": 31,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 36,
+          "start": 674,
+          "end": 681,
+          "range": [
+            "00:11:14",
+            "00:11:21"
+          ],
+          "source": 140,
+          "any": 103,
+          "stereo": 96,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 52,
+          "start": 1017,
+          "end": 1024,
+          "range": [
+            "00:16:57",
+            "00:17:04"
+          ],
+          "source": 146,
+          "any": 70,
+          "stereo": 66,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 43,
+          "start": 2622,
+          "end": 2627,
+          "range": [
+            "00:43:42",
+            "00:43:47"
+          ],
+          "source": 56,
+          "any": 53,
+          "stereo": 32,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        },
+        {
+          "id": 61,
+          "start": 3669,
+          "end": 3674,
+          "range": [
+            "01:01:09",
+            "01:01:14"
+          ],
+          "source": 35,
+          "any": 34,
+          "stereo": 34,
+          "events": [],
+          "mono": 0,
+          "monoProxyWithin25cm": 0
+        }
+      ]
+    }
+  },
+  "scoreEligible": false,
+  "officialScore": null,
+  "limitations": [
+    "Only available reconstructed source pairs; no new underlying video detections.",
+    "Contact scan is on nominated windows, not full match scoring.",
+    "Player boxes are original source proposals.",
+    "Simulated alternate geometry not physical hardware; unknown occlusion remains unknown.",
+    "No independent real contact or winner certificate."
+  ]
+}

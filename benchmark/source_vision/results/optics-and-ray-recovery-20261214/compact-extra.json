@@ -1,0 +1,1907 @@
+{
+  "compact": {
+    "cfg": {
+      "baseline": 0.12,
+      "face": 0.015,
+      "height": 0.76,
+      "yaw": 35,
+      "pitch": 0,
+      "hfov": 110,
+      "vfov": 90,
+      "width": 1280,
+      "heightPx": 800,
+      "minPx": 4,
+      "minFraction": 0.6
+    },
+    "geometry": {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.015,
+        "height": 0.76,
+        "yaw": 35,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 966,
+        "any": 867,
+        "stereo": 441,
+        "accurateStereo": 441,
+        "nearFrames": 136,
+        "nearAny": 100,
+        "nearStereo": 6,
+        "contactFrames": 242,
+        "contactAny": 205,
+        "contactStereo": 94,
+        "blindMax": 0.5,
+        "stereoGapMax": 1.5,
+        "byKind": {
+          "serve": {
+            "frames": 32,
+            "any": 32,
+            "stereo": 20
+          },
+          "ground": {
+            "frames": 112,
+            "any": 99,
+            "stereo": 46
+          },
+          "racket": {
+            "frames": 56,
+            "any": 45,
+            "stereo": 26
+          },
+          "net": {
+            "frames": 14,
+            "any": 13,
+            "stereo": 2
+          },
+          "wall": {
+            "frames": 28,
+            "any": 16,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.5687472258037243
+    },
+    "results": [
+      {
+        "name": "net",
+        "offset": -0.4,
+        "contacts": {
+          "found": 1,
+          "total": 4,
+          "falseCandidates": 1,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": false
+            },
+            {
+              "kind": "net",
+              "t": 1.76,
+              "found": false
+            },
+            {
+              "kind": "ground",
+              "t": 2,
+              "found": false
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400383805218027,
+              14.000585515838779,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05439118672310735,
+            "trainChi": 0.017636210324560038,
+            "testRms": 0.20890114051659892,
+            "cost": 0.35272420649120073,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "wall_or_fence_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 19.9675
+            },
+            "t": 1.2428571428571429,
+            "xyz": [
+              9.540069332167313,
+              19.9675,
+              1.1940213831904956
+            ],
+            "side": 1,
+            "sigma": 0.05077874961777194,
+            "trainChi": 0.41627049160215257,
+            "testRms": 1.116793464088688,
+            "cost": 8.325409832043052,
+            "gap": 0.06000000000000005,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 5,
+          "correct": 5,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "review",
+          "reason": "return_missing",
+          "winnerSide": null
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "wall",
+        "offset": -0.4,
+        "contacts": {
+          "found": 2,
+          "total": 3,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": false
+            },
+            {
+              "kind": "wall",
+              "t": 2.14,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400383805218027,
+              14.000585515838779,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05439118672310735,
+            "trainChi": 0.017636210324560038,
+            "testRms": 0.20890114051659892,
+            "cost": 0.35272420649120073,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "wall_or_fence_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 0.0325
+            },
+            "t": 2.14,
+            "xyz": [
+              2.5995847207264724,
+              0.0325,
+              1.1994748176647692
+            ],
+            "side": -1,
+            "sigma": 0.05038522096696212,
+            "trainChi": 0.011129887307215822,
+            "testRms": 0.24910193937001915,
+            "cost": 0.26711729537317974,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 10,
+          "correct": 10,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "review",
+          "reason": "return_missing",
+          "winnerSide": null
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "double",
+        "offset": -0.4,
+        "contacts": {
+          "found": 3,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": false
+            },
+            {
+              "kind": "ground",
+              "t": 2.14,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.7,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400383805218027,
+              14.000585515838779,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05439118672310735,
+            "trainChi": 0.017636210324560038,
+            "testRms": 0.20890114051659892,
+            "cost": 0.35272420649120073,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.14,
+            "xyz": [
+              2.6019826524470178,
+              3.0055585054230853,
+              0.0325
+            ],
+            "side": -1,
+            "sigma": 0.060448882465153654,
+            "trainChi": 0.013201599938343253,
+            "testRms": 0.20365117316690518,
+            "cost": 0.5016607976570436,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.7,
+            "xyz": [
+              1.9004087549712168,
+              1.1011571173435186,
+              0.0325
+            ],
+            "side": -1,
+            "sigma": 0.12051884653967233,
+            "trainChi": 0.0068195765339477505,
+            "testRms": 0.0879016769643532,
+            "cost": 0.1227523776110595,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 6,
+          "correct": 6,
+          "singleOrigin": 2
+        },
+        "decision": {
+          "status": "review",
+          "reason": "return_missing",
+          "winnerSide": null
+        },
+        "truthWinner": 1
+      },
+      {
+        "name": "contra",
+        "offset": -0.4,
+        "contacts": {
+          "found": 2,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": false
+            },
+            {
+              "kind": "wall",
+              "t": 1.48,
+              "found": false
+            },
+            {
+              "kind": "ground",
+              "t": 2.1,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400383805218027,
+              14.000585515838779,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05439118672310735,
+            "trainChi": 0.017636210324560038,
+            "testRms": 0.20890114051659892,
+            "cost": 0.35272420649120073,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.1,
+            "xyz": [
+              5.600052551333857,
+              12.000352934116826,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05089166464622976,
+            "trainChi": 0.003281818536623195,
+            "testRms": 0.10465771857995394,
+            "cost": 0.12470910439168141,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 4,
+          "correct": 4,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "review",
+          "reason": "return_missing",
+          "winnerSide": null
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "net",
+        "offset": 1.2,
+        "contacts": {
+          "found": 4,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "net",
+              "t": 1.76,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.800203448314808,
+              14.000482678059422,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05206424618315414,
+            "trainChi": 0.006851851062916384,
+            "testRms": 0.13164830445348083,
+            "cost": 0.32888885101998644,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.600381229584571,
+              17.001448748766116,
+              1.0496336110846185
+            ],
+            "side": 1,
+            "sigma": 0.14587433880179557,
+            "trainChi": 0.015380223687640093,
+            "testRms": 0.2133424802353867,
+            "cost": 4.7228705133190845,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "net_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 10.0325
+            },
+            "t": 1.76,
+            "xyz": [
+              6.197534087570148,
+              10.0325,
+              0.5504302881000456
+            ],
+            "side": 1,
+            "sigma": 0.10347176047830282,
+            "trainChi": 0.0008440044701242055,
+            "testRms": 0.04661471800046202,
+            "cost": 0.01688008940248411,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2,
+            "xyz": [
+              6.299685281237842,
+              10.599886793541188,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.050574860705756355,
+            "trainChi": 0.0008037464772928347,
+            "testRms": 0.07749459458441464,
+            "cost": 0.014467436591271025,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 8,
+          "correct": 8,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": -1,
+          "reason": "own_ground",
+          "t": 2,
+          "rule": "13.1l",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "wall",
+        "offset": 1.2,
+        "contacts": {
+          "found": 3,
+          "total": 3,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "wall",
+              "t": 2.14,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.800203448314808,
+              14.000482678059422,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05206424618315414,
+            "trainChi": 0.006851851062916384,
+            "testRms": 0.13164830445348083,
+            "cost": 0.32888885101998644,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.59805631035303,
+              16.99111149386033,
+              1.0494411770502836
+            ],
+            "side": 1,
+            "sigma": 0.14063652812306127,
+            "trainChi": 0.016009159630346773,
+            "testRms": 0.18950200921608498,
+            "cost": 4.752430502626298,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "wall_or_fence_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 0.0325
+            },
+            "t": 2.136923076923077,
+            "xyz": [
+              4.202948129080821,
+              0.0325,
+              1.216019695215627
+            ],
+            "side": -1,
+            "sigma": 0.05080062330482075,
+            "trainChi": 0.02334265650772287,
+            "testRms": 0.38484778278884363,
+            "cost": 0.5602237561853489,
+            "gap": 0.1200000000000001,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 4,
+          "correct": 4,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": -1,
+          "reason": "direct_opponent_wall",
+          "t": 2.136923076923077,
+          "rule": "13.1g-h",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "double",
+        "offset": 1.2,
+        "contacts": {
+          "found": 3,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.14,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.7,
+              "found": false
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.800203448314808,
+              14.000482678059422,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05206424618315414,
+            "trainChi": 0.006851851062916384,
+            "testRms": 0.13164830445348083,
+            "cost": 0.32888885101998644,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.597835366223123,
+              16.990177397419046,
+              1.049320149392241
+            ],
+            "side": 1,
+            "sigma": 0.1407790800751834,
+            "trainChi": 0.013573753821141225,
+            "testRms": 0.19786178724061979,
+            "cost": 4.637966429593638,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.14,
+            "xyz": [
+              4.200002507117837,
+              3.0013605064495747,
+              0.0325
+            ],
+            "side": -1,
+            "sigma": 0.05676815156608729,
+            "trainChi": 0.015983313928761952,
+            "testRms": 0.18543907375187835,
+            "cost": 0.7671990685805736,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 2,
+          "correct": 2,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "live",
+          "winnerSide": null,
+          "lastHitter": 1,
+          "bounces": 1,
+          "crossed": true,
+          "outside": false
+        },
+        "truthWinner": 1
+      },
+      {
+        "name": "contra",
+        "offset": 1.2,
+        "contacts": {
+          "found": 4,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "wall",
+              "t": 1.48,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.1,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.800203448314808,
+              14.000482678059422,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05206424618315414,
+            "trainChi": 0.006851851062916384,
+            "testRms": 0.13164830445348083,
+            "cost": 0.32888885101998644,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.598603467663779,
+              16.993273387684553,
+              1.0496404194170896
+            ],
+            "side": 1,
+            "sigma": 0.25441395257184435,
+            "trainChi": 0.016076140612096224,
+            "testRms": 0.2209062454496742,
+            "cost": 4.59481720264756,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "wall_or_fence_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 19.9675
+            },
+            "t": 1.48,
+            "xyz": [
+              7.20018532095149,
+              19.9675,
+              1.0998674751876587
+            ],
+            "side": 1,
+            "sigma": 0.05043713473062494,
+            "trainChi": 0.011638442253586288,
+            "testRms": 0.1383103912665238,
+            "cost": 0.16293819155020803,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.1,
+            "xyz": [
+              7.199833589869925,
+              11.999688875745647,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.051806042609476965,
+            "trainChi": 0.005266119634245774,
+            "testRms": 0.17809815670543852,
+            "cost": 0.09479015341642393,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 6,
+          "correct": 6,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": -1,
+          "reason": "own_ground",
+          "t": 2.1,
+          "rule": "13.1l",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": -1
+      }
+    ],
+    "summary": {
+      "found": 22,
+      "total": 30,
+      "falseCandidates": 1,
+      "correct": 3,
+      "wrong": 0,
+      "mono": 45,
+      "monoCorrect": 45,
+      "singleOrigin": 2
+    }
+  },
+  "baseline": {
+    "cfg": {
+      "baseline": 0.12,
+      "face": -0.045,
+      "height": 0.76,
+      "yaw": 25,
+      "pitch": 0,
+      "hfov": 110,
+      "vfov": 90,
+      "width": 1280,
+      "heightPx": 800,
+      "minPx": 4,
+      "minFraction": 0.6
+    },
+    "geometry": {
+      "cfg": {
+        "baseline": 0.12,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 966,
+        "any": 797,
+        "stereo": 493,
+        "accurateStereo": 493,
+        "nearFrames": 136,
+        "nearAny": 86,
+        "nearStereo": 19,
+        "contactFrames": 242,
+        "contactAny": 161,
+        "contactStereo": 81,
+        "blindMax": 0.4,
+        "stereoGapMax": 0.74,
+        "byKind": {
+          "serve": {
+            "frames": 32,
+            "any": 20,
+            "stereo": 16
+          },
+          "ground": {
+            "frames": 112,
+            "any": 67,
+            "stereo": 30
+          },
+          "racket": {
+            "frames": 56,
+            "any": 56,
+            "stereo": 34
+          },
+          "net": {
+            "frames": 14,
+            "any": 11,
+            "stereo": 1
+          },
+          "wall": {
+            "frames": 28,
+            "any": 7,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.4971299461214597
+    },
+    "results": [
+      {
+        "name": "net",
+        "offset": -0.4,
+        "contacts": {
+          "found": 4,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "net",
+              "t": 1.76,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400195864783702,
+              14.000190893770105,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05902689006282196,
+            "trainChi": 0.012724082803531865,
+            "testRms": 0.1326667513571127,
+            "cost": 0.4071706497130197,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              8.204044959020717,
+              17.009622815345974,
+              1.050791614907311
+            ],
+            "side": 1,
+            "sigma": 0.18134085170415162,
+            "trainChi": 0.017326079204008634,
+            "testRms": 0.2107567894054169,
+            "cost": 4.745021405772372,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "net_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 10.0325
+            },
+            "t": 1.76,
+            "xyz": [
+              4.599842205455467,
+              10.0325,
+              0.549906809987271
+            ],
+            "side": 1,
+            "sigma": 0.050870350427910584,
+            "trainChi": 0.0007008912372061352,
+            "testRms": 0.06989385699546558,
+            "cost": 0.018223172167359514,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.0028571428571427,
+            "xyz": [
+              4.701623122339205,
+              10.601867665683056,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05022890002591166,
+            "trainChi": 0.16212669266967553,
+            "testRms": 0.6922581596568385,
+            "cost": 3.5667872387328616,
+            "gap": 0.06000000000000005,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 7,
+          "correct": 6,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": -1,
+          "reason": "own_ground",
+          "t": 2.0028571428571427,
+          "rule": "13.1l",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "wall",
+        "offset": -0.4,
+        "contacts": {
+          "found": 2,
+          "total": 3,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "wall",
+              "t": 2.14,
+              "found": false
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400195864783702,
+              14.000190893770105,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05902689006282196,
+            "trainChi": 0.012724082803531865,
+            "testRms": 0.1326667513571127,
+            "cost": 0.4071706497130197,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              8.1975020088843,
+              16.99516284508036,
+              1.0502139665667904
+            ],
+            "side": 1,
+            "sigma": 0.183664302472651,
+            "trainChi": 0.01412205997315148,
+            "testRms": 0.1982105607395307,
+            "cost": 4.5790044588992105,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 8,
+          "correct": 8,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "live",
+          "winnerSide": null,
+          "lastHitter": 1,
+          "bounces": 0,
+          "crossed": false,
+          "outside": false
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "double",
+        "offset": -0.4,
+        "contacts": {
+          "found": 4,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.14,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.7,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400195864783702,
+              14.000190893770105,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05902689006282196,
+            "trainChi": 0.012724082803531865,
+            "testRms": 0.1326667513571127,
+            "cost": 0.4071706497130197,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              8.201475377015072,
+              17.003385696755117,
+              1.0504992713904688
+            ],
+            "side": 1,
+            "sigma": 0.17246402093038224,
+            "trainChi": 0.016259150509002528,
+            "testRms": 0.2011535991376773,
+            "cost": 4.699143471887108,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.14,
+            "xyz": [
+              2.6006816292243338,
+              3.002340939528322,
+              0.0325
+            ],
+            "side": -1,
+            "sigma": 0.06667000262752336,
+            "trainChi": 0.016010850109123596,
+            "testRms": 0.18512482278334005,
+            "cost": 0.4803255032737078,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.7,
+            "xyz": [
+              1.9007622880756845,
+              1.1028491037695005,
+              0.0325
+            ],
+            "side": -1,
+            "sigma": 0.09933137305291309,
+            "trainChi": 0.008249680608538937,
+            "testRms": 0.23144116529836825,
+            "cost": 0.14849425095370086,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 4,
+          "correct": 4,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": 1,
+          "reason": "second_bounce",
+          "t": 2.7,
+          "rule": "13.1c",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": 1
+      },
+      {
+        "name": "contra",
+        "offset": -0.4,
+        "contacts": {
+          "found": 4,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "wall",
+              "t": 1.48,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.1,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              7.400195864783702,
+              14.000190893770105,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05902689006282196,
+            "trainChi": 0.012724082803531865,
+            "testRms": 0.1326667513571127,
+            "cost": 0.4071706497130197,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.2266666666666666,
+            "xyz": [
+              8.246732641790793,
+              17.051033145387137,
+              1.0444314598542304
+            ],
+            "side": 1,
+            "sigma": 0.3414386603212003,
+            "trainChi": 0.352734671534594,
+            "testRms": 1.4588103941030253,
+            "cost": 14.934774817572414,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "wall_or_fence_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 19.9675
+            },
+            "t": 1.484,
+            "xyz": [
+              8.799318544822613,
+              19.9675,
+              1.0961157520153435
+            ],
+            "side": 1,
+            "sigma": 0.0504200081451974,
+            "trainChi": 0.11999223339475248,
+            "testRms": 0.8305656690389789,
+            "cost": 2.39984466789505,
+            "gap": 0.040000000000000036,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.1,
+            "xyz": [
+              5.600078826912831,
+              12.000212007730262,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.050812393364098145,
+            "trainChi": 0.004306887817545166,
+            "testRms": 0.14103858500957733,
+            "cost": 0.1636617370667163,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 5,
+          "correct": 5,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": -1,
+          "reason": "own_ground",
+          "t": 2.1,
+          "rule": "13.1l",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "net",
+        "offset": 1.2,
+        "contacts": {
+          "found": 4,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "net",
+              "t": 1.76,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.8004167108755516,
+              14.002130244485041,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05827754091645653,
+            "trainChi": 0.008481444454093774,
+            "testRms": 0.10957745669388272,
+            "cost": 0.3731835559801261,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.601767558505773,
+              17.007400563986323,
+              1.0501521778772607
+            ],
+            "side": 1,
+            "sigma": 0.1873614829294713,
+            "trainChi": 0.02047714205340351,
+            "testRms": 0.2043554920608802,
+            "cost": 4.75765425597593,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "net_candidate",
+            "surface": {
+              "axis": 1,
+              "p": 10.0325
+            },
+            "t": 1.7577777777777779,
+            "xyz": [
+              6.196455220423786,
+              10.0325,
+              0.5520366722251708
+            ],
+            "side": 1,
+            "sigma": 0.06330902356263236,
+            "trainChi": 0.4840112525507744,
+            "testRms": 2.4988447905217392,
+            "cost": 9.680225051015487,
+            "gap": 0.08000000000000007,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2,
+            "xyz": [
+              6.3000971217712305,
+              10.600044149313867,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05059763778863656,
+            "trainChi": 0.00033362585561454703,
+            "testRms": 0.05081923684854683,
+            "cost": 0.006005265401061846,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 6,
+          "correct": 6,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": -1,
+          "reason": "own_ground",
+          "t": 2,
+          "rule": "13.1l",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "wall",
+        "offset": 1.2,
+        "contacts": {
+          "found": 2,
+          "total": 3,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "wall",
+              "t": 2.14,
+              "found": false
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.8004167108755516,
+              14.002130244485041,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05827754091645653,
+            "trainChi": 0.008481444454093774,
+            "testRms": 0.10957745669388272,
+            "cost": 0.3731835559801261,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.598137699990758,
+              16.992178258714603,
+              1.04982702876001
+            ],
+            "side": 1,
+            "sigma": 0.1723019630485997,
+            "trainChi": 0.02040899707693855,
+            "testRms": 0.20340814770039586,
+            "cost": 4.755132891846726,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 2,
+          "correct": 2,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "live",
+          "winnerSide": null,
+          "lastHitter": 1,
+          "bounces": 0,
+          "crossed": false,
+          "outside": false
+        },
+        "truthWinner": -1
+      },
+      {
+        "name": "double",
+        "offset": 1.2,
+        "contacts": {
+          "found": 3,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.14,
+              "found": true
+            },
+            {
+              "kind": "ground",
+              "t": 2.7,
+              "found": false
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.8004167108755516,
+              14.002130244485041,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05827754091645653,
+            "trainChi": 0.008481444454093774,
+            "testRms": 0.10957745669388272,
+            "cost": 0.3731835559801261,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.602203530660226,
+              17.01145568861051,
+              1.050969655627842
+            ],
+            "side": 1,
+            "sigma": 0.18584287956507112,
+            "trainChi": 0.019536998734780105,
+            "testRms": 0.24190343053356853,
+            "cost": 4.761942950656424,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.14,
+            "xyz": [
+              4.20074487780826,
+              3.00877278525754,
+              0.0325
+            ],
+            "side": -1,
+            "sigma": 0.056956125708458004,
+            "trainChi": 0.011254916663937107,
+            "testRms": 0.23213742617821798,
+            "cost": 0.5177261665411069,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 1,
+          "correct": 1,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "live",
+          "winnerSide": null,
+          "lastHitter": 1,
+          "bounces": 1,
+          "crossed": true,
+          "outside": false
+        },
+        "truthWinner": 1
+      },
+      {
+        "name": "contra",
+        "offset": 1.2,
+        "contacts": {
+          "found": 3,
+          "total": 4,
+          "falseCandidates": 0,
+          "rows": [
+            {
+              "kind": "ground",
+              "t": 0.84,
+              "found": true
+            },
+            {
+              "kind": "racket",
+              "t": 1.24,
+              "found": true
+            },
+            {
+              "kind": "wall",
+              "t": 1.48,
+              "found": false
+            },
+            {
+              "kind": "ground",
+              "t": 2.1,
+              "found": true
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 0.84,
+            "xyz": [
+              5.8004167108755516,
+              14.002130244485041,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05827754091645653,
+            "trainChi": 0.008481444454093774,
+            "testRms": 0.10957745669388272,
+            "cost": 0.3731835559801261,
+            "gap": 0.09999999999999998,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "possible_racket_candidate",
+            "surface": null,
+            "t": 1.24,
+            "xyz": [
+              6.601013014909299,
+              17.005220571166376,
+              1.050241972915984
+            ],
+            "side": 1,
+            "sigma": 0.27851317904868156,
+            "trainChi": 0.02095279376101792,
+            "testRms": 0.20657384602245132,
+            "cost": 4.60763101906952,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          },
+          {
+            "kind": "ground_candidate",
+            "surface": {
+              "axis": 2,
+              "p": 0.0325
+            },
+            "t": 2.1,
+            "xyz": [
+              7.199360405916281,
+              11.999472696843014,
+              0.0325
+            ],
+            "side": 1,
+            "sigma": 0.05274428331639632,
+            "trainChi": 0.0070264549217069665,
+            "testRms": 0.1713759484274243,
+            "cost": 0.14052909843413933,
+            "gap": 0.020000000000000018,
+            "confirmed": false,
+            "scoreEligible": false
+          }
+        ],
+        "mono": {
+          "count": 6,
+          "correct": 6,
+          "singleOrigin": 0
+        },
+        "decision": {
+          "status": "terminal",
+          "winnerSide": -1,
+          "reason": "own_ground",
+          "t": 2.1,
+          "rule": "13.1l",
+          "ballId": "synthetic-conditional"
+        },
+        "truthWinner": -1
+      }
+    ],
+    "summary": {
+      "found": 26,
+      "total": 30,
+      "falseCandidates": 0,
+      "correct": 5,
+      "wrong": 0,
+      "mono": 39,
+      "monoCorrect": 38,
+      "singleOrigin": 0
+    }
+  },
+  "mono": [
+    {
+      "name": "near",
+      "rayFrames": 31,
+      "accepted": 20,
+      "correct": 20,
+      "contacts": 0
+    },
+    {
+      "name": "far",
+      "rayFrames": 31,
+      "accepted": 12,
+      "correct": 12,
+      "contacts": 0
+    },
+    {
+      "name": "lateral",
+      "rayFrames": 31,
+      "accepted": 18,
+      "correct": 18,
+      "contacts": 0
+    }
+  ],
+  "scoreEligible": false
+}

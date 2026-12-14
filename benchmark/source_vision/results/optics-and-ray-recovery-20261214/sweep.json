@@ -1,0 +1,2244 @@
+{
+  "baseline": {
+    "cfg": {
+      "baseline": 0.12,
+      "face": -0.045,
+      "height": 0.76,
+      "yaw": 25,
+      "pitch": 0,
+      "hfov": 110,
+      "vfov": 90,
+      "width": 1280,
+      "heightPx": 800,
+      "minPx": 4,
+      "minFraction": 0.6
+    },
+    "counts": {
+      "frames": 1449,
+      "any": 1116,
+      "stereo": 697,
+      "accurateStereo": 697,
+      "nearFrames": 204,
+      "nearAny": 108,
+      "nearStereo": 25,
+      "contactFrames": 363,
+      "contactAny": 214,
+      "contactStereo": 104,
+      "blindMax": 0.7,
+      "stereoGapMax": 1.32,
+      "byKind": {
+        "serve": {
+          "frames": 48,
+          "any": 40,
+          "stereo": 16
+        },
+        "ground": {
+          "frames": 168,
+          "any": 91,
+          "stereo": 42
+        },
+        "racket": {
+          "frames": 84,
+          "any": 59,
+          "stereo": 43
+        },
+        "net": {
+          "frames": 21,
+          "any": 8,
+          "stereo": 3
+        },
+        "wall": {
+          "frames": 42,
+          "any": 16,
+          "stereo": 0
+        }
+      }
+    },
+    "score": 0.4375995145932369
+  },
+  "cases": 1080,
+  "top": [
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1198,
+        "stereo": 1175,
+        "accurateStereo": 1175,
+        "nearFrames": 204,
+        "nearAny": 42,
+        "nearStereo": 38,
+        "contactFrames": 363,
+        "contactAny": 318,
+        "contactStereo": 308,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 142,
+            "stereo": 133
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7514653711526532
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1198,
+        "stereo": 1175,
+        "accurateStereo": 1175,
+        "nearFrames": 204,
+        "nearAny": 42,
+        "nearStereo": 38,
+        "contactFrames": 363,
+        "contactAny": 318,
+        "contactStereo": 308,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 142,
+            "stereo": 133
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7514653711526532
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 2,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1198,
+        "stereo": 1175,
+        "accurateStereo": 1175,
+        "nearFrames": 204,
+        "nearAny": 42,
+        "nearStereo": 38,
+        "contactFrames": 363,
+        "contactAny": 318,
+        "contactStereo": 308,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 142,
+            "stereo": 133
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7514653711526532
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1197,
+        "stereo": 1179,
+        "accurateStereo": 1179,
+        "nearFrames": 204,
+        "nearAny": 42,
+        "nearStereo": 38,
+        "contactFrames": 363,
+        "contactAny": 317,
+        "contactStereo": 308,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 141,
+            "stereo": 137
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 37
+          }
+        }
+      },
+      "score": 0.7513287708184244
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1197,
+        "stereo": 1179,
+        "accurateStereo": 1179,
+        "nearFrames": 204,
+        "nearAny": 42,
+        "nearStereo": 38,
+        "contactFrames": 363,
+        "contactAny": 317,
+        "contactStereo": 308,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 141,
+            "stereo": 137
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 37
+          }
+        }
+      },
+      "score": 0.7513287708184244
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 2,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1197,
+        "stereo": 1179,
+        "accurateStereo": 1179,
+        "nearFrames": 204,
+        "nearAny": 42,
+        "nearStereo": 38,
+        "contactFrames": 363,
+        "contactAny": 317,
+        "contactStereo": 308,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 141,
+            "stereo": 137
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 37
+          }
+        }
+      },
+      "score": 0.7513287708184244
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 0,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1221,
+        "stereo": 1198,
+        "accurateStereo": 1198,
+        "nearFrames": 204,
+        "nearAny": 51,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 310,
+        "contactStereo": 301,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 134,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7480344808902121
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 0,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1221,
+        "stereo": 1198,
+        "accurateStereo": 1198,
+        "nearFrames": 204,
+        "nearAny": 51,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 310,
+        "contactStereo": 301,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 134,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7480344808902121
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 0,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 2,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1221,
+        "stereo": 1198,
+        "accurateStereo": 1198,
+        "nearFrames": 204,
+        "nearAny": 51,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 310,
+        "contactStereo": 301,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 134,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7480344808902121
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 0,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1221,
+        "stereo": 1196,
+        "accurateStereo": 1196,
+        "nearFrames": 204,
+        "nearAny": 51,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 310,
+        "contactStereo": 297,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 134,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 37
+          }
+        }
+      },
+      "score": 0.7433507149416242
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 0,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1221,
+        "stereo": 1196,
+        "accurateStereo": 1196,
+        "nearFrames": 204,
+        "nearAny": 51,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 310,
+        "contactStereo": 297,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 134,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 37
+          }
+        }
+      },
+      "score": 0.7433507149416242
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 0,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 2,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1221,
+        "stereo": 1196,
+        "accurateStereo": 1196,
+        "nearFrames": 204,
+        "nearAny": 51,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 310,
+        "contactStereo": 297,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 134,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 37
+          }
+        }
+      },
+      "score": 0.7433507149416242
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1225,
+        "stereo": 1196,
+        "accurateStereo": 1196,
+        "nearFrames": 204,
+        "nearAny": 59,
+        "nearStereo": 44,
+        "contactFrames": 363,
+        "contactAny": 302,
+        "contactStereo": 291,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 126,
+            "stereo": 117
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 2
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7371118557615884
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1225,
+        "stereo": 1196,
+        "accurateStereo": 1196,
+        "nearFrames": 204,
+        "nearAny": 59,
+        "nearStereo": 44,
+        "contactFrames": 363,
+        "contactAny": 302,
+        "contactStereo": 291,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 126,
+            "stereo": 117
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 2
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7371118557615884
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 12,
+        "hfov": 90,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 2,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1225,
+        "stereo": 1196,
+        "accurateStereo": 1196,
+        "nearFrames": 204,
+        "nearAny": 59,
+        "nearStereo": 44,
+        "contactFrames": 363,
+        "contactAny": 302,
+        "contactStereo": 291,
+        "blindMax": 0.52,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 126,
+            "stereo": 117
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 3,
+            "stereo": 2
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 41
+          }
+        }
+      },
+      "score": 0.7371118557615884
+    }
+  ],
+  "fixed": [
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1252,
+        "stereo": 778,
+        "accurateStereo": 778,
+        "nearFrames": 204,
+        "nearAny": 108,
+        "nearStereo": 22,
+        "contactFrames": 363,
+        "contactAny": 302,
+        "contactStereo": 165,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.3,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 28
+          },
+          "ground": {
+            "frames": 168,
+            "any": 161,
+            "stereo": 86
+          },
+          "racket": {
+            "frames": 84,
+            "any": 62,
+            "stereo": 48
+          },
+          "net": {
+            "frames": 21,
+            "any": 8,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 23,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.5766033302768946
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 20,
+        "pitch": 12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1269,
+        "stereo": 851,
+        "accurateStereo": 851,
+        "nearFrames": 204,
+        "nearAny": 111,
+        "nearStereo": 41,
+        "contactFrames": 363,
+        "contactAny": 287,
+        "contactStereo": 158,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.24,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 24
+          },
+          "ground": {
+            "frames": 168,
+            "any": 143,
+            "stereo": 85
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 47
+          },
+          "net": {
+            "frames": 21,
+            "any": 7,
+            "stereo": 2
+          },
+          "wall": {
+            "frames": 42,
+            "any": 6,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.5708410499185901
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 20,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1239,
+        "stereo": 812,
+        "accurateStereo": 812,
+        "nearFrames": 204,
+        "nearAny": 98,
+        "nearStereo": 27,
+        "contactFrames": 363,
+        "contactAny": 300,
+        "contactStereo": 161,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.3,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 24
+          },
+          "ground": {
+            "frames": 168,
+            "any": 156,
+            "stereo": 86
+          },
+          "racket": {
+            "frames": 84,
+            "any": 79,
+            "stereo": 48
+          },
+          "net": {
+            "frames": 21,
+            "any": 7,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 10,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.5681581567828953
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1057,
+        "stereo": 945,
+        "accurateStereo": 945,
+        "nearFrames": 204,
+        "nearAny": 47,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 253,
+        "contactStereo": 203,
+        "blindMax": 0.62,
+        "stereoGapMax": 0.78,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 36,
+            "stereo": 24
+          },
+          "ground": {
+            "frames": 168,
+            "any": 133,
+            "stereo": 127
+          },
+          "racket": {
+            "frames": 84,
+            "any": 80,
+            "stereo": 48
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 4
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.5629274904356281
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 20,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1254,
+        "stereo": 834,
+        "accurateStereo": 834,
+        "nearFrames": 204,
+        "nearAny": 107,
+        "nearStereo": 37,
+        "contactFrames": 363,
+        "contactAny": 289,
+        "contactStereo": 153,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.24,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 24
+          },
+          "ground": {
+            "frames": 168,
+            "any": 146,
+            "stereo": 83
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 43
+          },
+          "net": {
+            "frames": 21,
+            "any": 7,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 5,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.5614211962183364
+    }
+  ],
+  "nominal": [
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1061,
+        "stereo": 1053,
+        "accurateStereo": 1053,
+        "nearFrames": 204,
+        "nearAny": 47,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 253,
+        "contactStereo": 253,
+        "blindMax": 0.62,
+        "stereoGapMax": 0.62,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 36,
+            "stereo": 36
+          },
+          "ground": {
+            "frames": 168,
+            "any": 133,
+            "stereo": 133
+          },
+          "racket": {
+            "frames": 84,
+            "any": 80,
+            "stereo": 80
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 4
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.6329307414665472
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1061,
+        "stereo": 1053,
+        "accurateStereo": 1053,
+        "nearFrames": 204,
+        "nearAny": 47,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 253,
+        "contactStereo": 253,
+        "blindMax": 0.62,
+        "stereoGapMax": 0.62,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 36,
+            "stereo": 36
+          },
+          "ground": {
+            "frames": 168,
+            "any": 133,
+            "stereo": 133
+          },
+          "racket": {
+            "frames": 84,
+            "any": 80,
+            "stereo": 80
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 4
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.6329307414665472
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1091,
+        "stereo": 1086,
+        "accurateStereo": 1086,
+        "nearFrames": 204,
+        "nearAny": 65,
+        "nearStereo": 64,
+        "contactFrames": 363,
+        "contactAny": 239,
+        "contactStereo": 239,
+        "blindMax": 0.56,
+        "stereoGapMax": 0.56,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 36,
+            "stereo": 36
+          },
+          "ground": {
+            "frames": 168,
+            "any": 122,
+            "stereo": 122
+          },
+          "racket": {
+            "frames": 84,
+            "any": 77,
+            "stereo": 77
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 4
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.6256520304852089
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1095,
+        "stereo": 1081,
+        "accurateStereo": 1081,
+        "nearFrames": 204,
+        "nearAny": 65,
+        "nearStereo": 59,
+        "contactFrames": 363,
+        "contactAny": 239,
+        "contactStereo": 238,
+        "blindMax": 0.56,
+        "stereoGapMax": 0.56,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 36,
+            "stereo": 36
+          },
+          "ground": {
+            "frames": 168,
+            "any": 122,
+            "stereo": 122
+          },
+          "racket": {
+            "frames": 84,
+            "any": 77,
+            "stereo": 77
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.6238599709856394
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1073,
+        "stereo": 1064,
+        "accurateStereo": 1064,
+        "nearFrames": 204,
+        "nearAny": 56,
+        "nearStereo": 52,
+        "contactFrames": 363,
+        "contactAny": 243,
+        "contactStereo": 243,
+        "blindMax": 0.64,
+        "stereoGapMax": 0.64,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 36,
+            "stereo": 36
+          },
+          "ground": {
+            "frames": 168,
+            "any": 126,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 77,
+            "stereo": 77
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 4
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.6231603409120265
+    }
+  ],
+  "relaxed": [
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1240,
+        "stereo": 1179,
+        "accurateStereo": 1179,
+        "nearFrames": 204,
+        "nearAny": 47,
+        "nearStereo": 43,
+        "contactFrames": 363,
+        "contactAny": 324,
+        "contactStereo": 285,
+        "blindMax": 0.5,
+        "stereoGapMax": 0.5,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 147,
+            "stereo": 140
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 4
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 10
+          }
+        }
+      },
+      "score": 0.7344818254286982
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 10,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1268,
+        "stereo": 1119,
+        "accurateStereo": 1119,
+        "nearFrames": 204,
+        "nearAny": 69,
+        "nearStereo": 36,
+        "contactFrames": 363,
+        "contactAny": 326,
+        "contactStereo": 273,
+        "blindMax": 0.46,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 147,
+            "stereo": 126
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 6,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 13
+          }
+        }
+      },
+      "score": 0.7305309924904206
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 0,
+        "pitch": 12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1265,
+        "stereo": 1202,
+        "accurateStereo": 1202,
+        "nearFrames": 204,
+        "nearAny": 65,
+        "nearStereo": 59,
+        "contactFrames": 363,
+        "contactAny": 307,
+        "contactStereo": 271,
+        "blindMax": 0.48,
+        "stereoGapMax": 0.5,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 136,
+            "stereo": 129
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 4,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 36,
+            "stereo": 8
+          }
+        }
+      },
+      "score": 0.7237567364950532
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 10,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1288,
+        "stereo": 1139,
+        "accurateStereo": 1139,
+        "nearFrames": 204,
+        "nearAny": 75,
+        "nearStereo": 39,
+        "contactFrames": 363,
+        "contactAny": 319,
+        "contactStereo": 262,
+        "blindMax": 0.46,
+        "stereoGapMax": 0.54,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 140,
+            "stereo": 119
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 6,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 9
+          }
+        }
+      },
+      "score": 0.7207611329356274
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 20,
+        "pitch": 12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1326,
+        "stereo": 1036,
+        "accurateStereo": 1036,
+        "nearFrames": 204,
+        "nearAny": 110,
+        "nearStereo": 41,
+        "contactFrames": 363,
+        "contactAny": 322,
+        "contactStereo": 247,
+        "blindMax": 0.44,
+        "stereoGapMax": 0.68,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 48
+          },
+          "ground": {
+            "frames": 168,
+            "any": 142,
+            "stereo": 98
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 83
+          },
+          "net": {
+            "frames": 21,
+            "any": 7,
+            "stereo": 2
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 16
+          }
+        }
+      },
+      "score": 0.7178169159626961
+    }
+  ],
+  "oneFactors": [
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": 0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1258,
+        "stereo": 789,
+        "accurateStereo": 789,
+        "nearFrames": 204,
+        "nearAny": 114,
+        "nearStereo": 22,
+        "contactFrames": 363,
+        "contactAny": 287,
+        "contactStereo": 154,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.28,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 24
+          },
+          "ground": {
+            "frames": 168,
+            "any": 154,
+            "stereo": 84
+          },
+          "racket": {
+            "frames": 84,
+            "any": 59,
+            "stereo": 44
+          },
+          "net": {
+            "frames": 21,
+            "any": 8,
+            "stereo": 2
+          },
+          "wall": {
+            "frames": 42,
+            "any": 18,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.5600815928239783
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 10,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1061,
+        "stereo": 758,
+        "accurateStereo": 758,
+        "nearFrames": 204,
+        "nearAny": 74,
+        "nearStereo": 33,
+        "contactFrames": 363,
+        "contactAny": 190,
+        "contactStereo": 103,
+        "blindMax": 0.72,
+        "stereoGapMax": 0.92,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 32,
+            "stereo": 8
+          },
+          "ground": {
+            "frames": 168,
+            "any": 71,
+            "stereo": 50
+          },
+          "racket": {
+            "frames": 84,
+            "any": 82,
+            "stereo": 42
+          },
+          "net": {
+            "frames": 21,
+            "any": 5,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.40338826032269415
+    },
+    {
+      "cfg": {
+        "baseline": 0.18,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1184,
+        "stereo": 668,
+        "accurateStereo": 668,
+        "nearFrames": 204,
+        "nearAny": 107,
+        "nearStereo": 24,
+        "contactFrames": 363,
+        "contactAny": 230,
+        "contactStereo": 110,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.28,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 24
+          },
+          "ground": {
+            "frames": 168,
+            "any": 98,
+            "stereo": 40
+          },
+          "racket": {
+            "frames": 84,
+            "any": 59,
+            "stereo": 43
+          },
+          "net": {
+            "frames": 21,
+            "any": 9,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 16,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.4504923139455806
+    },
+    {
+      "cfg": {
+        "baseline": 0.24,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1165,
+        "stereo": 702,
+        "accurateStereo": 702,
+        "nearFrames": 204,
+        "nearAny": 105,
+        "nearStereo": 27,
+        "contactFrames": 363,
+        "contactAny": 221,
+        "contactStereo": 98,
+        "blindMax": 0.44,
+        "stereoGapMax": 1.28,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 24
+          },
+          "ground": {
+            "frames": 168,
+            "any": 90,
+            "stereo": 30
+          },
+          "racket": {
+            "frames": 84,
+            "any": 59,
+            "stereo": 43
+          },
+          "net": {
+            "frames": 21,
+            "any": 9,
+            "stereo": 1
+          },
+          "wall": {
+            "frames": 42,
+            "any": 15,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.43429312975639417
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": -12,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1126,
+        "stereo": 668,
+        "accurateStereo": 668,
+        "nearFrames": 204,
+        "nearAny": 113,
+        "nearStereo": 18,
+        "contactFrames": 363,
+        "contactAny": 230,
+        "contactStereo": 102,
+        "blindMax": 0.7,
+        "stereoGapMax": 1.32,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 44,
+            "stereo": 12
+          },
+          "ground": {
+            "frames": 168,
+            "any": 97,
+            "stereo": 43
+          },
+          "racket": {
+            "frames": 84,
+            "any": 60,
+            "stereo": 44
+          },
+          "net": {
+            "frames": 21,
+            "any": 8,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 21,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.4460886516542178
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 130,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 4,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 896,
+        "stereo": 434,
+        "accurateStereo": 434,
+        "nearFrames": 204,
+        "nearAny": 117,
+        "nearStereo": 33,
+        "contactFrames": 363,
+        "contactAny": 117,
+        "contactStereo": 33,
+        "blindMax": 0.88,
+        "stereoGapMax": 1.42,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 4,
+            "stereo": 0
+          },
+          "ground": {
+            "frames": 168,
+            "any": 62,
+            "stereo": 30
+          },
+          "racket": {
+            "frames": 84,
+            "any": 35,
+            "stereo": 0
+          },
+          "net": {
+            "frames": 21,
+            "any": 16,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 0,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.26287494216754853
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 3,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1236,
+        "stereo": 702,
+        "accurateStereo": 702,
+        "nearFrames": 204,
+        "nearAny": 108,
+        "nearStereo": 25,
+        "contactFrames": 363,
+        "contactAny": 281,
+        "contactStereo": 108,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.32,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 16
+          },
+          "ground": {
+            "frames": 168,
+            "any": 100,
+            "stereo": 42
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 47
+          },
+          "net": {
+            "frames": 21,
+            "any": 8,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.48884060990547856
+    },
+    {
+      "cfg": {
+        "baseline": 0.12,
+        "face": -0.045,
+        "height": 0.76,
+        "yaw": 25,
+        "pitch": 0,
+        "hfov": 110,
+        "vfov": 90,
+        "width": 1280,
+        "heightPx": 800,
+        "minPx": 2,
+        "minFraction": 0.6
+      },
+      "counts": {
+        "frames": 1449,
+        "any": 1236,
+        "stereo": 702,
+        "accurateStereo": 702,
+        "nearFrames": 204,
+        "nearAny": 108,
+        "nearStereo": 25,
+        "contactFrames": 363,
+        "contactAny": 281,
+        "contactStereo": 108,
+        "blindMax": 0.46,
+        "stereoGapMax": 1.32,
+        "byKind": {
+          "serve": {
+            "frames": 48,
+            "any": 48,
+            "stereo": 16
+          },
+          "ground": {
+            "frames": 168,
+            "any": 100,
+            "stereo": 42
+          },
+          "racket": {
+            "frames": 84,
+            "any": 83,
+            "stereo": 47
+          },
+          "net": {
+            "frames": 21,
+            "any": 8,
+            "stereo": 3
+          },
+          "wall": {
+            "frames": 42,
+            "any": 42,
+            "stereo": 0
+          }
+        }
+      },
+      "score": 0.48884060990547856
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Pin-hole approximation, not calibrated wide-angle M12 optics.",
+    "Face +45mm is a proposed mounting variant, not a measured physical camera relocation.",
+    "Lower pixel thresholds assume successful detection and are not demonstrated.",
+    "Stationary synthetic player masks and no housing obstruction, real blur or noise.",
+    "Development suite reused for selection."
+  ]
+}
