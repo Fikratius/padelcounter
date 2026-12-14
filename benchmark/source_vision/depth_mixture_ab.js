@@ -24,8 +24,8 @@ function generate({kind='flight',fps=120,seed=71,noise=.25,drop=.30,blank=false}
  }
  return {frames,truth,start,end};
 }
-function evaluate(x,depthMixture){
- const tr=createIMMFlightTracker({temporal:true,depthMixture}),out=x.frames.map(f=>tr.step(f));
+function evaluate(x,depthMixture,depthAgeOnly=false){
+ const tr=createIMMFlightTracker({temporal:true,depthMixture,depthAgeOnly}),out=x.frames.map(f=>tr.step(f));
  let correct=0,wrong=0,missing=0,retained=0,covered=0,ambiguous=0,multiple=0,coast=0,maxBranches=0;
  const pre=out.filter(r=>r.t<x.start&&r.trackId).at(-1)?.trackId;
  let returnDelay=null,returnSameId=false;
@@ -46,7 +46,7 @@ function evaluate(x,depthMixture){
 function run(){
  const rows=[];
  for(const kind of ['flight','floor','back'])for(const fps of [60,120])for(const drop of [.24,.40])for(const noise of [.15,.5])for(const seed of [71,931]){
-  const x=generate({kind,fps,drop,noise,seed});rows.push({kind,fps,drop,noise,seed,base:evaluate(x,false),next:evaluate(x,true)});
+  const x=generate({kind,fps,drop,noise,seed});rows.push({kind,fps,drop,noise,seed,base:evaluate(x,false),ageOnly:evaluate(x,false,true),next:evaluate(x,true)});
  }
  const controls=[];
  for(const fps of [60,120]){
@@ -57,8 +57,8 @@ function run(){
  const ray={camera:'П2',side:1,origin:[-.045,.06,.76],direction:[3,0,.44],angularSigma:.0005};
  const m=splitDepth(s,ray,1),q=mixtureSummary(m,[ray]);
  if(m.length!==3||Math.max(...q.center.map((v,i)=>Math.abs(v-s.x[i])))>1e-10||Math.max(...q.covariance.flatMap((r,i)=>r.map((v,j)=>Math.abs(v-P[i][j]))))>1e-10)throw Error('mixture moment preservation failed');
- const summary=Object.fromEntries(['flight','floor','back'].map(k=>{const r=rows.filter(x=>x.kind===k),agg=key=>Object.fromEntries(['correct','wrong','missing','retained','covered','ambiguous','multiple','coast'].map(f=>[f,r.reduce((s,x)=>s+x[key][f],0)]).concat([['returnSameId',r.filter(x=>x[key].returnSameId).length],['returned',r.filter(x=>x[key].returnDelay!==null).length]]));return [k,{count:r.length,base:agg('base'),next:agg('next')}];}));
- return {profile,summary,rows,controls,checks:{momentPreservation:true},limitations:['Synthetic projected rays within nominal original camera FOV; no raw sensor pixels or real scores.','Longer depth-age budget is part of the treatment; compare age-only separately.','Hypothesis coverage counts any center within 25cm and is not unique depth accuracy.','No automatic scoring or identity certification.']};
+ const summary=Object.fromEntries(['flight','floor','back'].map(k=>{const r=rows.filter(x=>x.kind===k),agg=key=>Object.fromEntries(['correct','wrong','missing','retained','covered','ambiguous','multiple','coast'].map(f=>[f,r.reduce((s,x)=>s+x[key][f],0)]).concat([['returnSameId',r.filter(x=>x[key].returnSameId).length],['returned',r.filter(x=>x[key].returnDelay!==null).length]]));return [k,{count:r.length,base:agg('base'),ageOnly:agg('ageOnly'),next:agg('next')}];}));
+ return {profile,summary,rows,controls,checks:{momentPreservation:true},limitations:['Synthetic projected rays within nominal original camera FOV; no raw sensor pixels or real scores.','Age-only ablation uses the same extended retention and branch covariance budget, without depth splitting or aggregate ambiguity.','Hypothesis coverage counts any center within 25cm and is not unique depth accuracy.','No automatic scoring or identity certification.']};
 }
 if(require.main===module)console.log(JSON.stringify(run(),null,2));
 module.exports={generate,evaluate,run};
