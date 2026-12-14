@@ -155,6 +155,27 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   }
   return out.sort((a,b)=>b.weight-a.weight).slice(0,8);
  }
- return {step,seedGlassModel,forecastWindow};
+ // Preserve within-window impacts as piecewise ballistic paths. All
+ // alternatives are generated from the current state, not future pixels.
+ function forecastImpactPaths(times){
+  if(!Array.isArray(times)||times.length<3||times.length>15||times.some((t,i)=>!Number.isFinite(t)||t<=last||(i&&t<=times[i-1]))||times.at(-1)-last>.15+1e-8)return [];
+  const end=times.at(-1),out=[];
+  for(const s of states){
+   if(last-s.measurementT>.08||last-s.stereoT>maxStereoAge||s.logWeight<Math.log(.08))continue;
+   for(const b of branches(s,end-last,end,accelNoise,null)){
+    const e=b.event;if(!e||e.t<=last+1e-8||e.t>end||!['floor','glass','net'].includes(e.kind))continue;
+    const points=times.map(t=>{
+     if(t<=e.t)return predict(s,t-last,accelNoise).x.slice(0,3);
+     const d=t-end;return b.x.slice(0,3).map((v,j)=>v+b.x[j+3]*d-(j===2?4.905*d*d:0));
+    });
+    if(points.some(p=>!inCourt(p)||p[2]<-.015)||norm(b.x.slice(3))>45)continue;
+    const startCov=predict(s,times[0]-last,accelNoise).P.slice(0,3).map(r=>r.slice(0,3));
+    const endCov=b.P.slice(0,3).map(r=>r.slice(0,3));
+    out.push({points,startCov,endCov,event:{...e,confirmed:false},mode:e.kind,weight:Math.exp(b.logWeight),confirmed:false});
+   }
+  }
+  return out.sort((a,b)=>b.weight-a.weight).slice(0,12);
+ }
+ return {step,seedGlassModel,forecastWindow,forecastImpactPaths};
 }
 module.exports={createIMMFlightTracker,modes,branches};
