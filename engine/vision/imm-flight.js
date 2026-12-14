@@ -130,6 +130,14 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   states=kept.map(s=>({...s,logWeight:s.logWeight-logZ}));
   return output(t,states,raw);
  }
- return {step};
+ // A contact-conditioned model can seed an otherwise uninitialized
+ // research tracker at the current clock. It never replaces measured state.
+ function seedGlassModel({t,xyz,velocity,positionSigma,velocitySigma}={}){
+  if(t!==last||states.length||!Array.isArray(xyz)||xyz.length!==3||!xyz.every(Number.isFinite)||!Array.isArray(velocity)||velocity.length!==3||!velocity.every(Number.isFinite)||!inCourt(xyz)||norm(velocity)>45||!(positionSigma>0&&positionSigma<=maxSigma)||!(velocitySigma>0&&velocitySigma<=10))return null;
+  const P=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j?(i<3?positionSigma**2:velocitySigma**2):0));
+  states=[{id:++id,x:xyz.concat(velocity),P,stereoT:t,measurementT:t,logWeight:0,mode:'glass',event:null,status:'glass_model_seed',temporalAnchor:true}];seed=null;
+  return {...output(t,states,[]),observed:false,stereoObserved:false,rayObserved:false,modelAssisted:true,confirmed:false,identityCertified:false};
+ }
+ return {step,seedGlassModel};
 }
 module.exports={createIMMFlightTracker,modes,branches};
