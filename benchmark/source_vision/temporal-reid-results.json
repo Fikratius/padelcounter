@@ -1,0 +1,51 @@
+{
+  "checks": 17,
+  "report": [
+    {
+      "kind": "flight",
+      "status": "linked_hypothesis",
+      "mode": "flight",
+      "handoff": false,
+      "appearance": {
+        "similarity": 1,
+        "frames": 4,
+        "available": true
+      }
+    },
+    {
+      "kind": "floor",
+      "status": "linked_hypothesis",
+      "mode": "floor",
+      "handoff": false,
+      "appearance": {
+        "similarity": 1,
+        "frames": 4,
+        "available": true
+      }
+    },
+    {
+      "kind": "glass",
+      "status": "insufficient_anchor",
+      "mode": null,
+      "handoff": false,
+      "appearance": null
+    },
+    {
+      "kind": "handoff",
+      "status": "linked_hypothesis",
+      "mode": "flight",
+      "handoff": true,
+      "appearance": {
+        "similarity": 1,
+        "frames": 4,
+        "available": true
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic primary rays and synthetic 32D descriptors, no learned embedding validation. Cross-camera similarity explicitly enabled only in synthetic test.",
+    "Requires three primary pre-gap stereo fixes and at least three measured returning frames. Physics-only result is provisional. No tracker ID rewrite or scoring.",
+    "0.5s maximum lookback, original nominal central geometry, existing IMM physical branches, bounded beam. Far glass abstains on inadequate anchor. Racket context accepted only if timely observed; no real racket recognition.",
+    "No production streaming detector or physical camera data."
+  ]
+}
