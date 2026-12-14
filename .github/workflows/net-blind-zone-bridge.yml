@@ -1,0 +1,37 @@
+name: SWOOSH net blind-zone bridge replay
+on:
+  push:
+    branches: [swoosh/net-fov-audit]
+    paths:
+      - '.github/workflows/net-blind-zone-bridge.yml'
+      - 'engine/vision/net-blind-zone-bridge.js'
+      - 'benchmark/source_vision/latest_mht_score.js'
+      - 'tests/net-blind-zone-bridge.test.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node tests/net-blind-zone-bridge.test.js
+          node tests/net-centre-recovery.test.js
+          node tests/contact-verification.test.js
+      - run: |
+          set -euo pipefail
+          ARCHIVE=benchmark/source_vision/results/padelvic-49226794704/replay
+          test -s "$ARCHIVE/source-and-virtual.jsonl.gz"
+          test -s "$ARCHIVE/panasonic-players.jsonl.gz"
+          test -s "$ARCHIVE/source-manifest.json"
+          node benchmark/source_vision/latest_mht_score.js "$ARCHIVE" "$ARCHIVE" dist/net-bridge
+      - uses: actions/upload-artifact@v4
+        with:
+          name: net-blind-zone-bridge-replay
+          path: dist/net-bridge/
+          retention-days: 14
