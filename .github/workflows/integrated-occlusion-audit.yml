@@ -1,0 +1,46 @@
+name: SWOOSH real detection masking and four-camera replay
+on:
+  push:
+    branches: [swoosh/integrated-vision]
+    paths: ['.github/workflows/integrated-occlusion-audit.yml','benchmark/source_vision/neural_occlusion_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'opencv-python-headless==4.12.0.88' 'numpy==2.2.6' 'scipy==1.15.3'
+      - run: python benchmark/source_vision/test_neural_beam.py
+      - run: node benchmark/source_vision/test_virtual_four.js
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: integrated-yolo-*
+          merge-multiple: true
+          run-id: 49187430731
+          github-token: ${{ github.token }}
+          path: dist/yolo
+      - run: mkdir -p dist/occlusion
+      - run: python benchmark/source_vision/neural_occlusion_audit.py dist/yolo/panasonic.json dist/yolo/gopro.json dist/occlusion/mask.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: neural-continuity
+          run-id: 49188896206
+          github-token: ${{ github.token }}
+          path: dist/continuity
+      - run: node benchmark/source_vision/virtual_four.js dist/continuity/selected-stereo.json dist/occlusion/four-selected.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-mask-and-four-camera
+          path: dist/occlusion/*.json
+          retention-days: 7

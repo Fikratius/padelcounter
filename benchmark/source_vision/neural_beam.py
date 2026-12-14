@@ -89,7 +89,7 @@ def track(frames,*,gap=.12,lag=.08,beam=32):
         live=None
         if best:
             dt=t-best.last['t'];uv,v,e=model(best,t)
-            live=dict(hypothesisId=best.born,uv=uv.tolist(),lastMeasuredFrame=best.last['frame'],gapSeconds=dt,observed=dt<1e-8,predicted=dt>1e-8,identityCertified=False)
+            live=dict(hypothesisId=best.born,uv=(position(best.last) if dt<1e-8 else uv).tolist(),lastMeasuredFrame=best.last['frame'],gapSeconds=dt,observed=dt<1e-8,predicted=dt>1e-8,identityCertified=False)
         timeline.append(dict(frame=fr,t=t,hypotheses=len(paths),live=live))
     return dict(observed=[p for _,p in sorted(published.items())],timeline=timeline,ambiguous=ambiguous,identityCertified=False)
 

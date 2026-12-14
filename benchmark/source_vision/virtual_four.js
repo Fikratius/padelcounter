@@ -41,6 +41,8 @@ function arcs(points){
  const out=[];
  for(let k=4;k<=points.length-4;k++){
   const a=points.slice(k-4,k),b=points.slice(k,k+4);
+  const ids=new Set([...a,...b].map(p=>p.sourceTrackId??'synthetic'));
+  if(ids.size!==1)continue;
   const gap=b[0].t-a[3].t;if(gap<=0||gap>.055)continue;
   const mid=(b[0].t+a[3].t)/2;
   const fit=q=>{
@@ -71,10 +73,10 @@ function arcs(points){
  return out;
 }
 function replay(rows,c,amp,drop,peopleMode){
- const ps=packets(rows,c,amp,drop,peopleMode),fs=packetCandidates(ps),raw=fs.flatMap(f=>f.candidates.length===1?[{...f.candidates[0],t:f.t,frame:f.frame}]:[]);
+ const ps=packets(rows,c,amp,drop,peopleMode),fs=packetCandidates(ps),raw=fs.flatMap(f=>f.candidates.length===1?[{...f.candidates[0],t:f.t,frame:f.frame,sourceTrackId:rows[f.frame].trackId??'synthetic'}]:[]);
  const summary={frames:rows.length,sourceAvailable:rows.filter(r=>r.xyz).length,sourceWithPeople:rows.filter(r=>r.xyz&&r.people!==null).length,any:ps.filter(p=>p.rayEvidence.length>0).length,stereo:raw.length,rawContacts:arcs(raw),modes:{}};
  for(const [name,factory] of [['v2',createMHT],['rate-aware',createRateAwareMHT]]){
-  const m=factory(),p=[];for(const f of fs){const q=m.step(f);if(q)p.push(q);}
+  const m=factory(),p=[];for(const f of fs){const q=m.step(f);if(q)p.push({...q,sourceTrackId:rows[q.frame].trackId??'synthetic'});}
   summary.modes[name]={observed:p.length,contacts:contactCandidates(p),arcContacts:arcs(p),within25cm:p.filter(q=>rows[q.frame].xyz&&norm(q.xyz,rows[q.frame].xyz)<=.25).length};
  }
  return summary;
@@ -111,7 +113,7 @@ function sourceRows(s){
   const people=p&&p.length>=16&&p.slice(8,16).every(Number.isFinite)?Array.from({length:4},(_,i)=>({x:p[9+2*i]-10,y:p[8+2*i]-5,r:.25,h:1.75})):null;
   // Exposure displacement only if adjacent measured samples share identity.
   const xyz=q?.source.xyz,valid=xyz&&a&&b&&a.trackId===q.trackId&&b.trackId===q.trackId;
-  rows.push({t:f/50,xyz:xyz??null,prev:valid?xyz.map((x,j)=>x-.0005*(b.source.xyz[j]-a.source.xyz[j])/.04):null,next:valid?xyz.map((x,j)=>x+.0005*(b.source.xyz[j]-a.source.xyz[j])/.04):null,people});
+  rows.push({t:f/50,trackId:q?.trackId??null,xyz:xyz??null,prev:valid?xyz.map((x,j)=>x-.0005*(b.source.xyz[j]-a.source.xyz[j])/.04):null,next:valid?xyz.map((x,j)=>x+.0005*(b.source.xyz[j]-a.source.xyz[j])/.04):null,people});
  }
  return rows;
 }
