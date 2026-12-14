@@ -25,3 +25,15 @@ const a=predict(initial,.12,3);let b=initial;for(let i=0;i<12;i++)b=predict(b,.0
 assert(a.P.every((row,i)=>row.every((v,j)=>Math.abs(v-b.P[i][j])<1e-10)));
 assert(a.x.every((v,i)=>Math.abs(v-b.x[i])<1e-10));
 console.log('continuous noise invariant under timestep subdivision');
+
+// The optional engine integration cannot change score or referee contacts.
+const {runSwoosh}=require('../../engine/index');
+const cams=[0,1].map(i=>({id:'1:'+i,s:1,position:{x:-.045,y:i===0?-.15:.15,z:.76},angularSigma:.0001}));
+const frames=Array.from({length:35},(_,i)=>{const t=i/100;return {t,observations:frame(t,i>=15&&i<23?1:2).rayEvidence.map(r=>({id:r.camera,u:100,v:100,d:r.direction}))};});
+const optics={ray:(_,o)=>({x:o.d[0],y:o.d[1],z:o.d[2]}),judge:()=>({}),stereo:()=>[]};
+const plain=runSwoosh({frames,cameras:cams,optics}),enhanced=runSwoosh({frames,cameras:cams,optics,rayContinuity:true});
+assert(enhanced.rayFlight.some(x=>x.status==='mono'));
+for(const k of ['mht','contacts','fip','acceptedWitnesses','replay'])assert.deepEqual(enhanced[k],plain[k],k);
+assert(enhanced.rayFlight.every(x=>x.confirmed===false));
+assert.equal(plain.rayFlight,undefined);
+console.log('optional engine integration leaves FIP, contacts and existing optical replay unchanged');
