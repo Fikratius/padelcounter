@@ -1,0 +1,17 @@
+{
+ "matchId":"padelvic-panasonic",
+ "clock":"Panasonic elapsed HH:MM:SS",
+ "source":"User manual video review, 2026-12-14",
+ "referenceComplete":false,
+ "teamIdentityCertified":false,
+ "scoreEligible":false,
+ "use":"Reference evaluation only, never autonomous inference or sensor certification.",
+ "episodes":[
+  {"range":["00:10:15","00:10:20"],"reportedSequence":["fence","white-shirt racket","net"],"winner":"team with orange shirt","fenceReported":true},
+  {"range":["00:14:11","00:14:16"],"reportedSequence":["fence","fence","white-shirt player fails to return"],"winner":null,"fenceReported":true,"note":"User confirms both fence contacts and no white-shirt return; exact contact frames and team mapping not established."},
+  {"range":["00:28:51","00:28:56"],"reportedSequence":["white-shirt racket","opponent enclosure before floor"],"winner":"team with orange shirt","fenceReported":true},
+  {"range":["00:43:42","00:43:47"],"reportedSequence":["black-shirt racket","opponent glass before floor"],"winner":"opposing team","additionalOpponentLeftFenceContact":null,"note":"User reports direct glass fault; possible fence contact remains disputed."},
+  {"range":["00:54:09","00:54:14"],"reportedSequence":["red-shirt racket","fence","yellow-shirt return"],"winner":null,"fenceReported":true,"note":"Prior floor bounce and complete rally outcome not separately specified."},
+  {"range":["01:01:09","01:01:14"],"reportedSequence":["possible first fence contact","second fence contact"],"firstFenceContact":null,"secondFenceContact":true,"winner":"opposing team to white shirt","note":"Exact timing/order and preceding bounce remain unknown."}
+ ]
+}
