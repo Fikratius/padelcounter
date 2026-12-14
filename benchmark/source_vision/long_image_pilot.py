@@ -13,9 +13,9 @@ def run(a,b,out):
         ws=read_windows(p/f'{cam}-ball.jsonl.gz',windows);rows=[];details=[]
         for (start,end),w in zip(windows,ws):
             tr=generate(w,budget=12)
-            strict=build(tr);gap=build(tr,allow_gap=True)
-            row=dict(start=start,end=end,frames=len(w),tracklets=len(tr),longestFragment=max((t['end']-t['start'] for t in tr),default=0.),strict=summary(strict['paths']),gap=summary(gap['paths']),strictEdges=strict['edges'],gapEdges=gap['edges'])
-            rows.append(row);details.append(dict(start=start,strict=strict,gap=gap))
+            strict=build(tr);gap=build(tr,allow_gap=True);contact=build(tr,allow_gap=True,allow_contact=True)
+            row=dict(start=start,end=end,frames=len(w),tracklets=len(tr),longestFragment=max((t['end']-t['start'] for t in tr),default=0.),strict=summary(strict['paths']),gap=summary(gap['paths']),strictEdges=strict['edges'],gapEdges=gap['edges'],contact=summary(contact['paths']),contactEdges=contact['edges'])
+            rows.append(row);details.append(dict(start=start,strict=strict,gap=gap,contact=contact))
             print('LONG_IMAGE_WINDOW '+json.dumps(dict(camera=cam,**row)),flush=True)
         report[cam]=rows
         (out/f'{cam}-paths.json').write_text(json.dumps(details,allow_nan=False))

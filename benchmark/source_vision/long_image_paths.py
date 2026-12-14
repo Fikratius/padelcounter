@@ -6,6 +6,7 @@ from collections import defaultdict
 import numpy as np
 from mono_tracks import predict
 from mono_identity import compatible
+from contact_image_links import contact_edge,physical_candidates
 
 def observations(h):return {o['frame']:o for o in h['observations']}
 def endpoint(h,t):
@@ -36,9 +37,9 @@ def metrics(obs,links):
             run+=1;best=max(best,run);longest=max(longest,b['t']-start)
         else:run=1;start=b['t']
     slots=obs[-1]['frame']-obs[0]['frame']+1
-    return dict(measured=len(obs),span=obs[-1]['t']-obs[0]['t'],maxGap=max(gaps,default=0.),longestObservedRun=best,longestObservedSeconds=longest,missingFrames=slots-len(obs),modelLinks=sum(q['kind']=='model_gap' for q in links),density=len(obs)/slots)
+    return dict(measured=len(obs),span=obs[-1]['t']-obs[0]['t'],maxGap=max(gaps,default=0.),longestObservedRun=best,longestObservedSeconds=longest,missingFrames=slots-len(obs),modelLinks=sum(q['kind']=='model_gap' for q in links),contactLinks=sum(q['kind']=='contact_hypothesis' for q in links),density=len(obs)/slots)
 
-def build(tracklets,*,allow_gap=False,beam=4,max_span=8.,max_paths=24):
+def build(tracklets,*,allow_gap=False,allow_contact=False,calibration=None,beam=4,max_span=8.,max_paths=24):
     if not 1<=beam<=8 or not .3<=max_span<=20 or not 1<=max_paths<=64:raise ValueError('invalid graph budget')
     ts=sorted(tracklets,key=lambda t:(t['end'],t['start'],t['id']))
     maps=[observations(t) for t in ts];states=[];links_count=defaultdict(int)
@@ -51,16 +52,23 @@ def build(tracklets,*,allow_gap=False,beam=4,max_span=8.,max_paths=24):
             if a['end']<b['start']-.10-1e-8:break
             if a['end']>=b['end']-1e-8 or b['start']<a['start']-1e-8:continue
             e=edge(a,b,allow_gap)
-            if not e:continue
-            kind,dt,penalty=e;links_count[kind]+=1
+            if e:
+                kind,dt,penalty=e;link=dict(kind=kind,fromT=a['end'],toT=b['start'],gap=dt)
+            elif allow_contact:
+                link=contact_edge(a,b)
+                if link is None:continue
+                kind=link['kind'];dt=link['gap'];penalty=link['penalty']
+            else:continue
+            links_count[kind]+=1
             for h in states[j]:
                 if b['end']-min(q['t'] for q in h['obs'].values())>max_span+1e-8:continue
                 common=h['obs'].keys()&B.keys()
                 if any(h['obs'][k]['index']!=B[k]['index'] for k in common):continue
                 if kind=='measured_overlap' and len(common)<3:continue
+                if kind=='contact_hypothesis' and any(q['kind']=='contact_hypothesis' and abs(q['t']-link['t'])<.075 for q in h['links']):continue
                 fresh=B.keys()-h['obs'].keys()
                 if len(fresh)<2:continue
-                q=dict(obs={**h['obs'],**B},members=h['members']+[b['id']],links=h['links']+[dict(kind=kind,fromT=a['end'],toT=b['start'],gap=dt)],rank=h['rank']+len(fresh)*max(.2,b['score'])-penalty)
+                q=dict(obs={**h['obs'],**B},members=h['members']+[b['id']],links=h['links']+[{**link,'fromTrack':a['id'],'toTrack':b['id']}],rank=h['rank']+len(fresh)*max(.2,b['score'])-penalty)
                 opts.append(q)
         opts.sort(key=lambda q:-q['rank']);keep=[];seen=set()
         for h in opts:
@@ -79,7 +87,7 @@ def build(tracklets,*,allow_gap=False,beam=4,max_span=8.,max_paths=24):
         if any(len(set(h['obs'])&set(q['obs']))>=.85*len(h['obs']) and all(h['obs'][k]['index']==q['obs'][k]['index'] for k in h['obs'].keys()&q['obs'].keys()) for q in chosen):continue
         chosen.append(h)
         if len(chosen)>=max_paths:break
-    out=[]
+    out=[];byid={t['id']:t for t in ts};physical_cache={}
     for i,h in enumerate(chosen):
         obs=[q for _,q in sorted(h['obs'].items())];m=metrics(obs,h['links'])
         # Report ambiguity if comparable overlapping histories disagree.
@@ -88,7 +96,15 @@ def build(tracklets,*,allow_gap=False,beam=4,max_span=8.,max_paths=24):
             if other is h or other['rank']<h['rank']*.8:continue
             common=h['obs'].keys()&other['obs'].keys()
             if len(common)>=max(5,.6*len(obs)) and sum(h['obs'][k]['index']!=other['obs'][k]['index'] for k in common)>=.25*len(common):rivals+=1
-        out.append(dict(id=f'path-{i+1}',observations=obs,members=h['members'],links=h['links'],rank=h['rank'],metrics=m,rivals=rivals,identityCertified=False,confirmed=False))
+        ls=[]
+        for link in h['links']:
+            q=dict(link)
+            if calibration is not None and q['kind']=='contact_hypothesis':
+                k=(q['fromTrack'],q['toTrack'])
+                if k not in physical_cache:physical_cache[k]=physical_candidates(byid[k[0]],byid[k[1]],q,calibration)
+                q['surfaceAlternatives']=physical_cache[k]
+            ls.append(q)
+        out.append(dict(id=f'path-{i+1}',observations=obs,members=h['members'],links=ls,rank=h['rank'],metrics=m,rivals=rivals,identityCertified=False,confirmed=False))
     return dict(paths=out,edges=dict(links_count),identityCertified=False)
 
 def summary(paths):
