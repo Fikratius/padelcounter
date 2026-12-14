@@ -1,0 +1,45 @@
+name: SWOOSH independent clock comparison from extracted motion
+on:
+  push:
+    branches: [swoosh/central-observability]
+    paths: ['.github/workflows/player-clock-compare.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'opencv-python-headless==4.12.0.88'
+      - name: Await motion artifacts from original extraction run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 200); do
+            n=$(gh api repos/Fikratius/padelcounter/actions/runs/49228766276/artifacts --jq '[.artifacts[] | select(.name=="player-motion-panasonic" or .name=="player-motion-gopro") | select(.expired==false)] | length')
+            if [ "$n" = 2 ]; then exit 0; fi
+            status=$(gh api repos/Fikratius/padelcounter/actions/runs/49228766276 --jq .status)
+            if [ "$status" = completed ]; then echo "Missing motion artifacts"; exit 1; fi
+            sleep 15
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: player-motion-*
+          merge-multiple: true
+          run-id: 49228766276
+          github-token: ${{ github.token }}
+          path: dist/motion
+      - run: python benchmark/source_vision/test_player_motion_clock.py
+      - run: python benchmark/source_vision/player_motion_clock.py audit dist/motion/panasonic.json dist/motion/gopro.json dist/clock/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-motion-clock-report
+          path: dist/clock/

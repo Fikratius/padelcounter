@@ -58,7 +58,7 @@ def anchor(a,b):
     if len(curves)<3:return dict(t=mid,accepted=False)
     score=np.mean(curves,axis=0);k=int(np.argmax(score));mask=np.abs(np.arange(len(score))-k)>10
     margin=float(score[k]-np.max(score[mask]));support=sum(abs(int(np.argmax(q))-k)<=3 and q[k]>=.35 for q in curves)
-    return dict(t=mid,offset=(k-lag)*.02,correlation=float(score[k]),margin=margin,quadrantAgreement=support,accepted=bool(score[k]>=.45 and margin>=.035 and support>=3 and 0<k<len(score)-1))
+    return dict(t=mid,offset=(k-lag)*.02,correlation=float(score[k]),margin=margin,quadrantAgreement=int(support),accepted=bool(score[k]>=.45 and margin>=.035 and support>=3 and 0<k<len(score)-1))
 
 def audit(a,b,out):
     A=load(a)['windows'];B=load(b)['windows']
