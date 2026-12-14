@@ -32,3 +32,5 @@ function tests({run,cameras,project},check){
  return report;
 }
 console.log('NEURAL_PHYSICAL_MHT '+JSON.stringify(tests({run,...o},(x,msg)=>assert(x,msg))));
+
+const {runMultimodal}=require('../../engine/integration/multimodal');const a=runMultimodal(),b=runMultimodal({neuralMHT:{frames:[],options:{asOf:0}}});assert.deepEqual(a.trajectory,b.trajectory);assert.deepEqual(a.contacts,b.contacts);assert.equal(b.neuralMHT.scoreEligible,false);
