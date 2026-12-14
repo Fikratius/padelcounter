@@ -1,0 +1,251 @@
+{
+  "checks": 249,
+  "results": [
+    {
+      "kind": "floor",
+      "gap": 0.2,
+      "correct": 42,
+      "wrong": 0,
+      "contacts": [
+        {
+          "kind": "floor",
+          "t": 0.16746031746031745,
+          "readyAt": 0.30833333333333335,
+          "matched": true
+        }
+      ],
+      "windows": [
+        {
+          "from": 0.058333333333333334,
+          "to": 0.26666666666666666,
+          "readyAt": 0.30833333333333335,
+          "models": [
+            {
+              "kind": "floor",
+              "t": 0.16746031746031745,
+              "score": 23.339073327614514
+            },
+            {
+              "kind": "interior",
+              "t": 0.16746031746031745,
+              "score": 26.167985916575887
+            },
+            {
+              "kind": "interior",
+              "t": 0.15753968253968254,
+              "score": 26.252971574719005
+            }
+          ],
+          "recovered": 42,
+          "status": "recovered",
+          "refit": "refined"
+        }
+      ],
+      "stats": {
+        "attempted": 1,
+        "fit": 1,
+        "searched": 8,
+        "proposals": 1638,
+        "paired": 4,
+        "recovered": 42,
+        "rejected": 0
+      }
+    },
+    {
+      "kind": "glass",
+      "gap": 0.2,
+      "correct": 48,
+      "wrong": 0,
+      "contacts": [],
+      "windows": [
+        {
+          "from": 0.058333333333333334,
+          "to": 0.26666666666666666,
+          "readyAt": 0.30833333333333335,
+          "models": [
+            {
+              "kind": "glass",
+              "t": 0.16746031746031745,
+              "score": 15.581665426697443
+            },
+            {
+              "kind": "glass",
+              "t": 0.1376984126984127,
+              "score": 17.900827090443148
+            },
+            {
+              "kind": "interior",
+              "t": 0.16746031746031745,
+              "score": 19.40467602391823
+            },
+            {
+              "kind": "interior",
+              "t": 0.15753968253968254,
+              "score": 19.407444323955385
+            },
+            {
+              "kind": "interior",
+              "t": 0.17738095238095236,
+              "score": 19.775250765767204
+            },
+            {
+              "kind": "interior",
+              "t": 0.1476190476190476,
+              "score": 19.850046497481898
+            },
+            {
+              "kind": "interior",
+              "t": 0.1873015873015873,
+              "score": 20.484248760553484
+            },
+            {
+              "kind": "interior",
+              "t": 0.19722222222222224,
+              "score": 21.523374406944317
+            }
+          ],
+          "recovered": 48,
+          "status": "recovered",
+          "refit": "model_ambiguous"
+        }
+      ],
+      "stats": {
+        "attempted": 1,
+        "fit": 1,
+        "searched": 8,
+        "proposals": 2696,
+        "paired": 4,
+        "recovered": 48,
+        "rejected": 0
+      }
+    },
+    {
+      "kind": "flight",
+      "gap": 0.2,
+      "correct": 48,
+      "wrong": 0,
+      "contacts": [],
+      "windows": [
+        {
+          "from": 0.058333333333333334,
+          "to": 0.26666666666666666,
+          "readyAt": 0.30833333333333335,
+          "models": [
+            {
+              "kind": "flight",
+              "t": 0.1625,
+              "score": 5.169146741920079e-22
+            }
+          ],
+          "recovered": 48,
+          "status": "recovered",
+          "refit": "refined"
+        }
+      ],
+      "stats": {
+        "attempted": 1,
+        "fit": 1,
+        "searched": 8,
+        "proposals": 1160,
+        "paired": 4,
+        "recovered": 48,
+        "rejected": 0
+      }
+    },
+    {
+      "kind": "floor",
+      "gap": 0.35,
+      "correct": 84,
+      "wrong": 0,
+      "contacts": [
+        {
+          "kind": "floor",
+          "t": 0.2375,
+          "readyAt": 0.4583333333333333,
+          "matched": true
+        }
+      ],
+      "windows": [
+        {
+          "from": 0.058333333333333334,
+          "to": 0.4166666666666667,
+          "readyAt": 0.4583333333333333,
+          "models": [
+            {
+              "kind": "floor",
+              "t": 0.2375,
+              "score": 15.484804043631565
+            },
+            {
+              "kind": "interior",
+              "t": 0.2375,
+              "score": 19.356005054539455
+            }
+          ],
+          "recovered": 84,
+          "status": "recovered",
+          "refit": "refined"
+        }
+      ],
+      "stats": {
+        "attempted": 1,
+        "fit": 1,
+        "searched": 12,
+        "proposals": 2241,
+        "paired": 6,
+        "recovered": 84,
+        "rejected": 0
+      }
+    },
+    {
+      "kind": "floor",
+      "gap": 0.2,
+      "visible": false,
+      "correct": 0,
+      "wrong": 0,
+      "contacts": [],
+      "windows": [
+        {
+          "from": 0.058333333333333334,
+          "to": 0.26666666666666666,
+          "readyAt": 0.30833333333333335,
+          "models": [
+            {
+              "kind": "floor",
+              "t": 0.16746031746031745,
+              "score": 23.339073327614514
+            },
+            {
+              "kind": "interior",
+              "t": 0.16746031746031745,
+              "score": 26.167985916575887
+            },
+            {
+              "kind": "interior",
+              "t": 0.15753968253968254,
+              "score": 26.252971574719005
+            }
+          ],
+          "recovered": 0,
+          "status": "no_pixel_support"
+        }
+      ],
+      "stats": {
+        "attempted": 1,
+        "fit": 1,
+        "searched": 8,
+        "proposals": 1638,
+        "paired": 0,
+        "recovered": 0,
+        "rejected": 8
+      }
+    }
+  ],
+  "limitations": [
+    "Only synthetic noisy residual tiles and ideal primary rays, no physical camera recordings.",
+    "Same-side single-impact model, no cross-net continuity or multiple impacts.",
+    "Offline replay of bounded lookback; no production raw frame ring buffer or real-time scheduling.",
+    "Retrospective rays were selected by a physical prior, not independent confirmation of contact. No automatic score changes.",
+    "Two compatible camera paths required; actual no-signal or ambiguous fits abstain. Thresholds not calibrated on real matches."
+  ]
+}

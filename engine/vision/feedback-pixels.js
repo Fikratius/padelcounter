@@ -77,7 +77,7 @@ function impactBank(cam,paths,frames,roi){
  }
  return out;
 }
-function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true,impactFeedback=false,jointFeedback=false,activeSearch=false}){
+function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true,impactFeedback=false,jointFeedback=false,activeSearch=false,retrospective=false}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid timeline');
  if(!calibration||!Number.isInteger(calibration.width)||!Number.isInteger(calibration.height)||calibration.width<=0||calibration.height<=0||!(calibration.hfov>0&&calibration.hfov<180&&calibration.vfov>0&&calibration.vfov<180))throw Error('invalid calibration');
  const models=new Map(cameras.map(c=>[c.id,cameraModel(c,calibration)])),index=new Map(frames.map((f,i)=>[f.t,i]));
@@ -173,6 +173,7 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
   advance(t1);
  }
  advance(Infinity);
- return {rows,diagnostics:diag,journal,confirmed:false,identityCertified:false};
+ const retrospectiveResult=retrospective?require('./retrospective-pixels').recover({frames,models,calibration,pixelBatches,baseRows:rows,...(typeof retrospective==='object'?{lag:retrospective.lag??.5}: {})}):null;
+ return {rows,diagnostics:diag,journal,...(retrospective?{retrospective:retrospectiveResult}:{}),confirmed:false,identityCertified:false};
 }
 module.exports={runFeedbackPixels,cameraModel,imagePrior,proposalBank,impactBank};
