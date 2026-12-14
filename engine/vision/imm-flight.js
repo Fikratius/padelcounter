@@ -20,6 +20,9 @@ function collision(s,dt,axis,bound,kind,coeff,noise,t){
  if(kind==='floor'&&at.x[5]>=-.5)return null;
  if(kind==='glass'&&((bound<1&&at.x[axis+3]>=-1)||(bound>9&&at.x[axis+3]<=1)))return null;
  if(kind==='glass'&&(at.x[2]<R||at.x[2]>3||at.x[0]<-.05||at.x[0]>10.05||at.x[1]<-.05||at.x[1]>20.05))return null;
+ // Side walls are glass only in the end zones of the nominal court;
+ // the precise enclosure must eventually come from court calibration.
+ if(kind==='glass'&&axis===0&&at.x[1]>4&&at.x[1]<16)return null;
  if(kind==='net'&&(at.x[2]<R||at.x[2]>.88+R||at.x[0]<0||at.x[0]>10||Math.abs(at.x[4])<1))return null;
  at.x[axis]=bound;
  const scale=[1,1,1,1,1,1];scale[axis+3]=-coeff;
@@ -28,7 +31,7 @@ function collision(s,dt,axis,bound,kind,coeff,noise,t){
  at.P=at.P.map((row,i)=>row.map((v,j)=>v*scale[i]*scale[j]));
  // Uncertain impact time, restitution, and surface; do not zero depth variance.
  for(let i=0;i<6;i++)at.P[i][i]+=i<3?.0025:(kind==='net'?4:1.5);
- return {...predict(at,dt-h,noise),mode:kind,event:{kind,t:t-dt+h,xyz:at.x.slice(0,3),confirmed:false},logWeight:s.logWeight-2.2};
+ return {...predict(at,dt-h,noise),mode:kind,eventSupport:0,event:{kind,t:t-dt+h,xyz:at.x.slice(0,3),confirmed:false},logWeight:s.logWeight-2.2};
 }
 function branches(s,dt,t,noise,racketContext){
  const p={...predict(s,dt,noise),mode:s.mode,logWeight:s.logWeight-.015};
@@ -40,7 +43,7 @@ function branches(s,dt,t,noise,racketContext){
  // Racket mode needs independent observed racket context, not a velocity
  // reversal or player proximity. It is an uncertain impulse, not a contact.
  if(racketContext?.observed===true&&Array.isArray(racketContext.xyz)&&racketContext.xyz.length===3&&racketContext.xyz.every(Number.isFinite)&&Number.isFinite(racketContext.t)&&Math.abs(racketContext.t-t)<=.025&&norm(sub(p.x.slice(0,3),racketContext.xyz))<=.45){
-  const q={...p,x:p.x.slice(),P:p.P.map(row=>row.slice()),mode:'racket',event:{kind:'racket',t,xyz:p.x.slice(0,3),confirmed:false},logWeight:s.logWeight-3};
+  const q={...p,x:p.x.slice(),P:p.P.map(row=>row.slice()),mode:'racket',eventSupport:0,event:{kind:'racket',t,xyz:p.x.slice(0,3),confirmed:false},logWeight:s.logWeight-3};
   for(let i=3;i<6;i++)q.P[i][i]+=100;
   out.push(q);
  }
@@ -52,12 +55,12 @@ function update(p,raw,stereo,t){
   const a=ray(stereo.rays[0]),b=ray(stereo.rays[1]);
   const u=tangentUpdate(p,a),v=u&&tangentUpdate(u,b);
   if(!v||norm(sub(v.x.slice(0,3),stereo.xyz))>Math.max(.15,3*stereo.sigma))return null;
-  return {...v,logWeight:p.logWeight+likelihood(u)+likelihood(v),stereoT:t,measurementT:t,status:'stereo'};
+  return {...v,logWeight:p.logWeight+likelihood(u)+likelihood(v),stereoT:t,measurementT:t,status:'stereo',eventSupport:(p.eventSupport??0)+ +(!!p.event&&t>p.event.t+1e-8)};
  }
  if(raw.length===1){
   const r=ray(raw[0]),v=tangentUpdate(p,{...r,angularSigma:r.angularSigma*1.5});
   if(!v||(r.side!==0&&Math.sign(v.x[1]-10)!==r.side&&Math.abs(v.x[1]-10)>.12))return null;
-  return {...v,logWeight:p.logWeight+likelihood(v),measurementT:t,status:'mono'};
+  return {...v,logWeight:p.logWeight+likelihood(v),measurementT:t,status:'mono',eventSupport:(p.eventSupport??0)+ +(!!p.event&&t>p.event.t+1e-8)};
  }
  return {...p,status:'coast'};
 }
@@ -79,10 +82,11 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   const best=ss[0],r=raw.length===1?ray(raw[0]):null,u=uncertainty(best,r);
   const hs=ss.map(s=>({mode:s.mode,xyz:s.x.slice(0,3),velocity:s.x.slice(3),weight:Math.exp(s.logWeight),event:s.event,confirmed:false}));
   const competing=ss.some(s=>s!==best&&s.logWeight>=best.logWeight-2&&norm(sub(s.x.slice(0,3),best.x.slice(0,3)))>.18);
+  const modeWeights=Object.fromEntries(modes.map(m=>[m,ss.filter(s=>s.mode===m).reduce((a,s)=>a+Math.exp(s.logWeight),0)]));
   const ambiguousEvent=ss.some(s=>s!==best&&s.logWeight>=best.logWeight-2&&(s.event?.kind??null)!==(best.event?.kind??null));
   // No point estimate when comparable physical paths diverge.
   return {t,status:competing?'ambiguous':best.status,trackId:best.id,...(!competing?{xyz:best.x.slice(0,3),velocity:best.x.slice(3)}:{}),...u,
-   mode:best.mode,eventHypothesis:ambiguousEvent?null:best.event,ambiguousEvent,hypotheses:hs,
+   mode:best.mode,modeWeights,eventHypothesis:ambiguousEvent||!(best.eventSupport>=2)||modeWeights[best.mode]<.6?null:best.event,ambiguousEvent,hypotheses:hs,
    stereoAge:t-best.stereoT,measurementAge:t-best.measurementT,
    observed:!competing&&best.status==='stereo',stereoObserved:!competing&&best.status==='stereo',rayObserved:!competing&&best.status==='mono',
    predicted:best.status==='coast',modelAssisted:true,confirmed:false,identityCertified:false};

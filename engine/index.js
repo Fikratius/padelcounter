@@ -47,7 +47,12 @@ function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples
  const contacts=contactCandidates(gate.points);
  // Advisory trajectory only; never included in input, gate or contacts.
  const rayFlight=rayContinuity?(()=>{const r=createRayFlightTracker(typeof rayContinuity==='object'?rayContinuity:{});return (replay?.tracked??[]).map((f,frame)=>({...r.step(f),frame,readyAt:f.t}));})():null;
- const immFlight=immContinuity?(()=>{const r=createIMMFlightTracker(typeof immContinuity==='object'?immContinuity:{});return (replay?.tracked??[]).map((f,frame)=>({...r.step(f),frame,readyAt:f.t}));})():null;
+ const immFlight=immContinuity?(()=>{const r=createIMMFlightTracker(typeof immContinuity==='object'?immContinuity:{});return (replay?.tracked??[]).map((f,frame)=>{
+  const near=racketSamples.filter(p=>p.observed===true&&p.playerId!=null&&Number.isFinite(p.t)&&p.t<=f.t&&f.t-p.t<=.025&&p.sigma>0&&p.sigma<=.1&&Array.isArray(p.position)&&p.position.length===3&&p.position.every(Number.isFinite));
+  const ids=new Set(near.map(p=>p.playerId));const p=ids.size===1?near.sort((a,b)=>b.t-a.t)[0]:null;
+  const racketContext=p?{t:p.t,xyz:[p.position[1]+5,p.position[0]+10,p.position[2]],observed:true}:null;
+  return {...r.step({...f,racketContext}),frame,readyAt:f.t};
+ });})():null;
  const recovery=recover?recoverSourceCandidates(input):null;
  const occlusion=occlusionQueries.map(q=>clearanceEnvelope(q.camera,q.ball,q.t,q.samples,q.options));
  return {replay,...(rayContinuity?{rayFlight}:{}),...(immContinuity?{immFlight}:{}),source:sourceFrames===null?'virtual_packets':'external_source_candidates',mode,frameCount:input.length,mht:gate.points,stats:gate.stats,contacts,recovery,occlusion,fip:gate.decision,acceptedWitnesses:gate.accepted,sourceDelay:delay};
