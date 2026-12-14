@@ -75,11 +75,13 @@ def main(video,out):
             **{mode:{s:sum(r[mode]['status']==s for r in rows) for s in ('correct','wrong','missing')} for mode in ('sequence','single')})
     # PCM availability and unclassified transients from an actual eight-second
     # development interval. No inferred material, clock or mic certification.
-    probe=subprocess.run(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=codec_name,sample_rate,channels,start_time','-of','json',video],capture_output=True,text=True,check=True)
-    streams=json.loads(probe.stdout).get('streams',[])
-    audio=dict(available=bool(streams),stream=streams[0] if streams else None,glassClassVerified=False)
-    if streams:
-        p=subprocess.run(['ffmpeg','-nostdin','-v','error','-ss','192','-i',video,'-t','8','-map','0:a:0','-vn','-ac','1','-ar','16000','-f','f32le','pipe:1'],capture_output=True,check=True)
+    (out/'panasonic-pixel-partial.json').write_text(json.dumps(dict(decodedFrames=decoded,cases=cases,skipped=skipped,totals=totals,limitations=['Earlier human marks seed ROI; no B0224 equivalence or measured diameter.']),indent=2))
+    print('REAL_PANASONIC_PIXELS '+json.dumps(dict(decodedFrames=decoded,totals=totals,skipped=len(skipped))),flush=True)
+    import imageio_ffmpeg
+    p=subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-v','error','-ss','192','-i',video,'-t','8','-map','0:a:0','-vn','-ac','1','-ar','16000','-f','f32le','pipe:1'],capture_output=True,timeout=120)
+    audio=dict(available=p.returncode==0 and bool(p.stdout),exit=p.returncode,glassClassVerified=False)
+    if not audio['available']:audio['reason']=p.stderr.decode(errors='replace')[-600:]
+    if audio['available']:
         a=np.frombuffer(p.stdout,dtype='<f4');n=len(a)//160*160
         rms=np.sqrt(np.mean(a[:n].reshape(-1,160)**2,axis=1))
         rise=np.maximum(0,np.diff(np.log(np.maximum(1e-8,rms)),prepend=np.log(max(1e-8,float(rms[0]))))) if len(rms) else np.array([])
