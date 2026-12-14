@@ -5,6 +5,7 @@
 const {predict,tangentUpdate,uncertainty,ray,valid,inCourt,uniqueStereo}=require('./ray-flight');
 const {fitRecentTemporal}=require('./temporal-ray');
 const {splitDepth,mixtureSummary}=require('./depth-mixture');
+const {assess,missingPenalty,diverseOrder}=require('./observability');
 const norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const R=.0325,G=9.81;
 const modes=['flight','floor','glass','net','racket'];
@@ -66,8 +67,10 @@ function update(p,raw,stereo,t){
  }
  return {...p,status:'coast'};
 }
-function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,beam=24,temporal=false,depthMixture=false,maxDepthAge=.55,maxBranchSigma=.65,depthAgeOnly=false}={}){
+function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelNoise=3,beam=24,temporal=false,depthMixture=false,maxDepthAge=.55,maxBranchSigma=.65,depthAgeOnly=false,observability=false,maxBlindGap=.24}={}){
  let states=[],seed=null,last=-Infinity,id=0,history=[];
+ if(observability&&(!(maxBlindGap>=maxGap&&maxBlindGap<=.30)||beam<6))throw Error('invalid observability limits');
+ const diag={blindRetentions:0,negativeEvidenceUpdates:0,diversityFrames:0};
  if((depthMixture||depthAgeOnly)&&(!(maxDepthAge>=maxStereoAge&&maxDepthAge<=.8)||!(maxBranchSigma>=maxSigma&&maxBranchSigma<=1)||beam<6))throw Error('invalid depth mixture limits');
  function empty(t,status){return {t,status,confirmed:false,identityCertified:false,hypotheses:[]};}
  function start(t,q){
@@ -90,6 +93,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   const best=ss[0],r=raw.length===1?ray(raw[0]):null,u=uncertainty(best,r);
   const hs=ss.map(s=>({mode:s.mode,xyz:s.x.slice(0,3),velocity:s.x.slice(3),weight:Math.exp(s.logWeight),event:s.event,...(depthMixture?{depthFamily:s.depthFamily??'unsplit',positionSigma:uncertainty(s).maxSigma}:{}),confirmed:false}));
   const mix=depthMixture?mixtureSummary(ss,raw):null;
+  const visibility=observability?assess(best.x,best.P):null;
   const competing=!!(mix&&(mix.spread>.25||mix.maxSigma>maxSigma))||ss.some(s=>s!==best&&s.logWeight>=best.logWeight-2&&norm(sub(s.x.slice(0,3),best.x.slice(0,3)))>.18);
   const modeWeights=Object.fromEntries(modes.map(m=>[m,ss.filter(s=>s.mode===m).reduce((a,s)=>a+Math.exp(s.logWeight),0)]));
   const ambiguousEvent=ss.some(s=>s!==best&&s.logWeight>=best.logWeight-2&&(s.event?.kind??null)!==(best.event?.kind??null));
@@ -98,14 +102,21 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
    mode:best.mode,modeWeights,eventHypothesis:(depthMixture&&competing)||ambiguousEvent||!(best.eventSupport>=2)||modeWeights[best.mode]<.6?null:best.event,ambiguousEvent,hypotheses:hs,
    stereoAge:best.temporalAnchor?null:t-best.stereoT,anchorAge:t-best.stereoT,measurementAge:t-best.measurementT,
    observed:!competing&&best.status==='stereo',stereoObserved:!competing&&best.status==='stereo',rayObserved:!competing&&['mono','weak_stereo','temporal'].includes(best.status),temporalAnchor:!!best.temporalAnchor,
-   predicted:best.status==='coast',modelAssisted:true,confirmed:false,identityCertified:false};
+   predicted:best.status==='coast',modelAssisted:true,confirmed:false,identityCertified:false,...(visibility?{observability:visibility,observabilityStats:{...diag}}:{})};
  }
  function step(f){
   const t=f.t,dt=t-last;if(!Number.isFinite(t)||dt<=0)throw Error('nonmonotonic clock');last=t;
   const raw=f.rayEvidence??[];if(!Array.isArray(raw)||raw.length>8||raw.some(r=>!valid(r)))throw Error('invalid rays');
   const q=uniqueStereo(raw);
   history.push({t,rayEvidence:raw});history=history.filter(f=>t-f.t<=.28+1e-8);
-  states=states.filter(s=>dt<=maxGap+1e-8&&t-s.stereoT<=((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)+1e-8&&t-s.measurementT<=maxGap+1e-8);
+  states=states.filter(s=>{
+   if(dt>maxGap+1e-8||t-s.stereoT>((depthMixture||depthAgeOnly)?maxDepthAge:maxStereoAge)+1e-8)return false;
+   if(t-s.measurementT<=maxGap+1e-8)return true;
+   if(!observability||raw.length||t-s.measurementT>maxBlindGap+1e-8)return false;
+   const p=predict(s,dt,accelNoise),a=assess(p.x,p.P);
+   if(!a.weakAny)return false;
+   diag.blindRetentions++;return true;
+  });
   if(!states.length)return start(t,q);
   let next=[];
   for(const s of states)for(const p0 of branches(s,dt,t,accelNoise,f.racketContext))for(const p of (depthMixture&&!q&&raw.length===1&&(!s.depthSplitT||t-s.depthSplitT>=.15)&&s.status!=='coast'?splitDepth(p0,raw[0],t,{maxSigma:maxBranchSigma}):[p0])){
@@ -120,12 +131,18 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
    // Rejected single-ray measurement remains a coast, never a new observation.
    if(!v&&!q)v={...p,status:'coast',logWeight:p.logWeight-4};
    if(depthMixture&&v?.status==='mono'&&raw.length===1){const r=ray(raw[0]),d=r.direction.reduce((a,x,i)=>a+x*(p.x[i]-r.origin[i]),0);if(d>.045)v={...v,logWeight:v.logWeight+2*Math.log(d)};}
-   if(v&&inCourt(v.x)&&norm(v.x.slice(3))<=45&&(v.status==='stereo'||uncertainty(v).maxSigma<=((depthMixture||depthAgeOnly)?maxBranchSigma:maxSigma)))next.push(v);
+   if(v&&inCourt(v.x)&&norm(v.x.slice(3))<=45&&(v.status==='stereo'||uncertainty(v).maxSigma<=((depthMixture||depthAgeOnly)?maxBranchSigma:maxSigma))){
+    if(observability&&v.status==='coast'){const penalty=missingPenalty(assess(v.x,v.P),f,dt);if(penalty){v={...v,logWeight:v.logWeight-penalty};diag.negativeEvidenceUpdates++;}}
+    next.push(v);
+   }
   }
   if(!next.length){states=[];seed=null;return start(t,q);}
   next.sort((a,b)=>b.logWeight-a.logWeight);
   const kept=[];
-  for(const s of next){
+  const weak=observability&&assess(next[0].x,next[0].P).weakStereo;
+  const pool=weak?diverseOrder(next.filter(s=>s.logWeight>=next[0].logWeight-12),beam):next;
+  if(weak)diag.diversityFrames++;
+  for(const s of pool){
    if(s.logWeight<next[0].logWeight-12)continue;
    if(kept.some(k=>k.mode===s.mode&&(!depthMixture||k.depthFamily===s.depthFamily)&&norm(sub(k.x,s.x))<.08&&Math.abs((k.event?.t??0)-(s.event?.t??0))<.02))continue;
    kept.push(s);if(kept.length>=beam)break;
@@ -180,6 +197,6 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   }
   return out.sort((a,b)=>b.weight-a.weight).slice(0,12);
  }
- return {step,seedGlassModel,forecastWindow,forecastImpactPaths};
+ return {step,seedGlassModel,forecastWindow,forecastImpactPaths,...(observability?{observabilityStats:()=>({...diag})}:{})};
 }
 module.exports={createIMMFlightTracker,modes,branches};

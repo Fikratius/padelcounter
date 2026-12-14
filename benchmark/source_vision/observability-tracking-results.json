@@ -1,0 +1,170 @@
+{
+  "checks": 225,
+  "trials": [
+    {
+      "y": 12,
+      "fps": 60,
+      "baseline": {
+        "kept": 0.11666666666666667,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": null
+      },
+      "aware": {
+        "kept": 0.11666666666666667,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": {
+          "blindRetentions": 0,
+          "negativeEvidenceUpdates": 0,
+          "diversityFrames": 0
+        }
+      }
+    },
+    {
+      "y": 12,
+      "fps": 120,
+      "baseline": {
+        "kept": 0.11666666666666667,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": null
+      },
+      "aware": {
+        "kept": 0.11666666666666667,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": {
+          "blindRetentions": 0,
+          "negativeEvidenceUpdates": 0,
+          "diversityFrames": 0
+        }
+      }
+    },
+    {
+      "y": 19,
+      "fps": 60,
+      "baseline": {
+        "kept": 0.11666666666666667,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": null
+      },
+      "aware": {
+        "kept": 0.23333333333333334,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": {
+          "blindRetentions": 7,
+          "negativeEvidenceUpdates": 0,
+          "diversityFrames": 14
+        }
+      }
+    },
+    {
+      "y": 19,
+      "fps": 120,
+      "baseline": {
+        "kept": 0.11666666666666667,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": null
+      },
+      "aware": {
+        "kept": 0.23333333333333334,
+        "observed": 0,
+        "lastTrack": 1,
+        "stats": {
+          "blindRetentions": 14,
+          "negativeEvidenceUpdates": 0,
+          "diversityFrames": 28
+        }
+      }
+    }
+  ],
+  "probes": {
+    "near": {
+      "any": 0.9999999999999999,
+      "stereo": 0.9999999999999999,
+      "cameras": {
+        "-1:0": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "-1:1": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "1:0": {
+          "inFrame": 0.9999999999999999,
+          "qualified": 0.9999999999999999
+        },
+        "1:1": {
+          "inFrame": 0.9999999999999999,
+          "qualified": 0.9999999999999999
+        }
+      },
+      "weakAny": false,
+      "weakStereo": false,
+      "nearHandoff": false,
+      "confirmed": false
+    },
+    "far": {
+      "any": 0,
+      "stereo": 0,
+      "cameras": {
+        "-1:0": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "-1:1": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "1:0": {
+          "inFrame": 0.9999999999999999,
+          "qualified": 0
+        },
+        "1:1": {
+          "inFrame": 0.9999999999999999,
+          "qualified": 0
+        }
+      },
+      "weakAny": true,
+      "weakStereo": true,
+      "nearHandoff": false,
+      "confirmed": false
+    },
+    "net": {
+      "any": 0,
+      "stereo": 0,
+      "cameras": {
+        "-1:0": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "-1:1": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "1:0": {
+          "inFrame": 0,
+          "qualified": 0
+        },
+        "1:1": {
+          "inFrame": 0,
+          "qualified": 0
+        }
+      },
+      "weakAny": true,
+      "weakStereo": true,
+      "nearHandoff": true,
+      "confirmed": false
+    }
+  },
+  "limitations": [
+    "Exact nominal pinhole geometry and approximate marginal sigma samples; ignores mesh phase, blur and player occlusion except explicit clear metadata.",
+    "Synthetic seeded-state no-ray experiment, no actual video, no scoring evaluation.",
+    "Opt-in IMM only; gap extension bounded by existing covariance/stereo age, never creates observed points."
+  ]
+}

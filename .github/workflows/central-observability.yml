@@ -1,0 +1,20 @@
+name: SWOOSH central observability tracking
+on:
+  push:
+    branches: [swoosh/central-observability]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node benchmark/source_vision/test_observability.js
+      - run: node benchmark/source_vision/test_imm_flight.js
+      - run: node benchmark/source_vision/test_ray_flight.js
+      - run: node benchmark/source_vision/test_virtual_four.js
