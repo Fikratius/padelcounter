@@ -34,12 +34,12 @@ const SequenceFusion = (function SequenceFusion(B,N,A){
  learned[names[j]]={xyz:q,metricValidated:false};
  }return {learned,missing}
  }
- function fit(rows,profile,model){validateProfile(profile);if(rows.some((r,i)=>!Number.isFinite(r.t)||(i&&r.t<=rows[i-1].t)))throw Error("Invalid timestamps");
+ function fit(rows,profile,model,options={}){validateProfile(profile);if(rows.some((r,i)=>!Number.isFinite(r.t)||(i&&r.t<=rows[i-1].t)))throw Error("Invalid timestamps");
  const rr=roots(rows),result=[];let prev=null,last=-Infinity;const age={};
  for(let i=0;i<rows.length;i++){const row=rows[i];if(row.t-last>.12){prev=null;for(const j of names)delete age[j]}last=row.t;
  for(const j of names)if(row.observations[j]?.length)age[j]=row.t;
- const p=prior(rows,rr,i,profile,model),r=rr[i];if(!r){prev=null;result.push({joints:{},status:"unavailable",prior:false,coachingAllowed:false});continue}
- const out=A.fit(row.observations,prev,{rootDepth:r.xyz[0],segmentLengths:profile.segmentLengths,learned:p?.learned,learnedWeight:.18,temporal:.025,grounded:row.grounded===true,ankleM:profile.ankleM??.10});
+ const p=options.disableLearned?null:prior(rows,rr,i,profile,model),r=rr[i];if(!r){prev=null;result.push({joints:{},status:"unavailable",prior:false,coachingAllowed:false});continue}
+ const out=A.fit(row.observations,prev,{rootDepth:r.xyz[0],segmentLengths:options.genericAnatomy?undefined:profile.segmentLengths,learned:p?.learned,learnedWeight:.18,temporal:.025,grounded:row.grounded===true,ankleM:profile.ankleM??.10});
  for(const j of names)if(out.joints[j]&&(!Number.isFinite(age[j])||row.t-age[j]>.12))delete out.joints[j];
  prev=out.status==="experimental"?out:null;result.push({...out,prior:!!p,root:r,coachingAllowed:false});
  }return result
