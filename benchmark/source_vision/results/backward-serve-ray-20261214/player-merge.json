@@ -1,0 +1,28 @@
+{
+  "windows": [
+    {
+      "file": "players-4.jsonl.gz",
+      "start": 60.8,
+      "end": 64.8,
+      "samples": 21,
+      "formation": 21
+    },
+    {
+      "file": "players-17.jsonl.gz",
+      "start": 293.4,
+      "end": 296.4,
+      "samples": 16,
+      "formation": 16
+    },
+    {
+      "file": "players-20.jsonl.gz",
+      "start": 346.4,
+      "end": 349.4,
+      "samples": 16,
+      "formation": 16
+    }
+  ],
+  "samples": 9745,
+  "identityCertified": false,
+  "scoreEligible": false
+}

@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fitDeparture}=require('../benchmark/source_vision/serve_ray_departure');
+const {cameras}=require('../engine/vision/observability');
+const cs=cameras.filter(c=>c.side===-1);
+const raw=(c,p)=>{const a=[p[1]-10,p[0]-5,p[2]];return {camera:c.id,side:c.side,origin:c.o,direction:a.map((x,i)=>x-c.o[i]),angularSigma:.0001,provenance:'input_ray'}};
+const f=(t,p)=>({t,readyAt:t+.1,rays:cs.map(c=>raw(c,p))});
+const pre=[0,.02,.04,.06].map(t=>f(t,[3,2,.75]));
+const post=[.24,.26,.28,.30,.32,.34].map(t=>{const d=t-.08;return f(t,[3+2*d,2+14*d,.75+2*d-4.905*d*d]);});
+const ps={t:.06,players:[{xy:[3,2],side:-1},{xy:[7,5],side:-1},{xy:[7,18],side:1},{xy:[3,15],side:1}]};
+const q=fitDeparture(post,pre,ps);
+assert.equal(q.status,'conditional_departure');assert.equal(q.confirmed,false);assert.equal(q.scoreEligible,false);assert.equal(q.legal,null);
+assert.equal(fitDeparture(post,pre,{...ps,players:ps.players.slice(0,3)}).status,'player_context');
+assert.notEqual(fitDeparture(post.map(x=>({...x,rays:x.rays.slice(0,1)})),pre,ps).status,'conditional_departure');
+assert.notEqual(fitDeparture(post.map(x=>f(x.t,[3,2,.75])),pre,ps).status,'conditional_departure');
+console.log('Serve ray departure: synthetic positive, incomplete players, weak rays and preparation rejected');
