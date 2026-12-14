@@ -22,10 +22,10 @@
     "notes": "Original PadelVic 2+2 benchmark geometry, not standalone makeCameras UI default (22 cm). Sensor throughput and physical recording not verified."
   },
   "summary": {
-    "back": {
+    "weak_back": {
       "count": 8,
-      "weakRays": 527,
-      "acceptedWindows": 92,
+      "weakRays": 487,
+      "acceptedWindows": 80,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -35,10 +35,10 @@
       "immConsistent": 0,
       "baselineContacts": 0
     },
-    "side": {
+    "weak_side": {
       "count": 8,
-      "weakRays": 324,
-      "acceptedWindows": 57,
+      "weakRays": 299,
+      "acceptedWindows": 51,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -48,10 +48,10 @@
       "immConsistent": 0,
       "baselineContacts": 0
     },
-    "inside": {
+    "weak_inside": {
       "count": 8,
-      "weakRays": 524,
-      "acceptedWindows": 94,
+      "weakRays": 473,
+      "acceptedWindows": 78,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -61,12 +61,64 @@
       "immConsistent": 0,
       "baselineContacts": 0
     },
-    "flight": {
+    "weak_flight": {
       "count": 8,
-      "weakRays": 533,
-      "acceptedWindows": 94,
+      "weakRays": 478,
+      "acceptedWindows": 79,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0
+    },
+    "hybrid_back": {
+      "count": 8,
+      "weakRays": 171,
+      "acceptedWindows": 80,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 8,
+      "correct": 8,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 8
+    },
+    "hybrid_side": {
+      "count": 8,
+      "weakRays": 108,
+      "acceptedWindows": 51,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0
+    },
+    "hybrid_inside": {
+      "count": 8,
+      "weakRays": 162,
+      "acceptedWindows": 78,
+      "trajectoryFrames": 88,
+      "baselineTrajectoryFrames": 80,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0
+    },
+    "hybrid_flight": {
+      "count": 8,
+      "weakRays": 168,
+      "acceptedWindows": 79,
+      "trajectoryFrames": 52,
+      "baselineTrajectoryFrames": 52,
       "contacts": 0,
       "correct": 0,
       "wrong": 0,
@@ -77,28 +129,12 @@
   },
   "cases": [
     {
+      "hybrid": false,
       "kind": "back",
       "fps": 60,
       "diameter": 2,
       "contrast": 10,
-      "weakRays": 34,
-      "acceptedWindows": 7,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "back",
-      "fps": 60,
-      "diameter": 2,
-      "contrast": 20,
-      "weakRays": 48,
+      "weakRays": 37,
       "acceptedWindows": 8,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
@@ -108,31 +144,17 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "back",
       "fps": 60,
-      "diameter": 3,
-      "contrast": 10,
-      "weakRays": 39,
-      "acceptedWindows": 7,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "back",
-      "fps": 60,
-      "diameter": 3,
+      "diameter": 2,
       "contrast": 20,
-      "weakRays": 48,
+      "weakRays": 44,
       "acceptedWindows": 8,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
@@ -142,15 +164,58 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
+      "kind": "back",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 42,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "back",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 44,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
       "kind": "back",
       "fps": 120,
       "diameter": 2,
       "contrast": 10,
-      "weakRays": 73,
-      "acceptedWindows": 14,
+      "weakRays": 70,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -159,15 +224,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "back",
       "fps": 120,
       "diameter": 2,
       "contrast": 20,
-      "weakRays": 96,
-      "acceptedWindows": 16,
+      "weakRays": 84,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -176,15 +244,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "back",
       "fps": 120,
       "diameter": 3,
       "contrast": 10,
-      "weakRays": 93,
-      "acceptedWindows": 16,
+      "weakRays": 82,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -193,15 +264,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "back",
       "fps": 120,
       "diameter": 3,
       "contrast": 20,
-      "weakRays": 96,
-      "acceptedWindows": 16,
+      "weakRays": 84,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -210,15 +284,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "side",
       "fps": 60,
       "diameter": 2,
       "contrast": 10,
-      "weakRays": 22,
-      "acceptedWindows": 5,
+      "weakRays": 19,
+      "acceptedWindows": 4,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -232,27 +309,11 @@
       }
     },
     {
+      "hybrid": false,
       "kind": "side",
       "fps": 60,
       "diameter": 2,
       "contrast": 20,
-      "weakRays": 28,
-      "acceptedWindows": 5,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "side",
-      "fps": 60,
-      "diameter": 3,
-      "contrast": 10,
       "weakRays": 27,
       "acceptedWindows": 5,
       "trajectoryFrames": 0,
@@ -268,11 +329,12 @@
       }
     },
     {
+      "hybrid": false,
       "kind": "side",
       "fps": 60,
       "diameter": 3,
-      "contrast": 20,
-      "weakRays": 29,
+      "contrast": 10,
+      "weakRays": 24,
       "acceptedWindows": 5,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
@@ -282,15 +344,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_unresolved": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "side",
-      "fps": 120,
-      "diameter": 2,
-      "contrast": 10,
-      "weakRays": 48,
-      "acceptedWindows": 8,
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 27,
+      "acceptedWindows": 5,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -304,80 +369,11 @@
       }
     },
     {
+      "hybrid": false,
       "kind": "side",
       "fps": 120,
-      "diameter": 2,
-      "contrast": 20,
-      "weakRays": 58,
-      "acceptedWindows": 10,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "side",
-      "fps": 120,
-      "diameter": 3,
-      "contrast": 10,
-      "weakRays": 54,
-      "acceptedWindows": 9,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {
-        "free_unresolved": 1
-      }
-    },
-    {
-      "kind": "side",
-      "fps": 120,
-      "diameter": 3,
-      "contrast": 20,
-      "weakRays": 58,
-      "acceptedWindows": 10,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "inside",
-      "fps": 60,
       "diameter": 2,
       "contrast": 10,
-      "weakRays": 31,
-      "acceptedWindows": 8,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "inside",
-      "fps": 60,
-      "diameter": 2,
-      "contrast": 20,
       "weakRays": 47,
       "acceptedWindows": 8,
       "trajectoryFrames": 0,
@@ -388,116 +384,97 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_unresolved": 1
+      }
     },
     {
-      "kind": "inside",
-      "fps": 60,
+      "hybrid": false,
+      "kind": "side",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 52,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "side",
+      "fps": 120,
       "diameter": 3,
       "contrast": 10,
+      "weakRays": 51,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "side",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 52,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "inside",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 28,
+      "acceptedWindows": 6,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "inside",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 20,
       "weakRays": 43,
-      "acceptedWindows": 8,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "inside",
-      "fps": 60,
-      "diameter": 3,
-      "contrast": 20,
-      "weakRays": 48,
-      "acceptedWindows": 8,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "inside",
-      "fps": 120,
-      "diameter": 2,
-      "contrast": 10,
-      "weakRays": 72,
-      "acceptedWindows": 14,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "inside",
-      "fps": 120,
-      "diameter": 2,
-      "contrast": 20,
-      "weakRays": 96,
-      "acceptedWindows": 16,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "inside",
-      "fps": 120,
-      "diameter": 3,
-      "contrast": 10,
-      "weakRays": 91,
-      "acceptedWindows": 16,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "inside",
-      "fps": 120,
-      "diameter": 3,
-      "contrast": 20,
-      "weakRays": 96,
-      "acceptedWindows": 16,
-      "trajectoryFrames": 0,
-      "baselineTrajectoryFrames": 0,
-      "contacts": 0,
-      "correct": 0,
-      "wrong": 0,
-      "acoustic": 0,
-      "immConsistent": 0,
-      "baselineContacts": 0,
-      "status": {}
-    },
-    {
-      "kind": "flight",
-      "fps": 60,
-      "diameter": 2,
-      "contrast": 10,
-      "weakRays": 35,
       "acceptedWindows": 8,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
@@ -512,11 +489,12 @@
       }
     },
     {
-      "kind": "flight",
+      "hybrid": false,
+      "kind": "inside",
       "fps": 60,
-      "diameter": 2,
-      "contrast": 20,
-      "weakRays": 48,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 40,
       "acceptedWindows": 8,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
@@ -526,13 +504,16 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
-      "kind": "flight",
+      "hybrid": false,
+      "kind": "inside",
       "fps": 60,
       "diameter": 3,
-      "contrast": 10,
+      "contrast": 20,
       "weakRays": 44,
       "acceptedWindows": 8,
       "trajectoryFrames": 0,
@@ -543,14 +524,117 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
-      "kind": "flight",
-      "fps": 60,
+      "hybrid": false,
+      "kind": "inside",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 70,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "inside",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 83,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "inside",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 81,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "inside",
+      "fps": 120,
       "diameter": 3,
       "contrast": 20,
-      "weakRays": 48,
+      "weakRays": 84,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 34,
+      "acceptedWindows": 7,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 44,
       "acceptedWindows": 8,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
@@ -560,15 +644,58 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 42,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 44,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": false,
       "kind": "flight",
       "fps": 120,
       "diameter": 2,
       "contrast": 10,
-      "weakRays": 74,
-      "acceptedWindows": 14,
+      "weakRays": 68,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -577,15 +704,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "flight",
       "fps": 120,
       "diameter": 2,
       "contrast": 20,
-      "weakRays": 96,
-      "acceptedWindows": 16,
+      "weakRays": 84,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -594,15 +724,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "flight",
       "fps": 120,
       "diameter": 3,
       "contrast": 10,
-      "weakRays": 92,
-      "acceptedWindows": 16,
+      "weakRays": 78,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -611,15 +744,18 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
     },
     {
+      "hybrid": false,
       "kind": "flight",
       "fps": 120,
       "diameter": 3,
       "contrast": 20,
-      "weakRays": 96,
-      "acceptedWindows": 16,
+      "weakRays": 84,
+      "acceptedWindows": 12,
       "trajectoryFrames": 0,
       "baselineTrajectoryFrames": 0,
       "contacts": 0,
@@ -628,7 +764,649 @@
       "acoustic": 0,
       "immConsistent": 0,
       "baselineContacts": 0,
-      "status": {}
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 15,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 15,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 26,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 28,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 27,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "back",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 28,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 1,
+      "correct": 1,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 1,
+      "status": {
+        "hypothesis": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 8,
+      "acceptedWindows": 4,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 10,
+      "acceptedWindows": 5,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 10,
+      "acceptedWindows": 5,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 10,
+      "acceptedWindows": 5,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 18,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 18,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "side",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 18,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_unresolved": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 10,
+      "acceptedWindows": 6,
+      "trajectoryFrames": 1,
+      "baselineTrajectoryFrames": 1,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 1,
+      "baselineTrajectoryFrames": 1,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 14,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 1,
+      "baselineTrajectoryFrames": 1,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 1,
+      "baselineTrajectoryFrames": 1,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 24,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 21,
+      "baselineTrajectoryFrames": 19,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 27,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 21,
+      "baselineTrajectoryFrames": 19,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 27,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 21,
+      "baselineTrajectoryFrames": 19,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "inside",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 28,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 21,
+      "baselineTrajectoryFrames": 19,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "alternative_kink": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 14,
+      "acceptedWindows": 7,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 60,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 16,
+      "acceptedWindows": 8,
+      "trajectoryFrames": 0,
+      "baselineTrajectoryFrames": 0,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 10,
+      "weakRays": 24,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 13,
+      "baselineTrajectoryFrames": 13,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 120,
+      "diameter": 2,
+      "contrast": 20,
+      "weakRays": 28,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 13,
+      "baselineTrajectoryFrames": 13,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 10,
+      "weakRays": 26,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 13,
+      "baselineTrajectoryFrames": 13,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
+    },
+    {
+      "hybrid": true,
+      "kind": "flight",
+      "fps": 120,
+      "diameter": 3,
+      "contrast": 20,
+      "weakRays": 28,
+      "acceptedWindows": 12,
+      "trajectoryFrames": 13,
+      "baselineTrajectoryFrames": 13,
+      "contacts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "acoustic": 0,
+      "immConsistent": 0,
+      "baselineContacts": 0,
+      "status": {
+        "free_flight": 1
+      }
     }
   ],
   "controls": {
@@ -640,7 +1418,7 @@
     "Synthetic grayscale Gaussian spots, original angular pixel scale, no real sensor PSF or compression.",
     "Truth-informed local ROI and motion proposal bank; not autonomous full-frame detection.",
     "Synthetic tone and known clock/mic positions, not classified glass sound.",
-    "No primary rays in ablation baseline; tests connectivity of weak pixel recovery, not comparative production detector accuracy.",
+    "Weak-only baseline has no primary rays; hybrid baseline has identical primary rays with weak recovery disabled. Tests connectivity, not production detector accuracy.",
     "IMM and glass share evidence; no independent confirmation.",
     "No real score or contact certification."
   ]
