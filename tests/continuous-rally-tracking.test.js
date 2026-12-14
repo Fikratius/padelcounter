@@ -1,0 +1,37 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {run,createContinuousMHT}=require('../engine/vision/neural-physical-mht');
+const {createMatchHistory}=require('../engine/integration/match-history');
+const {cameras,project}=require('../engine/vision/observability');
+const opts={neuralWeight:0,embeddingWeight:0,retainStereoSeeds:true};
+const fixture=(t,stereo=true)=>({t,readyAt:t+.55,candidates:stereo?cameras.filter(c=>c.side===1).map(c=>{const p=[5+.2*t,13+2*t,1.3+.3*t-4.905*t*t],g=project(c,p);return {camera:c.id,side:c.side,origin:c.o,direction:g.vec,angularSigma:.0001,observationId:t+'/'+c.id,readyAt:t+.55,provenance:'input_ray'};}):[]});
+const fs=Array.from({length:16},(_,i)=>fixture(i*.02,i!==1&&i!==8));
+const a=createContinuousMHT(opts),whole=a.push(fs),b=createContinuousMHT(opts);
+const parts=[b.push(fs.slice(0,1)),b.push(fs.slice(1,2)),b.push(fs.slice(2,7)),b.push(fs.slice(7,8)),b.push(fs.slice(8))];
+assert.deepEqual(parts.flatMap(p=>p.rows),whole.rows);
+assert.deepEqual(parts.flatMap(p=>p.revisions),whole.revisions);
+assert.deepEqual(b.snapshot(),a.snapshot());
+assert.equal(b.snapshot().framesProcessed,16);
+assert(whole.rows[2].selected);
+assert.equal(run(fs.slice(2,3),{...opts,asOf:fs[2].readyAt}).rows[0].selected,null);
+assert(whole.rows.every(r=>!r.confirmed&&!r.identityCertified&&!r.scoreEligible));
+assert(whole.revisions.some(r=>r.t===0));
+assert.throws(()=>b.push([fs.at(-1)]));
+const h=createMatchHistory(),s=createContinuousMHT(opts);
+for(let i=0;i<fs.length;i++){const f=fs[i];h.observe({...f,frame:i,sourcePresent:f.candidates.length>0});const r=s.push([f]);h.trackWindow({id:i,rows:r.rows,asOf:r.asOf,revisions:r.revisions});}
+const report=h.report({expectedFrames:fs.length});
+assert.equal(report.summary.notProcessed,0);
+assert(report.revisions.some(r=>r.frame===0));
+assert([...h.records()].some(f=>f.trackId!==null&&f.alternatives.length));
+assert.deepEqual(s.snapshot(),a.snapshot());
+const oldSerial=b.snapshot().trackSerial;
+const gap=b.push([{t:1,readyAt:1.55,candidates:[]}]);
+assert.equal(gap.activeTracks,0);
+assert.equal(gap.rows[0].selected,null);
+assert.equal(b.snapshot().trackSerial,oldSerial);
+const long=createContinuousMHT(opts);
+for(let k=0;k<100;k++){const empty=Array.from({length:100},(_,i)=>({t:(k*100+i)*.02,readyAt:(k*100+i)*.02+.55,candidates:[]}));long.push(empty);}
+assert.equal(long.snapshot().framesProcessed,10000);
+assert.equal(long.snapshot().retainedPathEntries,0);
+assert.equal(long.snapshot().activeTracks,0);
+console.log('Continuous MHT: batch invariance, cross-window seed/revision, frame census, expiry and long empty stream passed');
