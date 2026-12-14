@@ -1,8 +1,9 @@
 'use strict';
 const assert=require('node:assert/strict'),{fitTemporal}=require('../../engine/vision/temporal-ray'),{createIMMFlightTracker}=require('../../engine/vision/imm-flight'),{uniqueStereo}=require('../../engine/vision/ray-flight');
 const {pair}=require('../../research/optics-lab/asymmetric'),{originalConfig}=require('./virtual_four');
-const cams=pair(originalConfig,1),p=t=>[5+1*t,17+1.5*t,1.4+1*t-4.905*t*t];
-const rows=Array.from({length:31},(_,i)=>{const t=i/120,x=p(t),opt=[x[1]-10,x[0]-5,x[2]];return {t,rayEvidence:cams.map(c=>{const origin=[c.position.x,c.position.y,c.position.z];return {camera:c.id,side:c.s,origin,direction:opt.map((v,i)=>v-origin[i]),angularSigma:.00035};})};});
+const cams=pair(originalConfig,1),p=t=>[5+1*t,18.4+1.5*t,1.4+1*t-4.905*t*t];
+const rows=Array.from({length:31},(_,i)=>{const t=i/120,x=p(t),opt=[x[1]-10,x[0]-5,x[2]];return {t,rayEvidence:cams.map(c=>{const origin=[c.position.x,c.position.y,c.position.z];return {camera:c.id,side:c.s,origin,direction:opt.map((v,i)=>v-origin[i]),angularSigma:.0005};})};});
+assert.equal(rows.filter(r=>uniqueStereo(r.rayEvidence)).length,0);
 const f=fitTemporal(rows);assert(f);assert(Math.hypot(...f.x.slice(0,3).map((x,i)=>x-p(f.t)[i]))<.01);assert(f.sigma>0);
 assert(!fitTemporal(rows.map(f=>({...f,rayEvidence:f.rayEvidence.slice(0,1)}))));
 assert(!fitTemporal(rows.map(f=>({...f,rayEvidence:[...f.rayEvidence,f.rayEvidence[0]]}))));

@@ -56,7 +56,7 @@ function update(p,raw,stereo,t){
   const a=ray(stereo.rays[0]),b=ray(stereo.rays[1]);
   const u=tangentUpdate(p,a),v=u&&tangentUpdate(u,b);
   if(!v||norm(sub(v.x.slice(0,3),stereo.xyz))>Math.max(.15,3*stereo.sigma))return null;
-  return {...v,logWeight:p.logWeight+likelihood(u)+likelihood(v),stereoT:t,measurementT:t,status:'stereo',eventSupport:(p.eventSupport??0)+ +(!!p.event&&t>p.event.t+1e-8)};
+  return {...v,logWeight:p.logWeight+likelihood(u)+likelihood(v),stereoT:t,measurementT:t,status:'stereo',temporalAnchor:false,eventSupport:(p.eventSupport??0)+ +(!!p.event&&t>p.event.t+1e-8)};
  }
  if(raw.length===1){
   const r=ray(raw[0]),v=tangentUpdate(p,{...r,angularSigma:r.angularSigma*1.5});
@@ -93,7 +93,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
   // No point estimate when comparable physical paths diverge.
   return {t,status:competing?'ambiguous':best.status,trackId:best.id,...(!competing?{xyz:best.x.slice(0,3),velocity:best.x.slice(3)}:{}),...u,
    mode:best.mode,modeWeights,eventHypothesis:ambiguousEvent||!(best.eventSupport>=2)||modeWeights[best.mode]<.6?null:best.event,ambiguousEvent,hypotheses:hs,
-   stereoAge:t-best.stereoT,measurementAge:t-best.measurementT,
+   stereoAge:best.temporalAnchor?null:t-best.stereoT,anchorAge:t-best.stereoT,measurementAge:t-best.measurementT,
    observed:!competing&&best.status==='stereo',stereoObserved:!competing&&best.status==='stereo',rayObserved:!competing&&['mono','weak_stereo','temporal'].includes(best.status),temporalAnchor:!!best.temporalAnchor,
    predicted:best.status==='coast',modelAssisted:true,confirmed:false,identityCertified:false};
  }

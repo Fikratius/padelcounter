@@ -34,7 +34,7 @@ function solve(samples,t,initial=null){
 }
 function fitTemporal(frames,{minSpan=.10,maxSpan=.28,maxSigma=.45}={}){
  if(!frames.length)return null;
- const t=frames.at(-1).t,fs=frames.filter(f=>t-f.t<=maxSpan+1e-8),samples=[],by=new Map();
+ const t=frames.at(-1).t,fs=frames.filter(f=>t-f.t<=maxSpan+1e-8),samples=[],by=new Map(),origins=new Map();
  let side=null,previous=-Infinity;
  for(const f of fs){
   if(!Number.isFinite(f.t)||f.t<=previous)return null;previous=f.t;
@@ -43,10 +43,12 @@ function fitTemporal(frames,{minSpan=.10,maxSpan=.28,maxSigma=.45}={}){
   for(const p of raw){
    if(side!==null&&p.side!==side)return null;side=p.side;
    const r=ray(p),q={t:f.t,r};samples.push(q);
+   const prior=origins.get(r.camera);if(prior&&norm(prior.map((x,i)=>x-r.origin[i]))>1e-6)return null;origins.set(r.camera,r.origin);
    const times=by.get(r.camera)??[];times.push(f.t);by.set(r.camera,times);
   }
  }
  if(by.size!==2||samples.length<12||samples.at(-1).t!==t)return null;
+ const [o1,o2]=[...origins.values()];if(norm(o1.map((x,i)=>x-o2[i]))<.05)return null;
  const [a,b]=[...by.values()];if(Math.min(a.length,b.length)<5)return null;
  if(Math.min(a.at(-1),b.at(-1))-Math.max(a[0],b[0])<.06||t-Math.min(a[0],b[0])<minSpan)return null;
  if(t-Math.min(a.at(-1),b.at(-1))>.035)return null;
