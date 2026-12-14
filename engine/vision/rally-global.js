@@ -1,9 +1,9 @@
 'use strict';
 // Bounded research optimizer: continuous arcs conditioned on candidate event histories. Never score.
 module.exports=(function globalModule(){
- const {valid,ray}=require('./ray-flight'),{cameras:fixed,profile,project}=require('./observability'),{glassZone}=require('./glass-ray-fit');
+ const {valid,ray}=require('./ray-flight'),{camerasForMount,profile,project}=require('./observability'),{glassZone}=require('./glass-ray-fit');
  const G=9.81,R=.0325,eps=1e-8,dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),sub=(a,b)=>a.map((x,i)=>x-b[i]),norm=a=>Math.hypot(...a),finite3=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite),vec=v=>Array.isArray(v)?v:[v?.x,v?.y,v?.z],clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),side=s=>s===1||s===-1;
- function cameraMap(cameras,cal){
+ function cameraMap(cameras,cal,fixed){
   if(cal?.width!==profile.width||cal?.height!==profile.height||cal?.hfov!==profile.hfov||cal?.vfov!==profile.vfov||!Array.isArray(cameras)||cameras.length!==4)return null;
   const m=new Map(),seen=new Set();
   for(const c of cameras){
@@ -142,10 +142,10 @@ module.exports=(function globalModule(){
   const cost=rayCost+geometryCost+contextCost+visibilityCost+complexity;
   return {cost,components:{rayCost,geometryCost,contextCost,visibilityCost,complexity},rayPeak,inconsistent,contextSamples,visibilitySamples,events:events.map(e=>({...e,optimizedXYZ:pos(x,e.t),confirmed:false,scoreEligible:false})),trajectory:checkpoints.map(t=>({t,xyz:pos(x,t),observed:false,confirmed:false,scoreEligible:false})),knots:knots.length,conditionalWinner:h.terminal?.winnerSide??null,terminal:h.terminal,historyRank:h.rank,confirmed:false,scoreEligible:false};
  }
- function optimize({history,rows=[],retrospective=null,cameras=[],calibration=null,visibilityFrames=rows,racketContext=[],playerContext=[]},{asOf=Infinity,maxDuration=12,maxKnots=12,maxSamples=1800,maxHistories=32}={}){
+ function optimize({history,rows=[],retrospective=null,cameras=[],calibration=null,visibilityFrames=rows,racketContext=[],playerContext=[]},{asOf=Infinity,maxDuration=12,maxKnots=12,maxSamples=1800,maxHistories=32,mountSide=0,mountGap=.015,mountDepth=.06}={}){
   if(Number.isNaN(asOf)||!(maxDuration>=.2&&maxDuration<=30)||!Number.isInteger(maxKnots)||maxKnots<1||maxKnots>20||!Number.isInteger(maxSamples)||maxSamples<16||maxSamples>5000||!Number.isInteger(maxHistories)||maxHistories<1||maxHistories>64)throw Error('invalid global limits');
   const end=(status,extra={})=>({status,...extra,winnerSide:null,confirmed:false,scoreEligible:false,identityCertified:false,coverageComplete:false});
-  const map=cameraMap(cameras,calibration);if(!map)return end('geometry_mismatch');
+  const map=cameraMap(cameras,calibration,camerasForMount(mountSide,mountGap,mountDepth));if(!map)return end('geometry_mismatch');
   const {samples,ambiguous}=gather(rows,retrospective?.revisions,map,asOf);
   const candidates=history?.hypotheses??[];
   if(ambiguous)return end('ambiguous_primary_rays',{ambiguous});
