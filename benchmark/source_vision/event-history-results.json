@@ -1,0 +1,134 @@
+{
+  "checks": 16,
+  "report": {
+    "early": {
+      "status": "ambiguous",
+      "leadingOutcome": -1,
+      "plausibleOutcomes": [
+        -1,
+        null
+      ],
+      "hypotheses": 22,
+      "leading": [
+        "cross_net",
+        "ground",
+        "wall",
+        "ground"
+      ],
+      "leadingTerminal": {
+        "winnerSide": -1,
+        "reason": "second_bounce",
+        "t": 0.44,
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      "groups": 4
+    },
+    "after": {
+      "status": "ambiguous",
+      "leadingOutcome": -1,
+      "plausibleOutcomes": [
+        -1,
+        null
+      ],
+      "hypotheses": 22,
+      "leading": [
+        "cross_net",
+        "ground",
+        "wall",
+        "ground"
+      ],
+      "leadingTerminal": {
+        "winnerSide": -1,
+        "reason": "second_bounce",
+        "t": 0.44,
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      "groups": 4
+    },
+    "multipleReturns": {
+      "status": "ambiguous",
+      "leadingOutcome": 1,
+      "plausibleOutcomes": [
+        1,
+        null
+      ],
+      "hypotheses": 32,
+      "leading": [
+        "cross_net",
+        "ground",
+        "racket",
+        "cross_net",
+        "ground",
+        "ground"
+      ],
+      "leadingTerminal": {
+        "winnerSide": 1,
+        "reason": "second_bounce",
+        "t": 0.67,
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      "groups": 6
+    },
+    "net": {
+      "status": "live_hypothesis",
+      "leadingOutcome": null,
+      "plausibleOutcomes": [
+        null
+      ],
+      "hypotheses": 2,
+      "leading": [
+        "net_ball"
+      ],
+      "leadingTerminal": null,
+      "groups": 1
+    },
+    "boundary": {
+      "status": "ambiguous",
+      "leadingOutcome": 1,
+      "plausibleOutcomes": [
+        1,
+        null
+      ],
+      "hypotheses": 6,
+      "leading": [
+        "cross_net",
+        "wall"
+      ],
+      "leadingTerminal": {
+        "winnerSide": 1,
+        "reason": "direct_opponent_wall",
+        "t": 0.2,
+        "confirmed": false,
+        "scoreEligible": false
+      },
+      "groups": 2
+    },
+    "crossing": [
+      {
+        "kind": "cross_net",
+        "t": 0.125,
+        "readyAt": 0.15,
+        "xyz": [
+          5,
+          10,
+          1.3999999999999975
+        ],
+        "side": 1,
+        "source": "primary_geometry",
+        "strength": 1.6,
+        "confirmed": false,
+        "scoreEligible": false
+      }
+    ]
+  },
+  "limitations": [
+    "Event-history ranks are heuristic not probabilities. Only a bounded beam; dropped histories can reappear when rebuilding from available candidates, but no guarantee of global optimality.",
+    "Synthetic event candidates test sequencing separately from detection; only the crossing adapter is tested directly on ideal rays.",
+    "No automatic score, no certified same-ball identity or complete coverage. Requires a live rally context or branches both possible last hitters; whole match segmentation not implemented.",
+    "Racket legality is unverified. Net touch alone does not determine winner. No service, outside play or rare FIP events in this research subset.",
+    "Offline availability-filtered rebuild; no production streaming journal or calibrated likelihoods."
+  ]
+}

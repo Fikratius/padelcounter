@@ -20,3 +20,4 @@ jobs:
       - run: node benchmark/source_vision/test_virtual_four.js
       - run: node benchmark/source_vision/test_active_search.js
       - run: node benchmark/source_vision/test_retrospective_pixels.js
+      - run: node benchmark/source_vision/test_event_history.js

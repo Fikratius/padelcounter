@@ -9,9 +9,10 @@ const {audioFeatures,associateAudioInterval}=require('../vision/impact-audio');
 const {valid}=require('../vision/ray-flight');
 const {runFeedbackPixels}=require('../vision/feedback-pixels');
 const {smoothFixedLag}=require('../vision/fixed-lag');
+const {reconstruct}=require('../vision/event-history');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
-function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,impactFeedback=false,jointFeedback=false,calibration=null,audio=null,immOptions={},glassOptions={},monoGlassResearch=false,fixedLagResearch=false}={}){
+function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],immFeedback=true,impactFeedback=false,jointFeedback=false,calibration=null,audio=null,immOptions={},glassOptions={},monoGlassResearch=false,fixedLagResearch=false,activeSearch=false,retrospective=false,eventHistory=false,racketContext=[]}={}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid multimodal timeline');
  const index=new Map(frames.map((f,i)=>[f.t,i])),by=new Map(cameras.map(c=>[c.id,c]));
  if(by.size!==cameras.length)throw Error('duplicate camera calibration');
@@ -52,7 +53,7 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
  let feedback=null;
  if(pixelBatches.length){
   if(pixelWindows.length)throw Error('choose either causal feedback or supplied pixel proposals');
-  feedback=runFeedbackPixels({frames,cameras,calibration,pixelBatches,immOptions,immFeedback,impactFeedback,jointFeedback});
+  feedback=runFeedbackPixels({frames,cameras,calibration,pixelBatches,immOptions,immFeedback,impactFeedback,jointFeedback,activeSearch,retrospective});
   rows=feedback.rows;
   diagnostics.windows=feedback.diagnostics.batches;
   diagnostics.acceptedWindows=feedback.diagnostics.accepted;
@@ -106,6 +107,7 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
   }
   return {...o,readyAt:guidedReady,observed:false,stereoObserved:false,confirmed:false,identityCertified:false,modelAssisted:true};
  });
- return {diagnostics,...(fixedLagResearch?{fixedLag}:{}),...(monoGlassResearch?{monoGlass}:{}),...(feedback?{feedback:{diagnostics:feedback.diagnostics,journal:feedback.journal}}:{}),trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
+ const history=eventHistory?reconstruct({rows,trajectory,contacts,fixedLag,retrospective:feedback?.retrospective,racketContext},typeof eventHistory==='object'?eventHistory:{}):null;
+ return {diagnostics,...(eventHistory?{eventHistory:history}:{}),...(feedback?.retrospective?{retrospective:feedback.retrospective}:{}),...(fixedLagResearch?{fixedLag}:{}),...(monoGlassResearch?{monoGlass}:{}),...(feedback?{feedback:{diagnostics:feedback.diagnostics,journal:feedback.journal}}:{}),trajectory,contactGuidedTrajectory,contactModelSeeds:seeded.size,contacts,glassStatus:glass.status,input:rows.map(f=>({t:f.t,readyAt:f.readyAt,strong:f.rayEvidence.filter(r=>r.provenance==='input_ray').length,weak:f.rayEvidence.filter(r=>r.provenance==='temporal_pixel_supported').length})),confirmed:false,scoreEligible:false};
 }
 module.exports={runMultimodal};
