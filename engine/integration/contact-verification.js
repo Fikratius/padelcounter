@@ -62,11 +62,33 @@ function assessContact(rows,{netHeight=.88}={}){
  if(!cert||!id||!surface)return {status:'supported_unverified',reason:!cert?'calibration_uncertified':!id?'identity_unresolved':'surface_unsurveyed',evidence};
  return {status:'verified',evidence:{...evidence,id:'contact:'+kind+':'+mid.p.frame,kind:'contact',contactKind:kind,source:'independent_verified_sensor',ballId:id.ballId,confirmed:true,proof:unique([...provenance,...id.proof,...rows.flatMap(q=>[q.calibration.proof,q.surface.proof])])}};
 }
+// Independent racket candidate extraction from measured source arcs. A
+// velocity discontinuity away from court surfaces is not itself a racket hit.
+function assessRacketImpulse(rows,{racketObservations=[]}={}){
+ const fail=reason=>({status:'review',reason});
+ if(!Array.isArray(rows)||rows.length!==7||rows.some(q=>!finite(q?.t)||!finite(q.readyAt)||q.readyAt<q.t||!raw(q.p)))return fail('missing_original_stereo_support');
+ if(rows.some((q,i)=>i&&(q.t<=rows[i-1].t||q.t-rows[i-1].t>.045+eps||q.p.frame<=rows[i-1].p.frame||q.p.gopro_frame<=rows[i-1].p.gopro_frame)))return fail('gap_or_reused_frame');
+ const mid=rows[3],a=fitArc(rows.slice(0,3),mid.t),b=fitArc(rows.slice(4),mid.t),p=mid.p.xyz;
+ if(!a||!b||Math.max(a.error,b.error)>.035||norm(a.v)>45||norm(b.v)>45||norm(a.xyz.map((x,i)=>x-b.xyz[i]))>.09||[a,b].some(q=>norm(q.xyz.map((x,i)=>x-p[i]))>.09))return fail('inconsistent_measured_arcs');
+ // Reject surface ambiguity, including near-net volleys (separate detector needed).
+ if(p[2]<.3||p[2]>3.5||Math.min(p[0],10-p[0],p[1],20-p[1],Math.abs(p[1]-10))<.5)return fail('surface_or_net_ambiguity');
+ const cert=calibration(rows),id=identity(rows);
+ const E=cert?Math.max(...rows.map(q=>q.calibration.positionErrorBound+45*q.calibration.clockErrorBound)):.025;
+ const dv=norm(a.v.map((x,i)=>x-b.v[i])),velocityError=E*(Math.sqrt(3/a.den)+Math.sqrt(3/b.den));
+ if(dv-velocityError<8)return fail('impulse_below_uncertainty_bound');
+ const evidence={kind:'racket_impulse_candidate',t:mid.t,readyAt:Math.max(...rows.map(q=>q.readyAt)),xyz:p.slice(),side:side(p[1]),source:'original_stereo_impulse_check',proof:unique(rows.flatMap(q=>proof(q.p))),confirmed:false,scoreEligible:false,identityCertified:!!id,calibrationCertified:cert,deltaVelocity:dv,velocityErrorBound:velocityError,preVelocity:a.v,postVelocity:b.v};
+ // Independent observed racket-head surface (not player proximity). Keep
+ // even matched impulses advisory: legal contact and exact contact are separate.
+ const matches=racketObservations.filter(q=>q?.source==='independent_racket_observation'&&q.observed===true&&typeof q.playerId==='string'&&q.playerId&&typeof q.proof==='string'&&q.proof&&finite(q.t)&&Math.abs(q.t-mid.t)<=.02&&finite(q.readyAt)&&q.readyAt>=q.t&&vec(q.xyz,3)&&finite(q.sigma)&&q.sigma>0&&q.sigma<=.1&&norm(q.xyz.map((x,i)=>x-p[i]))<=.15+q.sigma);
+ evidence.racketSupport=matches.map(q=>({playerId:q.playerId,t:q.t,proof:q.proof,readyAt:q.readyAt}));
+ evidence.readyAt=Math.max(evidence.readyAt,...matches.map(q=>q.readyAt));
+ return {status:matches.length===1?'racket_supported_unverified':'impulse_only',reason:matches.length===1?'contact_legality_and_identity_require_independent_verification':matches.length?'ambiguous_racket_support':'racket_pixels_unavailable',evidence};
+}
 // Full frame census; frame completeness is separate from coverage of game
 // events. A gap or unresolved identity blocks the latter.
 function createSourceAudit(){
  let frames=0,stereo=0,usable=0,run=[],longest=0,current=0,last=-Infinity,lastGood=null,maxGap=0;
- const contacts=[],reasons={};let lastEvent=-Infinity;
+ const contacts=[],reasons={},racketCandidates=[],racketReasons={};let lastEvent=-Infinity,lastRacket=-Infinity;
  function push(row){
   if(row.frame!==frames||!finite(row.t)||row.t<=last)throw Error('noncontiguous source census');
   frames++;last=row.t;
@@ -79,13 +101,15 @@ function createSourceAudit(){
   if(run.length&&(q.t-run.at(-1).t>.045||p.gopro_frame<=run.at(-1).p.gopro_frame)){run=[];current=0;}
   current++;longest=Math.max(longest,current);run.push(q);if(run.length>7)run.shift();
   if(run.length<7)return;
+  const rr=assessRacketImpulse(run);racketReasons[rr.reason??rr.status]=(racketReasons[rr.reason??rr.status]??0)+1;
+  if(rr.evidence&&rr.evidence.t-lastRacket>.09){racketCandidates.push(rr);lastRacket=rr.evidence.t;}
   // Only test windows where a visible reversal is possible.
   const a=run[2].p.xyz,b=run[3].p.xyz,c=run[4].p.xyz;
   if(![1,2].some(j=>(b[j]-a[j])*(c[j]-b[j])<0))return;
   const r=assessContact(run);reasons[r.reason??r.status]=(reasons[r.reason??r.status]??0)+1;
   if(r.evidence&&r.evidence.t-lastEvent>.09){contacts.push(r);lastEvent=r.evidence.t;}
  }
- function report(){return {frames,stereo,usable,usableFraction:frames?usable/frames:0,longestUsableRun:longest,maxInternalGap:maxGap,contacts:contacts.slice(),reasons:{...reasons},verifiedContacts:0,identityCertified:false,coverageComplete:false,limitations:['Original stereo evidence only; no calibration, surface or identity certificates in current archive.','Frame coverage is not rally coverage.','No automatic racket legality or service verification from these inputs.']};}
+ function report(){return {frames,stereo,usable,usableFraction:frames?usable/frames:0,longestUsableRun:longest,maxInternalGap:maxGap,contacts:contacts.slice(),racketCandidates:racketCandidates.slice(),racketReasons:{...racketReasons},reasons:{...reasons},verifiedContacts:0,identityCertified:false,coverageComplete:false,limitations:['Original stereo evidence only; no calibration, surface or identity certificates in current archive.','Frame coverage is not rally coverage.','No automatic racket legality or service verification from these inputs.']};}
  return {push,report};
 }
 // Verified service fact adapter. Values remain unknown unless supported by
@@ -104,4 +128,4 @@ function verifyServiceFacts({id,t,readyAt,ballId,facts,coverage}={}){
  if(d.status==='review')return review(d.reason);
  return {status:'verified',decision:d,event:{id,t,readyAt,ballId,kind:'serve_facts',facts:values,coverageComplete:true,confirmed:true,source:'independent_verified_sensor',proof:unique(refs)}};
 }
-module.exports={assessContact,createSourceAudit,verifyServiceFacts};
+module.exports={assessContact,assessRacketImpulse,createSourceAudit,verifyServiceFacts};
