@@ -1,0 +1,1167 @@
+{
+  "long": {
+    "run": 49188896399,
+    "journalSha256": "2e781c004fe9c9c9fd05edd2aa772e2d1cd95a7686f7cf2557a18f053e6cf26f",
+    "modes": {
+      "original": {
+        "2": {
+          "camera": {
+            "panasonic": {
+              "frames": 400,
+              "observed": 179,
+              "stationary": 0,
+              "maxDelayMs": 160.0,
+              "over160ms": 0
+            },
+            "gopro": {
+              "frames": 479,
+              "observed": 10,
+              "stationary": 0,
+              "maxDelayMs": 83.42,
+              "over160ms": 0
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 0,
+              "tracks": 0
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 2,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 0,
+            "sourceAvailable": 0,
+            "sourceWithPeople": 0,
+            "any": 0,
+            "stereo": 0,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        },
+        "12": {
+          "camera": {
+            "panasonic": {
+              "frames": 400,
+              "observed": 252,
+              "stationary": 99,
+              "maxDelayMs": 620.0,
+              "over160ms": 26,
+              "anchorAudit": {
+                "correct": 24,
+                "wrong": 0,
+                "missing": 4
+              }
+            },
+            "gopro": {
+              "frames": 480,
+              "observed": 114,
+              "stationary": 62,
+              "maxDelayMs": 517.18,
+              "over160ms": 44,
+              "anchorAudit": {
+                "correct": 16,
+                "wrong": 0,
+                "missing": 7
+              }
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 60.0,
+              "prior": true,
+              "pairs": 31,
+              "tracks": 2,
+              "anchorAudit": {
+                "panasonic": {
+                  "correct": 12,
+                  "wrong": 0,
+                  "missing": 16
+                },
+                "gopro": {
+                  "correct": 10,
+                  "wrong": 0,
+                  "missing": 13
+                }
+              },
+              "missingReasons": {
+                "panasonic": {
+                  "noMono": 4,
+                  "noTimeMatch": 12,
+                  "oppositeAlreadyUsed": 0,
+                  "unpaired": 0
+                },
+                "gopro": {
+                  "noMono": 7,
+                  "noTimeMatch": 1,
+                  "oppositeAlreadyUsed": 5,
+                  "unpaired": 0
+                }
+              }
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 12,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 202,
+            "sourceAvailable": 31,
+            "sourceWithPeople": 14,
+            "any": 7,
+            "stereo": 0,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        },
+        "1000": {
+          "camera": {
+            "panasonic": {
+              "frames": 250,
+              "observed": 159,
+              "stationary": 0,
+              "maxDelayMs": 160.0,
+              "over160ms": 0
+            },
+            "gopro": {
+              "frames": 299,
+              "observed": 120,
+              "stationary": 0,
+              "maxDelayMs": 133.47,
+              "over160ms": 0
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 0,
+              "tracks": 0
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 1000,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 0,
+            "sourceAvailable": 0,
+            "sourceWithPeople": 0,
+            "any": 0,
+            "stereo": 0,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        }
+      },
+      "stationaryReserve": {
+        "2": {
+          "camera": {
+            "panasonic": {
+              "frames": 400,
+              "observed": 185,
+              "stationary": 0,
+              "maxDelayMs": 200.0,
+              "over160ms": 1
+            },
+            "gopro": {
+              "frames": 479,
+              "observed": 179,
+              "stationary": 0,
+              "maxDelayMs": 233.57,
+              "over160ms": 2
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 35,
+              "tracks": 2
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 2,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 123,
+            "sourceAvailable": 35,
+            "sourceWithPeople": 27,
+            "any": 12,
+            "stereo": 1,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        },
+        "12": {
+          "camera": {
+            "panasonic": {
+              "frames": 400,
+              "observed": 164,
+              "stationary": 0,
+              "maxDelayMs": 200.0,
+              "over160ms": 2,
+              "anchorAudit": {
+                "correct": 24,
+                "wrong": 0,
+                "missing": 4
+              }
+            },
+            "gopro": {
+              "frames": 480,
+              "observed": 149,
+              "stationary": 0,
+              "maxDelayMs": 233.57,
+              "over160ms": 7,
+              "anchorAudit": {
+                "correct": 21,
+                "wrong": 0,
+                "missing": 2
+              }
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 60.0,
+              "prior": true,
+              "pairs": 59,
+              "tracks": 4,
+              "anchorAudit": {
+                "panasonic": {
+                  "correct": 12,
+                  "wrong": 0,
+                  "missing": 16
+                },
+                "gopro": {
+                  "correct": 10,
+                  "wrong": 0,
+                  "missing": 13
+                }
+              },
+              "missingReasons": {
+                "panasonic": {
+                  "noMono": 4,
+                  "noTimeMatch": 10,
+                  "oppositeAlreadyUsed": 0,
+                  "unpaired": 2
+                },
+                "gopro": {
+                  "noMono": 2,
+                  "noTimeMatch": 4,
+                  "oppositeAlreadyUsed": 5,
+                  "unpaired": 2
+                }
+              }
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 12,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 179,
+            "sourceAvailable": 59,
+            "sourceWithPeople": 38,
+            "any": 23,
+            "stereo": 4,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        },
+        "1000": {
+          "camera": {
+            "panasonic": {
+              "frames": 250,
+              "observed": 168,
+              "stationary": 0,
+              "maxDelayMs": 200.0,
+              "over160ms": 1
+            },
+            "gopro": {
+              "frames": 299,
+              "observed": 120,
+              "stationary": 0,
+              "maxDelayMs": 133.47,
+              "over160ms": 0
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 0,
+              "tracks": 0
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 1000,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 0,
+            "sourceAvailable": 0,
+            "sourceWithPeople": 0,
+            "any": 0,
+            "stereo": 0,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        }
+      },
+      "boundedReserve": {
+        "2": {
+          "camera": {
+            "panasonic": {
+              "frames": 400,
+              "observed": 184,
+              "stationary": 0,
+              "maxDelayMs": 160.0,
+              "over160ms": 0
+            },
+            "gopro": {
+              "frames": 479,
+              "observed": 177,
+              "stationary": 0,
+              "maxDelayMs": 116.78,
+              "over160ms": 0
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 35,
+              "tracks": 2
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 2,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 123,
+            "sourceAvailable": 35,
+            "sourceWithPeople": 27,
+            "any": 12,
+            "stereo": 1,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        },
+        "12": {
+          "camera": {
+            "panasonic": {
+              "frames": 400,
+              "observed": 162,
+              "stationary": 0,
+              "maxDelayMs": 160.0,
+              "over160ms": 0,
+              "anchorAudit": {
+                "correct": 24,
+                "wrong": 0,
+                "missing": 4
+              }
+            },
+            "gopro": {
+              "frames": 480,
+              "observed": 142,
+              "stationary": 0,
+              "maxDelayMs": 150.15,
+              "over160ms": 0,
+              "anchorAudit": {
+                "correct": 19,
+                "wrong": 0,
+                "missing": 4
+              }
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 60.0,
+              "prior": true,
+              "pairs": 59,
+              "tracks": 4,
+              "anchorAudit": {
+                "panasonic": {
+                  "correct": 12,
+                  "wrong": 0,
+                  "missing": 16
+                },
+                "gopro": {
+                  "correct": 10,
+                  "wrong": 0,
+                  "missing": 13
+                }
+              },
+              "missingReasons": {
+                "panasonic": {
+                  "noMono": 4,
+                  "noTimeMatch": 11,
+                  "oppositeAlreadyUsed": 0,
+                  "unpaired": 1
+                },
+                "gopro": {
+                  "noMono": 4,
+                  "noTimeMatch": 3,
+                  "oppositeAlreadyUsed": 5,
+                  "unpaired": 1
+                }
+              }
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 12,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 179,
+            "sourceAvailable": 59,
+            "sourceWithPeople": 38,
+            "any": 23,
+            "stereo": 4,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        },
+        "1000": {
+          "camera": {
+            "panasonic": {
+              "frames": 250,
+              "observed": 167,
+              "stationary": 0,
+              "maxDelayMs": 160.0,
+              "over160ms": 0
+            },
+            "gopro": {
+              "frames": 299,
+              "observed": 120,
+              "stationary": 0,
+              "maxDelayMs": 133.47,
+              "over160ms": 0
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -250.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -240.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -230.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -220.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -210.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -200.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -190.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -180.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -170.0,
+              "prior": false,
+              "pairs": 6,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -160.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -150.0,
+              "prior": false,
+              "pairs": 7,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -140.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -130.0,
+              "prior": false,
+              "pairs": 6,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -120.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -110.0,
+              "prior": false,
+              "pairs": 6,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -100.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -90.0,
+              "prior": false,
+              "pairs": 6,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -80.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -70.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -60.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -50.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": -40.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -30.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -20.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": -10.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": 10.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": 20.0,
+              "prior": false,
+              "pairs": 0,
+              "tracks": 0
+            },
+            {
+              "offsetMs": 30.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 40.0,
+              "prior": false,
+              "pairs": 7,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 50.0,
+              "prior": false,
+              "pairs": 7,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 60.0,
+              "prior": false,
+              "pairs": 8,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 70.0,
+              "prior": false,
+              "pairs": 7,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 80.0,
+              "prior": false,
+              "pairs": 8,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 90.0,
+              "prior": false,
+              "pairs": 8,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 100.0,
+              "prior": false,
+              "pairs": 20,
+              "tracks": 2
+            },
+            {
+              "offsetMs": 110.0,
+              "prior": false,
+              "pairs": 24,
+              "tracks": 2
+            },
+            {
+              "offsetMs": 120.0,
+              "prior": false,
+              "pairs": 25,
+              "tracks": 3
+            },
+            {
+              "offsetMs": 130.0,
+              "prior": false,
+              "pairs": 18,
+              "tracks": 2
+            },
+            {
+              "offsetMs": 140.0,
+              "prior": false,
+              "pairs": 20,
+              "tracks": 3
+            },
+            {
+              "offsetMs": 150.0,
+              "prior": false,
+              "pairs": 14,
+              "tracks": 2
+            },
+            {
+              "offsetMs": 160.0,
+              "prior": false,
+              "pairs": 9,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 170.0,
+              "prior": false,
+              "pairs": 9,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 180.0,
+              "prior": false,
+              "pairs": 9,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 190.0,
+              "prior": false,
+              "pairs": 19,
+              "tracks": 3
+            },
+            {
+              "offsetMs": 200.0,
+              "prior": false,
+              "pairs": 19,
+              "tracks": 3
+            },
+            {
+              "offsetMs": 210.0,
+              "prior": false,
+              "pairs": 16,
+              "tracks": 3
+            },
+            {
+              "offsetMs": 220.0,
+              "prior": false,
+              "pairs": 5,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 230.0,
+              "prior": false,
+              "pairs": 6,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 240.0,
+              "prior": false,
+              "pairs": 7,
+              "tracks": 1
+            },
+            {
+              "offsetMs": 250.0,
+              "prior": false,
+              "pairs": 6,
+              "tracks": 1
+            }
+          ],
+          "virtualFourPriorB0224": {
+            "clip": 1000,
+            "config": "0.12/1280/110/25/1280/110/25",
+            "mode": "historical_players",
+            "frames": 0,
+            "sourceAvailable": 0,
+            "sourceWithPeople": 0,
+            "any": 0,
+            "stereo": 0,
+            "rawContacts": [],
+            "modes": {
+              "v2": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              },
+              "rate-aware": {
+                "observed": 0,
+                "contacts": [],
+                "arcContacts": [],
+                "within25cm": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "limitations": [
+      "Same development marks across short and long windows; not additive.",
+      "15 px per-view agreement, not 3D ground truth or verified identity.",
+      "Offline stereo, uncertified offsets, no verified contacts or score."
+    ]
+  },
+  "short": {
+    "run": 49188896206,
+    "journalSha256": "e12a6314dbfa563a1a79dda33ddb3bc0ba709b7b0863b8516433592fe6b71cd6",
+    "modes": {
+      "original": {
+        "12": {
+          "camera": {
+            "panasonic": {
+              "frames": 103,
+              "observed": 74,
+              "stationary": 8,
+              "maxDelayMs": 220.0,
+              "over160ms": 3,
+              "anchorAudit": {
+                "correct": 24,
+                "wrong": 0,
+                "missing": 4
+              }
+            },
+            "gopro": {
+              "frames": 125,
+              "observed": 68,
+              "stationary": 15,
+              "maxDelayMs": 550.55,
+              "over160ms": 10,
+              "anchorAudit": {
+                "correct": 16,
+                "wrong": 0,
+                "missing": 7
+              }
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 60.0,
+              "prior": true,
+              "pairs": 43,
+              "tracks": 4,
+              "anchorAudit": {
+                "panasonic": {
+                  "correct": 12,
+                  "wrong": 0,
+                  "missing": 16
+                },
+                "gopro": {
+                  "correct": 10,
+                  "wrong": 0,
+                  "missing": 13
+                }
+              },
+              "missingReasons": {
+                "panasonic": {
+                  "noMono": 4,
+                  "noTimeMatch": 12,
+                  "oppositeAlreadyUsed": 0,
+                  "unpaired": 0
+                },
+                "gopro": {
+                  "noMono": 7,
+                  "noTimeMatch": 1,
+                  "oppositeAlreadyUsed": 5,
+                  "unpaired": 0
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "camera": {
+            "panasonic": {
+              "frames": 73,
+              "observed": 50,
+              "stationary": 0,
+              "maxDelayMs": 80.0,
+              "over160ms": 0
+            },
+            "gopro": {
+              "frames": 88,
+              "observed": 14,
+              "stationary": 0,
+              "maxDelayMs": 83.42,
+              "over160ms": 0
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 0,
+              "tracks": 0
+            }
+          ]
+        }
+      },
+      "stationaryReserve": {
+        "12": {
+          "camera": {
+            "panasonic": {
+              "frames": 103,
+              "observed": 71,
+              "stationary": 0,
+              "maxDelayMs": 140.0,
+              "over160ms": 0,
+              "anchorAudit": {
+                "correct": 24,
+                "wrong": 0,
+                "missing": 4
+              }
+            },
+            "gopro": {
+              "frames": 125,
+              "observed": 67,
+              "stationary": 0,
+              "maxDelayMs": 233.57,
+              "over160ms": 4,
+              "anchorAudit": {
+                "correct": 21,
+                "wrong": 0,
+                "missing": 2
+              }
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 60.0,
+              "prior": true,
+              "pairs": 37,
+              "tracks": 3,
+              "anchorAudit": {
+                "panasonic": {
+                  "correct": 12,
+                  "wrong": 0,
+                  "missing": 16
+                },
+                "gopro": {
+                  "correct": 10,
+                  "wrong": 0,
+                  "missing": 13
+                }
+              },
+              "missingReasons": {
+                "panasonic": {
+                  "noMono": 4,
+                  "noTimeMatch": 10,
+                  "oppositeAlreadyUsed": 0,
+                  "unpaired": 2
+                },
+                "gopro": {
+                  "noMono": 2,
+                  "noTimeMatch": 4,
+                  "oppositeAlreadyUsed": 5,
+                  "unpaired": 2
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "camera": {
+            "panasonic": {
+              "frames": 73,
+              "observed": 53,
+              "stationary": 0,
+              "maxDelayMs": 80.0,
+              "over160ms": 0
+            },
+            "gopro": {
+              "frames": 88,
+              "observed": 57,
+              "stationary": 0,
+              "maxDelayMs": 233.57,
+              "over160ms": 2
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 22,
+              "tracks": 2
+            }
+          ]
+        }
+      },
+      "boundedReserve": {
+        "12": {
+          "camera": {
+            "panasonic": {
+              "frames": 103,
+              "observed": 71,
+              "stationary": 0,
+              "maxDelayMs": 140.0,
+              "over160ms": 0,
+              "anchorAudit": {
+                "correct": 24,
+                "wrong": 0,
+                "missing": 4
+              }
+            },
+            "gopro": {
+              "frames": 125,
+              "observed": 63,
+              "stationary": 0,
+              "maxDelayMs": 150.15,
+              "over160ms": 0,
+              "anchorAudit": {
+                "correct": 19,
+                "wrong": 0,
+                "missing": 4
+              }
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 60.0,
+              "prior": true,
+              "pairs": 37,
+              "tracks": 3,
+              "anchorAudit": {
+                "panasonic": {
+                  "correct": 12,
+                  "wrong": 0,
+                  "missing": 16
+                },
+                "gopro": {
+                  "correct": 10,
+                  "wrong": 0,
+                  "missing": 13
+                }
+              },
+              "missingReasons": {
+                "panasonic": {
+                  "noMono": 4,
+                  "noTimeMatch": 11,
+                  "oppositeAlreadyUsed": 0,
+                  "unpaired": 1
+                },
+                "gopro": {
+                  "noMono": 4,
+                  "noTimeMatch": 3,
+                  "oppositeAlreadyUsed": 5,
+                  "unpaired": 1
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "camera": {
+            "panasonic": {
+              "frames": 73,
+              "observed": 53,
+              "stationary": 0,
+              "maxDelayMs": 80.0,
+              "over160ms": 0
+            },
+            "gopro": {
+              "frames": 88,
+              "observed": 55,
+              "stationary": 0,
+              "maxDelayMs": 100.1,
+              "over160ms": 0
+            }
+          },
+          "stereo": [
+            {
+              "offsetMs": 0,
+              "prior": true,
+              "pairs": 17,
+              "tracks": 1
+            }
+          ]
+        }
+      }
+    },
+    "limitations": [
+      "Same development marks across short and long windows; not additive.",
+      "15 px per-view agreement, not 3D ground truth or verified identity.",
+      "Offline stereo, uncertified offsets, no verified contacts or score."
+    ]
+  }
+}

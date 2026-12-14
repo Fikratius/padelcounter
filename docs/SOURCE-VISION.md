@@ -84,3 +84,27 @@ Long neural windows 49188896399 completed: 1050 Panasonic + 1258 GoPro native fr
 User-directed baseline: Arducam B0224 / OV9281, 4x1280x800, 2+2, 12 cm optical-center separation, 0.76 m height, ±25° yaw, 110° H / 90° V, under net tape. Nominal 120 fps mode is not verified on the assembled host. The original stand's bare makeCameras function has 22 cm separation, but the archived Panasonic replay explicitly overrides it with makeSwoosh11(.12) / makeSwoosh14(.12,25); preserve the latter. No replacement source dataset. Default virtual_four and ray_flight_ab now use only the original profile and 60/120 fps; alternative layouts require explicit SWOOSH_OPTICS_RESEARCH=1. Original source Panasonic/GoPro and embedded packets retained.
 
 Executed run 49190776213: all 59 original archive clips / 14217 packets, 540.46 s of 4388.04 s, unchanged. 172 single-ray frames; causal mono accepts 5, yields 150 stereo + 5 mono + 118 coast positions vs 150 stereo + 121 coast without ray updates. Legacy 1 provisional decision, FIP 0, contacts 2 advisory, all outputs unchanged by optional tracker. No independent depth truth in archive. At original profile 120 fps, ±0.5 px, synthetic 160 ms one-camera loss: 19/19 mono estimates within 25 cm, median error 12.02 cm, estimated depth sigma 17.48 cm; overall 55/61 accurate estimates vs 34/61 coast-only. On source-derived longer clips, no improvement in aggregate accuracy: clip2 8 vs 11, clip12 2 vs 2 within 25 cm of source hypotheses. All 54 simulated expected contact instances across noise/fps/masks were missed by raw two-arc contact test, no false events. This constrains future software work; do not cite 30 cm results as original hardware performance. See original-profile-results.json. Full original match and real-device validation still incomplete.
+
+## Stationary reserve and delayed output — 14 December 2026
+
+[Long replay](https://github.com/Fikratius/padelcounter/actions/runs/49188896399) covers 1,050 Panasonic and 1,258 GoPro frames (33–41 s, 192–200 s, 1800–1805 s). [Short replay](https://github.com/Fikratius/padelcounter/actions/runs/49188896206) covers 389 frames. **Both reuse the same 51 historical 2D marks from clip 12**, 28 Panasonic and 23 GoPro. No independent 3D truth. [Measured results](../benchmark/source_vision/neural-reserve-results.json).
+
+The original beam downweights persistent candidates but lets them compete for every path slot. In clip 2 a GoPro detection stays near (472,478) across 479 frames. The opt-in stationary reserve excludes persistent candidates from the moving beam, preserving them in the original detector journal for separate review. This can suppress a real ball that stops. The optional deadline limits how far back a track may publish an observation. Neither setting changes the default scorer.
+
+| Mode (long replay) | Mono correct / wrong / missing at 15 px | Max age at publication | Selected stereo correct / wrong / missing | Stereo pairs in clips 2 / 12 / 1000 |
+|---|---:|---:|---:|---:|
+| Original selected beam | 40 / 0 / 11 | 620 ms | 22 / 0 / 29 | 0 / 31 / 0 |
+| Stationary reserve | 45 / 0 / 6 | 234 ms | 22 / 0 / 29 | 35 / 59 / 0 |
+| Reserve with 160 ms deadline | 43 / 0 / 8 | 160 ms | 22 / 0 / 29 | 35 / 59 / 0 |
+
+Short replay reproduced the same anchor counts, not additional evidence. The five extra mono hits were on GoPro. Age is measured in video time, not device latency. Stereo counts are per-view matches to selected pairs, not 3D accuracy. Of the 29 stereo misses with stationary reserve, 6 lacked a mono observation, 14 had no opposite observation within 10 ms after the historical offset, 5 had only already-used opposite frames, and 4 had an unused time neighbor but no selected pair. No nearest-neighbor reuse to inflate coverage.
+
+At the original offsets, the default virtual B0224 profile (1280, 110°, 12 cm, historical player proxies) produced 1 and 4 stereo samples in clips 2 and 12 with stationary reserve, versus 0 and 0 originally. The rate-aware tracker retained none. This is a replay of sparse source estimates, not a sensor test. No contact was established. Clip 1000 had no reference marks or prior time calibration. Scanning −250 to +250 ms in 10 ms steps for the deadline variant produced 0 pairs at 0 ms and 25 at +120 ms (GoPro time minus Panasonic time). Other offsets also produced tracks. This is sensitivity to synchronization, not a clock estimate. Keep the prior; independently synchronize before attempting to interpret those pairs.
+
+Reproduce with Python 3.12, NumPy, OpenCV and SciPy. Input is the extracted long-neural-continuity or neural-continuity artifact directory, containing beam-journal.json and selected-stereo.json. No video or model weights needed. The script compares the original beam to the stored outputs before running alternatives. Only the original offsets should be replayed as virtual input.
+
+```sh
+python benchmark/source_vision/neural_reserve_ab.py INPUT_DIR OUT_DIR
+python -c 'import json,sys; print(json.dumps([s for s in json.load(open(sys.argv[1])) if s["id"] != 1000 or s["offset"] == 0]))' OUT_DIR/stationaryReserve-stereo.json > OUT_DIR/prior.json
+node benchmark/source_vision/virtual_four.js OUT_DIR/prior.json OUT_DIR/virtual.json
+```

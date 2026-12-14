@@ -9,6 +9,31 @@ def seq(gap=range(16,21),rival=False):
         rows.append(dict(frame=i,t=t,detections=ds))
     return rows
 class Tests(unittest.TestCase):
+    def test_stationary_kept_in_reserve_not_moving_beam(self):
+        frames=seq(gap=[])
+        result=track(frames,stationary_reserve=True,max_delay=.16)
+        accepted=[p for p in result['observed'] if p['frame']>=12]
+        self.assertGreater(len(accepted),25)
+        self.assertTrue(all(p['index']==1 for p in accepted))
+        for raw,row in zip(frames,filter_candidates(frames,result,'reserve')):
+            self.assertEqual({(d['x'],d['y']) for d in raw['detections']},
+                             {tuple(c[:2]) for c in row['candidates']})
+        self.assertEqual(frames,seq(gap=[]))
+
+    def test_late_backfill_never_promoted(self):
+        # A low frame rate needs 200 ms to collect five observations.
+        fs=seq(gap=[])
+        for f in fs:f['t']=f['frame']/20
+        opts=dict(stationary_reserve=True,max_delay=.16)
+        self.assertTrue(any(p['frame']==0 for p in track(fs)['observed']))
+        result=track(fs,**opts)
+        self.assertGreater(len(result['observed']),30)
+        self.assertTrue(all(.08-1e-8<=p['readyAt']-p['t']<=.16+1e-8 for p in result['observed']))
+        self.assertNotIn(0,[p['frame'] for p in result['observed']])
+        prefix=track(fs[:25],**opts)
+        self.assertEqual(prefix['observed'],[p for p in result['observed'] if p['readyAt']<=fs[24]['t']])
+        self.assertRaises(ValueError,track,fs,max_delay=.01)
+
     def test_gap(self):
         f=seq();r=track(f);obs=r['observed']
         self.assertGreater(len(obs),25)

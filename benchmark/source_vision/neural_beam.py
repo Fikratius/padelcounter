@@ -32,13 +32,21 @@ def quality(p):
     # Confidence is an ordering cue, not a calibrated probability.
     return .55+.25*p['confidence']-.65*bool(p.get('persistentStationary'))
 
-def track(frames,*,gap=.12,lag=.08,beam=32):
+def track(frames,*,gap=.12,lag=.08,beam=32,stationary_reserve=False,max_delay=None):
+    """Optionally isolate persistent detections before beam pruning.
+
+    lag is the minimum age of a published sample; max_delay caps backfill.
+    The unmodified input stays available to filter_candidates in reserve mode.
+    """
+    if max_delay is not None and (not math.isfinite(max_delay) or max_delay<lag):
+        raise ValueError('invalid publication deadline')
     paths=[];published={};timeline=[];last=-math.inf;ambiguous=0
     for f in annotate(frames):
         t=f['t'];fr=f['frame']
         if t<=last:raise ValueError('bad time')
         last=t
-        ds=[{**p,'frame':fr,'t':t,'index':i} for i,p in enumerate(f['detections']) if p['confidence']>=.25]
+        ds=[{**p,'frame':fr,'t':t,'index':i} for i,p in enumerate(f['detections'])
+            if p['confidence']>=.25 and not (stationary_reserve and p['persistentStationary'])]
         proposals=[]
         for h in paths:
             dt=t-h.last['t']
@@ -80,6 +88,7 @@ def track(frames,*,gap=.12,lag=.08,beam=32):
         if best:
             for p in best.obs:
                 if p['t']>t-lag+1e-8 or p['frame'] in published:continue
+                if max_delay is not None and t-p['t']>max_delay+1e-8:continue
                 rivals=[]
                 for h in good[1:]:
                     r=next((x for x in h.obs if x['frame']==p['frame']),None)
