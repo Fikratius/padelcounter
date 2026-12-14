@@ -3,7 +3,7 @@
 // Keep alternative impact histories separate; never average across surfaces.
 // No branch is a verified physical contact or a scoring witness.
 const {predict,tangentUpdate,uncertainty,ray,valid,inCourt,uniqueStereo}=require('./ray-flight');
-const {fitTemporal}=require('./temporal-ray');
+const {fitRecentTemporal}=require('./temporal-ray');
 const norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const R=.0325,G=9.81;
 const modes=['flight','floor','glass','net','racket'];
@@ -70,7 +70,7 @@ function createIMMFlightTracker({maxStereoAge=.18,maxGap=.12,maxSigma=.45,accelN
  function empty(t,status){return {t,status,confirmed:false,identityCertified:false,hypotheses:[]};}
  function start(t,q){
   if(!q){
-   const f=temporal?fitTemporal(history,{maxSigma}):null;
+   const f=temporal?fitRecentTemporal(history,{maxSigma}):null;
    if(!f)return empty(t,'uninitialized');
    states=[{id:++id,x:f.x,P:f.P,stereoT:t,measurementT:t,logWeight:0,mode:'flight',event:null,status:'temporal',temporalAnchor:true}];seed=null;
    return output(t,states,[]);
