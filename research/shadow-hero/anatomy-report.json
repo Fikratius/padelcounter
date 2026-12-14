@@ -1,0 +1,494 @@
+{
+  "schema": "shadow-anatomy-lab/0.1",
+  "source": "synthetic",
+  "sigmaPx": 1,
+  "rows": [
+    {
+      "distanceM": 2,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 0.3333333333333333,
+        "reconstructed": 0.3333333333333333,
+        "mpjpeM": 0.06538449407609515,
+        "p90M": 0.13217002084773122,
+        "depthMaeM": 0.06236640134673113,
+        "elbowMaeDeg": 17.550625458742488,
+        "elbowSamples": 120,
+        "groups": {
+          "torso": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.06823763750373821
+          },
+          "arms": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.06027516870660677
+          },
+          "legs": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.06478753259029699
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 1,
+        "mpjpeM": 0.1440310886177962,
+        "rootRelativeM": 0.12325166423709621,
+        "elbowMaeDeg": 27.553249811896322,
+        "boneLengthResidualM": 0.002065140197375151,
+        "meanReprojectionPx": 1.2218996665581843,
+        "temporalOnlyCount": 0,
+        "observedJointMaeM": 0.1440310886177962,
+        "temporalOnlyMaeM": null
+      }
+    },
+    {
+      "distanceM": 3,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 0.3333333333333333,
+        "reconstructed": 0.3333333333333333,
+        "mpjpeM": 0.14882103398383714,
+        "p90M": 0.304107975486109,
+        "depthMaeM": 0.14568026337210804,
+        "elbowMaeDeg": 42.97295019505578,
+        "elbowSamples": 120,
+        "groups": {
+          "torso": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.15238084619688058
+          },
+          "arms": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.14204109476320453
+          },
+          "legs": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.14848134877838248
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 1,
+        "mpjpeM": 0.1555752574270374,
+        "rootRelativeM": 0.1097598523340737,
+        "elbowMaeDeg": 56.0173464388779,
+        "boneLengthResidualM": 0.0020855368474717085,
+        "meanReprojectionPx": 0.942352641986493,
+        "temporalOnlyCount": 0,
+        "observedJointMaeM": 0.1555752574270374,
+        "temporalOnlyMaeM": null
+      }
+    },
+    {
+      "distanceM": 5,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 0.49722222222222223,
+        "reconstructed": 0.49722222222222223,
+        "mpjpeM": 0.46904625838114195,
+        "p90M": 0.9265011047869792,
+        "depthMaeM": 0.44257451388037095,
+        "elbowMaeDeg": 75.84025349159982,
+        "elbowSamples": 240,
+        "groups": {
+          "torso": {
+            "coverage": 0.4125,
+            "mpjpeM": 0.4721517587473351
+          },
+          "arms": {
+            "coverage": 0.5833333333333334,
+            "mpjpeM": 0.44970424110563073
+          },
+          "legs": {
+            "coverage": 0.5805555555555556,
+            "mpjpeM": 0.4840677417261009
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 1,
+        "mpjpeM": 0.2186437924867512,
+        "rootRelativeM": 0.11017046796918097,
+        "elbowMaeDeg": 58.200925448384794,
+        "boneLengthResidualM": 0.0023141751918904093,
+        "meanReprojectionPx": 0.9040274133338074,
+        "temporalOnlyCount": 0,
+        "observedJointMaeM": 0.2186437924867512,
+        "temporalOnlyMaeM": null
+      }
+    },
+    {
+      "distanceM": 7,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 1,
+        "reconstructed": 1,
+        "mpjpeM": 0.9711060357948293,
+        "p90M": 1.9078364212307142,
+        "depthMaeM": 0.9099120247785406,
+        "elbowMaeDeg": 90.45774497504165,
+        "elbowSamples": 360,
+        "groups": {
+          "torso": {
+            "coverage": 1,
+            "mpjpeM": 0.971672303099993
+          },
+          "arms": {
+            "coverage": 1,
+            "mpjpeM": 0.9364569328481829
+          },
+          "legs": {
+            "coverage": 1,
+            "mpjpeM": 1.0046226041311344
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 1,
+        "mpjpeM": 0.28402087500382484,
+        "rootRelativeM": 0.10927580630935883,
+        "elbowMaeDeg": 58.06952174958357,
+        "boneLengthResidualM": 0.0023840472232508287,
+        "meanReprojectionPx": 1.0554787349990287,
+        "temporalOnlyCount": 0,
+        "observedJointMaeM": 0.28402087500382484,
+        "temporalOnlyMaeM": null
+      }
+    },
+    {
+      "distanceM": 9,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 1,
+        "reconstructed": 1,
+        "mpjpeM": 1.5187252982578214,
+        "p90M": 2.9270156163938315,
+        "depthMaeM": 1.4600409481382137,
+        "elbowMaeDeg": 101.10639825347603,
+        "elbowSamples": 360,
+        "groups": {
+          "torso": {
+            "coverage": 1,
+            "mpjpeM": 1.5407498690877213
+          },
+          "arms": {
+            "coverage": 1,
+            "mpjpeM": 1.4824846723699667
+          },
+          "legs": {
+            "coverage": 1,
+            "mpjpeM": 1.5109167824858631
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 1,
+        "mpjpeM": 0.37856991534553186,
+        "rootRelativeM": 0.10885586047740149,
+        "elbowMaeDeg": 60.77657862072737,
+        "boneLengthResidualM": 0.002875789748201982,
+        "meanReprojectionPx": 1.0030150609260877,
+        "temporalOnlyCount": 0,
+        "observedJointMaeM": 0.37856991534553186,
+        "temporalOnlyMaeM": null
+      }
+    },
+    {
+      "distanceM": 10,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 1,
+        "reconstructed": 1,
+        "mpjpeM": 1.8767015539846423,
+        "p90M": 3.555276151445612,
+        "depthMaeM": 1.817967474688552,
+        "elbowMaeDeg": 104.20928132142676,
+        "elbowSamples": 360,
+        "groups": {
+          "torso": {
+            "coverage": 1,
+            "mpjpeM": 1.8668132851955437
+          },
+          "arms": {
+            "coverage": 1,
+            "mpjpeM": 1.9150811462716453
+          },
+          "legs": {
+            "coverage": 1,
+            "mpjpeM": 1.8580984992757932
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 1,
+        "mpjpeM": 0.3972926934449172,
+        "rootRelativeM": 0.11410224594173204,
+        "elbowMaeDeg": 60.785891102248236,
+        "boneLengthResidualM": 0.003036466637106611,
+        "meanReprojectionPx": 0.988227315735888,
+        "temporalOnlyCount": 0,
+        "observedJointMaeM": 0.3972926934449172,
+        "temporalOnlyMaeM": null
+      }
+    },
+    {
+      "distanceM": 2,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.896875,
+        "both": 0.24097222222222223,
+        "reconstructed": 0.24097222222222223,
+        "mpjpeM": 0.06664807132248932,
+        "p90M": 0.1366742767885972,
+        "depthMaeM": 0.06361234364134691,
+        "elbowMaeDeg": 18.488777703163397,
+        "elbowSamples": 41,
+        "groups": {
+          "torso": {
+            "coverage": 0.23541666666666666,
+            "mpjpeM": 0.06998023463822764
+          },
+          "arms": {
+            "coverage": 0.24027777777777778,
+            "mpjpeM": 0.060048574391923404
+          },
+          "legs": {
+            "coverage": 0.25277777777777777,
+            "mpjpeM": 0.06671460761343766
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 0.9973958333333334,
+        "mpjpeM": 0.1455445915099891,
+        "rootRelativeM": 0.12253937782489371,
+        "elbowMaeDeg": 28.687867604824483,
+        "boneLengthResidualM": 0.001861561202542955,
+        "meanReprojectionPx": 1.2074866336985444,
+        "temporalOnlyCount": 579,
+        "observedJointMaeM": 0.14308538385221187,
+        "temporalOnlyMaeM": 0.16748633030113957
+      }
+    },
+    {
+      "distanceM": 3,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.8925347222222222,
+        "both": 0.23697916666666666,
+        "reconstructed": 0.23697916666666666,
+        "mpjpeM": 0.15289741004200952,
+        "p90M": 0.3163198097464969,
+        "depthMaeM": 0.1497193096337522,
+        "elbowMaeDeg": 42.65991990709648,
+        "elbowSamples": 38,
+        "groups": {
+          "torso": {
+            "coverage": 0.23402777777777778,
+            "mpjpeM": 0.16020352825498116
+          },
+          "arms": {
+            "coverage": 0.23819444444444443,
+            "mpjpeM": 0.1459919851854255
+          },
+          "legs": {
+            "coverage": 0.24166666666666667,
+            "mpjpeM": 0.14555326363472473
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 0.9975694444444444,
+        "mpjpeM": 0.16262545163465983,
+        "rootRelativeM": 0.11137431373258812,
+        "elbowMaeDeg": 56.96011660839782,
+        "boneLengthResidualM": 0.0018951564095801812,
+        "meanReprojectionPx": 0.8966344470207178,
+        "temporalOnlyCount": 605,
+        "observedJointMaeM": 0.1605169095994392,
+        "temporalOnlyMaeM": 0.18054283114386466
+      }
+    },
+    {
+      "distanceM": 5,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9060763888888889,
+        "both": 0.3657986111111111,
+        "reconstructed": 0.3657986111111111,
+        "mpjpeM": 0.4717589248762716,
+        "p90M": 0.9365974217509095,
+        "depthMaeM": 0.44445481798237846,
+        "elbowMaeDeg": 84.991779613876,
+        "elbowSamples": 92,
+        "groups": {
+          "torso": {
+            "coverage": 0.3034722222222222,
+            "mpjpeM": 0.45243287225693496
+          },
+          "arms": {
+            "coverage": 0.42916666666666664,
+            "mpjpeM": 0.47444104812528387
+          },
+          "legs": {
+            "coverage": 0.4270833333333333,
+            "mpjpeM": 0.4965287099517379
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 0.9972222222222222,
+        "mpjpeM": 0.21479046652372635,
+        "rootRelativeM": 0.11252270813974886,
+        "elbowMaeDeg": 58.26389700633573,
+        "boneLengthResidualM": 0.002148729410914205,
+        "meanReprojectionPx": 0.857040579571408,
+        "temporalOnlyCount": 525,
+        "observedJointMaeM": 0.2133617876301391,
+        "temporalOnlyMaeM": 0.22899289537254494
+      }
+    },
+    {
+      "distanceM": 7,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9769097222222223,
+        "both": 0.7168402777777778,
+        "reconstructed": 0.7168402777777778,
+        "mpjpeM": 0.9506583048018996,
+        "p90M": 1.8659009039832775,
+        "depthMaeM": 0.8895821692381664,
+        "elbowMaeDeg": 89.97266865506978,
+        "elbowSamples": 134,
+        "groups": {
+          "torso": {
+            "coverage": 0.7135416666666666,
+            "mpjpeM": 0.9474467821796967
+          },
+          "arms": {
+            "coverage": 0.7229166666666667,
+            "mpjpeM": 0.9605452382596519
+          },
+          "legs": {
+            "coverage": 0.7173611111111111,
+            "mpjpeM": 0.9470836496800383
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 0.9998263888888889,
+        "mpjpeM": 0.2901673648686161,
+        "rootRelativeM": 0.11109839440581361,
+        "elbowMaeDeg": 57.23770363362558,
+        "boneLengthResidualM": 0.00239804745236872,
+        "meanReprojectionPx": 0.9850867395359522,
+        "temporalOnlyCount": 132,
+        "observedJointMaeM": 0.2898202112928014,
+        "temporalOnlyMaeM": 0.3049661010133893
+      }
+    },
+    {
+      "distanceM": 9,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9725694444444445,
+        "both": 0.7267361111111111,
+        "reconstructed": 0.7267361111111111,
+        "mpjpeM": 1.541458024122265,
+        "p90M": 2.942066718374743,
+        "depthMaeM": 1.4811328011717355,
+        "elbowMaeDeg": 84.97469163375649,
+        "elbowSamples": 139,
+        "groups": {
+          "torso": {
+            "coverage": 0.7177083333333333,
+            "mpjpeM": 1.5563686449961547
+          },
+          "arms": {
+            "coverage": 0.7375,
+            "mpjpeM": 1.545196524352952
+          },
+          "legs": {
+            "coverage": 0.7340277777777777,
+            "mpjpeM": 1.5085436053982069
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 0.9998263888888889,
+        "mpjpeM": 0.3775132946233529,
+        "rootRelativeM": 0.1096080102325475,
+        "elbowMaeDeg": 58.80824573756353,
+        "boneLengthResidualM": 0.002755422121312776,
+        "meanReprojectionPx": 0.9189877595855138,
+        "temporalOnlyCount": 157,
+        "observedJointMaeM": 0.3770437472373082,
+        "temporalOnlyMaeM": 0.3942674631368629
+      }
+    },
+    {
+      "distanceM": 10,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9789930555555556,
+        "both": 0.7262152777777777,
+        "reconstructed": 0.7262152777777777,
+        "mpjpeM": 1.8675164004850502,
+        "p90M": 3.5286706031187816,
+        "depthMaeM": 1.8079260180846026,
+        "elbowMaeDeg": 112.28303565901257,
+        "elbowSamples": 119,
+        "groups": {
+          "torso": {
+            "coverage": 0.7256944444444444,
+            "mpjpeM": 1.869016295284627
+          },
+          "arms": {
+            "coverage": 0.7319444444444444,
+            "mpjpeM": 1.8169099935341466
+          },
+          "legs": {
+            "coverage": 0.7215277777777778,
+            "mpjpeM": 1.9158362973042389
+          }
+        }
+      },
+      "anatomy": {
+        "coverage": 0.9998263888888889,
+        "mpjpeM": 0.4201821815762341,
+        "rootRelativeM": 0.11649971339703154,
+        "elbowMaeDeg": 59.18985652505373,
+        "boneLengthResidualM": 0.002929914332860831,
+        "meanReprojectionPx": 0.8989949043742606,
+        "temporalOnlyCount": 120,
+        "observedJointMaeM": 0.4200517867458198,
+        "temporalOnlyMaeM": 0.4263096519821527
+      }
+    }
+  ],
+  "limitations": [
+    "Same synthetic sequence and seeds as previous benchmark, not independent validation.",
+    "Soft fixed-length targets, not exact forward kinematics; generic proportions, no joint-angle limits or learned motion model yet.",
+    "Grounded ankles declared for all benchmark frames; not a contact detector.",
+    "Temporal prior uses previous frame only; no offline smoothing.",
+    "No image detector or real-motion evidence; metricValidated=false for all outputs."
+  ]
+}

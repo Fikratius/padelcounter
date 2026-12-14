@@ -1,0 +1,615 @@
+{
+  "schema": "shadow-body-depth-lab/0.1",
+  "source": "synthetic",
+  "sigmaPx": 1,
+  "assumedAnkleM": 0.1,
+  "sensitivityAnkleM": 0.15,
+  "limitations": [
+    "All synthetic ankles stationary at 0.07m; ground plane prior assumes grounded stance and is invalid for airborne or lifted feet.",
+    "Every output joint lies on a single depth plane; not true 3D articulation or acceptable coaching pose.",
+    "Oracle joint identity, no self-occlusion, no camera calibration error.",
+    "Errors conditional on coverage; never compare error alone."
+  ],
+  "rows": [
+    {
+      "distanceM": 2,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 0.3333333333333333,
+        "reconstructed": 0.3333333333333333,
+        "mpjpeM": 0.06538449407609515,
+        "p90M": 0.13217002084773122,
+        "depthMaeM": 0.06236640134673113,
+        "elbowMaeDeg": 17.550625458742488,
+        "elbowSamples": 120,
+        "groups": {
+          "torso": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.06823763750373821
+          },
+          "arms": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.06027516870660677
+          },
+          "legs": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.06478753259029699
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.3333333333333333,
+        "mpjpeM": 0.08050559423711423,
+        "elbowMaeDeg": 10.455610889683786,
+        "elbowSamples": 120
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.15694118059326972,
+        "elbowMaeDeg": 12.469666104651063,
+        "elbowSamples": 360
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.31605744912280487,
+        "elbowMaeDeg": 12.469666104651019,
+        "elbowSamples": 360
+      }
+    },
+    {
+      "distanceM": 3,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 0.3333333333333333,
+        "reconstructed": 0.3333333333333333,
+        "mpjpeM": 0.14882103398383714,
+        "p90M": 0.304107975486109,
+        "depthMaeM": 0.14568026337210804,
+        "elbowMaeDeg": 42.97295019505578,
+        "elbowSamples": 120,
+        "groups": {
+          "torso": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.15238084619688058
+          },
+          "arms": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.14204109476320453
+          },
+          "legs": {
+            "coverage": 0.3333333333333333,
+            "mpjpeM": 0.14848134877838248
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.3333333333333333,
+        "mpjpeM": 0.09697153099613742,
+        "elbowMaeDeg": 10.92764192621977,
+        "elbowSamples": 120
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.16209643595469322,
+        "elbowMaeDeg": 20.418839481216647,
+        "elbowSamples": 360
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.3931073106622889,
+        "elbowMaeDeg": 20.41883948121678,
+        "elbowSamples": 360
+      }
+    },
+    {
+      "distanceM": 5,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 0.49722222222222223,
+        "reconstructed": 0.49722222222222223,
+        "mpjpeM": 0.46904625838114195,
+        "p90M": 0.9265011047869792,
+        "depthMaeM": 0.44257451388037095,
+        "elbowMaeDeg": 75.84025349159982,
+        "elbowSamples": 240,
+        "groups": {
+          "torso": {
+            "coverage": 0.4125,
+            "mpjpeM": 0.4721517587473351
+          },
+          "arms": {
+            "coverage": 0.5833333333333334,
+            "mpjpeM": 0.44970424110563073
+          },
+          "legs": {
+            "coverage": 0.5805555555555556,
+            "mpjpeM": 0.4840677417261009
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.3235034425902331,
+        "elbowMaeDeg": 14.488311263637431,
+        "elbowSamples": 360
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.2215881896597124,
+        "elbowMaeDeg": 14.48831126363745,
+        "elbowSamples": 360
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.6006340134993458,
+        "elbowMaeDeg": 14.488311263637451,
+        "elbowSamples": 360
+      }
+    },
+    {
+      "distanceM": 7,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 1,
+        "reconstructed": 1,
+        "mpjpeM": 0.9711060357948293,
+        "p90M": 1.9078364212307142,
+        "depthMaeM": 0.9099120247785406,
+        "elbowMaeDeg": 90.45774497504165,
+        "elbowSamples": 360,
+        "groups": {
+          "torso": {
+            "coverage": 1,
+            "mpjpeM": 0.971672303099993
+          },
+          "arms": {
+            "coverage": 1,
+            "mpjpeM": 0.9364569328481829
+          },
+          "legs": {
+            "coverage": 1,
+            "mpjpeM": 1.0046226041311344
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.3579400435268134,
+        "elbowMaeDeg": 12.61874344691862,
+        "elbowSamples": 360
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.28498574507095903,
+        "elbowMaeDeg": 12.61874344691856,
+        "elbowSamples": 360
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.8103473580338812,
+        "elbowMaeDeg": 12.618743446918605,
+        "elbowSamples": 360
+      }
+    },
+    {
+      "distanceM": 9,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 1,
+        "reconstructed": 1,
+        "mpjpeM": 1.5187252982578214,
+        "p90M": 2.9270156163938315,
+        "depthMaeM": 1.4600409481382137,
+        "elbowMaeDeg": 101.10639825347603,
+        "elbowSamples": 360,
+        "groups": {
+          "torso": {
+            "coverage": 1,
+            "mpjpeM": 1.5407498690877213
+          },
+          "arms": {
+            "coverage": 1,
+            "mpjpeM": 1.4824846723699667
+          },
+          "legs": {
+            "coverage": 1,
+            "mpjpeM": 1.5109167824858631
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.6660135145700412,
+        "elbowMaeDeg": 12.642227890836358,
+        "elbowSamples": 360
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.3798980140355687,
+        "elbowMaeDeg": 12.642227890836262,
+        "elbowSamples": 360
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 1.0468711673801567,
+        "elbowMaeDeg": 12.64222789083643,
+        "elbowSamples": 360
+      }
+    },
+    {
+      "distanceM": 10,
+      "dropout": 0,
+      "raw": {
+        "joints": 5760,
+        "any": 1,
+        "both": 1,
+        "reconstructed": 1,
+        "mpjpeM": 1.8767015539846423,
+        "p90M": 3.555276151445612,
+        "depthMaeM": 1.817967474688552,
+        "elbowMaeDeg": 104.20928132142676,
+        "elbowSamples": 360,
+        "groups": {
+          "torso": {
+            "coverage": 1,
+            "mpjpeM": 1.8668132851955437
+          },
+          "arms": {
+            "coverage": 1,
+            "mpjpeM": 1.9150811462716453
+          },
+          "legs": {
+            "coverage": 1,
+            "mpjpeM": 1.8580984992757932
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 1.0408979892839396,
+        "elbowMaeDeg": 12.251088373596687,
+        "elbowSamples": 360
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 0.39902660820544933,
+        "elbowMaeDeg": 12.25108837359668,
+        "elbowSamples": 360
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 1,
+        "mpjpeM": 1.1345358016186278,
+        "elbowMaeDeg": 12.25108837359656,
+        "elbowSamples": 360
+      }
+    },
+    {
+      "distanceM": 2,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.896875,
+        "both": 0.24097222222222223,
+        "reconstructed": 0.24097222222222223,
+        "mpjpeM": 0.06664807132248932,
+        "p90M": 0.1366742767885972,
+        "depthMaeM": 0.06361234364134691,
+        "elbowMaeDeg": 18.488777703163397,
+        "elbowSamples": 41,
+        "groups": {
+          "torso": {
+            "coverage": 0.23541666666666666,
+            "mpjpeM": 0.06998023463822764
+          },
+          "arms": {
+            "coverage": 0.24027777777777778,
+            "mpjpeM": 0.060048574391923404
+          },
+          "legs": {
+            "coverage": 0.25277777777777777,
+            "mpjpeM": 0.06671460761343766
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.32534722222222223,
+        "mpjpeM": 0.08375993531951438,
+        "elbowMaeDeg": 10.687235305690304,
+        "elbowSamples": 114
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 0.884375,
+        "mpjpeM": 0.15503714949086744,
+        "elbowMaeDeg": 11.501805178177579,
+        "elbowSamples": 253
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 0.884375,
+        "mpjpeM": 0.30939580862301524,
+        "elbowMaeDeg": 11.49284428696893,
+        "elbowSamples": 253
+      }
+    },
+    {
+      "distanceM": 3,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.8925347222222222,
+        "both": 0.23697916666666666,
+        "reconstructed": 0.23697916666666666,
+        "mpjpeM": 0.15289741004200952,
+        "p90M": 0.3163198097464969,
+        "depthMaeM": 0.1497193096337522,
+        "elbowMaeDeg": 42.65991990709648,
+        "elbowSamples": 38,
+        "groups": {
+          "torso": {
+            "coverage": 0.23402777777777778,
+            "mpjpeM": 0.16020352825498116
+          },
+          "arms": {
+            "coverage": 0.23819444444444443,
+            "mpjpeM": 0.1459919851854255
+          },
+          "legs": {
+            "coverage": 0.24166666666666667,
+            "mpjpeM": 0.14555326363472473
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.32621527777777776,
+        "mpjpeM": 0.09874819261641654,
+        "elbowMaeDeg": 11.113969098345642,
+        "elbowSamples": 111
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 0.8864583333333333,
+        "mpjpeM": 0.16541699503801247,
+        "elbowMaeDeg": 19.42377752754158,
+        "elbowSamples": 250
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 0.8864583333333333,
+        "mpjpeM": 0.39449818177516915,
+        "elbowMaeDeg": 19.336927095571017,
+        "elbowSamples": 250
+      }
+    },
+    {
+      "distanceM": 5,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9060763888888889,
+        "both": 0.3657986111111111,
+        "reconstructed": 0.3657986111111111,
+        "mpjpeM": 0.4717589248762716,
+        "p90M": 0.9365974217509095,
+        "depthMaeM": 0.44445481798237846,
+        "elbowMaeDeg": 84.991779613876,
+        "elbowSamples": 92,
+        "groups": {
+          "torso": {
+            "coverage": 0.3034722222222222,
+            "mpjpeM": 0.45243287225693496
+          },
+          "arms": {
+            "coverage": 0.42916666666666664,
+            "mpjpeM": 0.47444104812528387
+          },
+          "legs": {
+            "coverage": 0.4270833333333333,
+            "mpjpeM": 0.4965287099517379
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.896875,
+        "mpjpeM": 0.3501502913291002,
+        "elbowMaeDeg": 14.94219269609732,
+        "elbowSamples": 276
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 0.9046875,
+        "mpjpeM": 0.2165871694406933,
+        "elbowMaeDeg": 15.066812539105076,
+        "elbowSamples": 279
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 0.9046875,
+        "mpjpeM": 0.5941495110541525,
+        "elbowMaeDeg": 15.139986020462032,
+        "elbowSamples": 279
+      }
+    },
+    {
+      "distanceM": 7,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9769097222222223,
+        "both": 0.7168402777777778,
+        "reconstructed": 0.7168402777777778,
+        "mpjpeM": 0.9506583048018996,
+        "p90M": 1.8659009039832775,
+        "depthMaeM": 0.8895821692381664,
+        "elbowMaeDeg": 89.97266865506978,
+        "elbowSamples": 134,
+        "groups": {
+          "torso": {
+            "coverage": 0.7135416666666666,
+            "mpjpeM": 0.9474467821796967
+          },
+          "arms": {
+            "coverage": 0.7229166666666667,
+            "mpjpeM": 0.9605452382596519
+          },
+          "legs": {
+            "coverage": 0.7173611111111111,
+            "mpjpeM": 0.9470836496800383
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.9769097222222223,
+        "mpjpeM": 0.38240689760224117,
+        "elbowMaeDeg": 12.16416177029739,
+        "elbowSamples": 336
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 0.9744791666666667,
+        "mpjpeM": 0.29099589391096176,
+        "elbowMaeDeg": 12.226568889047373,
+        "elbowSamples": 335
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 0.9744791666666667,
+        "mpjpeM": 0.81491927413201,
+        "elbowMaeDeg": 12.205902189072352,
+        "elbowSamples": 335
+      }
+    },
+    {
+      "distanceM": 9,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9725694444444445,
+        "both": 0.7267361111111111,
+        "reconstructed": 0.7267361111111111,
+        "mpjpeM": 1.541458024122265,
+        "p90M": 2.942066718374743,
+        "depthMaeM": 1.4811328011717355,
+        "elbowMaeDeg": 84.97469163375649,
+        "elbowSamples": 139,
+        "groups": {
+          "torso": {
+            "coverage": 0.7177083333333333,
+            "mpjpeM": 1.5563686449961547
+          },
+          "arms": {
+            "coverage": 0.7375,
+            "mpjpeM": 1.545196524352952
+          },
+          "legs": {
+            "coverage": 0.7340277777777777,
+            "mpjpeM": 1.5085436053982069
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.9725694444444445,
+        "mpjpeM": 0.761565801649641,
+        "elbowMaeDeg": 12.877533159024873,
+        "elbowSamples": 316
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 0.9703125,
+        "mpjpeM": 0.3778906092953205,
+        "elbowMaeDeg": 12.861317908588541,
+        "elbowSamples": 316
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 0.9703125,
+        "mpjpeM": 1.0432557522425971,
+        "elbowMaeDeg": 12.846405153286067,
+        "elbowSamples": 316
+      }
+    },
+    {
+      "distanceM": 10,
+      "dropout": 0.15,
+      "raw": {
+        "joints": 5760,
+        "any": 0.9789930555555556,
+        "both": 0.7262152777777777,
+        "reconstructed": 0.7262152777777777,
+        "mpjpeM": 1.8675164004850502,
+        "p90M": 3.5286706031187816,
+        "depthMaeM": 1.8079260180846026,
+        "elbowMaeDeg": 112.28303565901257,
+        "elbowSamples": 119,
+        "groups": {
+          "torso": {
+            "coverage": 0.7256944444444444,
+            "mpjpeM": 1.869016295284627
+          },
+          "arms": {
+            "coverage": 0.7319444444444444,
+            "mpjpeM": 1.8169099935341466
+          },
+          "legs": {
+            "coverage": 0.7215277777777778,
+            "mpjpeM": 1.9158362973042389
+          }
+        }
+      },
+      "stereoMedian": {
+        "joints": 5760,
+        "coverage": 0.9789930555555556,
+        "mpjpeM": 1.096106375089012,
+        "elbowMaeDeg": 12.210036427383942,
+        "elbowSamples": 334
+      },
+      "groundPlane": {
+        "joints": 5760,
+        "coverage": 0.9789930555555556,
+        "mpjpeM": 0.42362711551651727,
+        "elbowMaeDeg": 12.22238096878228,
+        "elbowSamples": 334
+      },
+      "groundPlaneSensitivity": {
+        "joints": 5760,
+        "coverage": 0.9789930555555556,
+        "mpjpeM": 1.157748681193829,
+        "elbowMaeDeg": 12.207657902905355,
+        "elbowSamples": 334
+      }
+    }
+  ]
+}

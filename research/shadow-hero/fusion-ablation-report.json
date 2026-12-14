@@ -1,0 +1,199 @@
+{
+  "schema": "shadow-fusion-ablation/0.1",
+  "source": "new CMU recording IDs with virtual projections",
+  "rows": [
+    {
+      "clip": "013/13_10",
+      "distanceM": 3,
+      "frames": 480,
+      "commonJoints": 7497,
+      "commonAngles": 1870,
+      "priorFrames": 431,
+      "coverage": 0.976171875,
+      "metrics": {
+        "generic": {
+          "abs": 0.14874034924566412,
+          "local": 0.165060042294707,
+          "elbow": 37.96548859038212,
+          "knee": 25.744448418569224
+        },
+        "personal": {
+          "abs": 0.12326437457588083,
+          "local": 0.11950996950804317,
+          "elbow": 20.55109653887187,
+          "knee": 7.957018756548925
+        },
+        "full": {
+          "abs": 0.10047474875744548,
+          "local": 0.09654532425386564,
+          "elbow": 18.946452551444672,
+          "knee": 5.969867083283516
+        }
+      }
+    },
+    {
+      "clip": "013/13_10",
+      "distanceM": 7,
+      "frames": 480,
+      "commonJoints": 7612,
+      "commonAngles": 1901,
+      "priorFrames": 455,
+      "coverage": 0.9911458333333333,
+      "metrics": {
+        "generic": {
+          "abs": 0.3187336303107541,
+          "local": 0.17285479471335233,
+          "elbow": 44.4259542512762,
+          "knee": 32.62864177367578
+        },
+        "personal": {
+          "abs": 0.3157959591962518,
+          "local": 0.13755067214301156,
+          "elbow": 23.687180758744233,
+          "knee": 11.153491546155724
+        },
+        "full": {
+          "abs": 0.2927249214813256,
+          "local": 0.1052628705764134,
+          "elbow": 20.400047058560453,
+          "knee": 9.128776873816456
+        }
+      }
+    },
+    {
+      "clip": "013/13_10",
+      "distanceM": 9,
+      "frames": 480,
+      "commonJoints": 7518,
+      "commonAngles": 1878,
+      "priorFrames": 436,
+      "coverage": 0.97890625,
+      "metrics": {
+        "generic": {
+          "abs": 0.7335035677054886,
+          "local": 0.18393162389789028,
+          "elbow": 47.3922671069193,
+          "knee": 39.47577064111723
+        },
+        "personal": {
+          "abs": 0.7359284593541939,
+          "local": 0.1512619892300165,
+          "elbow": 27.316260163047314,
+          "knee": 20.424160851810818
+        },
+        "full": {
+          "abs": 0.6936521011048978,
+          "local": 0.11416904665861982,
+          "elbow": 23.391212812265064,
+          "knee": 17.20008845763918
+        }
+      }
+    },
+    {
+      "clip": "016/16_41",
+      "distanceM": 3,
+      "frames": 80,
+      "commonJoints": 1247,
+      "commonAngles": 312,
+      "priorFrames": 68,
+      "coverage": 0.97421875,
+      "metrics": {
+        "generic": {
+          "abs": 0.16549513392901333,
+          "local": 0.1835072816934617,
+          "elbow": 17.073560922506708,
+          "knee": 26.755492419016075
+        },
+        "personal": {
+          "abs": 0.12540323285485808,
+          "local": 0.11877052410945353,
+          "elbow": 14.588932936676539,
+          "knee": 13.17428948575523
+        },
+        "full": {
+          "abs": 0.10218553805018504,
+          "local": 0.0857436246025259,
+          "elbow": 9.773852032313675,
+          "knee": 12.85261635800795
+        }
+      }
+    },
+    {
+      "clip": "016/16_41",
+      "distanceM": 7,
+      "frames": 80,
+      "commonJoints": 1262,
+      "commonAngles": 315,
+      "priorFrames": 71,
+      "coverage": 0.9859375,
+      "metrics": {
+        "generic": {
+          "abs": 0.4821099342413877,
+          "local": 0.18460188325966945,
+          "elbow": 17.190111769302924,
+          "knee": 31.322057042135736
+        },
+        "personal": {
+          "abs": 0.45694583578935316,
+          "local": 0.13022730246438702,
+          "elbow": 17.56246763779297,
+          "knee": 15.514737201850842
+        },
+        "full": {
+          "abs": 0.4717165598904113,
+          "local": 0.09509053500772345,
+          "elbow": 10.099401202178845,
+          "knee": 14.383724954845418
+        }
+      }
+    },
+    {
+      "clip": "016/16_41",
+      "distanceM": 9,
+      "frames": 80,
+      "commonJoints": 1248,
+      "commonAngles": 312,
+      "priorFrames": 69,
+      "coverage": 0.975,
+      "metrics": {
+        "generic": {
+          "abs": 1.1176220088356017,
+          "local": 0.20124402884979023,
+          "elbow": 22.117328466652413,
+          "knee": 39.25088829727994
+        },
+        "personal": {
+          "abs": 1.1235459272118504,
+          "local": 0.15884767497576022,
+          "elbow": 20.51308813758447,
+          "knee": 26.65712829235361
+        },
+        "full": {
+          "abs": 1.1496697646015868,
+          "local": 0.11018897421408128,
+          "elbow": 12.627302503965147,
+          "knee": 22.385413456874904
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "No real padel, no actual images; injected root path and known rest profile, 1px noise/15% independent dropout.",
+    "New recording IDs absent in prior experiments and training; identity independence not guaranteed. No tuning on these results.",
+    "Generic anatomy vs personal anatomy vs personal+learned, all same root filter; comparison on intersection of valid joints and angles."
+  ],
+  "clips": [
+    {
+      "id": "013/13_10",
+      "sha": "8aeedf45017b7091606a96849e89b1284406f67f",
+      "frames": 599,
+      "originalFrames": 2397
+    },
+    {
+      "id": "016/16_41",
+      "sha": "2a6bc4330e8575667f836a8d04472e0087417ee3",
+      "frames": 40,
+      "originalFrames": 161
+    }
+  ]
+}

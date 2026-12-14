@@ -1,0 +1,1415 @@
+{
+  "schema": "shadow-human-benchmark/0.1",
+  "source": "synthetic",
+  "geometry": {
+    "width": 1280,
+    "height": 800,
+    "hfov": 110,
+    "vfov": 90,
+    "baselineM": 0.12,
+    "heightM": 0.76,
+    "yawDeg": 25,
+    "projection": "rectilinear",
+    "cameraOriginLongitudinalM": 0
+  },
+  "limitations": [
+    "No image pixels or detector; oracle joint correspondence",
+    "Independent Gaussian pixel noise and independent random dropout; no realistic self-occlusion, blur, distortion, net obstruction or synchronization error",
+    "No anatomy fitting or temporal prior; metrics conditional on reconstructed joints",
+    "Distances measured from net along court; 3 lateral positions, both halves"
+  ],
+  "rows": [
+    {
+      "distanceM": 2,
+      "sigmaPx": 0,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 1.4467437473578138e-13,
+      "p90M": 2.9960738838634794e-13,
+      "depthMaeM": 1.3876099343631172e-13,
+      "elbowMaeDeg": 3.7816979177781224e-11,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 1.557523413005345e-13
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 1.1846804674845046e-13
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 1.4872476959360742e-13
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 0,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 4.263617101265362e-13,
+      "p90M": 9.54496170657483e-13,
+      "depthMaeM": 4.1938489718044515e-13,
+      "elbowMaeDeg": 1.0797786368736221e-10,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 4.706230588589598e-13
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 4.700241404993653e-13
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 2.94176582288863e-13
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 0,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.5,
+      "reconstructed": 0.5,
+      "mpjpeM": 3.2514493687844904e-12,
+      "p90M": 6.29894162868627e-12,
+      "depthMaeM": 3.0403439025642835e-12,
+      "elbowMaeDeg": 6.039944840570873e-10,
+      "elbowSamples": 240,
+      "groups": {
+        "torso": {
+          "coverage": 0.4166666666666667,
+          "mpjpeM": 2.856815434379467e-12
+        },
+        "arms": {
+          "coverage": 0.5833333333333334,
+          "mpjpeM": 2.8368872021861697e-12
+        },
+        "legs": {
+          "coverage": 0.5833333333333334,
+          "mpjpeM": 4.229774298818598e-12
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 0,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 7.722880671486311e-12,
+      "p90M": 1.6317650696274068e-11,
+      "depthMaeM": 7.226799868408228e-12,
+      "elbowMaeDeg": 2.229286385121062e-9,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 7.883444951522944e-12
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 7.723301336965901e-12
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 7.401331445933478e-12
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 0,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 1.5014767218905404e-11,
+      "p90M": 2.909604550658624e-11,
+      "depthMaeM": 1.4406361905885647e-11,
+      "elbowMaeDeg": 4.152359009721194e-9,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 1.538634973871663e-11
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 1.3577138155046256e-11
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 1.5709231243141726e-11
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 0,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 1.8946726376211436e-11,
+      "p90M": 4.042771227573327e-11,
+      "depthMaeM": 1.8359475668145504e-11,
+      "elbowMaeDeg": 5.4627483178945924e-9,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 1.997005338156317e-11
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 2.0050458064362397e-11
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 1.5796340677357046e-11
+        }
+      }
+    },
+    {
+      "distanceM": 2,
+      "sigmaPx": 0,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.8987847222222223,
+      "both": 0.24635416666666668,
+      "reconstructed": 0.24635416666666668,
+      "mpjpeM": 1.4472530096273387e-13,
+      "p90M": 2.9960738838634794e-13,
+      "depthMaeM": 1.3875331077513312e-13,
+      "elbowMaeDeg": 4.8220519364922836e-11,
+      "elbowSamples": 46,
+      "groups": {
+        "torso": {
+          "coverage": 0.24930555555555556,
+          "mpjpeM": 1.5529273904688038e-13
+        },
+        "arms": {
+          "coverage": 0.24583333333333332,
+          "mpjpeM": 1.2122761557909624e-13
+        },
+        "legs": {
+          "coverage": 0.24097222222222223,
+          "mpjpeM": 1.4683123779671383e-13
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 0,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.8881944444444444,
+      "both": 0.23559027777777777,
+      "reconstructed": 0.23559027777777777,
+      "mpjpeM": 4.2790918313631756e-13,
+      "p90M": 9.54496170657483e-13,
+      "depthMaeM": 4.2085323190033957e-13,
+      "elbowMaeDeg": 1.0763382566178085e-10,
+      "elbowSamples": 35,
+      "groups": {
+        "torso": {
+          "coverage": 0.23541666666666666,
+          "mpjpeM": 4.709587610671078e-13
+        },
+        "arms": {
+          "coverage": 0.23194444444444445,
+          "mpjpeM": 4.746794178626545e-13
+        },
+        "legs": {
+          "coverage": 0.23958333333333334,
+          "mpjpeM": 2.980283940474083e-13
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 0,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9114583333333334,
+      "both": 0.36180555555555555,
+      "reconstructed": 0.36180555555555555,
+      "mpjpeM": 3.2741197858208666e-12,
+      "p90M": 6.29894162868627e-12,
+      "depthMaeM": 3.0578210042949998e-12,
+      "elbowMaeDeg": 5.364846344946272e-10,
+      "elbowSamples": 96,
+      "groups": {
+        "torso": {
+          "coverage": 0.2982638888888889,
+          "mpjpeM": 2.850154111056298e-12
+        },
+        "arms": {
+          "coverage": 0.4270833333333333,
+          "mpjpeM": 2.8819666156355906e-12
+        },
+        "legs": {
+          "coverage": 0.4236111111111111,
+          "mpjpeM": 4.2665143994056896e-12
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 0,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9744791666666667,
+      "both": 0.7196180555555556,
+      "reconstructed": 0.7196180555555556,
+      "mpjpeM": 7.719941658679964e-12,
+      "p90M": 1.6317650696274068e-11,
+      "depthMaeM": 7.227448715904682e-12,
+      "elbowMaeDeg": 2.122146122129572e-9,
+      "elbowSamples": 132,
+      "groups": {
+        "torso": {
+          "coverage": 0.7184027777777777,
+          "mpjpeM": 7.88088319747329e-12
+        },
+        "arms": {
+          "coverage": 0.7111111111111111,
+          "mpjpeM": 7.737555767630164e-12
+        },
+        "legs": {
+          "coverage": 0.7305555555555555,
+          "mpjpeM": 7.386267807607277e-12
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 0,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9736111111111111,
+      "both": 0.7338541666666667,
+      "reconstructed": 0.7338541666666667,
+      "mpjpeM": 1.510338780114026e-11,
+      "p90M": 2.915308526603342e-11,
+      "depthMaeM": 1.449143462747505e-11,
+      "elbowMaeDeg": 4.500965030114752e-9,
+      "elbowSamples": 148,
+      "groups": {
+        "torso": {
+          "coverage": 0.7309027777777778,
+          "mpjpeM": 1.546646276530641e-11
+        },
+        "arms": {
+          "coverage": 0.7277777777777777,
+          "mpjpeM": 1.3684932703958296e-11
+        },
+        "legs": {
+          "coverage": 0.7458333333333333,
+          "mpjpeM": 1.577589072691015e-11
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 0,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9807291666666667,
+      "both": 0.7194444444444444,
+      "reconstructed": 0.7194444444444444,
+      "mpjpeM": 1.894698877224725e-11,
+      "p90M": 4.004013806127657e-11,
+      "depthMaeM": 1.8359783449020984e-11,
+      "elbowMaeDeg": 5.040977979647784e-9,
+      "elbowSamples": 138,
+      "groups": {
+        "torso": {
+          "coverage": 0.7135416666666666,
+          "mpjpeM": 1.9902384553455756e-11
+        },
+        "arms": {
+          "coverage": 0.7298611111111111,
+          "mpjpeM": 1.9926748794619536e-11
+        },
+        "legs": {
+          "coverage": 0.7208333333333333,
+          "mpjpeM": 1.6063495406257717e-11
+        }
+      }
+    },
+    {
+      "distanceM": 2,
+      "sigmaPx": 0.5,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 0.033650827995240204,
+      "p90M": 0.06859383742028566,
+      "depthMaeM": 0.03205103643228354,
+      "elbowMaeDeg": 9.071927122271932,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.034736445617957835
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.030231690293968785
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.034898730451076256
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 0.5,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 0.07554640328063868,
+      "p90M": 0.15705203777758908,
+      "depthMaeM": 0.07392277212329665,
+      "elbowMaeDeg": 21.68865327835815,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.0789727867059094
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.07070059194867974
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.07353944776205626
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 0.5,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.49982638888888886,
+      "reconstructed": 0.49982638888888886,
+      "mpjpeM": 0.23008258497404818,
+      "p90M": 0.47029509082449006,
+      "depthMaeM": 0.21679071606087486,
+      "elbowMaeDeg": 57.03398914677099,
+      "elbowSamples": 240,
+      "groups": {
+        "torso": {
+          "coverage": 0.41631944444444446,
+          "mpjpeM": 0.22231252960372755
+        },
+        "arms": {
+          "coverage": 0.5833333333333334,
+          "mpjpeM": 0.22998026821154224
+        },
+        "legs": {
+          "coverage": 0.5833333333333334,
+          "mpjpeM": 0.2412757307710955
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 0.5,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 0.4749372938066092,
+      "p90M": 0.964877679237783,
+      "depthMaeM": 0.44483054068776084,
+      "elbowMaeDeg": 78.2974482030463,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 0.47980237736926373
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 0.4587027564419961
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 0.4814416640459061
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 0.5,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 0.7600221160595412,
+      "p90M": 1.5312057889028092,
+      "depthMaeM": 0.7305017134375348,
+      "elbowMaeDeg": 90.89147224698003,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 0.7700137126478453
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 0.7498968666308141
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 0.7501641723116663
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 0.5,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 0.9177097950416173,
+      "p90M": 1.8459522905922563,
+      "depthMaeM": 0.888237371180963,
+      "elbowMaeDeg": 86.32524503702219,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 0.9319418437017987
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 0.9086764265434986
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 0.8982790662193796
+        }
+      }
+    },
+    {
+      "distanceM": 2,
+      "sigmaPx": 0.5,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9003472222222222,
+      "both": 0.25052083333333336,
+      "reconstructed": 0.25052083333333336,
+      "mpjpeM": 0.03146111166024795,
+      "p90M": 0.0650168189219049,
+      "depthMaeM": 0.029993822855461046,
+      "elbowMaeDeg": 8.914824619392142,
+      "elbowSamples": 47,
+      "groups": {
+        "torso": {
+          "coverage": 0.2465277777777778,
+          "mpjpeM": 0.03256103827354444
+        },
+        "arms": {
+          "coverage": 0.24861111111111112,
+          "mpjpeM": 0.029409945571638004
+        },
+        "legs": {
+          "coverage": 0.2604166666666667,
+          "mpjpeM": 0.031336763831666135
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 0.5,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.8913194444444444,
+      "both": 0.24444444444444444,
+      "reconstructed": 0.24444444444444444,
+      "mpjpeM": 0.07586825196151065,
+      "p90M": 0.15639841300011212,
+      "depthMaeM": 0.0742758053962346,
+      "elbowMaeDeg": 17.469571031883337,
+      "elbowSamples": 49,
+      "groups": {
+        "torso": {
+          "coverage": 0.24722222222222223,
+          "mpjpeM": 0.07989442717982684
+        },
+        "arms": {
+          "coverage": 0.24513888888888888,
+          "mpjpeM": 0.06877198222728925
+        },
+        "legs": {
+          "coverage": 0.23819444444444443,
+          "mpjpeM": 0.07481386846512261
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 0.5,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9164930555555556,
+      "both": 0.3651041666666667,
+      "reconstructed": 0.3651041666666667,
+      "mpjpeM": 0.23242365511363516,
+      "p90M": 0.4832861234267626,
+      "depthMaeM": 0.21886516297708847,
+      "elbowMaeDeg": 66.78120699192324,
+      "elbowSamples": 100,
+      "groups": {
+        "torso": {
+          "coverage": 0.3034722222222222,
+          "mpjpeM": 0.229252118438868
+        },
+        "arms": {
+          "coverage": 0.41944444444444445,
+          "mpjpeM": 0.21938200407889258
+        },
+        "legs": {
+          "coverage": 0.4340277777777778,
+          "mpjpeM": 0.24946218355960442
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 0.5,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9788194444444445,
+      "both": 0.7274305555555556,
+      "reconstructed": 0.7274305555555556,
+      "mpjpeM": 0.4760430724938999,
+      "p90M": 0.9678916833631349,
+      "depthMaeM": 0.4461821773734128,
+      "elbowMaeDeg": 74.06519881322565,
+      "elbowSamples": 138,
+      "groups": {
+        "torso": {
+          "coverage": 0.7270833333333333,
+          "mpjpeM": 0.4891234740105276
+        },
+        "arms": {
+          "coverage": 0.7256944444444444,
+          "mpjpeM": 0.4457759138290219
+        },
+        "legs": {
+          "coverage": 0.7298611111111111,
+          "mpjpeM": 0.4800762028735166
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 0.5,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9755208333333333,
+      "both": 0.7234375,
+      "reconstructed": 0.7234375,
+      "mpjpeM": 0.7674762568659905,
+      "p90M": 1.5359285222562085,
+      "depthMaeM": 0.7373823116965186,
+      "elbowMaeDeg": 91.40471341035752,
+      "elbowSamples": 125,
+      "groups": {
+        "torso": {
+          "coverage": 0.7184027777777777,
+          "mpjpeM": 0.7895327414679799
+        },
+        "arms": {
+          "coverage": 0.7194444444444444,
+          "mpjpeM": 0.7325927766045743
+        },
+        "legs": {
+          "coverage": 0.7375,
+          "mpjpeM": 0.7585350317335203
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 0.5,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9720486111111111,
+      "both": 0.7166666666666667,
+      "reconstructed": 0.7166666666666667,
+      "mpjpeM": 0.9310707384474635,
+      "p90M": 1.8575304840919704,
+      "depthMaeM": 0.9018762279728089,
+      "elbowMaeDeg": 86.45539312980333,
+      "elbowSamples": 127,
+      "groups": {
+        "torso": {
+          "coverage": 0.7166666666666667,
+          "mpjpeM": 0.9423214877691645
+        },
+        "arms": {
+          "coverage": 0.7159722222222222,
+          "mpjpeM": 0.9080719633688218
+        },
+        "legs": {
+          "coverage": 0.7173611111111111,
+          "mpjpeM": 0.9315452694310855
+        }
+      }
+    },
+    {
+      "distanceM": 2,
+      "sigmaPx": 1,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 0.06538449407609515,
+      "p90M": 0.13217002084773122,
+      "depthMaeM": 0.06236640134673113,
+      "elbowMaeDeg": 17.550625458742488,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.06823763750373821
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.06027516870660677
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.06478753259029699
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 1,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 0.14882103398383714,
+      "p90M": 0.304107975486109,
+      "depthMaeM": 0.14568026337210804,
+      "elbowMaeDeg": 42.97295019505578,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.15238084619688058
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.14204109476320453
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.14848134877838248
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 1,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.49722222222222223,
+      "reconstructed": 0.49722222222222223,
+      "mpjpeM": 0.46904625838114195,
+      "p90M": 0.9265011047869792,
+      "depthMaeM": 0.44257451388037095,
+      "elbowMaeDeg": 75.84025349159982,
+      "elbowSamples": 240,
+      "groups": {
+        "torso": {
+          "coverage": 0.4125,
+          "mpjpeM": 0.4721517587473351
+        },
+        "arms": {
+          "coverage": 0.5833333333333334,
+          "mpjpeM": 0.44970424110563073
+        },
+        "legs": {
+          "coverage": 0.5805555555555556,
+          "mpjpeM": 0.4840677417261009
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 1,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 0.9711060357948293,
+      "p90M": 1.9078364212307142,
+      "depthMaeM": 0.9099120247785406,
+      "elbowMaeDeg": 90.45774497504165,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 0.971672303099993
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 0.9364569328481829
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 1.0046226041311344
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 1,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 1.5187252982578214,
+      "p90M": 2.9270156163938315,
+      "depthMaeM": 1.4600409481382137,
+      "elbowMaeDeg": 101.10639825347603,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 1.5407498690877213
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 1.4824846723699667
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 1.5109167824858631
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 1,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 1,
+      "mpjpeM": 1.8767015539846423,
+      "p90M": 3.555276151445612,
+      "depthMaeM": 1.817967474688552,
+      "elbowMaeDeg": 104.20928132142676,
+      "elbowSamples": 360,
+      "groups": {
+        "torso": {
+          "coverage": 1,
+          "mpjpeM": 1.8668132851955437
+        },
+        "arms": {
+          "coverage": 1,
+          "mpjpeM": 1.9150811462716453
+        },
+        "legs": {
+          "coverage": 1,
+          "mpjpeM": 1.8580984992757932
+        }
+      }
+    },
+    {
+      "distanceM": 2,
+      "sigmaPx": 1,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.896875,
+      "both": 0.24097222222222223,
+      "reconstructed": 0.24097222222222223,
+      "mpjpeM": 0.06664807132248932,
+      "p90M": 0.1366742767885972,
+      "depthMaeM": 0.06361234364134691,
+      "elbowMaeDeg": 18.488777703163397,
+      "elbowSamples": 41,
+      "groups": {
+        "torso": {
+          "coverage": 0.23541666666666666,
+          "mpjpeM": 0.06998023463822764
+        },
+        "arms": {
+          "coverage": 0.24027777777777778,
+          "mpjpeM": 0.060048574391923404
+        },
+        "legs": {
+          "coverage": 0.25277777777777777,
+          "mpjpeM": 0.06671460761343766
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 1,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.8925347222222222,
+      "both": 0.23697916666666666,
+      "reconstructed": 0.23697916666666666,
+      "mpjpeM": 0.15289741004200952,
+      "p90M": 0.3163198097464969,
+      "depthMaeM": 0.1497193096337522,
+      "elbowMaeDeg": 42.65991990709648,
+      "elbowSamples": 38,
+      "groups": {
+        "torso": {
+          "coverage": 0.23402777777777778,
+          "mpjpeM": 0.16020352825498116
+        },
+        "arms": {
+          "coverage": 0.23819444444444443,
+          "mpjpeM": 0.1459919851854255
+        },
+        "legs": {
+          "coverage": 0.24166666666666667,
+          "mpjpeM": 0.14555326363472473
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 1,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9060763888888889,
+      "both": 0.3657986111111111,
+      "reconstructed": 0.3657986111111111,
+      "mpjpeM": 0.4717589248762716,
+      "p90M": 0.9365974217509095,
+      "depthMaeM": 0.44445481798237846,
+      "elbowMaeDeg": 84.991779613876,
+      "elbowSamples": 92,
+      "groups": {
+        "torso": {
+          "coverage": 0.3034722222222222,
+          "mpjpeM": 0.45243287225693496
+        },
+        "arms": {
+          "coverage": 0.42916666666666664,
+          "mpjpeM": 0.47444104812528387
+        },
+        "legs": {
+          "coverage": 0.4270833333333333,
+          "mpjpeM": 0.4965287099517379
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 1,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9769097222222223,
+      "both": 0.7168402777777778,
+      "reconstructed": 0.7168402777777778,
+      "mpjpeM": 0.9506583048018996,
+      "p90M": 1.8659009039832775,
+      "depthMaeM": 0.8895821692381664,
+      "elbowMaeDeg": 89.97266865506978,
+      "elbowSamples": 134,
+      "groups": {
+        "torso": {
+          "coverage": 0.7135416666666666,
+          "mpjpeM": 0.9474467821796967
+        },
+        "arms": {
+          "coverage": 0.7229166666666667,
+          "mpjpeM": 0.9605452382596519
+        },
+        "legs": {
+          "coverage": 0.7173611111111111,
+          "mpjpeM": 0.9470836496800383
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 1,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9725694444444445,
+      "both": 0.7267361111111111,
+      "reconstructed": 0.7267361111111111,
+      "mpjpeM": 1.541458024122265,
+      "p90M": 2.942066718374743,
+      "depthMaeM": 1.4811328011717355,
+      "elbowMaeDeg": 84.97469163375649,
+      "elbowSamples": 139,
+      "groups": {
+        "torso": {
+          "coverage": 0.7177083333333333,
+          "mpjpeM": 1.5563686449961547
+        },
+        "arms": {
+          "coverage": 0.7375,
+          "mpjpeM": 1.545196524352952
+        },
+        "legs": {
+          "coverage": 0.7340277777777777,
+          "mpjpeM": 1.5085436053982069
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 1,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9789930555555556,
+      "both": 0.7262152777777777,
+      "reconstructed": 0.7262152777777777,
+      "mpjpeM": 1.8675164004850502,
+      "p90M": 3.5286706031187816,
+      "depthMaeM": 1.8079260180846026,
+      "elbowMaeDeg": 112.28303565901257,
+      "elbowSamples": 119,
+      "groups": {
+        "torso": {
+          "coverage": 0.7256944444444444,
+          "mpjpeM": 1.869016295284627
+        },
+        "arms": {
+          "coverage": 0.7319444444444444,
+          "mpjpeM": 1.8169099935341466
+        },
+        "legs": {
+          "coverage": 0.7215277777777778,
+          "mpjpeM": 1.9158362973042389
+        }
+      }
+    },
+    {
+      "distanceM": 2,
+      "sigmaPx": 2,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 0.13158339512641712,
+      "p90M": 0.2700510887556058,
+      "depthMaeM": 0.12556108812171227,
+      "elbowMaeDeg": 32.88166387360909,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.13831902070883476
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.11923464001007215
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.13046089907792707
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 2,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.3333333333333333,
+      "reconstructed": 0.3333333333333333,
+      "mpjpeM": 0.3028074470920753,
+      "p90M": 0.5974513052768217,
+      "depthMaeM": 0.29642313844647195,
+      "elbowMaeDeg": 67.69396854665091,
+      "elbowSamples": 120,
+      "groups": {
+        "torso": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.3091018740430231
+        },
+        "arms": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.2734036312518552
+        },
+        "legs": {
+          "coverage": 0.3333333333333333,
+          "mpjpeM": 0.31962240903039707
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 2,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 0.49027777777777776,
+      "reconstructed": 0.4901041666666667,
+      "mpjpeM": 1.0014228076873213,
+      "p90M": 1.9202931558236536,
+      "depthMaeM": 0.9467426856557645,
+      "elbowMaeDeg": 92.44074694358655,
+      "elbowSamples": 240,
+      "groups": {
+        "torso": {
+          "coverage": 0.4048611111111111,
+          "mpjpeM": 0.9895092127501731
+        },
+        "arms": {
+          "coverage": 0.5833333333333334,
+          "mpjpeM": 0.9718561152165693
+        },
+        "legs": {
+          "coverage": 0.5673611111111111,
+          "mpjpeM": 1.0488246110804023
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 2,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 0.9991319444444444,
+      "mpjpeM": 2.0904902517770156,
+      "p90M": 3.6783422369494745,
+      "depthMaeM": 1.9604968679675727,
+      "elbowMaeDeg": 97.90983341287819,
+      "elbowSamples": 359,
+      "groups": {
+        "torso": {
+          "coverage": 0.9989583333333333,
+          "mpjpeM": 2.16571737971639
+        },
+        "arms": {
+          "coverage": 0.9993055555555556,
+          "mpjpeM": 1.9606153653639682
+        },
+        "legs": {
+          "coverage": 0.9993055555555556,
+          "mpjpeM": 2.0699631596761114
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 2,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 0.9940972222222222,
+      "mpjpeM": 3.2890464152525496,
+      "p90M": 5.496748134149179,
+      "depthMaeM": 3.163814011205282,
+      "elbowMaeDeg": 102.57800630309852,
+      "elbowSamples": 353,
+      "groups": {
+        "torso": {
+          "coverage": 0.9940972222222222,
+          "mpjpeM": 3.3798692339575203
+        },
+        "arms": {
+          "coverage": 0.9958333333333333,
+          "mpjpeM": 3.0700133438233395
+        },
+        "legs": {
+          "coverage": 0.9923611111111111,
+          "mpjpeM": 3.3268824505760213
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 2,
+      "dropout": 0,
+      "frames": 360,
+      "joints": 5760,
+      "any": 1,
+      "both": 1,
+      "reconstructed": 0.9857638888888889,
+      "mpjpeM": 3.9450519656722465,
+      "p90M": 6.301907613284195,
+      "depthMaeM": 3.819776146622212,
+      "elbowMaeDeg": 101.0838686292601,
+      "elbowSamples": 346,
+      "groups": {
+        "torso": {
+          "coverage": 0.9829861111111111,
+          "mpjpeM": 3.9669252965925135
+        },
+        "arms": {
+          "coverage": 0.9895833333333334,
+          "mpjpeM": 4.214009682067498
+        },
+        "legs": {
+          "coverage": 0.9875,
+          "mpjpeM": 3.6319801332541735
+        }
+      }
+    },
+    {
+      "distanceM": 2,
+      "sigmaPx": 2,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.8970486111111111,
+      "both": 0.2404513888888889,
+      "reconstructed": 0.2404513888888889,
+      "mpjpeM": 0.13335967881373773,
+      "p90M": 0.2690068227921729,
+      "depthMaeM": 0.12727173273168849,
+      "elbowMaeDeg": 31.775008678758084,
+      "elbowSamples": 35,
+      "groups": {
+        "torso": {
+          "coverage": 0.24513888888888888,
+          "mpjpeM": 0.14131020924444712
+        },
+        "arms": {
+          "coverage": 0.2298611111111111,
+          "mpjpeM": 0.11693468931941876
+        },
+        "legs": {
+          "coverage": 0.24166666666666667,
+          "mpjpeM": 0.13285277375206722
+        }
+      }
+    },
+    {
+      "distanceM": 3,
+      "sigmaPx": 2,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.896875,
+      "both": 0.2454861111111111,
+      "reconstructed": 0.2454861111111111,
+      "mpjpeM": 0.3056869806657832,
+      "p90M": 0.5939084520346575,
+      "depthMaeM": 0.29945303589119276,
+      "elbowMaeDeg": 55.556814194360484,
+      "elbowSamples": 43,
+      "groups": {
+        "torso": {
+          "coverage": 0.2520833333333333,
+          "mpjpeM": 0.31841351372338805
+        },
+        "arms": {
+          "coverage": 0.2375,
+          "mpjpeM": 0.2680834222787335
+        },
+        "legs": {
+          "coverage": 0.24027777777777778,
+          "mpjpeM": 0.31615216554598596
+        }
+      }
+    },
+    {
+      "distanceM": 5,
+      "sigmaPx": 2,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9076388888888889,
+      "both": 0.3590277777777778,
+      "reconstructed": 0.3590277777777778,
+      "mpjpeM": 0.9389473686905931,
+      "p90M": 1.7904793694548986,
+      "depthMaeM": 0.8871046970309824,
+      "elbowMaeDeg": 82.84193148558931,
+      "elbowSamples": 85,
+      "groups": {
+        "torso": {
+          "coverage": 0.29791666666666666,
+          "mpjpeM": 0.8924355325025949
+        },
+        "arms": {
+          "coverage": 0.4152777777777778,
+          "mpjpeM": 0.9417027340833549
+        },
+        "legs": {
+          "coverage": 0.425,
+          "mpjpeM": 1.0014628048743026
+        }
+      }
+    },
+    {
+      "distanceM": 7,
+      "sigmaPx": 2,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9770833333333333,
+      "both": 0.7269097222222223,
+      "reconstructed": 0.7262152777777777,
+      "mpjpeM": 2.0534566440272384,
+      "p90M": 3.6407716931499055,
+      "depthMaeM": 1.9231452818473314,
+      "elbowMaeDeg": 102.72273544340229,
+      "elbowSamples": 132,
+      "groups": {
+        "torso": {
+          "coverage": 0.7270833333333333,
+          "mpjpeM": 2.1064588928989263
+        },
+        "arms": {
+          "coverage": 0.7229166666666667,
+          "mpjpeM": 2.076205979998697
+        },
+        "legs": {
+          "coverage": 0.7277777777777777,
+          "mpjpeM": 1.9249559113138865
+        }
+      }
+    },
+    {
+      "distanceM": 9,
+      "sigmaPx": 2,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.9758680555555556,
+      "both": 0.7296875,
+      "reconstructed": 0.7248263888888888,
+      "mpjpeM": 3.3108132215386337,
+      "p90M": 5.4372922985126255,
+      "depthMaeM": 3.1838034415989025,
+      "elbowMaeDeg": 107.21700663618677,
+      "elbowSamples": 125,
+      "groups": {
+        "torso": {
+          "coverage": 0.7204861111111112,
+          "mpjpeM": 3.316226159342597
+        },
+        "arms": {
+          "coverage": 0.7243055555555555,
+          "mpjpeM": 3.1686760275201
+        },
+        "legs": {
+          "coverage": 0.7340277777777777,
+          "mpjpeM": 3.440441648613477
+        }
+      }
+    },
+    {
+      "distanceM": 10,
+      "sigmaPx": 2,
+      "dropout": 0.15,
+      "frames": 360,
+      "joints": 5760,
+      "any": 0.978125,
+      "both": 0.7213541666666666,
+      "reconstructed": 0.7121527777777777,
+      "mpjpeM": 4.167891216391322,
+      "p90M": 6.553078402252999,
+      "depthMaeM": 4.034516804582736,
+      "elbowMaeDeg": 104.46297620390465,
+      "elbowSamples": 140,
+      "groups": {
+        "torso": {
+          "coverage": 0.7010416666666667,
+          "mpjpeM": 4.201187312891774
+        },
+        "arms": {
+          "coverage": 0.7444444444444445,
+          "mpjpeM": 3.9188405103111275
+        },
+        "legs": {
+          "coverage": 0.7020833333333333,
+          "mpjpeM": 4.365475329233573
+        }
+      }
+    }
+  ]
+}

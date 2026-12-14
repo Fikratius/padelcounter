@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict"),A=require("./anatomy-lab.js"),B=require("./human-benchmark.js"),E=require("./evaluate-anatomy.js");
+assert.equal(A.fit({}).status,"unavailable");
+const ref=B.reference(1,5,0,12),o=B.observe(ref,1,0,0,()=>.5,B.cameras()),p=A.fit(o,null,{grounded:true});
+assert.ok(Object.values(p.joints).every(j=>!j.metricValidated&&j.xyz.every(Number.isFinite)));
+assert.equal(p.depthAnchor,"grounded-ankles");
+assert.equal(A.fit(o,null,{grounded:false}).depthAnchor,"stereo-median");
+const report=A.run();assert.equal(report.rows.length,12);assert.ok(report.rows.every(r=>r.anatomy.boneLengthResidualM<.01));
+const fixture={schema:"shadow-evaluation/0.1",captureMode:"virtual-image",matchId:"fixture",clockId:"fixture-clock",calibrationId:"nominal",referenceIndependent:true,samples:[{t:0,playerId:"p",reference:ref,observations:o,grounded:true}]};
+const x=E.run(fixture);assert.equal(x.coachingAllowed,false);assert.ok(x.metrics.coverage>0);assert.ok(x.metrics.commonStereoCount>0);
+const changed=JSON.parse(JSON.stringify(fixture));changed.samples[0].reference.head[0]+=1;
+assert.equal(JSON.stringify(E.run(changed).outputs),JSON.stringify(x.outputs),"reference leakage");
+const gap=JSON.parse(JSON.stringify(fixture));gap.samples.push({t:1,playerId:"p",reference:ref,observations:{}});assert.equal(E.run(gap).outputs[1].fit.status,"unavailable");
+console.log("Anatomy checks passed; reference isolation and coaching gate verified");

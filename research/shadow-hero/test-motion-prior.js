@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict"),B=require("./human-benchmark.js"),M=require("./motion-prior.js");
+const make=(i,t=i/50)=>({t,grounded:true,observations:B.observe(B.reference(1,5,0,i),1,0,0,()=>.5,B.cameras())});
+const rows=Array.from({length:12},(_,i)=>make(i));
+const fit=M.reconstruct(rows);assert.equal(fit.frames.length,12);
+assert.ok(fit.frames.every(f=>!f.coachingAllowed&&Object.values(f.joints).every(j=>!j.metricValidated&&j.xyz.every(Number.isFinite))));
+assert.ok(fit.frames.some(f=>f.limbs.re?.alternatives>=1));
+assert.throws(()=>M.reconstruct([rows[1],rows[0]]));
+const gap=M.reconstruct([rows[0],{t:1,observations:{}}]);assert.equal(Object.keys(gap.frames[1].joints).length,0);
+const hidden=rows.map((r,i)=>i===0?r:{...r,observations:{...r.observations,rw:[]}});
+const h=M.reconstruct(hidden);assert.equal(h.frames[11].joints.rw,undefined);
+const c=(x,cost)=>({p:[x,0,0],q:[x,1,0],local:[[x,0,0],[x,1,0]],theta:90+x,cost});
+const states=[[c(0,0),c(1,2)],[c(0,0),c(1,0)],[c(1,0)]];
+const best=M.path(states,[0,.02,.04]);assert.equal(best.length,3);assert.equal(best[0].p[0],1,"later evidence must affect earlier path");
+const altered=rows.map(r=>({...r,reference:{head:[999,0,0]}}));assert.equal(JSON.stringify(M.reconstruct(altered)),JSON.stringify(fit));
+console.log("Motion prior checks passed: retrospective path, gap reset, occlusion age, reference isolation, coaching gate");
