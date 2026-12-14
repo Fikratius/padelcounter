@@ -1,0 +1,44 @@
+{
+  "samples": 9745,
+  "tracklets": 3274,
+  "assignedTracklets": 1222,
+  "detections": 35505,
+  "assignedDetections": 19052,
+  "fullRosterSamples": 492,
+  "teamFormationSamples": 485,
+  "perPlayer": {
+    "0": 5488,
+    "1": 3902,
+    "3": 6561,
+    "2": 3101
+  },
+  "initializedAt": 2.4,
+  "rejected": {
+    "short_tracklet": 1484,
+    "appearance_distance": 456,
+    "overlap_conflict": 51,
+    "appearance_ambiguity": 60,
+    "motion_conflict": 1
+  },
+  "identityCertified": false,
+  "scoreEligible": false,
+  "offline": true,
+  "anchorBank": true,
+  "feature": "color",
+  "globalAssignment": false,
+  "graphAssignment": false,
+  "signedGraph": false,
+  "probabilistic": false,
+  "solver": null,
+  "localTracklets": {
+    "samples": 9745,
+    "created": 3274,
+    "links": 31884,
+    "recovered": 4609,
+    "ambiguous": 253,
+    "expired": 3268,
+    "identityCertified": false
+  },
+  "partialRosterSamples": 8413,
+  "mixedTeamSamples": 2436
+}

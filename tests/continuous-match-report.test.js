@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {report}=require('../benchmark/source_vision/continuous_match_report');
+const a=[['black','white'],['orange','red']],b=[['black','orange'],['red','white']];
+const m={duration:20,playerSamples:6};
+const f=[a,a,a,b,b,b].map((formation,t)=>({t,formation}));
+const v={events:[{kind:'serve_candidate',id:'a',t:2.5,side:-1,conditionalTeam:0,confirmed:false},{kind:'serve_candidate',id:'b',t:6,side:-1,conditionalTeam:0,confirmed:false},{kind:'serve_candidate',id:'c',t:7,side:-1,conditionalTeam:0,confirmed:false}]};
+const r=report(m,v,[{t:2.5,side:-1,continuation:{status:'possible_cross_court_followup'}},{t:6,side:-1,continuation:{status:'possible_cross_court_followup'}},{t:7,side:-1,continuation:{status:'preparation_or_unresolved'}}],f,{frames:1000});
+assert.equal(r.officialScore,null);assert.equal(r.confirmedPoints,0);
+assert.equal(r.counts.pair_reconfiguration_candidate,1);assert.equal(r.counts.serve_candidate,2);
+assert.equal(r.counts.preparation_or_unresolved_candidate,1);
+assert.equal(r.journal.find(e=>e.id==='b').conditionalTeam,null);
+assert(r.journal.every(e=>e.scoreEligible===false));
+console.log('Continuous match report: reconfiguration, stale team suppression, serve ambiguity and no score invention passed');

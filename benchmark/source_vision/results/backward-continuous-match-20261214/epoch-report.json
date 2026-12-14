@@ -1,0 +1,72 @@
+{
+  "samples": 99,
+  "complete": 60,
+  "events": [
+    {
+      "kind": "initial_formation_candidate",
+      "t": 0,
+      "readyAt": 120,
+      "lastPriorObservation": null,
+      "formation": [
+        [
+          "black",
+          "white"
+        ],
+        [
+          "orange",
+          "red"
+        ]
+      ],
+      "previousFormation": null,
+      "samples": 3,
+      "confirmed": false,
+      "identityCertified": false,
+      "scoreEligible": false,
+      "resetScore": false
+    },
+    {
+      "kind": "pair_reconfiguration_candidate",
+      "t": 1215,
+      "readyAt": 1245,
+      "lastPriorObservation": 1185,
+      "formation": [
+        [
+          "black",
+          "orange"
+        ],
+        [
+          "red",
+          "white"
+        ]
+      ],
+      "previousFormation": [
+        [
+          "black",
+          "white"
+        ],
+        [
+          "orange",
+          "red"
+        ]
+      ],
+      "samples": 3,
+      "confirmed": false,
+      "identityCertified": false,
+      "scoreEligible": false,
+      "resetScore": false
+    }
+  ],
+  "current": [
+    [
+      "black",
+      "orange"
+    ],
+    [
+      "red",
+      "white"
+    ]
+  ],
+  "pending": null,
+  "scoreEligible": false,
+  "officialScore": null
+}

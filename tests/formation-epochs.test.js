@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {createFormationEpochs}=require('../engine/integration/formation-epochs');
+const m=createFormationEpochs({minSamples:3,maxGap:5});
+const a=[['black','white'],['orange','red']],b=[a[1],a[0]],c=[['black','orange'],['white','red']];
+for(const [i,f] of [a,a,a,b,null,b,b,c,c,c].entries())m.push({t:i,formation:f});
+const r=m.report();
+assert.deepEqual(r.events.map(e=>e.kind),['initial_formation_candidate','side_change_candidate','pair_reconfiguration_candidate']);
+assert(r.events.every(e=>e.confirmed===false&&e.resetScore===false));
+assert.equal(r.officialScore,null);
+const n=createFormationEpochs({minSamples:3,maxGap:5});
+n.push({t:0,formation:a});n.push({t:1,formation:a});n.push({t:12,formation:a});assert.equal(n.report().events.length,0);
+console.log('Formation epochs: side swap, partner reconfiguration, missing samples and no score reset passed');

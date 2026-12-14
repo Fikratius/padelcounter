@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "frames": 219402,
+    "mono": 16018,
+    "stereo": 11894,
+    "blind": 191490,
+    "strong": 11382,
+    "bootstrap": {
+      "support": 13473,
+      "side_change": 1741,
+      "no_physical_fit": 1316
+    }
+  },
+  "scoreEligible": false,
+  "limitations": [
+    "Full simulated ray archive, not actual sensor images.",
+    "Temporal fit conditional, not a measured point.",
+    "Track fragment IDs are not independently certified ball identity."
+  ]
+}
