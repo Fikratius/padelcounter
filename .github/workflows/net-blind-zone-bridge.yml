@@ -19,6 +19,10 @@ on:
       - 'tests/continuous-rally-tracking.test.js'
       - 'engine/integration/rally-segmentation.js'
       - 'tests/rally-segmentation.test.js'
+      - 'engine/vision/player-identity.js'
+      - 'engine/integration/terminal-verification.js'
+      - 'benchmark/source_vision/reference_coverage.js'
+      - 'tests/evidence-quality.test.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +45,7 @@ jobs:
           node tests/joint-ball-game.test.js
           node tests/continuous-rally-tracking.test.js
           node tests/rally-segmentation.test.js
+          node tests/evidence-quality.test.js
       - run: |
           set -euo pipefail
           ARCHIVE=benchmark/source_vision/results/padelvic-49226794704/replay
