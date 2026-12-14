@@ -1,0 +1,5685 @@
+{
+  "windows": [
+    {
+      "id": 4,
+      "start": 63.4,
+      "end": 64.7,
+      "frames": 66,
+      "candidatePairs": 419,
+      "selected": 36,
+      "newOnly": 8,
+      "common": 28,
+      "commonWithin25cm": 28,
+      "fragments": [
+        25,
+        11
+      ],
+      "paths": [
+        {
+          "xyz": [
+            4.360554145077941,
+            2.1413656930525127,
+            0.545934981761961
+          ],
+          "sep": 0.02431487775054619,
+          "a": [
+            678.709,
+            603.4
+          ],
+          "b": [
+            668.646,
+            768.291
+          ],
+          "frame": 3173,
+          "gopro_frame": 3805,
+          "clockResidual": 0.004153368298368321,
+          "angle": 0.12214640583073161,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8541107334967228,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.378419019418644,
+            2.256254096136396,
+            0.4172490068540071
+          ],
+          "sep": 0.009946462954888154,
+          "a": [
+            680.759,
+            610.611
+          ],
+          "b": [
+            672.154,
+            773.385
+          ],
+          "frame": 3174,
+          "gopro_frame": 3806,
+          "clockResidual": 0.0008351437451494803,
+          "angle": 0.12022091476600975,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9403212222706712,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.388598058019038,
+            2.3820440590137624,
+            0.2679134076236265
+          ],
+          "sep": 0.016729623249325414,
+          "a": [
+            683.157,
+            619.02
+          ],
+          "b": [
+            673.725,
+            779.686
+          ],
+          "frame": 3175,
+          "gopro_frame": 3807,
+          "clockResidual": -0.002483080808083571,
+          "angle": 0.11807336854453378,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8996222605040476,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.401269147784003,
+            2.4389105299618956,
+            0.1594494240879003
+          ],
+          "sep": 0.02028267275335779,
+          "a": [
+            685.157,
+            626.608
+          ],
+          "b": [
+            675.327,
+            786.184
+          ],
+          "frame": 3176,
+          "gopro_frame": 3808,
+          "clockResidual": -0.005801305361309517,
+          "angle": 0.11672800902218627,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8783039634798533,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.434775391266435,
+            2.270659080308005,
+            0.17384691390147244
+          ],
+          "sep": 0.007813305657523004,
+          "a": [
+            687.128,
+            633.298
+          ],
+          "b": [
+            678.847,
+            794.881
+          ],
+          "frame": 3177,
+          "gopro_frame": 3810,
+          "clockResidual": 0.007563803418804582,
+          "angle": 0.11772246230355486,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.953120166054862,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.445959644315641,
+            2.264405744514776,
+            0.24166468618041081
+          ],
+          "sep": 0.01389500947021889,
+          "a": [
+            688.48,
+            627.1
+          ],
+          "b": [
+            679.569,
+            789.086
+          ],
+          "frame": 3178,
+          "gopro_frame": 3811,
+          "clockResidual": 0.004245578865578636,
+          "angle": 0.11842209018298804,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9166299431786866,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.462189012729867,
+            2.176430476133337,
+            0.3571464356469578
+          ],
+          "sep": 0.02057366980641357,
+          "a": [
+            689.927,
+            620.164
+          ],
+          "b": [
+            680.408,
+            783.776
+          ],
+          "frame": 3179,
+          "gopro_frame": 3812,
+          "clockResidual": 0.000927354312359796,
+          "angle": 0.12003360965423822,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8765579811615185,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.471607846093004,
+            2.1461874023163663,
+            0.430012569091347
+          ],
+          "sep": 0.019998083698714492,
+          "a": [
+            690.633,
+            614.531
+          ],
+          "b": [
+            681.212,
+            778.827
+          ],
+          "frame": 3180,
+          "gopro_frame": 3813,
+          "clockResidual": -0.0023908702408661497,
+          "angle": 0.12093532110773238,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.880011497807713,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.479263931210662,
+            2.1988264530685564,
+            0.45371984946286803
+          ],
+          "sep": 0.02105527520819833,
+          "a": [
+            691.722,
+            609.741
+          ],
+          "b": [
+            682.138,
+            773.466
+          ],
+          "frame": 3181,
+          "gopro_frame": 3814,
+          "clockResidual": -0.0057090947940920955,
+          "angle": 0.12088185365467417,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8736683487508101,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.4986647038162975,
+            2.342603522326759,
+            0.49681857371912397
+          ],
+          "sep": 0.013076826826832373,
+          "a": [
+            693.957,
+            598.957
+          ],
+          "b": [
+            685.094,
+            760.962
+          ],
+          "frame": 3183,
+          "gopro_frame": 3817,
+          "clockResidual": 0.0043377894327960576,
+          "angle": 0.12051137769362914,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9215390390390057,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.510430561320387,
+            2.2930069677298164,
+            0.5683094063686904
+          ],
+          "sep": 0.014383484838124641,
+          "a": [
+            694.938,
+            594.292
+          ],
+          "b": [
+            686.0,
+            757.217
+          ],
+          "frame": 3184,
+          "gopro_frame": 3818,
+          "clockResidual": 0.0010195648795701118,
+          "angle": 0.12149484703567381,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9136990909712521,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.522274492443971,
+            2.27689818708218,
+            0.6206326191610474
+          ],
+          "sep": 0.01526183320169597,
+          "a": [
+            696.093,
+            589.93
+          ],
+          "b": [
+            687.091,
+            753.273
+          ],
+          "frame": 3185,
+          "gopro_frame": 3819,
+          "clockResidual": -0.0022986596736629394,
+          "angle": 0.12210423243595374,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9084290007898241,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.529799159776607,
+            2.282927869492373,
+            0.6530895525790519
+          ],
+          "sep": 0.020105669227206954,
+          "a": [
+            697.13,
+            586.478
+          ],
+          "b": [
+            687.61,
+            749.902
+          ],
+          "frame": 3186,
+          "gopro_frame": 3820,
+          "clockResidual": -0.00561688422688178,
+          "angle": 0.12238489654521495,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8793659846367583,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.550619557698042,
+            2.378866880415049,
+            0.6790300741378057
+          ],
+          "sep": 0.014052741712077148,
+          "a": [
+            699.386,
+            579.705
+          ],
+          "b": [
+            690.444,
+            741.944
+          ],
+          "frame": 3188,
+          "gopro_frame": 3823,
+          "clockResidual": 0.004429999999999268,
+          "angle": 0.12207349535499945,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.915683549727537,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.562938088851826,
+            2.3845979412028795,
+            0.7029382349880922
+          ],
+          "sep": 0.015291427319696894,
+          "a": [
+            700.745,
+            577.128
+          ],
+          "b": [
+            691.683,
+            739.39
+          ],
+          "frame": 3189,
+          "gopro_frame": 3824,
+          "clockResidual": 0.001111775446773322,
+          "angle": 0.12226908303503574,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9082514360818186,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.57261216868321,
+            2.37262027416626,
+            0.7338590657344612
+          ],
+          "sep": 0.01772936746574226,
+          "a": [
+            701.809,
+            574.638
+          ],
+          "b": [
+            692.512,
+            737.186
+          ],
+          "frame": 3190,
+          "gopro_frame": 3825,
+          "clockResidual": -0.0022064491064455183,
+          "angle": 0.12263839069152506,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8936237952055464,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.5831325332316695,
+            2.3548246627610636,
+            0.7622969275667759
+          ],
+          "sep": 0.020303613598725578,
+          "a": [
+            702.955,
+            572.636
+          ],
+          "b": [
+            693.415,
+            735.537
+          ],
+          "frame": 3191,
+          "gopro_frame": 3826,
+          "clockResidual": -0.0055246736596785695,
+          "angle": 0.12301961864099686,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8781783184076466,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.595391349397637,
+            2.455325850959885,
+            0.7335254959586548
+          ],
+          "sep": 0.012151635547235981,
+          "a": [
+            704.238,
+            571.095
+          ],
+          "b": [
+            695.489,
+            732.533
+          ],
+          "frame": 3192,
+          "gopro_frame": 3828,
+          "clockResidual": 0.007840435120428424,
+          "angle": 0.1221368254321863,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9270901867165842,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.607334480692252,
+            2.4293909622979406,
+            0.7610341895126878
+          ],
+          "sep": 0.012930695604459917,
+          "a": [
+            705.409,
+            569.545
+          ],
+          "b": [
+            696.622,
+            731.422
+          ],
+          "frame": 3193,
+          "gopro_frame": 3829,
+          "clockResidual": 0.004522210567216689,
+          "angle": 0.12255594127122363,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9224158263732405,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.617951734915774,
+            2.4427411607172376,
+            0.760863541238542
+          ],
+          "sep": 0.016662801851506894,
+          "a": [
+            706.775,
+            568.975
+          ],
+          "b": [
+            697.596,
+            730.702
+          ],
+          "frame": 3194,
+          "gopro_frame": 3830,
+          "clockResidual": 0.0012039860139907432,
+          "angle": 0.12246852215116984,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9000231888909587,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.62724314645449,
+            2.4467270656162583,
+            0.7646495404715585
+          ],
+          "sep": 0.0149389767531622,
+          "a": [
+            707.674,
+            568.442
+          ],
+          "b": [
+            698.69,
+            730.119
+          ],
+          "frame": 3195,
+          "gopro_frame": 3831,
+          "clockResidual": -0.0021142385392352026,
+          "angle": 0.12248055605082855,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9103661394810267,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.636323081089595,
+            2.460622840968923,
+            0.7607586694098929
+          ],
+          "sep": 0.01895430897793505,
+          "a": [
+            708.895,
+            568.211
+          ],
+          "b": [
+            699.487,
+            729.718
+          ],
+          "frame": 3196,
+          "gopro_frame": 3832,
+          "clockResidual": -0.005432463092461148,
+          "angle": 0.12235365551913756,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8862741461323898,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.649204927684041,
+            2.472727965130015,
+            0.7531716525498102
+          ],
+          "sep": 0.009434586590286346,
+          "a": [
+            709.8,
+            568.457
+          ],
+          "b": [
+            701.413,
+            729.717
+          ],
+          "frame": 3197,
+          "gopro_frame": 3834,
+          "clockResidual": 0.00793264568765295,
+          "angle": 0.12221244942513672,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9433924804582818,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.662349295630831,
+            2.4643868451749293,
+            0.7524177275252595
+          ],
+          "sep": 0.014019516233856373,
+          "a": [
+            711.4,
+            568.875
+          ],
+          "b": [
+            702.558,
+            730.269
+          ],
+          "frame": 3198,
+          "gopro_frame": 3835,
+          "clockResidual": 0.004614421134419899,
+          "angle": 0.12225060572634185,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            5,
+            0
+          ],
+          "rank": 1.9158829025968618,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            4.671196470069145,
+            2.4711568481669177,
+            0.7400763617693182
+          ],
+          "sep": 0.014657256599922307,
+          "a": [
+            712.4,
+            569.778
+          ],
+          "b": [
+            703.5,
+            731.043
+          ],
+          "frame": 3199,
+          "gopro_frame": 3836,
+          "clockResidual": 0.001296196581201059,
+          "angle": 0.12208942650770964,
+          "source": "two_source_rays",
+          "neuralCue": 1.9877329782645492,
+          "rawIndices": [
+            0,
+            1
+          ],
+          "rank": 1.8997894386650154,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.672019608367129,
+            6.706774429300856,
+            1.0063223226684546
+          ],
+          "sep": 0.026384212896177886,
+          "a": [
+            801.71,
+            413.129
+          ],
+          "b": [
+            791.931,
+            529.897
+          ],
+          "frame": 3212,
+          "gopro_frame": 3852,
+          "clockResidual": 0.008209277389283898,
+          "angle": 0.1000504476679629,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8416947226229328,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.727108398712458,
+            6.906658153835789,
+            1.0195962685313482
+          ],
+          "sep": 0.03257720482417559,
+          "a": [
+            805.686,
+            407.571
+          ],
+          "b": [
+            795.517,
+            522.621
+          ],
+          "frame": 3213,
+          "gopro_frame": 3853,
+          "clockResidual": 0.004891052836043741,
+          "angle": 0.09911231040357976,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8045367710549465,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.8027295259690375,
+            7.122967538537904,
+            1.0436094701353968
+          ],
+          "sep": 0.035731158682928026,
+          "a": [
+            811.0,
+            400.982
+          ],
+          "b": [
+            800.756,
+            514.195
+          ],
+          "frame": 3214,
+          "gopro_frame": 3854,
+          "clockResidual": 0.0015728282828320062,
+          "angle": 0.09814809749718027,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.785613047902432,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.9456557094143605,
+            7.608010550586058,
+            1.0698702083408453
+          ],
+          "sep": 0.04057492639025962,
+          "a": [
+            820.333,
+            388.778
+          ],
+          "b": [
+            810.04,
+            498.0
+          ],
+          "frame": 3216,
+          "gopro_frame": 3856,
+          "clockResidual": -0.005063620823619885,
+          "angle": 0.09592969911444713,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            17
+          ],
+          "rank": 1.7565504416584423,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.172664840279573,
+            8.368068861655232,
+            1.0757382955780597
+          ],
+          "sep": 0.05753531077188103,
+          "a": [
+            834.5,
+            373.4
+          ],
+          "b": [
+            823.5,
+            476.688
+          ],
+          "frame": 3219,
+          "gopro_frame": 3860,
+          "clockResidual": 0.0016650388500494273,
+          "angle": 0.09245603977014724,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.654788135368714,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.242176997739421,
+            8.71222257817735,
+            1.0174451028833302
+          ],
+          "sep": 0.05838919684265392,
+          "a": [
+            837.846,
+            371.026
+          ],
+          "b": [
+            826.943,
+            471.829
+          ],
+          "frame": 3220,
+          "gopro_frame": 3861,
+          "clockResidual": -0.0016531857031907293,
+          "angle": 0.09077307251288153,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.6496648189440766,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.513236421348457,
+            9.79821712318476,
+            0.8651812590575791
+          ],
+          "sep": 0.0060535759054611725,
+          "a": [
+            849.267,
+            362.033
+          ],
+          "b": [
+            842.636,
+            455.523
+          ],
+          "frame": 3223,
+          "gopro_frame": 3865,
+          "clockResidual": 0.005075473970478583,
+          "angle": 0.08595955626784561,
+          "source": "two_source_rays",
+          "neuralCue": 1.7691827796032427,
+          "rawIndices": [
+            0,
+            4
+          ],
+          "rank": 1.7328613241704756,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.532857626541496,
+            9.8773537578444,
+            0.8495974683080996
+          ],
+          "sep": 0.06652037504255885,
+          "a": [
+            852.182,
+            361.727
+          ],
+          "b": [
+            841.444,
+            454.667
+          ],
+          "frame": 3224,
+          "gopro_frame": 3866,
+          "clockResidual": 0.0017572494172384268,
+          "angle": 0.08554337561110896,
+          "source": "two_source_rays",
+          "neuralCue": 1.0705447911575952,
+          "rawIndices": [
+            1,
+            16
+          ],
+          "rank": 0.6714225409022421,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.57265180871503,
+            9.98103808924468,
+            0.8039109809536722
+          ],
+          "sep": 0.06337506789997632,
+          "a": [
+            854.12,
+            362.92
+          ],
+          "b": [
+            843.7,
+            455.25
+          ],
+          "frame": 3225,
+          "gopro_frame": 3867,
+          "clockResidual": -0.0015609751359733082,
+          "angle": 0.08502146664993392,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            1
+          ],
+          "rank": 1.619749592600142,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.608485998711039,
+            10.118440398942305,
+            0.7346942427637755
+          ],
+          "sep": 0.07048319517440349,
+          "a": [
+            855.9,
+            365.05
+          ],
+          "b": [
+            845.08,
+            456.56
+          ],
+          "frame": 3226,
+          "gopro_frame": 3868,
+          "clockResidual": -0.004879199689199254,
+          "angle": 0.08429897468863085,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.577100828953579,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.632108519999534,
+            10.202280177171254,
+            0.6801259223549461
+          ],
+          "sep": 0.07510490717307422,
+          "a": [
+            857.077,
+            367.115
+          ],
+          "b": [
+            846.0,
+            458.143
+          ],
+          "frame": 3227,
+          "gopro_frame": 3869,
+          "clockResidual": -0.00819742424243941,
+          "angle": 0.08382759961689121,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.5493705569615548,
+          "readyAt": 64.81539779049845,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 294.2,
+      "end": 295.6,
+      "frames": 71,
+      "candidatePairs": 572,
+      "selected": 36,
+      "newOnly": 7,
+      "common": 29,
+      "commonWithin25cm": 29,
+      "fragments": [
+        29,
+        7
+      ],
+      "paths": [
+        {
+          "xyz": [
+            3.4990353196591277,
+            1.885542700531997,
+            1.0323393159488794
+          ],
+          "sep": 0.0016117372585105537,
+          "a": [
+            579.056,
+            566.5
+          ],
+          "b": [
+            570.824,
+            736.745
+          ],
+          "frame": 14711,
+          "gopro_frame": 17638,
+          "clockResidual": 0.006728473193447826,
+          "angle": 0.1285812478062407,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9903295764489366,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.4945637987245344,
+            1.985504519040692,
+            0.9152713433672726
+          ],
+          "sep": 0.0013589003318550865,
+          "a": [
+            580.698,
+            573.849
+          ],
+          "b": [
+            571.983,
+            742.241
+          ],
+          "frame": 14712,
+          "gopro_frame": 17639,
+          "clockResidual": 0.003410248640250302,
+          "angle": 0.1267113134546854,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9918465980088695,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.496937387445237,
+            2.043144474842329,
+            0.8138151349326388
+          ],
+          "sep": 0.005540936805528915,
+          "a": [
+            582.457,
+            581.391
+          ],
+          "b": [
+            573.22,
+            748.627
+          ],
+          "frame": 14713,
+          "gopro_frame": 17640,
+          "clockResidual": 9.202408699593434e-05,
+          "angle": 0.1253118990017011,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            7,
+            0
+          ],
+          "rank": 1.9667543791668265,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.4980592152890337,
+            2.1180594879343184,
+            0.7001522742061206
+          ],
+          "sep": 0.007299660567610399,
+          "a": [
+            584.213,
+            589.255
+          ],
+          "b": [
+            574.698,
+            755.038
+          ],
+          "frame": 14714,
+          "gopro_frame": 17641,
+          "clockResidual": -0.0032262004662015897,
+          "angle": 0.12370660050205,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.9562020365943376,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.508946838050324,
+            2.12425863895767,
+            0.6114182678577809
+          ],
+          "sep": 0.006871941743791208,
+          "a": [
+            585.84,
+            597.72
+          ],
+          "b": [
+            576.415,
+            763.046
+          ],
+          "frame": 14715,
+          "gopro_frame": 17642,
+          "clockResidual": -0.006544425019455957,
+          "angle": 0.1227872440615083,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9587683495372528,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5582103977554764,
+            1.8782319272275654,
+            0.6411574919413421
+          ],
+          "sep": 0.0042137267415017525,
+          "a": [
+            587.605,
+            606.395
+          ],
+          "b": [
+            578.984,
+            775.078
+          ],
+          "frame": 14716,
+          "gopro_frame": 17644,
+          "clockResidual": 0.006820683760679458,
+          "angle": 0.12456816488603219,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9747176395509896,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.57250826398659,
+            1.849784853977158,
+            0.5727838040923272
+          ],
+          "sep": 0.005734271816532144,
+          "a": [
+            589.18,
+            614.607
+          ],
+          "b": [
+            580.491,
+            783.382
+          ],
+          "frame": 14717,
+          "gopro_frame": 17645,
+          "clockResidual": 0.003502459207481934,
+          "angle": 0.12402198191669907,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.965594369100807,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5686386415934437,
+            1.9636472813202053,
+            0.41867731234456906
+          ],
+          "sep": 0.005863846500646692,
+          "a": [
+            590.946,
+            624.339
+          ],
+          "b": [
+            582.086,
+            790.914
+          ],
+          "frame": 14718,
+          "gopro_frame": 17646,
+          "clockResidual": 0.00018423465422756635,
+          "angle": 0.12176793112725691,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.96481692099612,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.568080417495321,
+            2.044967481763593,
+            0.28350388212535016
+          ],
+          "sep": 0.009528021729484514,
+          "a": [
+            592.714,
+            633.551
+          ],
+          "b": [
+            583.362,
+            798.534
+          ],
+          "frame": 14719,
+          "gopro_frame": 17647,
+          "clockResidual": -0.003133989899026801,
+          "angle": 0.11994335607083162,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9428318696230928,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.555000555779343,
+            2.283162998326503,
+            0.16901362853696078
+          ],
+          "sep": 0.004499080813185413,
+          "a": [
+            594.061,
+            633.082
+          ],
+          "b": [
+            585.809,
+            794.404
+          ],
+          "frame": 14721,
+          "gopro_frame": 17650,
+          "clockResidual": 0.0069128943278542465,
+          "angle": 0.11756821296676656,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9730055151208876,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5723127659266014,
+            2.195724134879227,
+            0.2925407343757631
+          ],
+          "sep": 0.0016429574446585372,
+          "a": [
+            594.44,
+            625.44
+          ],
+          "b": [
+            586.021,
+            788.396
+          ],
+          "frame": 14722,
+          "gopro_frame": 17651,
+          "clockResidual": 0.0035946697746567224,
+          "angle": 0.11923898425557104,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9901422553320487,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.58399633742975,
+            2.1377081581922663,
+            0.3906680124694528
+          ],
+          "sep": 0.002190959359031039,
+          "a": [
+            594.519,
+            618.731
+          ],
+          "b": [
+            586.244,
+            782.822
+          ],
+          "frame": 14723,
+          "gopro_frame": 17652,
+          "clockResidual": 0.00027644522145919836,
+          "angle": 0.12053054109896785,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9868542438458137,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5987687766425718,
+            2.072253431310746,
+            0.48725825011065993
+          ],
+          "sep": 0.004293259441616338,
+          "a": [
+            594.76,
+            612.44
+          ],
+          "b": [
+            586.818,
+            777.75
+          ],
+          "frame": 14724,
+          "gopro_frame": 17653,
+          "clockResidual": -0.003041779331795169,
+          "angle": 0.12187055651976451,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.974240443350302,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.597777144027381,
+            2.116195798556797,
+            0.51355416539326
+          ],
+          "sep": 0.004439269133948828,
+          "a": [
+            595.569,
+            607.725
+          ],
+          "b": [
+            586.591,
+            772.705
+          ],
+          "frame": 14725,
+          "gopro_frame": 17654,
+          "clockResidual": -0.006360003885049537,
+          "angle": 0.12188563954826619,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.973364385196307,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.588831927748049,
+            2.2396295935413795,
+            0.5196421691758353
+          ],
+          "sep": 6.346007195698531e-05,
+          "a": [
+            595.891,
+            601.413
+          ],
+          "b": [
+            587.164,
+            764.764
+          ],
+          "frame": 14726,
+          "gopro_frame": 17656,
+          "clockResidual": 0.007005104895142722,
+          "angle": 0.12123930377533687,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9996192395682582,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5960011081945176,
+            2.2658176813578397,
+            0.5655236744554433
+          ],
+          "sep": 0.00012896994174193467,
+          "a": [
+            596.8,
+            595.756
+          ],
+          "b": [
+            588.0,
+            758.957
+          ],
+          "frame": 14727,
+          "gopro_frame": 17657,
+          "clockResidual": 0.0036868803418883545,
+          "angle": 0.12154020822374421,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9992261803495484,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.610081424882484,
+            2.1837028064646384,
+            0.6557634444144482
+          ],
+          "sep": 0.0024795826337788733,
+          "a": [
+            597.041,
+            590.673
+          ],
+          "b": [
+            588.119,
+            755.333
+          ],
+          "frame": 14728,
+          "gopro_frame": 17658,
+          "clockResidual": 0.0003686557886908304,
+          "angle": 0.12291491623819054,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9851225041973268,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6207834563037045,
+            2.174162354420428,
+            0.7005274113115032
+          ],
+          "sep": 0.0045762974230962,
+          "a": [
+            598.0,
+            586.694
+          ],
+          "b": [
+            588.867,
+            751.689
+          ],
+          "frame": 14729,
+          "gopro_frame": 17659,
+          "clockResidual": -0.0029495687645066937,
+          "angle": 0.12341954087063495,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9725422154614227,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.621471573907252,
+            2.2884183493799535,
+            0.7308995099294955
+          ],
+          "sep": 0.004453800847501568,
+          "a": [
+            599.347,
+            578.592
+          ],
+          "b": [
+            590.021,
+            742.208
+          ],
+          "frame": 14731,
+          "gopro_frame": 17662,
+          "clockResidual": 0.0070973154623175105,
+          "angle": 0.12302511352434944,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9732771949149905,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6315668448512968,
+            2.2675597823316593,
+            0.7751023060480748
+          ],
+          "sep": 0.0023930733600959005,
+          "a": [
+            599.882,
+            575.196
+          ],
+          "b": [
+            590.812,
+            739.229
+          ],
+          "frame": 14732,
+          "gopro_frame": 17663,
+          "clockResidual": 0.0037790909091199865,
+          "angle": 0.12358707536401368,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            1
+          ],
+          "rank": 1.9856415598394246,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.644760632578529,
+            2.2091225954457716,
+            0.8316307910539593
+          ],
+          "sep": 0.0017080057144041724,
+          "a": [
+            600.319,
+            572.213
+          ],
+          "b": [
+            591.423,
+            737.231
+          ],
+          "frame": 14733,
+          "gopro_frame": 17664,
+          "clockResidual": 0.00046086635586561897,
+          "angle": 0.12450977533918077,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.989751965713575,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6505314338751487,
+            2.2110311150517443,
+            0.8565529060288433
+          ],
+          "sep": 0.003189619213328683,
+          "a": [
+            600.942,
+            569.654
+          ],
+          "b": [
+            591.882,
+            734.765
+          ],
+          "frame": 14734,
+          "gopro_frame": 17665,
+          "clockResidual": -0.002857358197331905,
+          "angle": 0.12474514027979319,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.980862284720028,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6566349274951557,
+            2.205749362873613,
+            0.8792374462507784
+          ],
+          "sep": 2.8243183804082147e-05,
+          "a": [
+            601.273,
+            567.659
+          ],
+          "b": [
+            592.566,
+            732.887
+          ],
+          "frame": 14735,
+          "gopro_frame": 17666,
+          "clockResidual": -0.006175582750529429,
+          "angle": 0.1250046724608304,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9998305408971755,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.656370837583633,
+            2.2758346413345896,
+            0.8662641406632137
+          ],
+          "sep": 0.013536967593301192,
+          "a": [
+            601.417,
+            565.972
+          ],
+          "b": [
+            594.054,
+            730.018
+          ],
+          "frame": 14736,
+          "gopro_frame": 17668,
+          "clockResidual": 0.0071895260295491425,
+          "angle": 0.12442748214141465,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.918778194440193,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.665643502846626,
+            2.2400714437537568,
+            0.900881498506219
+          ],
+          "sep": 0.014026084632408824,
+          "a": [
+            601.815,
+            564.111
+          ],
+          "b": [
+            594.574,
+            728.759
+          ],
+          "frame": 14737,
+          "gopro_frame": 17669,
+          "clockResidual": 0.003871301476294775,
+          "angle": 0.12499613068756622,
+          "source": "two_source_rays",
+          "neuralCue": 1.6588146097271472,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.5746581019326942,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6689555228727455,
+            2.219601247049555,
+            0.9217483898616141
+          ],
+          "sep": 0.015946398709517088,
+          "a": [
+            601.737,
+            562.947
+          ],
+          "b": [
+            594.74,
+            727.92
+          ],
+          "frame": 14738,
+          "gopro_frame": 17670,
+          "clockResidual": 0.000553076923097251,
+          "angle": 0.12533200630367936,
+          "source": "two_source_rays",
+          "neuralCue": 0.2699829078039643,
+          "rawIndices": [
+            0,
+            16
+          ],
+          "rank": 0.17430451554686174,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6693167443282815,
+            2.235079019634476,
+            0.9191590712529809
+          ],
+          "sep": 0.016884811775009563,
+          "a": [
+            601.923,
+            562.538
+          ],
+          "b": [
+            595.0,
+            727.279
+          ],
+          "frame": 14739,
+          "gopro_frame": 17671,
+          "clockResidual": -0.002765147630100273,
+          "angle": 0.12520618628747102,
+          "source": "two_source_rays",
+          "neuralCue": -0.994821953722289,
+          "rawIndices": [
+            10,
+            0
+          ],
+          "rank": -1.0961308243723464,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.673572766986584,
+            2.236990655570855,
+            0.921755084016973
+          ],
+          "sep": 0.02007508031578671,
+          "a": [
+            602.222,
+            562.222
+          ],
+          "b": [
+            595.646,
+            726.896
+          ],
+          "frame": 14740,
+          "gopro_frame": 17672,
+          "clockResidual": -0.006083372183354641,
+          "angle": 0.1252178114413106,
+          "source": "two_source_rays",
+          "neuralCue": -0.8714668237779815,
+          "rawIndices": [
+            10,
+            1
+          ],
+          "rank": -0.9919173056727018,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.668068420725352,
+            2.3014756929947726,
+            0.895794095866723
+          ],
+          "sep": 0.02025159313219918,
+          "a": [
+            602.5,
+            562.0
+          ],
+          "b": [
+            595.821,
+            725.714
+          ],
+          "frame": 14741,
+          "gopro_frame": 17674,
+          "clockResidual": 0.0072817365967807746,
+          "angle": 0.12454932007270315,
+          "source": "two_source_rays",
+          "neuralCue": -0.427648687611658,
+          "rawIndices": [
+            5,
+            18
+          ],
+          "rank": -0.549158246404853,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.465509272448255,
+            7.842161544644333,
+            1.0187094986514378
+          ],
+          "sep": 0.026092642601303773,
+          "a": [
+            781.186,
+            387.847
+          ],
+          "b": [
+            774.385,
+            495.138
+          ],
+          "frame": 14761,
+          "gopro_frame": 17698,
+          "clockResidual": 0.007650578865593616,
+          "angle": 0.09484104823767164,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            2
+          ],
+          "rank": 1.8434441443921774,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.580527044702714,
+            8.046423815481777,
+            1.0644517433562881
+          ],
+          "sep": 0.005656167123013619,
+          "a": [
+            790.071,
+            380.464
+          ],
+          "b": [
+            782.0,
+            486.24
+          ],
+          "frame": 14762,
+          "gopro_frame": 17699,
+          "clockResidual": 0.004332354312339248,
+          "angle": 0.094079614816487,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            1
+          ],
+          "rank": 1.9660629972619184,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.689214541163157,
+            8.212266878180138,
+            1.1081340086683196
+          ],
+          "sep": 0.008180973255833163,
+          "a": [
+            798.172,
+            374.138
+          ],
+          "b": [
+            789.35,
+            478.65
+          ],
+          "frame": 14763,
+          "gopro_frame": 17700,
+          "clockResidual": 0.0010141297591417242,
+          "angle": 0.09347176131917381,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            5,
+            0
+          ],
+          "rank": 1.950914160465001,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.792015978819428,
+            8.254846929986083,
+            1.1836545843579427
+          ],
+          "sep": 0.03941929904524938,
+          "a": [
+            806.75,
+            367.981
+          ],
+          "b": [
+            795.923,
+            472.128
+          ],
+          "frame": 14764,
+          "gopro_frame": 17701,
+          "clockResidual": -0.0023040947940558,
+          "angle": 0.093492490223907,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            5,
+            0
+          ],
+          "rank": 1.7634842057285036,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            5.903454579226445,
+            8.531950158521568,
+            1.179031605392686
+          ],
+          "sep": 0.04771973821904561,
+          "a": [
+            814.208,
+            363.189
+          ],
+          "b": [
+            803.061,
+            465.242
+          ],
+          "frame": 14765,
+          "gopro_frame": 17702,
+          "clockResidual": -0.005622319347310167,
+          "angle": 0.09221763544686841,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            14
+          ],
+          "rank": 1.7136815706857265,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.1841364766476925,
+            9.36678224533194,
+            1.0968060620188784
+          ],
+          "sep": 0.016145053692078352,
+          "a": [
+            828.462,
+            354.179
+          ],
+          "b": [
+            822.536,
+            450.25
+          ],
+          "frame": 14767,
+          "gopro_frame": 17705,
+          "clockResidual": 0.004424564879627724,
+          "angle": 0.08842814156718837,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            10,
+            0
+          ],
+          "rank": 1.90312967784753,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.2906629392173254,
+            9.80761053947375,
+            1.035766458693924
+          ],
+          "sep": 0.015188573145349837,
+          "a": [
+            834.857,
+            350.821
+          ],
+          "b": [
+            826.923,
+            444.077
+          ],
+          "frame": 14768,
+          "gopro_frame": 17706,
+          "clockResidual": 0.0011063403263165128,
+          "angle": 0.08649015481052605,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            5,
+            0
+          ],
+          "rank": 1.908868561127901,
+          "readyAt": 295.7114289660032,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "start": 347.3,
+      "end": 348.8,
+      "frames": 76,
+      "candidatePairs": 508,
+      "selected": 34,
+      "newOnly": 3,
+      "common": 31,
+      "commonWithin25cm": 22,
+      "fragments": [
+        25,
+        9
+      ],
+      "paths": [
+        {
+          "xyz": [
+            3.478639121587304,
+            1.776869300873189,
+            0.6654266571963676
+          ],
+          "sep": 0.006409379504302683,
+          "a": [
+            576.703,
+            608.922
+          ],
+          "b": [
+            569.352,
+            778.926
+          ],
+          "frame": 17366,
+          "gopro_frame": 20821,
+          "clockResidual": 0.005642284382247453,
+          "angle": 0.12539938941229276,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.961543722974184,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.478518834731804,
+            1.8805550788529262,
+            0.5252376788884723
+          ],
+          "sep": 0.0027377662812701395,
+          "a": [
+            579.347,
+            617.857
+          ],
+          "b": [
+            570.828,
+            785.966
+          ],
+          "frame": 17367,
+          "gopro_frame": 20822,
+          "clockResidual": 0.0023240598290499292,
+          "angle": 0.12331249525006682,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.9835734023123792,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.4916947251581956,
+            1.8675770068690154,
+            0.4575941880614738
+          ],
+          "sep": 0.004203414898978061,
+          "a": [
+            581.0,
+            625.21
+          ],
+          "b": [
+            572.39,
+            793.203
+          ],
+          "frame": 17368,
+          "gopro_frame": 20823,
+          "clockResidual": -0.0009941647242044382,
+          "angle": 0.12268295191025803,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.9747795106061317,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.4956820610455184,
+            1.9337783443088554,
+            0.329187021776836
+          ],
+          "sep": 0.0065197456058678745,
+          "a": [
+            583.066,
+            634.59
+          ],
+          "b": [
+            574.133,
+            801.167
+          ],
+          "frame": 17369,
+          "gopro_frame": 20824,
+          "clockResidual": -0.004312389277401962,
+          "angle": 0.12098415545186608,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.9608815263647927,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.496286142890964,
+            2.0237710481431863,
+            0.19120935104651515
+          ],
+          "sep": 0.009678119864682236,
+          "a": [
+            585.14,
+            643.54
+          ],
+          "b": [
+            575.755,
+            808.396
+          ],
+          "frame": 17370,
+          "gopro_frame": 20825,
+          "clockResidual": -0.007630613830599486,
+          "angle": 0.11909679722022024,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9419312808119065,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.486355342603969,
+            2.2022971704416463,
+            0.15866327903156074
+          ],
+          "sep": 0.00275611640593049,
+          "a": [
+            585.933,
+            637.956
+          ],
+          "b": [
+            577.552,
+            800.259
+          ],
+          "frame": 17371,
+          "gopro_frame": 20827,
+          "clockResidual": 0.005734494949535929,
+          "angle": 0.11786064503331131,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.983463301564417,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.508773670285553,
+            2.0965662431986267,
+            0.2889945712183355
+          ],
+          "sep": 0.002300527031425473,
+          "a": [
+            586.622,
+            630.533
+          ],
+          "b": [
+            577.875,
+            794.786
+          ],
+          "frame": 17372,
+          "gopro_frame": 20828,
+          "clockResidual": 0.0024162703962815613,
+          "angle": 0.11971144373426584,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9861968378114472,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5259869401709,
+            2.036460977706687,
+            0.390204325362308
+          ],
+          "sep": 0.006296426436979094,
+          "a": [
+            587.444,
+            623.578
+          ],
+          "b": [
+            578.358,
+            789.094
+          ],
+          "frame": 17373,
+          "gopro_frame": 20829,
+          "clockResidual": -0.0009019541569159628,
+          "angle": 0.12106234834335514,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9622214413781254,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.534053869104506,
+            2.0234764793611806,
+            0.4615365157323925
+          ],
+          "sep": 0.002062139792499424,
+          "a": [
+            587.6,
+            617.244
+          ],
+          "b": [
+            578.98,
+            783.176
+          ],
+          "frame": 17374,
+          "gopro_frame": 20830,
+          "clockResidual": -0.00422017871017033,
+          "angle": 0.12186395634453957,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9876271612450034,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.546555330279479,
+            1.9906775123791887,
+            0.5384245051581438
+          ],
+          "sep": 0.005310084162777508,
+          "a": [
+            588.356,
+            611.22
+          ],
+          "b": [
+            579.429,
+            777.964
+          ],
+          "frame": 17375,
+          "gopro_frame": 20831,
+          "clockResidual": -0.007538403263367854,
+          "angle": 0.12284016896322138,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9681394950233349,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5481507869690265,
+            2.136120208901051,
+            0.5835184192412646
+          ],
+          "sep": 2.892956443771522e-06,
+          "a": [
+            589.961,
+            599.961
+          ],
+          "b": [
+            581.328,
+            764.914
+          ],
+          "frame": 17377,
+          "gopro_frame": 20834,
+          "clockResidual": 0.0025084809635131933,
+          "angle": 0.12245498536598615,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9999826422613374,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5519281562769267,
+            2.1603560322119115,
+            0.6231366527433355
+          ],
+          "sep": 0.0022526114540555708,
+          "a": [
+            590.633,
+            594.939
+          ],
+          "b": [
+            581.702,
+            759.772
+          ],
+          "frame": 17378,
+          "gopro_frame": 20835,
+          "clockResidual": -0.0008097435897411742,
+          "angle": 0.12270870864068253,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9864843312756666,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5701417652634992,
+            2.2485901911712283,
+            0.720315811558319
+          ],
+          "sep": 0.0002444944962556086,
+          "a": [
+            593.17,
+            581.426
+          ],
+          "b": [
+            584.34,
+            745.46
+          ],
+          "frame": 17381,
+          "gopro_frame": 20839,
+          "clockResidual": 0.005918916083942349,
+          "angle": 0.12314526777910548,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9985330330224664,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.58455309269159,
+            2.2069339385404376,
+            0.7761804623061876
+          ],
+          "sep": 0.0018167004883113142,
+          "a": [
+            594.06,
+            577.78
+          ],
+          "b": [
+            585.082,
+            742.612
+          ],
+          "frame": 17382,
+          "gopro_frame": 20840,
+          "clockResidual": 0.0026006915307448253,
+          "angle": 0.12395401529236354,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.989099797070132,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.5993241872866015,
+            2.1595192690457035,
+            0.8315324401185049
+          ],
+          "sep": 0.0028313404564188002,
+          "a": [
+            594.87,
+            574.413
+          ],
+          "b": [
+            585.867,
+            740.111
+          ],
+          "frame": 17383,
+          "gopro_frame": 20841,
+          "clockResidual": -0.0007175330225095422,
+          "angle": 0.12480279991089381,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9830119572614873,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.60915995996567,
+            2.148634069649697,
+            0.8637646241837427
+          ],
+          "sep": 0.006484273556689545,
+          "a": [
+            595.857,
+            571.673
+          ],
+          "b": [
+            586.478,
+            737.696
+          ],
+          "frame": 17384,
+          "gopro_frame": 20842,
+          "clockResidual": -0.00403575757576391,
+          "angle": 0.12519507709578043,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9610943586598628,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.618797426617728,
+            2.139907671576406,
+            0.8912272538414348
+          ],
+          "sep": 0.007869832593132536,
+          "a": [
+            596.75,
+            569.318
+          ],
+          "b": [
+            587.239,
+            735.587
+          ],
+          "frame": 17385,
+          "gopro_frame": 20843,
+          "clockResidual": -0.007353982128961434,
+          "angle": 0.12552757565207423,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9527810044412048,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.632851362425643,
+            2.214272117724894,
+            0.8974168291556119
+          ],
+          "sep": 0.0008010624767803522,
+          "a": [
+            598.786,
+            565.476
+          ],
+          "b": [
+            589.935,
+            730.674
+          ],
+          "frame": 17387,
+          "gopro_frame": 20846,
+          "clockResidual": 0.002692902097919614,
+          "angle": 0.1251196982107222,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            1
+          ],
+          "rank": 1.9951936251393179,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.640017136904771,
+            2.2244191656022725,
+            0.9046515179111334
+          ],
+          "sep": 0.0004987216185015291,
+          "a": [
+            599.636,
+            564.318
+          ],
+          "b": [
+            590.809,
+            729.404
+          ],
+          "frame": 17388,
+          "gopro_frame": 20847,
+          "clockResidual": -0.0006253224552779102,
+          "angle": 0.1251285489312666,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.9970076702889907,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.647185963413717,
+            2.209060115216131,
+            0.9225733279741197
+          ],
+          "sep": 0.005709440852389999,
+          "a": [
+            599.812,
+            563.25
+          ],
+          "b": [
+            591.69,
+            728.524
+          ],
+          "frame": 17389,
+          "gopro_frame": 20848,
+          "clockResidual": -0.003943547008475434,
+          "angle": 0.12540539621674862,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.96574335488566,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6475595776020073,
+            2.236534104262849,
+            0.9148257689112009
+          ],
+          "sep": 0.011496880165186154,
+          "a": [
+            599.909,
+            562.864
+          ],
+          "b": [
+            592.367,
+            727.653
+          ],
+          "frame": 17390,
+          "gopro_frame": 20849,
+          "clockResidual": -0.007261771561729802,
+          "angle": 0.12514989903919202,
+          "source": "two_source_rays",
+          "neuralCue": 1.739524848027901,
+          "rawIndices": [
+            9,
+            1
+          ],
+          "rank": 1.670543567036784,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.646925990297663,
+            2.226063068072639,
+            0.926342434891736
+          ],
+          "sep": 0.005286644727827494,
+          "a": [
+            600.0,
+            562.133
+          ],
+          "b": [
+            591.8,
+            727.2
+          ],
+          "frame": 17391,
+          "gopro_frame": 20851,
+          "clockResidual": 0.00610333721834877,
+          "angle": 0.12533266018158623,
+          "source": "two_source_rays",
+          "neuralCue": 1.1317429310029545,
+          "rawIndices": [
+            21,
+            30
+          ],
+          "rank": 1.1000230626359895,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6678773507253624,
+            2.1877720322956176,
+            0.9433544061058634
+          ],
+          "sep": 0.02712223326106449,
+          "a": [
+            600.545,
+            562.273
+          ],
+          "b": [
+            594.81,
+            727.571
+          ],
+          "frame": 17392,
+          "gopro_frame": 20852,
+          "clockResidual": 0.002785112665151246,
+          "angle": 0.12573760230590109,
+          "source": "two_source_rays",
+          "neuralCue": 0.7748004977974055,
+          "rawIndices": [
+            13,
+            0
+          ],
+          "rank": 0.6120670982310186,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.679932699692476,
+            2.1758306120462585,
+            0.9450324974659838
+          ],
+          "sep": 0.02014555373050438,
+          "a": [
+            602.071,
+            562.571
+          ],
+          "b": [
+            595.622,
+            728.156
+          ],
+          "frame": 17393,
+          "gopro_frame": 20853,
+          "clockResidual": -0.0005331118881031216,
+          "angle": 0.12584529189646437,
+          "source": "two_source_rays",
+          "neuralCue": 0.7320821483634881,
+          "rawIndices": [
+            10,
+            0
+          ],
+          "rank": 0.6112088259804618,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            3.6828417322648073,
+            2.1797248633501063,
+            0.9347832864423906
+          ],
+          "sep": 0.020972068092981248,
+          "a": [
+            602.429,
+            563.429
+          ],
+          "b": [
+            596.07,
+            728.907
+          ],
+          "frame": 17394,
+          "gopro_frame": 20854,
+          "clockResidual": -0.0038513364413006457,
+          "angle": 0.12571877430043196,
+          "source": "two_source_rays",
+          "neuralCue": 0.7061461782140408,
+          "rawIndices": [
+            6,
+            0
+          ],
+          "rank": 0.5803137696561533,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.4628217381526865,
+            5.989398322310243,
+            0.20490868709122045
+          ],
+          "sep": 0.05902149515793814,
+          "a": [
+            951.037,
+            492.778
+          ],
+          "b": [
+            943.5,
+            615.107
+          ],
+          "frame": 17423,
+          "gopro_frame": 20889,
+          "clockResidual": 2.0151515172983636e-05,
+          "angle": 0.09827930567602716,
+          "source": "two_source_rays",
+          "neuralCue": 0.23839551497908978,
+          "rawIndices": [
+            3,
+            35
+          ],
+          "rank": -0.11573345596853907,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.433286194180012,
+            5.9276908576206715,
+            0.2321527918520112
+          ],
+          "sep": 0.06051926817921889,
+          "a": [
+            949.538,
+            492.462
+          ],
+          "b": [
+            941.8,
+            615.343
+          ],
+          "frame": 17424,
+          "gopro_frame": 20890,
+          "clockResidual": -0.003298073038081384,
+          "angle": 0.09871275253253085,
+          "source": "two_source_rays",
+          "neuralCue": 0.4277385280562621,
+          "rawIndices": [
+            4,
+            19
+          ],
+          "rank": 0.06462291898094874,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.4130542836244295,
+            5.913474267262966,
+            0.24339913883940767
+          ],
+          "sep": 0.059338225252761605,
+          "a": [
+            948.04,
+            492.0
+          ],
+          "b": [
+            940.351,
+            615.027
+          ],
+          "frame": 17425,
+          "gopro_frame": 20891,
+          "clockResidual": -0.006616297591278908,
+          "angle": 0.09885477864278713,
+          "source": "two_source_rays",
+          "neuralCue": 1.3938430115699703,
+          "rawIndices": [
+            4,
+            22
+          ],
+          "rank": 1.0378136600534007,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.398807233943574,
+            5.983270250554992,
+            0.21749571193181216
+          ],
+          "sep": 0.06315680977266165,
+          "a": [
+            946.083,
+            492.0
+          ],
+          "b": [
+            938.031,
+            614.375
+          ],
+          "frame": 17426,
+          "gopro_frame": 20893,
+          "clockResidual": 0.006748811188856507,
+          "angle": 0.09841767032929677,
+          "source": "two_source_rays",
+          "neuralCue": 1.279741731952619,
+          "rawIndices": [
+            4,
+            33
+          ],
+          "rank": 0.900800873316649,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.381779671653663,
+            5.950639404301956,
+            0.2285821898792153
+          ],
+          "sep": 0.061203259420963836,
+          "a": [
+            945.038,
+            492.077
+          ],
+          "b": [
+            937.105,
+            614.763
+          ],
+          "frame": 17427,
+          "gopro_frame": 20894,
+          "clockResidual": 0.0034305866356021397,
+          "angle": 0.09863739580472071,
+          "source": "two_source_rays",
+          "neuralCue": 1.6831622351461752,
+          "rawIndices": [
+            4,
+            41
+          ],
+          "rank": 1.3159426786203923,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.3475525794905385,
+            5.937467269930428,
+            0.23155480568926734
+          ],
+          "sep": 0.05777690317628252,
+          "a": [
+            942.25,
+            492.214
+          ],
+          "b": [
+            934.513,
+            615.051
+          ],
+          "frame": 17429,
+          "gopro_frame": 20896,
+          "clockResidual": -0.003205862470849752,
+          "angle": 0.098748284112227,
+          "source": "two_source_rays",
+          "neuralCue": 1.206043250970506,
+          "rawIndices": [
+            3,
+            24
+          ],
+          "rank": 0.8593818319128108,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.308852680366533,
+            5.96405381586341,
+            0.2121016797186943
+          ],
+          "sep": 0.0660127241962203,
+          "a": [
+            939.029,
+            492.971
+          ],
+          "b": [
+            930.488,
+            615.512
+          ],
+          "frame": 17431,
+          "gopro_frame": 20899,
+          "clockResidual": 0.006841021756031296,
+          "angle": 0.0985431820034941,
+          "source": "two_source_rays",
+          "neuralCue": 1.098626348653705,
+          "rawIndices": [
+            4,
+            24
+          ],
+          "rank": 0.7025500034763831,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.291137880521788,
+            5.973731968926372,
+            0.2046946968846508
+          ],
+          "sep": 0.057863001741352726,
+          "a": [
+            937.1,
+            493.233
+          ],
+          "b": [
+            929.194,
+            615.75
+          ],
+          "frame": 17432,
+          "gopro_frame": 20900,
+          "clockResidual": 0.0035227972028337717,
+          "angle": 0.09849706649058859,
+          "source": "two_source_rays",
+          "neuralCue": 1.0077155411244132,
+          "rawIndices": [
+            4,
+            8
+          ],
+          "rank": 0.6605375306762968,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.2728517518864235,
+            5.924423992238291,
+            0.22125255958064427
+          ],
+          "sep": 0.060270216613961265,
+          "a": [
+            936.323,
+            493.387
+          ],
+          "b": [
+            928.167,
+            616.333
+          ],
+          "frame": 17433,
+          "gopro_frame": 20901,
+          "clockResidual": 0.00020457264957940424,
+          "angle": 0.09880917044657883,
+          "source": "two_source_rays",
+          "neuralCue": 1.1388458951534912,
+          "rawIndices": [
+            4,
+            23
+          ],
+          "rank": 0.7772245954697237,
+          "readyAt": 348.9104350651785,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "start": 664.2,
+      "end": 665.4,
+      "frames": 61,
+      "candidatePairs": 393,
+      "selected": 20,
+      "newOnly": 0,
+      "common": 20,
+      "commonWithin25cm": 20,
+      "fragments": [
+        20
+      ],
+      "paths": [
+        {
+          "xyz": [
+            6.459783257871899,
+            5.4415442595942585,
+            0.5376347741094034
+          ],
+          "sep": 0.034779954894306866,
+          "a": [
+            872.808,
+            482.5
+          ],
+          "b": [
+            864.771,
+            610.371
+          ],
+          "frame": 33211,
+          "gopro_frame": 39817,
+          "clockResidual": -0.002442428127437779,
+          "angle": 0.10344703656405392,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7913202706341589,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.493733495319426,
+            5.391789305285459,
+            0.5874535743925984
+          ],
+          "sep": 0.04484590758768263,
+          "a": [
+            876.657,
+            479.971
+          ],
+          "b": [
+            867.857,
+            608.314
+          ],
+          "frame": 33212,
+          "gopro_frame": 39818,
+          "clockResidual": -0.0057606526806921465,
+          "angle": 0.10393439463594226,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7309245544739043,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.549200132520664,
+            5.425136740716875,
+            0.6125333142128078
+          ],
+          "sep": 0.005515026767898627,
+          "a": [
+            879.5,
+            476.964
+          ],
+          "b": [
+            874.289,
+            605.067
+          ],
+          "frame": 33213,
+          "gopro_frame": 39820,
+          "clockResidual": 0.007604456099443269,
+          "angle": 0.10391368646276102,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9669098393926083,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.561643189812926,
+            5.317545364889553,
+            0.6790555387240542
+          ],
+          "sep": 0.0022723321930676536,
+          "a": [
+            881.5,
+            474.714
+          ],
+          "b": [
+            876.667,
+            603.896
+          ],
+          "frame": 33214,
+          "gopro_frame": 39821,
+          "clockResidual": 0.004286231546302588,
+          "angle": 0.10482081069959161,
+          "source": "two_source_rays",
+          "neuralCue": 1.520103642799083,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.506469649640677,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.678216891061167,
+            4.918856817808677,
+            0.8980968993198375
+          ],
+          "sep": 0.011079150013237287,
+          "a": [
+            896.326,
+            468.326
+          ],
+          "b": [
+            891.226,
+            601.645
+          ],
+          "frame": 33218,
+          "gopro_frame": 39826,
+          "clockResidual": 0.007696666666674901,
+          "angle": 0.1080886321723191,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9335250999205762,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.696521934654799,
+            4.830320017851603,
+            0.9374061401725164
+          ],
+          "sep": 0.014466020395805993,
+          "a": [
+            899.103,
+            467.641
+          ],
+          "b": [
+            893.78,
+            601.902
+          ],
+          "frame": 33219,
+          "gopro_frame": 39827,
+          "clockResidual": 0.00437844211353422,
+          "angle": 0.10878852036721831,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.913203877625164,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.715226963498775,
+            4.690786525223658,
+            0.9901290946987786
+          ],
+          "sep": 0.031258645292909504,
+          "a": [
+            903.132,
+            467.342
+          ],
+          "b": [
+            896.357,
+            603.071
+          ],
+          "frame": 33220,
+          "gopro_frame": 39828,
+          "clockResidual": 0.0010602175602798525,
+          "angle": 0.10984734579107863,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.812448128242543,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.74849965429242,
+            4.609282474288213,
+            1.025725456933186
+          ],
+          "sep": 0.02920648790888033,
+          "a": [
+            907.032,
+            466.742
+          ],
+          "b": [
+            900.558,
+            603.372
+          ],
+          "frame": 33221,
+          "gopro_frame": 39829,
+          "clockResidual": -0.002258006992860828,
+          "angle": 0.11049734200442328,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.824761072546718,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.801986316395246,
+            4.3862012936225065,
+            1.0933101101221792
+          ],
+          "sep": 0.013061459278946487,
+          "a": [
+            913.886,
+            467.657
+          ],
+          "b": [
+            909.125,
+            606.8
+          ],
+          "frame": 33223,
+          "gopro_frame": 39832,
+          "clockResidual": 0.007788877233792846,
+          "angle": 0.112162418258358,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.921631244326321,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.823461205584639,
+            4.262858428502295,
+            1.1277689294025586
+          ],
+          "sep": 0.018663968402779813,
+          "a": [
+            917.694,
+            468.444
+          ],
+          "b": [
+            912.488,
+            608.976
+          ],
+          "frame": 33224,
+          "gopro_frame": 39833,
+          "clockResidual": 0.004470652680652165,
+          "angle": 0.11307960250846974,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8880161895833212,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.853292979484312,
+            4.20807547075904,
+            1.1317371998885921
+          ],
+          "sep": 0.025981875514340478,
+          "a": [
+            921.5,
+            469.806
+          ],
+          "b": [
+            915.675,
+            610.925
+          ],
+          "frame": 33225,
+          "gopro_frame": 39834,
+          "clockResidual": 0.0011524281273977977,
+          "angle": 0.11338844431257339,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8441087469139572,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.882755311864548,
+            4.180692829736146,
+            1.1215126800336805
+          ],
+          "sep": 0.03354490729485195,
+          "a": [
+            924.921,
+            471.579
+          ],
+          "b": [
+            918.439,
+            612.951
+          ],
+          "frame": 33226,
+          "gopro_frame": 39835,
+          "clockResidual": -0.002165796425742883,
+          "angle": 0.11343864940238042,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.7987305562308884,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.912922928708115,
+            4.132739350536809,
+            1.1179277361271387
+          ],
+          "sep": 0.03642793751351458,
+          "a": [
+            928.483,
+            473.414
+          ],
+          "b": [
+            921.795,
+            615.295
+          ],
+          "frame": 33227,
+          "gopro_frame": 39836,
+          "clockResidual": -0.0054840209789972505,
+          "angle": 0.1136583138116504,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7814323749189125,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.964547977399134,
+            3.8123803729366115,
+            1.1718183656011294
+          ],
+          "sep": 0.04165549965109142,
+          "a": [
+            938.083,
+            478.917
+          ],
+          "b": [
+            931.0,
+            624.5
+          ],
+          "frame": 33229,
+          "gopro_frame": 39839,
+          "clockResidual": 0.004562863247883797,
+          "angle": 0.11587532365195921,
+          "source": "two_source_rays",
+          "neuralCue": 1.5062471398710464,
+          "rawIndices": [
+            5,
+            0
+          ],
+          "rank": 1.2563141419644979,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.973234180308898,
+            3.690935984695696,
+            1.1878895279526676
+          ],
+          "sep": 0.023281410613033064,
+          "a": [
+            939.762,
+            481.429
+          ],
+          "b": [
+            934.519,
+            628.556
+          ],
+          "frame": 33230,
+          "gopro_frame": 39840,
+          "clockResidual": 0.0012446386946294297,
+          "angle": 0.11674764745566328,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8603115363218017,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.030179173317722,
+            3.287798728278055,
+            1.2145206948026646
+          ],
+          "sep": 0.011426801958142585,
+          "a": [
+            950.769,
+            492.744
+          ],
+          "b": [
+            946.849,
+            644.83
+          ],
+          "frame": 33233,
+          "gopro_frame": 39844,
+          "clockResidual": 0.007973298368369797,
+          "angle": 0.1193894253933226,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.9314391882511446,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.0554294573772545,
+            3.226711275655269,
+            1.189916225030696
+          ],
+          "sep": 0.013866463300657182,
+          "a": [
+            954.256,
+            497.231
+          ],
+          "b": [
+            950.118,
+            650.0
+          ],
+          "frame": 33234,
+          "gopro_frame": 39845,
+          "clockResidual": 0.004655073815115429,
+          "angle": 0.11954343564491388,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.916801220196057,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.09377571786913,
+            3.230318730734731,
+            1.1304334439925365
+          ],
+          "sep": 0.024360230782091548,
+          "a": [
+            958.318,
+            502.727
+          ],
+          "b": [
+            953.14,
+            655.246
+          ],
+          "frame": 33235,
+          "gopro_frame": 39846,
+          "clockResidual": 0.0013368492617473748,
+          "angle": 0.11898561379454568,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8538386153074506,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.126853968312362,
+            3.2192916407324503,
+            1.0780149744256158
+          ],
+          "sep": 0.028108172337606905,
+          "a": [
+            961.761,
+            508.065
+          ],
+          "b": [
+            956.23,
+            660.557
+          ],
+          "frame": 33236,
+          "gopro_frame": 39847,
+          "clockResidual": -0.001981375291393306,
+          "angle": 0.11858514213672605,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8313509659743585,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            7.17040538996495,
+            3.2432556693024255,
+            1.004851940031036
+          ],
+          "sep": 0.03569811505286345,
+          "a": [
+            965.778,
+            514.067
+          ],
+          "b": [
+            959.517,
+            666.017
+          ],
+          "frame": 33237,
+          "gopro_frame": 39848,
+          "clockResidual": -0.005299599844647673,
+          "angle": 0.11778523834244907,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            4,
+            24
+          ],
+          "rank": 1.7858113096828192,
+          "readyAt": 665.5020743722177,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "start": 156.4,
+      "end": 158.0,
+      "frames": 81,
+      "candidatePairs": 660,
+      "selected": 38,
+      "newOnly": 11,
+      "common": 27,
+      "commonWithin25cm": 26,
+      "fragments": [
+        21,
+        10,
+        7
+      ],
+      "marks": [
+        {
+          "correct": 5,
+          "wrong": 0,
+          "missing": 2
+        },
+        {
+          "correct": 5,
+          "wrong": 0,
+          "missing": 6
+        }
+      ],
+      "paths": [
+        {
+          "xyz": [
+            6.343767414686042,
+            5.1604766199156655,
+            2.485906483156936
+          ],
+          "sep": 0.03607921616378507,
+          "a": [
+            869.688,
+            325.833
+          ],
+          "b": [
+            861.97,
+            457.606
+          ],
+          "frame": 7843,
+          "gopro_frame": 9404,
+          "clockResidual": 0.006861371406387207,
+          "angle": 0.11568924192286006,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            9,
+            0
+          ],
+          "rank": 1.7835247030172896,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.3480877798074715,
+            4.831961553474506,
+            2.4469035167871698
+          ],
+          "sep": 0.017947658899256733,
+          "a": [
+            871.862,
+            336.169
+          ],
+          "b": [
+            865.917,
+            471.639
+          ],
+          "frame": 7844,
+          "gopro_frame": 9405,
+          "clockResidual": 0.003543146853161261,
+          "angle": 0.11779089305086683,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            16,
+            0
+          ],
+          "rank": 1.8923140466044597,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.360099126402647,
+            4.462357749121998,
+            2.3949522526549116
+          ],
+          "sep": 0.02653335702534915,
+          "a": [
+            876.46,
+            349.095
+          ],
+          "b": [
+            869.804,
+            488.848
+          ],
+          "frame": 7845,
+          "gopro_frame": 9406,
+          "clockResidual": 0.0002249222999353151,
+          "angle": 0.12013248593097323,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            15,
+            17
+          ],
+          "rank": 1.840799857847905,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.3687556454918255,
+            4.0752934251117825,
+            2.339513461602168
+          ],
+          "sep": 0.012103429780493155,
+          "a": [
+            880.0,
+            363.45
+          ],
+          "b": [
+            874.857,
+            507.857
+          ],
+          "frame": 7846,
+          "gopro_frame": 9407,
+          "clockResidual": -0.003093302253262209,
+          "angle": 0.12266286201839119,
+          "source": "two_source_rays",
+          "neuralCue": 1.7879567813395383,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.7153362026565793,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.37773712087481,
+            2.473610811542189,
+            2.1323689873739964
+          ],
+          "sep": 0.018612743734314225,
+          "a": [
+            897.729,
+            429.812
+          ],
+          "b": [
+            892.13,
+            595.5
+          ],
+          "frame": 7850,
+          "gopro_frame": 9412,
+          "clockResidual": 0.0003171328671385254,
+          "angle": 0.13385862900698609,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            9,
+            7
+          ],
+          "rank": 1.8883235375941148,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.396666970128342,
+            0.9559288483389814,
+            1.8599919726133747
+          ],
+          "sep": 0.005547845107145083,
+          "a": [
+            918.954,
+            519.123
+          ],
+          "b": [
+            914.75,
+            708.0
+          ],
+          "frame": 7854,
+          "gopro_frame": 9417,
+          "clockResidual": 0.0037275679875676815,
+          "angle": 0.14404652356678582,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            30
+          ],
+          "rank": 1.9667129293571295,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.393336668115818,
+            0.5389561387055304,
+            1.798338576514015
+          ],
+          "sep": 0.035936258594678645,
+          "a": [
+            927.0,
+            546.5
+          ],
+          "b": [
+            918.7,
+            742.233
+          ],
+          "frame": 7855,
+          "gopro_frame": 9418,
+          "clockResidual": 0.0004093434343701574,
+          "angle": 0.14683557464619587,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            35,
+            0
+          ],
+          "rank": 1.7843824484319282,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.443304821331568,
+            0.2718695098663515,
+            1.357819296683826
+          ],
+          "sep": 0.03226299151502944,
+          "a": [
+            935.542,
+            613.292
+          ],
+          "b": [
+            927.295,
+            810.625
+          ],
+          "frame": 7859,
+          "gopro_frame": 9423,
+          "clockResidual": 0.003819778554770892,
+          "angle": 0.14263988319661505,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.8064220509098234,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.424640421474075,
+            0.38678976574154866,
+            1.3677919493539696
+          ],
+          "sep": 0.022803455872593695,
+          "a": [
+            930.5,
+            605.534
+          ],
+          "b": [
+            923.576,
+            801.011
+          ],
+          "frame": 7860,
+          "gopro_frame": 9424,
+          "clockResidual": 0.0005015540015733677,
+          "angle": 0.14198835750660851,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            8,
+            0
+          ],
+          "rank": 1.8631792647644378,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.410396686343949,
+            0.5203623828986732,
+            1.3602919008660348
+          ],
+          "sep": 0.02151514816704097,
+          "a": [
+            926.254,
+            598.983
+          ],
+          "b": [
+            919.559,
+            792.108
+          ],
+          "frame": 7861,
+          "gopro_frame": 9425,
+          "clockResidual": -0.002816670551652578,
+          "angle": 0.14092427808317073,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8709091109977543,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.401413959550252,
+            0.6809708552279163,
+            1.3372634116111826
+          ],
+          "sep": 0.014911609182174353,
+          "a": [
+            921.926,
+            592.926
+          ],
+          "b": [
+            916.125,
+            783.208
+          ],
+          "frame": 7862,
+          "gopro_frame": 9426,
+          "clockResidual": -0.0061348951049069456,
+          "angle": 0.1394542374893769,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.910530344906954,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.412567087648988,
+            1.334173974334906,
+            1.122346923481377
+          ],
+          "sep": 0.038602656992842765,
+          "a": [
+            913.745,
+            583.353
+          ],
+          "b": [
+            905.17,
+            761.792
+          ],
+          "frame": 7864,
+          "gopro_frame": 9429,
+          "clockResidual": 0.003911989122002524,
+          "angle": 0.1321223170749723,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7683840580429435,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.406185813984083,
+            1.5146259464411846,
+            1.0745204040485241
+          ],
+          "sep": 0.03622723542017892,
+          "a": [
+            910.102,
+            579.673
+          ],
+          "b": [
+            901.845,
+            755.19
+          ],
+          "frame": 7865,
+          "gopro_frame": 9430,
+          "clockResidual": 0.0005937645687481563,
+          "angle": 0.13038069122897136,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7826365874789265,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.39333929055279,
+            1.635869132486481,
+            1.051820408166158
+          ],
+          "sep": 0.028721940082383848,
+          "a": [
+            906.444,
+            576.267
+          ],
+          "b": [
+            899.068,
+            749.949
+          ],
+          "frame": 7866,
+          "gopro_frame": 9431,
+          "clockResidual": -0.0027244599844493678,
+          "angle": 0.1293587361434449,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            8,
+            0
+          ],
+          "rank": 1.8276683595056968,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.387394085051609,
+            1.818187741527045,
+            0.9948848704742081
+          ],
+          "sep": 0.025360807224523673,
+          "a": [
+            902.955,
+            573.659
+          ],
+          "b": [
+            895.963,
+            744.481
+          ],
+          "frame": 7867,
+          "gopro_frame": 9432,
+          "clockResidual": -0.0060426845376753135,
+          "angle": 0.12756992944867288,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.847835156652858,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.3977678866609295,
+            2.229920985908641,
+            0.8351767244631625
+          ],
+          "sep": 0.03940284184614997,
+          "a": [
+            899.133,
+            571.222
+          ],
+          "b": [
+            890.588,
+            735.647
+          ],
+          "frame": 7868,
+          "gopro_frame": 9434,
+          "clockResidual": 0.007322424242403258,
+          "angle": 0.1233263992812536,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            8,
+            0
+          ],
+          "rank": 1.7635829489231,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.3900037153090405,
+            2.4004165380288978,
+            0.7719442361598698
+          ],
+          "sep": 0.04338350394016033,
+          "a": [
+            896.261,
+            569.978
+          ],
+          "b": [
+            887.279,
+            731.902
+          ],
+          "frame": 7869,
+          "gopro_frame": 9435,
+          "clockResidual": 0.004004199689205734,
+          "angle": 0.1216905490961413,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            9,
+            0
+          ],
+          "rank": 1.739698976359038,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.38445425109746,
+            2.541184406770726,
+            0.7218739540309733
+          ],
+          "sep": 0.021850846484624306,
+          "a": [
+            892.74,
+            568.72
+          ],
+          "b": [
+            886.053,
+            728.763
+          ],
+          "frame": 7870,
+          "gopro_frame": 9436,
+          "clockResidual": 0.0006859751359797883,
+          "angle": 0.1204336834696122,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            9,
+            0
+          ],
+          "rank": 1.868894921092254,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.394444370631323,
+            2.6990382334396337,
+            0.6576985846064893
+          ],
+          "sep": 0.02015336274626873,
+          "a": [
+            891.72,
+            568.16
+          ],
+          "b": [
+            885.2,
+            726.0
+          ],
+          "frame": 7871,
+          "gopro_frame": 9437,
+          "clockResidual": -0.0026322494172461575,
+          "angle": 0.11892662184886989,
+          "source": "two_source_rays",
+          "neuralCue": 1.1357701352905427,
+          "rawIndices": [
+            16,
+            0
+          ],
+          "rank": 1.0148499588129303,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.35920692590066,
+            3.517741282915761,
+            0.2933183619497397
+          ],
+          "sep": 0.015977349305221315,
+          "a": [
+            878.571,
+            568.286
+          ],
+          "b": [
+            872.176,
+            715.471
+          ],
+          "frame": 7875,
+          "gopro_frame": 9442,
+          "clockResidual": 0.0007781857031829986,
+          "angle": 0.11149163765026457,
+          "source": "two_source_rays",
+          "neuralCue": 1.4849786833819814,
+          "rawIndices": [
+            8,
+            1
+          ],
+          "rank": 1.3891145875506534,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.356637104138728,
+            3.6364486751789507,
+            0.2410196186268987
+          ],
+          "sep": 0.03500517057264603,
+          "a": [
+            878.0,
+            568.278
+          ],
+          "b": [
+            869.711,
+            713.978
+          ],
+          "frame": 7876,
+          "gopro_frame": 9443,
+          "clockResidual": -0.002540038850042947,
+          "angle": 0.1104679422626234,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.7899689765641238,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.383947604497098,
+            4.33207439523132,
+            0.32505923519293356
+          ],
+          "sep": 0.04845700849957985,
+          "a": [
+            875.26,
+            535.42
+          ],
+          "b": [
+            865.788,
+            673.885
+          ],
+          "frame": 7879,
+          "gopro_frame": 9447,
+          "clockResidual": 0.004188620823612155,
+          "angle": 0.10759599495663465,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.7092579490025208,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.401362196486884,
+            5.048487826315297,
+            0.3983706196344836
+          ],
+          "sep": 0.07526580390786929,
+          "a": [
+            872.289,
+            505.711
+          ],
+          "b": [
+            860.5,
+            637.0
+          ],
+          "frame": 7882,
+          "gopro_frame": 9450,
+          "clockResidual": -0.005766052836037261,
+          "angle": 0.10448342159741122,
+          "source": "two_source_rays",
+          "neuralCue": 1.1517174680382707,
+          "rawIndices": [
+            1,
+            17
+          ],
+          "rank": 0.700122644591055,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.406153570446309,
+            5.100280770641749,
+            0.4841308792979184
+          ],
+          "sep": 0.04868039519892662,
+          "a": [
+            871.343,
+            497.057
+          ],
+          "b": [
+            861.952,
+            628.095
+          ],
+          "frame": 7883,
+          "gopro_frame": 9452,
+          "clockResidual": 0.0075990559440697325,
+          "angle": 0.10481716920054353,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            2,
+            0
+          ],
+          "rank": 1.7079176288064404,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.397085034863837,
+            5.1174441208824115,
+            0.5697491069878282
+          ],
+          "sep": 0.04916078376276958,
+          "a": [
+            870.647,
+            489.559
+          ],
+          "b": [
+            861.217,
+            620.522
+          ],
+          "frame": 7884,
+          "gopro_frame": 9453,
+          "clockResidual": 0.004280831390815365,
+          "angle": 0.10525182089021798,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.7050352974233824,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.385503616011712,
+            5.1329087198128525,
+            0.6592806365378054
+          ],
+          "sep": 0.05094906522795494,
+          "a": [
+            869.811,
+            481.784
+          ],
+          "b": [
+            860.22,
+            612.683
+          ],
+          "frame": 7885,
+          "gopro_frame": 9454,
+          "clockResidual": 0.0009626068376178409,
+          "angle": 0.10571239254338818,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.6943056086322703,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.361779433553059,
+            5.078691568733533,
+            0.7766946745814876
+          ],
+          "sep": 0.0531236449191855,
+          "a": [
+            868.536,
+            473.75
+          ],
+          "b": [
+            858.727,
+            605.295
+          ],
+          "frame": 7886,
+          "gopro_frame": 9455,
+          "clockResidual": -0.002355617715608105,
+          "angle": 0.10670272245906545,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            1,
+            0
+          ],
+          "rank": 1.681258130484887,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.351425569242739,
+            5.0688005700896985,
+            0.8630477626657802
+          ],
+          "sep": 0.04510393978407487,
+          "a": [
+            867.556,
+            466.889
+          ],
+          "b": [
+            858.465,
+            598.651
+          ],
+          "frame": 7887,
+          "gopro_frame": 9456,
+          "clockResidual": -0.005673842268862472,
+          "angle": 0.10729275800466327,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7293763612955508,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.397354392422803,
+            5.713165215909265,
+            0.719064037432299
+          ],
+          "sep": 0.050619674687470716,
+          "a": [
+            866.565,
+            460.391
+          ],
+          "b": [
+            857.023,
+            585.814
+          ],
+          "frame": 7888,
+          "gopro_frame": 9458,
+          "clockResidual": 0.007691266511272943,
+          "angle": 0.10313034165167344,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6962819518751757,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.380663659303179,
+            5.694996271820226,
+            0.8030604611749643
+          ],
+          "sep": 0.05106651703914324,
+          "a": [
+            865.5,
+            454.208
+          ],
+          "b": [
+            855.9,
+            579.85
+          ],
+          "frame": 7889,
+          "gopro_frame": 9459,
+          "clockResidual": 0.004373041958046997,
+          "angle": 0.10368270894017158,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6936008977651404,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.36927307330704,
+            5.694856505425107,
+            0.8759369888156567
+          ],
+          "sep": 0.04781783301162025,
+          "a": [
+            864.565,
+            448.391
+          ],
+          "b": [
+            855.235,
+            574.088
+          ],
+          "frame": 7890,
+          "gopro_frame": 9460,
+          "clockResidual": 0.0010548174047926295,
+          "angle": 0.10408782302564552,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7130930019302784,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.36250492890507,
+            5.736005072883407,
+            0.9257159840916649
+          ],
+          "sep": 0.04812279585439176,
+          "a": [
+            863.821,
+            443.321
+          ],
+          "b": [
+            854.457,
+            568.657
+          ],
+          "frame": 7891,
+          "gopro_frame": 9461,
+          "clockResidual": -0.0022634071484048945,
+          "angle": 0.10414586984390395,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.7112632248736495,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.352413171810323,
+            5.78107427290157,
+            0.9673463539284435
+          ],
+          "sep": 0.05171505809981384,
+          "a": [
+            862.893,
+            438.821
+          ],
+          "b": [
+            853.2,
+            563.743
+          ],
+          "frame": 7892,
+          "gopro_frame": 9462,
+          "clockResidual": -0.00558163170163084,
+          "angle": 0.10413267684412306,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.689709651401117,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.3638117075834435,
+            6.195640823651216,
+            0.9476821297098135
+          ],
+          "sep": 0.0505979131079654,
+          "a": [
+            860.875,
+            429.833
+          ],
+          "b": [
+            851.265,
+            550.941
+          ],
+          "frame": 7894,
+          "gopro_frame": 9465,
+          "clockResidual": 0.004465252525250207,
+          "angle": 0.10192809281815676,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6964125213522077,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.358035793344746,
+            6.2705537917052085,
+            0.9701458505049287
+          ],
+          "sep": 0.051960011331013634,
+          "a": [
+            860.0,
+            426.241
+          ],
+          "b": [
+            850.258,
+            546.677
+          ],
+          "frame": 7895,
+          "gopro_frame": 9466,
+          "clockResidual": 0.0011470279720242615,
+          "angle": 0.10166539735880144,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6882399320139183,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.348600182476698,
+            6.304386498935448,
+            1.0011537054067832
+          ],
+          "sep": 0.04497134652347183,
+          "a": [
+            858.783,
+            423.0
+          ],
+          "b": [
+            849.6,
+            543.16
+          ],
+          "frame": 7896,
+          "gopro_frame": 9467,
+          "clockResidual": -0.0021711965812016842,
+          "angle": 0.10166495890450547,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.730171920859169,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.346744383726687,
+            6.712798394913326,
+            0.9884027037001708
+          ],
+          "sep": 0.05033572866842104,
+          "a": [
+            856.188,
+            414.312
+          ],
+          "b": [
+            846.5,
+            530.875
+          ],
+          "frame": 7899,
+          "gopro_frame": 9471,
+          "clockResidual": 0.004557463092453418,
+          "angle": 0.09959412976096231,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6979856279894738,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            6.349340002114225,
+            6.834619682441865,
+            0.9606941663864208
+          ],
+          "sep": 0.04886595695654165,
+          "a": [
+            855.52,
+            413.6
+          ],
+          "b": [
+            845.935,
+            529.129
+          ],
+          "frame": 7900,
+          "gopro_frame": 9472,
+          "clockResidual": 0.0012392385392274718,
+          "angle": 0.09888809684413985,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.70680425826075,
+          "readyAt": 158.10133134540223,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "start": 355.8,
+      "end": 357.5,
+      "frames": 86,
+      "candidatePairs": 559,
+      "selected": 15,
+      "newOnly": 9,
+      "common": 6,
+      "commonWithin25cm": 6,
+      "fragments": [
+        15
+      ],
+      "marks": [
+        {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 22
+        },
+        {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 22
+        }
+      ],
+      "paths": [
+        {
+          "xyz": [
+            9.726752967812697,
+            5.9957616306130985,
+            0.8982276745583673
+          ],
+          "sep": 0.05363621940061091,
+          "a": [
+            1141.967,
+            438.656
+          ],
+          "b": [
+            1141.865,
+            560.77
+          ],
+          "frame": 17790,
+          "gopro_frame": 21329,
+          "clockResidual": 0.00011507381509545667,
+          "angle": 0.09890124271352853,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6781826835963345,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.747238274756793,
+            5.871681634805918,
+            0.9311328157067122
+          ],
+          "sep": 0.05607362362276548,
+          "a": [
+            1147.119,
+            439.271
+          ],
+          "b": [
+            1146.841,
+            562.5
+          ],
+          "frame": 17791,
+          "gopro_frame": 21330,
+          "clockResidual": -0.003203150738158911,
+          "angle": 0.09957703151746619,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6635582582634072,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.796404851738567,
+            5.849786524233387,
+            0.9283051261546387
+          ],
+          "sep": 0.0707210069141533,
+          "a": [
+            1152.433,
+            440.15
+          ],
+          "b": [
+            1150.98,
+            563.378
+          ],
+          "frame": 17792,
+          "gopro_frame": 21331,
+          "clockResidual": -0.006521375291356435,
+          "angle": 0.099548884724356,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.5756739585150803,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.840917540363815,
+            5.7535033741565815,
+            0.9437121965445416
+          ],
+          "sep": 0.03170224286340022,
+          "a": [
+            1157.07,
+            441.239
+          ],
+          "b": [
+            1159.205,
+            565.821
+          ],
+          "frame": 17793,
+          "gopro_frame": 21333,
+          "clockResidual": 0.006843733488722137,
+          "angle": 0.10006348161002115,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.8097865428195987,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.851855285861847,
+            5.66934362602007,
+            0.9549164482387535
+          ],
+          "sep": 0.07441989145712585,
+          "a": [
+            1162.184,
+            442.796
+          ],
+          "b": [
+            1160.474,
+            567.645
+          ],
+          "frame": 17794,
+          "gopro_frame": 21334,
+          "clockResidual": 0.0035255089355246128,
+          "angle": 0.10039736915333512,
+          "source": "two_source_rays",
+          "neuralCue": -0.44266750052980786,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": -0.889186849272563,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.834511997787606,
+            5.624962140168226,
+            0.967375423735465
+          ],
+          "sep": 0.07849249206491636,
+          "a": [
+            1162.156,
+            443.0
+          ],
+          "b": [
+            1160.014,
+            568.217
+          ],
+          "frame": 17795,
+          "gopro_frame": 21335,
+          "clockResidual": 0.00020728438232708868,
+          "angle": 0.10067874190693284,
+          "source": "two_source_rays",
+          "neuralCue": -0.3225672726653118,
+          "rawIndices": [
+            2,
+            0
+          ],
+          "rank": -0.79352222505481,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.77994468542317,
+            5.525122794175147,
+            0.9848771706410955
+          ],
+          "sep": 0.07714891537639494,
+          "a": [
+            1160.192,
+            444.25
+          ],
+          "b": [
+            1157.966,
+            570.458
+          ],
+          "frame": 17797,
+          "gopro_frame": 21337,
+          "clockResidual": -0.006429164724181646,
+          "angle": 0.10132388710915527,
+          "source": "two_source_rays",
+          "neuralCue": 0.9278471384408715,
+          "rawIndices": [
+            15,
+            1
+          ],
+          "rank": 0.4649536461825019,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.730737915990368,
+            5.441744638704241,
+            0.9952831114125451
+          ],
+          "sep": 0.0720128778378611,
+          "a": [
+            1158.0,
+            445.625
+          ],
+          "b": [
+            1156.055,
+            572.727
+          ],
+          "frame": 17798,
+          "gopro_frame": 21339,
+          "clockResidual": 0.006935944055953769,
+          "angle": 0.10186542185729,
+          "source": "two_source_rays",
+          "neuralCue": 1.7150086137608238,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.2829313467336572,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.70454478191208,
+            5.402421334306641,
+            0.9931683688231763
+          ],
+          "sep": 0.07797590553785842,
+          "a": [
+            1157.018,
+            446.911
+          ],
+          "b": [
+            1154.423,
+            574.308
+          ],
+          "frame": 17799,
+          "gopro_frame": 21340,
+          "clockResidual": 0.0036177195026994013,
+          "angle": 0.10206788155335758,
+          "source": "two_source_rays",
+          "neuralCue": 1.8611855618374853,
+          "rawIndices": [
+            0,
+            15
+          ],
+          "rank": 1.3933301286103348,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.67778240037838,
+            5.367149788557739,
+            0.9759537252290138
+          ],
+          "sep": 0.06696263858298099,
+          "a": [
+            1154.98,
+            449.22
+          ],
+          "b": [
+            1153.271,
+            577.114
+          ],
+          "frame": 17800,
+          "gopro_frame": 21341,
+          "clockResidual": 0.00029949494950187727,
+          "angle": 0.1022254842677382,
+          "source": "two_source_rays",
+          "neuralCue": 1.7190782094913706,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.3173023779934847,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.582386330376856,
+            5.2181752366803105,
+            0.9331401038840932
+          ],
+          "sep": 0.0704216933105816,
+          "a": [
+            1150.362,
+            456.931
+          ],
+          "b": [
+            1147.908,
+            586.215
+          ],
+          "frame": 17803,
+          "gopro_frame": 21345,
+          "clockResidual": 0.007028154623128557,
+          "angle": 0.1028674705625725,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.5774698401365104,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.544934455351207,
+            5.145727861807144,
+            0.9235929874553439
+          ],
+          "sep": 0.06723165986260995,
+          "a": [
+            1148.746,
+            459.763
+          ],
+          "b": [
+            1146.418,
+            589.806
+          ],
+          "frame": 17804,
+          "gopro_frame": 21346,
+          "clockResidual": 0.0037099300699310334,
+          "angle": 0.10323638524558713,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.5966100408243402,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.543102158613511,
+            5.177864923379143,
+            0.8713506207841544
+          ],
+          "sep": 0.06326533418498312,
+          "a": [
+            1147.127,
+            463.143
+          ],
+          "b": [
+            1145.121,
+            592.879
+          ],
+          "frame": 17805,
+          "gopro_frame": 21347,
+          "clockResidual": 0.00039170551667666587,
+          "angle": 0.10282124944863082,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6204079948901013,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.530333442104173,
+            5.1799040704273915,
+            0.8233214192987539
+          ],
+          "sep": 0.06252849711341625,
+          "a": [
+            1145.522,
+            467.045
+          ],
+          "b": [
+            1143.492,
+            596.73
+          ],
+          "frame": 17806,
+          "gopro_frame": 21348,
+          "clockResidual": -0.002926519036520858,
+          "angle": 0.10258138323409349,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6248290173195024,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        },
+        {
+          "xyz": [
+            9.523411092111283,
+            5.207993947524967,
+            0.7663692099670611
+          ],
+          "sep": 0.06197616386381039,
+          "a": [
+            1143.696,
+            470.913
+          ],
+          "b": [
+            1141.649,
+            600.281
+          ],
+          "frame": 17807,
+          "gopro_frame": 21349,
+          "clockResidual": -0.006244743589718382,
+          "angle": 0.10216178259141122,
+          "source": "two_source_rays",
+          "neuralCue": 2.0,
+          "rawIndices": [
+            0,
+            0
+          ],
+          "rank": 1.6281430168171376,
+          "readyAt": 357.6017747257838,
+          "identityCertified": false,
+          "calibrationCertified": false,
+          "recovery": "direct_pair_beam_advisory"
+        }
+      ]
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Offline nominated windows, not real-time MHT.",
+    "Approximate source calibration and time.",
+    "Common position agreement is not truth.",
+    "Historical pixel marks only grade terminal controls."
+  ]
+}

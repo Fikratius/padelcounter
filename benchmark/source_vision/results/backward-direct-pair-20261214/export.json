@@ -1,0 +1,62 @@
+{
+  "frames": 219402,
+  "added": 15,
+  "windows": [
+    {
+      "id": 4,
+      "start": 63.4,
+      "end": 64.7,
+      "counts": {
+        "added": 8
+      },
+      "frames": [
+        3173,
+        3174,
+        3175,
+        3176,
+        3178,
+        3212,
+        3213,
+        3216
+      ]
+    },
+    {
+      "id": 17,
+      "start": 294.2,
+      "end": 295.6,
+      "counts": {
+        "added": 4,
+        "lowCue": 3
+      },
+      "frames": [
+        14721,
+        14761,
+        14765,
+        14768
+      ]
+    },
+    {
+      "id": 20,
+      "start": 347.3,
+      "end": 348.8,
+      "counts": {
+        "added": 3,
+        "rejectedFragment": 1,
+        "rejectedNew": 0
+      },
+      "frames": [
+        17371,
+        17392,
+        17393
+      ]
+    },
+    {
+      "id": 36,
+      "start": 664.2,
+      "end": 665.4,
+      "counts": {},
+      "frames": []
+    }
+  ],
+  "scoreEligible": false
+}

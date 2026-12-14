@@ -10,6 +10,7 @@ All listed winner sides remain historical, not newly certified.
 | 12 | 00:03:13 | 00:03:19 | Net contact |
 | 17 | 00:05:01 | 00:05:08 | Last hitter and terminal event |
 | 20 | 00:05:53 | 00:06:00 | Net contact and subsequent bounce |
+| 20 post-serve | 00:05:48 | 00:05:50 | Follow actual ball toward net; competing bright shoe track rejected by visual inspection |
 | 22 | 00:06:30 | 00:06:37 | Failed return, last hitter |
 | 36 | 00:11:14 | 00:11:21 | Glass and floor contact order |
 | 52 | 00:16:57 | 00:17:04 | Net contact |

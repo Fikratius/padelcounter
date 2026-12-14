@@ -1,0 +1,20 @@
+{
+  "frames": 219402,
+  "rayRows": 14838,
+  "statuses": {
+    "ray_support": 161,
+    "player_context": 1983,
+    "support": 1311,
+    "timing": 246,
+    "flight": 142
+  },
+  "events": [],
+  "nearby": [],
+  "confirmed": false,
+  "scoreEligible": false,
+  "limitations": [
+    "Virtual rays projected from archived uncertain source tracks, no product pixels.",
+    "Reference start times only used after inference.",
+    "No complete independent serve truth."
+  ]
+}

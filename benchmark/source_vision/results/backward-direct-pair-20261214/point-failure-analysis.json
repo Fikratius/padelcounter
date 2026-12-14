@@ -1,0 +1,1572 @@
+{
+  "mode": "offline_diagnostic_not_inference",
+  "frames": 219402,
+  "intervals": 54,
+  "historicalWinners": 8,
+  "allDiagnostics": {
+    "03_no_selected_track": 13,
+    "04_no_contact_candidate": 11,
+    "02_no_source_reconstruction": 16,
+    "04_unverified_event_or_context": 13,
+    "03_no_virtual_observation": 1
+  },
+  "historicalDiagnostics": {
+    "04_no_contact_candidate": 3,
+    "03_no_virtual_observation": 1,
+    "04_unverified_event_or_context": 3,
+    "03_no_selected_track": 1
+  },
+  "rows": [
+    {
+      "id": 1,
+      "start": 1.2,
+      "end": 14.04,
+      "terminalAnchor": 14.04,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 643,
+        "source": 159,
+        "rays": 90,
+        "stereo": 19,
+        "selected": 17,
+        "maxBlindFrames": 129
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 12,
+        "rays": 8,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 25
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 2,
+      "start": 23,
+      "end": 37.02,
+      "terminalAnchor": 36.9,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": 1,
+      "wholeInterval": {
+        "frames": 702,
+        "source": 172,
+        "rays": 95,
+        "stereo": 73,
+        "selected": 52,
+        "maxBlindFrames": 178
+      },
+      "terminalWindow": {
+        "frames": 44,
+        "source": 24,
+        "rays": 16,
+        "stereo": 8,
+        "selected": 7,
+        "maxBlindFrames": 22
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 3,
+      "start": 47.22,
+      "end": 58.4,
+      "terminalAnchor": 58.4,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 560,
+        "source": 99,
+        "rays": 79,
+        "stereo": 52,
+        "selected": 41,
+        "maxBlindFrames": 211
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 4,
+      "start": 64.02,
+      "end": 64.64,
+      "terminalAnchor": 64.64,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 32,
+        "source": 19,
+        "rays": 10,
+        "stereo": 3,
+        "selected": 6,
+        "maxBlindFrames": 11
+      },
+      "terminalWindow": {
+        "frames": 32,
+        "source": 19,
+        "rays": 10,
+        "stereo": 3,
+        "selected": 6,
+        "maxBlindFrames": 11
+      },
+      "contactCandidates": 3,
+      "contactKinds": {
+        "ground": 3
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 5,
+      "start": 66.92,
+      "end": 72.6,
+      "terminalAnchor": 72.6,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 285,
+        "source": 110,
+        "rays": 83,
+        "stereo": 33,
+        "selected": 29,
+        "maxBlindFrames": 47
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 23,
+        "rays": 19,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 11
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 6,
+      "start": 79.52,
+      "end": 91.52,
+      "terminalAnchor": 91.52,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 601,
+        "source": 209,
+        "rays": 161,
+        "stereo": 85,
+        "selected": 71,
+        "maxBlindFrames": 63
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 21,
+        "rays": 17,
+        "stereo": 6,
+        "selected": 9,
+        "maxBlindFrames": 11
+      },
+      "contactCandidates": 4,
+      "contactKinds": {
+        "ground": 4
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 7,
+      "start": 104.08,
+      "end": 104.64,
+      "terminalAnchor": 104.64,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 29,
+        "source": 5,
+        "rays": 5,
+        "stereo": 2,
+        "selected": 2,
+        "maxBlindFrames": 10
+      },
+      "terminalWindow": {
+        "frames": 29,
+        "source": 5,
+        "rays": 5,
+        "stereo": 2,
+        "selected": 2,
+        "maxBlindFrames": 10
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 8,
+      "start": 112.52,
+      "end": 115.94,
+      "terminalAnchor": 115.94,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 172,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 172
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 9,
+      "start": 126.24,
+      "end": 134.64,
+      "terminalAnchor": 134.64,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 421,
+        "source": 72,
+        "rays": 48,
+        "stereo": 38,
+        "selected": 30,
+        "maxBlindFrames": 226
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 12,
+        "rays": 2,
+        "stereo": 2,
+        "selected": 2,
+        "maxBlindFrames": 31
+      },
+      "contactCandidates": 3,
+      "contactKinds": {
+        "ground": 3
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 10,
+      "start": 146.24,
+      "end": 157.26,
+      "terminalAnchor": 157.2,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": 1,
+      "wholeInterval": {
+        "frames": 552,
+        "source": 83,
+        "rays": 69,
+        "stereo": 19,
+        "selected": 9,
+        "maxBlindFrames": 244
+      },
+      "terminalWindow": {
+        "frames": 41,
+        "source": 3,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 41
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_virtual_observation",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 11,
+      "start": 165.74,
+      "end": 172.14,
+      "terminalAnchor": 172.14,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 321,
+        "source": 28,
+        "rays": 16,
+        "stereo": 10,
+        "selected": 9,
+        "maxBlindFrames": 250
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 12,
+      "start": 177.86,
+      "end": 196.16,
+      "terminalAnchor": 196.1,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": 1,
+      "wholeInterval": {
+        "frames": 916,
+        "source": 231,
+        "rays": 148,
+        "stereo": 93,
+        "selected": 61,
+        "maxBlindFrames": 169
+      },
+      "terminalWindow": {
+        "frames": 41,
+        "source": 24,
+        "rays": 12,
+        "stereo": 8,
+        "selected": 5,
+        "maxBlindFrames": 16
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 13,
+      "start": 213.06,
+      "end": 223.76,
+      "terminalAnchor": 223.76,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 536,
+        "source": 103,
+        "rays": 96,
+        "stereo": 73,
+        "selected": 50,
+        "maxBlindFrames": 155
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 13,
+        "rays": 13,
+        "stereo": 9,
+        "selected": 7,
+        "maxBlindFrames": 19
+      },
+      "contactCandidates": 4,
+      "contactKinds": {
+        "ground": 4
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 14,
+      "start": 229.2,
+      "end": 237.86,
+      "terminalAnchor": 237.86,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 434,
+        "source": 99,
+        "rays": 60,
+        "stereo": 16,
+        "selected": 15,
+        "maxBlindFrames": 67
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 15,
+        "rays": 12,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 15
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 15,
+      "start": 246.5,
+      "end": 250,
+      "terminalAnchor": 250,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 176,
+        "source": 17,
+        "rays": 5,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 135
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 16,
+      "start": 274.54,
+      "end": 285.6,
+      "terminalAnchor": 285.6,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 554,
+        "source": 214,
+        "rays": 160,
+        "stereo": 68,
+        "selected": 81,
+        "maxBlindFrames": 63
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 9,
+        "rays": 7,
+        "stereo": 3,
+        "selected": 2,
+        "maxBlindFrames": 29
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 17,
+      "start": 294.94,
+      "end": 305,
+      "terminalAnchor": 304.76,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": -1,
+      "wholeInterval": {
+        "frames": 504,
+        "source": 98,
+        "rays": 68,
+        "stereo": 16,
+        "selected": 23,
+        "maxBlindFrames": 267
+      },
+      "terminalWindow": {
+        "frames": 50,
+        "source": 8,
+        "rays": 8,
+        "stereo": 4,
+        "selected": 6,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 5,
+      "contactKinds": {
+        "net_ball": 5
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 18,
+      "start": 322.3,
+      "end": 333.36,
+      "terminalAnchor": 333.36,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 554,
+        "source": 147,
+        "rays": 76,
+        "stereo": 39,
+        "selected": 27,
+        "maxBlindFrames": 138
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 19,
+      "start": 339.8,
+      "end": 343.64,
+      "terminalAnchor": 343.64,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 193,
+        "source": 56,
+        "rays": 42,
+        "stereo": 12,
+        "selected": 17,
+        "maxBlindFrames": 59
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 16,
+        "rays": 7,
+        "stereo": 0,
+        "selected": 6,
+        "maxBlindFrames": 15
+      },
+      "contactCandidates": 4,
+      "contactKinds": {
+        "ground": 4
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 20,
+      "start": 347.96,
+      "end": 356.76,
+      "terminalAnchor": 356.64,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": 1,
+      "wholeInterval": {
+        "frames": 441,
+        "source": 42,
+        "rays": 26,
+        "stereo": 5,
+        "selected": 2,
+        "maxBlindFrames": 363
+      },
+      "terminalWindow": {
+        "frames": 44,
+        "source": 19,
+        "rays": 10,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 29
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 21,
+      "start": 367.14,
+      "end": 368.02,
+      "terminalAnchor": 368.02,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 45,
+        "source": 8,
+        "rays": 6,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 26
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 8,
+        "rays": 6,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 19
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 22,
+      "start": 373.24,
+      "end": 393.8,
+      "terminalAnchor": 393.58500000000004,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": 1,
+      "wholeInterval": {
+        "frames": 1029,
+        "source": 220,
+        "rays": 119,
+        "stereo": 36,
+        "selected": 31,
+        "maxBlindFrames": 236
+      },
+      "terminalWindow": {
+        "frames": 49,
+        "source": 15,
+        "rays": 5,
+        "stereo": 3,
+        "selected": 1,
+        "maxBlindFrames": 30
+      },
+      "contactCandidates": 8,
+      "contactKinds": {
+        "wall": 8
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 23,
+      "start": 404.46,
+      "end": 407.2,
+      "terminalAnchor": 407.2,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 138,
+        "source": 18,
+        "rays": 12,
+        "stereo": 2,
+        "selected": 2,
+        "maxBlindFrames": 73
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 4,
+        "rays": 1,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 31
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 24,
+      "start": 418.3,
+      "end": 444.2,
+      "terminalAnchor": 444.2,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 1296,
+        "source": 233,
+        "rays": 147,
+        "stereo": 48,
+        "selected": 52,
+        "maxBlindFrames": 300
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 25,
+      "start": 466.54,
+      "end": 468.38,
+      "terminalAnchor": 468.38,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 93,
+        "source": 16,
+        "rays": 16,
+        "stereo": 8,
+        "selected": 8,
+        "maxBlindFrames": 42
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 4,
+        "rays": 4,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 34
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 26,
+      "start": 475.26,
+      "end": 479.4,
+      "terminalAnchor": 479.4,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 208,
+        "source": 10,
+        "rays": 10,
+        "stereo": 5,
+        "selected": 4,
+        "maxBlindFrames": 153
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 27,
+      "start": 487,
+      "end": 488.3,
+      "terminalAnchor": 488.3,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 66,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 66
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 28,
+      "start": 493.12,
+      "end": 513.2,
+      "terminalAnchor": 513.2,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 1005,
+        "source": 334,
+        "rays": 211,
+        "stereo": 17,
+        "selected": 16,
+        "maxBlindFrames": 116
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 29,
+      "start": 522.4,
+      "end": 524.68,
+      "terminalAnchor": 524.68,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 115,
+        "source": 32,
+        "rays": 32,
+        "stereo": 21,
+        "selected": 19,
+        "maxBlindFrames": 40
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 2,
+        "rays": 2,
+        "stereo": 0,
+        "selected": 2,
+        "maxBlindFrames": 36
+      },
+      "contactCandidates": 3,
+      "contactKinds": {
+        "ground": 3
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 30,
+      "start": 529.66,
+      "end": 531.8,
+      "terminalAnchor": 531.8,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 108,
+        "source": 28,
+        "rays": 14,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 40
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 10,
+        "rays": 8,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 26
+      },
+      "contactCandidates": 1,
+      "contactKinds": {
+        "racket": 1
+      },
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 31,
+      "start": 536.4,
+      "end": 578.14,
+      "terminalAnchor": 578.14,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 2088,
+        "source": 313,
+        "rays": 232,
+        "stereo": 84,
+        "selected": 80,
+        "maxBlindFrames": 408
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 32,
+      "start": 591.5,
+      "end": 596.9,
+      "terminalAnchor": 596.9,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 271,
+        "source": 52,
+        "rays": 38,
+        "stereo": 22,
+        "selected": 13,
+        "maxBlindFrames": 159
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 25,
+        "rays": 21,
+        "stereo": 8,
+        "selected": 5,
+        "maxBlindFrames": 9
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 33,
+      "start": 607.36,
+      "end": 618.28,
+      "terminalAnchor": 618.28,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 547,
+        "source": 140,
+        "rays": 116,
+        "stereo": 54,
+        "selected": 46,
+        "maxBlindFrames": 172
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 8,
+        "rays": 8,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 30
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 34,
+      "start": 640.7,
+      "end": 645.24,
+      "terminalAnchor": 645.24,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 228,
+        "source": 64,
+        "rays": 48,
+        "stereo": 21,
+        "selected": 21,
+        "maxBlindFrames": 63
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 22,
+        "rays": 16,
+        "stereo": 9,
+        "selected": 10,
+        "maxBlindFrames": 11
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 35,
+      "start": 653,
+      "end": 656.24,
+      "terminalAnchor": 656.24,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 163,
+        "source": 54,
+        "rays": 44,
+        "stereo": 36,
+        "selected": 27,
+        "maxBlindFrames": 79
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 34,
+        "rays": 28,
+        "stereo": 24,
+        "selected": 17,
+        "maxBlindFrames": 3
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 36,
+      "start": 661.64,
+      "end": 678,
+      "terminalAnchor": 677.345,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": 1,
+      "wholeInterval": {
+        "frames": 819,
+        "source": 152,
+        "rays": 89,
+        "stereo": 43,
+        "selected": 29,
+        "maxBlindFrames": 318
+      },
+      "terminalWindow": {
+        "frames": 71,
+        "source": 35,
+        "rays": 14,
+        "stereo": 9,
+        "selected": 6,
+        "maxBlindFrames": 29
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 37,
+      "start": 690.3,
+      "end": 693.14,
+      "terminalAnchor": 693.14,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 143,
+        "source": 46,
+        "rays": 35,
+        "stereo": 12,
+        "selected": 10,
+        "maxBlindFrames": 56
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 17,
+        "rays": 17,
+        "stereo": 12,
+        "selected": 10,
+        "maxBlindFrames": 10
+      },
+      "contactCandidates": 1,
+      "contactKinds": {
+        "ground": 1
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 38,
+      "start": 714.24,
+      "end": 715.46,
+      "terminalAnchor": 715.46,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 62,
+        "source": 10,
+        "rays": 2,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 35
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 10,
+        "rays": 2,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 25
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 39,
+      "start": 717.62,
+      "end": 732.3,
+      "terminalAnchor": 732.3,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 735,
+        "source": 57,
+        "rays": 49,
+        "stereo": 16,
+        "selected": 17,
+        "maxBlindFrames": 226
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 40,
+      "start": 741.94,
+      "end": 752.3,
+      "terminalAnchor": 752.3,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 519,
+        "source": 89,
+        "rays": 57,
+        "stereo": 38,
+        "selected": 24,
+        "maxBlindFrames": 241
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 12,
+        "rays": 6,
+        "stereo": 4,
+        "selected": 4,
+        "maxBlindFrames": 29
+      },
+      "contactCandidates": 1,
+      "contactKinds": {
+        "ground": 1
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 41,
+      "start": 763.42,
+      "end": 772.24,
+      "terminalAnchor": 772.24,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 442,
+        "source": 112,
+        "rays": 81,
+        "stereo": 26,
+        "selected": 18,
+        "maxBlindFrames": 143
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 31,
+        "rays": 22,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 10
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 42,
+      "start": 779.8,
+      "end": 791.14,
+      "terminalAnchor": 791.14,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 568,
+        "source": 91,
+        "rays": 50,
+        "stereo": 20,
+        "selected": 14,
+        "maxBlindFrames": 348
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 6,
+      "contactKinds": {
+        "ground": 1,
+        "wall": 1,
+        "net_ball": 4
+      },
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 43,
+      "start": 812.6,
+      "end": 824.6,
+      "terminalAnchor": 824.6,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 601,
+        "source": 167,
+        "rays": 121,
+        "stereo": 59,
+        "selected": 61,
+        "maxBlindFrames": 141
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 30,
+        "rays": 27,
+        "stereo": 5,
+        "selected": 14,
+        "maxBlindFrames": 4
+      },
+      "contactCandidates": 1,
+      "contactKinds": {
+        "ground": 1
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 44,
+      "start": 833.48,
+      "end": 842.64,
+      "terminalAnchor": 842.64,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 459,
+        "source": 92,
+        "rays": 84,
+        "stereo": 53,
+        "selected": 34,
+        "maxBlindFrames": 137
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 45,
+      "start": 849.62,
+      "end": 854.04,
+      "terminalAnchor": 854.04,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 222,
+        "source": 112,
+        "rays": 75,
+        "stereo": 29,
+        "selected": 30,
+        "maxBlindFrames": 26
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 30,
+        "rays": 15,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 17
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 46,
+      "start": 874.6,
+      "end": 876.64,
+      "terminalAnchor": 876.64,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 103,
+        "source": 39,
+        "rays": 38,
+        "stereo": 15,
+        "selected": 13,
+        "maxBlindFrames": 20
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 19,
+        "rays": 18,
+        "stereo": 3,
+        "selected": 3,
+        "maxBlindFrames": 10
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 47,
+      "start": 884.18,
+      "end": 885.42,
+      "terminalAnchor": 885.42,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 63,
+        "source": 24,
+        "rays": 23,
+        "stereo": 2,
+        "selected": 11,
+        "maxBlindFrames": 13
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 16,
+        "rays": 16,
+        "stereo": 0,
+        "selected": 7,
+        "maxBlindFrames": 13
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 48,
+      "start": 892.76,
+      "end": 911.66,
+      "terminalAnchor": 911.66,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 946,
+        "source": 114,
+        "rays": 82,
+        "stereo": 43,
+        "selected": 33,
+        "maxBlindFrames": 239
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 49,
+      "start": 929.22,
+      "end": 929.9,
+      "terminalAnchor": 929.9,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 35,
+        "source": 18,
+        "rays": 14,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 16
+      },
+      "terminalWindow": {
+        "frames": 35,
+        "source": 18,
+        "rays": 14,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 16
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 50,
+      "start": 937.24,
+      "end": 959.02,
+      "terminalAnchor": 959.02,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 1090,
+        "source": 296,
+        "rays": 207,
+        "stereo": 89,
+        "selected": 86,
+        "maxBlindFrames": 165
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 51,
+      "start": 977.88,
+      "end": 983.64,
+      "terminalAnchor": 983.64,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 289,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 289
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 0,
+        "rays": 0,
+        "stereo": 0,
+        "selected": 0,
+        "maxBlindFrames": 38
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "02_no_source_reconstruction",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 52,
+      "start": 992.42,
+      "end": 1021,
+      "terminalAnchor": 1020.915,
+      "anchorKind": "historical_terminal",
+      "referenceWinner": 1,
+      "wholeInterval": {
+        "frames": 1430,
+        "source": 327,
+        "rays": 213,
+        "stereo": 87,
+        "selected": 74,
+        "maxBlindFrames": 688
+      },
+      "terminalWindow": {
+        "frames": 42,
+        "source": 36,
+        "rays": 30,
+        "stereo": 17,
+        "selected": 20,
+        "maxBlindFrames": 4
+      },
+      "contactCandidates": 3,
+      "contactKinds": {
+        "ground": 3
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 53,
+      "start": 1030.18,
+      "end": 1033.98,
+      "terminalAnchor": 1033.98,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 191,
+        "source": 82,
+        "rays": 66,
+        "stereo": 15,
+        "selected": 28,
+        "maxBlindFrames": 53
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 32,
+        "rays": 18,
+        "stereo": 0,
+        "selected": 7,
+        "maxBlindFrames": 14
+      },
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 54,
+      "start": 1048.76,
+      "end": 1052.22,
+      "terminalAnchor": 1052.22,
+      "anchorKind": "author_interval_end_not_verified_terminal",
+      "referenceWinner": null,
+      "wholeInterval": {
+        "frames": 174,
+        "source": 87,
+        "rays": 57,
+        "stereo": 12,
+        "selected": 9,
+        "maxBlindFrames": 28
+      },
+      "terminalWindow": {
+        "frames": 38,
+        "source": 12,
+        "rays": 6,
+        "stereo": 4,
+        "selected": 5,
+        "maxBlindFrames": 28
+      },
+      "contactCandidates": 7,
+      "contactKinds": {
+        "wall": 1,
+        "ground": 6
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    }
+  ],
+  "limitations": [
+    "Zero source reconstruction is not proof of absent raw ball pixels.",
+    "Local counts are not causal attribution or certified physical contacts.",
+    "Unlabelled interval ends are not verified point endings.",
+    "Reference outcomes are historical physical-side labels, not complete match score."
+  ]
+}
