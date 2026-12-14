@@ -29,6 +29,8 @@ function main(inp,out){
  const cases=[];
  for(const fps of [60,120])for(const amp of [.5,1.5])for(const kind of ['floor','wall_or_fence','net','flythrough','racket'])for(const mask of ['none','one80','both80']){
   const rows=kind==='racket'?racket(fps):synthetic(kind,fps);
+  // Put the side-wall bounce in the glass end zone, not the mesh zone.
+  if(kind==='wall_or_fence')for(const r of rows)for(const p of [r.xyz,r.prev,r.next])p[1]+=2;
   const ps=packets(rows,originalConfig,amp,(r,j)=>Math.abs(r.t-.25)<.04&&(mask==='both80'||mask==='one80'&&j%2===0),'ideal');
   cases.push({fps,amp,kind,mask,frames:rows.length,...evalCase(rows,ps,kind==='wall_or_fence'?'glass':kind,kind==='racket')});
  }
