@@ -24,17 +24,23 @@ function imagePrior(history,t0,t1){
  const dt=t0-last.t,span=t1-t0;
  return {start:p.map((x,j)=>x+v[j]*dt),end:p.map((x,j)=>x+v[j]*(dt+span)),radius:Math.max(3,Math.min(12,2+2*err+dt*35)),velocityRadius:Math.min(100,20+err*30),source:'2d_history'};
 }
-function priors(cam,state,history,t0,t1){
+function projectedSigma(cam,xyz,cov){
+ const p=cam.projectXYZ(xyz);if(!p)return Infinity;
+ const J=[[],[]],eps=.001;
+ for(let j=0;j<3;j++){
+  const q=cam.projectXYZ(xyz.map((x,i)=>x+(i===j?eps:0)));if(!q)return Infinity;
+  for(let k=0;k<2;k++)J[k][j]=(q[k]-p[k])/eps;
+ }
+ const M=J.map(a=>J.map(b=>a.reduce((s,x,i)=>s+x*dot(cov[i],b),0)));
+ const trace=M[0][0]+M[1][1],disc=Math.hypot(M[0][0]-M[1][1],2*M[0][1]);
+ return Math.sqrt(Math.max(0,(trace+disc)/2));
+}
+function priors(cam,forecast,history,t0,t1){
  const out=[],im=imagePrior(history,t0,t1);if(im)out.push(im);
- // Retain distinct physical branches when spatial tracking is available.
- // A wide uncertainty is an abstention, not permission for unlimited search.
- if(state?.xyz&&state.measurementAge<=.08&&state.maxSigma<=.35&&t0>state.t&&t1-state.t<=.15){
-  for(const h of (state.hypotheses??[]).filter(x=>x.weight>=.12).slice(0,4)){
-   const proj=t=>{const d=t-state.t;return cam.projectXYZ(h.xyz.map((x,j)=>x+h.velocity[j]*d-(j===2?4.905*d*d:0)));};
-   const a=proj(t0),b=proj(t1),depth=norm(sub([h.xyz[1]-10,h.xyz[0]-5,h.xyz[2]],cam.origin));
-   const radius=2+2*state.maxSigma*Math.max(cam.fx,cam.fy)/Math.max(.5,depth);
-   if(a&&b&&radius<=16)out.push({start:a,end:b,radius:Math.max(3,radius),velocityRadius:Math.min(100,Math.max(25,radius*6)),source:'imm'});
-  }
+ for(const h of forecast){
+  const a=cam.projectXYZ(h.start),b=cam.projectXYZ(h.end);
+  const s0=projectedSigma(cam,h.start,h.startCov),s1=projectedSigma(cam,h.end,h.endCov),radius=2+2*s0;
+  if(a&&b&&radius<=16&&s1<=14)out.push({start:a,end:b,radius:Math.max(3,radius),velocityRadius:Math.min(100,Math.max(20,2*(s0+s1)/(t1-t0))),source:'imm',mode:h.mode});
  }
  return out;
 }
@@ -51,7 +57,7 @@ function proposalBank(prior,frames,roi){
  }
  return bank;
 }
-function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={}}){
+function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid timeline');
  if(!calibration||!Number.isInteger(calibration.width)||!Number.isInteger(calibration.height)||calibration.width<=0||calibration.height<=0||!(calibration.hfov>0&&calibration.hfov<180&&calibration.vfov>0&&calibration.vfov<180))throw Error('invalid calibration');
  const models=new Map(cameras.map(c=>[c.id,cameraModel(c,calibration)])),index=new Map(frames.map((f,i)=>[f.t,i]));
@@ -88,7 +94,8 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
    // of the camera or a recent spatial state anchored by primary rays.
    const lastStrong=strongAt.get(b.camera)??-Infinity;
    const globalStrong=Math.max(-Infinity,...strongAt.values());
-   const ps=t0-globalStrong<=.24?priors(cam,t0-lastStrong<=.24?state:null,t0-lastStrong<=.24?h:[],t0,t1):[];
+   const forecast=immFeedback&&t0-globalStrong<=.18?tr.forecastWindow(t0,t1):[];
+   const ps=t0-globalStrong<=.24?priors(cam,forecast,t0-lastStrong<=.24?h:[],t0,t1):[];
    if(!ps.length){diag.noPrior++;continue;}
    diag.immPrior+=+ps.some(p=>p.source==='imm');diag.imagePrior+=+ps.some(p=>p.source==='2d_history');
    const proposals=proposalBank(ps,b.frames,b.roi);diag.proposals+=proposals.length;
