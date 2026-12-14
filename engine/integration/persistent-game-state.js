@@ -56,7 +56,7 @@ function replayPersistentGameState(events,config={}, {asOf=Infinity,maxHistories
     const s=b.engine.snapshot();
     if(s.phase!=='rally'||!s.sideMapConfirmed){mark('unsupported_gap_phase');continue;}
     for(const outcome of allowed){
-     const choice={gapId:e.id,start:e.start,end:e.t,outcome,confirmed:false};
+     const choice={gapId:e.id,start:e.start,end:e.t,outcome,prior:{ballId:s.ballId,pointId:s.pointId,nearTeam:s.nearTeam,receivingSide:s.receivingSide},confirmed:false};
      next.push(extend(b,synthetic(e,s,outcome),choice));
      if(next.length>maxHistories)break;
     }
