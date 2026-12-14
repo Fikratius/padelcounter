@@ -1,9 +1,10 @@
 'use strict';
 // Delayed causal feedback: each disjoint pixel batch uses only rays from
 // earlier batches. Forecasts guide search but never become measurements.
-const {detect,response,kernel,positionAt}=require('./temporal-pixel');
+const {detect,response,kernel,positionAt,alternatives}=require('./temporal-pixel');
 const {createIMMFlightTracker}=require('./imm-flight');
 const {valid}=require('./ray-flight');
+const {associate}=require('./pixel-pair-association');
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
 function cameraModel(c,p){
@@ -75,7 +76,7 @@ function impactBank(cam,paths,frames,roi){
  }
  return out;
 }
-function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true,impactFeedback=false}){
+function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOptions={},immFeedback=true,impactFeedback=false,jointFeedback=false}){
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||(f.rayEvidence??[]).some(r=>!valid(r))))throw Error('invalid timeline');
  if(!calibration||!Number.isInteger(calibration.width)||!Number.isInteger(calibration.height)||calibration.width<=0||calibration.height<=0||!(calibration.hfov>0&&calibration.hfov<180&&calibration.vfov>0&&calibration.vfov<180))throw Error('invalid calibration');
  const models=new Map(cameras.map(c=>[c.id,cameraModel(c,calibration)])),index=new Map(frames.map((f,i)=>[f.t,i]));
@@ -89,7 +90,7 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
   if(list.some(x=>x.camera===b.camera))throw Error('duplicate camera batch');list.push(b);batches.set(key,list);
  }
  const blocks=[...batches.values()].sort((a,b)=>a[0].frames[0].t-b[0].frames[0].t);
- const tr=createIMMFlightTracker({...immOptions,temporal:true}),history=new Map(),strongAt=new Map(),diag={batches:pixelBatches.length,immPrior:0,imagePrior:0,noPrior:0,accepted:0,rejected:0,weakRays:0,unsupported:0,suppressed:0,proposals:0,impactPrior:0,impactProposals:0,impactAccepted:0},journal=[];
+ const tr=createIMMFlightTracker({...immOptions,temporal:true}),history=new Map(),strongAt=new Map(),diag={batches:pixelBatches.length,immPrior:0,imagePrior:0,noPrior:0,accepted:0,rejected:0,weakRays:0,unsupported:0,suppressed:0,proposals:0,impactPrior:0,impactProposals:0,impactAccepted:0,jointPaired:0,jointAmbiguous:0,jointIncompatible:0,jointRescued:0},journal=[];
  let state=null,cursor=0,previousEnd=-Infinity;
  function advance(end){
   while(cursor<rows.length&&rows[cursor].t<=end){
@@ -106,6 +107,7 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
   const t0=block[0].frames[0].t,t1=block[0].frames.at(-1).t;
   if(t0<=previousEnd)throw Error('overlapping feedback batches');
   advance(t0-1e-9);previousEnd=t1;
+  const pending=[];
   for(const b of block){
    const cam=models.get(b.camera),h=history.get(b.camera)??[];
    // No indefinite self-reinforcement: require recent primary observation
@@ -122,7 +124,27 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
    diag.immPrior+=+ps.some(p=>p.source==='imm');diag.imagePrior+=+ps.some(p=>p.source==='2d_history');
    const proposals=[...proposalBank(ps,b.frames,b.roi),...impact];diag.proposals+=proposals.length;
    if(!proposals.length){diag.rejected++;continue;}
-   const hit=detect(b.frames,proposals,{noise:b.noise});if(!hit){diag.rejected++;continue;}
+   const hit=detect(b.frames,proposals,{noise:b.noise});
+   const alts=jointFeedback?alternatives(b.frames,proposals,{noise:b.noise}):[];
+   pending.push({batch:b,cam,ps,impact,proposals,hit,alts});
+  }
+  if(jointFeedback)for(const side of [-1,1]){
+   const pair=pending.filter(p=>p.cam.side===side&&p.alts.length);
+   if(pair.length!==2)continue;
+   const [a,b]=pair,q=associate(a,b);
+   if(q.status==='paired'){
+    diag.jointPaired++;diag.jointRescued+=+!a.hit + +!b.hit;
+    [a.hit,b.hit]=q.hits;
+   }else{
+    if(q.status==='ambiguous')diag.jointAmbiguous++;else diag.jointIncompatible++;
+    // Do not publish incompatible stereo observations. Preserve at most
+    // one independently unambiguous camera only when its peer is ambiguous.
+    if(a.hit&&b.hit){a.hit=null;b.hit=null;}
+   }
+  }
+  for(const item of pending){
+   const {batch:b,cam,ps,impact,proposals,hit}=item;
+   if(!hit){diag.rejected++;continue;}
    diag.accepted++;diag.impactAccepted+=+!!hit.p.points;let emitted=0;const k=kernel();
    for(const [i,f] of b.frames.entries()){
     const [x,y]=positionAt(hit.p,f,i,t0),z=response(f,x,y,k,b.noise);
