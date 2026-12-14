@@ -100,4 +100,19 @@ function fitGlassRays(pre,post,{maxGap=.24,minGap=.025,step=.005,maxSigma=.25,ma
  if(near.some(b=>b.wall!==a.wall||norm(sub(a.position,b.position))>.30)||Math.max(...near.map(b=>b.t))-Math.min(...near.map(b=>b.t))>maxTimeSpan)return {status:'ambiguous',delta};
  return {status:'hypothesis',kind:'glass',surface:a.wall,t:a.t,xyz:a.position,sigma:a.sigma,timeInterval:[Math.min(...near.map(b=>b.t)),Math.max(...near.map(b=>b.t))],cost:a.cost,freeCost:free.cost,delta,rayCount:samples.length,observed:false,confirmed:false,identityCertified:false};
 }
-module.exports={fitGlassRays};
+// Offline advisory gap scanner. Availability is the last measured post-arc
+// frame, never the inferred impact time. Never feed into contacts or FIP.
+function scanGlassRays(frames,{minGap=.08,maxGap=.24,arcSpan=.20,...fitOptions}={}){
+ if(!Array.isArray(frames)||![minGap,maxGap,arcSpan].every(Number.isFinite)||minGap<.025||maxGap> .24||minGap>maxGap||arcSpan<.06||arcSpan>.25)throw Error('invalid glass research window');
+ if(frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('nonmonotonic glass clock');
+ const fs=frames.filter(f=>f.rayEvidence?.length),events=[],status={};
+ for(let k=1;k<fs.length;k++){
+  const lo=fs[k-1].t,hi=fs[k].t,gap=hi-lo;
+  if(gap<minGap-1e-8||gap>maxGap+1e-8)continue;
+  const pre=fs.slice(0,k).filter(f=>lo-f.t<=arcSpan+1e-8),post=fs.slice(k).filter(f=>f.t-hi<=arcSpan+1e-8);
+  const o=fitGlassRays(pre,post,{...fitOptions,minGap,maxGap});status[o.status]=(status[o.status]??0)+1;
+  if(o.status==='hypothesis')events.push({...o,readyAt:post.at(-1).t});
+ }
+ return {events,status,confirmed:false,identityCertified:false};
+}
+module.exports={fitGlassRays,scanGlassRays};
