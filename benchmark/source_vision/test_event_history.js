@@ -38,3 +38,30 @@ function runTests({reconstruct,collect,groups},check){
 }
 const report=runTests(api,(x,msg)=>assert(x,msg));
 const {runMultimodal}=require('../../engine/integration/multimodal');const a=runMultimodal(),b=runMultimodal({eventHistory:true});assert.deepEqual(a.trajectory,b.trajectory);assert.deepEqual(a.contacts,b.contacts);assert.equal(b.eventHistory.winnerSide,null);assert.equal(b.eventHistory.scoreEligible,false);console.log('EVENT_HISTORY '+JSON.stringify(report));
+
+function integratedTests({reconstruct,fixture,runMultimodal,o,profile,cameraModel},check){
+ const E=(kind,t,xyz,side,source,readyAt)=>({kind,t,xyz,side,source,readyAt});
+ const cross=E('cross_net',.1,[5,10,1.3],1,'primary_geometry',.12);
+ const wall=E('wall',.22,[5,19.9675,.15],1,'glass_fit',.24);
+ const floor=E('ground',.22,[5,19.7,.0325],1,'imm',.24);
+ const late=E('ground',.22,[5,19.7,.0325],1,'retro_pixels',.45);
+ const opts={lastHitter:-1,beam:32};
+ const early=reconstruct([cross,wall,floor,late],{...opts,asOf:.3}),after=reconstruct([cross,wall,floor,late],{...opts,asOf:.5});
+ check(early.hypotheses[0].terminal?.reason==='direct_opponent_wall','early direct wall leads');
+ check(!after.hypotheses[0].terminal&&after.hypotheses[0].events.some(e=>e.kind==='ground'&&e.sources.includes('retro_pixels')),'late floor changes leading history');
+ check(after.winnerSide===null&&early.winnerSide===null,'no automatic score revision');
+ const rows=[];
+ for(const kind of ['floor','glass','flight']){
+  const x=fixture({kind,gap:.20},{o,profile,cameraModel});
+  const result=runMultimodal({...x,retrospective:true,eventHistory:{lastHitter:-1,asOf:x.frames.at(-1).t}});
+  const r=result.eventHistory;
+  check(r.winnerSide===null&&!r.scoreEligible&&!r.coverageComplete,'score isolated');
+  if(kind==='floor')check(r.hypotheses.some(h=>h.events.some(e=>e.kind==='ground'&&e.sources.includes('retro_pixels'))),'retrospective floor reaches history');
+  if(kind==='flight')check(!r.hypotheses.some(h=>h.terminal),'flight does not create terminal');
+  rows.push({kind,recovered:result.retrospective.stats.recovered,retroContacts:result.retrospective.contacts.length,groups:r.groups,hypotheses:r.hypotheses.length,leading:r.hypotheses[0]?.events.map(e=>({kind:e.kind,sources:e.sources,t:e.t})),leadingOutcome:r.leadingOutcome,status:r.status});
+ }
+ return {lateChange:{before:early.hypotheses[0].terminal?.reason??'live',after:after.hypotheses[0].terminal?.reason??'live',beforeRank:early.hypotheses[0].rank,afterRank:after.hypotheses[0].rank},rows};
+}
+
+const {fixture}=require('./test_retrospective_pixels'),o=require('../../engine/vision/observability'),profile=require('./original-profile.json'),{cameraModel}=require('../../engine/vision/feedback-pixels');
+const integrated=integratedTests({reconstruct:api.reconstruct,fixture,runMultimodal,o,profile,cameraModel},(x,msg)=>assert(x,msg));console.log('EVENT_HISTORY_INTEGRATED '+JSON.stringify(integrated));

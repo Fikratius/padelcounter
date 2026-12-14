@@ -51,7 +51,7 @@ module.exports=(function sequenceModule(){
   }
   return out;
  }
- function groups(events,tolerance=.045){
+ function groups(events,tolerance=.025){
   const sorted=events.slice().sort((a,b)=>a.t-b.t||b.strength-a.strength),out=[];
   for(const e of sorted){
    let g=out.at(-1);if(!g||e.t-g.start>tolerance+eps){g={start:e.t,alternatives:[]};out.push(g);}
@@ -71,6 +71,7 @@ module.exports=(function sequenceModule(){
   const prior=h.events.at(-1);
   if(prior&&e.t<=prior.t+eps)return null;
   if(e.kind==='ground'&&h.events.some(p=>p.kind==='ground'&&e.t-p.t>=0&&e.t-p.t<.075))return null;
+  if(h.events.some(p=>p.kind===e.kind&&p.side===e.side&&e.t-p.t>=0&&e.t-p.t<.06&&dist(p.xyz,e.xyz)<=.35))return null;
   if(e.kind==='cross_net'){if(e.side===-h.hitter)q.crossed=true;return q;}
   if(e.kind==='net_ball'){q.assumptions.push('net_touch_not_terminal');return q;}
   if(e.kind==='ground'){

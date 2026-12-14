@@ -62,7 +62,7 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
   diagnostics.weakSuppressed=feedback.diagnostics.suppressed;
   diagnostics.unsupportedPixels=feedback.diagnostics.unsupported;
  }
- const imm=createIMMFlightTracker({...immOptions,temporal:true});let ready=-Infinity;
+ const imm=createIMMFlightTracker({...immOptions,temporal:true,...(activeSearch?{observability:true,depthMixture:true}:{})});let ready=-Infinity;
  const trajectory=rows.map(f=>{
   ready=Math.max(ready,f.readyAt);
   const o=imm.step(f),weak=f.rayEvidence.some(r=>r.provenance==='temporal_pixel_supported');
@@ -90,7 +90,7 @@ function runMultimodal({frames=[],cameras=[],pixelWindows=[],pixelBatches=[],imm
  // Second pass: a geometrically supported contact may initialize a separate
  // IMM track only when the full optical fit is available and the tracker has
  // no state. It is not retroactive, and the original trajectory is retained.
- const guided=createIMMFlightTracker({...immOptions,temporal:true}),seeded=new Set();let guidedReady=-Infinity;
+ const guided=createIMMFlightTracker({...immOptions,temporal:true,...(activeSearch?{observability:true,depthMixture:true}:{})}),seeded=new Set();let guidedReady=-Infinity;
  const contactGuidedTrajectory=rows.map(f=>{
   guidedReady=Math.max(guidedReady,f.readyAt);
   let o=guided.step(f);

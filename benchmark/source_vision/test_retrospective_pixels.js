@@ -33,4 +33,5 @@ function experiment(deps,check){
  const one=recover({...x,pixelBatches:x.pixelBatches.filter(b=>b.camera==='1:0')});check(!one.revisions.length&&!one.contacts.length,'one camera not enough');
  return results;
 }
-const results=experiment({o,profile,cameraModel,recover,runFeedbackPixels},(x,msg)=>assert(x,msg));console.log('RETROSPECTIVE_PIXEL '+JSON.stringify(results));
+if(require.main===module){const results=experiment({o,profile,cameraModel,recover,runFeedbackPixels},(x,msg)=>assert(x,msg));console.log('RETROSPECTIVE_PIXEL '+JSON.stringify(results));}
+module.exports={fixture};
