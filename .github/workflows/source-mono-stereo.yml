@@ -2,7 +2,7 @@ name: SWOOSH independent mono tracks then stereo
 on:
   push:
     branches: [swoosh/source-vision]
-    paths: ['.github/workflows/source-mono-stereo.yml','benchmark/source_vision/mono_tracks.py','benchmark/source_vision/mono_stereo.py','benchmark/source_vision/test_mono_stereo.py']
+    paths: ['benchmark/source_vision/mono_tracks.py']
   workflow_dispatch:
 permissions:
   contents: read
