@@ -3004,5 +3004,899 @@
     49187965770,
     49187965871,
     49187965811
-  ]
+  ],
+  "causalStationaryVerified": {
+    "run": 49187965859,
+    "raw": {
+      "rows": [
+        {
+          "camera": "1",
+          "id": 12,
+          "marks": 28,
+          "frames": 103,
+          "static": 112,
+          "rankChanges": 23,
+          "raw5": 14,
+          "ranked5": 18,
+          "raw10": 23,
+          "ranked10": 27,
+          "raw15": 24,
+          "ranked15": 28
+        },
+        {
+          "camera": "1",
+          "id": 2,
+          "marks": 0,
+          "frames": 73,
+          "static": 66,
+          "rankChanges": 15,
+          "raw5": 0,
+          "ranked5": 0,
+          "raw10": 0,
+          "ranked10": 0,
+          "raw15": 0,
+          "ranked15": 0
+        },
+        {
+          "camera": "2",
+          "id": 12,
+          "marks": 23,
+          "frames": 125,
+          "static": 121,
+          "rankChanges": 38,
+          "raw5": 6,
+          "ranked5": 18,
+          "raw10": 9,
+          "ranked10": 21,
+          "raw15": 9,
+          "ranked15": 21
+        },
+        {
+          "camera": "2",
+          "id": 2,
+          "marks": 0,
+          "frames": 88,
+          "static": 79,
+          "rankChanges": 9,
+          "raw5": 0,
+          "ranked5": 0,
+          "raw10": 0,
+          "ranked10": 0,
+          "raw15": 0,
+          "ranked15": 0
+        }
+      ],
+      "total": {
+        "marks": 51,
+        "raw5": 20,
+        "ranked5": 36,
+        "raw10": 32,
+        "ranked10": 48,
+        "raw15": 33,
+        "ranked15": 49
+      },
+      "limitations": [
+        "Causal past-only image persistence; stationary candidates retained, not rejected.",
+        "Previously inspected 51 positive control marks; chosen thresholds exploratory.",
+        "No independent false-positive or trajectory/score verification."
+      ]
+    },
+    "neuralMotion": {
+      "total": {
+        "strict": {
+          "marks": 51,
+          "monoOracle": 35,
+          "stereoOracle": 13,
+          "correct": 13,
+          "wrong": 0,
+          "missing": 38,
+          "published": 26,
+          "tracks": 3
+        },
+        "moderate": {
+          "marks": 51,
+          "monoOracle": 35,
+          "stereoOracle": 22,
+          "correct": 18,
+          "wrong": 0,
+          "missing": 33,
+          "published": 33,
+          "tracks": 2
+        }
+      },
+      "rows": [
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "strict",
+          "offset": 0.06,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 18,
+          "monoTracksB": 12,
+          "hypotheses": 23,
+          "published": 26,
+          "tracks": 3,
+          "longest": 13,
+          "longestSeconds": 0.29999999999998295,
+          "opticsDiagnostics": {
+            "observations": 26,
+            "medianMaxSigma": 0.09945405379642565,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "marks": 51,
+          "monoOracle": 35,
+          "stereoOracle": 13,
+          "correct": 13,
+          "wrong": 0,
+          "missing": 38
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "moderate",
+          "offset": 0.06,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 18,
+          "monoTracksB": 12,
+          "hypotheses": 43,
+          "published": 33,
+          "tracks": 2,
+          "longest": 20,
+          "longestSeconds": 0.37999999999999545,
+          "opticsDiagnostics": {
+            "observations": 33,
+            "medianMaxSigma": 0.1249998411140952,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "marks": 51,
+          "monoOracle": 35,
+          "stereoOracle": 22,
+          "correct": 18,
+          "wrong": 0,
+          "missing": 33
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "strict",
+          "offset": 0,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 11,
+          "monoTracksB": 13,
+          "hypotheses": 30,
+          "published": 26,
+          "tracks": 2,
+          "longest": 15,
+          "longestSeconds": 0.28000000000000114,
+          "opticsDiagnostics": {
+            "observations": 26,
+            "medianMaxSigma": 0.12740083814936748,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "nearNetControl": [
+            {
+              "t": 36.88,
+              "xyz": [
+                4.790773594079782,
+                9.521240871790114,
+                0.8388343601516621
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.9,
+              "xyz": [
+                4.812999511285343,
+                9.96933346578752,
+                0.7252361778489034
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8199336121046965,
+                10.198758353908403,
+                0.6418646874047926
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.828193116625906,
+                10.253832105852812,
+                0.5863418206453881
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.830920519072697,
+                10.431411817889835,
+                0.49662715908094857
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.836766364259015,
+                10.20442737686643,
+                0.5022018542314517
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.83846787009224,
+                10.25626159876561,
+                0.43824736143262877
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.839816732886701,
+                10.276371638260251,
+                0.3841377205505978
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.84110633064182,
+                10.312069565747972,
+                0.32948389503742925
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.841859353413854,
+                10.437688536477436,
+                0.24099160738858538
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.84498945071612,
+                10.140838728009072,
+                0.28689436565189963
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.845155786192221,
+                10.286222260969224,
+                0.19939706107769917
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.8435420760176005,
+                10.221896887888517,
+                0.18249830533499356
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.844394175228059,
+                10.265730000440266,
+                0.14163679315966604
+              ],
+              "trackId": "mono-stereo-2"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "moderate",
+          "offset": 0,
+          "suppressedAmbiguous": 0,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 11,
+          "monoTracksB": 13,
+          "hypotheses": 30,
+          "published": 26,
+          "tracks": 2,
+          "longest": 15,
+          "longestSeconds": 0.28000000000000114,
+          "opticsDiagnostics": {
+            "observations": 26,
+            "medianMaxSigma": 0.12740083814936748,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "nearNetControl": [
+            {
+              "t": 36.88,
+              "xyz": [
+                4.790773594079782,
+                9.521240871790114,
+                0.8388343601516621
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.9,
+              "xyz": [
+                4.812999511285343,
+                9.96933346578752,
+                0.7252361778489034
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8199336121046965,
+                10.198758353908403,
+                0.6418646874047926
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.828193116625906,
+                10.253832105852812,
+                0.5863418206453881
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.830920519072697,
+                10.431411817889835,
+                0.49662715908094857
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.836766364259015,
+                10.20442737686643,
+                0.5022018542314517
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.83846787009224,
+                10.25626159876561,
+                0.43824736143262877
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.839816732886701,
+                10.276371638260251,
+                0.3841377205505978
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.84110633064182,
+                10.312069565747972,
+                0.32948389503742925
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.841859353413854,
+                10.437688536477436,
+                0.24099160738858538
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.84498945071612,
+                10.140838728009072,
+                0.28689436565189963
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.845155786192221,
+                10.286222260969224,
+                0.19939706107769917
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.8435420760176005,
+                10.221896887888517,
+                0.18249830533499356
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.844394175228059,
+                10.265730000440266,
+                0.14163679315966604
+              ],
+              "trackId": "mono-stereo-2"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Independent 2D hypotheses before stereo; real raw pixels from eight original windows.",
+        "Historical clock offsets not independently certified.",
+        "No invented observations during occlusion; 3D model used for association only.",
+        "Per-view anchors do not prove complete ball identity; no FIP points."
+      ]
+    },
+    "hybridMotion": {
+      "total": {
+        "strict": {
+          "marks": 51,
+          "monoOracle": 38,
+          "stereoOracle": 17,
+          "correct": 11,
+          "wrong": 17,
+          "missing": 23,
+          "published": 64,
+          "tracks": 8
+        },
+        "moderate": {
+          "marks": 51,
+          "monoOracle": 38,
+          "stereoOracle": 22,
+          "correct": 8,
+          "wrong": 7,
+          "missing": 36,
+          "published": 38,
+          "tracks": 4
+        }
+      },
+      "rows": [
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "strict",
+          "offset": 0.06,
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 598,
+          "monoTracksB": 84,
+          "hypotheses": 168,
+          "published": 64,
+          "tracks": 8,
+          "longest": 11,
+          "longestSeconds": 0.21999999999999886,
+          "opticsDiagnostics": {
+            "observations": 64,
+            "medianMaxSigma": 0.07313521210041446,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "marks": 51,
+          "monoOracle": 38,
+          "stereoOracle": 17,
+          "correct": 11,
+          "wrong": 17,
+          "missing": 23
+        },
+        {
+          "id": 12,
+          "split": "real13",
+          "variant": "moderate",
+          "offset": 0.06,
+          "suppressedAmbiguous": 4,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 598,
+          "monoTracksB": 84,
+          "hypotheses": 224,
+          "published": 38,
+          "tracks": 4,
+          "longest": 11,
+          "longestSeconds": 0.29999999999998295,
+          "opticsDiagnostics": {
+            "observations": 38,
+            "medianMaxSigma": 0.07231380790451022,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "marks": 51,
+          "monoOracle": 38,
+          "stereoOracle": 22,
+          "correct": 8,
+          "wrong": 7,
+          "missing": 36
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "strict",
+          "offset": 0,
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 428,
+          "monoTracksB": 71,
+          "hypotheses": 123,
+          "published": 30,
+          "tracks": 3,
+          "longest": 14,
+          "longestSeconds": 0.259999999999998,
+          "opticsDiagnostics": {
+            "observations": 30,
+            "medianMaxSigma": 0.12261650078497602,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "nearNetControl": [
+            {
+              "t": 36.88,
+              "xyz": [
+                4.784576247729232,
+                9.43831318040566,
+                0.8700397968629789
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499983
+              ],
+              "trackId": "mono-stereo-2"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "split": "known_net_control",
+          "variant": "moderate",
+          "offset": 0,
+          "suppressedAmbiguous": 1,
+          "contacts": [],
+          "bridges": {
+            "accepted": [],
+            "ambiguous": 0,
+            "hypotheses": 0
+          },
+          "monoTracksA": 428,
+          "monoTracksB": 71,
+          "hypotheses": 138,
+          "published": 30,
+          "tracks": 3,
+          "longest": 14,
+          "longestSeconds": 0.259999999999998,
+          "opticsDiagnostics": {
+            "observations": 30,
+            "medianMaxSigma": 0.12261650078497602,
+            "assumedPixelSigma": 0.5,
+            "assumedClockSigmaSeconds": 0.002,
+            "certified": false
+          },
+          "nearNetControl": [
+            {
+              "t": 36.88,
+              "xyz": [
+                4.784576247729232,
+                9.43831318040566,
+                0.8700397968629789
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.9,
+              "xyz": [
+                4.807192906959809,
+                9.856155832237214,
+                0.7630472563290773
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.92,
+              "xyz": [
+                4.8148395952849015,
+                10.183139497183193,
+                0.6565139532605184
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.94,
+              "xyz": [
+                4.816866065345266,
+                10.412028748497804,
+                0.5402558787257266
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.96,
+              "xyz": [
+                4.8216684015702445,
+                10.58186992955831,
+                0.4469662569384609
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 36.98,
+              "xyz": [
+                4.832942723038043,
+                10.241016265384797,
+                0.4862485295677623
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37,
+              "xyz": [
+                4.828645887810641,
+                10.281405781438018,
+                0.42764263645370626
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.02,
+              "xyz": [
+                4.834633267859774,
+                10.340064089060522,
+                0.35976936736854803
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.04,
+              "xyz": [
+                4.836581805844121,
+                10.299304249180462,
+                0.33249863069033037
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.06,
+              "xyz": [
+                4.835255201804246,
+                10.401112612450566,
+                0.263001023984073
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.08,
+              "xyz": [
+                4.839761493775272,
+                10.052750578461222,
+                0.31865883406356366
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.1,
+              "xyz": [
+                4.840405640949833,
+                10.096223148406011,
+                0.26755137823593333
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.12,
+              "xyz": [
+                4.833652382282144,
+                10.265340750727423,
+                0.17654475473412834
+              ],
+              "trackId": "mono-stereo-2"
+            },
+            {
+              "t": 37.14,
+              "xyz": [
+                4.836554375193553,
+                10.246609652789118,
+                0.14964292046499983
+              ],
+              "trackId": "mono-stereo-2"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Independent 2D hypotheses before stereo; real raw pixels from eight original windows.",
+        "Historical clock offsets not independently certified.",
+        "No invented observations during occlusion; 3D model used for association only.",
+        "Per-view anchors do not prove complete ball identity; no FIP points."
+      ]
+    },
+    "decision": "Reordering improves top-one detector on development marks; joint trajectory results unchanged. Retain as optional causal display/ranking context, not a proven 3D improvement."
+  }
 }
