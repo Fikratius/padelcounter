@@ -5,7 +5,7 @@ const {detect,response,kernel,positionAt,alternatives}=require('./temporal-pixel
 const {createIMMFlightTracker}=require('./imm-flight');
 const {valid}=require('./ray-flight');
 const {associate}=require('./pixel-pair-association');
-const {plan:activePlan}=require('./active-search');
+const {plan:activePlan,fixedCamera}=require('./active-search');
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.hypot(...a),sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const vec=v=>Array.isArray(v)?v:[v.x,v.y,v.z];
 function cameraModel(c,p){
@@ -82,6 +82,8 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
  if(!calibration||!Number.isInteger(calibration.width)||!Number.isInteger(calibration.height)||calibration.width<=0||calibration.height<=0||!(calibration.hfov>0&&calibration.hfov<180&&calibration.vfov>0&&calibration.vfov<180))throw Error('invalid calibration');
  const models=new Map(cameras.map(c=>[c.id,cameraModel(c,calibration)])),index=new Map(frames.map((f,i)=>[f.t,i]));
  if(models.size!==cameras.length)throw Error('duplicate camera');
+ const awareTracking=activeSearch||immOptions.observability===true;
+ if(awareTracking&&(models.size!==4||[...models.values()].some(c=>!fixedCamera(c,calibration))||new Set([...models.values()].map(c=>fixedCamera(c,calibration).id)).size!==4))throw Error('observability requires original four distinct central cameras');
  const rows=frames.map(f=>({t:f.t,readyAt:f.t,rayEvidence:(f.rayEvidence??[]).map(r=>({...r,provenance:'input_ray',readyAt:f.t}))}));
  const batches=new Map();
  for(const b of pixelBatches){
@@ -115,7 +117,7 @@ function runFeedbackPixels({frames,cameras,calibration,pixelBatches=[],immOption
    // of the camera or a recent spatial state anchored by primary rays.
    const lastStrong=strongAt.get(b.camera)??-Infinity;
    const globalStrong=Math.max(-Infinity,...strongAt.values());
-   const forecast=immFeedback&&t0-globalStrong<=(activeSearch ? .24 : .18)?tr.forecastWindow(t0,t1,{allowBlind:activeSearch}):[];
+   const forecast=immFeedback&&t0-globalStrong<=(awareTracking ? .24 : .18)?tr.forecastWindow(t0,t1,{allowBlind:awareTracking}):[];
    const ps=t0-globalStrong<=.24?priors(cam,forecast,t0-lastStrong<=.24?h:[],t0,t1):[];
    const paths=impactFeedback&&immFeedback&&t0-globalStrong<=.18?tr.forecastImpactPaths(b.frames.map(f=>f.t)):[];
    const impact=impactBank(cam,paths,b.frames,b.roi);

@@ -1,5 +1,5 @@
 {
-  "checks": 23,
+  "checks": 25,
   "controls": [
     {
       "id": "-1:0",
@@ -61,6 +61,20 @@
           "wrong": 0
         }
       },
+      "trackingOnly": {
+        "correct": 53,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 30,
+          "correct": 30,
+          "wrong": 0
+        }
+      },
       "active": {
         "correct": 53,
         "wrong": 0,
@@ -76,6 +90,7 @@
         }
       },
       "baselineRays": 53,
+      "trackingOnlyRays": 53,
       "activeRays": 53,
       "diagnostics": {
         "batches": 8,
@@ -122,6 +137,20 @@
           "wrong": 0
         }
       },
+      "trackingOnly": {
+        "correct": 14,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 21,
+          "correct": 21,
+          "wrong": 0
+        }
+      },
       "active": {
         "correct": 56,
         "wrong": 0,
@@ -137,6 +166,7 @@
         }
       },
       "baselineRays": 14,
+      "trackingOnlyRays": 14,
       "activeRays": 56,
       "diagnostics": {
         "batches": 8,
@@ -183,6 +213,20 @@
           "wrong": 0
         }
       },
+      "trackingOnly": {
+        "correct": 27,
+        "wrong": 0,
+        "before": {
+          "available": 12,
+          "correct": 10,
+          "wrong": 2
+        },
+        "after": {
+          "available": 15,
+          "correct": 15,
+          "wrong": 0
+        }
+      },
       "active": {
         "correct": 27,
         "wrong": 0,
@@ -198,6 +242,7 @@
         }
       },
       "baselineRays": 26,
+      "trackingOnlyRays": 27,
       "activeRays": 27,
       "diagnostics": {
         "batches": 8,
@@ -244,6 +289,20 @@
           "wrong": 0
         }
       },
+      "trackingOnly": {
+        "correct": 0,
+        "wrong": 0,
+        "before": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        },
+        "after": {
+          "available": 14,
+          "correct": 14,
+          "wrong": 0
+        }
+      },
       "active": {
         "correct": 0,
         "wrong": 0,
@@ -259,6 +318,7 @@
         }
       },
       "baselineRays": 0,
+      "trackingOnlyRays": 0,
       "activeRays": 0,
       "diagnostics": {
         "batches": 8,
@@ -292,6 +352,15 @@
     "Synthetic Gaussian residual images and idealized warm-up rays; no physical camera imagery or scoring evidence.",
     "Forecast covariance linearly interpolated between endpoints; nominal tape and FOV model, no real occlusion or exposure calibration.",
     "Active search works only in supplied tiles; not a full-frame acquisition scheduler. Existing baseline retained as fallback comparator; active mode also enables observability-aware IMM and depth mixture.",
-    "Partial windows follow same-side geometry; no cross-side stereo. No earlier completed batches are revised. Thresholds uncalibrated."
-  ]
+    "Partial windows follow same-side geometry; no cross-side stereo. No earlier completed batches are revised. Thresholds uncalibrated.",
+    "Tracking-only comparator uses identical observability/depth-mixture settings and expanded forecast eligibility, with active pixel bank disabled. Far control is noiseless residual signal; not empirical 3 px detector recall."
+  ],
+  "far": {
+    "distance": 9,
+    "frames": 7,
+    "proposals": 145,
+    "subFour": true,
+    "hit": true,
+    "score": 33.04850450227736
+  }
 }

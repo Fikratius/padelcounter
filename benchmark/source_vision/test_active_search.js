@@ -21,7 +21,7 @@ function unitTests({plan,ellipse,cameraModel,detect,o,profile,check}){
   check(!negative,'no pixel evidence no ray');
   report.push({id:cam.id,side:cam.side,frames:ap.frames.length,proposals:ap.proposals.length,hit:!!hit,negative:!!negative,first:ap.frames[0].t,last:ap.frames.at(-1).t});
  }
- check(report.some(r=>r.side===-1)&&report.some(r=>r.side===1),'both pairs have partial search windows '+JSON.stringify(report));
+ check(report.some(r=>r.side===-1&&r.hit)&&report.some(r=>r.side===1&&r.hit),'both pairs detect partial visible signal '+JSON.stringify(report));
  check(plan(c,{...profile,width:640},[path],[],{frames:[],roi:[0,0]}).reason==='geometry_mismatch','reject alternate geometry');
  return report;
 }
@@ -29,12 +29,23 @@ function compare({synth,grade,runFeedbackPixels,check}){
  const cases=[];
  for(const [kind,seed,visible] of [['flight',71,true],['floor',931,true],['glass',71,true],['flight',2026,false]]){
   const x=synth({kind,seed,fps:120,visible,diameter:3,contrast:12});
-  const baseline=runFeedbackPixels({...x,impactFeedback:true,jointFeedback:true}),active=runFeedbackPixels({...x,impactFeedback:true,jointFeedback:true,activeSearch:true});
+  const baseline=runFeedbackPixels({...x,impactFeedback:true,jointFeedback:true}),tracking=runFeedbackPixels({...x,impactFeedback:true,jointFeedback:true,immOptions:{observability:true,depthMixture:true}}),active=runFeedbackPixels({...x,impactFeedback:true,jointFeedback:true,activeSearch:true});
   const end=x.pixelBatches[0].frames.at(-1).t,pre=runFeedbackPixels({...x,impactFeedback:true,jointFeedback:true,activeSearch:true,frames:x.frames.filter(f=>f.t<=end),pixelBatches:x.pixelBatches.filter(b=>b.frames.at(-1).t<=end)});
   check(JSON.stringify(pre.rows)===JSON.stringify(active.rows.filter(f=>f.t<=end)),'causal prefix');
   check(active.rows.every(f=>f.rayEvidence.every(r=>r.provenance==='input_ray'||r.pixelResponse>=2&&r.readyAt>=f.t&&!r.confirmed)),'pixel provenance');
-  cases.push({kind,seed,visible,baseline:grade(x,baseline),active:grade(x,active),baselineRays:baseline.diagnostics.weakRays,activeRays:active.diagnostics.weakRays,diagnostics:active.diagnostics});
+  cases.push({kind,seed,visible,baseline:grade(x,baseline),trackingOnly:grade(x,tracking),active:grade(x,active),baselineRays:baseline.diagnostics.weakRays,trackingOnlyRays:tracking.diagnostics.weakRays,activeRays:active.diagnostics.weakRays,diagnostics:active.diagnostics});
  }
  return cases;
 }
-const controls=unitTests({plan,ellipse,cameraModel,detect,o,profile,check}),cases=compare({synth,grade,runFeedbackPixels,check});console.log('ACTIVE_SEARCH '+JSON.stringify({controls,cases}));
+function farControl({plan,detect,cameraModel,o,profile,check}){
+ const c=o.cameras.find(x=>x.id==='1:0'),cam=cameraModel({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r},profile),times=Array.from({length:7},(_,i)=>i/120);
+ const xyz=times.map(t=>[5+2*t,19,.76+t]),C=[[.0004,0,0],[0,.0004,0],[0,0,.0004]],path={points:xyz,start:xyz[0],end:xyz.at(-1),startCov:C,endCov:C,weight:1};
+ const xy=xyz.map(x=>cam.projectXYZ(x)),roi=[Math.floor(xy[0][0])-18,Math.floor(xy[0][1])-18],width=40,height=40;
+ const frames=times.map((t,i)=>{const pixels=new Float64Array(width*height);for(let k=0;k<pixels.length;k++){const x=k%width+roi[0],y=Math.floor(k/width)+roi[1];pixels[k]=9*Math.exp(-((x-xy[i][0])**2+(y-xy[i][1])**2)/2.5);}return {t,width,height,pixels};});
+ const ap=plan(cam,profile,[path],[],{roi,frames}),hit=detect(ap.frames,ap.proposals,{noise:1,threshold:6,margin:.8});
+ check(ap.subFour&&ap.proposals.length>0&&hit,'sub-four-pixel path must be searchable with positive residuals');
+ const empty=frames.map(f=>({...f,pixels:new Float64Array(f.pixels.length)}));
+ check(!detect(empty,ap.proposals,{noise:1,threshold:6,margin:.8}),'far empty frames must abstain');
+ return {distance:9,frames:frames.length,proposals:ap.proposals.length,subFour:ap.subFour,hit:!!hit,score:hit.score};
+}
+const controls=unitTests({plan,ellipse,cameraModel,detect,o,profile,check}),far=farControl({plan,detect,cameraModel,o,profile,check}),cases=compare({synth,grade,runFeedbackPixels,check});console.log('ACTIVE_SEARCH '+JSON.stringify({controls,far,cases}));
