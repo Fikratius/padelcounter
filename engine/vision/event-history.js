@@ -122,12 +122,12 @@ module.exports=(function sequenceModule(){
   const outcomes=[...new Set(plausible.map(h=>h.terminal?.winnerSide??null))];
   return {status:outcomes.length>1?'ambiguous':outcomes[0]===null?'live_hypothesis':'terminal_hypothesis',hypotheses:hs.map(h=>({...h,confirmed:false,scoreEligible:false})),plausibleOutcomes:outcomes,leadingOutcome:hs[0].terminal?.winnerSide??null,winnerSide:null,groups:gs.length,pruned,confirmed:false,scoreEligible:false};
  }
- function reconstruct(input,{asOf=Infinity,lag=.5,lastHitter=null,beam=24,maxGroups=120,rallyStart=-Infinity,rallyEnd=Infinity}={}){
+ function reconstruct(input,{asOf=Infinity,lag=.5,lastHitter=null,beam=24,maxGroups=120,rallyStart=-Infinity,rallyEnd=Infinity,offline=false}={}){
   if(!(lag>=.2&&lag<=.5)||Number.isNaN(asOf)||!(rallyStart<rallyEnd))throw Error('invalid event clock');
   const candidates=Array.isArray(input)?input.map(e=>event(e,e.source)).filter(Boolean):collect(input);
-  const available=candidates.filter(e=>e.readyAt<=asOf+eps&&e.t>=rallyStart&&e.t<=rallyEnd),eligible=available.filter(e=>e.readyAt-e.t<=lag+eps);
+  const available=candidates.filter(e=>e.readyAt<=asOf+eps&&e.t>=rallyStart&&e.t<=rallyEnd),eligible=offline===true?available:available.filter(e=>e.readyAt-e.t<=lag+eps);
   const result=rebuild(eligible,{lastHitter,beam,maxGroups});
-  return {...result,asOf:Number.isFinite(asOf)?asOf:null,lateExcluded:available.length-eligible.length,availableCandidates:eligible.length,coverageComplete:false,identityCertified:false};
+  return {...result,asOf:Number.isFinite(asOf)?asOf:null,offline:offline===true,lateOverLag:available.filter(e=>e.readyAt-e.t>lag+eps).length,lateExcluded:available.length-eligible.length,availableCandidates:eligible.length,coverageComplete:false,identityCertified:false};
  }
  return {collect,reconstruct,groups};
 })();

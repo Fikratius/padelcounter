@@ -2,11 +2,12 @@
 // FIP 2026 rules 12–16: deterministic subset for an already live rally.
 // Physical side is -1/+1; never infer a contact from a predicted trajectory.
 // Callers must certify chronological, complete, same-ball observations.
-function judgeRally({lastHitter,ballId,outsideAuthorized=null,events=[],coverageComplete=false}={}){
+function judgeRally({lastHitter,ballId,outsideAuthorized=null,events=[],coverageComplete=false,initialBounces=0,initialCrossed=false}={}){
  const side=s=>s===1||s===-1;
  const review=(reason,t=null)=>({status:'review',reason,t,winnerSide:null});
  if(!side(lastHitter)||typeof ballId!=='string'||!ballId||coverageComplete!==true)return review('missing_live_context');
- let hitter=lastHitter,bounces=0,crossed=false,last=-Infinity,outside=false;
+ if(![0,1].includes(initialBounces)||typeof initialCrossed!=='boolean'||(initialBounces===1&&!initialCrossed))return review('invalid_initial_rally_context');
+ let hitter=lastHitter,bounces=initialBounces,crossed=initialCrossed,last=-Infinity,outside=false;
  const win=(winnerSide,reason,e,rule)=>({status:'terminal',winnerSide,reason,t:e.t,rule,ballId});
  for(const e of events){
   if(!Number.isFinite(e.t)||e.t<=last||e.ballId!==ballId||e.confirmed!==true)return review('unverified_or_unordered_event',e.t);

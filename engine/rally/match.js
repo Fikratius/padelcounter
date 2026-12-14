@@ -48,6 +48,10 @@ function createMatchEngine({players,nearTeam=0,rule="advantage",setsToWin=2}={})
    s.tempo.serviceAttempts.push(e.t-s.serveAt);if(e.kind==="serve_fault")s.attempt=2;
    s.phase="await_serve";s.lastAttemptEnd=e.t;s.serveAt=null;s.ballId=null;return snapshot();
   }
+  if(e.kind==="serve_point"){
+   if(s.phase!=="serve"||e.ballId!==s.ballId||!s.sideMapConfirmed||!Array.isArray(e.proof)||!e.proof.length)return review("serve point without confirmed context");
+   award(server().team,e.t,"receiver_contact_before_bounce");return snapshot();
+  }
   if(e.kind==="legal_return"){
    if(s.phase!=="rally"||e.ballId!==s.ballId||e.fromSide!==s.receivingSide)return review("return does not match rally");
    s.receivingSide=-s.receivingSide;return snapshot();
