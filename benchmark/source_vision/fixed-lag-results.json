@@ -1,0 +1,2348 @@
+{
+  "profile": {
+    "id": "swoosh-original-b0224-12cm",
+    "camera": "Arducam B0224 / OV9281",
+    "count": 4,
+    "perHalf": 2,
+    "width": 1280,
+    "height": 800,
+    "hfov": 110,
+    "vfov": 90,
+    "baselineMeters": 0.12,
+    "mountHeightMeters": 0.76,
+    "yawDegrees": 25,
+    "mount": "mesh",
+    "nominalSensorFps": 120,
+    "simulationFps": [
+      60,
+      120
+    ],
+    "archiveSourceFps": 50,
+    "source": "docs/ARCHITECTURE.md; src/blocks/08-runtime.js makeSwoosh11(.12); real14/layout.js makeSwoosh14(.12,25)",
+    "notes": "Original PadelVic 2+2 benchmark geometry, not standalone makeCameras UI default (22 cm). Sensor throughput and physical recording not verified."
+  },
+  "summary": {
+    "flight": {
+      "count": 16,
+      "baseCorrect": 66,
+      "baseWrong": 0,
+      "baseCovered": 464,
+      "refined": 464,
+      "correct": 464,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "maxLatency": 0.43333333333333335,
+      "status": {
+        "refined": 16
+      }
+    },
+    "floor": {
+      "count": 16,
+      "baseCorrect": 171,
+      "baseWrong": 0,
+      "baseCovered": 464,
+      "refined": 464,
+      "correct": 464,
+      "wrong": 0,
+      "matched": 16,
+      "falseContacts": 0,
+      "maxLatency": 0.43333333333333335,
+      "status": {
+        "refined": 16
+      }
+    },
+    "back": {
+      "count": 16,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 419,
+      "refined": 253,
+      "correct": 253,
+      "wrong": 0,
+      "matched": 10,
+      "falseContacts": 0,
+      "maxLatency": 0.43333333333333335,
+      "status": {
+        "refined": 10,
+        "interior_competes": 3
+      }
+    },
+    "net": {
+      "count": 16,
+      "baseCorrect": 460,
+      "baseWrong": 0,
+      "baseCovered": 464,
+      "refined": 464,
+      "correct": 464,
+      "wrong": 0,
+      "matched": 16,
+      "falseContacts": 0,
+      "maxLatency": 0.43333333333333335,
+      "status": {
+        "refined": 16
+      }
+    },
+    "inside": {
+      "count": 16,
+      "baseCorrect": 76,
+      "baseWrong": 0,
+      "baseCovered": 324,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "maxLatency": 0,
+      "status": {
+        "no_physical_fit": 16
+      }
+    }
+  },
+  "rows": [
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 1,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 1,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 1,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "flight",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 1,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 8,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 6,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 6,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 8,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 6,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "flight",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 6,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "flight"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 6,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 6,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 9,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "floor",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 9,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 16,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 15,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 15,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2583333333333333
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 25,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 24,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 24,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "floor",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "floor"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 13,
+      "refined": 14,
+      "correct": 14,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2666666666666667
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 14,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [],
+      "status": {},
+      "maxLatency": 0
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 0,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [],
+      "status": {},
+      "maxLatency": 0
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 22,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "interior_competes",
+          "model": null
+        }
+      ],
+      "status": {
+        "interior_competes": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 23,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "interior_competes",
+          "model": null
+        }
+      ],
+      "status": {
+        "interior_competes": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "back",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 0,
+      "refined": 16,
+      "correct": 16,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.38333333333333336
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 25,
+      "correct": 25,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.23333333333333334
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "interior_competes",
+          "model": null
+        }
+      ],
+      "status": {
+        "interior_competes": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [],
+      "status": {},
+      "maxLatency": 0
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 13,
+      "correct": 13,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.19166666666666665
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 45,
+      "correct": 45,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.39166666666666666
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 46,
+      "correct": 46,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.4
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 26,
+      "correct": 26,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.3416666666666667
+    },
+    {
+      "kind": "back",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 0,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "glass"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.35
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 15,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 15,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 15,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 13,
+      "baseWrong": 0,
+      "baseCovered": 15,
+      "refined": 15,
+      "correct": 15,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2833333333333333
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 24,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 24,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 24,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "net",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 22,
+      "baseWrong": 0,
+      "baseCovered": 24,
+      "refined": 24,
+      "correct": 24,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.43333333333333335
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 29,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.4166666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2666666666666667
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 29,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.4166666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2666666666666667
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 29,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.4166666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2666666666666667
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 29,
+      "baseWrong": 0,
+      "baseCovered": 29,
+      "refined": 29,
+      "correct": 29,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.4166666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.2666666666666667
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 48,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 48,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 48,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "net",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 48,
+      "baseWrong": 0,
+      "baseCovered": 48,
+      "refined": 48,
+      "correct": 48,
+      "wrong": 0,
+      "matched": 1,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "refined",
+          "model": "net"
+        }
+      ],
+      "status": {
+        "refined": 1
+      },
+      "maxLatency": 0.41666666666666663
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 14,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 14,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 13,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 13,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "readyAt": 0.43333333333333335,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 14,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 14,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 13,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 60,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 2,
+      "baseWrong": 0,
+      "baseCovered": 13,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5833333333333334,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 8,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 8,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.24,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.39166666666666666,
+          "readyAt": 0.4083333333333333,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 71,
+      "baseCorrect": 8,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.15,
+      "seed": 931,
+      "baseCorrect": 8,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 71,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    },
+    {
+      "kind": "inside",
+      "fps": 120,
+      "drop": 0.4,
+      "noise": 0.5,
+      "seed": 931,
+      "baseCorrect": 7,
+      "baseWrong": 0,
+      "baseCovered": 27,
+      "refined": 0,
+      "correct": 0,
+      "wrong": 0,
+      "matched": 0,
+      "falseContacts": 0,
+      "windows": [
+        {
+          "from": 0.15,
+          "to": 0.55,
+          "readyAt": 0.5666666666666667,
+          "status": "no_physical_fit",
+          "model": null
+        }
+      ],
+      "status": {
+        "no_physical_fit": 1
+      },
+      "maxLatency": 0
+    }
+  ],
+  "controls": [
+    {
+      "fps": 60,
+      "blank": {
+        "window_limits": 1
+      },
+      "noReturn": {},
+      "delayed": {
+        "availability_limit": 1
+      }
+    },
+    {
+      "fps": 120,
+      "blank": {
+        "window_limits": 1
+      },
+      "noReturn": {},
+      "delayed": {
+        "availability_limit": 1
+      }
+    }
+  ],
+  "checks": {
+    "noPrematureRevision": true,
+    "noScoring": true,
+    "availabilityBound": true
+  },
+  "limitations": [
+    "Synthetic primary rays from nominal original camera geometry with strict image FOV; no physical B0224 video.",
+    "Batch weighted ray refit conditioned on earlier and returning pairs, not a backward ancestry pass over IMM states.",
+    "One impact at most; same half and fixed camera origins.",
+    "Net scenario is an idealized rebound from net, not all net contacts.",
+    "No independent real match labels or score."
+  ]
+}
