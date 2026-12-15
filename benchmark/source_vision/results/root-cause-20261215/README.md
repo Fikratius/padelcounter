@@ -119,3 +119,54 @@ Original Panasonic AAC audio, eight two-second clips: no peaks at the
 chosen robust spectral-flux threshold, in candidate or 48 neighboring
 control windows. Not proof of absence of impact; clock/microphone
 position uncalibrated. No acoustic evidence admitted to scoring.
+
+## Delayed playout control
+
+Same original archive and nominal optics, direct components only:
+350ms / 1s / 2s give 38977 / 39145 / 39342 available source positions,
+13505 / 13582 / 13639 accepted stereo positions, and 40 / 40 / 41
+exchange candidates. Zero point estimates in all cases. At #20, 2s
+allows 40 of 46 source positions into replay; 24 frames have rays,
+but none yields accepted stereo. Waiting alone does not solve scoring.
+
+## Final integrated replay
+
+    {
+      "frames": 219402,
+      "source": 40209,
+      "rayFrames": 32148,
+      "deadlineExcluded": 388,
+      "selected": 10667,
+      "automatic": {
+        "frames": 219402,
+        "exchangeStarts": 40,
+        "scans": 230,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 18,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 40
+      },
+      "diagnostics": {
+        "net": {
+          "arc_support": 2773,
+          "no_supported_net_drop": 2012
+        },
+        "mono": {
+          "insufficient_arcs": 189,
+          "fit": 124
+        },
+        "doubleBounce": {},
+        "doubleBounceCases": []
+      },
+      "verifiedPoints": 0,
+      "officialScore": null,
+      "elapsedSeconds": 332.51822005899993
+    }
+
+No verified start or team mapping supplied; no reference winner entered inference.
