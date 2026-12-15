@@ -1,0 +1,422 @@
+{
+  "schema": "end-court-game-v1",
+  "mode": "prefix_replay",
+  "preset": "dark-court-end-16x9",
+  "mask": [
+    0,
+    0,
+    0.301,
+    0.235
+  ],
+  "sessionId": "court/3978",
+  "start": 3978,
+  "end": 4087,
+  "nearTeam": 0,
+  "allowLowConfidence": true,
+  "frames": 3265,
+  "rallies": [
+    {
+      "start": 3992.4,
+      "serve": {
+        "t": 3992.4,
+        "crossing": [
+          3992.632,
+          3993.332
+        ],
+        "receiver": "right",
+        "baseline": [
+          1312,
+          2877
+        ]
+      },
+      "readyAt": 4002,
+      "flights": 7,
+      "vetoed": [],
+      "t": 3999.032,
+      "winnerSide": 1,
+      "reason": "near_net_drop",
+      "confidence": "medium",
+      "evidence": {
+        "returnAt": 3998.432,
+        "entry": [
+          526.6,
+          168.6
+        ],
+        "tape": [
+          489.5,
+          118.2
+        ],
+        "drop": [
+          487,
+          143.6
+        ],
+        "observations": 18
+      },
+      "id": "court/3978/rally/1/point",
+      "attemptId": "court/3978/rally/1/serve",
+      "ballId": "court/3978/rally/1",
+      "credited": true,
+      "reviewSuggested": false,
+      "displayPoints": [
+        "0",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "live"
+    },
+    {
+      "start": 4008.785,
+      "serve": {
+        "t": 4008.785,
+        "crossing": [
+          4009.366,
+          4009.699
+        ],
+        "receiver": "left",
+        "baseline": [
+          1115,
+          1274
+        ]
+      },
+      "readyAt": 4019,
+      "flights": 5,
+      "vetoed": [],
+      "t": 4014.666,
+      "winnerSide": -1,
+      "confidence": "low",
+      "reason": "near_glass_no_visible_floor",
+      "alternative": "unseen_floor_first",
+      "evidence": {
+        "entry": [
+          434.9,
+          3.8
+        ],
+        "exit": [
+          404.6,
+          523.8
+        ],
+        "return": [
+          406.5,
+          519.9
+        ],
+        "missingSeconds": 0.234,
+        "inSize": 185,
+        "backSize": 91,
+        "observations": 36
+      },
+      "id": "court/3978/rally/2/point",
+      "attemptId": "court/3978/rally/2/serve",
+      "ballId": "court/3978/rally/2",
+      "credited": true,
+      "reviewSuggested": true,
+      "displayPoints": [
+        "15",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "live"
+    },
+    {
+      "start": 4029.085,
+      "serve": {
+        "t": 4029.085,
+        "crossing": [
+          4029.366,
+          4030.066
+        ],
+        "receiver": "right",
+        "baseline": [
+          1350,
+          3716
+        ]
+      },
+      "readyAt": 4040,
+      "flights": 8,
+      "vetoed": [],
+      "t": 4035.499,
+      "winnerSide": -1,
+      "reason": "returned_then_far_bounces",
+      "confidence": "medium",
+      "evidence": {
+        "returnAt": 4034.099,
+        "first": {
+          "t": 4034.699,
+          "x": 936.6,
+          "y": 190
+        },
+        "apex": {
+          "t": 4035.166,
+          "x": 924.5,
+          "y": 104.3
+        },
+        "second": {
+          "t": 4035.499,
+          "x": 917.2,
+          "y": 158.5
+        },
+        "coordinateWidth": 1920,
+        "observations": 56
+      },
+      "id": "court/3978/rally/3/point",
+      "attemptId": "court/3978/rally/3/serve",
+      "ballId": "court/3978/rally/3",
+      "credited": true,
+      "reviewSuggested": false,
+      "displayPoints": [
+        "30",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "live"
+    },
+    {
+      "start": 4054.495,
+      "serve": {
+        "t": 4054.495,
+        "crossing": [
+          4055.032,
+          4055.732
+        ],
+        "receiver": "left",
+        "baseline": [
+          454,
+          1880
+        ]
+      },
+      "readyAt": 4063,
+      "flights": 2,
+      "vetoed": [],
+      "t": 4059.732,
+      "winnerSide": -1,
+      "reason": "far_net_drop",
+      "confidence": "medium",
+      "evidence": {
+        "returnAt": 4059.299,
+        "entry": [
+          495.9,
+          71.3
+        ],
+        "tape": [
+          506.1,
+          119.1
+        ],
+        "drop": [
+          506.2,
+          142.6
+        ],
+        "observations": 13
+      },
+      "id": "court/3978/rally/4/point",
+      "attemptId": "court/3978/rally/4/serve",
+      "ballId": "court/3978/rally/4",
+      "credited": true,
+      "reviewSuggested": false,
+      "displayPoints": [
+        "40",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "live"
+    },
+    {
+      "start": 4074.35,
+      "serve": {
+        "t": 4074.35,
+        "crossing": [
+          4074.599,
+          4075.299
+        ],
+        "receiver": "right",
+        "baseline": [
+          1029,
+          4378
+        ]
+      },
+      "readyAt": 4082,
+      "flights": 6,
+      "vetoed": [],
+      "t": 4077.666,
+      "winnerSide": -1,
+      "confidence": "low",
+      "reason": "near_glass_no_visible_floor",
+      "alternative": "unseen_floor_first",
+      "evidence": {
+        "entry": [
+          444.4,
+          63.5
+        ],
+        "exit": [
+          281.9,
+          361.7
+        ],
+        "return": [
+          205.3,
+          533.8
+        ],
+        "missingSeconds": 0.167,
+        "inSize": 126,
+        "backSize": 47,
+        "observations": 34
+      },
+      "id": "court/3978/rally/5/point",
+      "attemptId": "court/3978/rally/5/serve",
+      "ballId": "court/3978/rally/5",
+      "credited": true,
+      "reviewSuggested": true,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        1,
+        0
+      ],
+      "status": "await_side_map"
+    }
+  ],
+  "estimatedScore": {
+    "mode": "estimated",
+    "estimated": true,
+    "confirmed": false,
+    "scoreEligible": false,
+    "status": "await_side_map",
+    "reason": "unknown_side_map",
+    "stale": true,
+    "points": [
+      0,
+      0
+    ],
+    "displayPoints": [
+      "0",
+      "0"
+    ],
+    "games": [
+      1,
+      0
+    ],
+    "sets": [
+      0,
+      0
+    ],
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": null,
+    "pointCount": 5,
+    "pointResults": [
+      {
+        "id": "court/3978/rally/1/point",
+        "t": 3999.032,
+        "team": 1,
+        "reason": "near_net_drop",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": 1,
+        "ballId": "court/3978/rally/1",
+        "readyAt": 4002,
+        "proof": [
+          "court/3978/rally/1/serve",
+          "near_net_drop",
+          "{\"returnAt\":3998.432,\"entry\":[526.6,168.6],\"tape\":[489.5,118.2],\"drop\":[487,143.6],\"observations\":18}"
+        ]
+      },
+      {
+        "id": "court/3978/rally/2/point",
+        "t": 4014.666,
+        "team": 0,
+        "reason": "near_glass_no_visible_floor",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": -1,
+        "ballId": "court/3978/rally/2",
+        "readyAt": 4019,
+        "proof": [
+          "court/3978/rally/2/serve",
+          "near_glass_no_visible_floor",
+          "{\"entry\":[434.9,3.8],\"exit\":[404.6,523.8],\"return\":[406.5,519.9],\"missingSeconds\":0.234,\"inSize\":185,\"backSize\":91,\"observations\":36}"
+        ]
+      },
+      {
+        "id": "court/3978/rally/3/point",
+        "t": 4035.499,
+        "team": 0,
+        "reason": "returned_then_far_bounces",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": -1,
+        "ballId": "court/3978/rally/3",
+        "readyAt": 4040,
+        "proof": [
+          "court/3978/rally/3/serve",
+          "returned_then_far_bounces",
+          "{\"returnAt\":4034.099,\"first\":{\"t\":4034.699,\"x\":936.6,\"y\":190},\"apex\":{\"t\":4035.166,\"x\":924.5,\"y\":104.3},\"second\":{\"t\":4035.499,\"x\":917.2,\"y\":158.5},\"coordinateWidth\":1920,\"observations\":56}"
+        ]
+      },
+      {
+        "id": "court/3978/rally/4/point",
+        "t": 4059.732,
+        "team": 0,
+        "reason": "far_net_drop",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": -1,
+        "ballId": "court/3978/rally/4",
+        "readyAt": 4063,
+        "proof": [
+          "court/3978/rally/4/serve",
+          "far_net_drop",
+          "{\"returnAt\":4059.299,\"entry\":[495.9,71.3],\"tape\":[506.1,119.1],\"drop\":[506.2,142.6],\"observations\":13}"
+        ]
+      },
+      {
+        "id": "court/3978/rally/5/point",
+        "t": 4077.666,
+        "team": 0,
+        "reason": "near_glass_no_visible_floor",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": -1,
+        "ballId": "court/3978/rally/5",
+        "readyAt": 4082,
+        "proof": [
+          "court/3978/rally/5/serve",
+          "near_glass_no_visible_floor",
+          "{\"entry\":[444.4,63.5],\"exit\":[281.9,361.7],\"return\":[205.3,533.8],\"missingSeconds\":0.167,\"inSize\":126,\"backSize\":47,\"observations\":34}"
+        ]
+      }
+    ],
+    "fullRefereeCertified": false,
+    "pendingIds": []
+  },
+  "ordinaryPointCount": 0,
+  "officialPoints": null,
+  "confirmed": false,
+  "scoreEligible": false,
+  "complete": true
+}

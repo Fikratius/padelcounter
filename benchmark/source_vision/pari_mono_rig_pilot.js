@@ -5,6 +5,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const {optics,projectFrame}=require('./optical_recovery_full');
 const {createLiveRuntime}=require('../../engine/integration/live-runtime');
+const {createPlayerIdentity}=require('../../engine/vision/player-identity');
+const {createSensor}=require('./rig_sensor');
 const F=355.2674532740699,C=[5.01490787,-.09321346,4.3105978];
 const R=[[.9987601502,-.0497588957,.0014881761],[-.0322579721,-.6696719844,-.7419561015],[.0379155061,.7409881818,-.6704468128]];
 const dot=(a,b)=>a.reduce((s,x,j)=>s+x*b[j],0);
@@ -66,7 +68,7 @@ function tracks(rows){
  }
  return finished.concat(active.filter(tr=>tr.p.length>=12));
 }
-function analyze(file,playout=.5,{integratedRecovery=false,onTrace=null}={}){
+function analyze(file,playout=.5,{integratedRecovery=false,onTrace=null,sensorRig=false}={}){
  if(![.5,.9].includes(playout))throw Error('playout must be .5 (live) or .9 (legacy diagnostic)');
  const d=JSON.parse(fs.readFileSync(file));if(d.schema!=='court-pixels-v1'||d.featureWidth!==960)throw Error('wrong source schema');
  const ts=tracks(d.rows),fits=[],stats={frames:d.rows.length,rawTrackProposals:ts.length,windows:0,physicallyPlausible:0,heldOutPass:0,ambiguousDepth:0,acceptedFits:0,ambiguousFrames:0,sourceHypothesisFrames:0,rayFrames:0,monoFrames:0,stereoFrames:0};
@@ -84,39 +86,58 @@ function analyze(file,playout=.5,{integratedRecovery=false,onTrace=null}={}){
  const api=optics(),cs=api.makeSwoosh14(.12,25).map(c=>({...c,position:api.V(.015+(c.s===1?.06:0),c.position.y,c.position.z)}));
  const ids={'П1':'1:0','П2':'1:1','Л1':'-1:0','Л2':'-1:1'};
  if(api.W!==1280||api.H!==800||cs.length!==4)throw Error('wrong rig');
+ const sensor=sensorRig?createSensor({playout}):null;
  let sourceTrace=null;
  const runtime=createLiveRuntime({graphPeriod:.5,graphPaths:2,integratedRecovery,onTrace:onTrace?q=>onTrace({...sourceTrace,...q}):null,netMotionProposal:integratedRecovery,automaticScore:true,monoNetDrop:true,doubleBounceScore:true,mixedBounceScore:true,estimatedScoreConfig:{started:false,nearTeam:null}});
- const evidence=[],events=[],sourceReasons={};
+ const evidence=[],events=[],sourceReasons={},sensorLosses={};
+ const identity=createPlayerIdentity(),playerSamples=d.players??[];
+ if(!Array.isArray(playerSamples)||playerSamples.some((p,i)=>!Number.isFinite(p.t)||!Number.isFinite(p.readyAt)||p.readyAt<p.t||i&&p.t<=playerSamples[i-1].t))throw Error('invalid source player clock');
+ let playerIndex=0,people=null;
  for(let i=0;i<d.rows.length;i++){
   const t=d.rows[i][0],watermark=t+playout,opts=(byFrame.get(i)??[]).filter(p=>p.readyAt<=watermark);
-  let rays=[],sourceReason='no_accepted_fit',projectionReasons={};
+  while(playerIndex<playerSamples.length&&playerSamples[playerIndex].t<=t&&playerSamples[playerIndex].readyAt<=watermark){
+   const sample=playerSamples[playerIndex++],linked=identity.step(sample);
+   // Anonymous conditional identity from the external camera only.
+   // Do not turn formation into a verified start or actual team map.
+   const ps=sample.players.map(p=>{const q=linked.players?.find(q=>q.xy[0]===p.xy[0]&&q.xy[1]===p.xy[1]);return q?{...p,id:q.id,trackletId:q.id,team:q.team}:p;});
+   people={...sample,players:ps,valid:sample.valid===true,source:'external_camera_player_proposals'};
+  }
+  const context=people&&t-people.t<=.65?people:null;
+  let rays=[],sourceHypothesis=null,sourceReason='no_accepted_fit',projectionReasons={};
   const allOpts=byFrame.get(i)??[];if(allOpts.length&&!opts.length)sourceReason='fit_not_ready';
   if(opts.length){
    // Competing pixel tracks / disjoint depth fits are NOT resolved by picking
    // the one that best explains a point. Only mutually close same-track fits.
    if(new Set(opts.map(p=>p.track)).size>1||opts.some(p=>norm(sub(p.xyz,opts[0].xyz))>.35)){stats.ambiguousFrames++;sourceReason='competing_source_hypotheses';}
    else{
-    opts.sort((a,b)=>a.quality-b.quality);const p=opts[0];stats.sourceHypothesisFrames++;
-    const q=projectFrame(api,cs,p.xyz,null,t);
+    opts.sort((a,b)=>a.quality-b.quality);const p=opts[0];sourceHypothesis=p;stats.sourceHypothesisFrames++;
+    if(!sensor){const q=projectFrame(api,cs,p.xyz,context,t);
     rays=q.qualified.map(r=>({...r,camera:ids[r.camera],observationId:'pari:'+i+'/'+ids[r.camera],readyAt:p.readyAt}));
     sourceReason=rays.length?'projected':'optically_rejected';projectionReasons=q.reason;
     stats.rayFrames+=+(rays.length>0);stats.monoFrames+=+(rays.length===1);stats.stereoFrames+=+(rays.length===2);
-    if(rays.length)evidence.push({frame:i,t,xyz:p.xyz,sourceTrack:p.track,fitReadyAt:p.readyAt,rayCount:rays.length});
+    if(rays.length)evidence.push({frame:i,t,xyz:p.xyz,sourceTrack:p.track,fitReadyAt:p.readyAt,rayCount:rays.length});}
    }
   }
+  let inputFrame={t,readyAt:watermark,candidates:rays,players:context};
+  if(sensor){
+   const q=sensor.step({t,tick:i,xyz:sourceHypothesis?.xyz??null,sourceReadyAt:sourceHypothesis?.readyAt??t,peopleXY:context?.players.map(p=>p.xy)??null,peopleTime:context?.t??t});
+   inputFrame=q.frame;rays=q.frame.candidates;projectionReasons=Object.fromEntries(Object.entries(q.diagnostics).map(([k,v])=>[k,v.reason]));
+   for(const reason of Object.values(projectionReasons))sensorLosses[reason]=(sensorLosses[reason]??0)+1;
+   if(sourceHypothesis){sourceReason=rays.length?'projected':'optically_rejected';stats.rayFrames+=+(rays.length>0);stats.monoFrames+=+(rays.length===1);stats.stereoFrames+=+(rays.length===2);if(rays.length)evidence.push({frame:i,t,xyz:sourceHypothesis.xyz,sourceTrack:sourceHypothesis.track,fitReadyAt:sourceHypothesis.readyAt,rayCount:rays.length});}
+  }
   sourceReasons[sourceReason]=(sourceReasons[sourceReason]??0)+1;
-  sourceTrace={frame:i,pixelCandidates:d.rows[i][3].length,fitHypotheses:allOpts.length,readyHypotheses:opts.length,sourceReason,projectionReasons};
-  const q=runtime.push({t,readyAt:watermark,candidates:rays});
+  sourceTrace={frame:i,pixelCandidates:d.rows[i][3].length,fitHypotheses:allOpts.length,readyHypotheses:opts.length,sourceReason,projectionReasons,sourcePlayerCount:context?.players?.length??0};
+  const q=runtime.push(inputFrame);
   if(q.autoEstimate)events.push(q.autoEstimate);
  }
  const report=runtime.report();
- return {start:d.start,end:d.end,playoutSeconds:playout,stats,sourceReasons,metrics:report.metrics,pipeline:report.pipeline,events,automaticScore:report.automaticScore.counts,display:report.display,verifiedPoints:report.verifiedPoints,officialScore:report.officialScore,evidence};
+ return {start:d.start,end:d.end,playoutSeconds:playout,stats,sourceReasons,sensorRig,sensorLosses,sourcePlayerIdentity:identity.report(),metrics:report.metrics,pipeline:report.pipeline,events,automaticScore:report.automaticScore.counts,display:report.display,verifiedPoints:report.verifiedPoints,officialScore:report.officialScore,evidence};
 }
 if(require.main===module){
- const [out,...inputs]=process.argv.slice(2),results=[],playout=Number(process.env.PARI_PLAYOUT_SECONDS??.5),integratedRecovery=process.env.PARI_RECOVERY==='1';
+ const [out,...inputs]=process.argv.slice(2),results=[],playout=Number(process.env.PARI_PLAYOUT_SECONDS??.5),integratedRecovery=process.env.PARI_RECOVERY==='1',sensorRig=process.env.PARI_SENSOR_RIG==='1';
  const traces=[];
- for(const file of inputs){const r=analyze(file,playout,{integratedRecovery,onTrace:process.env.PARI_TRACE==='1'?q=>traces.push(JSON.stringify({clip:path.basename(file),...q})):null});results.push({file:path.basename(file),...r});console.log(JSON.stringify({file:path.basename(file),stats:r.stats,metrics:r.metrics,score:r.officialScore,automatic:r.automaticScore}));}
- fs.writeFileSync(out,JSON.stringify({mode:'conditional_monocular_reconstruction_to_virtual_rays_pilot',geometry,playoutSeconds:playout,integratedRecovery,results,fullMatchPass:false,limitations:['Approximate manually calibrated single source view, depth tests are heuristic, no independent 3D ball truth.','Input track candidates not validated as ball; no inference on unprocessed portions.','Player positions unknown, virtual projection is an optimistic no-player upper bound.','Retrospective fits retain actual fit-completion availability; .5s playout matches runtime lag. .9s is legacy rejection diagnostic only. No physical sensor images.','No score labels or audio used for inference, team map and match start unknown.','Never interpret conditional virtual observations as independently observed hardware evidence.']},null,2));
+ for(const file of inputs){const r=analyze(file,playout,{integratedRecovery,sensorRig,onTrace:process.env.PARI_TRACE==='1'?q=>traces.push(JSON.stringify({clip:path.basename(file),...q})):null});results.push({file:path.basename(file),...r});console.log(JSON.stringify({file:path.basename(file),stats:r.stats,metrics:r.metrics,score:r.officialScore,automatic:r.automaticScore}));}
+ fs.writeFileSync(out,JSON.stringify({mode:'conditional_monocular_reconstruction_to_virtual_rays_pilot',geometry,playoutSeconds:playout,integratedRecovery,sensorRig,results,fullMatchPass:false,limitations:['Approximate manually calibrated single source view, depth tests are heuristic, no independent 3D ball truth.','Input track candidates not validated as ball; no inference on unprocessed portions.','Optional external-camera player proposals are unverified and only recent positions affect projection; missing coverage remains unknown. No-player runs are optimistic.','Retrospective fits retain actual fit-completion availability; .5s playout matches runtime lag. .9s is legacy rejection diagnostic only. No physical sensor images.','No score labels or audio used for inference, team map and match start unknown.','Never interpret conditional virtual observations as independently observed hardware evidence.']},null,2));
  if(traces.length)fs.writeFileSync(out+'.trace.jsonl.gz',require('node:zlib').gzipSync(traces.join('\n')+'\n'));
 }
 module.exports={fit,tracks,analyze,geometry};

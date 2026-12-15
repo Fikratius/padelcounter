@@ -18,8 +18,8 @@ function route(frame,selected){
 function createRecoveryLane({lag=.5}={}){
  const imm=createIMMFlightTracker({temporal:true,depthMixture:true});
  const mono=createMonoFlightSupport();
- const counts={frames:0,usableFrames:0,immHypothesisFrames:0,immMonoFrames:0,immAmbiguousFrames:0,immEventFrames:0,monoFits:0,fixedLagAttempts:0,fixedLagPositions:0,fixedLagContacts:0,continuations:0,conflicts:0};
- let history=[],lastFit=-Infinity;
+ const counts={frames:0,usableFrames:0,immHypothesisFrames:0,immMonoFrames:0,immAmbiguousFrames:0,immEventFrames:0,monoFits:0,fixedLagAttempts:0,fixedLagPositions:0,fixedLagContacts:0,continuations:0,conflicts:0,graphTrajectoryInputs:0,graphFixedLagInputs:0};
+ let history=[],fixedHistory=[],lastFit=-Infinity;
  function push(f,q){
   counts.frames++;
   const routed=route(f,q.selected);
@@ -29,11 +29,13 @@ function createRecoveryLane({lag=.5}={}){
   const x=imm.step({t:f.t,rayEvidence:rs});
   counts.immHypothesisFrames+=+!!x.hypotheses.length;counts.immMonoFrames+=+(x.status==='mono'||x.status==='weak_stereo'||x.status==='temporal');counts.immAmbiguousFrames+=+(x.status==='ambiguous');counts.immEventFrames+=+!!x.eventHypothesis;
   const m=mono.push({...f,candidates:rs});counts.monoFits+=+!!m;
-  history.push({t:f.t,readyAt:f.readyAt,rayEvidence:rs});history=history.filter(r=>f.t-r.t<=lag+.12);
+  history.push({t:f.t,readyAt:f.readyAt,rayEvidence:rs,imm:x});history=history.filter(r=>f.t-r.t<=lag+.12);
   let fixed=null;
   if(history.length>=10&&f.t-lastFit>=.1&&history.slice(-3).every(r=>r.rayEvidence.length===2)&&history.at(-4)?.rayEvidence.length!==2&&history.some(r=>r.rayEvidence.length===1)){
    lastFit=f.t;counts.fixedLagAttempts++;fixed=smoothFixedLag(history,{lag});counts.fixedLagPositions+=fixed.positions.length;counts.fixedLagContacts+=fixed.contacts.length;
+   if(fixed.contacts.length)fixedHistory.push({contacts:fixed.contacts,support:history.map(r=>({t:r.t,ids:r.rayEvidence.map(q=>q.observationId).sort()})),readyAt:f.readyAt});
   }
+  fixedHistory=fixedHistory.filter(r=>f.t-r.readyAt<=lag+.12);
   let continuation=null;
   // Only current measured mono support, agreement with selected MHT (when
   // present), and a bounded non-ambiguous IMM/mono position. No new strike,
@@ -49,6 +51,17 @@ function createRecoveryLane({lag=.5}={}){
   }
   return {...routed,continuation,summary:{imm:x.status,immHypotheses:x.hypotheses.length,monoFit:!!m,fixedLag:fixed?.status??null,continuation:continuation?.source??null}};
  }
- return {push,report:()=>({...counts,mono:mono.report().counts})};
+ function graphContext(rows,asOf){
+  const paths=new Map(rows.map(r=>[r.t,r.rayEvidence.map(q=>q.observationId).sort().join(',')]));
+  const matches=(t,ids)=>ids.length?paths.get(t)===ids.join(','):!paths.has(t);
+  const trajectory=history.filter(r=>r.readyAt<=asOf&&r.imm.eventHypothesis&&r.imm.status!=='ambiguous'&&
+    r.rayEvidence.length&&matches(r.t,r.rayEvidence.map(q=>q.observationId).sort())&&
+    history.filter(q=>q.t>=r.imm.eventHypothesis.t-.15&&q.t<=r.t).every(q=>matches(q.t,q.rayEvidence.map(x=>x.observationId).sort())))
+   .map(r=>({...r.imm,readyAt:r.readyAt}));
+  const contacts=fixedHistory.filter(r=>r.readyAt<=asOf&&r.support.every(q=>matches(q.t,q.ids))).flatMap(r=>r.contacts);
+  counts.graphTrajectoryInputs+=trajectory.length;counts.graphFixedLagInputs+=contacts.length;
+  return {trajectory,fixedLag:{contacts}};
+ }
+ return {push,graphContext,report:()=>({...counts,mono:mono.report().counts})};
 }
 module.exports={route,createRecoveryLane};

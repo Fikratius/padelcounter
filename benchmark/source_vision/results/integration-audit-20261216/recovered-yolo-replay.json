@@ -1,0 +1,229 @@
+{
+  "mode": "conditional_monocular_reconstruction_to_virtual_rays_pilot",
+  "geometry": {
+    "sourceImage": [
+      960,
+      540
+    ],
+    "focal": 355.2674532740699,
+    "center": [
+      5.01490787,
+      -0.09321346,
+      4.3105978
+    ],
+    "rotation": [
+      [
+        0.9987601502,
+        -0.0497588957,
+        0.0014881761
+      ],
+      [
+        -0.0322579721,
+        -0.6696719844,
+        -0.7419561015
+      ],
+      [
+        0.0379155061,
+        0.7409881818,
+        -0.6704468128
+      ]
+    ],
+    "manualLandmarkRmsPx": 4.794,
+    "sourceModel": "approximate pinhole fit from visible service lines, net top, and far floor corners; unvalidated",
+    "mountSide": 1,
+    "baseline": 0.12,
+    "height": 0.76,
+    "yaw": 25,
+    "hfov": 110,
+    "vfov": 90
+  },
+  "playoutSeconds": 0.5,
+  "integratedRecovery": true,
+  "sensorRig": true,
+  "results": [
+    {
+      "file": "recovered-yolo-smoke.json",
+      "start": 3754,
+      "end": 3768,
+      "playoutSeconds": 0.5,
+      "stats": {
+        "frames": 416,
+        "rawTrackProposals": 7,
+        "windows": 7,
+        "physicallyPlausible": 2,
+        "heldOutPass": 1,
+        "ambiguousDepth": 1,
+        "acceptedFits": 0,
+        "ambiguousFrames": 0,
+        "sourceHypothesisFrames": 0,
+        "rayFrames": 0,
+        "monoFrames": 0,
+        "stereoFrames": 0
+      },
+      "sourceReasons": {
+        "no_accepted_fit": 416
+      },
+      "sensorRig": true,
+      "sensorLosses": {
+        "no_source": 1664
+      },
+      "sourcePlayerIdentity": {
+        "frames": 28,
+        "counts": {
+          "missing_descriptors": 0,
+          "incomplete_players": 11,
+          "ambiguous": 16,
+          "uninitialized": 0,
+          "conditional": 1
+        },
+        "rosterInitialized": true,
+        "lastGood": 3754.032682291667,
+        "identityCertified": false,
+        "scoreEligible": false
+      },
+      "metrics": {
+        "frames": 416,
+        "lateRays": 0,
+        "receivedRays": 0,
+        "selected": 0,
+        "monoSelected": 0,
+        "graphUpdates": 28,
+        "graphAccepted": 0,
+        "graphAmbiguous": 0,
+        "graphNoSupport": 28,
+        "revisionCount": 0,
+        "graphCorrections": 0,
+        "peakRing": 31,
+        "peakPathEntries": 0,
+        "overflows": 0
+      },
+      "pipeline": {
+        "frames": 416,
+        "clockAccepted": 0,
+        "mhtAdmissible": 0,
+        "mhtRejected": 0,
+        "stereoPairs": 0,
+        "mhtBranches": 0,
+        "neuralCues": 0,
+        "embeddingCues": 0,
+        "selectedFrames": 0,
+        "playerFrames": 416,
+        "racketFrames": 0,
+        "poseFrames": 0,
+        "serveCues": 0,
+        "endingCues": 0,
+        "bounceCues": 0,
+        "netMotionCues": 0,
+        "rallyStarts": 0,
+        "estimates": 0,
+        "reviews": 0,
+        "routeReasons": {
+          "raw_unique_or_missing": 416
+        },
+        "trackingStatuses": {
+          "unresolved": 416
+        },
+        "recovery": {
+          "frames": 416,
+          "usableFrames": 0,
+          "immHypothesisFrames": 0,
+          "immMonoFrames": 0,
+          "immAmbiguousFrames": 0,
+          "immEventFrames": 0,
+          "monoFits": 0,
+          "fixedLagAttempts": 0,
+          "fixedLagPositions": 0,
+          "fixedLagContacts": 0,
+          "continuations": 0,
+          "conflicts": 0,
+          "graphTrajectoryInputs": 0,
+          "graphFixedLagInputs": 0,
+          "mono": {
+            "scans": 0
+          }
+        }
+      },
+      "events": [],
+      "automaticScore": {
+        "frames": 416,
+        "exchangeStarts": 0,
+        "scans": 0,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 0,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 0
+      },
+      "display": {
+        "status": "await_verified_start",
+        "stale": false,
+        "gameStart": null,
+        "gameActive": true,
+        "points": null,
+        "games": null,
+        "sets": null,
+        "server": null,
+        "attempt": null,
+        "pointId": null,
+        "lastDecision": null,
+        "autonomousScoreCertified": false,
+        "ordinaryScore": {
+          "mode": "ordinary",
+          "estimated": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "blockedBy": null,
+          "pendingIds": []
+        },
+        "estimatedScore": {
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "pendingIds": []
+        }
+      },
+      "verifiedPoints": 0,
+      "officialScore": null,
+      "evidence": []
+    }
+  ],
+  "fullMatchPass": false,
+  "limitations": [
+    "Approximate manually calibrated single source view, depth tests are heuristic, no independent 3D ball truth.",
+    "Input track candidates not validated as ball; no inference on unprocessed portions.",
+    "Optional external-camera player proposals are unverified and only recent positions affect projection; missing coverage remains unknown. No-player runs are optimistic.",
+    "Retrospective fits retain actual fit-completion availability; .5s playout matches runtime lag. .9s is legacy rejection diagnostic only. No physical sensor images.",
+    "No score labels or audio used for inference, team map and match start unknown.",
+    "Never interpret conditional virtual observations as independently observed hardware evidence."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "end-court-game-v1",
+  "mode": "prefix_replay",
+  "preset": "dark-court-end-16x9",
+  "mask": [
+    0,
+    0,
+    0.301,
+    0.235
+  ],
+  "sessionId": "court/3850",
+  "start": 3850,
+  "end": 3978,
+  "nearTeam": 0,
+  "allowLowConfidence": true,
+  "frames": 3836,
+  "rallies": [],
+  "estimatedScore": {
+    "mode": "estimated",
+    "estimated": true,
+    "confirmed": false,
+    "scoreEligible": false,
+    "status": "live",
+    "reason": null,
+    "stale": false,
+    "points": [
+      0,
+      0
+    ],
+    "displayPoints": [
+      "0",
+      "0"
+    ],
+    "games": [
+      0,
+      0
+    ],
+    "sets": [
+      0,
+      0
+    ],
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": 0,
+    "pointCount": 0,
+    "pointResults": [],
+    "fullRefereeCertified": false,
+    "pendingIds": []
+  },
+  "ordinaryPointCount": 0,
+  "officialPoints": null,
+  "confirmed": false,
+  "scoreEligible": false,
+  "complete": false
+}
