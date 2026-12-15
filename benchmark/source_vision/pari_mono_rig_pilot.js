@@ -66,7 +66,8 @@ function tracks(rows){
  }
  return finished.concat(active.filter(tr=>tr.p.length>=12));
 }
-function analyze(file){
+function analyze(file,playout=.5){
+ if(![.5,.9].includes(playout))throw Error('playout must be .5 (live) or .9 (legacy diagnostic)');
  const d=JSON.parse(fs.readFileSync(file));if(d.schema!=='court-pixels-v1'||d.featureWidth!==960)throw Error('wrong source schema');
  const ts=tracks(d.rows),fits=[],stats={frames:d.rows.length,rawTrackProposals:ts.length,windows:0,physicallyPlausible:0,heldOutPass:0,ambiguousDepth:0,acceptedFits:0,ambiguousFrames:0,sourceHypothesisFrames:0,rayFrames:0,monoFrames:0,stereoFrames:0};
  for(const tr of ts)for(let k=0;k+12<=tr.p.length;k+=6){
@@ -86,7 +87,7 @@ function analyze(file){
  const runtime=createLiveRuntime({graphPeriod:.5,graphPaths:2,automaticScore:true,monoNetDrop:true,doubleBounceScore:true,mixedBounceScore:true,estimatedScoreConfig:{started:false,nearTeam:null}});
  const evidence=[],events=[];
  for(let i=0;i<d.rows.length;i++){
-  const t=d.rows[i][0],watermark=t+.9,opts=(byFrame.get(i)??[]).filter(p=>p.readyAt<=watermark);
+  const t=d.rows[i][0],watermark=t+playout,opts=(byFrame.get(i)??[]).filter(p=>p.readyAt<=watermark);
   let rays=[];
   if(opts.length){
    // Competing pixel tracks / disjoint depth fits are NOT resolved by picking
@@ -104,11 +105,11 @@ function analyze(file){
   if(q.autoEstimate)events.push(q.autoEstimate);
  }
  const report=runtime.report();
- return {start:d.start,end:d.end,stats,events,automaticScore:report.automaticScore.counts,display:report.display,verifiedPoints:report.verifiedPoints,officialScore:report.officialScore,evidence};
+ return {start:d.start,end:d.end,playoutSeconds:playout,stats,metrics:report.metrics,events,automaticScore:report.automaticScore.counts,display:report.display,verifiedPoints:report.verifiedPoints,officialScore:report.officialScore,evidence};
 }
 if(require.main===module){
- const [out,...inputs]=process.argv.slice(2),results=[];
- for(const file of inputs){const r=analyze(file);results.push({file:path.basename(file),...r});console.log(JSON.stringify({file:path.basename(file),stats:r.stats,score:r.officialScore,automatic:r.automaticScore}));}
- fs.writeFileSync(out,JSON.stringify({mode:'conditional_monocular_reconstruction_to_virtual_rays_pilot',geometry,results,fullMatchPass:false,limitations:['Approximate manually calibrated single source view, depth tests are heuristic, no independent 3D ball truth.','Input track candidates not validated as ball; no inference on unprocessed portions.','Player positions unknown, virtual projection is an optimistic no-player upper bound.','Retrospective fits delivered at actual fit completion with assumed 900ms playout; no physical sensor images.','No score labels or audio used for inference, team map and match start unknown.','Never interpret conditional virtual observations as independently observed hardware evidence.']},null,2));
+ const [out,...inputs]=process.argv.slice(2),results=[],playout=Number(process.env.PARI_PLAYOUT_SECONDS??.5);
+ for(const file of inputs){const r=analyze(file,playout);results.push({file:path.basename(file),...r});console.log(JSON.stringify({file:path.basename(file),stats:r.stats,metrics:r.metrics,score:r.officialScore,automatic:r.automaticScore}));}
+ fs.writeFileSync(out,JSON.stringify({mode:'conditional_monocular_reconstruction_to_virtual_rays_pilot',geometry,playoutSeconds:playout,results,fullMatchPass:false,limitations:['Approximate manually calibrated single source view, depth tests are heuristic, no independent 3D ball truth.','Input track candidates not validated as ball; no inference on unprocessed portions.','Player positions unknown, virtual projection is an optimistic no-player upper bound.','Retrospective fits retain actual fit-completion availability; .5s playout matches runtime lag. .9s is legacy rejection diagnostic only. No physical sensor images.','No score labels or audio used for inference, team map and match start unknown.','Never interpret conditional virtual observations as independently observed hardware evidence.']},null,2));
 }
 module.exports={fit,tracks,analyze,geometry};

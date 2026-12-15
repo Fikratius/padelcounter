@@ -64,3 +64,27 @@ node benchmark/source_vision/pari_mono_rig_pilot.js /tmp/pari-pilot.json \
   /path/to/primary.json /path/to/next.json /path/to/control.json /path/to/holdout.json
 
 Raw match video and source candidate files are not uploaded here.
+
+## Clock integration correction
+
+The original pilot (pilot.json) used a 900ms watermark while
+live-runtime requires watermark minus acquisition time <=500ms.
+All 108 submitted virtual bearings were rejected before tracking.
+Do not interpret the original zero-point result as a downstream
+tracking or physical-model failure. Corrected adapter defaults to
+500ms, retains fit-completion availability, and logs runtime metrics.
+The 900ms setting remains available only to reproduce the bug.
+
+Same four source windows, no scoring rules or optics changed:
+- Legacy: 108 submitted, 108 late, 0 selected frames, 0 accepted graphs.
+- Corrected: 87 submitted, 0 late, 38 selected frames (11 mono),
+  4 accepted graph updates, zero exchange starts and zero awards.
+- 21 bearings fail the stricter fit-availability deadline before
+  submission. No historical measurements are made artificially timely.
+
+The clock bug is fixed; insufficient and unverified monocular source
+reconstruction remains the limiting factor. Team/start context is also
+unverified, not silently initialized. No full match or hardware
+accuracy claim. Original pilot report retained for provenance.
+New A/B reports in clock-ab; regression test checks actual runtime
+late-ray accounting at 900ms and 500ms.
