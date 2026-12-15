@@ -1,0 +1,1831 @@
+{
+  "total": 179,
+  "counts": {
+    "matches": 121,
+    "mismatch": 7,
+    "not_exercised": 51
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подготовка, подброс/отскоки без намеренной попытки удара",
+      "expected": "WAIT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S02",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Намеренный замах мимо мяча",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "missed_swing",
+      "test": null
+    },
+    {
+      "id": "S03",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Неправильная позиция стоп или наступил на запрещенную линию",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "test": null
+    },
+    {
+      "id": "S04",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Нет предварительного отскока в зоне подачи",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "test": null
+    },
+    {
+      "id": "S05",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Мяч до удара пересек границу зоны подачи",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "test": null
+    },
+    {
+      "id": "S06",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Контакт выше талии",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "test": null
+    },
+    {
+      "id": "S07",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "В момент удара ни одна стопа не на земле",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "test": null
+    },
+    {
+      "id": "S08",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → сетка → пол подающей половины",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "test": null
+    },
+    {
+      "id": "S09",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → пол своей половины после удара",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "test": null
+    },
+    {
+      "id": "S10",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → сетка → неправильный квадрат",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "test": null
+    },
+    {
+      "id": "S11",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → неправильный квадрат без сетки",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "test": null
+    },
+    {
+      "id": "S12",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → за линию принимающего квадрата",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "test": null
+    },
+    {
+      "id": "S13",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → внутри нужного квадрата → прием после первого отскока",
+      "expected": "LEGAL",
+      "coverage": "matches",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "test": null
+    },
+    {
+      "id": "S14",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → контакт с внешней кромкой линии нужного квадрата → прием",
+      "expected": "LEGAL",
+      "coverage": "matches",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "test": null
+    },
+    {
+      "id": "S15",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → нужный квадрат → боковое стекло → прием",
+      "expected": "LEGAL",
+      "coverage": "matches",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "test": null
+    },
+    {
+      "id": "S16",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → нужный квадрат → заднее стекло → прием",
+      "expected": "LEGAL",
+      "coverage": "matches",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "test": null
+    },
+    {
+      "id": "S17",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подача → нужный квадрат → два стекла → прием до второго отскока",
+      "expected": "LEGAL",
+      "coverage": "matches",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "test": null
+    },
+    {
+      "id": "S18",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → нужный квадрат → решетка до приема/второго отскока",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "service_fence",
+      "test": null
+    },
+    {
+      "id": "S19",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → нужный квадрат → стекло → решетка до второго отскока",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "service_fence",
+      "test": null
+    },
+    {
+      "id": "S20",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → решетка соперника до первого отскока",
+      "expected": "FAULT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S21",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → стекло соперника до первого отскока",
+      "expected": "FAULT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S22",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подача → собственное стекло до пересечения сетки",
+      "expected": "REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S23",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → сетка → правильный квадрат → без решетки",
+      "expected": "LET",
+      "coverage": "matches",
+      "actual": "LET",
+      "reason": "net_service",
+      "test": null
+    },
+    {
+      "id": "S24",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → сетка → квадрат → стекло → без решетки",
+      "expected": "LET",
+      "coverage": "matches",
+      "actual": "LET",
+      "reason": "net_service",
+      "test": null
+    },
+    {
+      "id": "S25",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → сетка → квадрат → решетка до второго отскока",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "service_fence",
+      "test": null
+    },
+    {
+      "id": "S26",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подача → сетка/стойка → игрок или его экипировка",
+      "expected": "LET",
+      "coverage": "matches",
+      "actual": "LET",
+      "reason": "net_then_player",
+      "test": null
+    },
+    {
+      "id": "S27",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача без сетки → тело или ракетка принимающего до отскока",
+      "expected": "SERVER_POINT",
+      "coverage": "matches",
+      "actual": "SERVER_POINT",
+      "reason": "receiver_contact_before_bounce",
+      "test": null
+    },
+    {
+      "id": "S28",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Подача → подающий или партнер подающего",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "server_team_contact",
+      "test": null
+    },
+    {
+      "id": "S29",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подача → правильный квадрат → прямо через дверь, игра снаружи запрещена",
+      "expected": "FAULT",
+      "coverage": "matches",
+      "actual": "FAULT",
+      "reason": "door_exit",
+      "test": null
+    },
+    {
+      "id": "S30",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подача → правильный квадрат → прямо через дверь, игра снаружи разрешена",
+      "expected": "LEGAL",
+      "coverage": "matches",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "test": null
+    },
+    {
+      "id": "S31",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Принимающий действительно не готов и не пытается вернуть",
+      "expected": "LET",
+      "coverage": "matches",
+      "actual": "LET",
+      "reason": "receiver_not_ready",
+      "test": null
+    },
+    {
+      "id": "S32",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Принимающий утверждает, что не готов, но пытался отбить корректную подачу",
+      "expected": "LEGAL",
+      "coverage": "matches",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "test": null
+    },
+    {
+      "id": "S33",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Правильная подача → второй отскок без возврата",
+      "expected": "SERVER_POINT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S34",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Правильная подача → отскок → тело принимающего",
+      "expected": "SERVER_POINT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S35",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Смена очередности принимающих обнаружена в гейме",
+      "expected": "CORRECT_ORDER_LATER",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S36",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подающий ошибся квадратом старта; обнаружено после первого fault",
+      "expected": "CORRECT_KEEP_FAULT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S37",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подающий вне очереди; обнаружено до окончания гейма",
+      "expected": "CORRECT_RESET_SINGLE_FAULT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S38",
+      "group": "service",
+      "priority": "P1",
+      "sequence": "Подающий вне очереди; обнаружено после окончания гейма",
+      "expected": "KEEP_ORDER_TO_SET_END",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S39",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Не различимы стекло и решетка после подачи",
+      "expected": "REVIEW",
+      "coverage": "matches",
+      "actual": "REVIEW",
+      "reason": "fence_outcome_unknown",
+      "test": null
+    },
+    {
+      "id": "S40",
+      "group": "service",
+      "priority": "P0",
+      "sequence": "Не различимо положение контакта относительно линии",
+      "expected": "REVIEW",
+      "coverage": "matches",
+      "actual": "REVIEW",
+      "reason": "first_bounce_unknown",
+      "test": null
+    },
+    {
+      "id": "R01",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → перелет → O воллей",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R02",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → O удар",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R03",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → стекло O → O удар",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R04",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → решетка O → O удар",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R05",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → боковое стекло → заднее стекло → O удар",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R06",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → заднее стекло → боковое стекло → O удар",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R07",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "H удар → пол O → стекло → решетка → O удар",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R08",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "H удар → пол O → решетка → стекло → O удар",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R09",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "H удар → пол O → несколько элементов ограждения → возврат",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R10",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → пол O",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R11",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → стекло → пол O",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R12",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → решетка → пол O",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R13",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → два стекла → второй отскок",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R14",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → O замах мимо → второй отскок",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R15",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → собственный пол",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "test": null
+    },
+    {
+      "id": "R16",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → сетка → собственный пол",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "test": null
+    },
+    {
+      "id": "R17",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → сетка → пол O",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R18",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → сетка → пол O → второй отскок",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R19",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → стекло O до пола",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "test": null
+    },
+    {
+      "id": "R20",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → решетка O до пола",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "test": null
+    },
+    {
+      "id": "R21",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → сетка → стекло O до пола",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "test": null
+    },
+    {
+      "id": "R22",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → сетка → решетка O до пола",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "test": null
+    },
+    {
+      "id": "R23",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → собственная решетка",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "test": null
+    },
+    {
+      "id": "R24",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Контрпареда: H удар → собственное заднее стекло → пол O",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R25",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Контрпареда: H удар → собственное боковое стекло → пол O",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R26",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "H удар → собственное боковое и заднее стекло → пол O",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R27",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Контрпареда → сетка → собственный пол",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "test": null
+    },
+    {
+      "id": "R28",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Контрпареда → стекло O до пола",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "test": null
+    },
+    {
+      "id": "R29",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Контрпареда → собственная решетка",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "test": null
+    },
+    {
+      "id": "R30",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Контрпареда → собственный пол",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "test": null
+    },
+    {
+      "id": "R31",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → тело H или партнера H",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "body_contact",
+      "test": null
+    },
+    {
+      "id": "R32",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → тело O до пола",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "body_contact",
+      "test": null
+    },
+    {
+      "id": "R33",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → тело/одежда O",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "body_contact",
+      "test": null
+    },
+    {
+      "id": "R34",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → тот же игрок повторно ударяет",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "repeat_team_hit",
+      "test": null
+    },
+    {
+      "id": "R35",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → партнер H ударяет",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "repeat_team_hit",
+      "test": null
+    },
+    {
+      "id": "R36",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Партнеры одновременно касаются мяча",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "illegal_double_hit",
+      "test": null
+    },
+    {
+      "id": "R37",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Один партнер ударяет мяч, другой только его ракетку",
+      "expected": "LIVE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R38",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Один естественный непрерывный удар без второго самостоятельного удара",
+      "expected": "LIVE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R39",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "O ударяет до законного пересечения сетки",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "illegal_contact",
+      "test": null
+    },
+    {
+      "id": "R40",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Игрок O или его ракетка касается сетки в живом розыгрыше",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "player_net_contact",
+      "test": null
+    },
+    {
+      "id": "R41",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Игрок H касается сетки до окончания",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "player_net_contact",
+      "test": null
+    },
+    {
+      "id": "R42",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Игрок касается сетки уже после второго отскока",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R43",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Точный угол пол–стекло O, одновременный контакт подтвержден",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R44",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Точный угол O → второй отскок",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R45",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Стекло O первым, затем пол O",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "test": null
+    },
+    {
+      "id": "R46",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Смэш H → пол O → заднее стекло → мяч обратно над сеткой → O законно тянется и отбивает",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R47",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Смэш H → пол O → заднее стекло → мяч обратно → пол H",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "R48",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Возврат с заносом ракетки над сеткой, но O касается сетки",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "player_net_contact",
+      "test": null
+    },
+    {
+      "id": "R49",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Игрок O бросает ракетку и попадает в мяч",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "illegal_contact",
+      "test": null
+    },
+    {
+      "id": "R50",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Игрок O перепрыгивает сетку при живом мяче",
+      "expected": "WIN_H",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R51",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Игрок O отбивает, находясь вне корта без разрешения",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "illegal_contact",
+      "test": null
+    },
+    {
+      "id": "R52",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Падение ракетки игрока O или обрыв страховочного шнура в игре",
+      "expected": "WIN_H",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R53",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Игрок O касается поверхности чужой половины при живом мяче",
+      "expected": "WIN_H",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R54",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → O удар → пол H → H удар → пол O",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "R55",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → пол O → O удар → стекло H напрямую",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "direct_opponent_wall",
+      "test": null
+    },
+    {
+      "id": "R56",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "H удар → O воллей → сетка → пол O",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "own_ground",
+      "test": null
+    },
+    {
+      "id": "R57",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Свеча высоко вне кадра → повторное наблюдение на O, контакт не установлен",
+      "expected": "REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R58",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Мяч исчез у сетки, отскок/возврат неизвестен",
+      "expected": "REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R59",
+      "group": "rally",
+      "priority": "P0",
+      "sequence": "Игрок не сделал движения; мяч еще может быть в игре",
+      "expected": "REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R60",
+      "group": "rally",
+      "priority": "P1",
+      "sequence": "Мяч попал в лежащий чужой мяч; помеха неясна",
+      "expected": "REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "E01",
+      "group": "exits",
+      "priority": "P0",
+      "sequence": "H удар → за ограждение без отскока O",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "exit_before_bounce",
+      "test": null
+    },
+    {
+      "id": "E02",
+      "group": "exits",
+      "priority": "P0",
+      "sequence": "H удар → пол O → por cuatro, выход над задней стеной",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "end_wall_exit",
+      "test": null
+    },
+    {
+      "id": "E03",
+      "group": "exits",
+      "priority": "P0",
+      "sequence": "H удар → пол O → por tres, игра снаружи запрещена",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "unauthorized_outside_exit",
+      "test": null
+    },
+    {
+      "id": "E04",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → por tres, игра снаружи разрешена",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "E05",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → боковой выход → O отбивает снаружи → пол H",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "E06",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → боковой выход → второй отскок снаружи",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "test": null
+    },
+    {
+      "id": "E07",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → дверь, игра снаружи запрещена",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "unauthorized_outside_exit",
+      "test": null
+    },
+    {
+      "id": "E08",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → дверь, игра снаружи разрешена → O возвращает мяч",
+      "expected": "LIVE",
+      "coverage": "matches",
+      "actual": "LIVE",
+      "reason": null,
+      "test": null
+    },
+    {
+      "id": "E09",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → дверь → внешний предмет до возврата",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "external_object",
+      "test": null
+    },
+    {
+      "id": "E10",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → потолок/светильник",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "external_object",
+      "test": null
+    },
+    {
+      "id": "E11",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → потолок/светильник до правильного отскока",
+      "expected": "WIN_O",
+      "coverage": "matches",
+      "actual": "WIN_O",
+      "reason": "external_object",
+      "test": null
+    },
+    {
+      "id": "E12",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → мяч проходит через отверстие решетки",
+      "expected": "WIN_H",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "E13",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → мяч застревает в решетке",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "mesh_trapped",
+      "test": null
+    },
+    {
+      "id": "E14",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "H удар → пол O → мяч остается на верхней поверхности стены",
+      "expected": "WIN_H",
+      "coverage": "matches",
+      "actual": "WIN_H",
+      "reason": "wall_top_trapped",
+      "test": null
+    },
+    {
+      "id": "E15",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "Выход сбоку, разрешение на игру снаружи неизвестно",
+      "expected": "REVIEW",
+      "coverage": "matches",
+      "actual": "REVIEW",
+      "reason": "unknown_outside_play",
+      "test": null
+    },
+    {
+      "id": "E16",
+      "group": "exits",
+      "priority": "P1",
+      "sequence": "Разрешенная игра снаружи, игрок касается нейтрального участка стойки двери выше 0.92 м",
+      "expected": "LIVE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I01",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Мяч разорвался во время очка",
+      "expected": "REPLAY_POINT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I02",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Чужой мяч/человек неожиданно вторгся на корт",
+      "expected": "REPLAY_POINT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I03",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Внешняя непредвиденная помеха",
+      "expected": "REPLAY_POINT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I04",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Мяч ударил лежащий предмет и создал опасную помеху",
+      "expected": "REPLAY_POINT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I05",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Запрос let не удовлетворен судьей",
+      "expected": "LOSE_REQUESTER",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I06",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Преднамеренная помеха сопернику",
+      "expected": "LOSE_OFFENDER",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I07",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Первая непреднамеренная помеха команды",
+      "expected": "REPLAY_POINT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I08",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Повторная непреднамеренная помеха той же команды",
+      "expected": "LOSE_OFFENDER",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I09",
+      "group": "interruptions",
+      "priority": "P0",
+      "sequence": "Пауза/вода между очками",
+      "expected": "KEEP_SCORE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I10",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Остановка матча, возобновление с тем же счетом и очередью",
+      "expected": "KEEP_SCORE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I11",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Замена мяча вне розыгрыша",
+      "expected": "KEEP_SCORE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I12",
+      "group": "interruptions",
+      "priority": "P1",
+      "sequence": "Травма, отказ, штраф или дисквалификация",
+      "expected": "ADMIN_DECISION",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I13",
+      "group": "interruptions",
+      "priority": "P0",
+      "sequence": "Потеря сети/камеры или неизвестное покрытие",
+      "expected": "FREEZE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I14",
+      "group": "interruptions",
+      "priority": "P0",
+      "sequence": "Игроки меняются партнерами, а не только половинами",
+      "expected": "NEW_SESSION_OR_REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M01",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Start, выбран формат, стороны/первый подающий определены",
+      "expected": "ARM_FIRST_SERVE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M02",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Разминка до Start, любые удары",
+      "expected": "KEEP_SCORE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M03",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Start без фактической подачи, подготовка",
+      "expected": "WAIT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M04",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Первая ошибка подачи",
+      "expected": "SECOND_SERVE_SAME_POINT",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "first fault: attempt 2, same server/court, no point"
+    },
+    {
+      "id": "M05",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Вторая ошибка подачи",
+      "expected": "RECEIVER_POINT",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "second fault awards only one receiver point"
+    },
+    {
+      "id": "M06",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Let первой подачи",
+      "expected": "FIRST_SERVE_SAME_POINT",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "first-serve let retains attempt and court"
+    },
+    {
+      "id": "M07",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Let второй подачи",
+      "expected": "SECOND_SERVE_SAME_POINT",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "second-serve let retains attempt 2"
+    },
+    {
+      "id": "M08",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "После выигранного очка новая первая подача, квадрат меняется",
+      "expected": "NEXT_POINT",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "new point resets attempts and alternates square"
+    },
+    {
+      "id": "M09",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "0→15→30→40→гейм",
+      "expected": "GAME",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "four points close game"
+    },
+    {
+      "id": "M10",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "40–40 → AD → 40–40 → AD → гейм",
+      "expected": "GAME",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "classic repeated deuce and advantage"
+    },
+    {
+      "id": "M11",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "40–40, golden point, выбран принимающий квадрат",
+      "expected": "GAME",
+      "coverage": "mismatch",
+      "actual": null,
+      "reason": null,
+      "test": "golden point receiver chooses left square at deuce (not fixed parity)"
+    },
+    {
+      "id": "M12",
+      "group": "match",
+      "priority": "P1",
+      "sequence": "Star point: третье равенство, выбор принимающего квадрата",
+      "expected": "GAME",
+      "coverage": "mismatch",
+      "actual": null,
+      "reason": "Invalid alternating service order",
+      "test": "star point: third deuce is deciding point"
+    },
+    {
+      "id": "M13",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Очередь геймов A1→B1→A2→B2→A1",
+      "expected": "ROTATE_SERVER",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "server order alternates teams and partners"
+    },
+    {
+      "id": "M14",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Смена половин после 1,3,5,7,9,11 геймов",
+      "expected": "SWAP_SIDE_MAP",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "side changes after odd games"
+    },
+    {
+      "id": "M15",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Сет 6–0 … 6–4",
+      "expected": "SET",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "6–0, 6–1, 6–2, 6–3, 6–4 sets"
+    },
+    {
+      "id": "M16",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "5–5→7–5",
+      "expected": "SET",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "5–5 must be extended; 7–5 wins"
+    },
+    {
+      "id": "M17",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "6–6→тай-брейк",
+      "expected": "TIEBREAK",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "6–6 starts tie-break"
+    },
+    {
+      "id": "M18",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Тай-брейк 6–6→8–6",
+      "expected": "SET_7_6",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "tie-break 6–6 -> 8–6"
+    },
+    {
+      "id": "M19",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Тай-брейк очередь A1 один, B1 два, A2 два, B2 два, A1 два",
+      "expected": "ROTATE_TIE_SERVER",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "tie-break service order 1,2,2,2"
+    },
+    {
+      "id": "M20",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Тай-брейк смена сторон каждые 6 сыгранных очков",
+      "expected": "SWAP_SIDE_MAP",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "tie-break side change after 6 points"
+    },
+    {
+      "id": "M21",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Следующий сет начинает команда, не начинавшая тай-брейк",
+      "expected": "NEW_SET",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "next set starts other team than initial tie-break server"
+    },
+    {
+      "id": "M22",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Начало нового сета: новый согласованный порядок игроков подачи и приема",
+      "expected": "NEW_SET_ORDER",
+      "coverage": "mismatch",
+      "actual": null,
+      "reason": null,
+      "test": "allow different first serving partner at new set"
+    },
+    {
+      "id": "M23",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Два выигранных сета одной командой",
+      "expected": "MATCH_END",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "two sets won ends best-of-three"
+    },
+    {
+      "id": "M24",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "1–1 по сетам в best-of-three",
+      "expected": "THIRD_SET",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "1–1 sets, play third"
+    },
+    {
+      "id": "M25",
+      "group": "match",
+      "priority": "P1",
+      "sequence": "1–1, заранее выбран решающий тай-брейк до 7/10 с разницей два",
+      "expected": "MATCH_TIEBREAK",
+      "coverage": "mismatch",
+      "actual": null,
+      "reason": null,
+      "test": "selected match super tie-break at 1–1"
+    },
+    {
+      "id": "M26",
+      "group": "match",
+      "priority": "P1",
+      "sequence": "Формат ровно два сета, 1–1",
+      "expected": "CONFIGURED_DRAW_OR_DECIDER",
+      "coverage": "mismatch",
+      "actual": null,
+      "reason": null,
+      "test": "exactly two sets, configured draw at 1–1"
+    },
+    {
+      "id": "M27",
+      "group": "match",
+      "priority": "P1",
+      "sequence": "Третий сет без тай-брейка по заранее выбранному правилу",
+      "expected": "WIN_BY_TWO_GAMES",
+      "coverage": "mismatch",
+      "actual": null,
+      "reason": null,
+      "test": "selected deciding set without tie-break"
+    },
+    {
+      "id": "M28",
+      "group": "match",
+      "priority": "P1",
+      "sequence": "Мини-сет до 4, при 4–4 тай-брейк",
+      "expected": "MINI_SET",
+      "coverage": "mismatch",
+      "actual": null,
+      "reason": null,
+      "test": "selected mini-set ends at 4–0"
+    },
+    {
+      "id": "M29",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Забыли сменить стороны, ошибка обнаружена после первой ошибки подачи",
+      "expected": "CORRECT_KEEP_FAULT",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M30",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Результат того же розыгрыша повторно поступил из другого детектора",
+      "expected": "NO_DUPLICATE",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "duplicate terminal does not award twice"
+    },
+    {
+      "id": "M31",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Одно очко пропущено, следующее распознано",
+      "expected": "HOLD_AND_QUEUE",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "unresolved gap queues later provisional estimate"
+    },
+    {
+      "id": "M32",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Позднее подтвержден пропуск с тем же ID",
+      "expected": "REPLAY_JOURNAL",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "late estimate repairs provisional gap without double count"
+    },
+    {
+      "id": "M33",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "Два альтернативных победителя или неизвестный порядок",
+      "expected": "REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M34",
+      "group": "match",
+      "priority": "P0",
+      "sequence": "После завершения матча новые удары/разминка",
+      "expected": "KEEP_SCORE",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "post-match shots cannot advance score"
+    },
+    {
+      "id": "U01",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Пол или стекло первым: оба порядка совместимы и меняют победителя",
+      "expected": "REVIEW",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "floor-first and wall-first branches with different winners must review"
+    },
+    {
+      "id": "U02",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Несколько допустимых траекторий, все ведут к одной и той же команде, но хотя бы одна может продолжаться",
+      "expected": "REVIEW",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "terminal and still-live alternative must review"
+    },
+    {
+      "id": "U03",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Все полные правдоподобные ветви заканчиваются победой одной команды, покрытие достаточно",
+      "expected": "CONSENSUS_OUTCOME",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "common winner may become candidate, not confirmation"
+    },
+    {
+      "id": "U04",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Одна камера временно потеряла мяч, другая видит",
+      "expected": "PRESERVE_HYPOTHESES",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U05",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Все камеры потеряли мяч, нет подтверждения конца",
+      "expected": "REVIEW",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U06",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "На корте несколько мячей, один подняли после очка",
+      "expected": "TRACK_IDENTITY",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U07",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Отражение мяча в стекле, две возможные позиции",
+      "expected": "PRESERVE_HYPOTHESES",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U08",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Звуковой удар без визуального подтверждения",
+      "expected": "SUPPORT_ONLY",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U09",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Два физических контакта в одном видеокадре",
+      "expected": "PRESERVE_ORDERS",
+      "coverage": "matches",
+      "actual": null,
+      "reason": null,
+      "test": "overlapping floor/wall time intervals retain both orders"
+    },
+    {
+      "id": "U10",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Следующая подача видна, предыдущий исход неизвестен",
+      "expected": "HOLD_AND_QUEUE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U11",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Сигнал паузы и дальнейший реальный обмен",
+      "expected": "CANCEL_END_CANDIDATE",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U12",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Все игроки движутся после терминального контакта",
+      "expected": "ALLOW_END",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U13",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Детектор ошибся и нашел 5 игроков",
+      "expected": "REVIEW_ROSTER",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U14",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Нет наблюдаемой личности подающего в пределах гейма",
+      "expected": "PRESERVE_SERVER_PRIOR",
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U15",
+      "group": "uncertainty",
+      "priority": "P0",
+      "sequence": "Смена сторон без уверенной идентичности игроков",
+      "expected": "REVIEW_SIDE_MAP",
+      "coverage": "not_exercised"
+    }
+  ],
+  "limitations": [
+    "Formal scenario coverage only. No CV accuracy, no new real-game scores.",
+    "Multiple physical scenarios share normalized semantic adapters.",
+    "Untested cases are not evidence of lack of implementation."
+  ]
+}

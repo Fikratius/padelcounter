@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs');
+const {evaluate}=require('../../engine/integration/rally-outcome');
+const {surfaceOrder}=require('../../engine/rally/contact-order');
+const rows=[];
+const c=(id,description,fn)=>{try{rows.push({id,description,coverage:fn()?'matches':'mismatch'});}catch(e){rows.push({id,description,coverage:'mismatch',reason:e.message});}};
+const event=(kind,side,t)=>({kind,side,t,readyAt:t+.1,ballId:'fixture',observed:true,proof:['fixture:'+t+':'+kind]});
+const live={...event('live_exchange',-1,0),lastHitter:-1};
+const coverage={ballId:'fixture',complete:true,alternativesComplete:true,start:0,end:3,readyAt:3.1,proof:['fixture coverage'],gaps:[]};
+const path=(...events)=>({initialBounces:0,initialCrossed:false,events});
+const judge=paths=>evaluate({id:'fixture',ballId:'fixture',live,coverage,paths});
+c('U01','floor-first and wall-first branches with different winners must review',()=>judge([path(event('ground',1,1),event('ground',1,2)),path(event('wall',1,1))]).reason==='conflicting_winners');
+c('U02','terminal and still-live alternative must review',()=>judge([path(event('ground',1,1),event('ground',1,2)),path(event('ground',1,1))]).reason==='nonterminal_alternative');
+c('U03','common winner may become candidate, not confirmation',()=>{const q=judge([path(event('ground',1,1),event('ground',1,2)),path(event('ground',1,1),event('wall',1,1.5),event('ground',1,2))]);return q.status==='ordinary_point_candidate'&&q.winnerSide===-1&&!q.scoreEligible&&!q.confirmed;});
+c('U09','overlapping floor/wall time intervals retain both orders',()=>{const q=surfaceOrder({floorInterval:[1,1.03],wallInterval:[1.02,1.04]});return q.status==='unresolved_order'&&q.orders.includes('floor_first')&&q.orders.includes('wall_first')&&!q.confirmed&&!q.scoreEligible;});
+const counts=Object.fromEntries(['matches','mismatch'].map(k=>[k,rows.filter(r=>r.coverage===k).length]));
+fs.writeFileSync(process.argv[2]??__dirname+'/uncertainty-audit-result.json',JSON.stringify({counts,rows,limitations:['Semantic fixtures only; input coverage and ball association supplied as hypothetical known facts.']},null,2)+'\n');
+console.log(JSON.stringify({counts,rows},null,2));

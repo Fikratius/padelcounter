@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "matches": 4,
+    "mismatch": 0
+  },
+  "rows": [
+    {
+      "id": "U01",
+      "description": "floor-first and wall-first branches with different winners must review",
+      "coverage": "matches"
+    },
+    {
+      "id": "U02",
+      "description": "terminal and still-live alternative must review",
+      "coverage": "matches"
+    },
+    {
+      "id": "U03",
+      "description": "common winner may become candidate, not confirmation",
+      "coverage": "matches"
+    },
+    {
+      "id": "U09",
+      "description": "overlapping floor/wall time intervals retain both orders",
+      "coverage": "matches"
+    }
+  ],
+  "limitations": [
+    "Semantic fixtures only; input coverage and ball association supplied as hypothetical known facts."
+  ]
+}

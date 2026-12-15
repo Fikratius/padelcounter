@@ -1,0 +1,1448 @@
+{
+  "schema": "swoosh-game-grammar-v1",
+  "counts": {
+    "matches": 95,
+    "mismatch": 0,
+    "not_exercised": 84
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "group": "service",
+      "expected": "WAIT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S02",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "missed_swing",
+      "coverage": "matches"
+    },
+    {
+      "id": "S03",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "coverage": "matches"
+    },
+    {
+      "id": "S04",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "coverage": "matches"
+    },
+    {
+      "id": "S05",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "coverage": "matches"
+    },
+    {
+      "id": "S06",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "coverage": "matches"
+    },
+    {
+      "id": "S07",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "illegal_service_motion",
+      "coverage": "matches"
+    },
+    {
+      "id": "S08",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "S09",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "S10",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "S11",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "S12",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "wrong_service_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "S13",
+      "group": "service",
+      "expected": "LEGAL",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S14",
+      "group": "service",
+      "expected": "LEGAL",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S15",
+      "group": "service",
+      "expected": "LEGAL",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S16",
+      "group": "service",
+      "expected": "LEGAL",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S17",
+      "group": "service",
+      "expected": "LEGAL",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S18",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "service_fence",
+      "coverage": "matches"
+    },
+    {
+      "id": "S19",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "service_fence",
+      "coverage": "matches"
+    },
+    {
+      "id": "S20",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S21",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S22",
+      "group": "service",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S23",
+      "group": "service",
+      "expected": "LET",
+      "actual": "LET",
+      "reason": "net_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S24",
+      "group": "service",
+      "expected": "LET",
+      "actual": "LET",
+      "reason": "net_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S25",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "service_fence",
+      "coverage": "matches"
+    },
+    {
+      "id": "S26",
+      "group": "service",
+      "expected": "LET",
+      "actual": "LET",
+      "reason": "net_then_player",
+      "coverage": "matches"
+    },
+    {
+      "id": "S27",
+      "group": "service",
+      "expected": "SERVER_POINT",
+      "actual": "SERVER_POINT",
+      "reason": "receiver_contact_before_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "S28",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "server_team_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "S29",
+      "group": "service",
+      "expected": "FAULT",
+      "actual": "FAULT",
+      "reason": "door_exit",
+      "coverage": "matches"
+    },
+    {
+      "id": "S30",
+      "group": "service",
+      "expected": "LEGAL",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S31",
+      "group": "service",
+      "expected": "LET",
+      "actual": "LET",
+      "reason": "receiver_not_ready",
+      "coverage": "matches"
+    },
+    {
+      "id": "S32",
+      "group": "service",
+      "expected": "LEGAL",
+      "actual": "LEGAL",
+      "reason": "valid_service",
+      "coverage": "matches"
+    },
+    {
+      "id": "S33",
+      "group": "service",
+      "expected": "SERVER_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S34",
+      "group": "service",
+      "expected": "SERVER_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S35",
+      "group": "service",
+      "expected": "CORRECT_ORDER_LATER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S36",
+      "group": "service",
+      "expected": "CORRECT_KEEP_FAULT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S37",
+      "group": "service",
+      "expected": "CORRECT_RESET_SINGLE_FAULT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S38",
+      "group": "service",
+      "expected": "KEEP_ORDER_TO_SET_END",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "S39",
+      "group": "service",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "reason": "fence_outcome_unknown",
+      "coverage": "matches"
+    },
+    {
+      "id": "S40",
+      "group": "service",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "reason": "first_bounce_unknown",
+      "coverage": "matches"
+    },
+    {
+      "id": "R01",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R02",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R03",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R04",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R05",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R06",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R07",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R08",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R09",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R10",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R11",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R12",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R13",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R14",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R15",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "coverage": "matches"
+    },
+    {
+      "id": "R16",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "coverage": "matches"
+    },
+    {
+      "id": "R17",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R18",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R19",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "coverage": "matches"
+    },
+    {
+      "id": "R20",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R21",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "coverage": "matches"
+    },
+    {
+      "id": "R22",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R23",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R24",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R25",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R26",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R27",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "coverage": "matches"
+    },
+    {
+      "id": "R28",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "coverage": "matches"
+    },
+    {
+      "id": "R29",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "fence_before_legal_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R30",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "own_ground",
+      "coverage": "matches"
+    },
+    {
+      "id": "R31",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "body_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R32",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "body_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R33",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "body_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R34",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "repeat_team_hit",
+      "coverage": "matches"
+    },
+    {
+      "id": "R35",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "repeat_team_hit",
+      "coverage": "matches"
+    },
+    {
+      "id": "R36",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "illegal_double_hit",
+      "coverage": "matches"
+    },
+    {
+      "id": "R37",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R38",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R39",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "illegal_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R40",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "player_net_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R41",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "player_net_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R42",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R43",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R44",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R45",
+      "group": "rally",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "direct_opponent_wall",
+      "coverage": "matches"
+    },
+    {
+      "id": "R46",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R47",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "R48",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "player_net_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R49",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "illegal_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R50",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R51",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "illegal_contact",
+      "coverage": "matches"
+    },
+    {
+      "id": "R52",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R53",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R54",
+      "group": "rally",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "R55",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "direct_opponent_wall",
+      "coverage": "matches"
+    },
+    {
+      "id": "R56",
+      "group": "rally",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "own_ground",
+      "coverage": "matches"
+    },
+    {
+      "id": "R57",
+      "group": "rally",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R58",
+      "group": "rally",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R59",
+      "group": "rally",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "R60",
+      "group": "rally",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "E01",
+      "group": "exits",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "exit_before_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "E02",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "end_wall_exit",
+      "coverage": "matches"
+    },
+    {
+      "id": "E03",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "unauthorized_outside_exit",
+      "coverage": "matches"
+    },
+    {
+      "id": "E04",
+      "group": "exits",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "E05",
+      "group": "exits",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "E06",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "second_bounce",
+      "coverage": "matches"
+    },
+    {
+      "id": "E07",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "unauthorized_outside_exit",
+      "coverage": "matches"
+    },
+    {
+      "id": "E08",
+      "group": "exits",
+      "expected": "LIVE",
+      "actual": "LIVE",
+      "reason": null,
+      "coverage": "matches"
+    },
+    {
+      "id": "E09",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "external_object",
+      "coverage": "matches"
+    },
+    {
+      "id": "E10",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "external_object",
+      "coverage": "matches"
+    },
+    {
+      "id": "E11",
+      "group": "exits",
+      "expected": "WIN_O",
+      "actual": "WIN_O",
+      "reason": "external_object",
+      "coverage": "matches"
+    },
+    {
+      "id": "E12",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "E13",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "mesh_trapped",
+      "coverage": "matches"
+    },
+    {
+      "id": "E14",
+      "group": "exits",
+      "expected": "WIN_H",
+      "actual": "WIN_H",
+      "reason": "wall_top_trapped",
+      "coverage": "matches"
+    },
+    {
+      "id": "E15",
+      "group": "exits",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "reason": "unknown_outside_play",
+      "coverage": "matches"
+    },
+    {
+      "id": "E16",
+      "group": "exits",
+      "expected": "LIVE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I01",
+      "group": "interruptions",
+      "expected": "REPLAY_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I02",
+      "group": "interruptions",
+      "expected": "REPLAY_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I03",
+      "group": "interruptions",
+      "expected": "REPLAY_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I04",
+      "group": "interruptions",
+      "expected": "REPLAY_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I05",
+      "group": "interruptions",
+      "expected": "LOSE_REQUESTER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I06",
+      "group": "interruptions",
+      "expected": "LOSE_OFFENDER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I07",
+      "group": "interruptions",
+      "expected": "REPLAY_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I08",
+      "group": "interruptions",
+      "expected": "LOSE_OFFENDER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I09",
+      "group": "interruptions",
+      "expected": "KEEP_SCORE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I10",
+      "group": "interruptions",
+      "expected": "KEEP_SCORE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I11",
+      "group": "interruptions",
+      "expected": "KEEP_SCORE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I12",
+      "group": "interruptions",
+      "expected": "ADMIN_DECISION",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I13",
+      "group": "interruptions",
+      "expected": "FREEZE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "I14",
+      "group": "interruptions",
+      "expected": "NEW_SESSION_OR_REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M01",
+      "group": "match",
+      "expected": "ARM_FIRST_SERVE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M02",
+      "group": "match",
+      "expected": "KEEP_SCORE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M03",
+      "group": "match",
+      "expected": "WAIT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M04",
+      "group": "match",
+      "expected": "SECOND_SERVE_SAME_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M05",
+      "group": "match",
+      "expected": "RECEIVER_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M06",
+      "group": "match",
+      "expected": "FIRST_SERVE_SAME_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M07",
+      "group": "match",
+      "expected": "SECOND_SERVE_SAME_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M08",
+      "group": "match",
+      "expected": "NEXT_POINT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M09",
+      "group": "match",
+      "expected": "GAME",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M10",
+      "group": "match",
+      "expected": "GAME",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M11",
+      "group": "match",
+      "expected": "GAME",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M12",
+      "group": "match",
+      "expected": "GAME",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M13",
+      "group": "match",
+      "expected": "ROTATE_SERVER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M14",
+      "group": "match",
+      "expected": "SWAP_SIDE_MAP",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M15",
+      "group": "match",
+      "expected": "SET",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M16",
+      "group": "match",
+      "expected": "SET",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M17",
+      "group": "match",
+      "expected": "TIEBREAK",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M18",
+      "group": "match",
+      "expected": "SET_7_6",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M19",
+      "group": "match",
+      "expected": "ROTATE_TIE_SERVER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M20",
+      "group": "match",
+      "expected": "SWAP_SIDE_MAP",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M21",
+      "group": "match",
+      "expected": "NEW_SET",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M22",
+      "group": "match",
+      "expected": "NEW_SET_ORDER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M23",
+      "group": "match",
+      "expected": "MATCH_END",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M24",
+      "group": "match",
+      "expected": "THIRD_SET",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M25",
+      "group": "match",
+      "expected": "MATCH_TIEBREAK",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M26",
+      "group": "match",
+      "expected": "CONFIGURED_DRAW_OR_DECIDER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M27",
+      "group": "match",
+      "expected": "WIN_BY_TWO_GAMES",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M28",
+      "group": "match",
+      "expected": "MINI_SET",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M29",
+      "group": "match",
+      "expected": "CORRECT_KEEP_FAULT",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M30",
+      "group": "match",
+      "expected": "NO_DUPLICATE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M31",
+      "group": "match",
+      "expected": "HOLD_AND_QUEUE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M32",
+      "group": "match",
+      "expected": "REPLAY_JOURNAL",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M33",
+      "group": "match",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "M34",
+      "group": "match",
+      "expected": "KEEP_SCORE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U01",
+      "group": "uncertainty",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U02",
+      "group": "uncertainty",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U03",
+      "group": "uncertainty",
+      "expected": "CONSENSUS_OUTCOME",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U04",
+      "group": "uncertainty",
+      "expected": "PRESERVE_HYPOTHESES",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U05",
+      "group": "uncertainty",
+      "expected": "REVIEW",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U06",
+      "group": "uncertainty",
+      "expected": "TRACK_IDENTITY",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U07",
+      "group": "uncertainty",
+      "expected": "PRESERVE_HYPOTHESES",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U08",
+      "group": "uncertainty",
+      "expected": "SUPPORT_ONLY",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U09",
+      "group": "uncertainty",
+      "expected": "PRESERVE_ORDERS",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U10",
+      "group": "uncertainty",
+      "expected": "HOLD_AND_QUEUE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U11",
+      "group": "uncertainty",
+      "expected": "CANCEL_END_CANDIDATE",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U12",
+      "group": "uncertainty",
+      "expected": "ALLOW_END",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U13",
+      "group": "uncertainty",
+      "expected": "REVIEW_ROSTER",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U14",
+      "group": "uncertainty",
+      "expected": "PRESERVE_SERVER_PRIOR",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    },
+    {
+      "id": "U15",
+      "group": "uncertainty",
+      "expected": "REVIEW_SIDE_MAP",
+      "actual": "not_exercised",
+      "reason": null,
+      "coverage": "not_exercised"
+    }
+  ],
+  "limitations": [
+    "Only normalized rule adapters, not physical observations or scoring certification.",
+    "Service normalized booleans already encode some rule conclusions.",
+    "Not exercised does not mean absent: match sequence tests and administrative checks need separate adapters.",
+    "No automatic exhaustive proof or real-game accuracy."
+  ]
+}

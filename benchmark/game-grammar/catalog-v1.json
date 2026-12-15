@@ -1,0 +1,1627 @@
+{
+  "schema": "swoosh-game-grammar-v1",
+  "rulesEdition": "FIP 2026-01-01",
+  "orientation": "H=last hitter before suffix, O=opposing team, +/- physical sides in adapter; initial H=-1, O=+1. H+ token means racket contact on + side.",
+  "scope": "Authored rule scenarios; priorities are engineering order, not measured frequencies. Adapter coverage tests normalized facts, not detector performance. Null adapter = not exercised in this audit.",
+  "sources": [
+    "https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf",
+    "https://pubmed.ncbi.nlm.nih.gov/38412850/",
+    "https://pubmed.ncbi.nlm.nih.gov/41038605/",
+    "https://doi.org/10.1016/j.dib.2026.112546",
+    "https://ieeexplore.ieee.org/abstract/document/10677985",
+    "https://github.com/jpliem/padel_analyzer"
+  ],
+  "cases": [
+    {
+      "id": "S01",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "6–8",
+      "sequence": "Подготовка, подброс/отскоки без намеренной попытки удара",
+      "expected": "WAIT",
+      "adapter": null
+    },
+    {
+      "id": "S02",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "6,7",
+      "sequence": "Намеренный замах мимо мяча",
+      "expected": "FAULT",
+      "adapter": "missedIntentionalSwing=true"
+    },
+    {
+      "id": "S03",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.1–3",
+      "sequence": "Неправильная позиция стоп или наступил на запрещенную линию",
+      "expected": "FAULT",
+      "adapter": "feetLegal=false"
+    },
+    {
+      "id": "S04",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.2",
+      "sequence": "Нет предварительного отскока в зоне подачи",
+      "expected": "FAULT",
+      "adapter": "preHitBounceLegal=false"
+    },
+    {
+      "id": "S05",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.2",
+      "sequence": "Мяч до удара пересек границу зоны подачи",
+      "expected": "FAULT",
+      "adapter": "preHitBallInBox=false"
+    },
+    {
+      "id": "S06",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.4",
+      "sequence": "Контакт выше талии",
+      "expected": "FAULT",
+      "adapter": "heightLegal=false"
+    },
+    {
+      "id": "S07",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.4",
+      "sequence": "В момент удара ни одна стопа не на земле",
+      "expected": "FAULT",
+      "adapter": "footGrounded=false"
+    },
+    {
+      "id": "S08",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c",
+      "sequence": "Подача → сетка → пол подающей половины",
+      "expected": "FAULT",
+      "adapter": "netTouched=true,firstBounce=own"
+    },
+    {
+      "id": "S09",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c",
+      "sequence": "Подача → пол своей половины после удара",
+      "expected": "FAULT",
+      "adapter": "firstBounce=own"
+    },
+    {
+      "id": "S10",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c",
+      "sequence": "Подача → сетка → неправильный квадрат",
+      "expected": "FAULT",
+      "adapter": "netTouched=true,firstBounce=wrong_box"
+    },
+    {
+      "id": "S11",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c",
+      "sequence": "Подача → неправильный квадрат без сетки",
+      "expected": "FAULT",
+      "adapter": "firstBounce=wrong_box"
+    },
+    {
+      "id": "S12",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c",
+      "sequence": "Подача → за линию принимающего квадрата",
+      "expected": "FAULT",
+      "adapter": "firstBounce=wrong_box"
+    },
+    {
+      "id": "S13",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c,8",
+      "sequence": "Подача → внутри нужного квадрата → прием после первого отскока",
+      "expected": "LEGAL",
+      "adapter": "firstBounce=correct_box"
+    },
+    {
+      "id": "S14",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c,8",
+      "sequence": "Подача → контакт с внешней кромкой линии нужного квадрата → прием",
+      "expected": "LEGAL",
+      "adapter": "firstBounce=correct_box"
+    },
+    {
+      "id": "S15",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1e,8",
+      "sequence": "Подача → нужный квадрат → боковое стекло → прием",
+      "expected": "LEGAL",
+      "adapter": "firstBounce=correct_box"
+    },
+    {
+      "id": "S16",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1e,8",
+      "sequence": "Подача → нужный квадрат → заднее стекло → прием",
+      "expected": "LEGAL",
+      "adapter": "firstBounce=correct_box"
+    },
+    {
+      "id": "S17",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "7.1e,8",
+      "sequence": "Подача → нужный квадрат → два стекла → прием до второго отскока",
+      "expected": "LEGAL",
+      "adapter": "firstBounce=correct_box"
+    },
+    {
+      "id": "S18",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1e",
+      "sequence": "Подача → нужный квадрат → решетка до приема/второго отскока",
+      "expected": "FAULT",
+      "adapter": "fenceBeforeSecondBounce=true"
+    },
+    {
+      "id": "S19",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1e",
+      "sequence": "Подача → нужный квадрат → стекло → решетка до второго отскока",
+      "expected": "FAULT",
+      "adapter": "fenceBeforeSecondBounce=true"
+    },
+    {
+      "id": "S20",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "6.5,7",
+      "sequence": "Подача → решетка соперника до первого отскока",
+      "expected": "FAULT",
+      "adapter": null
+    },
+    {
+      "id": "S21",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "6.5,7",
+      "sequence": "Подача → стекло соперника до первого отскока",
+      "expected": "FAULT",
+      "adapter": null
+    },
+    {
+      "id": "S22",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.5,7",
+      "sequence": "Подача → собственное стекло до пересечения сетки",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "S23",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "9.1a",
+      "sequence": "Подача → сетка → правильный квадрат → без решетки",
+      "expected": "LET",
+      "adapter": "netTouched=true"
+    },
+    {
+      "id": "S24",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "9.1a",
+      "sequence": "Подача → сетка → квадрат → стекло → без решетки",
+      "expected": "LET",
+      "adapter": "netTouched=true"
+    },
+    {
+      "id": "S25",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1e,9.1a",
+      "sequence": "Подача → сетка → квадрат → решетка до второго отскока",
+      "expected": "FAULT",
+      "adapter": "netTouched=true,fenceBeforeSecondBounce=true"
+    },
+    {
+      "id": "S26",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "9.1b",
+      "sequence": "Подача → сетка/стойка → игрок или его экипировка",
+      "expected": "LET",
+      "adapter": "netTouched=true,playerHitAfterNet=true"
+    },
+    {
+      "id": "S27",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "8.5",
+      "sequence": "Подача без сетки → тело или ракетка принимающего до отскока",
+      "expected": "SERVER_POINT",
+      "adapter": "receiverHitBeforeBounce=true"
+    },
+    {
+      "id": "S28",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1d",
+      "sequence": "Подача → подающий или партнер подающего",
+      "expected": "FAULT",
+      "adapter": "serverTeamBodyHit=true"
+    },
+    {
+      "id": "S29",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "7.1f",
+      "sequence": "Подача → правильный квадрат → прямо через дверь, игра снаружи запрещена",
+      "expected": "FAULT",
+      "adapter": "directDoorExit=true,outsideAuthorized=false"
+    },
+    {
+      "id": "S30",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "7.1f,16",
+      "sequence": "Подача → правильный квадрат → прямо через дверь, игра снаружи разрешена",
+      "expected": "LEGAL",
+      "adapter": "directDoorExit=true,outsideAuthorized=true"
+    },
+    {
+      "id": "S31",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "9.2a,6.10–11",
+      "sequence": "Принимающий действительно не готов и не пытается вернуть",
+      "expected": "LET",
+      "adapter": "receiverReady=false,receiverAttemptedReturn=false"
+    },
+    {
+      "id": "S32",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.11",
+      "sequence": "Принимающий утверждает, что не готов, но пытался отбить корректную подачу",
+      "expected": "LEGAL",
+      "adapter": "receiverReady=false,receiverAttemptedReturn=true"
+    },
+    {
+      "id": "S33",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "6–8",
+      "sequence": "Правильная подача → второй отскок без возврата",
+      "expected": "SERVER_POINT",
+      "adapter": null
+    },
+    {
+      "id": "S34",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "8,13",
+      "sequence": "Правильная подача → отскок → тело принимающего",
+      "expected": "SERVER_POINT",
+      "adapter": null
+    },
+    {
+      "id": "S35",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "8.4",
+      "sequence": "Смена очередности принимающих обнаружена в гейме",
+      "expected": "CORRECT_ORDER_LATER",
+      "adapter": null
+    },
+    {
+      "id": "S36",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.7",
+      "sequence": "Подающий ошибся квадратом старта; обнаружено после первого fault",
+      "expected": "CORRECT_KEEP_FAULT",
+      "adapter": null
+    },
+    {
+      "id": "S37",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.9",
+      "sequence": "Подающий вне очереди; обнаружено до окончания гейма",
+      "expected": "CORRECT_RESET_SINGLE_FAULT",
+      "adapter": null
+    },
+    {
+      "id": "S38",
+      "group": "service",
+      "priority": "P1",
+      "fipRule": "6.9",
+      "sequence": "Подающий вне очереди; обнаружено после окончания гейма",
+      "expected": "KEEP_ORDER_TO_SET_END",
+      "adapter": null
+    },
+    {
+      "id": "S39",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7,9",
+      "sequence": "Не различимы стекло и решетка после подачи",
+      "expected": "REVIEW",
+      "adapter": "fenceBeforeSecondBounce=null"
+    },
+    {
+      "id": "S40",
+      "group": "service",
+      "priority": "P0",
+      "fipRule": "7.1c",
+      "sequence": "Не различимо положение контакта относительно линии",
+      "expected": "REVIEW",
+      "adapter": "firstBounce=null"
+    },
+    {
+      "id": "R01",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1a",
+      "sequence": "H удар → перелет → O воллей",
+      "expected": "LIVE",
+      "adapter": "X+,H+"
+    },
+    {
+      "id": "R02",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1b",
+      "sequence": "H удар → пол O → O удар",
+      "expected": "LIVE",
+      "adapter": "G+,H+"
+    },
+    {
+      "id": "R03",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1c",
+      "sequence": "H удар → пол O → стекло O → O удар",
+      "expected": "LIVE",
+      "adapter": "G+,W+,H+"
+    },
+    {
+      "id": "R04",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1c",
+      "sequence": "H удар → пол O → решетка O → O удар",
+      "expected": "LIVE",
+      "adapter": "G+,F+,H+"
+    },
+    {
+      "id": "R05",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1c",
+      "sequence": "H удар → пол O → боковое стекло → заднее стекло → O удар",
+      "expected": "LIVE",
+      "adapter": "G+,W+,W+,H+"
+    },
+    {
+      "id": "R06",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1c",
+      "sequence": "H удар → пол O → заднее стекло → боковое стекло → O удар",
+      "expected": "LIVE",
+      "adapter": "G+,W+,W+,H+"
+    },
+    {
+      "id": "R07",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1c",
+      "sequence": "H удар → пол O → стекло → решетка → O удар",
+      "expected": "LIVE",
+      "adapter": "G+,W+,F+,H+"
+    },
+    {
+      "id": "R08",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1c",
+      "sequence": "H удар → пол O → решетка → стекло → O удар",
+      "expected": "LIVE",
+      "adapter": "G+,F+,W+,H+"
+    },
+    {
+      "id": "R09",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1c",
+      "sequence": "H удар → пол O → несколько элементов ограждения → возврат",
+      "expected": "LIVE",
+      "adapter": "G+,W+,F+,W+,F+,H+"
+    },
+    {
+      "id": "R10",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1c",
+      "sequence": "H удар → пол O → пол O",
+      "expected": "WIN_H",
+      "adapter": "G+,G+"
+    },
+    {
+      "id": "R11",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1c",
+      "sequence": "H удар → пол O → стекло → пол O",
+      "expected": "WIN_H",
+      "adapter": "G+,W+,G+"
+    },
+    {
+      "id": "R12",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1c",
+      "sequence": "H удар → пол O → решетка → пол O",
+      "expected": "WIN_H",
+      "adapter": "G+,F+,G+"
+    },
+    {
+      "id": "R13",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1c",
+      "sequence": "H удар → пол O → два стекла → второй отскок",
+      "expected": "WIN_H",
+      "adapter": "G+,W+,W+,G+"
+    },
+    {
+      "id": "R14",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1c",
+      "sequence": "H удар → пол O → O замах мимо → второй отскок",
+      "expected": "WIN_H",
+      "adapter": "G+,G+"
+    },
+    {
+      "id": "R15",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1l",
+      "sequence": "H удар → собственный пол",
+      "expected": "WIN_O",
+      "adapter": "G-"
+    },
+    {
+      "id": "R16",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1l",
+      "sequence": "H удар → сетка → собственный пол",
+      "expected": "WIN_O",
+      "adapter": "N,G-"
+    },
+    {
+      "id": "R17",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1e",
+      "sequence": "H удар → сетка → пол O",
+      "expected": "LIVE",
+      "adapter": "N,G+"
+    },
+    {
+      "id": "R18",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1e,13.1c",
+      "sequence": "H удар → сетка → пол O → второй отскок",
+      "expected": "WIN_H",
+      "adapter": "N,G+,G+"
+    },
+    {
+      "id": "R19",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1g",
+      "sequence": "H удар → стекло O до пола",
+      "expected": "WIN_O",
+      "adapter": "W+"
+    },
+    {
+      "id": "R20",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1g",
+      "sequence": "H удар → решетка O до пола",
+      "expected": "WIN_O",
+      "adapter": "F+"
+    },
+    {
+      "id": "R21",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1h",
+      "sequence": "H удар → сетка → стекло O до пола",
+      "expected": "WIN_O",
+      "adapter": "N,W+"
+    },
+    {
+      "id": "R22",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1h",
+      "sequence": "H удар → сетка → решетка O до пола",
+      "expected": "WIN_O",
+      "adapter": "N,F+"
+    },
+    {
+      "id": "R23",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1l",
+      "sequence": "H удар → собственная решетка",
+      "expected": "WIN_O",
+      "adapter": "F-"
+    },
+    {
+      "id": "R24",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1b",
+      "sequence": "Контрпареда: H удар → собственное заднее стекло → пол O",
+      "expected": "LIVE",
+      "adapter": "W-,G+"
+    },
+    {
+      "id": "R25",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1b",
+      "sequence": "Контрпареда: H удар → собственное боковое стекло → пол O",
+      "expected": "LIVE",
+      "adapter": "W-,G+"
+    },
+    {
+      "id": "R26",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1b",
+      "sequence": "H удар → собственное боковое и заднее стекло → пол O",
+      "expected": "LIVE",
+      "adapter": "W-,W-,G+"
+    },
+    {
+      "id": "R27",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1l",
+      "sequence": "Контрпареда → сетка → собственный пол",
+      "expected": "WIN_O",
+      "adapter": "W-,N,G-"
+    },
+    {
+      "id": "R28",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1g",
+      "sequence": "Контрпареда → стекло O до пола",
+      "expected": "WIN_O",
+      "adapter": "W-,W+"
+    },
+    {
+      "id": "R29",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1l",
+      "sequence": "Контрпареда → собственная решетка",
+      "expected": "WIN_O",
+      "adapter": "W-,F-"
+    },
+    {
+      "id": "R30",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1l",
+      "sequence": "Контрпареда → собственный пол",
+      "expected": "WIN_O",
+      "adapter": "W-,G-"
+    },
+    {
+      "id": "R31",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1j",
+      "sequence": "H удар → тело H или партнера H",
+      "expected": "WIN_O",
+      "adapter": "B-"
+    },
+    {
+      "id": "R32",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1k",
+      "sequence": "H удар → тело O до пола",
+      "expected": "WIN_H",
+      "adapter": "B+"
+    },
+    {
+      "id": "R33",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1k",
+      "sequence": "H удар → пол O → тело/одежда O",
+      "expected": "WIN_H",
+      "adapter": "G+,B+"
+    },
+    {
+      "id": "R34",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1i,o",
+      "sequence": "H удар → тот же игрок повторно ударяет",
+      "expected": "WIN_O",
+      "adapter": "H-"
+    },
+    {
+      "id": "R35",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1o",
+      "sequence": "H удар → партнер H ударяет",
+      "expected": "WIN_O",
+      "adapter": "H-"
+    },
+    {
+      "id": "R36",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1o",
+      "sequence": "Партнеры одновременно касаются мяча",
+      "expected": "WIN_O",
+      "adapter": "D-"
+    },
+    {
+      "id": "R37",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1o",
+      "sequence": "Один партнер ударяет мяч, другой только его ракетку",
+      "expected": "LIVE",
+      "adapter": null
+    },
+    {
+      "id": "R38",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1h",
+      "sequence": "Один естественный непрерывный удар без второго самостоятельного удара",
+      "expected": "LIVE",
+      "adapter": null
+    },
+    {
+      "id": "R39",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1f",
+      "sequence": "O ударяет до законного пересечения сетки",
+      "expected": "WIN_H",
+      "adapter": "I+"
+    },
+    {
+      "id": "R40",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1a",
+      "sequence": "Игрок O или его ракетка касается сетки в живом розыгрыше",
+      "expected": "WIN_H",
+      "adapter": "PN+"
+    },
+    {
+      "id": "R41",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1a",
+      "sequence": "Игрок H касается сетки до окончания",
+      "expected": "WIN_O",
+      "adapter": "PN-"
+    },
+    {
+      "id": "R42",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1a",
+      "sequence": "Игрок касается сетки уже после второго отскока",
+      "expected": "WIN_H",
+      "adapter": "G+,G+,PN-"
+    },
+    {
+      "id": "R43",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1i",
+      "sequence": "Точный угол пол–стекло O, одновременный контакт подтвержден",
+      "expected": "LIVE",
+      "adapter": "C+"
+    },
+    {
+      "id": "R44",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1i,13.1c",
+      "sequence": "Точный угол O → второй отскок",
+      "expected": "WIN_H",
+      "adapter": "C+,G+"
+    },
+    {
+      "id": "R45",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1g",
+      "sequence": "Стекло O первым, затем пол O",
+      "expected": "WIN_O",
+      "adapter": "W+,G+"
+    },
+    {
+      "id": "R46",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "14.1g",
+      "sequence": "Смэш H → пол O → заднее стекло → мяч обратно над сеткой → O законно тянется и отбивает",
+      "expected": "LIVE",
+      "adapter": "G+,W+,X-,H+"
+    },
+    {
+      "id": "R47",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "13.1c,14.1g",
+      "sequence": "Смэш H → пол O → заднее стекло → мяч обратно → пол H",
+      "expected": "WIN_H",
+      "adapter": "G+,W+,X-,G-"
+    },
+    {
+      "id": "R48",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1a,14.1g",
+      "sequence": "Возврат с заносом ракетки над сеткой, но O касается сетки",
+      "expected": "WIN_H",
+      "adapter": "G+,W+,X-,PN+"
+    },
+    {
+      "id": "R49",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1m",
+      "sequence": "Игрок O бросает ракетку и попадает в мяч",
+      "expected": "WIN_H",
+      "adapter": "I+"
+    },
+    {
+      "id": "R50",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1n",
+      "sequence": "Игрок O перепрыгивает сетку при живом мяче",
+      "expected": "WIN_H",
+      "adapter": null
+    },
+    {
+      "id": "R51",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1p",
+      "sequence": "Игрок O отбивает, находясь вне корта без разрешения",
+      "expected": "WIN_H",
+      "adapter": "I+"
+    },
+    {
+      "id": "R52",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1r",
+      "sequence": "Падение ракетки игрока O или обрыв страховочного шнура в игре",
+      "expected": "WIN_H",
+      "adapter": null
+    },
+    {
+      "id": "R53",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "13.1a",
+      "sequence": "Игрок O касается поверхности чужой половины при живом мяче",
+      "expected": "WIN_H",
+      "adapter": null
+    },
+    {
+      "id": "R54",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "12,14",
+      "sequence": "H удар → пол O → O удар → пол H → H удар → пол O",
+      "expected": "LIVE",
+      "adapter": "G+,H+,G-,H-,G+"
+    },
+    {
+      "id": "R55",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "12,13",
+      "sequence": "H удар → пол O → O удар → стекло H напрямую",
+      "expected": "WIN_H",
+      "adapter": "G+,H+,W-"
+    },
+    {
+      "id": "R56",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "12,13",
+      "sequence": "H удар → O воллей → сетка → пол O",
+      "expected": "WIN_H",
+      "adapter": "X+,H+,N,G+"
+    },
+    {
+      "id": "R57",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Свеча высоко вне кадра → повторное наблюдение на O, контакт не установлен",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "R58",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Мяч исчез у сетки, отскок/возврат неизвестен",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "R59",
+      "group": "rally",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Игрок не сделал движения; мяч еще может быть в игре",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "R60",
+      "group": "rally",
+      "priority": "P1",
+      "fipRule": "14.1f,10.1d",
+      "sequence": "Мяч попал в лежащий чужой мяч; помеха неясна",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "E01",
+      "group": "exits",
+      "priority": "P0",
+      "fipRule": "13.1g",
+      "sequence": "H удар → за ограждение без отскока O",
+      "expected": "WIN_O",
+      "adapter": "EXIT+end"
+    },
+    {
+      "id": "E02",
+      "group": "exits",
+      "priority": "P0",
+      "fipRule": "13.1d–e",
+      "sequence": "H удар → пол O → por cuatro, выход над задней стеной",
+      "expected": "WIN_H",
+      "adapter": "G+,EXIT+end"
+    },
+    {
+      "id": "E03",
+      "group": "exits",
+      "priority": "P0",
+      "fipRule": "13.1d",
+      "sequence": "H удар → пол O → por tres, игра снаружи запрещена",
+      "expected": "WIN_H",
+      "adapter": "G+,EXIT+side;outside=false"
+    },
+    {
+      "id": "E04",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1e,16",
+      "sequence": "H удар → пол O → por tres, игра снаружи разрешена",
+      "expected": "LIVE",
+      "adapter": "G+,EXIT+side;outside=true"
+    },
+    {
+      "id": "E05",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "14.1j",
+      "sequence": "H удар → пол O → боковой выход → O отбивает снаружи → пол H",
+      "expected": "LIVE",
+      "adapter": "G+,EXIT+side,H+,G-;outside=true"
+    },
+    {
+      "id": "E06",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1e",
+      "sequence": "H удар → пол O → боковой выход → второй отскок снаружи",
+      "expected": "WIN_H",
+      "adapter": "G+,EXIT+side,G+;outside=true"
+    },
+    {
+      "id": "E07",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1d",
+      "sequence": "H удар → пол O → дверь, игра снаружи запрещена",
+      "expected": "WIN_H",
+      "adapter": "G+,EXIT+door;outside=false"
+    },
+    {
+      "id": "E08",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1e",
+      "sequence": "H удар → пол O → дверь, игра снаружи разрешена → O возвращает мяч",
+      "expected": "LIVE",
+      "adapter": "G+,EXIT+door,H+,G-;outside=true"
+    },
+    {
+      "id": "E09",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1e",
+      "sequence": "H удар → пол O → дверь → внешний предмет до возврата",
+      "expected": "WIN_H",
+      "adapter": "G+,EXIT+door,EXT;outside=true"
+    },
+    {
+      "id": "E10",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1e,14.1d",
+      "sequence": "H удар → пол O → потолок/светильник",
+      "expected": "WIN_H",
+      "adapter": "G+,EXT"
+    },
+    {
+      "id": "E11",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1g",
+      "sequence": "H удар → потолок/светильник до правильного отскока",
+      "expected": "WIN_O",
+      "adapter": "EXT"
+    },
+    {
+      "id": "E12",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "15.1a",
+      "sequence": "H удар → пол O → мяч проходит через отверстие решетки",
+      "expected": "WIN_H",
+      "adapter": null
+    },
+    {
+      "id": "E13",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "15.1a",
+      "sequence": "H удар → пол O → мяч застревает в решетке",
+      "expected": "WIN_H",
+      "adapter": "G+,TRAP"
+    },
+    {
+      "id": "E14",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "15.1b",
+      "sequence": "H удар → пол O → мяч остается на верхней поверхности стены",
+      "expected": "WIN_H",
+      "adapter": "G+,TOP"
+    },
+    {
+      "id": "E15",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13,16",
+      "sequence": "Выход сбоку, разрешение на игру снаружи неизвестно",
+      "expected": "REVIEW",
+      "adapter": "G+,EXIT+side"
+    },
+    {
+      "id": "E16",
+      "group": "exits",
+      "priority": "P1",
+      "fipRule": "13.1b",
+      "sequence": "Разрешенная игра снаружи, игрок касается нейтрального участка стойки двери выше 0.92 м",
+      "expected": "LIVE",
+      "adapter": null
+    },
+    {
+      "id": "I01",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "10.1a",
+      "sequence": "Мяч разорвался во время очка",
+      "expected": "REPLAY_POINT",
+      "adapter": null
+    },
+    {
+      "id": "I02",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "10.1b",
+      "sequence": "Чужой мяч/человек неожиданно вторгся на корт",
+      "expected": "REPLAY_POINT",
+      "adapter": null
+    },
+    {
+      "id": "I03",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "10.1c",
+      "sequence": "Внешняя непредвиденная помеха",
+      "expected": "REPLAY_POINT",
+      "adapter": null
+    },
+    {
+      "id": "I04",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "10.1d",
+      "sequence": "Мяч ударил лежащий предмет и создал опасную помеху",
+      "expected": "REPLAY_POINT",
+      "adapter": null
+    },
+    {
+      "id": "I05",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "10.1e,f",
+      "sequence": "Запрос let не удовлетворен судьей",
+      "expected": "LOSE_REQUESTER",
+      "adapter": null
+    },
+    {
+      "id": "I06",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "11",
+      "sequence": "Преднамеренная помеха сопернику",
+      "expected": "LOSE_OFFENDER",
+      "adapter": null
+    },
+    {
+      "id": "I07",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "11",
+      "sequence": "Первая непреднамеренная помеха команды",
+      "expected": "REPLAY_POINT",
+      "adapter": null
+    },
+    {
+      "id": "I08",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "11",
+      "sequence": "Повторная непреднамеренная помеха той же команды",
+      "expected": "LOSE_OFFENDER",
+      "adapter": null
+    },
+    {
+      "id": "I09",
+      "group": "interruptions",
+      "priority": "P0",
+      "fipRule": "2",
+      "sequence": "Пауза/вода между очками",
+      "expected": "KEEP_SCORE",
+      "adapter": null
+    },
+    {
+      "id": "I10",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "2",
+      "sequence": "Остановка матча, возобновление с тем же счетом и очередью",
+      "expected": "KEEP_SCORE",
+      "adapter": null
+    },
+    {
+      "id": "I11",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "17",
+      "sequence": "Замена мяча вне розыгрыша",
+      "expected": "KEEP_SCORE",
+      "adapter": null
+    },
+    {
+      "id": "I12",
+      "group": "interruptions",
+      "priority": "P1",
+      "fipRule": "2,conduct",
+      "sequence": "Травма, отказ, штраф или дисквалификация",
+      "expected": "ADMIN_DECISION",
+      "adapter": null
+    },
+    {
+      "id": "I13",
+      "group": "interruptions",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Потеря сети/камеры или неизвестное покрытие",
+      "expected": "FREEZE",
+      "adapter": null
+    },
+    {
+      "id": "I14",
+      "group": "interruptions",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Игроки меняются партнерами, а не только половинами",
+      "expected": "NEW_SESSION_OR_REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "M01",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product,4",
+      "sequence": "Start, выбран формат, стороны/первый подающий определены",
+      "expected": "ARM_FIRST_SERVE",
+      "adapter": null
+    },
+    {
+      "id": "M02",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Разминка до Start, любые удары",
+      "expected": "KEEP_SCORE",
+      "adapter": null
+    },
+    {
+      "id": "M03",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Start без фактической подачи, подготовка",
+      "expected": "WAIT",
+      "adapter": null
+    },
+    {
+      "id": "M04",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "6–9",
+      "sequence": "Первая ошибка подачи",
+      "expected": "SECOND_SERVE_SAME_POINT",
+      "adapter": null
+    },
+    {
+      "id": "M05",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "6–9",
+      "sequence": "Вторая ошибка подачи",
+      "expected": "RECEIVER_POINT",
+      "adapter": null
+    },
+    {
+      "id": "M06",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "9",
+      "sequence": "Let первой подачи",
+      "expected": "FIRST_SERVE_SAME_POINT",
+      "adapter": null
+    },
+    {
+      "id": "M07",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "9",
+      "sequence": "Let второй подачи",
+      "expected": "SECOND_SERVE_SAME_POINT",
+      "adapter": null
+    },
+    {
+      "id": "M08",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "6",
+      "sequence": "После выигранного очка новая первая подача, квадрат меняется",
+      "expected": "NEXT_POINT",
+      "adapter": null
+    },
+    {
+      "id": "M09",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "0→15→30→40→гейм",
+      "expected": "GAME",
+      "adapter": null
+    },
+    {
+      "id": "M10",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "40–40 → AD → 40–40 → AD → гейм",
+      "expected": "GAME",
+      "adapter": null
+    },
+    {
+      "id": "M11",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "40–40, golden point, выбран принимающий квадрат",
+      "expected": "GAME",
+      "adapter": null
+    },
+    {
+      "id": "M12",
+      "group": "match",
+      "priority": "P1",
+      "fipRule": "1",
+      "sequence": "Star point: третье равенство, выбор принимающего квадрата",
+      "expected": "GAME",
+      "adapter": null
+    },
+    {
+      "id": "M13",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "6.8",
+      "sequence": "Очередь геймов A1→B1→A2→B2→A1",
+      "expected": "ROTATE_SERVER",
+      "adapter": null
+    },
+    {
+      "id": "M14",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "5",
+      "sequence": "Смена половин после 1,3,5,7,9,11 геймов",
+      "expected": "SWAP_SIDE_MAP",
+      "adapter": null
+    },
+    {
+      "id": "M15",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "Сет 6–0 … 6–4",
+      "expected": "SET",
+      "adapter": null
+    },
+    {
+      "id": "M16",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "5–5→7–5",
+      "expected": "SET",
+      "adapter": null
+    },
+    {
+      "id": "M17",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "6–6→тай-брейк",
+      "expected": "TIEBREAK",
+      "adapter": null
+    },
+    {
+      "id": "M18",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "Тай-брейк 6–6→8–6",
+      "expected": "SET_7_6",
+      "adapter": null
+    },
+    {
+      "id": "M19",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "Тай-брейк очередь A1 один, B1 два, A2 два, B2 два, A1 два",
+      "expected": "ROTATE_TIE_SERVER",
+      "adapter": null
+    },
+    {
+      "id": "M20",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "5",
+      "sequence": "Тай-брейк смена сторон каждые 6 сыгранных очков",
+      "expected": "SWAP_SIDE_MAP",
+      "adapter": null
+    },
+    {
+      "id": "M21",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "Следующий сет начинает команда, не начинавшая тай-брейк",
+      "expected": "NEW_SET",
+      "adapter": null
+    },
+    {
+      "id": "M22",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "6.8,8.2",
+      "sequence": "Начало нового сета: новый согласованный порядок игроков подачи и приема",
+      "expected": "NEW_SET_ORDER",
+      "adapter": null
+    },
+    {
+      "id": "M23",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "Два выигранных сета одной командой",
+      "expected": "MATCH_END",
+      "adapter": null
+    },
+    {
+      "id": "M24",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "1",
+      "sequence": "1–1 по сетам в best-of-three",
+      "expected": "THIRD_SET",
+      "adapter": null
+    },
+    {
+      "id": "M25",
+      "group": "match",
+      "priority": "P1",
+      "fipRule": "1",
+      "sequence": "1–1, заранее выбран решающий тай-брейк до 7/10 с разницей два",
+      "expected": "MATCH_TIEBREAK",
+      "adapter": null
+    },
+    {
+      "id": "M26",
+      "group": "match",
+      "priority": "P1",
+      "fipRule": "1",
+      "sequence": "Формат ровно два сета, 1–1",
+      "expected": "CONFIGURED_DRAW_OR_DECIDER",
+      "adapter": null
+    },
+    {
+      "id": "M27",
+      "group": "match",
+      "priority": "P1",
+      "fipRule": "1",
+      "sequence": "Третий сет без тай-брейка по заранее выбранному правилу",
+      "expected": "WIN_BY_TWO_GAMES",
+      "adapter": null
+    },
+    {
+      "id": "M28",
+      "group": "match",
+      "priority": "P1",
+      "fipRule": "1",
+      "sequence": "Мини-сет до 4, при 4–4 тай-брейк",
+      "expected": "MINI_SET",
+      "adapter": null
+    },
+    {
+      "id": "M29",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "5.3",
+      "sequence": "Забыли сменить стороны, ошибка обнаружена после первой ошибки подачи",
+      "expected": "CORRECT_KEEP_FAULT",
+      "adapter": null
+    },
+    {
+      "id": "M30",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Результат того же розыгрыша повторно поступил из другого детектора",
+      "expected": "NO_DUPLICATE",
+      "adapter": null
+    },
+    {
+      "id": "M31",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Одно очко пропущено, следующее распознано",
+      "expected": "HOLD_AND_QUEUE",
+      "adapter": null
+    },
+    {
+      "id": "M32",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Позднее подтвержден пропуск с тем же ID",
+      "expected": "REPLAY_JOURNAL",
+      "adapter": null
+    },
+    {
+      "id": "M33",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Два альтернативных победителя или неизвестный порядок",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "M34",
+      "group": "match",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "После завершения матча новые удары/разминка",
+      "expected": "KEEP_SCORE",
+      "adapter": null
+    },
+    {
+      "id": "U01",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12–14",
+      "sequence": "Пол или стекло первым: оба порядка совместимы и меняют победителя",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "U02",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12–14",
+      "sequence": "Несколько допустимых траекторий, все ведут к одной и той же команде, но хотя бы одна может продолжаться",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "U03",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12–14",
+      "sequence": "Все полные правдоподобные ветви заканчиваются победой одной команды, покрытие достаточно",
+      "expected": "CONSENSUS_OUTCOME",
+      "adapter": null
+    },
+    {
+      "id": "U04",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Одна камера временно потеряла мяч, другая видит",
+      "expected": "PRESERVE_HYPOTHESES",
+      "adapter": null
+    },
+    {
+      "id": "U05",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Все камеры потеряли мяч, нет подтверждения конца",
+      "expected": "REVIEW",
+      "adapter": null
+    },
+    {
+      "id": "U06",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "На корте несколько мячей, один подняли после очка",
+      "expected": "TRACK_IDENTITY",
+      "adapter": null
+    },
+    {
+      "id": "U07",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Отражение мяча в стекле, две возможные позиции",
+      "expected": "PRESERVE_HYPOTHESES",
+      "adapter": null
+    },
+    {
+      "id": "U08",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Звуковой удар без визуального подтверждения",
+      "expected": "SUPPORT_ONLY",
+      "adapter": null
+    },
+    {
+      "id": "U09",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "12",
+      "sequence": "Два физических контакта в одном видеокадре",
+      "expected": "PRESERVE_ORDERS",
+      "adapter": null
+    },
+    {
+      "id": "U10",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Следующая подача видна, предыдущий исход неизвестен",
+      "expected": "HOLD_AND_QUEUE",
+      "adapter": null
+    },
+    {
+      "id": "U11",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Сигнал паузы и дальнейший реальный обмен",
+      "expected": "CANCEL_END_CANDIDATE",
+      "adapter": null
+    },
+    {
+      "id": "U12",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Все игроки движутся после терминального контакта",
+      "expected": "ALLOW_END",
+      "adapter": null
+    },
+    {
+      "id": "U13",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Детектор ошибся и нашел 5 игроков",
+      "expected": "REVIEW_ROSTER",
+      "adapter": null
+    },
+    {
+      "id": "U14",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Нет наблюдаемой личности подающего в пределах гейма",
+      "expected": "PRESERVE_SERVER_PRIOR",
+      "adapter": null
+    },
+    {
+      "id": "U15",
+      "group": "uncertainty",
+      "priority": "P0",
+      "fipRule": "product",
+      "sequence": "Смена сторон без уверенной идентичности игроков",
+      "expected": "REVIEW_SIDE_MAP",
+      "adapter": null
+    }
+  ]
+}

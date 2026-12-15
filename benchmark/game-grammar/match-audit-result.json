@@ -1,0 +1,159 @@
+{
+  "counts": {
+    "matches": 22,
+    "mismatch": 7
+  },
+  "rows": [
+    {
+      "id": "M04",
+      "description": "first fault: attempt 2, same server/court, no point",
+      "coverage": "matches"
+    },
+    {
+      "id": "M05",
+      "description": "second fault awards only one receiver point",
+      "coverage": "matches"
+    },
+    {
+      "id": "M06",
+      "description": "first-serve let retains attempt and court",
+      "coverage": "matches"
+    },
+    {
+      "id": "M07",
+      "description": "second-serve let retains attempt 2",
+      "coverage": "matches"
+    },
+    {
+      "id": "M08",
+      "description": "new point resets attempts and alternates square",
+      "coverage": "matches"
+    },
+    {
+      "id": "M09",
+      "description": "four points close game",
+      "coverage": "matches"
+    },
+    {
+      "id": "M10",
+      "description": "classic repeated deuce and advantage",
+      "coverage": "matches"
+    },
+    {
+      "id": "M11",
+      "description": "golden point receiver chooses left square at deuce (not fixed parity)",
+      "coverage": "mismatch"
+    },
+    {
+      "id": "M12",
+      "description": "star point: third deuce is deciding point",
+      "coverage": "mismatch",
+      "reason": "Invalid alternating service order"
+    },
+    {
+      "id": "M13",
+      "description": "server order alternates teams and partners",
+      "coverage": "matches"
+    },
+    {
+      "id": "M14",
+      "description": "side changes after odd games",
+      "coverage": "matches"
+    },
+    {
+      "id": "M15",
+      "description": "6–0, 6–1, 6–2, 6–3, 6–4 sets",
+      "coverage": "matches"
+    },
+    {
+      "id": "M16",
+      "description": "5–5 must be extended; 7–5 wins",
+      "coverage": "matches"
+    },
+    {
+      "id": "M17",
+      "description": "6–6 starts tie-break",
+      "coverage": "matches"
+    },
+    {
+      "id": "M18",
+      "description": "tie-break 6–6 -> 8–6",
+      "coverage": "matches"
+    },
+    {
+      "id": "M19",
+      "description": "tie-break service order 1,2,2,2",
+      "coverage": "matches"
+    },
+    {
+      "id": "M20",
+      "description": "tie-break side change after 6 points",
+      "coverage": "matches"
+    },
+    {
+      "id": "M21",
+      "description": "next set starts other team than initial tie-break server",
+      "coverage": "matches"
+    },
+    {
+      "id": "M22",
+      "description": "allow different first serving partner at new set",
+      "coverage": "mismatch"
+    },
+    {
+      "id": "M23",
+      "description": "two sets won ends best-of-three",
+      "coverage": "matches"
+    },
+    {
+      "id": "M24",
+      "description": "1–1 sets, play third",
+      "coverage": "matches"
+    },
+    {
+      "id": "M25",
+      "description": "selected match super tie-break at 1–1",
+      "coverage": "mismatch"
+    },
+    {
+      "id": "M26",
+      "description": "exactly two sets, configured draw at 1–1",
+      "coverage": "mismatch"
+    },
+    {
+      "id": "M27",
+      "description": "selected deciding set without tie-break",
+      "coverage": "mismatch"
+    },
+    {
+      "id": "M28",
+      "description": "selected mini-set ends at 4–0",
+      "coverage": "mismatch"
+    },
+    {
+      "id": "M30",
+      "description": "duplicate terminal does not award twice",
+      "coverage": "matches"
+    },
+    {
+      "id": "M31",
+      "description": "unresolved gap queues later provisional estimate",
+      "coverage": "matches"
+    },
+    {
+      "id": "M32",
+      "description": "late estimate repairs provisional gap without double count",
+      "coverage": "matches"
+    },
+    {
+      "id": "M34",
+      "description": "post-match shots cannot advance score",
+      "coverage": "matches"
+    }
+  ],
+  "limitations": [
+    "Synthetic semantic transitions only.",
+    "M11 tests receiver choice, not golden-point arithmetic. M25–28 exercise proposed format options which are currently absent.",
+    "No automatic start, physical camera validation or complete real-game reference."
+  ]
+}

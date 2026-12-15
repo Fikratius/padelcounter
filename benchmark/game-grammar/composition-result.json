@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "tests": 4768,
+    "matches": 4768,
+    "mismatch": 0
+  },
+  "errors": [],
+  "returnPatterns": [
+    "volley",
+    "direct",
+    "glass",
+    "mesh",
+    "double_glass",
+    "glass_mesh",
+    "mesh_glass",
+    "net_then_valid",
+    "contrapared",
+    "backspin_return",
+    "outside_rescue",
+    "exact_corner"
+  ],
+  "terminalPatterns": [
+    "own_ground",
+    "net_drop",
+    "direct_wall",
+    "direct_fence",
+    "own_fence",
+    "second_bounce",
+    "wall_then_second",
+    "fence_then_second",
+    "opponent_body",
+    "own_body",
+    "por_cuatro",
+    "double_hit"
+  ],
+  "limitations": [
+    "Constructed normalized event strings, not continuous physically realizable trajectories.",
+    "Fixed outside-play authorization for these compositions; no serve facts or observation uncertainty supplied.",
+    "Many templates share code branches, not statistically independent tests.",
+    "No camera detection or automatic score evidence."
+  ]
+}
