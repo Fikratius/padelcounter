@@ -1,0 +1,3167 @@
+{
+  "results": {
+    "analyzer_near": {
+      "firstServerSideAssumption": -1,
+      "inputPositions": 2829,
+      "events": [
+        {
+          "t": 55.06,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 151.44,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "serve_timeout"
+          }
+        },
+        {
+          "t": 151.44,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 165.18,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 185.94,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 185.94,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 242.72,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 344.08,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 344.08,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 466.06,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 490.88,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 490.88,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 601.44,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 613.68,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 613.68,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 786.8,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 952.86,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "serve_timeout"
+          }
+        },
+        {
+          "t": 952.86,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1054.82,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1088.16,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1088.16,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1163.56,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1178.46,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1178.46,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1239.7,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1372.74,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1372.74,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1463.7,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1479.34,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1479.34,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1555.52,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1587.88,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1587.88,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1632.2,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1746.18,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1746.18,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1846.14,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1849.06,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 1849.08,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 1849.34,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1398
+          }
+        },
+        {
+          "t": 1849.54,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1398
+          }
+        },
+        {
+          "t": 1850.22,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1398
+          }
+        },
+        {
+          "t": 1850.3,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1398
+          }
+        },
+        {
+          "t": 1852.26,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1398
+          }
+        },
+        {
+          "t": 1854.84,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1398
+          }
+        },
+        {
+          "t": 1861.36,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1393
+          }
+        },
+        {
+          "t": 1862.28,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1398
+          }
+        },
+        {
+          "t": 1869.18,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1407
+          }
+        },
+        {
+          "t": 1869.3,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1407
+          }
+        },
+        {
+          "t": 1870.26,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1401
+          }
+        },
+        {
+          "t": 1870.32,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 1870.32,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_bounce"
+          }
+        },
+        {
+          "t": 1990.24,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 2004.5,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2004.5,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1496
+          }
+        },
+        {
+          "t": 2015.36,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1478
+          }
+        },
+        {
+          "t": 2016.16,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1501
+          }
+        },
+        {
+          "t": 2023.34,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1478
+          }
+        },
+        {
+          "t": 2024.32,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1508
+          }
+        },
+        {
+          "t": 2041.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1507
+          }
+        },
+        {
+          "t": 2067.84,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1550
+          }
+        },
+        {
+          "t": 2074.08,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1558
+          }
+        },
+        {
+          "t": 2074.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1558
+          }
+        },
+        {
+          "t": 2074.92,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1560
+          }
+        },
+        {
+          "t": 2074.96,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1555
+          }
+        },
+        {
+          "t": 2100.02,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1578
+          }
+        },
+        {
+          "t": 2100.42,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1578
+          }
+        },
+        {
+          "t": 2127.34,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1591
+          }
+        },
+        {
+          "t": 2127.42,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1591
+          }
+        },
+        {
+          "t": 2133.3,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1591
+          }
+        },
+        {
+          "t": 2133.38,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1591
+          }
+        },
+        {
+          "t": 2144.28,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1600
+          }
+        },
+        {
+          "t": 2144.36,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1600
+          }
+        },
+        {
+          "t": 2147.38,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1604
+          }
+        },
+        {
+          "t": 2147.5,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2147.5,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_bounce"
+          }
+        },
+        {
+          "t": 2254.54,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 2283.4,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2283.4,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 2393.08,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 2393.1,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2393.1,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1753
+          }
+        },
+        {
+          "t": 2393.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1753
+          }
+        },
+        {
+          "t": 2393.16,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1753
+          }
+        },
+        {
+          "t": 2397.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2399.5,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1782
+          }
+        },
+        {
+          "t": 2400.98,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2401.08,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2402.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1775
+          }
+        },
+        {
+          "t": 2403.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2405.08,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1775
+          }
+        },
+        {
+          "t": 2406.52,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1789
+          }
+        },
+        {
+          "t": 2408.36,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2408.36,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1775
+          }
+        },
+        {
+          "t": 2408.36,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_bounce"
+          }
+        },
+        {
+          "t": 2416.24,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2552.28,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2552.28,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 2651.88,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 2718.94,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 2718.96,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2017
+          }
+        },
+        {
+          "t": 2719.3,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2025
+          }
+        },
+        {
+          "t": 2719.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2025
+          }
+        },
+        {
+          "t": 2719.42,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2025
+          }
+        },
+        {
+          "t": 2720.16,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2027
+          }
+        },
+        {
+          "t": 2720.28,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2027
+          }
+        },
+        {
+          "t": 2720.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2027
+          }
+        },
+        {
+          "t": 2745.12,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2019
+          }
+        },
+        {
+          "t": 2745.18,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2019
+          }
+        },
+        {
+          "t": 2745.74,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2763.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2772.44,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2068
+          }
+        },
+        {
+          "t": 2776.32,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2777.76,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2069
+          }
+        },
+        {
+          "t": 2780.26,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2068
+          }
+        },
+        {
+          "t": 2797.12,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2071
+          }
+        },
+        {
+          "t": 2797.26,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2071
+          }
+        },
+        {
+          "t": 2801.64,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2081
+          }
+        },
+        {
+          "t": 2801.78,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2081
+          }
+        },
+        {
+          "t": 2809.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2087
+          }
+        },
+        {
+          "t": 2811.5,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2811.6,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2811.7,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2819.8,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2071
+          }
+        },
+        {
+          "t": 2826.3,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2826.44,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2088
+          }
+        },
+        {
+          "t": 2827.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2827.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2827.2,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "winner"
+          }
+        },
+        {
+          "t": 2896.78,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 2922.66,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2922.66,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 2982.46,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3082.28,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3082.28,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3141.54,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3153.26,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3153.26,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3281.38,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 3304.86,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3304.86,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3420.74,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3461.54,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3461.54,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3490.56,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3555.6,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3555.6,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3650.36,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 3804.6,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 3810.58,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2802
+          }
+        },
+        {
+          "t": 3814.22,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2799
+          }
+        },
+        {
+          "t": 3814.42,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2799
+          }
+        },
+        {
+          "t": 3824,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 3824.14,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 3824.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2804
+          }
+        },
+        {
+          "t": 3824.14,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_bounce"
+          }
+        },
+        {
+          "t": 3943.6,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "serve_timeout"
+          }
+        },
+        {
+          "t": 3978.24,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 3978.24,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4026.1,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4216.86,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4216.86,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4257.92,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4278.06,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4278.06,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4331.84,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 4346.04,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 4346.04,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4377.56,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        }
+      ],
+      "awards": [
+        {
+          "t": 151.44,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 185.94,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 344.08,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 490.88,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 613.68,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 952.86,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1088.16,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1178.46,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1372.74,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1479.34,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1587.88,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1746.18,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1870.32,
+          "winnerSide": 1,
+          "reason": "double_bounce"
+        },
+        {
+          "t": 2147.5,
+          "winnerSide": 1,
+          "reason": "double_bounce"
+        },
+        {
+          "t": 2283.4,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 2408.36,
+          "winnerSide": 1,
+          "reason": "double_bounce"
+        },
+        {
+          "t": 2552.28,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 2827.2,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 2922.66,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3082.28,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3153.26,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3304.86,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3461.54,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3555.6,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3824.14,
+          "winnerSide": 1,
+          "reason": "double_bounce"
+        },
+        {
+          "t": 3978.24,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 4216.86,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 4278.06,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 4346.04,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        }
+      ],
+      "score": {
+        "score": "0 - 0",
+        "games": "3 - 3",
+        "sets": "0 - 0"
+      },
+      "tally": {
+        "FAULT": 52,
+        "POINT_END": 29,
+        "SERVE": 5,
+        "BOUNCE": 9,
+        "HIT": 74
+      },
+      "seconds": 0.08804836100898683,
+      "historicalComparison": [
+        {
+          "id": 2,
+          "terminalTime": 36.9,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 10,
+          "terminalTime": 157.2,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 12,
+          "terminalTime": 196.1,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 17,
+          "terminalTime": 304.76,
+          "historicalWinner": -1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 20,
+          "terminalTime": 356.64,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 22,
+          "terminalTime": 393.58500000000004,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 36,
+          "terminalTime": 677.345,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 52,
+          "terminalTime": 1020.915,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        }
+      ]
+    },
+    "analyzer_far": {
+      "firstServerSideAssumption": 1,
+      "inputPositions": 2829,
+      "events": [
+        {
+          "t": 55.06,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 157.5,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 157.5,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 185.94,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 242.72,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 242.72,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 246.06,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 256.16,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 256.16,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 344.08,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 466.06,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 466.06,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 490.88,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 523.44,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 523.44,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 601.44,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 613.68,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 613.68,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 678.26,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 786.8,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 786.8,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 818.52,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 953.74,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "serve_timeout"
+          }
+        },
+        {
+          "t": 953.74,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1054.82,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1088.16,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1088.16,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1163.56,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1178.46,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1178.46,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1372.74,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1463.7,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1463.7,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1479.34,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1746.18,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1746.18,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1846.14,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 1870.32,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 1870.32,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 1912.42,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 1912.6,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1441
+          }
+        },
+        {
+          "t": 1920.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1447
+          }
+        },
+        {
+          "t": 1920.24,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1416
+          }
+        },
+        {
+          "t": 1923.64,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1449
+          }
+        },
+        {
+          "t": 1924.58,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1401
+          }
+        },
+        {
+          "t": 1925.74,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1451
+          }
+        },
+        {
+          "t": 1925.76,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1449
+          }
+        },
+        {
+          "t": 1929.38,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1401
+          }
+        },
+        {
+          "t": 1929.5,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1401
+          }
+        },
+        {
+          "t": 1950.32,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 1950.32,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1449
+          }
+        },
+        {
+          "t": 1967.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1464
+          }
+        },
+        {
+          "t": 1968.58,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1468
+          }
+        },
+        {
+          "t": 1969.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1473
+          }
+        },
+        {
+          "t": 1970.28,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1449
+          }
+        },
+        {
+          "t": 1971.04,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1449
+          }
+        },
+        {
+          "t": 1974.32,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1477
+          }
+        },
+        {
+          "t": 1977.88,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1479
+          }
+        },
+        {
+          "t": 1981.42,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1478
+          }
+        },
+        {
+          "t": 1990.24,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 1990.24,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_bounce"
+          }
+        },
+        {
+          "t": 2147.5,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2187.34,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2187.34,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 2254.54,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2283.4,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 2283.4,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 2393.08,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 2393.1,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2393.1,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1753
+          }
+        },
+        {
+          "t": 2393.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1753
+          }
+        },
+        {
+          "t": 2393.16,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1753
+          }
+        },
+        {
+          "t": 2397.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2399.5,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1782
+          }
+        },
+        {
+          "t": 2400.98,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2401.08,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2402.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1775
+          }
+        },
+        {
+          "t": 2403.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1776
+          }
+        },
+        {
+          "t": 2405.08,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1775
+          }
+        },
+        {
+          "t": 2406.52,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1789
+          }
+        },
+        {
+          "t": 2408.36,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2408.36,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 1775
+          }
+        },
+        {
+          "t": 2408.36,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_bounce"
+          }
+        },
+        {
+          "t": 2416.24,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2552.28,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2552.28,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 2651.88,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 2718.94,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 2718.96,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2017
+          }
+        },
+        {
+          "t": 2719.3,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2025
+          }
+        },
+        {
+          "t": 2719.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2025
+          }
+        },
+        {
+          "t": 2719.42,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2025
+          }
+        },
+        {
+          "t": 2720.16,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2027
+          }
+        },
+        {
+          "t": 2720.28,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2027
+          }
+        },
+        {
+          "t": 2720.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2027
+          }
+        },
+        {
+          "t": 2745.12,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2019
+          }
+        },
+        {
+          "t": 2745.18,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2019
+          }
+        },
+        {
+          "t": 2745.74,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 2763.4,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2772.44,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2068
+          }
+        },
+        {
+          "t": 2776.32,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2777.76,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2069
+          }
+        },
+        {
+          "t": 2780.26,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2068
+          }
+        },
+        {
+          "t": 2797.12,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2071
+          }
+        },
+        {
+          "t": 2797.26,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2071
+          }
+        },
+        {
+          "t": 2801.64,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2081
+          }
+        },
+        {
+          "t": 2801.78,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2081
+          }
+        },
+        {
+          "t": 2809.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2087
+          }
+        },
+        {
+          "t": 2811.5,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2811.6,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2811.7,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2819.8,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2071
+          }
+        },
+        {
+          "t": 2826.3,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2826.44,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2088
+          }
+        },
+        {
+          "t": 2827.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2827.2,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2053
+          }
+        },
+        {
+          "t": 2827.2,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "winner"
+          }
+        },
+        {
+          "t": 2896.78,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 2922.66,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 2922.66,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 2982.46,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3082.28,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3082.28,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3141.54,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3153.26,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3153.26,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3281.38,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 3304.86,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3304.86,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3420.74,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3461.54,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3461.54,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3490.56,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3555.6,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 3555.6,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 3650.36,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 3804.6,
+          "kind": "SERVE",
+          "metadata": {}
+        },
+        {
+          "t": 3810.58,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2802
+          }
+        },
+        {
+          "t": 3814.22,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2799
+          }
+        },
+        {
+          "t": 3814.42,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2799
+          }
+        },
+        {
+          "t": 3824,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 3824.14,
+          "kind": "BOUNCE",
+          "metadata": {
+            "side": "near"
+          }
+        },
+        {
+          "t": 3824.14,
+          "kind": "HIT",
+          "metadata": {
+            "track_id": 2804
+          }
+        },
+        {
+          "t": 3824.14,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_bounce"
+          }
+        },
+        {
+          "t": 3943.6,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "serve_timeout"
+          }
+        },
+        {
+          "t": 3978.24,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 3978.24,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4026.1,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4216.86,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4216.86,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4257.92,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4278.06,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "wrong_box"
+          }
+        },
+        {
+          "t": 4278.06,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4331.84,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 4346.04,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        },
+        {
+          "t": 4346.04,
+          "kind": "POINT_END",
+          "metadata": {
+            "reason": "double_fault"
+          }
+        },
+        {
+          "t": 4377.56,
+          "kind": "FAULT",
+          "metadata": {
+            "detail": "same_side"
+          }
+        }
+      ],
+      "awards": [
+        {
+          "t": 157.5,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 242.72,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 256.16,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 466.06,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 523.44,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 613.68,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 786.8,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 953.74,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1088.16,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1178.46,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1463.7,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1746.18,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1870.32,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 1990.24,
+          "winnerSide": 1,
+          "reason": "double_bounce"
+        },
+        {
+          "t": 2187.34,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 2283.4,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 2408.36,
+          "winnerSide": 1,
+          "reason": "double_bounce"
+        },
+        {
+          "t": 2552.28,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 2827.2,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 2922.66,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3082.28,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3153.26,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3304.86,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3461.54,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3555.6,
+          "winnerSide": 1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 3824.14,
+          "winnerSide": 1,
+          "reason": "double_bounce"
+        },
+        {
+          "t": 3978.24,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 4216.86,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 4278.06,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        },
+        {
+          "t": 4346.04,
+          "winnerSide": -1,
+          "reason": "double_fault"
+        }
+      ],
+      "score": {
+        "score": "0 - 0",
+        "games": "4 - 3",
+        "sets": "0 - 0"
+      },
+      "tally": {
+        "FAULT": 55,
+        "POINT_END": 30,
+        "SERVE": 4,
+        "HIT": 61,
+        "BOUNCE": 7
+      },
+      "seconds": 0.09046408800350036,
+      "historicalComparison": [
+        {
+          "id": 2,
+          "terminalTime": 36.9,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 10,
+          "terminalTime": 157.2,
+          "historicalWinner": 1,
+          "nearest": {
+            "t": 157.5,
+            "winnerSide": -1,
+            "reason": "double_fault"
+          },
+          "match": false
+        },
+        {
+          "id": 12,
+          "terminalTime": 196.1,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 17,
+          "terminalTime": 304.76,
+          "historicalWinner": -1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 20,
+          "terminalTime": 356.64,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 22,
+          "terminalTime": 393.58500000000004,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 36,
+          "terminalTime": 677.345,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 52,
+          "terminalTime": 1020.915,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        }
+      ]
+    },
+    "padex": {
+      "inputPositions": 718,
+      "bounceCount": 71,
+      "bounceTypes": {
+        "ground": 71
+      },
+      "shotCount": 83,
+      "boundaryCount": 73,
+      "awards": [
+        {
+          "t": 3.98,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 28.64,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 4
+        },
+        {
+          "t": 69.1,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 7
+        },
+        {
+          "t": 82.26,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 90.94,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 100.66,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 138.8,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 151.3,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 157.5,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 188.36,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 5
+        },
+        {
+          "t": 194.04,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 228.78,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 242.9,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 257.24,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 3
+        },
+        {
+          "t": 283.06,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 304.8,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 344.68,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 3
+        },
+        {
+          "t": 377.28,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 393.86,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 432.64,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 532.9,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 3
+        },
+        {
+          "t": 567.98,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 605.66,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 658.06,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 668.3,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 676.9,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 696.46,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 727.62,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 752.44,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 768.54,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 775.38,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 790.24,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 819.18,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 839.16,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 849.7,
+          "winnerSide": 1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 874.22,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 936.78,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 963.64,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        },
+        {
+          "t": 997.22,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 2
+        },
+        {
+          "t": 1023.16,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 3
+        },
+        {
+          "t": 1048.28,
+          "winnerSide": -1,
+          "reason": "last_shot_team",
+          "shots": 1
+        }
+      ],
+      "segmentError": null,
+      "seconds": 0.07947341501130722,
+      "historicalComparison": [
+        {
+          "id": 2,
+          "terminalTime": 36.9,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 10,
+          "terminalTime": 157.2,
+          "historicalWinner": 1,
+          "nearest": {
+            "t": 157.5,
+            "winnerSide": -1,
+            "reason": "last_shot_team",
+            "shots": 1
+          },
+          "match": false
+        },
+        {
+          "id": 12,
+          "terminalTime": 196.1,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 17,
+          "terminalTime": 304.76,
+          "historicalWinner": -1,
+          "nearest": {
+            "t": 304.8,
+            "winnerSide": 1,
+            "reason": "last_shot_team",
+            "shots": 1
+          },
+          "match": false
+        },
+        {
+          "id": 20,
+          "terminalTime": 356.64,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 22,
+          "terminalTime": 393.58500000000004,
+          "historicalWinner": 1,
+          "nearest": {
+            "t": 393.86,
+            "winnerSide": -1,
+            "reason": "last_shot_team",
+            "shots": 1
+          },
+          "match": false
+        },
+        {
+          "id": 36,
+          "terminalTime": 677.345,
+          "historicalWinner": 1,
+          "nearest": {
+            "t": 676.9,
+            "winnerSide": -1,
+            "reason": "last_shot_team",
+            "shots": 1
+          },
+          "match": false
+        },
+        {
+          "id": 52,
+          "terminalTime": 1020.915,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        }
+      ]
+    },
+    "vlad": {
+      "inputPositions": 718,
+      "events": [
+        {
+          "ts": 532.9,
+          "pid": 403,
+          "name": "403",
+          "team": "",
+          "kind": "out"
+        },
+        {
+          "ts": 994.12,
+          "pid": 730,
+          "name": "730",
+          "team": "",
+          "kind": "out"
+        },
+        {
+          "ts": 1019.34,
+          "pid": 734,
+          "name": "734",
+          "team": "",
+          "kind": "out"
+        }
+      ],
+      "awards": [
+        {
+          "t": 532.9,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 994.12,
+          "winnerSide": 1,
+          "reason": "out"
+        }
+      ],
+      "unknownSideEvents": 1,
+      "seconds": 0.07484466099413112,
+      "historicalComparison": [
+        {
+          "id": 2,
+          "terminalTime": 36.9,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 10,
+          "terminalTime": 157.2,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 12,
+          "terminalTime": 196.1,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 17,
+          "terminalTime": 304.76,
+          "historicalWinner": -1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 20,
+          "terminalTime": 356.64,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 22,
+          "terminalTime": 393.58500000000004,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 36,
+          "terminalTime": 677.345,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 52,
+          "terminalTime": 1020.915,
+          "historicalWinner": 1,
+          "nearest": null,
+          "match": false
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "External event components, not full external video pipelines. Same imperfect two-external-camera source archive; no virtual SWOOSH optics here.",
+    "Only conditional physical side, not verified team mapping; analyzer assumes initial server and fixed mapping, no independent full score.",
+    "Padex and Vlad processed first 1052.22s; analyzer full source stream. Missing frames not inserted; gaps handled by upstream code.",
+    "Historical 8 labels incomplete and one disputed; nearest within +/-1s not independently verified.",
+    "Control uses older full-clock SWOOSH MHT hypotheses, not current V5 output. Vlad pixel positions are projections to the external Panasonic image plane, not actual observed pixels."
+  ]
+}

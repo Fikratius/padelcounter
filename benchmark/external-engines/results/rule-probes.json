@@ -1,0 +1,212 @@
+[
+  {
+    "name": "net own floor during rally",
+    "expected": "TEAM_A",
+    "decisions": [
+      {
+        "kind": "serve_started",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "first_service"
+      },
+      {
+        "kind": "none",
+        "phase": "return_of_serve",
+        "winner": null,
+        "reason": "serve_landed_pending_return"
+      },
+      {
+        "kind": "valid_serve",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_return_of_serve"
+      },
+      {
+        "kind": "rally_continues",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_rally_net_contact"
+      },
+      {
+        "kind": "point_awarded",
+        "phase": "point_ended",
+        "winner": "TEAM_A",
+        "reason": "ball_bounced_on_hitter_side"
+      }
+    ]
+  },
+  {
+    "name": "direct opponent glass",
+    "expected": "TEAM_A",
+    "decisions": [
+      {
+        "kind": "serve_started",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "first_service"
+      },
+      {
+        "kind": "none",
+        "phase": "return_of_serve",
+        "winner": null,
+        "reason": "serve_landed_pending_return"
+      },
+      {
+        "kind": "valid_serve",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_return_of_serve"
+      },
+      {
+        "kind": "point_awarded",
+        "phase": "point_ended",
+        "winner": "TEAM_A",
+        "reason": "opponent_wall_before_floor"
+      }
+    ]
+  },
+  {
+    "name": "floor glass return",
+    "expected": "rally_continues",
+    "decisions": [
+      {
+        "kind": "serve_started",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "first_service"
+      },
+      {
+        "kind": "none",
+        "phase": "return_of_serve",
+        "winner": null,
+        "reason": "serve_landed_pending_return"
+      },
+      {
+        "kind": "valid_serve",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_return_of_serve"
+      },
+      {
+        "kind": "rally_continues",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_first_bounce"
+      },
+      {
+        "kind": "rally_continues",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_glass_contact"
+      },
+      {
+        "kind": "rally_continues",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_player_hit"
+      }
+    ]
+  },
+  {
+    "name": "second bounce on original hitter half",
+    "expected": "TEAM_B",
+    "decisions": [
+      {
+        "kind": "serve_started",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "first_service"
+      },
+      {
+        "kind": "none",
+        "phase": "return_of_serve",
+        "winner": null,
+        "reason": "serve_landed_pending_return"
+      },
+      {
+        "kind": "valid_serve",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_return_of_serve"
+      },
+      {
+        "kind": "rally_continues",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_first_bounce"
+      },
+      {
+        "kind": "rally_continues",
+        "phase": "rally",
+        "winner": null,
+        "reason": "legal_glass_contact"
+      },
+      {
+        "kind": "review_required",
+        "phase": "rally",
+        "winner": null,
+        "reason": "floor_side_changed_without_player_hit"
+      }
+    ]
+  },
+  {
+    "name": "net service then glass then fence before second bounce",
+    "expected": "service_fault",
+    "decisions": [
+      {
+        "kind": "serve_started",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "first_service"
+      },
+      {
+        "kind": "none",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "service_net_contact"
+      },
+      {
+        "kind": "none",
+        "phase": "return_of_serve",
+        "winner": null,
+        "reason": "serve_landed_pending_return"
+      },
+      {
+        "kind": "service_let",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "net_service"
+      },
+      {
+        "kind": "service_fault",
+        "phase": "second_serve",
+        "winner": null,
+        "reason": "serve_hit_fence_before_bounce"
+      }
+    ]
+  },
+  {
+    "name": "first fault then second fault",
+    "expected": "TEAM_B",
+    "decisions": [
+      {
+        "kind": "serve_started",
+        "phase": "first_serve",
+        "winner": null,
+        "reason": "first_service"
+      },
+      {
+        "kind": "service_fault",
+        "phase": "second_serve",
+        "winner": null,
+        "reason": "serve_bounced_outside_correct_box"
+      },
+      {
+        "kind": "point_awarded",
+        "phase": "point_ended",
+        "winner": "TEAM_B",
+        "reason": "double_fault:serve_bounced_outside_correct_box"
+      }
+    ]
+  }
+]
