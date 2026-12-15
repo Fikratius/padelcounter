@@ -21,3 +21,18 @@ validation before training or claiming accuracy. Chat corrections should
 use the same episodeId and schema; save in a separate review journal.
 No complete real game automatically counted. No score or model weights
 changed based on the new hypotheses.
+
+## Public reviewer site, V2
+https://fikratius.github.io/swoosh-panasonic-review/
+Separate public repository Fikratius/swoosh-panasonic-review contains only
+the static HTML review form and derived, sanitized observations. Main project
+remains private. No video, private source URL, raw coordinates or player
+track IDs are published. Reviewers load the local original or paste a direct
+URL at runtime. Responses stay in local browser storage until JSON export.
+All 4,389 second bins cover 219,402 frames, including final partial second.
+Per-second optical counts regenerated using original archive and V5 geometry;
+8,777 recorded graph updates and 569 recorded advisory signals aligned by
+event and decision times. These counts are not new certified tracking/score.
+The final two-frame bin starts at 01:13:08. Every episode plus intervening
+gaps can be reviewed and multiple events annotated. See second-review.js.
+JS syntax and data consistency checks passed; no interactive browser test yet.

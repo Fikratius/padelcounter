@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWOOSH · Разбор Panasonic</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f6f8;color:#18212b;margin:0}main{max-width:1100px;margin:auto;padding:20px}h1{font-size:25px}h2{font-size:18px}button,input,select,textarea{font:inherit;padding:8px;border:1px solid #bac5d0;border-radius:6px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#243d55;color:white}section{background:white;border:1px solid #dae1e8;border-radius:12px;padding:16px;margin:12px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:flex;flex-direction:column;gap:4px}video{width:100%;max-height:430px;background:#111;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #e0e5ea}small,.muted{color:#596a79}textarea{width:100%;min-height:75px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}#state{font-weight:600}select{max-width:100%}.entry{border-top:1px solid #dfe5eb;padding-top:12px;margin-top:12px}@media(max-width:720px){.cols{grid-template-columns:1fr}td,th{padding:5px}}
+</style>
+<main><h1>SWOOSH · Разбор Panasonic</h1>
+<p>Машинные гипотезы только для проверки. Разметка пользователя сохраняется отдельно. Ни один результат не подтверждён автоматически.</p>
+<section><div class="row"><button id="prev">← Предыдущий</button><select id="ep"></select><button id="next">Следующий →</button><button id="pending">Первый неразмеченный</button><span id="state"></span></div><h2 id="heading"></h2><p id="desc" class="muted"></p>
+<label>Выбрать оригинальный локальный файл Panasonic (не загружается в интернет)<input id="videoFile" type="file" accept="video/*"></label>
+<label>Или прямая ссылка на видео (не сохраняется в журнале)<div class="row"><input id="videoURL" type="url" placeholder="https://…" style="flex:1"><button id="loadURL">Открыть ссылку</button></div></label><video id="video" controls preload="metadata"></video>
+<div class="row"><button id="seek">К началу участка −2 с</button><button id="end">К концу участка −3 с</button><button id="frameBack">−0,02 с</button><button id="frameNext">+0,02 с</button><span id="videoTime">00:00:00</span></div></section>
+<section><h2>Посекундный разбор участка</h2><p class="muted">Каждая строка — одна секунда исходного видео. Нажми время для перемотки, «+» для добавления исправления. Границы секунд общие для всего матча, поэтому крайние секунды могут также отображаться у соседнего участка. Счёт SWOOSH не установлен; ни одного подтверждённого очка.</p><div id="seconds" style="overflow-x:auto"></div></section><section><h2>Что обнаружил SWOOSH</h2><div id="events"></div></section>
+<section><h2>Твоя разметка</h2><p class="muted">Укажи реальное событие и его время. Можно добавить несколько событий или отметить, что очка не было. Ближняя/дальняя — относительно Panasonic, не постоянная команда.</p>
+<div class="cols"><label>Состояние участка<select id="status"><option value="unreviewed">Не проверен</option><option value="reviewed">Проверен</option><option value="uncertain">Не уверен / нужна другая камера</option><option value="warmup">Разминка / не матч</option></select></label><label>Счёт после участка (если известен)<input id="score" placeholder="Например: 15–30, геймы 0–0"></label></div>
+<div id="entries"></div><div class="row"><button id="add">+ Добавить событие</button></div><label>Общий комментарий<textarea id="notes" placeholder="Кто подавал, что произошло, какие сигналы ложные, где SWOOSH пропустил мяч..."></textarea></label>
+<label>Имя разметчика (необязательно)<input id="reviewer" placeholder="Имя или псевдоним"></label><div class="row"><button id="save" class="primary">Сохранить участок</button><button id="saveNext" class="primary">Сохранить и следующий</button><button id="export">Экспорт JSON</button><label>Импорт предыдущих ответов<input id="import" type="file" accept=".json,application/json"></label></div><p id="message" aria-live="polite"></p>
+</section><small>Разметка хранится в браузере (если доступно localStorage). Ответы не передаются на сервер. По завершении отправь экспортированный JSON организатору. Регулярно экспортируй JSON. Экспорт не обучает модель автоматически; данные нужны для воспроизводимой проверки. Данные: V5 (сохранённые решения) + отдельная повторная проекция оптики и новый детектор сетки; не реальные камеры SWOOSH. Полная длительность 01:13:08; границы участков показаны с округлением наружу до секунд, точные значения хранятся в JSON.</small></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent),E=data.episodes,key='swoosh-review:'+data.dataset;
+let saved={},index=0,objectURL=null;
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+const $=id=>document.getElementById(id);
+try{$('reviewer').value=localStorage.getItem(key+':reviewer')||''}catch{}
+function el(tag,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n}
+function time(t){t=Math.max(0,Math.floor(t||0));return [Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':')}
+const choices=[['unknown','Не знаю'],['start_match','Начало матча'],['serve_1','Первая подача'],['serve_2','Вторая подача'],['fault_1','Ошибка первой подачи'],['fault_2','Двойная ошибка'],['let_serve','Переигровка подачи'],['rally_live','Розыгрыш продолжается'],['point','Очко завершено'],['point_let','Переигровка очка'],['pause','Пауза / подготовка'],['side_swap','Смена сторон'],['false_signal','Ложный сигнал SWOOSH'],['missed_event','Пропущенное событие']];
+const reasons=[['unknown','Не установлена'],['net_own','Сетка → свой пол'],['double_bounce','Двойной отскок'],['direct_glass','Стекло до пола'],['direct_fence','Решётка до пола'],['out','Аут / вылет'],['body','Попадание в игрока'],['return','Законный возврат'],['service_box','Неверный квадрат / линия'],['serve_fence','Подача → пол → решётка'],['serve_let','Сетка → правильная подача'],['other','Другое']];
+const sides=[['unknown','Не знаю / неприменимо'],['near','Ближняя'],['far','Дальняя']];
+function select(opts,val){const s=el('select');for(const [v,t] of opts){const o=el('option',t);o.value=v;s.append(o)}s.value=val||opts[0][0];return s}
+function field(name,input,cls){const l=el('label',name);input.dataset.field=cls;l.append(input);return l}
+function text(value='',placeholder=''){const n=el('input');n.value=value;n.placeholder=placeholder;return n}
+function addEntry(e={}){
+ const row=el('div');row.className='entry';const grid=el('div');grid.className='cols';
+ const t=text(e.timecode||'','ЧЧ:ММ:СС');t.pattern='[0-9]{2}:[0-5][0-9]:[0-5][0-9]';
+ const stamp=el('button','Взять время видео');stamp.type='button';stamp.onclick=()=>{t.value=time($('video').currentTime);t.dataset.seconds=String($('video').currentTime)};
+ if(Number.isFinite(e.t))t.dataset.seconds=String(e.t);
+ t.oninput=()=>delete t.dataset.seconds;
+ grid.append(field('Время реального события',t,'timecode'),field('Что произошло',select(choices,e.event),'event'),field('Кто подал / ударил (цвет, игрок)',text(e.player||''),'player'),field('Половина последнего удара',select(sides,e.hitterSide),'hitterSide'),field('Кто выиграл очко',select(sides,e.winnerSide),'winnerSide'),field('Причина / физический контакт',select(reasons,e.reason),'reason'),field('Сигнал SWOOSH (ID, если известен)',text(e.machineEventId||'','seg:0 / пропуск'),'machineEventId'),field('Уверенность',select([['unknown','Не оценена'],['sure','Уверен'],['unsure','Не уверен']],e.confidence),'confidence'));
+ const note=el('textarea');note.value=e.note||'';row.append(grid,stamp,field('Последовательность контактов / пояснение',note,'note'));const del=el('button','Удалить событие');del.onclick=()=>row.remove();row.append(del);$('entries').append(row);
+}
+function drawSeconds(e){
+ const root=$('seconds');root.replaceChildren();
+ const table=el('table'),head=el('tr');
+ for(const k of ['Время','Мяч / кадры','Игроки','Граф / решение','Исправить'])head.append(el('th',k));table.append(head);
+ for(const q of data.seconds.slice(Math.floor(e.start),Math.ceil(e.end))){
+  const tr=el('tr'),tm=el('button',time(q.t));tm.onclick=()=>{$('video').currentTime=q.t};const td=el('td');td.append(tm);
+  const ball=el('td',q.source+' / '+q.frames+' исходных 3D');ball.append(el('br'),el('small','1 луч: '+q.mono+' · 2 луча: '+q.stereo+' · вне видимости: '+q.blind+' · опоздали: '+q.late));
+  if(!q.source)ball.append(el('br'),el('small','Нет исходной реконструкции; видимость неизвестна.'));
+  const people=el('td',q.playersMin===null?'Нет свежих координат':q.playersMin+'–'+q.playersMax+' детекций');
+  const g=el('td'),st={insufficient_or_rejected:'Недостаточно данных / отклонено',ambiguous:'Несколько гипотез',conditional_fit:'Условная траектория'};
+  for(const a of q.graph){g.append(el('small',time(a.t)+(a.t%1?' +0,5 с':'')+': '+(st[a.status]||a.status)+' ('+a.accepted+'/'+a.paths+')'),el('br'))}
+  for(const x of q.events){g.append(el('strong',x.detected+' · '+x.id),el('br'),el('small',x.why),el('br'))}
+  for(const x of q.decisions){g.append(el('small','Решение '+x.id+': '+x.decision),el('br'))}
+  if(!q.events.length&&!q.decisions.length)g.append(el('small','Нет нового сигнала судьи.'));
+  const fix=el('button','+');fix.title='Добавить исправление на эту секунду';fix.onclick=()=>{addEntry({timecode:time(q.t),t:q.t,machineEventId:q.events.length===1?q.events[0].id:''});$('entries').lastElementChild.scrollIntoView({block:'center',behavior:'smooth'})};const cell=el('td');cell.append(fix);
+  tr.append(td,ball,people,g,cell);table.append(tr);
+ }
+ root.append(table);
+}
+function display(){
+ const e=E[index],v=saved[e.id]||{};
+ $('ep').value=e.id;$('heading').textContent=e.id+' · '+e.timecode;$('desc').textContent=e.kind+' · машинных сигналов: '+e.events.length;
+ $('state').textContent=Object.values(saved).filter(x=>x.status!=='unreviewed').length+' / '+E.length+' проверено';
+ drawSeconds(e);
+ $('events').replaceChildren();
+ if(!e.events.length)$('events').append(el('p','SWOOSH не сохранил сигналов на этом участке. Это не означает, что очка не было.'));
+ else {const table=el('table'),head=el('tr');for(const s of ['Время / ID','Обнаружил','Решил','Почему'])head.append(el('th',s));table.append(head);
+ for(const q of e.events){const tr=el('tr');const td=el('td',q.timecode+' · '+q.id);td.append(el('br'),el('small','решение '+q.decisionTime));tr.append(td,el('td',q.detected),el('td',q.decision),el('td',q.why));table.append(tr);}$('events').append(table)}
+ $('status').value=v.status||'unreviewed';$('score').value=v.scoreAfter||'';$('notes').value=v.notes||'';$('entries').replaceChildren();for(const a of v.events||[])addEntry(a);if(!v.events?.length)addEntry();
+ $('message').textContent='';if($('video').readyState) $('video').currentTime=Math.max(0,e.start-2);
+}
+function save(){
+ const e=E[index],arr=[];
+ for(const row of $('entries').children){const q={};for(const input of row.querySelectorAll('[data-field]'))q[input.dataset.field]=input.value;
+ const t=row.querySelector('[data-field="timecode"]');
+ const blank=!q.timecode&&!q.player&&!q.note&&!q.machineEventId&&q.event==='unknown'&&q.hitterSide==='unknown'&&q.winnerSide==='unknown'&&q.reason==='unknown'&&q.confidence==='unknown';if(blank)continue;
+ if(q.timecode&&!/^[0-9]{2}:[0-5][0-9]:[0-5][0-9]$/.test(q.timecode)){ $('message').textContent='Неверный таймкод: '+q.timecode;return false;}
+ if(q.timecode){const [h,m,s]=q.timecode.split(':').map(Number);q.t=t.dataset.seconds!==undefined?Number(t.dataset.seconds):3600*h+60*m+s;if(q.t<Math.max(0,e.start-3)||q.t>Math.min(data.duration,e.end+3)){ $('message').textContent='Событие за пределами участка и контекста: '+q.timecode;return false;}}
+ arr.push(q);
+ }
+ saved[e.id]={episodeId:e.id,status:$('status').value,events:arr,scoreAfter:$('score').value,notes:$('notes').value,source:'human_review',updatedAt:new Date().toISOString()};
+ try{localStorage.setItem(key+':reviewer',$('reviewer').value);localStorage.setItem(key,JSON.stringify(saved));$('message').textContent='Сохранено в браузере.'}catch{$('message').textContent='Сохранено в памяти; экспортируй JSON до закрытия.'}
+ $('state').textContent=Object.values(saved).filter(x=>x.status!=='unreviewed').length+' / '+E.length+' проверено';return true
+}
+function go(i){if(i<0||i>=E.length)return;if(save()){index=i;display()}}
+for(const e of E){const o=el('option',e.id+' · '+e.timecode);o.value=e.id;$('ep').append(o)}
+$('ep').onchange=()=>go(E.findIndex(e=>e.id===$('ep').value));$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+$('pending').onclick=()=>{if(save()){const i=E.findIndex(e=>!saved[e.id]||saved[e.id].status==='unreviewed');if(i>=0){index=i;display()}}};
+$('add').onclick=()=>addEntry();$('save').onclick=save;$('saveNext').onclick=()=>{if(index<E.length-1)go(index+1);else save()};
+$('videoFile').onchange=()=>{if(objectURL)URL.revokeObjectURL(objectURL);const f=$('videoFile').files[0];if(!f)return;objectURL=URL.createObjectURL(f);$('video').src=objectURL};
+$('loadURL').onclick=()=>{try{const u=new URL($('videoURL').value);if(!['https:','http:'].includes(u.protocol))throw Error();if(u.hostname==='www.dropbox.com'||u.hostname==='dropbox.com'){u.searchParams.delete('dl');u.searchParams.set('raw','1')}if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}$('video').src=u.href}catch{$('message').textContent='Нужна прямая HTTP(S) ссылка на видео.'}};
+$('video').onerror=()=>{$('message').textContent='Не удалось открыть ссылку. Скачай оригинал и выбери локальный файл.'};
+$('video').onloadedmetadata=()=>{if(Math.abs($('video').duration-data.duration)>1)$('message').textContent='Длительность видео отличается от исходника. Проверь файл.';$('video').currentTime=Math.max(0,E[index].start-2)};
+$('video').ontimeupdate=()=>{$('videoTime').textContent=time($('video').currentTime)};
+$('seek').onclick=()=>{$('video').currentTime=Math.max(0,E[index].start-2)};$('end').onclick=()=>{$('video').currentTime=Math.max(0,E[index].end-3)};
+$('frameBack').onclick=()=>{$('video').pause();$('video').currentTime=Math.max(0,$('video').currentTime-.02)};$('frameNext').onclick=()=>{$('video').pause();$('video').currentTime+=.02};
+$('export').onclick=()=>{if(!save())return;const u=URL.createObjectURL(new Blob([JSON.stringify({schema:'swoosh-human-review-v1',dataset:data.dataset,reviewer:$('reviewer').value,reviews:Object.values(saved)},null,2)],{type:'application/json'}));const a=el('a');a.href=u;a.download='panasonic-human-review.json';a.click();URL.revokeObjectURL(u)};
+$('import').onchange=async()=>{try{const q=JSON.parse(await $('import').files[0].text());if(q.schema!=='swoosh-human-review-v1'||q.dataset!==data.dataset||!Array.isArray(q.reviews)||q.reviews.some(r=>!E.some(e=>e.id===r.episodeId)||!Array.isArray(r.events)))throw Error('Несовместимый файл');for(const r of q.reviews)saved[r.episodeId]=r;if(q.reviewer)$('reviewer').value=q.reviewer;display();save()}catch(e){$('message').textContent='Импорт: '+e.message}};
+display();
+</script></html>
