@@ -73,6 +73,13 @@ function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}
     }
    }
   }
+  const rec=f.recoveryCue;
+  if(active&&!pending&&anchor&&usable&&rs.length===1&&rec?.confirmed===false&&rec.scoreEligible===false&&rec.observed===false&&
+     rec.t===f.t&&rec.readyAt<=f.readyAt&&rec.observationId===rs[0].observationId&&rec.side===anchor.side&&rec.side===rs[0].side&&
+     f.t-anchor.t>0&&f.t-anchor.t<=.5&&f.t-(active.lastSupport??active.lastExchange??active.t)<=.5&&
+     dist(rec.xyz,anchor.xyz.map((x,j)=>x+(f.t-anchor.t)*anchor.v[j]-(j===2?4.905*(f.t-anchor.t)**2:0)))<=.35){
+   active.lastSupport=f.t;counts.recoveryContinuationFrames=(counts.recoveryContinuationFrames??0)+1;
+  }
   if(usable)rows.push({t:f.t,readyAt:f.readyAt,rs,st});
   rows=rows.filter(q=>f.t-q.t<=.85+1e-8);
   const bc=f.bounceCue;

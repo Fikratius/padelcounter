@@ -133,6 +133,17 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
    // a new strike, crossing or terminal contact.
    if(active?.startCandidate!=null&&!active.endCandidate&&f.t-active.lastMotion<=.5)active.lastMotion=f.t;
   }
+  // A recovered mono flight can support the continuity of an already
+  // open exchange, but never opens a rally or certifies a contact.
+  const rec=f.recoveryCue;
+  if(active?.startCandidate!=null&&!active.endCandidate&&old&&lastVelocity&&rs.length===1&&
+     rec?.confirmed===false&&rec.scoreEligible===false&&rec.observed===false&&rec.t===f.t&&rec.readyAt<=watermark&&
+     rec.observationId===rs[0].observationId&&rec.side===side(old.xyz[1])&&rec.side===rs[0].side&&
+     f.t-old.t>0&&f.t-old.t<=.5&&f.t-active.lastMotion<=.5&&
+     dist(rec.xyz,old.xyz.map((x,j)=>x+(f.t-old.t)*lastVelocity[j]-(j===2?4.905*(f.t-old.t)**2:0)))<=.35){
+   active.lastMotion=f.t;monoAt=f.t;
+   emit('recovered_mono_continuation',f.t,watermark,{attemptId:active.id,observationId:rec.observationId,model:rec.source,identityCertified:false});
+  }
   const sc=f.serveCue;
   if(available(sc,f.t,watermark,.25)&&sc.kind==='serve_departure_candidate'&&[-1,1].includes(sc.side)){
    startServe(sc.t,f.t,sc.side,ball?.id??null,{reason:sc.kind,playerTracklet:sc.playerTracklet??null});
