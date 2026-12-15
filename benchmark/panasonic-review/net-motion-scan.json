@@ -1,0 +1,222 @@
+{
+  "frames": 219402,
+  "counts": {
+    "approaches": 64,
+    "proposals": 5,
+    "oppositeVeto": 10
+  },
+  "events": [
+    {
+      "id": "net-motion:0",
+      "kind": "net_motion_candidate",
+      "t": 655.92,
+      "readyAt": 656.27,
+      "side": -1,
+      "approachTime": 655.88,
+      "approachVelocity": [
+        2.505231910931563,
+        11.270818494036432,
+        -6.043008518593785
+      ],
+      "postVelocity": [
+        3.1300261083957492,
+        -0.7623346418909988,
+        -2.954922987247722
+      ],
+      "xyz": [
+        4.60415591238125,
+        8.941616851653665,
+        0.8495019165646218
+      ],
+      "observationIds": [
+        "32793/-1:0",
+        "32793/-1:1",
+        "32794/-1:0",
+        "32794/-1:1",
+        "32796/-1:0",
+        "32796/-1:1"
+      ],
+      "reason": "approach_then_slow_or_reverse_near_net",
+      "alternatives": [
+        "net_drop",
+        "racket_or_floor_contact",
+        "different_ball",
+        "continued_rally"
+      ],
+      "confirmed": false,
+      "scoreEligible": false,
+      "winnerSide": null
+    },
+    {
+      "id": "net-motion:1",
+      "kind": "net_motion_candidate",
+      "t": 2924.2,
+      "readyAt": 2924.5499999999997,
+      "side": 1,
+      "approachTime": 2924.18,
+      "approachVelocity": [
+        0.046231097905200386,
+        -5.005262811031153,
+        1.1122046115123836
+      ],
+      "postVelocity": [
+        -0.19489478907859198,
+        0.22113854110064185,
+        -0.9097923341506501
+      ],
+      "xyz": [
+        4.644489674282043,
+        10.937195586474036,
+        0.1946085774835279
+      ],
+      "observationIds": [
+        "146208/1:0",
+        "146208/1:1",
+        "146209/1:0",
+        "146209/1:1",
+        "146210/1:0",
+        "146210/1:1"
+      ],
+      "reason": "approach_then_slow_or_reverse_near_net",
+      "alternatives": [
+        "net_drop",
+        "racket_or_floor_contact",
+        "different_ball",
+        "continued_rally"
+      ],
+      "confirmed": false,
+      "scoreEligible": false,
+      "winnerSide": null
+    },
+    {
+      "id": "net-motion:2",
+      "kind": "net_motion_candidate",
+      "t": 3304.5,
+      "readyAt": 3304.85,
+      "side": -1,
+      "approachTime": 3304.48,
+      "approachVelocity": [
+        0.2851524173558646,
+        8.996188215331735,
+        -1.3166278795096047
+      ],
+      "postVelocity": [
+        -0.0789099150900359,
+        0.4272735668939709,
+        0.8327423934325558
+      ],
+      "xyz": [
+        5.312600567551841,
+        9.355693683546638,
+        0.5049075420986929
+      ],
+      "observationIds": [
+        "165222/-1:0",
+        "165222/-1:1",
+        "165224/-1:0",
+        "165224/-1:1",
+        "165225/-1:0",
+        "165225/-1:1"
+      ],
+      "reason": "approach_then_slow_or_reverse_near_net",
+      "alternatives": [
+        "net_drop",
+        "racket_or_floor_contact",
+        "different_ball",
+        "continued_rally"
+      ],
+      "confirmed": false,
+      "scoreEligible": false,
+      "winnerSide": null
+    },
+    {
+      "id": "net-motion:3",
+      "kind": "net_motion_candidate",
+      "t": 3887.04,
+      "readyAt": 3887.39,
+      "side": 1,
+      "approachTime": 3887,
+      "approachVelocity": [
+        0.17261041821370493,
+        -6.188144553061503,
+        1.2865776582987754
+      ],
+      "postVelocity": [
+        0.2208424543172837,
+        0.4492290397613097,
+        -0.8027315972690353
+      ],
+      "xyz": [
+        5.432127090406332,
+        11.152052928179538,
+        0.28784377333540123
+      ],
+      "observationIds": [
+        "194349/1:0",
+        "194349/1:1",
+        "194350/1:0",
+        "194350/1:1",
+        "194351/1:0",
+        "194351/1:1",
+        "194352/1:0",
+        "194352/1:1"
+      ],
+      "reason": "approach_then_slow_or_reverse_near_net",
+      "alternatives": [
+        "net_drop",
+        "racket_or_floor_contact",
+        "different_ball",
+        "continued_rally"
+      ],
+      "confirmed": false,
+      "scoreEligible": false,
+      "winnerSide": null
+    },
+    {
+      "id": "net-motion:4",
+      "kind": "net_motion_candidate",
+      "t": 4213.16,
+      "readyAt": 4213.51,
+      "side": -1,
+      "approachTime": 4213.14,
+      "approachVelocity": [
+        -1.4265716688634105,
+        10.970442403169569,
+        -4.843770935238376
+      ],
+      "postVelocity": [
+        -1.640072372179904,
+        -1.887729237833521,
+        -0.20782939065619632
+      ],
+      "xyz": [
+        5.158755449840757,
+        9.07638710575717,
+        0.9033471975094765
+      ],
+      "observationIds": [
+        "210656/-1:0",
+        "210656/-1:1",
+        "210657/-1:0",
+        "210657/-1:1",
+        "210658/-1:0",
+        "210658/-1:1"
+      ],
+      "reason": "approach_then_slow_or_reverse_near_net",
+      "alternatives": [
+        "net_drop",
+        "racket_or_floor_contact",
+        "different_ball",
+        "continued_rally"
+      ],
+      "confirmed": false,
+      "scoreEligible": false,
+      "winnerSide": null
+    }
+  ],
+  "scoreEligible": false,
+  "limitations": [
+    "Direct virtual bearing scan, not new full runtime replay or real device imagery.",
+    "No winner or score produced."
+  ]
+}

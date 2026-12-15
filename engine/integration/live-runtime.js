@@ -3,6 +3,7 @@
 // verified-event producer is required; this module never manufactures proof.
 const {performance}=globalThis;
 const {createPointEnding}=require('./point-ending');
+const {createNetMotionProposal}=require('../vision/net-motion-proposal');
 const {createTerminalBounceCues}=require('../vision/terminal-bounce-cues');
 const {createMixedBounceCues}=require('../vision/mixed-bounce-fit');
 const {createOrdinaryJournal}=require('./ordinary-journal');
@@ -21,10 +22,11 @@ const {createLiveRacketAudit}=require('../vision/live-racket-contact');
 const {createPoseSwing}=require('../vision/pose-swing');
 const {evaluate:assessServiceMotion}=require('../rally/service-motion-geometry');
 const copy=x=>JSON.parse(JSON.stringify(x));
-function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,monoNetDrop=false,doubleBounceScore=false,mixedBounceScore=false,playerMaxGap=.65}={}){
+function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,monoNetDrop=false,doubleBounceScore=false,mixedBounceScore=false,netMotionProposal=false,playerMaxGap=.65}={}){
  if(![-1,1].includes(mountSide)||!(lag>=.2&&lag<=.5)||!(graphPeriod>=.1&&graphPeriod<=1)||!(windowSeconds>=lag&&windowSeconds<=2)||!Number.isInteger(graphPaths)||graphPaths<1||graphPaths>4)throw Error('invalid live limits');
  const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
  const basic=createOrdinaryJournal(basicScoreConfig);
+ const netMotion=netMotionProposal?createNetMotionProposal():null;
  const estimates=estimatedScoreConfig?createEstimatedScoreboard(estimatedScoreConfig):null;
  const tracker=createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
  const autoFlow=automaticScore?createAutomaticScoreFlow({monoNetDrop,doubleBounceScore}):null;
@@ -93,6 +95,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   const r=tracker.push([frame]),q=r.rows[0];
   metrics.selected+=+!!q.selected;metrics.monoSelected+=+(q.selected?.observationIds.length===1);metrics.revisionCount+=r.revisions.filter(x=>x.readyAt-x.t<=lag+1e-8).length;
   metrics.overflows+=r.diagnostics.overflows;metrics.peakRing=Math.max(metrics.peakRing,ring.length);metrics.peakPathEntries=Math.max(metrics.peakPathEntries,r.retainedPathEntries);
+  const netMotionCue=netMotion?.push(frame)??null;
   const endingCue=pointEnding.push(frame),stereoBounceCue=terminalBounce.push(frame),mixedBounceCue=mixedBounce?.push(frame)??null;
   const bounceCue=stereoBounceCue??mixedBounceCue;
   const serveCue=serveCues.push(frame),racketCue=racketAudit.push(frame),swingCues=poseSwing.push({t:f.t,readyAt:watermark,samples:(f.poseSamples??[]).filter(p=>rig.some(c=>c.id===p.camera))});
@@ -124,7 +127,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   }
   if(f.t-lastGraph>=graphPeriod-1e-8)solveWindow(r,f.t,watermark);
   timing.frames.push(performance.now()-begin);
-  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,boundaries,decisions,autoEstimate,scoreEligible:decisions.some(d=>d.applied)};
+  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,netMotionCue,boundaries,decisions,autoEstimate,scoreEligible:decisions.some(d=>d.applied)};
  }
  // Explicit verified-input boundary, separate from the vision path.
  // Only evidence available by the live watermark can enter the journal.
@@ -170,7 +173,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  }
  function report(){
   const seg=segmentation.report(),stats=a=>{const x=a.slice().sort((a,b)=>a-b);return {count:x.length,p50:x[Math.floor(.5*(x.length-1))]??null,p95:x[Math.floor(.95*(x.length-1))]??null,p99:x[Math.floor(.99*(x.length-1))]??null,max:x.at(-1)??null,total:x.reduce((s,v)=>s+v,0)};};
-  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),pointEnding:pointEnding.report(),terminalBounce:terminalBounce.report(),mixedBounce:mixedBounce?.report()??null,automaticScore:autoFlow?.report()??null,graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
+  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),pointEnding:pointEnding.report(),netMotion:netMotion?.report()??null,terminalBounce:terminalBounce.report(),mixedBounce:mixedBounce?.report()??null,automaticScore:autoFlow?.report()??null,graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
  }
  return {push,submitVerified,submitServiceFacts,submitRallyClosure,submitOrdinaryOutcome,submitOrdinaryStart,submitOrdinarySideMap,markOrdinaryGap,ordinaryJournal:basic.journal,estimatedJournal:()=>estimates?.journal()??[],assessServiceMotion,display,connectionLost,connectionRestored,report};
 }
