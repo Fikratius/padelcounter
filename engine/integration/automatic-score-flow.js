@@ -8,7 +8,10 @@ const norm=x=>Math.hypot(...x),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const finite=Number.isFinite;
 function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}){
  let last=-Infinity,lastScan=-Infinity,active=null,rows=[],pending=null,lastAward=-Infinity,anchor=null,serveCrossing=null;
- const decisions=[],reviews=[],counts={frames:0,exchangeStarts:0,scans:0,netFits:0,monoFits:0,monoEstimates:0,doubleBounceEstimates:0,doubleBounceRejected:0,monoContinuationFrames:0,floorMissing:0,contradictions:0,estimates:0,reviews:0};
+ const decisions=[],reviews=[],diagnostics={net:{},mono:{},doubleBounce:{},doubleBounceCases:[]};
+ const tally=(bin,key,n=1)=>{bin[key]=(bin[key]??0)+n;};
+ const merge=(bin,counts)=>{for(const [k,n] of Object.entries(counts))tally(bin,k,n);};
+ const counts={frames:0,exchangeStarts:0,scans:0,netFits:0,monoFits:0,monoEstimates:0,doubleBounceEstimates:0,doubleBounceRejected:0,monoContinuationFrames:0,floorMissing:0,contradictions:0,estimates:0,reviews:0};
  function review(f,reason){
   const e={kind:'review',id:'review:'+active.id,t:f.t,readyAt:f.readyAt,reason,attemptId:active.id,winnerSide:null,confirmed:false,scoreEligible:false};
   reviews.push(e);counts.reviews++;active=null;pending=null;anchor=null;return e;
@@ -72,20 +75,36 @@ function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}
   }
   if(usable)rows.push({t:f.t,readyAt:f.readyAt,rs,st});
   rows=rows.filter(q=>f.t-q.t<=.85+1e-8);
-  if(unresolved)return unresolved;
-  if(!active)return null;
-  if(f.t-Math.max(active.lastSupport??-Infinity,active.lastExchange??active.t)>3)return review(f,'exchange_timeout_without_outcome');
   const bc=f.bounceCue;
+  const bounceCandidate=doubleBounceScore&&bc?.kind==='double_bounce_candidate';
+  function auditBounce(reasons){
+   for(const reason of reasons)tally(diagnostics.doubleBounce,reason);
+   diagnostics.doubleBounceCases.push({t:bc.t,readyAt:f.readyAt,attemptId:active?.id??null,lastExchange:active?.lastExchange??null,lastSide:active?.side??null,bounceSide:bc.firstBounce?.side??null,reasons});
+  }
+  if(unresolved){if(bounceCandidate)auditBounce(['boundary_conflict']);return unresolved;}
+  if(!active){if(bounceCandidate)auditBounce(['no_active_exchange']);return null;}
+  if(f.t-Math.max(active.lastSupport??-Infinity,active.lastExchange??active.t)>3){
+   if(bounceCandidate)auditBounce(['exchange_timeout']);return review(f,'exchange_timeout_without_outcome');
+  }
   if(doubleBounceScore&&bc?.kind==='double_bounce_candidate'){
    // An observed bounce sequence is still an estimate. Require an open
    // exchange, last departure from the opposite half, and no new departure
    // since the first bounce. Never infer winner solely from a quiet player.
    const a=bc.firstBounce,b=bc.secondBounce;
    const ids=[...new Set([...(a?.observationIds??[]),...(b?.observationIds??[]),...(bc.arcObservationIds??[])])];
-   const ok=a&&b&&[-1,1].includes(a.side)&&b.side===a.side&&bc.conditionalWinnerSide===-a.side&&
-    active.side===-a.side&&finite(active.lastExchange)&&active.lastExchange<a.t&&a.t>=active.t&&b.t===bc.t&&
-    b.t-a.t>=.18&&b.t-a.t<=2&&bc.readyAt>=b.t&&bc.readyAt<=f.readyAt&&b.t<=f.t&&
-    f.t-b.t<=.20&&finite(bc.arcMaxResidual)&&bc.arcMaxResidual<=.10&&ids.length>=14;
+   const checks={
+    valid_bounce_sides:!!(a&&b&&[-1,1].includes(a.side)&&b.side===a.side&&bc.conditionalWinnerSide===-a.side),
+    receiving_side_matches:!!(a&&active.side===-a.side),
+    exchange_precedes_bounce:!!(a&&finite(active.lastExchange)&&active.lastExchange<a.t&&a.t>=active.t),
+    valid_bounce_interval:!!(a&&b&&b.t===bc.t&&b.t-a.t>=.18&&b.t-a.t<=2),
+    observation_available:!!(b&&bc.readyAt>=b.t&&bc.readyAt<=f.readyAt&&b.t<=f.t&&f.t-b.t<=.20),
+    arc_residual:finite(bc.arcMaxResidual)&&bc.arcMaxResidual<=.10,
+    observation_count:ids.length>=14,
+    no_pending_net:!pending
+   };
+   const reasons=Object.keys(checks).filter(k=>!checks[k]);
+   auditBounce(reasons.length?reasons:['accepted_estimate']);
+   const ok=reasons.length===0;
    if(ok&&!pending){
     const e={id:'auto:'+active.id,ballId:'auto-ball:'+active.id,t:b.t,readyAt:f.readyAt,winnerSide:-a.side,
      reason:'continuous_double_bounce_after_exchange_estimate',proof:[...active.proof,...ids],confirmed:false,scoreEligible:false,
@@ -128,13 +147,14 @@ function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}
   const twoOrigins=new Set(own.flatMap(q=>q.rs.map(r=>r.camera))).size>=2;
   if(own.length<10||!near&&!twoOrigins)return null;
   lastScan=f.t;counts.scans++;
-  const fit=fitNetEnding(rows);
+  const fit=fitNetEnding(rows);merge(diagnostics.net,fit.counts);
   const hs=fit.hypotheses.filter(h=>h.t>active.lastExchange&&h.side===active.side&&h.t>=active.t&&h.projectedFloor.t>=f.t-.075);
   let mono=false;
   if(!hs.length&&monoNetDrop){
    // Additional post-contact bearing evidence, not mere disappearance.
    // No fallback when the regular fit has competing solutions.
-   hs.push(...fitMonoNetDrop(rows).hypotheses.filter(h=>h.t>active.lastExchange&&h.side===active.side&&h.t>=active.t&&h.projectedFloor.t>=f.t-.075));
+   const mf=fitMonoNetDrop(rows);merge(diagnostics.mono,mf.counts);
+   hs.push(...mf.hypotheses.filter(h=>h.t>active.lastExchange&&h.side===active.side&&h.t>=active.t&&h.projectedFloor.t>=f.t-.075));
    mono=hs.length===1;
   }
   if(hs.length!==1)return null;
@@ -146,6 +166,6 @@ function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}
     pending.floor={t:q.t,xyz:q.st.xyz,ids:q.rs.map(r=>r.observationId)};
   return null;
  }
- return {push,report:()=>({counts:{...counts},decisions:JSON.parse(JSON.stringify(decisions)),reviews:JSON.parse(JSON.stringify(reviews)),confirmedPoints:0,scoreEligible:false})};
+ return {push,report:()=>({counts:{...counts},diagnostics:JSON.parse(JSON.stringify(diagnostics)),decisions:JSON.parse(JSON.stringify(decisions)),reviews:JSON.parse(JSON.stringify(reviews)),confirmedPoints:0,scoreEligible:false})};
 }
 module.exports={createAutomaticScoreFlow};

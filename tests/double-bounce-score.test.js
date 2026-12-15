@@ -30,5 +30,7 @@ assert.equal(good.updates[0].winnerSide,-1);
 assert.deepEqual(good.report.display.estimatedScore.displayPoints,['15','0']);
 assert.equal(good.report.display.ordinaryScore.pointCount,0);
 assert.equal(run(true).updates.length,0);
-assert.equal(run(false,true).updates.length,0);
+const wrong=run(false,true);assert.equal(wrong.updates.length,0);
+assert.equal(good.report.automaticScore.diagnostics.doubleBounce.accepted_estimate,1);
+assert.equal(wrong.report.automaticScore.diagnostics.doubleBounce.receiving_side_matches,1);
 console.log('Double bounce from measured bearings to estimated display; interrupted arc and wrong receiving side rejected');

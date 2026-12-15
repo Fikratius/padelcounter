@@ -1,0 +1,142 @@
+{
+  "results": [
+    {
+      "t": 655.9610460730231,
+      "expectedAudioTime": 656.0171708808361,
+      "approxPropagationDelay": 0.05612480781300497,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    },
+    {
+      "t": 824.3225714541234,
+      "expectedAudioTime": 824.3786092191516,
+      "approxPropagationDelay": 0.056037765028210375,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    },
+    {
+      "t": 1020.8629589505641,
+      "expectedAudioTime": 1020.9191539006401,
+      "approxPropagationDelay": 0.05619495007601748,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    },
+    {
+      "t": 2492.957529975214,
+      "expectedAudioTime": 2493.013411063136,
+      "approxPropagationDelay": 0.05588108792209387,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    },
+    {
+      "t": 3303.85698885999,
+      "expectedAudioTime": 3303.9128265418653,
+      "approxPropagationDelay": 0.055837681875461606,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    },
+    {
+      "t": 3872.8079106690784,
+      "expectedAudioTime": 3872.8639130129563,
+      "approxPropagationDelay": 0.05600234387779584,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    },
+    {
+      "t": 4057.069878710991,
+      "expectedAudioTime": 4057.125999417139,
+      "approxPropagationDelay": 0.056120706148036104,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    },
+    {
+      "t": 4232.056524858161,
+      "expectedAudioTime": 4232.112499754276,
+      "approxPropagationDelay": 0.05597489611481674,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peaks": [],
+      "samples": 32000
+    }
+  ],
+  "candidateCoincidence": 0,
+  "controlCoincidence": 0,
+  "controlWindows": 48,
+  "limitations": [
+    "Original source-camera audio only, not device microphones.",
+    "Camera center is approximate microphone position; audio-video clock uncalibrated.",
+    "Spectral flux transient is not a classified racket/net/floor sound.",
+    "Small selected sample and nearby controls; no precision or causal scoring claim."
+  ],
+  "scoreEligible": false
+}

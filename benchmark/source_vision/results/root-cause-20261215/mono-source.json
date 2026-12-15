@@ -1,0 +1,1192 @@
+{
+  "sourcePositions": 9976,
+  "monoGaps": {
+    "40\u201360ms": 2642,
+    "20ms": 28197,
+    "80\u2013120ms": 1091,
+    "140\u2013500ms": 867,
+    ">500ms": 53
+  },
+  "results": {
+    "mono": {
+      "positions": 32851,
+      "awards": [
+        {
+          "t": 6.84,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 16.46,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 24.04,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 27.34,
+          "winnerSide": 1,
+          "reason": "winner"
+        },
+        {
+          "t": 37.4,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 41.1,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 62.62,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 70.96,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 82.8,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 86.96,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 91.82,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 105.56,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 113.98,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 127.72,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 137.74,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 181.84,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 196.02,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 215.04,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 216.86,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 233.12,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 237.86,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 264.04,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 275.24,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 279.94,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 282.24,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 297.52,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 306.14,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 307.6,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 317.24,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 326.64,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 331.88,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 356.98,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 359.16,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 367.98,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 373.98,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 374.12,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 388.64,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 405.78,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 419.6,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 422.54,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 429.16,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 431.74,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 436.14,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 449.88,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 478.04,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 495.3,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 502.76,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 505.74,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 511.32,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 525.42,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 527.5,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 532.84,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 543.24,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 560.26,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 561.2,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 597.38,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 602.28,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 611.9,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 618.7,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 621.16,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 645.26,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 648.12,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 653.9,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 656.3,
+          "winnerSide": 1,
+          "reason": "winner"
+        },
+        {
+          "t": 656.4,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 674.42,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 680.16,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 691.7,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 713.72,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 717.92,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 743.6,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 749.92,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 754.82,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 775.4,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 816.0,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 827.06,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 841.78,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 843.94,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 867.26,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 875.28,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 876.78,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 886.46,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 886.72,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 888.72,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 898.22,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 913.78,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 915.78,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 917.82,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 930.06,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 937.96,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 938.16,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 948.42,
+          "winnerSide": 1,
+          "reason": "winner"
+        },
+        {
+          "t": 948.54,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 954.68,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 955.74,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 993.08,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 1003.86,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 1014.22,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 1021.38,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 1031.3,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 1050.02,
+          "winnerSide": 1,
+          "reason": "out"
+        }
+      ],
+      "unknown": 30,
+      "matches": [
+        {
+          "id": 2,
+          "t": 36.9,
+          "historicalWinner": 1,
+          "monoFrames": 57,
+          "sourceFrames": 34,
+          "samePixels": 34,
+          "nearest": {
+            "t": 37.4,
+            "winnerSide": -1,
+            "reason": "net"
+          },
+          "match": false
+        },
+        {
+          "id": 10,
+          "t": 157.2,
+          "historicalWinner": 1,
+          "monoFrames": 34,
+          "sourceFrames": 34,
+          "samePixels": 0,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 12,
+          "t": 196.1,
+          "historicalWinner": 1,
+          "monoFrames": 71,
+          "sourceFrames": 48,
+          "samePixels": 46,
+          "nearest": {
+            "t": 196.02,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        },
+        {
+          "id": 17,
+          "t": 304.76,
+          "historicalWinner": -1,
+          "monoFrames": 39,
+          "sourceFrames": 16,
+          "samePixels": 16,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 20,
+          "t": 356.64,
+          "historicalWinner": 1,
+          "monoFrames": 64,
+          "sourceFrames": 46,
+          "samePixels": 43,
+          "nearest": {
+            "t": 356.98,
+            "winnerSide": -1,
+            "reason": "net"
+          },
+          "match": false
+        },
+        {
+          "id": 22,
+          "t": 393.58500000000004,
+          "historicalWinner": 1,
+          "monoFrames": 55,
+          "sourceFrames": 17,
+          "samePixels": 17,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 36,
+          "t": 677.345,
+          "historicalWinner": 1,
+          "monoFrames": 54,
+          "sourceFrames": 35,
+          "samePixels": 35,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 52,
+          "t": 1020.915,
+          "historicalWinner": 1,
+          "monoFrames": 74,
+          "sourceFrames": 44,
+          "samePixels": 43,
+          "nearest": {
+            "t": 1021.38,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        }
+      ]
+    },
+    "mono_stereo_mask": {
+      "positions": 9873,
+      "awards": [
+        {
+          "t": 24.04,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 34.26,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 89.06,
+          "winnerSide": 1,
+          "reason": "winner"
+        },
+        {
+          "t": 105.72,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 137.74,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 158.8,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 182.12,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 196.02,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 275.24,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 357.28,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 419.94,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 422.56,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 432.06,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 474.78,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 532.88,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 564.1,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 612.16,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 619.18,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 645.26,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 675.36,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 680.16,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 692.36,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 721.34,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 755.6,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 787.68,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 875.28,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 886.84,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 930.52,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 937.96,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 948.42,
+          "winnerSide": 1,
+          "reason": "winner"
+        },
+        {
+          "t": 954.78,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 955.76,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 993.08,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 1019.16,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 1021.78,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 1050.02,
+          "winnerSide": 1,
+          "reason": "out"
+        }
+      ],
+      "unknown": 18,
+      "matches": [
+        {
+          "id": 2,
+          "t": 36.9,
+          "historicalWinner": 1,
+          "monoFrames": 57,
+          "sourceFrames": 34,
+          "samePixels": 34,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 10,
+          "t": 157.2,
+          "historicalWinner": 1,
+          "monoFrames": 34,
+          "sourceFrames": 34,
+          "samePixels": 0,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 12,
+          "t": 196.1,
+          "historicalWinner": 1,
+          "monoFrames": 71,
+          "sourceFrames": 48,
+          "samePixels": 46,
+          "nearest": {
+            "t": 196.02,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        },
+        {
+          "id": 17,
+          "t": 304.76,
+          "historicalWinner": -1,
+          "monoFrames": 39,
+          "sourceFrames": 16,
+          "samePixels": 16,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 20,
+          "t": 356.64,
+          "historicalWinner": 1,
+          "monoFrames": 64,
+          "sourceFrames": 46,
+          "samePixels": 43,
+          "nearest": {
+            "t": 357.28,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        },
+        {
+          "id": 22,
+          "t": 393.58500000000004,
+          "historicalWinner": 1,
+          "monoFrames": 55,
+          "sourceFrames": 17,
+          "samePixels": 17,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 36,
+          "t": 677.345,
+          "historicalWinner": 1,
+          "monoFrames": 54,
+          "sourceFrames": 35,
+          "samePixels": 35,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 52,
+          "t": 1020.915,
+          "historicalWinner": 1,
+          "monoFrames": 74,
+          "sourceFrames": 44,
+          "samePixels": 43,
+          "nearest": {
+            "t": 1021.78,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        }
+      ]
+    },
+    "source_pixels": {
+      "positions": 9976,
+      "awards": [
+        {
+          "t": 24.04,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 34.26,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 89.06,
+          "winnerSide": 1,
+          "reason": "winner"
+        },
+        {
+          "t": 105.72,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 137.74,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 158.8,
+          "winnerSide": -1,
+          "reason": "net"
+        },
+        {
+          "t": 182.12,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 196.02,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 275.24,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 357.24,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 367.66,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 419.94,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 422.56,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 432.06,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 474.78,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 532.88,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 564.1,
+          "winnerSide": -1,
+          "reason": "out"
+        },
+        {
+          "t": 612.16,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 619.18,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 645.26,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 675.36,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 680.16,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 692.36,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 721.34,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 755.6,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 787.68,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 875.28,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 886.84,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 930.52,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 937.96,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 948.42,
+          "winnerSide": 1,
+          "reason": "winner"
+        },
+        {
+          "t": 954.78,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 955.76,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 993.08,
+          "winnerSide": -1,
+          "reason": "winner"
+        },
+        {
+          "t": 1019.16,
+          "winnerSide": 1,
+          "reason": "out"
+        },
+        {
+          "t": 1021.78,
+          "winnerSide": 1,
+          "reason": "net"
+        },
+        {
+          "t": 1050.02,
+          "winnerSide": 1,
+          "reason": "out"
+        }
+      ],
+      "unknown": 17,
+      "matches": [
+        {
+          "id": 2,
+          "t": 36.9,
+          "historicalWinner": 1,
+          "monoFrames": 57,
+          "sourceFrames": 34,
+          "samePixels": 34,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 10,
+          "t": 157.2,
+          "historicalWinner": 1,
+          "monoFrames": 34,
+          "sourceFrames": 34,
+          "samePixels": 0,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 12,
+          "t": 196.1,
+          "historicalWinner": 1,
+          "monoFrames": 71,
+          "sourceFrames": 48,
+          "samePixels": 46,
+          "nearest": {
+            "t": 196.02,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        },
+        {
+          "id": 17,
+          "t": 304.76,
+          "historicalWinner": -1,
+          "monoFrames": 39,
+          "sourceFrames": 16,
+          "samePixels": 16,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 20,
+          "t": 356.64,
+          "historicalWinner": 1,
+          "monoFrames": 64,
+          "sourceFrames": 46,
+          "samePixels": 43,
+          "nearest": {
+            "t": 357.24,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        },
+        {
+          "id": 22,
+          "t": 393.58500000000004,
+          "historicalWinner": 1,
+          "monoFrames": 55,
+          "sourceFrames": 17,
+          "samePixels": 17,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 36,
+          "t": 677.345,
+          "historicalWinner": 1,
+          "monoFrames": 54,
+          "sourceFrames": 35,
+          "samePixels": 35,
+          "nearest": null,
+          "match": false
+        },
+        {
+          "id": 52,
+          "t": 1020.915,
+          "historicalWinner": 1,
+          "monoFrames": 74,
+          "sourceFrames": 44,
+          "samePixels": 43,
+          "nearest": {
+            "t": 1021.78,
+            "winnerSide": 1,
+            "reason": "net"
+          },
+          "match": true
+        }
+      ]
+    }
+  },
+  "seconds": 12.420871531998273,
+  "limitations": [
+    "Same external 2D heuristic, same player context, input masks differ. Original Panasonic pixels, not SWOOSH camera images.",
+    "Input track identities and source stereo hypotheses are not verified; earlier source may choose a different raw pixel.",
+    "Historical 8 labels incomplete, nearest time +/-1s and physical side only; no match score."
+  ]
+}

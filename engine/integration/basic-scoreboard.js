@@ -51,6 +51,14 @@ function createScoreMachine({started=false,nearTeam=null,rule='advantage',setsTo
    if(![0,1].includes(e.nearTeam)||!trusted(e))return stop('unknown_side_map');
    nearTeam=e.nearTeam;return true;
   }
+  // Physical side mapping is a setup command in the experimental lane,
+  // not a verified sensor fact or a scoring event. Permit initial binding
+  // and explicit confirmation after the expected side change only.
+  if(estimated&&e.kind==='side_map'){
+   if(!started||![0,1].includes(e.nearTeam)||e.source!=='user_game_setup'||
+      e.confirmed!==false||e.scoreEligible!==false||nearTeam!==null&&nearTeam!==e.nearTeam)return stop('conflicting_estimated_side_map');
+   nearTeam=e.nearTeam;return true;
+  }
   const ordinary=e.status==='ordinary_point_resolved'&&e.source==='ordinary_score_local_evidence'&&e.confirmed===true&&e.scoreEligible===true&&!e.estimated&&e.mode!=='estimated';
   const estimate=e.kind==='estimate'&&e.confirmed===false&&e.scoreEligible===false&&e.source==='video_estimate';
   if(!(estimated?estimate:ordinary)||!proof(e.proof)||![-1,1].includes(e.winnerSide)||!text(e.ballId))return stop('unresolved_point');
@@ -134,6 +142,10 @@ function createEstimatedScoreboard(config){
  function markGap({id,t,readyAt,ballId=null,reason='unresolved_score_continuity'}){
   return record({kind:'unresolved_point',id,t,readyAt,ballId,reason});
  }
- return {submitEstimate,markGap,freeze,snapshot,journal:()=>copy(history)};
+ function submitSideMap({id,t,readyAt,nearTeam}){
+  if(![0,1].includes(nearTeam))throw Error('invalid estimated side map');
+  return record({kind:'side_map',id,t,readyAt,nearTeam,source:'user_game_setup',confirmed:false,scoreEligible:false});
+ }
+ return {submitEstimate,submitSideMap,markGap,freeze,snapshot,journal:()=>copy(history)};
 }
 module.exports={createBasicScoreboard,createEstimatedScoreboard,formatPoints,replayBasicScore};
