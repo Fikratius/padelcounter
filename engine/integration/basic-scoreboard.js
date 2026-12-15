@@ -98,13 +98,42 @@ function replayBasicScore(events,config){
 }
 
 function createEstimatedScoreboard(config){
- const board=createScoreMachine(config,true);
- function submitEstimate(e){
-  if(!e||e.confirmed===true||e.scoreEligible===true||!text(e.reason))throw Error('invalid estimate');
-  const {id,ballId,t,readyAt,winnerSide,reason,proof}=e;
-  return board.submit({kind:'estimate',source:'video_estimate',confirmed:false,scoreEligible:false,id,ballId,t,readyAt,winnerSide,reason,proof});
+ const settings={...config},rows=new Map(),history=[],seen=new Set();
+ let board=createScoreMachine(settings,true),sealed=false;
+ function snapshot(){
+  const q=board.snapshot(),applied=new Set(q.pointResults.map(e=>e.id));
+  return {...q,pendingIds:[...rows.values()].filter(e=>e.kind==='unresolved_point'||e.kind==='estimate'&&!applied.has(e.id)).map(e=>e.id)};
  }
- function markGap({id,t,readyAt}){return board.submit({kind:'unresolved_point',id,t,readyAt});}
- return {submitEstimate,markGap,freeze:board.freeze,snapshot:board.snapshot};
+ function freeze(reason){sealed=true;board.freeze(reason);return snapshot();}
+ function rebuild(){
+  board=createScoreMachine(settings,true);
+  const ordered=[...rows.values()].sort((a,b)=>a.t-b.t);
+  for(let i=0;i<ordered.length;i++){
+   const e=ordered[i];
+   if(e.t===ordered[i+1]?.t){board.freeze('ambiguous_event_order');break;}
+   if(!board.apply(e)){if(!board.snapshot().reason)board.freeze('unresolved_score_continuity');break;}
+  }
+ }
+ function record(e){
+  if(!text(e.id)||!Number.isFinite(e.t)||e.t<0||!Number.isFinite(e.readyAt)||e.readyAt<e.t)throw Error('invalid estimate journal clock');
+  if(sealed)return snapshot();
+  const sig=signature(e);if(seen.has(sig))return snapshot();
+  const prior=rows.get(e.id);
+  if(prior){
+   if(prior.kind!=='unresolved_point'||e.kind!=='estimate'||prior.ballId&&prior.ballId!==e.ballId)return freeze('conflicting_duplicate');
+   if([...rows.values()].some(q=>q!==prior&&(q.t-prior.t)*(q.t-e.t)<=0))return freeze('conflicting_repair_order');
+  }
+  if(e.kind==='estimate'&&[...rows.values()].some(q=>q.id!==e.id&&q.ballId===e.ballId))return freeze('duplicate_rally');
+  rows.set(e.id,copy(e));history.push(copy(e));seen.add(sig);rebuild();return snapshot();
+ }
+ function submitEstimate(e){
+  if(!e||e.confirmed===true||e.scoreEligible===true||!text(e.reason)||!proof(e.proof)||!text(e.ballId)||![-1,1].includes(e.winnerSide))throw Error('invalid estimate');
+  const {id,ballId,t,readyAt,winnerSide,reason,proof:p}=e;
+  return record({kind:'estimate',source:'video_estimate',confirmed:false,scoreEligible:false,id,ballId,t,readyAt,winnerSide,reason,proof:p});
+ }
+ function markGap({id,t,readyAt,ballId=null,reason='unresolved_score_continuity'}){
+  return record({kind:'unresolved_point',id,t,readyAt,ballId,reason});
+ }
+ return {submitEstimate,markGap,freeze,snapshot,journal:()=>copy(history)};
 }
 module.exports={createBasicScoreboard,createEstimatedScoreboard,formatPoints,replayBasicScore};

@@ -7,7 +7,7 @@ const {uniqueStereo,valid,ray}=require('../vision/ray-flight');
 const norm=x=>Math.hypot(...x),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const finite=Number.isFinite;
 function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}){
- let last=-Infinity,lastScan=-Infinity,active=null,rows=[],pending=null,lastAward=-Infinity,anchor=null;
+ let last=-Infinity,lastScan=-Infinity,active=null,rows=[],pending=null,lastAward=-Infinity,anchor=null,serveCrossing=null;
  const decisions=[],reviews=[],counts={frames:0,exchangeStarts:0,scans:0,netFits:0,monoFits:0,monoEstimates:0,doubleBounceEstimates:0,doubleBounceRejected:0,monoContinuationFrames:0,floorMissing:0,contradictions:0,estimates:0,reviews:0};
  function review(f,reason){
   const e={kind:'review',id:'review:'+active.id,t:f.t,readyAt:f.readyAt,reason,attemptId:active.id,winnerSide:null,confirmed:false,scoreEligible:false};
@@ -18,11 +18,24 @@ function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}
   let unresolved=null;
   for(const e of boundaries){
    if(!finite(e.readyAt)||e.readyAt>f.readyAt||e.t>f.t)continue;
-   if(e.kind==='rally_start_candidate'&&e.reason==='opposing_inward_flights'){
+   // A tracked serve crossing consumes segmentation's one start event.
+   // Wait for opposing flights on that same attempt before opening it.
+   if(e.kind==='serve_attempt_candidate'||e.kind==='rally_start_candidate'||
+      (e.kind==='rally_end_candidate'&&e.attemptId===serveCrossing?.attemptId))serveCrossing=null;
+   if(e.kind==='rally_start_candidate'&&e.serveObserved&&e.trackId!=null&&e.attemptId&&e.reason==null){
+    serveCrossing=e;
+    continue;
+   }
+   const afterCrossing=e.kind==='exchange_candidate'&&serveCrossing&&e.attemptId===serveCrossing.attemptId&&
+    e.t>=serveCrossing.t&&e.departures?.length===2&&[-1,1].includes(e.departures[0].side)&&e.departures[0].side===-e.departures[1].side;
+   if(afterCrossing||e.kind==='rally_start_candidate'&&e.reason==='opposing_inward_flights'){
+    const start=afterCrossing?serveCrossing:e;
+    serveCrossing=null;
     if(active&&active.id===e.attemptId)continue;
     if(active)unresolved=review(f,'new_exchange_before_resolution');
-    active={id:e.attemptId,t:e.t,readyAt:e.readyAt,proof:[e.id]};pending=null;anchor=null;counts.exchangeStarts++;
-   }else if(e.kind==='exchange_candidate'&&active?.id===e.attemptId){
+    active={id:e.attemptId,t:start.t,readyAt:e.readyAt,proof:[start.id]};pending=null;anchor=null;counts.exchangeStarts++;
+   }
+   if(e.kind==='exchange_candidate'&&active?.id===e.attemptId){
     active.lastExchange=e.t;active.lastSupport=f.t;active.side=e.departures?.at(-1)?.side??null;active.proof.push(e.id);
    }else if(e.kind==='serve_attempt_candidate'&&active&&e.t>active.t){unresolved=review(f,'new_serve_before_resolution');}
   }

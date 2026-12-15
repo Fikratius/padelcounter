@@ -84,3 +84,36 @@ console.log('Mixed six-point game and missing-middle-point freeze passed');
  assert.equal(bad.counts.monoContinuationFrames,0);
  console.log('Anchored mono continuation: 11 fresh frames, stale anchor and displaced bearings rejected');
 }
+
+// A tracked serve can cross the net before segmentation sees the return.
+// The return must open the same exchange as it would without the serve cue.
+{
+ const {createRallySegmentation}=require('../engine/integration/rally-segmentation');
+ const {createAutomaticScoreFlow}=require('../engine/integration/automatic-score-flow');
+ function replay(withServe,changeAttempt=false){
+  const seg=createRallySegmentation(),flow=createAutomaticScoreFlow();
+  for(const [t,y] of [[.04,3],[.09,3.8],[.14,4.6],[.48,9.3],[.54,9.8],[.59,10.4],[.64,11.2],[1,15],[1.05,14.4],[1.1,13.8],[1.5,6],[1.55,6.6],[1.6,7.2]]){
+   const f={t,readyAt:t+.1,selected:{observed:true,sigma:.02,xyz:[3,y,.9],observationIds:[t+'/a',t+'/b'],trackId:1},
+    serveCue:withServe&&t===.04?{kind:'serve_departure_candidate',t:0,side:-1,readyAt:.12}:null};
+   const events=seg.push(f);
+   flow.push(f,events.map(e=>changeAttempt&&e.kind==='exchange_candidate'?{...e,attemptId:'other'}:e));
+   if(t<1.1)assert.equal(flow.report().counts.exchangeStarts,0,'a crossing alone cannot open an exchange');
+  }
+  assert.equal(seg.report().counts.rally_start_candidate,1);
+  assert.equal(seg.report().counts.exchange_candidate,2);
+  assert.equal(flow.report().counts.estimates,0);
+  return flow.report().counts.exchangeStarts;
+ }
+ assert.equal(replay(false),1);
+ assert.equal(replay(true),1);
+ assert.equal(replay(true,true),0);
+}
+
+// Successful optical estimates close only their matching advisory attempts.
+{
+ const q=test(false,[-1,1,-1,1,-1,-1]);
+ assert.equal(q.report.segmentation.counts.outcome_linked_candidate,6);
+ assert.equal(q.report.segmentation.attempts.filter(a=>a.estimatedOutcome).length,6);
+ assert.equal(q.report.display.ordinaryScore.pointCount,0);
+ console.log('Outcome feedback closes six matching advisory attempts, not the verified lane');
+}

@@ -199,7 +199,19 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
   }
   return events.slice(offset);
  }
+ // Feedback closes only the matching advisory attempt. Do not recast an
+ // estimated outcome as a certified rally boundary or an official score.
+ function acceptOutcome(e){
+  if(!active||!e||e.id!=='auto:'+active.id||e.source!=='video_estimate'||e.confirmed!==false||e.scoreEligible!==false||
+     ![-1,1].includes(e.winnerSide)||!finite(e.t)||e.t<active.start||e.t>last||!finite(e.readyAt)||e.readyAt>watermark||e.readyAt<e.t||
+     active.estimatedOutcome)return null;
+  active.estimatedOutcome={id:e.id,t:e.t,winnerSide:e.winnerSide,confirmed:false};
+  active.endCandidate??={earliest:e.t,latest:last};
+  priorDeparture=null;firstFlight=null;lastEnd=last;
+  setPhase('end_candidate',last);
+  return emit('outcome_linked_candidate',e.t,watermark,{attemptId:active.id,outcomeId:e.id,conditionalWinnerSide:e.winnerSide,identityCertified:false});
+ }
  function report(){return {frames,phase,events:JSON.parse(JSON.stringify(events)),attempts:JSON.parse(JSON.stringify(attempts)),intervals:[...intervals,...(interval?[{...interval,end:last}]:[])],counts:{...counts},officialScore:null,scoreEligible:false,limitations:['Position-only player proposals cannot establish player identities or legal service.','Pause and rally boundaries are candidates, never certified points.','No future reference winners are used.']};}
- return {push,report};
+ return {push,acceptOutcome,report};
 }
 module.exports={createRallySegmentation};

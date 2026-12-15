@@ -1,0 +1,385 @@
+{
+  "snapshot": {
+    "mode": "estimated",
+    "estimated": true,
+    "confirmed": false,
+    "scoreEligible": false,
+    "status": "review",
+    "reason": "unresolved_score_continuity",
+    "stale": true,
+    "points": null,
+    "displayPoints": null,
+    "games": null,
+    "sets": null,
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": null,
+    "pointCount": 0,
+    "pointResults": [],
+    "fullRefereeCertified": false,
+    "pendingIds": [
+      "auto:exchange:8",
+      "auto:exchange:24",
+      "auto:exchange:56",
+      "auto:exchange:87",
+      "auto:exchange:94",
+      "auto:exchange:121",
+      "auto:exchange:126",
+      "auto:exchange:142",
+      "auto:exchange:149",
+      "auto:exchange:157",
+      "auto:exchange:171",
+      "auto:exchange:187",
+      "auto:exchange:190",
+      "auto:exchange:199",
+      "auto:exchange:217",
+      "auto:exchange:221",
+      "auto:exchange:235",
+      "auto:exchange:245",
+      "auto:exchange:249",
+      "auto:exchange:267",
+      "auto:exchange:277",
+      "auto:exchange:286",
+      "auto:exchange:294",
+      "auto:exchange:309",
+      "auto:exchange:321",
+      "auto:exchange:326",
+      "auto:exchange:331",
+      "auto:exchange:351",
+      "auto:exchange:363",
+      "auto:exchange:369",
+      "auto:exchange:402",
+      "auto:exchange:412",
+      "auto:exchange:434",
+      "auto:exchange:448",
+      "auto:exchange:456",
+      "auto:exchange:459",
+      "auto:exchange:467",
+      "auto:exchange:481",
+      "auto:exchange:489",
+      "auto:exchange:494"
+    ]
+  },
+  "journal": [
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:8",
+      "t": 53.68,
+      "readyAt": 54.03,
+      "ballId": "auto-ball:exchange:8",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:24",
+      "t": 94,
+      "readyAt": 94.35,
+      "ballId": "auto-ball:exchange:24",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:56",
+      "t": 279.16,
+      "readyAt": 279.51000000000005,
+      "ballId": "auto-ball:exchange:56",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:87",
+      "t": 573.44,
+      "readyAt": 573.7900000000001,
+      "ballId": "auto-ball:exchange:87",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:94",
+      "t": 648,
+      "readyAt": 648.35,
+      "ballId": "auto-ball:exchange:94",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:121",
+      "t": 827.14,
+      "readyAt": 827.49,
+      "ballId": "auto-ball:exchange:121",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:126",
+      "t": 854.4,
+      "readyAt": 854.75,
+      "ballId": "auto-ball:exchange:126",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:142",
+      "t": 997.18,
+      "readyAt": 997.53,
+      "ballId": "auto-ball:exchange:142",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:149",
+      "t": 1023.76,
+      "readyAt": 1024.11,
+      "ballId": "auto-ball:exchange:149",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:157",
+      "t": 1058.64,
+      "readyAt": 1058.99,
+      "ballId": "auto-ball:exchange:157",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:171",
+      "t": 1172.66,
+      "readyAt": 1173.01,
+      "ballId": "auto-ball:exchange:171",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:187",
+      "t": 1404.54,
+      "readyAt": 1404.8899999999999,
+      "ballId": "auto-ball:exchange:187",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:190",
+      "t": 1413,
+      "readyAt": 1413.35,
+      "ballId": "auto-ball:exchange:190",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:199",
+      "t": 1473.1,
+      "readyAt": 1473.4499999999998,
+      "ballId": "auto-ball:exchange:199",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:217",
+      "t": 1660.36,
+      "readyAt": 1660.7099999999998,
+      "ballId": "auto-ball:exchange:217",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:221",
+      "t": 1666.86,
+      "readyAt": 1667.2099999999998,
+      "ballId": "auto-ball:exchange:221",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:235",
+      "t": 1850.56,
+      "readyAt": 1850.9099999999999,
+      "ballId": "auto-ball:exchange:235",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:245",
+      "t": 1932.54,
+      "readyAt": 1932.8899999999999,
+      "ballId": "auto-ball:exchange:245",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:249",
+      "t": 1974.9,
+      "readyAt": 1975.25,
+      "ballId": "auto-ball:exchange:249",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:267",
+      "t": 2261.52,
+      "readyAt": 2261.87,
+      "ballId": "auto-ball:exchange:267",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:277",
+      "t": 2406.32,
+      "readyAt": 2406.67,
+      "ballId": "auto-ball:exchange:277",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:286",
+      "t": 2420.16,
+      "readyAt": 2420.5099999999998,
+      "ballId": "auto-ball:exchange:286",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:294",
+      "t": 2507.02,
+      "readyAt": 2507.37,
+      "ballId": "auto-ball:exchange:294",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:309",
+      "t": 2661.46,
+      "readyAt": 2661.81,
+      "ballId": "auto-ball:exchange:309",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:321",
+      "t": 2783.32,
+      "readyAt": 2783.67,
+      "ballId": "auto-ball:exchange:321",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:326",
+      "t": 2822.14,
+      "readyAt": 2822.49,
+      "ballId": "auto-ball:exchange:326",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:331",
+      "t": 2861.52,
+      "readyAt": 2861.87,
+      "ballId": "auto-ball:exchange:331",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:351",
+      "t": 3028.52,
+      "readyAt": 3028.87,
+      "ballId": "auto-ball:exchange:351",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:363",
+      "t": 3184.82,
+      "readyAt": 3185.17,
+      "ballId": "auto-ball:exchange:363",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:369",
+      "t": 3222.78,
+      "readyAt": 3223.13,
+      "ballId": "auto-ball:exchange:369",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:402",
+      "t": 3573.16,
+      "readyAt": 3573.5099999999998,
+      "ballId": "auto-ball:exchange:402",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:412",
+      "t": 3641.1,
+      "readyAt": 3641.45,
+      "ballId": "auto-ball:exchange:412",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:434",
+      "t": 3836.06,
+      "readyAt": 3836.41,
+      "ballId": "auto-ball:exchange:434",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:448",
+      "t": 3974.34,
+      "readyAt": 3974.69,
+      "ballId": "auto-ball:exchange:448",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:456",
+      "t": 4000.94,
+      "readyAt": 4001.29,
+      "ballId": "auto-ball:exchange:456",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:459",
+      "t": 4013.84,
+      "readyAt": 4014.19,
+      "ballId": "auto-ball:exchange:459",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:467",
+      "t": 4059.88,
+      "readyAt": 4060.23,
+      "ballId": "auto-ball:exchange:467",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:481",
+      "t": 4216.38,
+      "readyAt": 4216.7300000000005,
+      "ballId": "auto-ball:exchange:481",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:489",
+      "t": 4251.66,
+      "readyAt": 4252.01,
+      "ballId": "auto-ball:exchange:489",
+      "reason": "exchange_timeout_without_outcome"
+    },
+    {
+      "kind": "unresolved_point",
+      "id": "auto:exchange:494",
+      "t": 4272.3,
+      "readyAt": 4272.650000000001,
+      "ballId": "auto-ball:exchange:494",
+      "reason": "exchange_timeout_without_outcome"
+    }
+  ]
+}

@@ -174,3 +174,20 @@ assert.throws(()=>formatPoints([-1,0]));
  assert.deepEqual(j.snapshot().setScores,[[7,6]]);
 }
 console.log('Ordinary journal: delayed evidence, gap repair, side mapping, duplicates, estimates, golden point and tie-break passed');
+
+// The provisional lane retains late decisions, but never promotes them.
+{
+ const s=createEstimatedScoreboard(initial);
+ s.submitEstimate(estimate(1,1));
+ const e=estimate(2,-1);
+ s.markGap({id:e.id,ballId:e.ballId,t:e.t,readyAt:e.readyAt});
+ const waiting=s.submitEstimate(estimate(3,1));
+ assert.deepEqual(waiting.displayPoints,['0','15']);
+ assert.equal(waiting.stale,true);assert.equal(waiting.pendingIds.length,2);
+ const fixed=s.submitEstimate({...e,readyAt:4});
+ assert.deepEqual(fixed.displayPoints,['15','30']);
+ assert.equal(fixed.pointCount,3);assert.equal(fixed.confirmed,false);
+ assert.equal(fixed.scoreEligible,false);assert.equal(fixed.pendingIds.length,0);
+ assert.equal(s.journal().length,4);
+ console.log('Estimated journal: gap, queued later estimate, replay 15–30, no certification');
+}

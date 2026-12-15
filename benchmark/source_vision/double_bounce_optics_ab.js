@@ -8,8 +8,8 @@ const {camerasForMount}=require('../../engine/vision/observability');
 const {optics,projectFrame}=require('./optical_recovery_full');
 const api=optics(),cs=api.makeSwoosh14(.12,25).map(c=>({...c,position:api.V(.015+(c.s===1?.06:0),c.position.y,c.position.z)}));
 const rig=camerasForMount(1),ids={'П1':'1:0','П2':'1:1','Л1':'-1:0','Л2':'-1:1'};
-function run(mode,receivingSide,xc){
- const r=createLiveRuntime({automaticScore:true,doubleBounceScore:true,monoNetDrop:true,estimatedScoreConfig:{started:true,nearTeam:0},graphPeriod:1,graphPaths:1});
+function run(mode,receivingSide,xc,mixedBounceScore=false){
+ const r=createLiveRuntime({automaticScore:true,doubleBounceScore:true,mixedBounceScore,monoNetDrop:true,estimatedScoreConfig:{started:true,nearTeam:0},graphPeriod:1,graphPaths:1});
  const updates=[],visible={source:0,mono:0,stereo:0,blind:0,nearFloor:0,nearFloorStereo:0};
  for(let i=0;i<200;i++){
   const t=i*.02;let p=null,s=receivingSide;
@@ -27,9 +27,10 @@ function run(mode,receivingSide,xc){
   if(q.autoEstimate)updates.push({kind:q.autoEstimate.kind??'estimate',winnerSide:q.autoEstimate.winnerSide,reason:q.autoEstimate.reason,t:q.autoEstimate.t,score:r.display().estimatedScore.displayPoints});
  }
  const q=r.report();
- return {mode,receivingSide,xc,visible,updates,counts:q.automaticScore.counts,bounce:q.terminalBounce.counts,display:q.display.estimatedScore};
+ return {mode,mixedBounceScore,receivingSide,xc,visible,updates,counts:q.automaticScore.counts,bounce:q.terminalBounce.counts,mixedBounce:q.mixedBounce?.counts??null,display:q.display.estimatedScore};
 }
 const rows=[];
 for(const side of [-1,1])for(const x of [3.5,4,5,6,6.5])for(const mode of ['ideal','qualified'])rows.push(run(mode,side,x));
-const summary={rows,idealCorrect:rows.filter(q=>q.mode==='ideal'&&q.updates.some(e=>e.winnerSide===-q.receivingSide)).length,qualifiedCorrect:rows.filter(q=>q.mode==='qualified'&&q.updates.some(e=>e.winnerSide===-q.receivingSide)).length,limitations:['Deterministic authored fragments at five x positions on both halves; no true image detector or people.','Same nominal one-sided geometry, partial visibility and pixel gate.','Only estimated score, not ordinary or strict referee.']};
-fs.writeFileSync(process.argv[2],JSON.stringify(summary,null,2));console.log(JSON.stringify({idealCorrect:summary.idealCorrect,qualifiedCorrect:summary.qualifiedCorrect,qualified:rows.filter(q=>q.mode==='qualified').map(q=>({side:q.receivingSide,x:q.xc,visible:q.visible,bounce:q.bounce.doubleBounce,awards:q.display.pointCount}))}));
+for(const side of [-1,1])for(const x of [3.5,4,5,6,6.5])rows.push(run('qualified',side,x,true));
+const summary={rows,idealCorrect:rows.filter(q=>q.mode==='ideal'&&q.updates.some(e=>e.winnerSide===-q.receivingSide)).length,qualifiedCorrect:rows.filter(q=>q.mode==='qualified'&&!q.mixedBounceScore&&q.updates.some(e=>e.winnerSide===-q.receivingSide)).length,mixedCorrect:rows.filter(q=>q.mixedBounceScore&&q.updates.some(e=>e.winnerSide===-q.receivingSide)).length,limitations:['Deterministic authored fragments at five x positions on both halves; no true image detector or people.','Same nominal one-sided geometry, partial visibility and pixel gate.','Only estimated score, not ordinary or strict referee.']};
+fs.writeFileSync(process.argv[2],JSON.stringify(summary,null,2));console.log(JSON.stringify({idealCorrect:summary.idealCorrect,qualifiedCorrect:summary.qualifiedCorrect,mixedCorrect:summary.mixedCorrect,qualified:rows.filter(q=>q.mode==='qualified').map(q=>({side:q.receivingSide,x:q.xc,visible:q.visible,bounce:q.bounce.doubleBounce,awards:q.display.pointCount}))}));
