@@ -1,0 +1,19 @@
+{
+  "frames": 219402,
+  "counts": {
+    "scans": 1748,
+    "depth_or_residual": 1746,
+    "holdout": 2
+  },
+  "endpointAgreement35cm": 0,
+  "checked": 0,
+  "events": [],
+  "checks": [],
+  "scoreEligible": false,
+  "limitations": [
+    "Projection source is not independent truth.",
+    "No actual camera imagery.",
+    "Model-only depth not admitted to the score.",
+    "No reference winners used."
+  ]
+}

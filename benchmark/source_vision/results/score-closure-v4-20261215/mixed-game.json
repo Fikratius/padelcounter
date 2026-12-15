@@ -1,0 +1,459 @@
+{
+  "patterns": [
+    "net",
+    "bounce",
+    "net",
+    "bounce",
+    "net",
+    "net"
+  ],
+  "visibility": [
+    {
+      "mode": "net",
+      "source": 38,
+      "mono": 13,
+      "stereo": 16,
+      "blind": 9
+    },
+    {
+      "mode": "bounce",
+      "source": 60,
+      "mono": 0,
+      "stereo": 60,
+      "blind": 0
+    },
+    {
+      "mode": "net",
+      "source": 38,
+      "mono": 13,
+      "stereo": 16,
+      "blind": 9
+    },
+    {
+      "mode": "bounce",
+      "source": 60,
+      "mono": 0,
+      "stereo": 60,
+      "blind": 0
+    },
+    {
+      "mode": "net",
+      "source": 38,
+      "mono": 13,
+      "stereo": 16,
+      "blind": 9
+    },
+    {
+      "mode": "net",
+      "source": 38,
+      "mono": 13,
+      "stereo": 16,
+      "blind": 9
+    }
+  ],
+  "updates": [
+    {
+      "point": 1,
+      "kind": "estimate",
+      "winnerSide": 1,
+      "reason": "mono_net_drop_projected_floor_estimate",
+      "t": 1.5572391076823215,
+      "readyAt": 1.81,
+      "score": [
+        "0",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ]
+    },
+    {
+      "point": 2,
+      "kind": "estimate",
+      "winnerSide": -1,
+      "reason": "continuous_double_bounce_after_exchange_estimate",
+      "t": 5.8,
+      "readyAt": 5.91,
+      "score": [
+        "15",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ]
+    },
+    {
+      "point": 3,
+      "kind": "estimate",
+      "winnerSide": 1,
+      "reason": "mono_net_drop_projected_floor_estimate",
+      "t": 9.557239107682301,
+      "readyAt": 9.81,
+      "score": [
+        "15",
+        "30"
+      ],
+      "games": [
+        0,
+        0
+      ]
+    },
+    {
+      "point": 4,
+      "kind": "estimate",
+      "winnerSide": -1,
+      "reason": "continuous_double_bounce_after_exchange_estimate",
+      "t": 13.8,
+      "readyAt": 13.91,
+      "score": [
+        "30",
+        "30"
+      ],
+      "games": [
+        0,
+        0
+      ]
+    },
+    {
+      "point": 5,
+      "kind": "estimate",
+      "winnerSide": 1,
+      "reason": "mono_net_drop_projected_floor_estimate",
+      "t": 17.557239107682285,
+      "readyAt": 17.810000000000002,
+      "score": [
+        "30",
+        "40"
+      ],
+      "games": [
+        0,
+        0
+      ]
+    },
+    {
+      "point": 6,
+      "kind": "estimate",
+      "winnerSide": 1,
+      "reason": "mono_net_drop_projected_floor_estimate",
+      "t": 21.557239107682285,
+      "readyAt": 21.810000000000002,
+      "score": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        1
+      ]
+    }
+  ],
+  "counts": {
+    "frames": 1200,
+    "exchangeStarts": 6,
+    "scans": 28,
+    "netFits": 4,
+    "monoFits": 4,
+    "monoEstimates": 4,
+    "doubleBounceEstimates": 2,
+    "doubleBounceRejected": 0,
+    "monoContinuationFrames": 36,
+    "floorMissing": 0,
+    "contradictions": 0,
+    "estimates": 6,
+    "reviews": 0
+  },
+  "display": {
+    "mode": "estimated",
+    "estimated": true,
+    "confirmed": false,
+    "scoreEligible": false,
+    "status": "await_side_map",
+    "reason": "unknown_side_map",
+    "stale": true,
+    "points": [
+      0,
+      0
+    ],
+    "displayPoints": [
+      "0",
+      "0"
+    ],
+    "games": [
+      0,
+      1
+    ],
+    "sets": [
+      0,
+      0
+    ],
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": null,
+    "pointCount": 6,
+    "pointResults": [
+      {
+        "id": "auto:exchange:0",
+        "t": 1.5572391076823215,
+        "team": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": 1,
+        "ballId": "auto-ball:exchange:0",
+        "readyAt": 1.81,
+        "proof": [
+          "seg:0",
+          "seg:1",
+          "net-fit:1.2389473684210526",
+          "1.46/Л2",
+          "1.48/Л2",
+          "1.5/Л2",
+          "1.52/Л2"
+        ]
+      },
+      {
+        "id": "auto:exchange:4",
+        "t": 5.8,
+        "team": 0,
+        "reason": "continuous_double_bounce_after_exchange_estimate",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": -1,
+        "ballId": "auto-ball:exchange:4",
+        "readyAt": 5.91,
+        "proof": [
+          "seg:4",
+          "seg:5",
+          "5.34/П1",
+          "5.34/П2",
+          "5.36/П1",
+          "5.36/П2",
+          "5.38/П1",
+          "5.38/П2",
+          "5.4/П1",
+          "5.4/П2",
+          "5.42/П1",
+          "5.42/П2",
+          "5.4399999999999995/П1",
+          "5.4399999999999995/П2",
+          "5.46/П1",
+          "5.46/П2",
+          "5.74/П1",
+          "5.74/П2",
+          "5.76/П1",
+          "5.76/П2",
+          "5.78/П1",
+          "5.78/П2",
+          "5.8/П1",
+          "5.8/П2",
+          "5.82/П1",
+          "5.82/П2",
+          "5.84/П1",
+          "5.84/П2",
+          "5.86/П1",
+          "5.86/П2",
+          "5.48/П1",
+          "5.48/П2",
+          "5.5/П1",
+          "5.5/П2",
+          "5.52/П1",
+          "5.52/П2",
+          "5.54/П1",
+          "5.54/П2",
+          "5.5600000000000005/П1",
+          "5.5600000000000005/П2",
+          "5.58/П1",
+          "5.58/П2",
+          "5.6/П1",
+          "5.6/П2",
+          "5.62/П1",
+          "5.62/П2",
+          "5.640000000000001/П1",
+          "5.640000000000001/П2",
+          "5.66/П1",
+          "5.66/П2",
+          "5.68/П1",
+          "5.68/П2",
+          "5.7/П1",
+          "5.7/П2",
+          "5.72/П1",
+          "5.72/П2"
+        ]
+      },
+      {
+        "id": "auto:exchange:7",
+        "t": 9.557239107682301,
+        "team": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": 1,
+        "ballId": "auto-ball:exchange:7",
+        "readyAt": 9.81,
+        "proof": [
+          "seg:7",
+          "seg:8",
+          "net-fit:9.238947368421053",
+          "9.46/Л2",
+          "9.48/Л2",
+          "9.5/Л2",
+          "9.52/Л2"
+        ]
+      },
+      {
+        "id": "auto:exchange:11",
+        "t": 13.8,
+        "team": 0,
+        "reason": "continuous_double_bounce_after_exchange_estimate",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": -1,
+        "ballId": "auto-ball:exchange:11",
+        "readyAt": 13.91,
+        "proof": [
+          "seg:11",
+          "seg:12",
+          "13.34/П1",
+          "13.34/П2",
+          "13.36/П1",
+          "13.36/П2",
+          "13.38/П1",
+          "13.38/П2",
+          "13.4/П1",
+          "13.4/П2",
+          "13.42/П1",
+          "13.42/П2",
+          "13.44/П1",
+          "13.44/П2",
+          "13.46/П1",
+          "13.46/П2",
+          "13.74/П1",
+          "13.74/П2",
+          "13.76/П1",
+          "13.76/П2",
+          "13.78/П1",
+          "13.78/П2",
+          "13.8/П1",
+          "13.8/П2",
+          "13.82/П1",
+          "13.82/П2",
+          "13.84/П1",
+          "13.84/П2",
+          "13.86/П1",
+          "13.86/П2",
+          "13.48/П1",
+          "13.48/П2",
+          "13.5/П1",
+          "13.5/П2",
+          "13.52/П1",
+          "13.52/П2",
+          "13.54/П1",
+          "13.54/П2",
+          "13.56/П1",
+          "13.56/П2",
+          "13.58/П1",
+          "13.58/П2",
+          "13.6/П1",
+          "13.6/П2",
+          "13.620000000000001/П1",
+          "13.620000000000001/П2",
+          "13.64/П1",
+          "13.64/П2",
+          "13.66/П1",
+          "13.66/П2",
+          "13.68/П1",
+          "13.68/П2",
+          "13.7/П1",
+          "13.7/П2",
+          "13.72/П1",
+          "13.72/П2"
+        ]
+      },
+      {
+        "id": "auto:exchange:14",
+        "t": 17.557239107682285,
+        "team": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": 1,
+        "ballId": "auto-ball:exchange:14",
+        "readyAt": 17.810000000000002,
+        "proof": [
+          "seg:14",
+          "seg:15",
+          "net-fit:17.23894736842105",
+          "17.46/Л2",
+          "17.48/Л2",
+          "17.5/Л2",
+          "17.52/Л2"
+        ]
+      },
+      {
+        "id": "auto:exchange:18",
+        "t": 21.557239107682285,
+        "team": 1,
+        "reason": "mono_net_drop_projected_floor_estimate",
+        "mode": "estimated",
+        "estimated": true,
+        "confirmed": false,
+        "scoreEligible": false,
+        "source": "video_estimate",
+        "winnerSide": 1,
+        "ballId": "auto-ball:exchange:18",
+        "readyAt": 21.810000000000002,
+        "proof": [
+          "seg:18",
+          "seg:19",
+          "net-fit:21.23894736842105",
+          "21.46/Л2",
+          "21.48/Л2",
+          "21.5/Л2",
+          "21.52/Л2"
+        ]
+      }
+    ],
+    "fullRefereeCertified": false
+  },
+  "ordinary": {
+    "mode": "ordinary",
+    "estimated": false,
+    "status": "await_verified_start",
+    "reason": "unknown_start",
+    "stale": true,
+    "points": null,
+    "displayPoints": null,
+    "games": null,
+    "sets": null,
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": null,
+    "pointCount": 0,
+    "pointResults": [],
+    "fullRefereeCertified": false,
+    "blockedBy": null,
+    "pendingIds": []
+  },
+  "limitations": [
+    "Selected deterministic fragments known to be observable, not a held-out match or generalization result.",
+    "Nominal projection, no actual camera pixels or people; initial team mapping given.",
+    "Two terminal patterns only; experimental estimate lane."
+  ]
+}

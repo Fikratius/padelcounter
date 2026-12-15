@@ -128,6 +128,10 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
    if(monoAt<=old.t)emit('mono_support_candidate',f.t,watermark,{trackId:old.id,
     anchorTime:old.t,observationId:rs[0].observationId??null,identityCertified:false});
    monoAt=f.t;
+   // A compatible mono ray supports continuation only while the
+   // original stereo anchor is fresh. It cannot reset depth or prove
+   // a new strike, crossing or terminal contact.
+   if(active?.startCandidate!=null&&!active.endCandidate&&f.t-active.lastMotion<=.5)active.lastMotion=f.t;
   }
   const sc=f.serveCue;
   if(available(sc,f.t,watermark,.25)&&sc.kind==='serve_departure_candidate'&&[-1,1].includes(sc.side)){

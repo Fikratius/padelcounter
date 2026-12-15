@@ -3,15 +3,15 @@
 // Never manufactures independent_verified_sensor or official score proof.
 const {fitNetEnding}=require('../vision/net-ending-fit');
 const {fitMonoNetDrop}=require('../vision/mono-net-drop');
-const {uniqueStereo,valid}=require('../vision/ray-flight');
+const {uniqueStereo,valid,ray}=require('../vision/ray-flight');
 const norm=x=>Math.hypot(...x),dist=(a,b)=>norm(a.map((x,i)=>x-b[i]));
 const finite=Number.isFinite;
-function createAutomaticScoreFlow({monoNetDrop=false}={}){
- let last=-Infinity,lastScan=-Infinity,active=null,rows=[],pending=null,lastAward=-Infinity;
- const decisions=[],reviews=[],counts={frames:0,exchangeStarts:0,scans:0,netFits:0,monoFits:0,monoEstimates:0,floorMissing:0,contradictions:0,estimates:0,reviews:0};
+function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}){
+ let last=-Infinity,lastScan=-Infinity,active=null,rows=[],pending=null,lastAward=-Infinity,anchor=null;
+ const decisions=[],reviews=[],counts={frames:0,exchangeStarts:0,scans:0,netFits:0,monoFits:0,monoEstimates:0,doubleBounceEstimates:0,doubleBounceRejected:0,monoContinuationFrames:0,floorMissing:0,contradictions:0,estimates:0,reviews:0};
  function review(f,reason){
   const e={kind:'review',id:'review:'+active.id,t:f.t,readyAt:f.readyAt,reason,attemptId:active.id,winnerSide:null,confirmed:false,scoreEligible:false};
-  reviews.push(e);counts.reviews++;active=null;pending=null;return e;
+  reviews.push(e);counts.reviews++;active=null;pending=null;anchor=null;return e;
  }
  function push(f,boundaries=[]){
   if(!finite(f.t)||f.t<=last||!finite(f.readyAt)||f.readyAt<f.t)throw Error('invalid automatic score clock');last=f.t;counts.frames++;
@@ -21,7 +21,7 @@ function createAutomaticScoreFlow({monoNetDrop=false}={}){
    if(e.kind==='rally_start_candidate'&&e.reason==='opposing_inward_flights'){
     if(active&&active.id===e.attemptId)continue;
     if(active)unresolved=review(f,'new_exchange_before_resolution');
-    active={id:e.attemptId,t:e.t,readyAt:e.readyAt,proof:[e.id]};pending=null;counts.exchangeStarts++;
+    active={id:e.attemptId,t:e.t,readyAt:e.readyAt,proof:[e.id]};pending=null;anchor=null;counts.exchangeStarts++;
    }else if(e.kind==='exchange_candidate'&&active?.id===e.attemptId){
     active.lastExchange=e.t;active.lastSupport=f.t;active.side=e.departures?.at(-1)?.side??null;active.proof.push(e.id);
    }else if(e.kind==='serve_attempt_candidate'&&active&&e.t>active.t){unresolved=review(f,'new_serve_before_resolution');}
@@ -37,13 +37,50 @@ function createAutomaticScoreFlow({monoNetDrop=false}={}){
     dt>=.009&&dt<=.12&&prior.rs[0].side===rs[0].side&&
     f.t-(active.lastSupport??active.lastExchange??active.t)<=.5){
    const speed=dist(st.xyz,prior.st.xyz)/dt;
-   if(speed>=2&&speed<=45)active.lastSupport=f.t;
+   if(speed>=2&&speed<=45){
+    active.lastSupport=f.t;
+    // The pair is measured. Gravity-corrected velocity is an estimate,
+    // kept with the acquisition time and never advanced using mono.
+    anchor={t:f.t,xyz:st.xyz,side:rs[0].side,v:st.xyz.map((x,j)=>(x-prior.st.xyz[j])/dt-(j===2?4.905*dt:0))};
+   }else anchor=null;
+  }
+  if(active&&st&&anchor&&anchor.t!==f.t)anchor=null;
+  if(active&&!pending&&usable&&rs.length===1&&anchor){
+   const d=f.t-anchor.t,r=ray(rs[0]);
+   if(d>0&&d<=.22+1e-8&&r.side===anchor.side&&f.t-(active.lastSupport??active.lastExchange??active.t)<=.5){
+    const p=anchor.xyz.map((x,j)=>x+d*anchor.v[j]-(j===2?4.905*d*d:0));
+    const delta=p.map((x,j)=>x-r.origin[j]),depth=delta.reduce((a,x,j)=>a+x*r.direction[j],0);
+    // No continuation across a possible contact or outside court.
+    const physical=[anchor.xyz,p].every(q=>q[0]>.10&&q[0]<9.90&&q[1]>.10&&q[1]<19.90&&q[2]>.10&&q[2]<7&&Math.sign(q[1]-10)===anchor.side&&Math.abs(q[1]-10)>.10);
+    if(physical&&depth>0&&norm(delta.map((x,j)=>x-depth*r.direction[j]))<=.08+d*.65){
+     active.lastSupport=f.t;counts.monoContinuationFrames++;
+    }
+   }
   }
   if(usable)rows.push({t:f.t,readyAt:f.readyAt,rs,st});
   rows=rows.filter(q=>f.t-q.t<=.85+1e-8);
   if(unresolved)return unresolved;
   if(!active)return null;
   if(f.t-Math.max(active.lastSupport??-Infinity,active.lastExchange??active.t)>3)return review(f,'exchange_timeout_without_outcome');
+  const bc=f.bounceCue;
+  if(doubleBounceScore&&bc?.kind==='double_bounce_candidate'){
+   // An observed bounce sequence is still an estimate. Require an open
+   // exchange, last departure from the opposite half, and no new departure
+   // since the first bounce. Never infer winner solely from a quiet player.
+   const a=bc.firstBounce,b=bc.secondBounce;
+   const ids=[...new Set([...(a?.observationIds??[]),...(b?.observationIds??[]),...(bc.arcObservationIds??[])])];
+   const ok=a&&b&&[-1,1].includes(a.side)&&b.side===a.side&&bc.conditionalWinnerSide===-a.side&&
+    active.side===-a.side&&finite(active.lastExchange)&&active.lastExchange<a.t&&a.t>=active.t&&b.t===bc.t&&
+    b.t-a.t>=.18&&b.t-a.t<=2&&bc.readyAt>=b.t&&bc.readyAt<=f.readyAt&&b.t<=f.t&&
+    f.t-b.t<=.20&&finite(bc.arcMaxResidual)&&bc.arcMaxResidual<=.10&&ids.length>=14;
+   if(ok&&!pending){
+    const e={id:'auto:'+active.id,ballId:'auto-ball:'+active.id,t:b.t,readyAt:f.readyAt,winnerSide:-a.side,
+     reason:'continuous_double_bounce_after_exchange_estimate',proof:[...active.proof,...ids],confirmed:false,scoreEligible:false,
+     source:'video_estimate',mode:'estimated',estimated:true,bounceCue:bc};
+    counts.estimates++;counts.doubleBounceEstimates++;decisions.push(e);lastAward=f.t;active=null;pending=null;anchor=null;return e;
+   }
+   counts.doubleBounceRejected++;
+  }
   if(pending){
    const h=pending.h;
    if(f.t>=h.t&&usable&&rs.some(r=>r.side!==h.side)){
@@ -64,7 +101,7 @@ function createAutomaticScoreFlow({monoNetDrop=false}={}){
     const monoOnly=!pending.floor;
     if(monoOnly)counts.monoEstimates++;
     const e={id:'auto:'+active.id,ballId:'auto-ball:'+active.id,t:floor.t,readyAt:f.readyAt,winnerSide:-h.side,reason:monoOnly?'mono_net_drop_projected_floor_estimate':'net_drop_after_exchange_estimate',proof:[...active.proof,'net-fit:'+h.t,...(h.postRayIds??[]).map(String),...floor.ids.map(String)],confirmed:false,scoreEligible:false,source:'video_estimate',mode:'estimated',estimated:true,netFit:h,floorWitness:monoOnly?null:floor,projectedFloor:monoOnly?floor:null};
-    counts.estimates++;decisions.push(e);lastAward=f.t;active=null;pending=null;return e;
+    counts.estimates++;decisions.push(e);lastAward=f.t;active=null;pending=null;anchor=null;return e;
    }
    return null;
   }

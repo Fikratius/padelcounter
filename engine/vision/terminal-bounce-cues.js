@@ -17,7 +17,7 @@ function bounce(rows){
  if(Math.max(a.p[2],b.p[2],m.xyz[2])>.16||Math.min(a.p[2],b.p[2])<-.08||norm(sub(a.p,m.xyz))>.12||norm(sub(b.p,m.xyz))>.12)return null;
  const side=Math.sign(m.xyz[1]-10);
  if(!side||Math.min(m.xyz[0],10-m.xyz[0],Math.abs(m.xyz[1]-10),m.xyz[1],20-m.xyz[1])<.25||rows.some(q=>Math.sign(q.xyz[1]-10)!==side))return null;
- return {t:m.t,xyz:m.xyz,side,readyAt:rows.at(-1).readyAt,confirmed:false,scoreEligible:false};
+ return {t:m.t,xyz:m.xyz,side,readyAt:rows.at(-1).readyAt,observationIds:rows.flatMap(q=>q.ids??[]),confirmed:false,scoreEligible:false};
 }
 function createTerminalBounceCues(){
  let recent=[],segment=[],prior=null,last=-Infinity,lastBounce=-Infinity;
@@ -27,7 +27,7 @@ function createTerminalBounceCues(){
   const rs=(f.candidates??[]).filter(r=>valid(r)&&r.provenance==='input_ray'&&r.readyAt>=f.t&&r.readyAt<=f.readyAt&&!r.predicted);
   const st=rs.length===2&&rs[0].camera!==rs[1].camera?uniqueStereo(rs):null;
   if(!st||st.sigma>.15)return null;
-  const p={t:f.t,readyAt:f.readyAt,xyz:st.xyz,sigma:st.sigma};
+  const p={t:f.t,readyAt:f.readyAt,xyz:st.xyz,sigma:st.sigma,ids:rs.map(r=>r.observationId).filter(x=>typeof x==='string'&&x)};
   if(segment.length&&p.t-segment.at(-1).t>.045){recent=[];segment=[];prior=null;counts.brokenContinuity++;}
   segment.push(p);segment=segment.filter(q=>p.t-q.t<=2.2);recent.push(p);if(recent.length>7)recent.shift();
   if(recent.length<7)return null;counts.windows++;
@@ -36,7 +36,7 @@ function createTerminalBounceCues(){
   if(prior&&prior.side===b.side&&b.t-prior.t>=.18&&b.t-prior.t<=2){
    const arc=segment.filter(q=>q.t>=prior.t+.025&&q.t<=b.t-.025),a=arc.length>=5?fit(arc,prior.t):null;
    if(a&&a.error<=.10&&norm(a.v)<=35&&arc.every(q=>Math.sign(q.xyz[1]-10)===b.side)){
-    e={kind:'double_bounce_candidate',t:b.t,readyAt:b.readyAt,firstBounce:prior,secondBounce:b,conditionalWinnerSide:-b.side,confirmed:false,scoreEligible:false,assumptions:['same_ball_unverified','receiving_side_assumed','live_rally_unverified']};
+    e={kind:'double_bounce_candidate',t:b.t,readyAt:b.readyAt,firstBounce:prior,secondBounce:b,conditionalWinnerSide:-b.side,arcObservationIds:arc.flatMap(q=>q.ids),arcMaxResidual:a.error,confirmed:false,scoreEligible:false,assumptions:['same_ball_unverified','receiving_side_assumed','live_rally_unverified']};
     counts.doubleBounce++;events.push(e);prior=null;return e;
    }
   }

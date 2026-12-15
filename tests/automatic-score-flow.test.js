@@ -63,3 +63,24 @@ console.log('Mixed six-point game and missing-middle-point freeze passed');
  assert.equal(flow.report().counts.reviews,1);
  console.log('Active exchange stays open on direct moving evidence; genuine observation gap leads to review, not an award');
 }
+
+// Short measured mono continuation uses an unchanged stereo anchor.
+// After 220ms even a perfectly compatible bearing cannot prolong it.
+{
+ const {createAutomaticScoreFlow}=require('../engine/integration/automatic-score-flow');
+ function run(displaced=false){
+  const flow=createAutomaticScoreFlow();
+  for(let i=0;i<30;i++){
+   const t=i*.02,p=[5.7+.3*t,14+4*t,2+1.5*t-4.905*t*t];
+   let candidates=(i<=3?rig.filter(c=>c.side===1):rig.filter(c=>c.side===1).slice(0,1)).map(c=>({camera:c.id,side:c.side,origin:c.o,direction:[p[1]-10-c.o[0],p[0]-5-c.o[1]+(displaced&&i>3?1:0),p[2]-c.o[2]],angularSigma:.0001,observationId:t+'/'+c.id,provenance:'input_ray',readyAt:t+.01}));
+   const cues=i===0?[{kind:'rally_start_candidate',reason:'opposing_inward_flights',id:'s',attemptId:'mono',t,readyAt:t+.01},{kind:'exchange_candidate',id:'e',attemptId:'mono',t,readyAt:t+.01,departures:[{side:1}]}]:[];
+   flow.push({t,readyAt:t+.05,candidates},cues);
+  }
+  return flow.report();
+ }
+ const good=run(),bad=run(true);
+ assert.equal(good.counts.monoContinuationFrames,11);
+ assert.equal(good.counts.estimates,0);
+ assert.equal(bad.counts.monoContinuationFrames,0);
+ console.log('Anchored mono continuation: 11 fresh frames, stale anchor and displaced bearings rejected');
+}
