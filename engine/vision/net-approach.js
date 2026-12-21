@@ -105,4 +105,37 @@ function shortStereoNet(samples,i){
    cameraOffset:round(x),closingSpeed:round(speed),eta:round(eta),
    projectedHeight:round(projected),exitElevation:round(tail.at(-1).v)}};
 }
-module.exports={netApproach,shortStereoNet};
+// A fast descending diagonal close to the housing can disappear in the
+// blind angle before impact. Unlike a constant-X estimate, fit the actual
+// calibrated bearings through stereo loss. Compare two overlapping fits,
+// which test stability but do not count as separate witnesses.
+function projectedTape(group,play,limit){
+ const last=group.at(-1),side=last.side;
+ if(group.length<8||last.t+3>limit||Math.abs(last.h)<.6||last.d!=null)return null;
+ const arc=group.filter(p=>last.t-p.t<=.22);
+ const stereo=arc.filter(p=>p.d>0);
+ if(stereo.length<3||stereo.at(-1).d>3||stereo[0].d-stereo.at(-1).d<.5||
+    arc.some(p=>p.side!==side||p.h*last.h<=0)||Math.abs(last.h)-Math.abs(arc[0].h)<.18)return null;
+ if(play.some(p=>p.t>last.t&&p.t<=last.t+3))return null;
+ const {fitClosingRays}=require('./temporal-ray');
+ function project(path){
+  const fit=fitClosingRays(path);
+  if(!fit)return;
+  const [x,y,z,dx,dy,dz]=fit.x;
+  const eta=(10-y)/dy,at=x+dx*eta-5,height=z+dz*eta-4.905*eta**2;
+  // 88 cm centre height plus a ball radius. Only use the central part,
+  // where the variation of tape height is small.
+  if(!(-side*dy>6&&-side*dy<36&&dz<-.7&&eta>0&&eta<.08&&
+       height>.12&&height<.9125&&Math.abs(at)<1.5))return;
+  return {at,height,eta,time:fit.t+eta,speed:-side*dy,chi:fit.chi};
+ }
+ const a=project(arc),b=a&&project(arc.slice(0,-1));
+ if(!b||a.eta>.055||Math.abs(a.time-b.time)>.015||
+    Math.abs(a.height-b.height)>.07||Math.abs(a.at-b.at)>.15)return null;
+ const n=x=>Math.round(x*1000)/1000;
+ return {reason:'projected_tape_approach',t:last.t,winnerSide:-side,confidence:'low',
+  alternative:'unobserved_tape_crossing_or_return',evidence:{
+    rayIds:arc.flatMap(p=>p.ids),eta:n(a.eta),closingSpeed:n(a.speed),netX:n(a.at),
+    projectedHeight:n(a.height),priorHeight:n(b.height),fitError:n(a.chi),contactObserved:false}};
+}
+module.exports={netApproach,shortStereoNet,projectedTape};

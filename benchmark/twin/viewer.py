@@ -8,7 +8,7 @@ from pathlib import Path
 def build(root,clip='pari',refined=False):
     def read(name):
         return json.loads((root/name).read_text())
-    if clip not in ('pari','next','control','holdout'):
+    if clip not in ('pari','next','control','game28','holdout'):
         raise ValueError('unsupported clip')
     prefix = clip+('.refined' if refined else '')
     check = read(prefix+'.check.json')
@@ -69,7 +69,7 @@ const data=/*DATA*/;
 const $=id=>document.getElementById(id), max=data.frames.length-1, fps=data.fps, cams=[],buttons=[];
 const stamp=s=>[Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s)%60].map(v=>String(v).padStart(2,'0')).join(':');
 $('result').textContent='Верный счёт после '+data.matched+' из '+data.total+' очков';
-$('phase').textContent=(data.refined?'С калибровкой':'Исходный прогон')+' · '+(['pari','next','control'].includes(data.clip)?'Гейм для отладки':'Контрольный гейм');
+$('phase').textContent=(data.refined?'С калибровкой':'Исходный прогон')+' · '+(['pari','next','control','game28'].includes(data.clip)?'Гейм для отладки':'Контрольный гейм');
 const why={descending_net_reappearance:'снижение у сетки после потери стерео',
   two_low_turns:'два вероятных отскока',side_before_floor:'вероятное касание стенки до пола',
   low_turn_then_deep_descent:'низкий отскок и повторное снижение у задней линии',

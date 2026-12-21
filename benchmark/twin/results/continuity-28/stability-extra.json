@@ -1,0 +1,298 @@
+{
+  "base": {
+    "starts": 8,
+    "complete": true,
+    "winners": [
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "withoutLocalSearch": {
+    "starts": 8,
+    "complete": true,
+    "winners": [
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "variants": [
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92000,
+      "starts": 8,
+      "complete": true,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "unchanged": true
+    },
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92001,
+      "starts": 8,
+      "complete": true,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "unchanged": true
+    },
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92002,
+      "starts": 8,
+      "complete": false,
+      "winners": [
+        1,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92003,
+      "starts": 7,
+      "complete": false,
+      "winners": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        null
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92004,
+      "starts": 8,
+      "complete": true,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "unchanged": true
+    },
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92005,
+      "starts": 8,
+      "complete": false,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        null,
+        null
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92006,
+      "starts": 8,
+      "complete": true,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "unchanged": true
+    },
+    {
+      "kind": "jitter_0.5px",
+      "seed": 92007,
+      "starts": 8,
+      "complete": true,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "unchanged": true
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92000,
+      "starts": 6,
+      "complete": false,
+      "winners": [
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92001,
+      "starts": 7,
+      "complete": false,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92002,
+      "starts": 8,
+      "complete": false,
+      "winners": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92003,
+      "starts": 8,
+      "complete": true,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "unchanged": true
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92004,
+      "starts": 7,
+      "complete": false,
+      "winners": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92005,
+      "starts": 8,
+      "complete": false,
+      "winners": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92006,
+      "starts": 8,
+      "complete": false,
+      "winners": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "unchanged": false
+    },
+    {
+      "kind": "drop_5pct",
+      "seed": 92007,
+      "starts": 7,
+      "complete": false,
+      "winners": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "unchanged": false
+    }
+  ]
+}

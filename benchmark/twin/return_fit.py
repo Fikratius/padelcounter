@@ -280,6 +280,8 @@ def refine(scene,tracks,people,*,raw=None,protected=()):
         add(_rear_pairs(ts,raw['rear']))
         add(_net_returns(ts,raw['rows']))
         add(_near_returns(ts,tracks,raw['rows']))
+        from .net_recovery import recover_arcs
+        add(recover_arcs(ts, tracks))
     # Do not let an old, incompatible depth hypothesis create a teleport
     # at a refitted boundary. Never touch another fit or a protected serve.
     for event in log:

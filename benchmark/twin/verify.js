@@ -14,7 +14,7 @@ function verify(root,clip,departures=false){
   const read=file=>fs.readFileSync(path.join(root,file));
   const json=file=>JSON.parse(read(file));
   const hash=file=>createHash('sha256').update(read(file)).digest('hex');
-  const [start,nearTeam]={pari:[3740,0],next:[3850,0],control:[3978,0],holdout:[4630,1]}[clip];
+  const [start,nearTeam]={pari:[3740,0],next:[3850,0],control:[3978,0],game28:[4087,0],holdout:[4630,1]}[clip];
   const video=json(clip+'/video.json'),clock=json(clip+'/clock.json');
   const track=json(clip+'-tracks.jsonl'),feet=json(clip+'-feet.json');
   assert.equal(clip,track.id);
@@ -30,12 +30,16 @@ function verify(root,clip,departures=false){
   const {ball,poses}=observe(clipped);
   const trace=[];
   const starts=(departures?serveWindows:serviceWindows)(ball,poses,trace);
-  assert.deepEqual(starts.map(s=>s.start),predicted.rallies.map(r=>r.start));
+  assert.deepEqual(starts.map(s=>s.start),predicted.rallies.flatMap(r=>
+    r.serve.restart?[r.serve.restart.previous.start,r.start]:[r.start]));
   for (const r of predicted.rallies) {
     if(!r.credited)continue;
     const visible=new Set(clipped.frames.filter(f=>f.readyAt<=r.readyAt).flatMap(f=>f.candidates.map(c=>c.observationId)));
-    for (const id of [...r.serve.rayIds,...(r.serve.attempts??[]).flatMap(a=>a.rayIds),
-                     ...r.evidence.rayIds])assert.ok(visible.has(id));
+    const launches=[...(r.serve.restart?.previous.attempts??[]),...(r.serve.attempts??[r.serve])];
+    for (const id of [...launches.flatMap(a=>[...a.rayIds,...a.preparationRayIds??[]]),
+                     ...r.evidence.rayIds,...r.evidence.ignoredRayIds??[]])assert.ok(visible.has(id));
+    const poseTimes=new Set(clipped.frames.filter(f=>f.readyAt<=r.readyAt).map(f=>f.players?.t));
+    for(const t of [...r.evidence.poseTimes??[],...r.serve.restart?.poseTimes??[]])assert.ok(poseTimes.has(t));
   }
   for(const blank of ['candidates','players']){
     const empty={...device,frames:device.frames.map(f=>({...f,[blank]:blank==='players'?null:[]}))};

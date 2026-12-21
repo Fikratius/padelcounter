@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWOOSH · Разбор гейма PARI Padel</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw 40px;max-width:1640px;background:#0d161c;color:#e9f2f6;font:15px/1.45 system-ui,sans-serif}
+h1{font-size:clamp(20px,3vw,34px);line-height:1.15;margin:6px 0}header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}small,p{color:#b4c6ce}a,#result,#live,.ok{color:#82ebbe}
+#result{font-size:30px;font-weight:650}#screen,#rig{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.view{position:relative;background:black;display:flex;align-items:center;overflow:hidden}video{display:block;width:100%}
+.view b{position:absolute;top:3px;left:4px;padding:2px 6px;font-size:12px;background:#000b;border-radius:4px}
+i{border:2px solid #ffdc47;width:15px;height:15px;border-radius:50%;position:absolute;transform:translate(-50%,-50%)}
+input[type=range]{width:100%;margin:16px 0;accent-color:#82ebbe}
+button,select{cursor:pointer;background:#1a2934;color:inherit;font:inherit;border:1px solid #354753;border-radius:7px;padding:6px 12px}
+button:hover,button:focus-visible,button.current{border-color:#82ebbe;background:#184239}
+output{font-variant-numeric:tabular-nums}#live{margin:12px 0;font-weight:650;font-size:18px}#error,.bad{color:#ffb798}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin-top:12px}
+article{border:1px solid #374b55;padding:14px;border-radius:10px}article.current{border-color:#82ebbe}article strong{font-size:18px}
+article p{margin:6px 0}article button{padding:4px 8px;font-size:13px;margin:6px 4px 0 0}
+@media(max-width:820px){#screen{grid-template-columns:1fr}.bar{gap:5px}body{padding:12px}}
+</style>
+<header><div><small>SWOOSH &nbsp; / &nbsp; PARI PADEL &nbsp; / &nbsp; РАЗБОР ПОСЛЕ ДОРАБОТКИ</small>
+<h1>Гейм <span id="name"></span> · четыре ракурса</h1></div>
+<div><small>ВЕРНЫЙ СЧЁТ ПОСЛЕ ОЧКА</small><div id="result"></div></div></header>
+<p>Одна запись PARI с закрытым табло и четыре виртуальные камеры под белой лентой. Жёлтое кольцо отмечает детекцию. Время дано от начала трансляции.</p>
+<div id="screen"><div class="view"><video id="source" playsinline muted preload="auto" src="source-masked.mp4"></video><b>PARI</b></div><div id="rig"></div></div>
+<input type="range" min="0" value="0" step="1" id="seek" aria-label="Кадр">
+<div class="bar"><button id="toggle">Пуск</button><button id="prev">− кадр</button><button id="next">+ кадр</button>
+<select id="rate" aria-label="Скорость"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+<label><input type="checkbox" id="marks" checked> Детекции</label><output id="clock"></output></div>
+<div id="live"></div><div id="error"></div>
+<h2>Сверка с табло PARI</h2>
+<p>Нажмите на попытку подачи или концовку, чтобы перейти к эпизоду. Оценка появляется после проверки продолжения игры. Уверенность в исходах низкая. Официальное табло отключено.</p>
+<div id="cards"></div>
+<p><a href="points.csv">Таблица CSV</a> &nbsp; · &nbsp; <a id="forecast">Прогноз</a> &nbsp; · &nbsp; <a id="check">Сверка</a></p>
+<script>
+const data=/*RESULT*/;
+const $=id=>document.getElementById(id);
+const videos=[$('source')],dots=[],cards=[];
+const fmt=t=>[Math.floor(t/3600),String(Math.floor(t/60)%60).padStart(2,'0'),(t%60).toFixed(2).padStart(5,'0')].join(':').replace('.',',');
+$('name').textContent=data.clip==='game28'?'2.8':data.clip;
+$('result').textContent=data.correct+' из '+data.cards.length;
+$('forecast').href=data.clip+'.refined.pred.json';
+$('check').href=data.clip+'.refined.check.json';
+$('seek').max=data.frames.length-1;
+function add(el,tag,text,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;el.append(e);return e;
+}
+for(let i=1;i<=4;i++){
+ const tile=add($('rig'),'div','','view'),v=add(tile,'video','');
+ v.muted=true;v.playsInline=true;v.preload='auto';v.src=data.clip+'/C'+i+'.mp4';
+ add(tile,'b','C'+i+(i<=2?' · через сетку':' · напрямую'));
+ videos.push(v);dots.push(add(tile,'i',''));
+}
+for(const v of videos)v.addEventListener('error',()=>{$('error').textContent='Проверьте доступность видео рядом с файлом разбора.'});
+data.cards.forEach(c=>{
+ const a=add($('cards'),'article','');cards.push(a);
+ add(a,'strong','№ '+c.number+' · '+c.winner+' · '+c.score,c.ok?'ok':'bad');
+ add(a,'p','PARI · '+c.reference+' · '+c.referenceScore+' · '+fmt(c.update));
+ add(a,'div',c.note);
+ if(c.gap)add(a,'p','Пауза с '+fmt(c.gap.pausedAt)+(c.gap.recoveredAt?' до '+fmt(c.gap.recoveredAt):''));
+ if(c.ready)add(a,'p','Решение SWOOSH в '+fmt(c.ready));
+ const button=(label,t)=>{add(a,'button',label).onclick=()=>go(Math.round((t-data.start)*data.fps))};
+ c.attempts.forEach((t,i)=>button(!i?'Подача':c.restart?'После паузы':'Повтор',t-1.3));
+ if(c.terminal!=null)button('Концовка',c.terminal-2);
+ if(!c.attempts.length)button('Смотреть',c.update-6);
+});
+let tick=0,playing=false,anim=null;
+function paint(i){
+ tick=Math.max(0,Math.min(data.frames.length-1,i));
+ const now=data.start+tick/data.fps;
+ $('seek').value=tick;$('clock').textContent=fmt(now);
+ dots.forEach((e,j)=>{const [x,y,p]=data.frames[tick][j];e.hidden=!p||!$('marks').checked;e.style.left=100*x+'%';e.style.top=100*y+'%'});
+ const current=data.cards.findLastIndex(c=>c.attempts[0]-1.4<=now);
+ cards.forEach((e,i)=>e.className=i===current?'current':'');
+ const gap=data.cards.find(c=>c.gap&&c.gap.pausedAt<=now&&(!c.gap.recoveredAt||c.gap.recoveredAt>now));
+ const last=data.cards.filter(c=>c.ready!=null&&c.ready<=now&&c.score!=='—').at(-1);
+ $('live').textContent='Оценочный счёт SWOOSH · '+(last?.score??'0:0')+(gap?' · пауза до уточнения':'');
+}
+function pause(){playing=false;cancelAnimationFrame(anim);videos.forEach(v=>v.pause());$('toggle').textContent='Пуск'}
+function go(i){pause();paint(i);videos.forEach(v=>{v.currentTime=tick/data.fps})}
+function draw(){
+ if(!playing)return;
+ const t=videos[1].currentTime;paint(Math.round(t*data.fps));
+ if(videos[1].ended||tick===data.frames.length-1){go(tick);return}
+ for(const v of videos)if(!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)>.12)v.currentTime=t;
+ anim=requestAnimationFrame(draw);
+}
+$('toggle').onclick=()=>{
+ if(playing){go(tick);return}
+ if(tick===data.frames.length-1)go(0);
+ playing=true;$('toggle').textContent='Пауза';
+ Promise.all(videos.map(v=>v.play())).then(draw).catch(()=>{if(playing){pause();$('error').textContent='Ошибка воспроизведения'}});
+};
+$('marks').onchange=()=>paint(tick);
+$('next').onclick=()=>go(tick+1);$('prev').onclick=()=>go(tick-1);
+$('seek').oninput=()=>go(Number($('seek').value));$('rate').onchange=()=>videos.forEach(v=>v.playbackRate=Number($('rate').value));
+go(0);
+</script></html>

@@ -51,7 +51,10 @@ test('deep bounce must still travel towards the back and cannot score during a r
     assert.equal(deepFloor(g.map(p=>({...p,v:p.v+.1}))),null);
     assert.equal(deepFloor(g.slice(0,16)),null);
     assert.deepEqual(flightEndings(g,serve,7),[]);
-    assert.equal(flightEndings(g,serve,9)[0].winnerSide,-s);
+    assert.deepEqual(flightEndings(g,serve,9),[]);
+    assert.equal(flightEndings(g,serve,10)[0].winnerSide,-s);
+    const late=[...g,...g.slice(0,4).map(q=>({...q,t:q.t+4.8,side:-s}))];
+    assert.deepEqual(flightEndings(late,serve,11),[]);
     const live=[...g,...g.slice(0,4).map(q=>({...q,t:q.t+3.4,side:-s}))];
     assert.deepEqual(flightEndings(live,serve,10),[]);
   }

@@ -90,7 +90,8 @@ test('a plausible serve needs feet and cannot credit a point with no terminal ev
 // Reproduce both serving ends from the archived detections alone. Compare
 // to the checked development results only after the replay is complete.
 for (const [folder, clip, start, side] of [
-  ['serve-recovery','next',3850,-1], ['both-ends','control',3978,1]
+  ['serve-recovery','next',3850,-1], ['both-ends','control',3978,1],
+  ['continuity-28','game28',4087,-1]
 ]) test('estimated board from the '+clip+' camera observations', () => {
   const {execFileSync}=require('node:child_process');
   const path=require('node:path');
@@ -106,12 +107,37 @@ for (const [folder, clip, start, side] of [
   assert.equal(result.ordinaryPointCount,0);
   assert.equal(result.scoreEligible,false);
   assert.equal(result.rallies.length,checked.referencePoints);
+  if(clip==='game28'){
+    const retried=result.rallies.filter(p=>p.serve.attempts.length>1);
+    assert.equal(retried.length,2);
+    const resumed=result.rallies.filter(p=>p.serve.restart);
+    assert.equal(resumed.length,1);
+    assert.equal(result.rallies.filter(p=>p.serve.method==='short_stereo_departure').length,1);
+    assert.equal(result.estimatedScore.pendingIds.length,0);
+    for(const p of [...retried,...resumed]){
+      const gap=p.coverageGap;
+      assert(gap.pausedAt<p.readyAt&&gap.recoveredAt===p.readyAt);
+      assert.equal(result.estimatedScore.pointResults.filter(e=>e.id===p.id).length,1);
+      const partial=estimateRigGame({...device,end:gap.pausedAt,
+        frames:device.frames.filter(f=>f.t<gap.pausedAt)},
+        {nearTeam:0,departures:true,allowMonoNet:true});
+      assert.deepEqual(partial.estimatedScore.pendingIds,[p.id]);
+      assert.equal(partial.estimatedScore.status,'review');
+      assert.equal(partial.estimatedScore.pointCount,result.rallies.indexOf(p));
+    }
+    const strict=estimateRigGame(device,{nearTeam:0,departures:true,allowMonoNet:true,allowLowConfidence:false});
+    assert.equal(strict.estimatedScore.pointCount,0);
+    assert.equal(strict.ordinaryPointCount,0);
+    assert.equal(strict.complete,false);
+  }
   for(const [i,row] of result.rallies.entries()){
     assert.equal(row.serve.side,side);
     assert.equal(row.credited,true);
     assert.equal(row.winnerSide,checked.rows[i].referenceWinner==='top'?-1:1);
     assert.deepEqual(row.displayPoints,checked.rows[i].referencePoints);
     assert.deepEqual(row.games,checked.rows[i].referenceGames);
-    assert(row.readyAt<=(result.rallies[i+1]?.start??result.end));
+    const next=result.rallies[i+1]?.serve;
+    const deadline=(next?.restart?.previous??next)?.attempts[0].start??result.end;
+    assert(row.readyAt<=deadline);
   }
 });

@@ -33,6 +33,15 @@ function solve(samples,t,initial=null){
  return {x,P};
 }
 function fitTemporal(frames,{minSpan=.10,maxSpan=.28,maxSigma=.45}={}){
+ return fitFrames(frames,{minSpan,maxSpan,maxSigma},false);
+}
+// Only for advisory estimates near the housing. The wide baseline in
+// angle at short range permits a brief single-camera tail. Do not relax
+// the coverage requirements of fitTemporal for normal tracking.
+function fitClosingRays(frames){
+ return fitFrames(frames,{minSpan:.115,maxSpan:.22,maxSigma:.23},true);
+}
+function fitFrames(frames,{minSpan,maxSpan,maxSigma},closing){
  if(!frames.length)return null;
  const t=frames.at(-1).t,fs=frames.filter(f=>t-f.t<=maxSpan+1e-8),samples=[],by=new Map(),origins=new Map();
  let side=null,previous=-Infinity;
@@ -42,17 +51,18 @@ function fitTemporal(frames,{minSpan=.10,maxSpan=.28,maxSigma=.45}={}){
   if(raw.length>2||raw.some(r=>!valid(r))||new Set(raw.map(r=>r.camera)).size!==raw.length)return null;
   for(const p of raw){
    if(side!==null&&p.side!==side)return null;side=p.side;
-   const r=ray(p),q={t:f.t,r};samples.push(q);
+   const time=closing&&Math.abs(p.capturedAt-f.t)<.01?p.capturedAt:f.t;
+   const r=ray(p),q={t:time,r};samples.push(q);
    const prior=origins.get(r.camera);if(prior&&norm(prior.map((x,i)=>x-r.origin[i]))>1e-6)return null;origins.set(r.camera,r.origin);
    const times=by.get(r.camera)??[];times.push(f.t);by.set(r.camera,times);
   }
  }
- if(by.size!==2||samples.length<12||samples.at(-1).t!==t)return null;
+ if(by.size!==2||samples.length<(closing?10:12)||!fs.at(-1).rayEvidence?.length)return null;
  const [o1,o2]=[...origins.values()];if(norm(o1.map((x,i)=>x-o2[i]))<.05)return null;
- const [a,b]=[...by.values()];if(Math.min(a.length,b.length)<5)return null;
- if(Math.min(a.at(-1),b.at(-1))-Math.max(a[0],b[0])<.06||t-Math.min(a[0],b[0])<minSpan)return null;
- if(t-Math.min(a.at(-1),b.at(-1))>.035)return null;
- const times=[...new Set(samples.map(q=>q.t))];
+ const [a,b]=[...by.values()];if(Math.min(a.length,b.length)<(closing?3:5))return null;
+ if(Math.min(a.at(-1),b.at(-1))-Math.max(a[0],b[0])<(closing?.039:.06)||t-Math.min(a[0],b[0])<minSpan)return null;
+ if(t-Math.min(a.at(-1),b.at(-1))>(closing?.125:.035))return null;
+ const times=fs.filter(f=>f.rayEvidence?.length).map(f=>f.t);
  if(times.some((v,i)=>i&&v-times[i-1]>.045))return null;
  let fit=solve(samples,t);if(!fit)return null;
  fit=solve(samples,t,fit.x);if(!fit)return null;
@@ -91,4 +101,4 @@ function fitRecentTemporal(frames,options={}){
  }
  return null;
 }
-module.exports={fitTemporal,fitRecentTemporal};
+module.exports={fitTemporal,fitRecentTemporal,fitClosingRays};

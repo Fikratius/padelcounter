@@ -1,5 +1,5 @@
 'use strict';
-const {shortStereoNet}=require('./net-approach');
+const {shortStereoNet,projectedTape}=require('./net-approach');
 // Experimental geometry on measured rays. Every rule below depends on an
 // unverified contact or identity and may only feed the estimated board.
 const n = x => Math.round(x*1000)/1000;
@@ -21,7 +21,9 @@ function runs(play) {
     const g=groups.at(-1),q=g?.at(-1);
     // Break a slow arc at a sudden angular jump when the detector
     // reacquires a different object, even on the same side of the net.
-    const jump=g?.length>=4&&p.t-q.t<.04&&
+    // At 50 Hz one lost frame produces exactly 40 ms. Permit that
+    // displacement regardless of floating-point clock origin.
+    const jump=g?.length>=4&&p.t-q.t<.04-1e-8&&
       Math.abs(p.h-q.h)>.05+2*Math.abs(q.h-g.at(-3).h);
     if(!q||p.side!==q.side||p.t-q.t>.125||
        jump||Math.hypot(p.h-q.h,p.v-q.v)>.4) groups.push([]);
@@ -379,11 +381,14 @@ function flightEndings(play,serve,limit) {
     // Two witnessed low turns with rebound need only a short check
     // against a continuing rally, unlike a single ambiguous reversal.
     offer(twoBounces(g),1.25,.4);
-    offer(deepFloor(g),3.6,.6);
+    // A single bounce followed by a missing return is ambiguous. Wait
+    // through a slow lob and the next attack before accepting a reset.
+    offer(deepFloor(g),5,.6);
     offer(backGlass(g,play),2.5,2.5);
     offer(wallImpact(g)??wideTurn(g),3,1.25);
     offer(floorAndChase(g,play),2.3,.65);
     offer(lowNetExit(g),3,.35);
+    offer(projectedTape(g,play,limit),3,0);
   }
   return candidates;
 }

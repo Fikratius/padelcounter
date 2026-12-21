@@ -1,8 +1,11 @@
 'use strict';
 // Replay device frames incrementally on the experimental board only. The
 // underlying monocular reconstruction is offline even when replayed in order.
-const {analyzeRigGame}=require('../vision/rig-game');
+const {createObserver,analyzeObservations}=require('../vision/rig-game');
 const {createLiveRuntime}=require('./live-runtime');
+function attempts(serve){
+ return [...(serve.restart?.previous.attempts??[]),...(serve.attempts??[serve])];
+}
 function estimateRigGame(device,{nearTeam,allowLowConfidence=true,allowMonoNet=false,departures=false}={}){
  const {start,end,mountSide,frames}=device;
  if(![0,1].includes(nearTeam)||!(Number.isFinite(start)&&Number.isFinite(end)&&end>start))throw Error('invalid game setup');
@@ -11,28 +14,46 @@ function estimateRigGame(device,{nearTeam,allowLowConfidence=true,allowMonoNet=f
    i&&(q.t<=frames[i-1].t||q.readyAt<frames[i-1].readyAt||q.t-frames[i-1].t>.15)))throw Error('invalid capture clock or missing frames');
  const rt=createLiveRuntime({estimatedScoreConfig:{started:true,nearTeam}});
  const rallies=[];
- let diagnostics=null,count=0;
+ const ingest=createObserver(device),cursor={};
+ let pending=null;
+ let diagnostics=null,count=0,observed;
  for(let step=1;step<=Math.ceil((end-start)*2);step++){
   const asOf=Math.min(end,start+.5*step);
+  const firstFrame=count;
   while(count<frames.length&&frames[count].readyAt<=asOf)count++;
-  if(!count)continue;
-  const processed=analyzeRigGame({start,end:frames[count-1].t+.000001,mountSide,frames:frames.slice(0,count)},{allowMonoNet,departures});
+  if(count===firstFrame&&(!count||asOf<end))continue;
+  if(count!==firstFrame)observed=ingest(frames.slice(firstFrame,count));
+  const processed=analyzeObservations(observed,{allowMonoNet,departures},rallies.at(-1)?.start,cursor);
   diagnostics=processed.diagnostics;
   for(const [j,q] of processed.rallies.entries()){
-   if(rallies.length&&q.start<=rallies.at(-1).start)continue;
-   if(q.t==null&&j===processed.rallies.length-1&&asOf<end)continue;
+   const launches=attempts(q.serve),first=launches[0].start;
+   if(rallies.length&&first<=rallies.at(-1).start)continue;
    const ballId='rig/rally/'+(rallies.length+1),id=ballId+'/point';
+   if(pending&&pending.first!==first)throw Error('lost unresolved rally association');
+   if(q.t==null&&j===processed.rallies.length-1&&asOf<end){
+    // Pause on prolonged loss of coverage. A retry or restart keeps its
+    // original ID in the estimated journal. A later distinct rally
+    // can never fill the hole by guessing from the next serving flank.
+    if(q.lastObservedAt!=null&&!pending){
+     const gap={id,ballId,t:first,readyAt:asOf,kind:'unresolved_point',reason:'lost_coverage'};
+     rt.push({t:first,readyAt:asOf,candidates:[],estimate:gap});
+     pending={first,pausedAt:asOf,lastObservedAt:q.lastObservedAt};
+    }
+    continue;
+   }
    const base={id,ballId,t:q.t??q.start,readyAt:asOf,reason:q.reason};
    const uncertain=q.winnerSide==null||!allowLowConfidence&&q.confidence==='low';
    const estimate=uncertain?{...base,kind:'unresolved_point'}:
     {...base,estimated:true,confirmed:false,scoreEligible:false,winnerSide:q.winnerSide,
-     proof:[...q.serve.rayIds,...q.evidence.rayIds]};
+     proof:[...new Set([...launches.flatMap(a=>[...a.rayIds,...a.preparationRayIds??[]]),...q.evidence.rayIds])]};
    const before=rt.display().estimatedScore;
-   rt.push({t:base.t,readyAt:asOf,candidates:[],estimate});
+   if(!pending||!uncertain)rt.push({t:base.t,readyAt:asOf,candidates:[],estimate});
    const board=rt.display().estimatedScore;
    const credited=board.pointCount===before.pointCount+1&&board.pointResults.at(-1)?.id===id;
    rallies.push({...q,readyAt:asOf,id,ballId,credited,reviewSuggested:uncertain||q.confidence==='low',
+    ...(pending?{coverageGap:{...pending,recoveredAt:credited?asOf:null}}:{}),
     displayPoints:board.displayPoints,games:board.games,status:board.status});
+   pending=null;
   }
  }
  const {estimatedScore,ordinaryScore,points}=rt.display();

@@ -8,6 +8,9 @@ const {triangulate}=require('./tracker');
 const {netApproach}=require('./net-approach');
 const {serveWindows}=require('./serve-windows');
 const {flightEndings}=require('./flight-endings');
+const {receiverChase,restartedExchange,stalledAt}=require('./rally-continuity');
+const {shortPlayEndings}=require('./short-play');
+const {returnEndings}=require('./return-endings');
 const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
 const median=a=>a.length?a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)]:NaN;
 const n=x=>Math.round(x*1000)/1000;
@@ -15,11 +18,13 @@ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const span=a=>a.at(-1).t-a[0].t;
 const during=(a,start,end)=>a.filter(q=>q.t>=start&&q.t<=end);
 const proof=a=>a.flatMap(q=>q.ids);
-function observe({frames,mountSide,start,end}){
- if(![-1,1].includes(mountSide)||!Array.isArray(frames)||!frames.length||!(end>start))throw Error('invalid rig');
+function createObserver({mountSide,start,end}){
+ if(![-1,1].includes(mountSide)||!(end>start))throw Error('invalid rig');
  const rig=new Map(camerasForMount(mountSide,.015,.06).map(c=>[c.id,c]));
  const ball=[],poses=[],seen=new Set();
  let last=-Infinity,ready=-Infinity,ambiguous=0;
+ return frames=>{
+ if(!Array.isArray(frames)||!frames.length)throw Error('invalid rig');
  for(const {t,readyAt,candidates,players:p} of frames){
   if(!(t>last&&t>=start&&t<end&&readyAt>=t&&readyAt>=ready&&Number.isFinite(readyAt)))throw Error('invalid clock');
   last=t;ready=readyAt;
@@ -49,9 +54,14 @@ function observe({frames,mountSide,start,end}){
   const st=rs.length===2&&triangulate(rs,{minAngle:.005,maxSigma:2,allowOutside:true});
   const side=rs[0].side;
   const pos=st&&Math.sign(st.position[0])===side?st.position:null;
-  ball.push({t,side,ids,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
+  ball.push({t,side,ids,rayEvidence:rs,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
    v:mean(rs.map(r=>Math.asin(r.direction[2]))),d:pos?Math.abs(pos[0]):null,z:pos?.[2]??null});
  }
+ return {ball,poses,ambiguous,end:last+.000001};
+ };
+}
+function observe(device){
+ const {ball,poses,ambiguous}=createObserver(device)(device.frames);
  return {ball,poses,ambiguous};
 }
 function serviceWindows(ball,poses,trace=null){
@@ -172,12 +182,28 @@ function attackReset(a,i,poses){
   alternative:'live_return',evidence:{rayIds:proof([...near,...back]),advance:n(advance)}};
 }
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
- const {ball,poses,ambiguous}=observe(device);
- const starts=departures?serveWindows(ball,poses):serviceWindows(ball,poses);
- const rallies=starts.map((serve,i)=>{
-  const limit=starts[i+1]?.start??device.end;
+ return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
+}
+function analyzeObservations({ball,poses,ambiguous,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
+ const starts=departures?serveWindows(ball,poses,null,cursor):serviceWindows(ball,poses);
+ const rallies=[];
+ for(const [i,window] of starts.entries()){
+  if(window.start<=closedThrough)continue;
+  const restart=departures&&restartedExchange(rallies.at(-1),window,ball,poses);
+  if(restart)rallies.pop();
+  const serve=restart?{...window,restart}:window;
+  const limit=starts[i+1]?.start??end;
   const play=ball.filter(q=>q.t>=serve.start&&q.t<limit);
   const endings=departures?flightEndings(play,serve,limit):[];
+  if(departures){
+   const context=poses.filter(p=>p.t<limit);
+   const chase=receiverChase(play,serve,limit,context);
+   const extra=[...shortPlayEndings(play,serve,limit,context),
+                ...returnEndings(play,serve,limit,context)];
+   if(chase)extra.push(chase);
+   for(const e of extra)if(!endings.some(q=>q.winnerSide===e.winnerSide&&Math.abs(q.t-e.t)<.5))
+    endings.push(e);
+  }
   for(let j=0;j<play.length;j++){
    if(play[j].t-serve.start<1.1)continue;
    const e=netDrop(play,j)??lateralTurn(play,j)??deepTurn(play,j)??attackReset(play,j,poses)??
@@ -185,14 +211,18 @@ function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
    if(!e||endings.some(q=>Math.abs(q.t-e.t)<.5&&
      (q.reason===e.reason||departures&&q.winnerSide===e.winnerSide)))continue;
    const reset=e.reason==='attack_then_apparent_reset';
-   const window=reset?3.7:3;
+   // A distant seam reversal is as ambiguous as a single deep bounce.
+   // Allow the same time for a slow continuation to become visible.
+   const window=reset?3.7:departures&&e.reason==='deep_seam_reversal'?5:3;
    const follow=during(play,e.t+(reset?1.45:.66),e.t+window);
    if(follow.length>=3||e.t+window>limit)continue;
    endings.push(e);
   }
   const decision=endings.length===1?endings[0]:{reason:endings.length?'competing_outcomes':'unknown_ending',winnerSide:null,t:null,endings};
-  return {start:serve.start,serve,observed:play.length,...decision,readyAt:device.end};
- });
+  const lastObservedAt=departures&&decision.t==null?stalledAt(play,limit):undefined;
+  rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
+   ...(lastObservedAt!=null?{lastObservedAt}:{})});
+ }
  return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous}};
 }
-module.exports={observe,serviceWindows,analyzeRigGame};
+module.exports={observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};

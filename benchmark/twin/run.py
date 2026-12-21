@@ -23,7 +23,7 @@ def module(name,*args):
     run(sys.executable,'-u','-m','benchmark.twin.'+name,*args)
 
 
-CLIPS={'pari':(3740,0),'next':(3850,0),'control':(3978,0),'holdout':(4630,1)}
+CLIPS={'pari':(3740,0),'next':(3850,0),'control':(3978,0),'game28':(4087,0),'holdout':(4630,1)}
 
 
 def rescore(root,clip='pari',departures=False):

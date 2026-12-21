@@ -173,7 +173,7 @@ def make(root,clip='pari',full=False,source_video=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root',type=Path)
-    parser.add_argument('--clip',default='pari',choices=['pari','next','control','holdout'])
+    parser.add_argument('--clip',default='pari',choices=['pari','next','control','game28','holdout'])
     parser.add_argument('--full',action='store_true',help='show each rally from before the first detected attempt')
     parser.add_argument('--source-video',type=Path,help='show masked PARI footage alongside the four views')
     make(**vars(parser.parse_args()))
