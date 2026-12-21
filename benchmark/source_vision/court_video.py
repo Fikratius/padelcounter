@@ -96,13 +96,20 @@ def court_frame(cache, mask):
     return [round(t,4),motion,occupancy,sorted(balls,key=lambda x:-x[-1])[:24]]
 
 
-def extract(file,start,end,progressive=False, *, visual_only=False):
+def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,player_device='cpu', *, visual_only=False):
     if not 0<=start<end:
         raise ValueError('invalid capture interval')
     mask = np.zeros((540,960),np.uint8)
     cv2.fillConvexPoly(mask,np.array([[326,0],[592,0],[952,536],[10,536]],np.int32),255)
     mask[:128,:290]=0
     cache, rows, rear = deque(maxlen=5),[],[]
+    detector=None;players=[];last_player=-float('inf')
+    if player_weights is not None:
+        from players import YoloPlayerProposals
+        if player_hz<=0:raise ValueError('invalid player cadence')
+        f=355.2674532740699
+        cal=dict(K=[[f,0,480],[0,f,270],[0,0,1]],D=[0,0,0,0,0],R=[[.9987601502,-.0497588957,.0014881761],[-.0322579721,-.6696719844,-.7419561015],[.0379155061,.7409881818,-.6704468128]],C=[5.01490787,-.09321346,4.3105978])
+        detector=YoloPlayerProposals(cal,player_weights,player_device)
     with av.open(str(file)) as container:
         stream=container.streams.video[0]
         codec=stream.cctx if hasattr(stream,'cctx') else stream.codec_context
@@ -114,6 +121,11 @@ def extract(file,start,end,progressive=False, *, visual_only=False):
         for f in container.decode(stream):
             if f.time<start:continue
             if f.time>=end:break
+            if detector is not None and f.time-last_player>=1/player_hz-1e-6:
+                im=f.to_ndarray(format='bgr24');im[:int(np.ceil(im.shape[0]*.235)),:int(np.ceil(im.shape[1]*.301))]=0
+                ps=detector.detect(cv2.resize(im,(960,540),interpolation=cv2.INTER_AREA))
+                players.append(dict(t=f.time,readyAt=f.time+.1,players=ps,valid=len(ps)==4 and sum(p['side']==-1 for p in ps)==2))
+                last_player=f.time
             cache.append((f.time, *planes(f)))
             if len(cache)==5:
                 rows.append(court_frame(cache,mask))
@@ -123,6 +135,7 @@ def extract(file,start,end,progressive=False, *, visual_only=False):
     data=dict(schema='court-pixels-v1',preset='dark-court-end-16x9',start=start,end=end,
               mask=[0,0,.301,.235],netY=116,baselineY=345,midX=460,featureWidth=960,
               rows=rows,rear=rear)
+    if detector is not None:data['players']=players
     if not visual_only:
         data['audioPrefixes' if progressive else 'audio']=transients(file,start,end,progressive)
     return data
@@ -137,6 +150,9 @@ if __name__=='__main__':
     a.add_argument('--estimate',type=Path,help='also run the offline game estimator and save its JSON')
     a.add_argument('--near-team',type=int,choices=(0,1),help='team at camera end when starting at 0:0')
     a.add_argument('--defer-low',action='store_true',help='hold the estimated board at the first uncertain point')
+    a.add_argument('--player-weights',type=Path)
+    a.add_argument('--player-hz',type=float,default=2)
+    a.add_argument('--player-device',default='cpu')
     a.add_argument('--progressive',action='store_true',help='replay successive one-second prefixes with independent audio thresholds')
     a.add_argument('--visual-only',action='store_true',help='skip all audio decoding for a virtual rig reconstruction')
     args=a.parse_args()
@@ -148,7 +164,8 @@ if __name__=='__main__':
             args.estimate.resolve() in (args.out.resolve(),args.video.resolve())):
         a.error('video, pixels and prediction must be distinct paths')
     cv2.setNumThreads(1)
-    data=extract(args.video,args.start,args.end,args.progressive,visual_only=args.visual_only)
+    data=extract(args.video,args.start,args.end,args.progressive,args.player_weights,args.player_hz,args.player_device,
+                 visual_only=args.visual_only)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(data,separators=(',',':'))+'\n')
     print(len(data['rows']),'masked video samples',flush=True)

@@ -1,0 +1,42 @@
+{
+  "match": "PARI PADEL 8 Marta, 2026-09-20",
+  "source": "manual reading of original embedded scoreboard; separate evaluation only",
+  "durationSeconds": 6084.7,
+  "frames": 182541,
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "teams": [
+    {
+      "name": "Гость 1 / Гость 3",
+      "sets": [
+        4,
+        6,
+        1
+      ]
+    },
+    {
+      "name": "Гость 2 / Гость 4",
+      "sets": [
+        6,
+        2,
+        6
+      ]
+    }
+  ],
+  "winnerTeam": 1,
+  "setsWon": [
+    1,
+    2
+  ],
+  "observedFinalAtSeconds": [
+    5900,
+    6000,
+    6050,
+    6080
+  ],
+  "referenceComplete": false,
+  "notes": "Final displayed score only, no full independent point ledger. Start frames at 0 and 30 s show 0-0."
+}

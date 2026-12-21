@@ -10,6 +10,7 @@ const {createOrdinaryJournal}=require('./ordinary-journal');
 const {createAutomaticScoreFlow}=require('./automatic-score-flow');
 const {createEstimatedScoreboard}=require('./basic-scoreboard');
 const {createContinuousMHT}=require('../vision/neural-physical-mht');
+const {createRecoveryLane}=require('./recovery-lane');
 const {camerasForMount,profile}=require('../vision/observability');
 const {collect,reconstruct}=require('../vision/event-history');
 const {optimize}=require('../vision/rally-global');
@@ -22,7 +23,7 @@ const {createLiveRacketAudit}=require('../vision/live-racket-contact');
 const {createPoseSwing}=require('../vision/pose-swing');
 const {evaluate:assessServiceMotion}=require('../rally/service-motion-geometry');
 const copy=x=>JSON.parse(JSON.stringify(x));
-function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,monoNetDrop=false,doubleBounceScore=false,mixedBounceScore=false,netMotionProposal=false,userGameStartRequired=false,playerMaxGap=.65}={}){
+function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,monoNetDrop=false,doubleBounceScore=false,mixedBounceScore=false,netMotionProposal=false,userGameStartRequired=false,playerMaxGap=.65,integratedRecovery=false,onTrace=null}={}){
  if(![-1,1].includes(mountSide)||!(lag>=.2&&lag<=.5)||!(graphPeriod>=.1&&graphPeriod<=1)||!(windowSeconds>=lag&&windowSeconds<=2)||!Number.isInteger(graphPaths)||graphPaths<1||graphPaths>4)throw Error('invalid live limits');
  const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
  const basic=createOrdinaryJournal(basicScoreConfig);
@@ -30,7 +31,10 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  if(userGameStartRequired&&(!automaticScore||!estimatedScoreConfig||estimatedScoreConfig.started===true))throw Error('START mode requires an unstarted estimated score configuration');
  let estimates=estimatedScoreConfig?createEstimatedScoreboard(estimatedScoreConfig):null,gameStart=null,gameActive=!userGameStartRequired;
  const newTracker=()=>createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
- let tracker=newTracker();
+ let tracker=newTracker(),recovery=integratedRecovery?createRecoveryLane({lag}):null;
+ if(onTrace!==null&&typeof onTrace!=='function')throw Error('invalid trace sink');
+ const pipeline={frames:0,clockAccepted:0,mhtAdmissible:0,mhtRejected:0,stereoPairs:0,mhtBranches:0,neuralCues:0,embeddingCues:0,selectedFrames:0,playerFrames:0,racketFrames:0,poseFrames:0,serveCues:0,endingCues:0,bounceCues:0,netMotionCues:0,rallyStarts:0,estimates:0,reviews:0,routeReasons:{},trackingStatuses:{}};
+ const tally=(o,k)=>o[k]=(o[k]??0)+1;
  const autoFlow=automaticScore?createAutomaticScoreFlow({monoNetDrop,doubleBounceScore}):null;
  const segmentation=createRallySegmentation({playerMaxGap}),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing(),pointEnding=createPointEnding({mode:endingMode}),terminalBounce=createTerminalBounceCues(),mixedBounce=mixedBounceScore?createMixedBounceCues():null;
  let last=-Infinity,watermark=-Infinity,lastGraph=-Infinity,ring=[],graph=null,staleReason=null,official=null,graphLog=[],segmentsSeen=0;
@@ -52,7 +56,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
    if(rows.length<6)continue;
    const playerContext=[...new Map(ring.flatMap(f=>f.players?.players?.map(p=>({t:f.players.t,readyAt:f.players.readyAt,xyz:[...p.xy,0],side:p.side,playerId:p.id??p.trackletId,observed:true,sigma:.2,sideCoverageComplete:false}))??[]).map(q=>[q.t+'/'+q.playerId+'/'+q.xyz.join(','),q])).values()];
    const racketContext=ring.flatMap(f=>f.rackets??[]);
-   const candidates=collect({rows,racketContext});
+   const candidates=collect({rows,racketContext,...(recovery?.graphContext(rows,asOf)??{})});
    const history=reconstruct(candidates,{asOf,offline:true,beam:8,maxGroups:30});
    const fit=optimize({history,rows,cameras,calibration:profile,playerContext,racketContext},{asOf,mountSide,mountGap,mountDepth,maxDuration:2,maxKnots:6,maxSamples:400,maxHistories:8});
    alternatives.push({trackId:p.trackId,rank:p.rank,status:fit.status,fit});
@@ -102,7 +106,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   const frame={t:f.t,readyAt:watermark,candidates,players,rackets};
   if(userGameStartRequired&&!gameActive){
    if(gameStart&&f.t>=gameStart.t&&watermark>=gameStart.readyAt){
-    gameActive=true;tracker=newTracker();ring=[];hist.clear();graph=null;lastGraph=-Infinity;
+    gameActive=true;tracker=newTracker();if(recovery)recovery=createRecoveryLane({lag});ring=[];hist.clear();graph=null;lastGraph=-Infinity;
    }else{
     // Do not feed pre-START observations into stateful scoring modules.
     // They cannot leave an unresolved episode in the new match.
@@ -114,15 +118,17 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   const r=tracker.push([frame]),q=r.rows[0];
   metrics.selected+=+!!q.selected;metrics.monoSelected+=+(q.selected?.observationIds.length===1);metrics.revisionCount+=r.revisions.filter(x=>x.readyAt-x.t<=lag+1e-8).length;
   metrics.overflows+=r.diagnostics.overflows;metrics.peakRing=Math.max(metrics.peakRing,ring.length);metrics.peakPathEntries=Math.max(metrics.peakPathEntries,r.retainedPathEntries);
-  const netMotionCue=netMotion?.push(frame)??null;
-  const endingCue=pointEnding.push(frame),stereoBounceCue=terminalBounce.push(frame),mixedBounceCue=mixedBounce?.push(frame)??null;
+  const recovered=recovery?.push(frame,q,r.diagnostics)??null;
+  const evidenceFrame=recovered?{...frame,candidates:recovered.rays}:frame;
+  const netMotionCue=netMotion?.push(evidenceFrame)??null;
+  const endingCue=pointEnding.push(evidenceFrame),stereoBounceCue=terminalBounce.push(evidenceFrame),mixedBounceCue=mixedBounce?.push(evidenceFrame)??null;
   const bounceCue=stereoBounceCue??mixedBounceCue;
-  const serveCue=serveCues.push(frame),racketCue=racketAudit.push(frame),swingCues=poseSwing.push({t:f.t,readyAt:watermark,samples:(f.poseSamples??[]).filter(p=>rig.some(c=>c.id===p.camera))});
-  const boundaries=segmentation.push({...frame,selected:q.selected,serveCue,racketCue,swingCues,endingCue,bounceCue});
+  const serveCue=serveCues.push(evidenceFrame),racketCue=racketAudit.push(evidenceFrame),swingCues=poseSwing.push({t:f.t,readyAt:watermark,samples:(f.poseSamples??[]).filter(p=>rig.some(c=>c.id===p.camera))});
+  const boundaries=segmentation.push({...evidenceFrame,selected:q.selected,serveCue,racketCue,swingCues,endingCue,bounceCue,recoveryCue:recovered?.continuation??null});
   // Evidence producers and the unverified video estimator have distinct input contracts.
   // An ending proposal is insufficient even to declare a gap in the point journal.
   const decisions=[];
-  const autoEstimate=autoFlow?.push({...frame,bounceCue},boundaries)??null;
+  const autoEstimate=autoFlow?.push({...evidenceFrame,bounceCue,recoveryCue:recovered?.continuation??null},boundaries)??null;
   if(autoEstimate&&autoEstimate.kind!=='review'){
    const linked=segmentation.acceptOutcome(autoEstimate);
    if(linked)boundaries.push(linked);
@@ -144,6 +150,8 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
    }
   }
   if(f.t-lastGraph>=graphPeriod-1e-8)solveWindow(r,f.t,watermark);
+  pipeline.frames++;pipeline.clockAccepted+=candidates.length;pipeline.mhtAdmissible+=r.diagnostics.available??0;pipeline.mhtRejected+=candidates.length-(r.diagnostics.available??0);pipeline.stereoPairs+=r.diagnostics.stereoPairs??0;pipeline.mhtBranches+=r.diagnostics.branches??0;pipeline.neuralCues+=r.diagnostics.neuralCues??0;pipeline.embeddingCues+=r.diagnostics.embeddingCues??0;pipeline.selectedFrames+=+!!q.selected;pipeline.playerFrames+=+!!players;pipeline.racketFrames+=+(rackets.length>0);pipeline.poseFrames+=+!!f.poseSamples?.length;pipeline.serveCues+=+!!serveCue;pipeline.endingCues+=+!!endingCue;pipeline.bounceCues+=+!!bounceCue;pipeline.netMotionCues+=+!!netMotionCue;pipeline.rallyStarts+=boundaries.filter(e=>e.kind==='rally_start_candidate').length;pipeline.estimates+=+(!!autoEstimate&&autoEstimate.kind!=='review');pipeline.reviews+=+(autoEstimate?.kind==='review');tally(pipeline.routeReasons,recovered?.reason??'legacy_raw');tally(pipeline.trackingStatuses,q.status);
+  if(onTrace)onTrace({t:f.t,readyAt:watermark,inputRays:f.candidates.length,clockAccepted:candidates.length,mhtAdmissible:r.diagnostics.available??0,stereoPairs:r.diagnostics.stereoPairs??0,tracking:q.status,selectedIds:q.selected?.observationIds??[],routedRays:evidenceFrame.candidates.length,route:recovered?.reason??'legacy_raw',recovery:recovered?.summary??null,players:players?.players?.length??0,rackets:rackets.length,poseSamples:f.poseSamples?.length??0,cues:{serve:serveCue?.kind??null,racket:racketCue?.status??null,ending:endingCue?.status??null,bounce:bounceCue?.kind??null,net:netMotionCue?.kind??null},boundaries:boundaries.map(e=>e.kind),decision:autoEstimate?.kind??null,reason:autoEstimate?.reason??null});
   timing.frames.push(performance.now()-begin);
   return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,netMotionCue,boundaries,decisions,autoEstimate,scoreEligible:decisions.some(d=>d.applied)};
  }
@@ -204,7 +212,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  }
  function report(){
   const seg=segmentation.report(),stats=a=>{const x=a.slice().sort((a,b)=>a-b);return {count:x.length,p50:x[Math.floor(.5*(x.length-1))]??null,p95:x[Math.floor(.95*(x.length-1))]??null,p99:x[Math.floor(.99*(x.length-1))]??null,max:x.at(-1)??null,total:x.reduce((s,v)=>s+v,0)};};
-  return {metrics:{...metrics},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),pointEnding:pointEnding.report(),netMotion:netMotion?.report()??null,terminalBounce:terminalBounce.report(),mixedBounce:mixedBounce?.report()??null,automaticScore:autoFlow?.report()??null,graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
+  return {metrics:{...metrics},pipeline:{...pipeline,recovery:recovery?.report()??null},timingMs:{push:stats(timing.frames),graph:stats(timing.graph)},segmentation:seg,serveCues:serveCues.report(),racketAudit:racketAudit.report(),poseSwing:poseSwing.report(),pointEnding:pointEnding.report(),netMotion:netMotion?.report()??null,terminalBounce:terminalBounce.report(),mixedBounce:mixedBounce?.report()??null,automaticScore:autoFlow?.report()??null,graphLog:copy(graphLog),display:display(),verifiedPoints:official?.points.length??0,officialScore:official?.score??null,scoreEligible:false};
  }
  return {push,startGame,submitEstimatedSideMap,submitVerified,submitServiceFacts,submitRallyClosure,submitOrdinaryOutcome,submitOrdinaryStart,submitOrdinarySideMap,markOrdinaryGap,ordinaryJournal:basic.journal,estimatedJournal:()=>estimates?.journal()??[],assessServiceMotion,display,connectionLost,connectionRestored,report};
 }

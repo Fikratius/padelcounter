@@ -1,0 +1,1159 @@
+{
+  "mode": "conditional_monocular_reconstruction_to_virtual_rays_pilot",
+  "geometry": {
+    "sourceImage": [
+      960,
+      540
+    ],
+    "focal": 355.2674532740699,
+    "center": [
+      5.01490787,
+      -0.09321346,
+      4.3105978
+    ],
+    "rotation": [
+      [
+        0.9987601502,
+        -0.0497588957,
+        0.0014881761
+      ],
+      [
+        -0.0322579721,
+        -0.6696719844,
+        -0.7419561015
+      ],
+      [
+        0.0379155061,
+        0.7409881818,
+        -0.6704468128
+      ]
+    ],
+    "manualLandmarkRmsPx": 4.794,
+    "sourceModel": "approximate pinhole fit from visible service lines, net top, and far floor corners; unvalidated",
+    "mountSide": 1,
+    "baseline": 0.12,
+    "height": 0.76,
+    "yaw": 25,
+    "hfov": 110,
+    "vfov": 90
+  },
+  "playoutSeconds": 0.5,
+  "results": [
+    {
+      "file": "primary.json",
+      "start": 3740,
+      "end": 3850,
+      "playoutSeconds": 0.5,
+      "stats": {
+        "frames": 3296,
+        "rawTrackProposals": 413,
+        "windows": 485,
+        "physicallyPlausible": 46,
+        "heldOutPass": 18,
+        "ambiguousDepth": 17,
+        "acceptedFits": 1,
+        "ambiguousFrames": 0,
+        "sourceHypothesisFrames": 14,
+        "rayFrames": 14,
+        "monoFrames": 0,
+        "stereoFrames": 14
+      },
+      "metrics": {
+        "frames": 3296,
+        "lateRays": 0,
+        "receivedRays": 28,
+        "selected": 13,
+        "monoSelected": 0,
+        "graphUpdates": 220,
+        "graphAccepted": 2,
+        "graphAmbiguous": 2,
+        "graphNoSupport": 218,
+        "revisionCount": 0,
+        "graphCorrections": 0,
+        "peakRing": 31,
+        "peakPathEntries": 384,
+        "overflows": 0
+      },
+      "events": [],
+      "automaticScore": {
+        "frames": 3296,
+        "exchangeStarts": 0,
+        "scans": 0,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 0,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 0
+      },
+      "display": {
+        "status": "await_verified_start",
+        "stale": false,
+        "gameStart": null,
+        "gameActive": true,
+        "points": null,
+        "games": null,
+        "sets": null,
+        "server": null,
+        "attempt": null,
+        "pointId": null,
+        "lastDecision": null,
+        "autonomousScoreCertified": false,
+        "ordinaryScore": {
+          "mode": "ordinary",
+          "estimated": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "blockedBy": null,
+          "pendingIds": []
+        },
+        "estimatedScore": {
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "pendingIds": []
+        }
+      },
+      "verifiedPoints": 0,
+      "officialScore": null,
+      "evidence": [
+        {
+          "frame": 3069,
+          "t": 3842.399,
+          "xyz": [
+            2.7529716083433695,
+            4.584501866733376,
+            0.8225050054959873
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3070,
+          "t": 3842.432,
+          "xyz": [
+            2.7013430924412183,
+            4.509639240043575,
+            0.8607163223304743
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3071,
+          "t": 3842.466,
+          "xyz": [
+            2.648150076057013,
+            4.432508048907941,
+            0.8889119678569526
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3072,
+          "t": 3842.499,
+          "xyz": [
+            2.596521560155158,
+            4.357645422217716,
+            0.9054333746911789
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3073,
+          "t": 3842.532,
+          "xyz": [
+            2.5448930442527375,
+            4.282782795526249,
+            0.9112716915253172
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3074,
+          "t": 3842.566,
+          "xyz": [
+            2.4917000278697,
+            4.205651604390995,
+            0.9061133370512198
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3075,
+          "t": 3842.599,
+          "xyz": [
+            2.4400715119675755,
+            4.130788977699105,
+            0.8902617438847997
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3076,
+          "t": 3842.632,
+          "xyz": [
+            2.3884429960663094,
+            4.055926351008036,
+            0.8637270607184289
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3077,
+          "t": 3842.666,
+          "xyz": [
+            2.335249979683016,
+            3.978795159871097,
+            0.8252147062436177
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3078,
+          "t": 3842.699,
+          "xyz": [
+            2.2836214637820462,
+            3.903932533179605,
+            0.7769901130769861
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3079,
+          "t": 3842.732,
+          "xyz": [
+            2.231992947881223,
+            3.8290699064879035,
+            0.7180824299102602
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3080,
+          "t": 3842.766,
+          "xyz": [
+            2.1787999314983852,
+            3.7519387153503114,
+            0.64621607543488
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3081,
+          "t": 3842.799,
+          "xyz": [
+            2.1271714155978585,
+            3.6770760886581852,
+            0.5656184822678934
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        },
+        {
+          "frame": 3082,
+          "t": 3842.832,
+          "xyz": [
+            2.0755428996974774,
+            3.60221346196585,
+            0.47433779910081153
+          ],
+          "sourceTrack": 4718,
+          "fitReadyAt": 3842.882,
+          "rayCount": 2
+        }
+      ]
+    },
+    {
+      "file": "next.json",
+      "start": 3850,
+      "end": 3978,
+      "playoutSeconds": 0.5,
+      "stats": {
+        "frames": 3836,
+        "rawTrackProposals": 430,
+        "windows": 540,
+        "physicallyPlausible": 58,
+        "heldOutPass": 25,
+        "ambiguousDepth": 25,
+        "acceptedFits": 0,
+        "ambiguousFrames": 0,
+        "sourceHypothesisFrames": 0,
+        "rayFrames": 0,
+        "monoFrames": 0,
+        "stereoFrames": 0
+      },
+      "metrics": {
+        "frames": 3836,
+        "lateRays": 0,
+        "receivedRays": 0,
+        "selected": 0,
+        "monoSelected": 0,
+        "graphUpdates": 256,
+        "graphAccepted": 0,
+        "graphAmbiguous": 0,
+        "graphNoSupport": 256,
+        "revisionCount": 0,
+        "graphCorrections": 0,
+        "peakRing": 31,
+        "peakPathEntries": 0,
+        "overflows": 0
+      },
+      "events": [],
+      "automaticScore": {
+        "frames": 3836,
+        "exchangeStarts": 0,
+        "scans": 0,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 0,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 0
+      },
+      "display": {
+        "status": "await_verified_start",
+        "stale": false,
+        "gameStart": null,
+        "gameActive": true,
+        "points": null,
+        "games": null,
+        "sets": null,
+        "server": null,
+        "attempt": null,
+        "pointId": null,
+        "lastDecision": null,
+        "autonomousScoreCertified": false,
+        "ordinaryScore": {
+          "mode": "ordinary",
+          "estimated": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "blockedBy": null,
+          "pendingIds": []
+        },
+        "estimatedScore": {
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "pendingIds": []
+        }
+      },
+      "verifiedPoints": 0,
+      "officialScore": null,
+      "evidence": []
+    },
+    {
+      "file": "control.json",
+      "start": 3978,
+      "end": 4087,
+      "playoutSeconds": 0.5,
+      "stats": {
+        "frames": 3265,
+        "rawTrackProposals": 414,
+        "windows": 530,
+        "physicallyPlausible": 42,
+        "heldOutPass": 17,
+        "ambiguousDepth": 16,
+        "acceptedFits": 1,
+        "ambiguousFrames": 0,
+        "sourceHypothesisFrames": 14,
+        "rayFrames": 14,
+        "monoFrames": 5,
+        "stereoFrames": 9
+      },
+      "metrics": {
+        "frames": 3265,
+        "lateRays": 0,
+        "receivedRays": 23,
+        "selected": 12,
+        "monoSelected": 5,
+        "graphUpdates": 218,
+        "graphAccepted": 1,
+        "graphAmbiguous": 1,
+        "graphNoSupport": 217,
+        "revisionCount": 0,
+        "graphCorrections": 0,
+        "peakRing": 31,
+        "peakPathEntries": 384,
+        "overflows": 0
+      },
+      "events": [],
+      "automaticScore": {
+        "frames": 3265,
+        "exchangeStarts": 0,
+        "scans": 0,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 0,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 0
+      },
+      "display": {
+        "status": "await_verified_start",
+        "stale": false,
+        "gameStart": null,
+        "gameActive": true,
+        "points": null,
+        "games": null,
+        "sets": null,
+        "server": null,
+        "attempt": null,
+        "pointId": null,
+        "lastDecision": null,
+        "autonomousScoreCertified": false,
+        "ordinaryScore": {
+          "mode": "ordinary",
+          "estimated": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "blockedBy": null,
+          "pendingIds": []
+        },
+        "estimatedScore": {
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "pendingIds": []
+        }
+      },
+      "verifiedPoints": 0,
+      "officialScore": null,
+      "evidence": [
+        {
+          "frame": 2321,
+          "t": 4055.499,
+          "xyz": [
+            2.6383817261434186,
+            4.894422559377825,
+            0.5979183532272594
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2322,
+          "t": 4055.532,
+          "xyz": [
+            2.5325919878242025,
+            4.716835535479168,
+            0.6767741753477181
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2323,
+          "t": 4055.566,
+          "xyz": [
+            2.4235964998613997,
+            4.53386708661752,
+            0.7468459778336984
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2324,
+          "t": 4055.599,
+          "xyz": [
+            2.31780676154248,
+            4.3562800627184375,
+            0.8040118899535984
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2325,
+          "t": 4055.632,
+          "xyz": [
+            2.2120170232251644,
+            4.178693038821593,
+            0.8504947120725403
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2326,
+          "t": 4055.666,
+          "xyz": [
+            2.1030215352613597,
+            3.9957245899568457,
+            0.8872125145588137
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2327,
+          "t": 4055.699,
+          "xyz": [
+            1.99723179694434,
+            3.8181375660595767,
+            0.9120054266774962
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2328,
+          "t": 4055.732,
+          "xyz": [
+            1.891442058627467,
+            3.6405505421620976,
+            0.926115248796084
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2329,
+          "t": 4055.766,
+          "xyz": [
+            1.782446570664118,
+            3.4575820932966983,
+            0.929479051281787
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 2
+        },
+        {
+          "frame": 2330,
+          "t": 4055.799,
+          "xyz": [
+            1.6766568323475415,
+            3.2799950693987947,
+            0.9218989634001149
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 1
+        },
+        {
+          "frame": 2331,
+          "t": 4055.832,
+          "xyz": [
+            1.5708670940311111,
+            3.1024080455006833,
+            0.9036357855183463
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 1
+        },
+        {
+          "frame": 2332,
+          "t": 4055.866,
+          "xyz": [
+            1.4618716060682182,
+            2.91943959663463,
+            0.8736455880034821
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 1
+        },
+        {
+          "frame": 2333,
+          "t": 4055.899,
+          "xyz": [
+            1.3560818677520845,
+            2.741852572736093,
+            0.8336925001214546
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 1
+        },
+        {
+          "frame": 2334,
+          "t": 4055.932,
+          "xyz": [
+            1.2502921294360965,
+            2.564265548837348,
+            0.783056322239331
+          ],
+          "sourceTrack": 3652,
+          "fitReadyAt": 4055.982,
+          "rayCount": 1
+        }
+      ]
+    },
+    {
+      "file": "holdout.json",
+      "start": 4630,
+      "end": 4810,
+      "playoutSeconds": 0.5,
+      "stats": {
+        "frames": 5396,
+        "rawTrackProposals": 546,
+        "windows": 769,
+        "physicallyPlausible": 67,
+        "heldOutPass": 14,
+        "ambiguousDepth": 12,
+        "acceptedFits": 2,
+        "ambiguousFrames": 0,
+        "sourceHypothesisFrames": 28,
+        "rayFrames": 28,
+        "monoFrames": 20,
+        "stereoFrames": 8
+      },
+      "metrics": {
+        "frames": 5396,
+        "lateRays": 0,
+        "receivedRays": 36,
+        "selected": 13,
+        "monoSelected": 6,
+        "graphUpdates": 360,
+        "graphAccepted": 1,
+        "graphAmbiguous": 1,
+        "graphNoSupport": 359,
+        "revisionCount": 0,
+        "graphCorrections": 0,
+        "peakRing": 31,
+        "peakPathEntries": 336,
+        "overflows": 0
+      },
+      "events": [],
+      "automaticScore": {
+        "frames": 5396,
+        "exchangeStarts": 0,
+        "scans": 0,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 0,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 0
+      },
+      "display": {
+        "status": "await_verified_start",
+        "stale": false,
+        "gameStart": null,
+        "gameActive": true,
+        "points": null,
+        "games": null,
+        "sets": null,
+        "server": null,
+        "attempt": null,
+        "pointId": null,
+        "lastDecision": null,
+        "autonomousScoreCertified": false,
+        "ordinaryScore": {
+          "mode": "ordinary",
+          "estimated": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "blockedBy": null,
+          "pendingIds": []
+        },
+        "estimatedScore": {
+          "mode": "estimated",
+          "estimated": true,
+          "confirmed": false,
+          "scoreEligible": false,
+          "status": "await_verified_start",
+          "reason": "unknown_start",
+          "stale": true,
+          "points": null,
+          "displayPoints": null,
+          "games": null,
+          "sets": null,
+          "setScores": [],
+          "tiebreak": false,
+          "nearTeam": null,
+          "pointCount": 0,
+          "pointResults": [],
+          "fullRefereeCertified": false,
+          "pendingIds": []
+        }
+      },
+      "verifiedPoints": 0,
+      "officialScore": null,
+      "evidence": [
+        {
+          "frame": 2362,
+          "t": 4708.832,
+          "xyz": [
+            3.8920107484227624,
+            1.4962889525487804,
+            0.8783306482837356
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2363,
+          "t": 4708.866,
+          "xyz": [
+            3.943864036272477,
+            1.5403230456173083,
+            0.9168405125316395
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2364,
+          "t": 4708.899,
+          "xyz": [
+            3.994192227421938,
+            1.583062018302156,
+            0.9433727787139365
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2365,
+          "t": 4708.932,
+          "xyz": [
+            4.044520418570158,
+            1.6258009909856168,
+            0.9592219548955545
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2366,
+          "t": 4708.966,
+          "xyz": [
+            4.096373706421716,
+            1.6698350840546692,
+            0.9643778191434738
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2367,
+          "t": 4708.999,
+          "xyz": [
+            4.146701897570233,
+            1.7125740567377055,
+            0.9585370853251298
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2368,
+          "t": 4709.032,
+          "xyz": [
+            4.197030088720283,
+            1.7553130294217103,
+            0.9420132615063834
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2369,
+          "t": 4709.066,
+          "xyz": [
+            4.24888337657091,
+            1.7993471224889326,
+            0.9138151257540414
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2370,
+          "t": 4709.099,
+          "xyz": [
+            4.299211567721256,
+            1.842086095172513,
+            0.8756013919347359
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2371,
+          "t": 4709.132,
+          "xyz": [
+            4.349539758870361,
+            1.8848250678547063,
+            0.8267045681165355
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2372,
+          "t": 4709.166,
+          "xyz": [
+            4.4013930467228315,
+            1.9288591609224535,
+            0.7651524323624246
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2373,
+          "t": 4709.199,
+          "xyz": [
+            4.451721237872233,
+            1.9715981336042223,
+            0.6945656985442628
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2374,
+          "t": 4709.232,
+          "xyz": [
+            4.5020494290231685,
+            2.01433710628696,
+            0.6132958747239137
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 2375,
+          "t": 4709.266,
+          "xyz": [
+            4.553902716874707,
+            2.058371199352876,
+            0.5183897389713259
+          ],
+          "sourceTrack": 2753,
+          "fitReadyAt": 4709.316,
+          "rayCount": 1
+        },
+        {
+          "frame": 5341,
+          "t": 4808.132,
+          "xyz": [
+            3.3253064374160908,
+            3.3666195886300336,
+            0.8807875594863321
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5342,
+          "t": 4808.166,
+          "xyz": [
+            3.2975785081780384,
+            3.2891786089914645,
+            0.9785298697083133
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5343,
+          "t": 4808.199,
+          "xyz": [
+            3.270666106271559,
+            3.214015305226903,
+            1.062552451097103
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5344,
+          "t": 4808.232,
+          "xyz": [
+            3.243753704364485,
+            3.138852001460062,
+            1.1358919424879659
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5345,
+          "t": 4808.266,
+          "xyz": [
+            3.2160257751276298,
+            3.061411021822912,
+            1.2002802527072092
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5346,
+          "t": 4808.299,
+          "xyz": [
+            3.189113373220852,
+            2.9862477180556457,
+            1.251929834097513
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5347,
+          "t": 4808.332,
+          "xyz": [
+            3.1622009713142205,
+            2.9110844142881707,
+            1.2928963254874266
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5348,
+          "t": 4808.366,
+          "xyz": [
+            3.134473042077822,
+            2.8336434346503676,
+            1.3239306357063962
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 2
+        },
+        {
+          "frame": 5349,
+          "t": 4808.399,
+          "xyz": [
+            3.1075606401714864,
+            2.7584801308824685,
+            1.3432072170957507
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 1
+        },
+        {
+          "frame": 5350,
+          "t": 4808.432,
+          "xyz": [
+            3.0806482382660385,
+            2.6833168271164314,
+            1.3518007084846264
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 1
+        },
+        {
+          "frame": 5351,
+          "t": 4808.466,
+          "xyz": [
+            3.052920309029354,
+            2.6058758474759034,
+            1.3494810187034112
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 1
+        },
+        {
+          "frame": 5352,
+          "t": 4808.499,
+          "xyz": [
+            3.0260079071242036,
+            2.530712543709442,
+            1.3363846000923254
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 1
+        },
+        {
+          "frame": 5353,
+          "t": 4808.532,
+          "xyz": [
+            2.999095505218456,
+            2.4555492399406997,
+            1.3126050914806369
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 1
+        },
+        {
+          "frame": 5354,
+          "t": 4808.566,
+          "xyz": [
+            2.97136757598297,
+            2.3781082603015906,
+            1.2769314016993607
+          ],
+          "sourceTrack": 6160,
+          "fitReadyAt": 4808.616,
+          "rayCount": 1
+        }
+      ]
+    }
+  ],
+  "fullMatchPass": false,
+  "limitations": [
+    "Approximate manually calibrated single source view, depth tests are heuristic, no independent 3D ball truth.",
+    "Input track candidates not validated as ball; no inference on unprocessed portions.",
+    "Player positions unknown, virtual projection is an optimistic no-player upper bound.",
+    "Retrospective fits retain actual fit-completion availability; .5s playout matches runtime lag. .9s is legacy rejection diagnostic only. No physical sensor images.",
+    "No score labels or audio used for inference, team map and match start unknown.",
+    "Never interpret conditional virtual observations as independently observed hardware evidence."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "mode": "offline_aggregate_diagnostic_not_inference",
+  "date": "2026-12-15",
+  "input": {
+    "path": "benchmark/source_vision/results/backward-special-shots-20261214/point-failure-analysis.json",
+    "blobSha": "85ad77b86ce81c6448a549be06267d87a90ddba9",
+    "ref": "swoosh/mac-integration-20261214"
+  },
+  "sample": {
+    "historicalWindows": 8,
+    "allAuthorIntervals": 54,
+    "notConsecutivePoints": true,
+    "referenceComplete": false,
+    "episode22ContactOrderUnresolved": true
+  },
+  "totals": {
+    "frames": 382,
+    "source": 164,
+    "rays": 95,
+    "stereo": 49,
+    "selected": 45,
+    "contactCandidates": 16
+  },
+  "coveragePercentOfAllFrames": {
+    "source": 42.93,
+    "rays": 24.87,
+    "stereo": 12.83,
+    "selected": 11.78
+  },
+  "sourceToRayRetentionPercent": 57.93,
+  "categories": {
+    "04_no_contact_candidate": 3,
+    "03_no_virtual_observation": 1,
+    "04_unverified_event_or_context": 3,
+    "03_no_selected_track": 1
+  },
+  "allIntervalCategories": {
+    "03_no_selected_track": 13,
+    "04_no_contact_candidate": 11,
+    "02_no_source_reconstruction": 16,
+    "04_unverified_event_or_context": 13,
+    "03_no_virtual_observation": 1
+  },
+  "rows": [
+    {
+      "id": 2,
+      "t": 36.9,
+      "historicalWinnerSide": 1,
+      "frames": 44,
+      "source": 24,
+      "rays": 16,
+      "stereo": 8,
+      "selected": 7,
+      "maxBlindFrames": 22,
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 10,
+      "t": 157.2,
+      "historicalWinnerSide": 1,
+      "frames": 41,
+      "source": 3,
+      "rays": 0,
+      "stereo": 0,
+      "selected": 0,
+      "maxBlindFrames": 41,
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_virtual_observation",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 12,
+      "t": 196.1,
+      "historicalWinnerSide": 1,
+      "frames": 41,
+      "source": 24,
+      "rays": 12,
+      "stereo": 8,
+      "selected": 5,
+      "maxBlindFrames": 16,
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 17,
+      "t": 304.76,
+      "historicalWinnerSide": -1,
+      "frames": 50,
+      "source": 8,
+      "rays": 8,
+      "stereo": 4,
+      "selected": 6,
+      "maxBlindFrames": 38,
+      "contactCandidates": 5,
+      "contactKinds": {
+        "net_ball": 5
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 20,
+      "t": 356.64,
+      "historicalWinnerSide": 1,
+      "frames": 44,
+      "source": 19,
+      "rays": 10,
+      "stereo": 0,
+      "selected": 0,
+      "maxBlindFrames": 29,
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "03_no_selected_track",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 22,
+      "t": 393.58500000000004,
+      "historicalWinnerSide": 1,
+      "frames": 49,
+      "source": 15,
+      "rays": 5,
+      "stereo": 3,
+      "selected": 1,
+      "maxBlindFrames": 30,
+      "contactCandidates": 8,
+      "contactKinds": {
+        "wall": 8
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 36,
+      "t": 677.345,
+      "historicalWinnerSide": 1,
+      "frames": 71,
+      "source": 35,
+      "rays": 14,
+      "stereo": 9,
+      "selected": 6,
+      "maxBlindFrames": 29,
+      "contactCandidates": 0,
+      "contactKinds": {},
+      "diagnostic": "04_no_contact_candidate",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    },
+    {
+      "id": 52,
+      "t": 1020.915,
+      "historicalWinnerSide": 1,
+      "frames": 42,
+      "source": 36,
+      "rays": 30,
+      "stereo": 17,
+      "selected": 20,
+      "maxBlindFrames": 4,
+      "contactCandidates": 3,
+      "contactKinds": {
+        "ground": 3
+      },
+      "diagnostic": "04_unverified_event_or_context",
+      "refereeBlocker": "unverified_match_start_or_roster"
+    }
+  ],
+  "nextExperiments": [
+    {
+      "id": 20,
+      "goal": "Recover track from existing 10 monocular ray frames; require held-out consistency and reject free-flight alternatives."
+    },
+    {
+      "id": 52,
+      "goal": "Re-evaluate historical net failure vs three ground candidate records; preserve event-order alternatives, do not credit point from candidate alone."
+    },
+    {
+      "id": 10,
+      "goal": "Recover raw source pixel evidence and optical support; downstream contact tuning cannot restore absent input."
+    },
+    {
+      "ids": [
+        2,
+        12,
+        36
+      ],
+      "goal": "Re-run contact recognition on available rays and improve source continuity around terminal window."
+    }
+  ],
+  "limitations": [
+    "Historical labels are partial and not independent blinded complete match truth; episode 22 contact order is disputed.",
+    "Counts are window samples, not recall or precision; selected MHT frames need not be a subset of stereo frames.",
+    "No new source-video decoding, no new MHT execution or scoring, no hardware claim.",
+    "All rows retain unverified match-start or roster blocker. No scoring thresholds changed."
+  ],
+  "checks": "8 historical rows; aggregate counts and category accounting verified; source/ray/stereo counts bounded."
+}
