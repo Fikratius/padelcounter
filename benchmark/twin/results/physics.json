@@ -1,0 +1,42 @@
+{
+  "episodes": 10000,
+  "source": "synthetic physics only",
+  "scenarios": {
+    "double_bounce": 1000,
+    "net": 1000,
+    "glass": 1000,
+    "lob": 1000,
+    "side_wall": 1000,
+    "blocked": 1000,
+    "serve_fault": 1000,
+    "let": 1000,
+    "volley": 1000,
+    "smash": 1000
+  },
+  "chosenFPS": {
+    "50": 5000,
+    "100": 5000
+  },
+  "winners": {
+    "-1": 4009,
+    "1": 3991,
+    "unresolved": 2000
+  },
+  "events": {
+    "serve_bounce": 10000,
+    "serve": 10000,
+    "crossing": 17000,
+    "floor": 27941,
+    "hit": 10000,
+    "back_glass": 6694,
+    "net": 2000,
+    "side_glass": 1559,
+    "tape": 1000,
+    "fence": 217
+  },
+  "ticks": 2850635,
+  "maxBallSpeed": 27.396019435206192,
+  "maxFootSpeed": 2.9080166868733492,
+  "maxHeight": 5.128463897455848,
+  "physicallyCaptured": false
+}

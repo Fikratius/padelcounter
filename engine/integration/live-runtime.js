@@ -84,6 +84,13 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  function push(f){
   const begin=performance.now();
   if(!Number.isFinite(f.t)||f.t<=last||!Number.isFinite(f.readyAt)||f.readyAt<f.t||f.readyAt<watermark||!Array.isArray(f.candidates))throw Error('invalid live frame clock');
+  // Reject an unavailable external observation before consuming the frame.
+  // A retry with the correct clock must see exactly the same tracker state.
+  if(f.estimate){
+   const e=f.estimate;
+   if(!estimates||!Number.isFinite(e.readyAt)||e.readyAt>f.readyAt||!Number.isFinite(e.t)||
+      e.t<0||e.t>f.t||e.t>e.readyAt)throw Error('disabled or unavailable estimate');
+  }
   // Caller advances a monotonic availability watermark. Never process
   // a late historical observation at its original acquisition time.
   last=f.t;watermark=f.readyAt;metrics.frames++;
@@ -132,8 +139,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
    }
    if(f.estimate){
     const e=f.estimate;
-    if(!estimates||!Number.isFinite(e.readyAt)||e.readyAt>watermark||!Number.isFinite(e.t)||e.t>f.t||e.t>e.readyAt)throw Error('disabled or unavailable estimate');
-    if(e.kind==='unresolved_point')estimates.markGap(e);
+    if(e.kind==='unresolved_point'||e.kind==='coverage_gap')estimates.markGap(e);
     else estimates.submitEstimate(e);
    }
   }

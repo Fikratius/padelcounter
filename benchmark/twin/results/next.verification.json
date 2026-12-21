@@ -1,0 +1,171 @@
+{
+  "clip": "next",
+  "rawTracksReproduced": true,
+  "onlyAvailableEvidence": true,
+  "noCreditsWithoutBallOrPlayers": true,
+  "detectorSHA256": "f5e5b970854b8c5780e685825ba17c31e234bf4cef81c0b110ad8d0f9db73516",
+  "calibrationSHA256": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+  "tracksSHA256": "37967b96cf92ed43f88a647aebe2af2d2fa46e66582abfd187d4f439f17d70cd",
+  "posesSHA256": "a0ed293da1230f9ac62f4b10665f1a9f8868b5e75659d94d54d2acc6906e1023",
+  "poseTicks": 640,
+  "fullFormationTicks": 428,
+  "startWindows": [
+    {
+      "t": 3850.22,
+      "poseFrames": 0,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3857.52,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 5,
+          "stage": "receiver",
+          "arrivalFrames": 0
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3865.34,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 3,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3872.02,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3894.32,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3900.5,
+      "poseFrames": 10,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 5,
+          "stage": "receiver",
+          "arrivalFrames": 0
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3916.9,
+      "poseFrames": 10,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 6,
+          "stage": "receiver",
+          "arrivalFrames": 0
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3925.16,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3963.46,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    }
+  ],
+  "accepted": 0
+}

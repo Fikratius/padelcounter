@@ -1,0 +1,23 @@
+{
+  "schema": "twin-sigma-v1",
+  "split": "val",
+  "high": 0.99,
+  "groups": {
+    "mesh": {
+      "n": 602,
+      "sigmaPx": 0.9690685760190911
+    },
+    "direct": {
+      "n": 398,
+      "sigmaPx": 0.9082555157046035
+    },
+    "mesh_high": {
+      "n": 1296,
+      "sigmaPx": 0.6105045755275695
+    },
+    "direct_high": {
+      "n": 1583,
+      "sigmaPx": 0.3652611346494968
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "rig-pari-game-v1",
+  "mode": "offline_scene_prefix_replay",
+  "physicalCapture": false,
+  "start": 3850,
+  "end": 3978,
+  "nearTeam": 0,
+  "mountSide": 1,
+  "allowLowConfidence": true,
+  "diagnostics": {
+    "observed": 1037,
+    "poses": 640,
+    "ambiguous": 12
+  },
+  "rallies": [],
+  "estimatedScore": {
+    "mode": "estimated",
+    "estimated": true,
+    "confirmed": false,
+    "scoreEligible": false,
+    "status": "live",
+    "reason": null,
+    "stale": false,
+    "points": [
+      0,
+      0
+    ],
+    "displayPoints": [
+      "0",
+      "0"
+    ],
+    "games": [
+      0,
+      0
+    ],
+    "sets": [
+      0,
+      0
+    ],
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": 0,
+    "pointCount": 0,
+    "pointResults": [],
+    "fullRefereeCertified": false,
+    "pendingIds": []
+  },
+  "officialPoints": null,
+  "ordinaryPointCount": 0,
+  "confirmed": false,
+  "scoreEligible": false,
+  "complete": false,
+  "replay": {
+    "fps": 50,
+    "ticks": 6400,
+    "deadlineSeconds": 0.2,
+    "historySeconds": 0.1,
+    "maxAngleRadians": 0.25,
+    "dropped": 28,
+    "late": 0,
+    "onTimeRays": 2063,
+    "isolatedRays": 302,
+    "footTicks": 640,
+    "calibration": {
+      "schema": "twin-sigma-v1",
+      "split": "val",
+      "high": 0.99,
+      "groups": {
+        "mesh": {
+          "n": 602,
+          "sigmaPx": 0.9690685760190911
+        },
+        "direct": {
+          "n": 398,
+          "sigmaPx": 0.9082555157046035
+        },
+        "mesh_high": {
+          "n": 1296,
+          "sigmaPx": 0.6105045755275695
+        },
+        "direct_high": {
+          "n": 1583,
+          "sigmaPx": 0.3652611346494968
+        }
+      }
+    },
+    "allowMonoNet": true,
+    "id": "next",
+    "feetProvided": true,
+    "framesReleased": 6391
+  }
+}

@@ -1,0 +1,7 @@
+# Versions used in the CPU benchmark with CPython 3.12 on Intel macOS.
+numpy==1.26.4
+scipy==1.17.1
+opencv-python==4.10.0.84
+av==19.1.0
+torch==2.2.2
+Pillow==13.0.0

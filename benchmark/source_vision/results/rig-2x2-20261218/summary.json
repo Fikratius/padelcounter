@@ -1,0 +1,728 @@
+{
+  "physicalCapture": false,
+  "source": "PadelVic",
+  "windowSeconds": [
+    136,
+    270
+  ],
+  "orientations": {
+    "plus": {
+      "mountSide": 1,
+      "full": {
+        "stats": {
+          "frames": 219402,
+          "source": 39566,
+          "late": 490,
+          "sourceWithFour": 3457,
+          "velocityKnown": 32582,
+          "visible": 25812,
+          "stereo": 10740,
+          "direct": {
+            "source": 10540,
+            "any": 8196,
+            "stereo": 3766
+          },
+          "mesh": {
+            "source": 29026,
+            "any": 17616,
+            "stereo": 6974
+          },
+          "nearNet": {
+            "source": 4938,
+            "any": 2001,
+            "stereo": 111
+          },
+          "triangulated": 10663,
+          "uniqueWithin25cm": 10246,
+          "clutter": 0,
+          "cameras": {
+            "-1:0": {
+              "mesh": true,
+              "received": 219402,
+              "reasons": {
+                "visible": 12169,
+                "fov": 15488,
+                "small": 10697,
+                "late_source": 490,
+                "body": 372,
+                "mesh": 335,
+                "edge": 15
+              }
+            },
+            "-1:1": {
+              "mesh": true,
+              "received": 219402,
+              "reasons": {
+                "visible": 12421,
+                "fov": 15765,
+                "small": 10210,
+                "late_source": 490,
+                "body": 359,
+                "mesh": 313,
+                "edge": 6,
+                "smear": 2
+              }
+            },
+            "1:0": {
+              "mesh": false,
+              "received": 219402,
+              "reasons": {
+                "fov": 31557,
+                "visible": 5878,
+                "small": 1564,
+                "late_source": 490,
+                "edge": 1,
+                "body": 76
+              }
+            },
+            "1:1": {
+              "mesh": false,
+              "received": 219402,
+              "reasons": {
+                "fov": 31984,
+                "visible": 6084,
+                "small": 910,
+                "late_source": 490,
+                "body": 98
+              }
+            }
+          },
+          "longestGapSeconds": 48.58
+        },
+        "selected": 8095,
+        "automatic": {
+          "frames": 219402,
+          "exchangeStarts": 37,
+          "scans": 204,
+          "netFits": 0,
+          "monoFits": 0,
+          "monoEstimates": 0,
+          "doubleBounceEstimates": 0,
+          "doubleBounceRejected": 0,
+          "monoContinuationFrames": 27,
+          "floorMissing": 0,
+          "contradictions": 0,
+          "estimates": 0,
+          "reviews": 37
+        },
+        "verifiedPoints": 0,
+        "display": null
+      },
+      "clip": {
+        "stats": {
+          "frames": 6700,
+          "source": 1433,
+          "late": 234,
+          "sourceWithFour": 510,
+          "velocityKnown": 1172,
+          "visible": 774,
+          "stereo": 369,
+          "direct": {
+            "source": 399,
+            "any": 302,
+            "stereo": 201
+          },
+          "mesh": {
+            "source": 1034,
+            "any": 472,
+            "stereo": 168
+          },
+          "nearNet": {
+            "source": 197,
+            "any": 53,
+            "stereo": 0
+          },
+          "triangulated": 364,
+          "uniqueWithin25cm": 348,
+          "clutter": 0,
+          "cameras": {
+            "-1:0": {
+              "mesh": true,
+              "received": 6700,
+              "reasons": {
+                "visible": 289,
+                "fov": 560,
+                "late_source": 234,
+                "mesh": 2,
+                "small": 335,
+                "body": 13
+              }
+            },
+            "-1:1": {
+              "mesh": true,
+              "received": 6700,
+              "reasons": {
+                "visible": 351,
+                "fov": 452,
+                "late_source": 234,
+                "small": 331,
+                "mesh": 30,
+                "body": 35
+              }
+            },
+            "1:0": {
+              "mesh": false,
+              "received": 6700,
+              "reasons": {
+                "fov": 893,
+                "visible": 270,
+                "late_source": 234,
+                "small": 36
+              }
+            },
+            "1:1": {
+              "mesh": false,
+              "received": 6700,
+              "reasons": {
+                "fov": 911,
+                "visible": 233,
+                "late_source": 234,
+                "small": 55
+              }
+            }
+          },
+          "longestGapSeconds": 16.56
+        },
+        "selected": 287,
+        "automatic": {
+          "frames": 6700,
+          "exchangeStarts": 1,
+          "scans": 6,
+          "netFits": 0,
+          "monoFits": 0,
+          "monoEstimates": 0,
+          "doubleBounceEstimates": 0,
+          "doubleBounceRejected": 0,
+          "monoContinuationFrames": 0,
+          "floorMissing": 0,
+          "contradictions": 0,
+          "estimates": 0,
+          "reviews": 1
+        },
+        "verifiedPoints": 0,
+        "display": null
+      },
+      "matrix": {
+        "nominal": {
+          "visible": 774,
+          "stereo": 369,
+          "triangulated": 364
+        },
+        "fourRequired": {
+          "visible": 261,
+          "stereo": 153,
+          "triangulated": 150
+        },
+        "wireOverPupil": {
+          "visible": 492,
+          "stereo": 260,
+          "triangulated": 257
+        },
+        "shifted": {
+          "visible": 563,
+          "stereo": 283,
+          "triangulated": 279
+        },
+        "narrowCell": {
+          "visible": 783,
+          "stereo": 368,
+          "triangulated": 363
+        },
+        "housing": {
+          "visible": 729,
+          "stereo": 318,
+          "triangulated": 313
+        },
+        "vibration": {
+          "visible": 774,
+          "stereo": 369,
+          "triangulated": 365
+        },
+        "largerBlockers": {
+          "visible": 768,
+          "stereo": 369,
+          "triangulated": 364
+        },
+        "exposure": {
+          "visible": 766,
+          "stereo": 367,
+          "triangulated": 362
+        },
+        "light": {
+          "visible": 737,
+          "stereo": 220,
+          "triangulated": 207
+        },
+        "calibration": {
+          "visible": 781,
+          "stereo": 369,
+          "triangulated": 254
+        },
+        "sync": {
+          "visible": 780,
+          "stereo": 368,
+          "triangulated": 309
+        },
+        "network": {
+          "visible": 649,
+          "stereo": 224,
+          "triangulated": 220
+        },
+        "outage": {
+          "visible": 653,
+          "stereo": 201,
+          "triangulated": 198
+        },
+        "clutter": {
+          "visible": 774,
+          "stereo": 369,
+          "triangulated": 363
+        },
+        "lowNoise": {
+          "visible": 774,
+          "stereo": 369,
+          "triangulated": 369
+        },
+        "combined": {
+          "visible": 539,
+          "stereo": 136,
+          "triangulated": 28
+        }
+      },
+      "advisory": {
+        "frames": 6700,
+        "invalidRays": 0,
+        "ambiguousFrames": 0,
+        "monoFrames": 405,
+        "pairedFrames": 369,
+        "triangulations": 369,
+        "flightFits": 135,
+        "departureCandidates": 1,
+        "serveAttempts": 6,
+        "netFits": 0,
+        "doubleBounces": 0
+      },
+      "windows": [
+        {
+          "id": 10,
+          "start": 146.24,
+          "end": 157.26,
+          "possibleServe": 146.18,
+          "source": 37,
+          "late": 20,
+          "mono": 2,
+          "stereo": 9
+        },
+        {
+          "id": 11,
+          "start": 165.74,
+          "end": 172.14,
+          "possibleServe": 165.76132350617198,
+          "source": 0,
+          "late": 0,
+          "mono": 0,
+          "stereo": 0
+        },
+        {
+          "id": 12,
+          "start": 177.86,
+          "end": 196.16,
+          "possibleServe": 177.78,
+          "source": 48,
+          "late": 19,
+          "mono": 5,
+          "stereo": 6
+        },
+        {
+          "id": 13,
+          "start": 213.06,
+          "end": 223.76,
+          "possibleServe": 213.02,
+          "source": 16,
+          "late": 0,
+          "mono": 10,
+          "stereo": 3
+        },
+        {
+          "id": 14,
+          "start": 229.2,
+          "end": 237.86,
+          "possibleServe": 229.1,
+          "source": 15,
+          "late": 0,
+          "mono": 10,
+          "stereo": 0
+        },
+        {
+          "id": 15,
+          "start": 246.5,
+          "end": 250,
+          "possibleServe": 246.38,
+          "source": 0,
+          "late": 0,
+          "mono": 0,
+          "stereo": 0
+        }
+      ],
+      "unmatched": []
+    },
+    "minus": {
+      "mountSide": -1,
+      "full": {
+        "stats": {
+          "frames": 219402,
+          "source": 39566,
+          "late": 490,
+          "sourceWithFour": 3457,
+          "velocityKnown": 32582,
+          "visible": 26454,
+          "stereo": 10697,
+          "direct": {
+            "source": 29026,
+            "any": 18387,
+            "stereo": 6973
+          },
+          "mesh": {
+            "source": 10540,
+            "any": 8067,
+            "stereo": 3724
+          },
+          "nearNet": {
+            "source": 4938,
+            "any": 2117,
+            "stereo": 96
+          },
+          "triangulated": 10618,
+          "uniqueWithin25cm": 10202,
+          "clutter": 0,
+          "cameras": {
+            "1:0": {
+              "mesh": true,
+              "received": 219402,
+              "reasons": {
+                "fov": 31420,
+                "visible": 5809,
+                "small": 1660,
+                "late_source": 490,
+                "mesh": 113,
+                "body": 71,
+                "edge": 3
+              }
+            },
+            "1:1": {
+              "mesh": true,
+              "received": 219402,
+              "reasons": {
+                "fov": 31848,
+                "visible": 5982,
+                "small": 1010,
+                "late_source": 490,
+                "mesh": 141,
+                "edge": 5,
+                "body": 90
+              }
+            },
+            "-1:0": {
+              "mesh": false,
+              "received": 219402,
+              "reasons": {
+                "visible": 12527,
+                "fov": 15775,
+                "small": 10374,
+                "late_source": 490,
+                "body": 400
+              }
+            },
+            "-1:1": {
+              "mesh": false,
+              "received": 219402,
+              "reasons": {
+                "visible": 12833,
+                "fov": 16012,
+                "small": 9859,
+                "late_source": 490,
+                "body": 372
+              }
+            }
+          },
+          "longestGapSeconds": 48.58
+        },
+        "selected": 8027,
+        "automatic": {
+          "frames": 219402,
+          "exchangeStarts": 36,
+          "scans": 199,
+          "netFits": 0,
+          "monoFits": 0,
+          "monoEstimates": 0,
+          "doubleBounceEstimates": 0,
+          "doubleBounceRejected": 0,
+          "monoContinuationFrames": 35,
+          "floorMissing": 0,
+          "contradictions": 0,
+          "estimates": 0,
+          "reviews": 36
+        },
+        "verifiedPoints": 0,
+        "display": null
+      },
+      "clip": {
+        "stats": {
+          "frames": 6700,
+          "source": 1433,
+          "late": 234,
+          "sourceWithFour": 510,
+          "velocityKnown": 1172,
+          "visible": 798,
+          "stereo": 358,
+          "direct": {
+            "source": 1034,
+            "any": 501,
+            "stereo": 170
+          },
+          "mesh": {
+            "source": 399,
+            "any": 297,
+            "stereo": 188
+          },
+          "nearNet": {
+            "source": 197,
+            "any": 76,
+            "stereo": 0
+          },
+          "triangulated": 355,
+          "uniqueWithin25cm": 339,
+          "clutter": 0,
+          "cameras": {
+            "1:0": {
+              "mesh": true,
+              "received": 6700,
+              "reasons": {
+                "fov": 889,
+                "visible": 259,
+                "mesh": 3,
+                "late_source": 234,
+                "small": 48
+              }
+            },
+            "1:1": {
+              "mesh": true,
+              "received": 6700,
+              "reasons": {
+                "fov": 907,
+                "mesh": 2,
+                "visible": 226,
+                "late_source": 234,
+                "small": 64
+              }
+            },
+            "-1:0": {
+              "mesh": false,
+              "received": 6700,
+              "reasons": {
+                "visible": 297,
+                "fov": 564,
+                "late_source": 234,
+                "small": 325,
+                "body": 13
+              }
+            },
+            "-1:1": {
+              "mesh": false,
+              "received": 6700,
+              "reasons": {
+                "visible": 374,
+                "fov": 466,
+                "late_source": 234,
+                "small": 322,
+                "body": 37
+              }
+            }
+          },
+          "longestGapSeconds": 16.56
+        },
+        "selected": 275,
+        "automatic": {
+          "frames": 6700,
+          "exchangeStarts": 0,
+          "scans": 0,
+          "netFits": 0,
+          "monoFits": 0,
+          "monoEstimates": 0,
+          "doubleBounceEstimates": 0,
+          "doubleBounceRejected": 0,
+          "monoContinuationFrames": 0,
+          "floorMissing": 0,
+          "contradictions": 0,
+          "estimates": 0,
+          "reviews": 0
+        },
+        "verifiedPoints": 0,
+        "display": null
+      },
+      "matrix": {
+        "nominal": {
+          "visible": 798,
+          "stereo": 358,
+          "triangulated": 355
+        },
+        "fourRequired": {
+          "visible": 263,
+          "stereo": 148,
+          "triangulated": 145
+        },
+        "wireOverPupil": {
+          "visible": 657,
+          "stereo": 285,
+          "triangulated": 284
+        },
+        "shifted": {
+          "visible": 694,
+          "stereo": 266,
+          "triangulated": 260
+        },
+        "narrowCell": {
+          "visible": 793,
+          "stereo": 360,
+          "triangulated": 357
+        },
+        "housing": {
+          "visible": 746,
+          "stereo": 309,
+          "triangulated": 306
+        },
+        "vibration": {
+          "visible": 799,
+          "stereo": 359,
+          "triangulated": 350
+        },
+        "largerBlockers": {
+          "visible": 792,
+          "stereo": 358,
+          "triangulated": 355
+        },
+        "exposure": {
+          "visible": 790,
+          "stereo": 357,
+          "triangulated": 352
+        },
+        "light": {
+          "visible": 758,
+          "stereo": 212,
+          "triangulated": 194
+        },
+        "calibration": {
+          "visible": 802,
+          "stereo": 360,
+          "triangulated": 261
+        },
+        "sync": {
+          "visible": 797,
+          "stereo": 360,
+          "triangulated": 313
+        },
+        "network": {
+          "visible": 670,
+          "stereo": 205,
+          "triangulated": 203
+        },
+        "outage": {
+          "visible": 671,
+          "stereo": 188,
+          "triangulated": 186
+        },
+        "clutter": {
+          "visible": 798,
+          "stereo": 358,
+          "triangulated": 355
+        },
+        "lowNoise": {
+          "visible": 798,
+          "stereo": 358,
+          "triangulated": 358
+        },
+        "combined": {
+          "visible": 592,
+          "stereo": 121,
+          "triangulated": 29
+        }
+      },
+      "advisory": {
+        "frames": 6700,
+        "invalidRays": 0,
+        "ambiguousFrames": 0,
+        "monoFrames": 440,
+        "pairedFrames": 358,
+        "triangulations": 358,
+        "flightFits": 142,
+        "departureCandidates": 1,
+        "serveAttempts": 6,
+        "netFits": 0,
+        "doubleBounces": 0
+      },
+      "windows": [
+        {
+          "id": 10,
+          "start": 146.24,
+          "end": 157.26,
+          "possibleServe": 146.18,
+          "source": 37,
+          "late": 20,
+          "mono": 3,
+          "stereo": 9
+        },
+        {
+          "id": 11,
+          "start": 165.74,
+          "end": 172.14,
+          "possibleServe": 165.77213134326226,
+          "source": 0,
+          "late": 0,
+          "mono": 0,
+          "stereo": 0
+        },
+        {
+          "id": 12,
+          "start": 177.86,
+          "end": 196.16,
+          "possibleServe": 177.78,
+          "source": 48,
+          "late": 19,
+          "mono": 6,
+          "stereo": 6
+        },
+        {
+          "id": 13,
+          "start": 213.06,
+          "end": 223.76,
+          "possibleServe": 213.02,
+          "source": 16,
+          "late": 0,
+          "mono": 8,
+          "stereo": 3
+        },
+        {
+          "id": 14,
+          "start": 229.2,
+          "end": 237.86,
+          "possibleServe": 229.1,
+          "source": 15,
+          "late": 0,
+          "mono": 11,
+          "stereo": 0
+        },
+        {
+          "id": 15,
+          "start": 246.5,
+          "end": 250,
+          "possibleServe": 246.38,
+          "source": 0,
+          "late": 0,
+          "mono": 0,
+          "stereo": 0
+        }
+      ],
+      "unmatched": []
+    }
+  }
+}

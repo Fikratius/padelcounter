@@ -1,0 +1,104 @@
+{
+  "clip": "pari",
+  "rawTracksReproduced": true,
+  "onlyAvailableEvidence": true,
+  "noCreditsWithoutBallOrPlayers": true,
+  "detectorSHA256": "f5e5b970854b8c5780e685825ba17c31e234bf4cef81c0b110ad8d0f9db73516",
+  "calibrationSHA256": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+  "tracksSHA256": "6d4b658b11a7b6a43705bc7517fd19b586cdf487c361e8ef2b8c5e913f03a4c8",
+  "posesSHA256": "6a7d1e437d8059973eb7539c3951af7837a6efdbf423e83c840511c3fc01a004",
+  "poseTicks": 550,
+  "fullFormationTicks": 454,
+  "startWindows": [
+    {
+      "t": 3742.38,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 0,
+          "stage": "formation"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "t": 3756.36,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 9,
+          "stage": "accepted",
+          "arrivalFrames": 37
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "t": 3784.3,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 9,
+          "stage": "accepted",
+          "arrivalFrames": 27
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "t": 3797.86,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 9,
+          "stage": "accepted",
+          "arrivalFrames": 15
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "t": 3808.86,
+      "poseFrames": 9,
+      "attempts": [
+        {
+          "side": -1,
+          "formationFrames": 0,
+          "stage": "formation"
+        },
+        {
+          "side": 1,
+          "formationFrames": 9,
+          "stage": "accepted",
+          "arrivalFrames": 14
+        }
+      ],
+      "accepted": true
+    }
+  ],
+  "accepted": 4
+}

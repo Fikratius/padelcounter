@@ -1,0 +1,70 @@
+{
+  "10": {
+    "counts": {
+      "playerFrames": 1340,
+      "stereo": 1432,
+      "mono": 3928,
+      "projectionConsistent": 1308,
+      "farLowGroups": 10,
+      "serveAttempts": 6,
+      "endingProposals": 6,
+      "conditionalWinners": 2
+    },
+    "starts": [
+      146.24,
+      165.72,
+      177.82,
+      213.0,
+      229.2,
+      246.5
+    ],
+    "sides": [
+      null,
+      null,
+      1,
+      1,
+      null,
+      null
+    ]
+  },
+  "5": {
+    "counts": {
+      "playerFrames": 670,
+      "stereo": 1432,
+      "mono": 3928,
+      "projectionConsistent": 1308,
+      "farLowGroups": 10,
+      "serveAttempts": 5,
+      "endingProposals": 5,
+      "conditionalWinners": 1
+    },
+    "starts": [
+      146.24,
+      165.72,
+      177.82,
+      213.0,
+      246.5
+    ],
+    "sides": [
+      null,
+      null,
+      1,
+      null,
+      null
+    ]
+  },
+  "2": {
+    "counts": {
+      "playerFrames": 268,
+      "stereo": 1432,
+      "mono": 3928,
+      "projectionConsistent": 1308,
+      "farLowGroups": 10,
+      "serveAttempts": 0,
+      "endingProposals": 0,
+      "conditionalWinners": 0
+    },
+    "starts": [],
+    "sides": []
+  }
+}

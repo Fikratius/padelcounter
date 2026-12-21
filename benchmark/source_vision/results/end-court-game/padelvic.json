@@ -1,0 +1,406 @@
+{
+  "schema": "padelvic-far-serve-v1",
+  "start": 136,
+  "endExclusive": 270,
+  "counts": {
+    "playerFrames": 1340,
+    "stereo": 1432,
+    "mono": 3928,
+    "projectionConsistent": 1308,
+    "farLowGroups": 10,
+    "serveAttempts": 6,
+    "endingProposals": 6,
+    "conditionalWinners": 2
+  },
+  "serves": [
+    {
+      "id": "serve-1",
+      "t": 146.24,
+      "side": 1,
+      "court": "right",
+      "status": "serve_attempt_candidate",
+      "confirmed": false,
+      "scoreEligible": false,
+      "evidence": {
+        "trackId": 105455,
+        "seedTime": 146.18,
+        "originXYZ": [
+          3.24,
+          16.81,
+          0.95
+        ],
+        "originSamples": 5,
+        "nearXY": [
+          8.22,
+          3.89
+        ],
+        "nearSamples": 18,
+        "imageSamples": 61,
+        "largestImageGap": 0.12,
+        "averageLongitudinalSpeed": 14.85,
+        "formation": {
+          "serverSamples": 15,
+          "serverXY": [
+            3.69,
+            18.07
+          ],
+          "receiverSamples": 15,
+          "pairedReceiverSamples": 15,
+          "advancedPartnerSamples": 10
+        }
+      },
+      "ending": {
+        "kind": "motion_break_only",
+        "t": null,
+        "range": [
+          154.47,
+          156.52
+        ],
+        "conditionalWinnerSide": null,
+        "lastFastMotion": 154.72,
+        "laterBursts": 2,
+        "alternatives": [
+          "unobserved continuation",
+          "service fault or let",
+          "point ended"
+        ]
+      },
+      "conditionalWinnerSide": null,
+      "linkedFastBursts": 4,
+      "physicalProposals": []
+    },
+    {
+      "id": "serve-2",
+      "t": 165.72,
+      "side": 1,
+      "court": "left",
+      "status": "serve_attempt_candidate",
+      "confirmed": false,
+      "scoreEligible": false,
+      "evidence": {
+        "trackId": 114054,
+        "seedTime": 165.8,
+        "originXYZ": [
+          5.07,
+          16.71,
+          0.95
+        ],
+        "originSamples": 13,
+        "nearXY": [
+          0.61,
+          2.67
+        ],
+        "nearSamples": 17,
+        "imageSamples": 78,
+        "largestImageGap": 0.08,
+        "averageLongitudinalSpeed": 13.0,
+        "formation": {
+          "serverSamples": 11,
+          "serverXY": [
+            5.83,
+            17.36
+          ],
+          "receiverSamples": 14,
+          "pairedReceiverSamples": 9,
+          "advancedPartnerSamples": 12
+        }
+      },
+      "ending": {
+        "kind": "motion_break_only",
+        "t": null,
+        "range": [
+          166.73,
+          168.78
+        ],
+        "conditionalWinnerSide": null,
+        "lastFastMotion": 166.98,
+        "laterBursts": 0,
+        "alternatives": [
+          "unobserved continuation",
+          "service fault or let",
+          "point ended"
+        ]
+      },
+      "conditionalWinnerSide": null,
+      "linkedFastBursts": 1,
+      "physicalProposals": []
+    },
+    {
+      "id": "serve-3",
+      "t": 177.82,
+      "side": 1,
+      "court": "right",
+      "status": "serve_attempt_candidate",
+      "confirmed": false,
+      "scoreEligible": false,
+      "evidence": {
+        "trackId": 128256,
+        "seedTime": 177.78,
+        "originXYZ": [
+          3.61,
+          16.75,
+          0.85
+        ],
+        "originSamples": 9,
+        "nearXY": [
+          5.98,
+          3.54
+        ],
+        "nearSamples": 27,
+        "imageSamples": 74,
+        "largestImageGap": 0.12,
+        "averageLongitudinalSpeed": 13.49,
+        "formation": {
+          "serverSamples": 15,
+          "serverXY": [
+            3.95,
+            18.24
+          ],
+          "receiverSamples": 15,
+          "pairedReceiverSamples": 15,
+          "advancedPartnerSamples": 2
+        }
+      },
+      "ending": {
+        "kind": "low_net_then_own_side",
+        "t": 195.94,
+        "range": [
+          195.94,
+          197.1
+        ],
+        "conditionalWinnerSide": 1,
+        "trackId": 128256,
+        "netSamples": 18,
+        "ownLowSamples": 13,
+        "assumptions": [
+          "same ball",
+          "ongoing rally",
+          "low post-net trajectory reached the floor without a return"
+        ]
+      },
+      "conditionalWinnerSide": 1,
+      "linkedFastBursts": 4,
+      "physicalProposals": [
+        {
+          "kind": "low_net_then_own_side",
+          "t": 195.94,
+          "range": [
+            195.94,
+            197.1
+          ],
+          "conditionalWinnerSide": 1,
+          "trackId": 128256,
+          "netSamples": 18,
+          "ownLowSamples": 13,
+          "assumptions": [
+            "same ball",
+            "ongoing rally",
+            "low post-net trajectory reached the floor without a return"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serve-4",
+      "t": 213.0,
+      "side": 1,
+      "court": "left",
+      "status": "serve_attempt_candidate",
+      "confirmed": false,
+      "scoreEligible": false,
+      "evidence": {
+        "trackId": 153557,
+        "seedTime": 213.02,
+        "originXYZ": [
+          5.07,
+          16.86,
+          0.93
+        ],
+        "originSamples": 7,
+        "nearXY": [
+          4.49,
+          3.71
+        ],
+        "nearSamples": 22,
+        "imageSamples": 73,
+        "largestImageGap": 0.1,
+        "averageLongitudinalSpeed": 12.52,
+        "formation": {
+          "serverSamples": 6,
+          "serverXY": [
+            5.8,
+            17.51
+          ],
+          "receiverSamples": 14,
+          "pairedReceiverSamples": 9,
+          "advancedPartnerSamples": 14
+        }
+      },
+      "ending": {
+        "kind": "direct_end_wall_fit",
+        "t": 223.495,
+        "range": [
+          223.34,
+          223.74
+        ],
+        "conditionalWinnerSide": 1,
+        "trackId": 158308,
+        "fittedHeight": 0.94,
+        "incomingSamples": 19,
+        "outgoingSamples": 4,
+        "imageBridgeSamples": 20,
+        "assumptions": [
+          "same ball",
+          "ongoing rally",
+          "no earlier floor or racket contact",
+          "extrapolated wall impact across missing stereo frames"
+        ]
+      },
+      "conditionalWinnerSide": 1,
+      "linkedFastBursts": 4,
+      "physicalProposals": [
+        {
+          "kind": "direct_end_wall_fit",
+          "t": 223.495,
+          "range": [
+            223.34,
+            223.74
+          ],
+          "conditionalWinnerSide": 1,
+          "trackId": 158308,
+          "fittedHeight": 0.94,
+          "incomingSamples": 19,
+          "outgoingSamples": 4,
+          "imageBridgeSamples": 20,
+          "assumptions": [
+            "same ball",
+            "ongoing rally",
+            "no earlier floor or racket contact",
+            "extrapolated wall impact across missing stereo frames"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serve-5",
+      "t": 229.2,
+      "side": 1,
+      "court": "right",
+      "status": "serve_attempt_candidate",
+      "confirmed": false,
+      "scoreEligible": false,
+      "evidence": {
+        "trackId": 165195,
+        "seedTime": 229.1,
+        "originXYZ": [
+          3.95,
+          16.92,
+          0.8
+        ],
+        "originSamples": 14,
+        "nearXY": [
+          8.71,
+          4.54
+        ],
+        "nearSamples": 18,
+        "imageSamples": 63,
+        "largestImageGap": 0.16,
+        "averageLongitudinalSpeed": 13.61,
+        "formation": {
+          "serverSamples": 5,
+          "serverXY": [
+            4.41,
+            17.53
+          ],
+          "receiverSamples": 15,
+          "pairedReceiverSamples": 15,
+          "advancedPartnerSamples": 4
+        }
+      },
+      "ending": {
+        "kind": "motion_break_only",
+        "t": null,
+        "range": [
+          236.39,
+          238.44
+        ],
+        "conditionalWinnerSide": null,
+        "lastFastMotion": 236.64,
+        "laterBursts": 0,
+        "alternatives": [
+          "unobserved continuation",
+          "service fault or let",
+          "point ended"
+        ]
+      },
+      "conditionalWinnerSide": null,
+      "linkedFastBursts": 4,
+      "physicalProposals": []
+    },
+    {
+      "id": "serve-6",
+      "t": 246.5,
+      "side": 1,
+      "court": "left",
+      "status": "serve_attempt_candidate",
+      "confirmed": false,
+      "scoreEligible": false,
+      "evidence": {
+        "trackId": 175074,
+        "seedTime": 246.38,
+        "originXYZ": [
+          5.16,
+          17.22,
+          0.78
+        ],
+        "originSamples": 14,
+        "nearXY": [
+          0.78,
+          4.75
+        ],
+        "nearSamples": 16,
+        "imageSamples": 63,
+        "largestImageGap": 0.08,
+        "averageLongitudinalSpeed": 14.5,
+        "formation": {
+          "serverSamples": 5,
+          "serverXY": [
+            5.78,
+            17.28
+          ],
+          "receiverSamples": 15,
+          "pairedReceiverSamples": 0,
+          "advancedPartnerSamples": 12
+        }
+      },
+      "ending": {
+        "kind": "motion_break_only",
+        "t": null,
+        "range": [
+          247.41,
+          249.46
+        ],
+        "conditionalWinnerSide": null,
+        "lastFastMotion": 247.66,
+        "laterBursts": 2,
+        "alternatives": [
+          "unobserved continuation",
+          "service fault or let",
+          "point ended"
+        ]
+      },
+      "conditionalWinnerSide": null,
+      "linkedFastBursts": 1,
+      "physicalProposals": []
+    }
+  ],
+  "confirmed": false,
+  "scoreEligible": false,
+  "officialScore": null,
+  "limitations": [
+    "Offline far-server preset. Start, sides and attempt legality unverified.",
+    "Search requires a measured flight to the receiving half and can miss short faults.",
+    "Breaks in fast motion are review windows only. A candidate is not a scored point.",
+    "Source stereo and image tracks are correlated. Track IDs can change or mix balls."
+  ]
+}

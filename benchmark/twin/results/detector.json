@@ -1,0 +1,376 @@
+{
+  "schema": "swoosh-twin-ball-v1",
+  "seed": 502,
+  "deadline": 0.2,
+  "threshold": 0.5,
+  "best_epoch": 6,
+  "untrained_validation_f1": 0.1736943907156673,
+  "train_patches": 184526,
+  "positives": 12187,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.08981963913498611,
+      "val_f1": 0.914319952067106,
+      "threshold": 0.52
+    },
+    {
+      "epoch": 2,
+      "loss": 0.05038714139712582,
+      "val_f1": 0.9128379197478482,
+      "threshold": 0.69
+    },
+    {
+      "epoch": 3,
+      "loss": 0.04325070218988178,
+      "val_f1": 0.9188864890808736,
+      "threshold": 0.63
+    },
+    {
+      "epoch": 4,
+      "loss": 0.040822795364931455,
+      "val_f1": 0.9071170084439083,
+      "threshold": 0.1
+    },
+    {
+      "epoch": 5,
+      "loss": 0.03984870563523406,
+      "val_f1": 0.919190709924578,
+      "threshold": 0.36
+    },
+    {
+      "epoch": 6,
+      "loss": 0.035246241993085195,
+      "val_f1": 0.9255547602004295,
+      "threshold": 0.5
+    },
+    {
+      "epoch": 7,
+      "loss": 0.03614022214611551,
+      "val_f1": 0.923040266857279,
+      "threshold": 0.45
+    },
+    {
+      "epoch": 8,
+      "loss": 0.0325340482478267,
+      "val_f1": 0.9113617072874984,
+      "threshold": 0.15
+    }
+  ],
+  "synthetic": true,
+  "confirmed": false,
+  "scoreEligible": false,
+  "splits": {
+    "train": {
+      "episodes": 42,
+      "all": {
+        "frames": 35688,
+        "available": 35326,
+        "visible": 13593,
+        "proposed": 12178,
+        "detected": 12161,
+        "correct": 11710,
+        "precision": 0.962914234026807,
+        "recall": 0.8614728168910468,
+        "f1": 0.9093733012347597,
+        "proposal_recall": 0.8959023026557787,
+        "visibility": {
+          "partial": 951,
+          "visible": 12642,
+          "fov": 20858,
+          "lost": 168,
+          "mesh": 644,
+          "actor": 424,
+          "rim": 1
+        }
+      },
+      "cameras": {
+        "C1": {
+          "frames": 8922,
+          "available": 8834,
+          "visible": 2746,
+          "proposed": 2437,
+          "detected": 2443,
+          "correct": 2344,
+          "precision": 0.9594760540319279,
+          "recall": 0.85360524399126,
+          "f1": 0.9034496049335132,
+          "proposal_recall": 0.8874726875455208,
+          "visibility": {
+            "partial": 520,
+            "lost": 40,
+            "mesh": 336,
+            "visible": 2226,
+            "fov": 5783,
+            "actor": 17
+          }
+        },
+        "C2": {
+          "frames": 8922,
+          "available": 8828,
+          "visible": 2549,
+          "proposed": 2245,
+          "detected": 2260,
+          "correct": 2162,
+          "precision": 0.9566371681415929,
+          "recall": 0.8481757551981169,
+          "f1": 0.8991474318985236,
+          "proposal_recall": 0.8807375441349549,
+          "visibility": {
+            "visible": 2254,
+            "lost": 45,
+            "partial": 295,
+            "mesh": 308,
+            "fov": 5993,
+            "actor": 27
+          }
+        },
+        "C3": {
+          "frames": 8922,
+          "available": 8832,
+          "visible": 4205,
+          "proposed": 3804,
+          "detected": 3745,
+          "correct": 3655,
+          "precision": 0.9759679572763685,
+          "recall": 0.8692033293697978,
+          "f1": 0.919496855345912,
+          "proposal_recall": 0.9046373365041617,
+          "visibility": {
+            "fov": 4477,
+            "lost": 42,
+            "visible": 4132,
+            "actor": 197,
+            "partial": 73,
+            "rim": 1
+          }
+        },
+        "C4": {
+          "frames": 8922,
+          "available": 8832,
+          "visible": 4093,
+          "proposed": 3692,
+          "detected": 3713,
+          "correct": 3549,
+          "precision": 0.9558308645300296,
+          "recall": 0.867090153921329,
+          "f1": 0.9093005380476556,
+          "proposal_recall": 0.9020278524309797,
+          "visibility": {
+            "fov": 4605,
+            "visible": 4030,
+            "lost": 41,
+            "partial": 63,
+            "actor": 183
+          }
+        }
+      }
+    },
+    "val": {
+      "episodes": 14,
+      "all": {
+        "frames": 12356,
+        "available": 12248,
+        "visible": 4371,
+        "proposed": 4024,
+        "detected": 4011,
+        "correct": 3879,
+        "precision": 0.9670905011219147,
+        "recall": 0.8874399450926561,
+        "f1": 0.9255547602004295,
+        "proposal_recall": 0.9206131320064058,
+        "visibility": {
+          "visible": 3986,
+          "fov": 7165,
+          "partial": 384,
+          "actor": 64,
+          "mesh": 703,
+          "lost": 54
+        }
+      },
+      "cameras": {
+        "C1": {
+          "frames": 3089,
+          "available": 3064,
+          "visible": 1059,
+          "proposed": 988,
+          "detected": 982,
+          "correct": 947,
+          "precision": 0.9643584521384929,
+          "recall": 0.8942398489140698,
+          "f1": 0.9279764821166095,
+          "proposal_recall": 0.9329556185080264,
+          "visibility": {
+            "visible": 871,
+            "partial": 188,
+            "actor": 16,
+            "fov": 1645,
+            "mesh": 357,
+            "lost": 12
+          }
+        },
+        "C2": {
+          "frames": 3089,
+          "available": 3064,
+          "visible": 1063,
+          "proposed": 987,
+          "detected": 978,
+          "correct": 951,
+          "precision": 0.9723926380368099,
+          "recall": 0.8946378174976481,
+          "f1": 0.9318961293483586,
+          "proposal_recall": 0.9285042333019755,
+          "visibility": {
+            "visible": 888,
+            "partial": 174,
+            "fov": 1655,
+            "mesh": 346,
+            "actor": 14,
+            "lost": 12
+          }
+        },
+        "C3": {
+          "frames": 3089,
+          "available": 3065,
+          "visible": 1144,
+          "proposed": 1030,
+          "detected": 1045,
+          "correct": 1001,
+          "precision": 0.9578947368421052,
+          "recall": 0.875,
+          "f1": 0.914572864321608,
+          "proposal_recall": 0.9003496503496503,
+          "visibility": {
+            "fov": 1917,
+            "visible": 1136,
+            "actor": 18,
+            "partial": 8,
+            "lost": 10
+          }
+        },
+        "C4": {
+          "frames": 3089,
+          "available": 3055,
+          "visible": 1105,
+          "proposed": 1019,
+          "detected": 1006,
+          "correct": 980,
+          "precision": 0.974155069582505,
+          "recall": 0.8868778280542986,
+          "f1": 0.9284699194694458,
+          "proposal_recall": 0.9221719457013575,
+          "visibility": {
+            "fov": 1948,
+            "visible": 1091,
+            "partial": 14,
+            "actor": 16,
+            "lost": 20
+          }
+        }
+      }
+    },
+    "test": {
+      "episodes": 14,
+      "all": {
+        "frames": 11408,
+        "available": 11285,
+        "visible": 4060,
+        "proposed": 3684,
+        "detected": 3703,
+        "correct": 3501,
+        "precision": 0.9454496354307318,
+        "recall": 0.8623152709359606,
+        "f1": 0.9019708875434754,
+        "proposal_recall": 0.9073891625615763,
+        "visibility": {
+          "fov": 6687,
+          "visible": 3783,
+          "lost": 68,
+          "actor": 84,
+          "partial": 276,
+          "mesh": 510
+        }
+      },
+      "cameras": {
+        "C1": {
+          "frames": 2852,
+          "available": 2814,
+          "visible": 702,
+          "proposed": 608,
+          "detected": 642,
+          "correct": 573,
+          "precision": 0.8925233644859814,
+          "recall": 0.8162393162393162,
+          "f1": 0.8526785714285714,
+          "proposal_recall": 0.8660968660968661,
+          "visibility": {
+            "fov": 1895,
+            "lost": 25,
+            "visible": 577,
+            "partial": 124,
+            "mesh": 215,
+            "actor": 16
+          }
+        },
+        "C2": {
+          "frames": 2852,
+          "available": 2830,
+          "visible": 673,
+          "proposed": 592,
+          "detected": 631,
+          "correct": 555,
+          "precision": 0.8795562599049128,
+          "recall": 0.8246656760772659,
+          "f1": 0.8512269938650306,
+          "proposal_recall": 0.8796433878157504,
+          "visibility": {
+            "fov": 1867,
+            "lost": 8,
+            "visible": 543,
+            "partial": 130,
+            "actor": 9,
+            "mesh": 295
+          }
+        },
+        "C3": {
+          "frames": 2852,
+          "available": 2824,
+          "visible": 1299,
+          "proposed": 1208,
+          "detected": 1181,
+          "correct": 1155,
+          "precision": 0.9779847586790855,
+          "recall": 0.8891454965357968,
+          "f1": 0.9314516129032258,
+          "proposal_recall": 0.9299461123941494,
+          "visibility": {
+            "visible": 1292,
+            "lost": 14,
+            "actor": 30,
+            "fov": 1509,
+            "partial": 7
+          }
+        },
+        "C4": {
+          "frames": 2852,
+          "available": 2817,
+          "visible": 1386,
+          "proposed": 1276,
+          "detected": 1249,
+          "correct": 1218,
+          "precision": 0.9751801441152922,
+          "recall": 0.8787878787878788,
+          "f1": 0.9244781783681214,
+          "proposal_recall": 0.9206349206349206,
+          "visibility": {
+            "visible": 1371,
+            "lost": 21,
+            "fov": 1416,
+            "actor": 29,
+            "partial": 15
+          }
+        }
+      }
+    }
+  }
+}

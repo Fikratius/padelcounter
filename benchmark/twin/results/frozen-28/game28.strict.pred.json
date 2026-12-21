@@ -1,0 +1,520 @@
+{
+  "schema": "rig-pari-game-v1",
+  "mode": "offline_scene_prefix_replay",
+  "physicalCapture": false,
+  "start": 4087,
+  "end": 4345,
+  "nearTeam": 0,
+  "mountSide": 1,
+  "allowLowConfidence": false,
+  "diagnostics": {
+    "observed": 1934,
+    "poses": 1290,
+    "ambiguous": 7
+  },
+  "rallies": [
+    {
+      "start": 4107.02,
+      "serve": {
+        "start": 4107.02,
+        "side": -1,
+        "serverX": -1.28,
+        "formationFrames": 9,
+        "serverFrames": 6,
+        "rayIds": [
+          "1001/C1",
+          "1001/C2",
+          "1002/C1",
+          "1002/C2",
+          "1003/C1",
+          "1003/C2",
+          "1004/C1",
+          "1004/C2",
+          "1005/C1",
+          "1005/C2",
+          "1008/C1",
+          "1008/C2",
+          "1009/C1",
+          "1009/C2",
+          "1010/C1",
+          "1010/C2",
+          "1011/C1",
+          "1011/C2",
+          "1012/C1",
+          "1012/C2",
+          "1013/C1",
+          "1013/C2",
+          "1014/C1",
+          "1014/C2"
+        ],
+        "observedUntil": 4107.28,
+        "closingSpeed": 11.763,
+        "projectedX": -1.385,
+        "attempts": [
+          {
+            "start": 4107.02,
+            "side": -1,
+            "serverX": -1.28,
+            "formationFrames": 9,
+            "serverFrames": 6,
+            "rayIds": [
+              "1001/C1",
+              "1001/C2",
+              "1002/C1",
+              "1002/C2",
+              "1003/C1",
+              "1003/C2",
+              "1004/C1",
+              "1004/C2",
+              "1005/C1",
+              "1005/C2",
+              "1008/C1",
+              "1008/C2",
+              "1009/C1",
+              "1009/C2",
+              "1010/C1",
+              "1010/C2",
+              "1011/C1",
+              "1011/C2",
+              "1012/C1",
+              "1012/C2",
+              "1013/C1",
+              "1013/C2",
+              "1014/C1",
+              "1014/C2"
+            ],
+            "observedUntil": 4107.28,
+            "closingSpeed": 11.763,
+            "projectedX": -1.385
+          }
+        ]
+      },
+      "observed": 40,
+      "reason": "unknown_ending",
+      "winnerSide": null,
+      "t": null,
+      "endings": [],
+      "readyAt": 4114.5,
+      "id": "rig/rally/1/point",
+      "ballId": "rig/rally/1",
+      "credited": false,
+      "reviewSuggested": true,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "review"
+    },
+    {
+      "start": 4113.8,
+      "serve": {
+        "start": 4113.8,
+        "side": -1,
+        "serverX": -1.164,
+        "formationFrames": 9,
+        "serverFrames": 6,
+        "rayIds": [
+          "1340/C1",
+          "1340/C2",
+          "1341/C1",
+          "1341/C2",
+          "1342/C1",
+          "1342/C2",
+          "1343/C1",
+          "1343/C2",
+          "1344/C1",
+          "1344/C2",
+          "1345/C1",
+          "1345/C2",
+          "1346/C1",
+          "1346/C2",
+          "1347/C1",
+          "1347/C2",
+          "1348/C1",
+          "1348/C2"
+        ],
+        "observedUntil": 4113.96,
+        "closingSpeed": 16.486,
+        "projectedX": -0.459,
+        "attempts": [
+          {
+            "start": 4113.8,
+            "side": -1,
+            "serverX": -1.164,
+            "formationFrames": 9,
+            "serverFrames": 6,
+            "rayIds": [
+              "1340/C1",
+              "1340/C2",
+              "1341/C1",
+              "1341/C2",
+              "1342/C1",
+              "1342/C2",
+              "1343/C1",
+              "1343/C2",
+              "1344/C1",
+              "1344/C2",
+              "1345/C1",
+              "1345/C2",
+              "1346/C1",
+              "1346/C2",
+              "1347/C1",
+              "1347/C2",
+              "1348/C1",
+              "1348/C2"
+            ],
+            "observedUntil": 4113.96,
+            "closingSpeed": 16.486,
+            "projectedX": -0.459
+          }
+        ]
+      },
+      "observed": 228,
+      "reason": "unknown_ending",
+      "winnerSide": null,
+      "t": null,
+      "endings": [],
+      "readyAt": 4167.5,
+      "id": "rig/rally/2/point",
+      "ballId": "rig/rally/2",
+      "credited": false,
+      "reviewSuggested": true,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "review"
+    },
+    {
+      "start": 4166.88,
+      "serve": {
+        "start": 4166.88,
+        "side": -1,
+        "serverX": -1.343,
+        "formationFrames": 9,
+        "serverFrames": 6,
+        "rayIds": [
+          "3994/C1",
+          "3994/C2",
+          "3999/C1",
+          "3999/C2",
+          "4000/C1",
+          "4000/C2",
+          "4001/C1",
+          "4001/C2",
+          "4002/C1",
+          "4002/C2",
+          "4003/C1",
+          "4003/C2",
+          "4004/C1",
+          "4004/C2",
+          "4005/C1",
+          "4005/C2",
+          "4006/C1",
+          "4006/C2",
+          "4007/C1",
+          "4007/C2",
+          "4008/C1",
+          "4008/C2"
+        ],
+        "observedUntil": 4167.16,
+        "closingSpeed": 13.984,
+        "projectedX": -0.609,
+        "attempts": [
+          {
+            "start": 4166.88,
+            "side": -1,
+            "serverX": -1.343,
+            "formationFrames": 9,
+            "serverFrames": 6,
+            "rayIds": [
+              "3994/C1",
+              "3994/C2",
+              "3999/C1",
+              "3999/C2",
+              "4000/C1",
+              "4000/C2",
+              "4001/C1",
+              "4001/C2",
+              "4002/C1",
+              "4002/C2",
+              "4003/C1",
+              "4003/C2",
+              "4004/C1",
+              "4004/C2",
+              "4005/C1",
+              "4005/C2",
+              "4006/C1",
+              "4006/C2",
+              "4007/C1",
+              "4007/C2",
+              "4008/C1",
+              "4008/C2"
+            ],
+            "observedUntil": 4167.16,
+            "closingSpeed": 13.984,
+            "projectedX": -0.609
+          }
+        ]
+      },
+      "observed": 193,
+      "reason": "deep_floor_no_return",
+      "winnerSide": -1,
+      "t": 4186.18,
+      "confidence": "low",
+      "alternative": "unseen_return_or_glass",
+      "evidence": {
+        "rayIds": [
+          "4943/C3",
+          "4943/C4",
+          "4944/C3",
+          "4944/C4",
+          "4945/C3",
+          "4945/C4",
+          "4946/C3",
+          "4946/C4",
+          "4947/C3",
+          "4947/C4",
+          "4948/C3",
+          "4948/C4",
+          "4949/C3",
+          "4949/C4",
+          "4950/C3",
+          "4950/C4",
+          "4951/C3",
+          "4951/C4",
+          "4952/C3",
+          "4952/C4",
+          "4953/C3",
+          "4953/C4",
+          "4954/C3",
+          "4954/C4",
+          "4955/C3",
+          "4955/C4",
+          "4956/C3",
+          "4956/C4",
+          "4957/C3",
+          "4957/C4",
+          "4958/C3",
+          "4958/C4",
+          "4959/C3",
+          "4959/C4",
+          "4960/C3",
+          "4960/C4",
+          "4961/C3",
+          "4961/C4",
+          "4962/C3",
+          "4962/C4",
+          "4963/C3",
+          "4963/C4",
+          "4964/C3",
+          "4964/C4",
+          "4965/C3",
+          "4965/C4",
+          "4966/C3",
+          "4966/C4",
+          "4967/C3",
+          "4967/C4",
+          "4968/C3",
+          "4968/C4",
+          "4969/C3",
+          "4969/C4",
+          "4970/C3",
+          "4970/C4",
+          "4971/C3",
+          "4971/C4",
+          "4972/C3",
+          "4972/C4",
+          "4973/C3",
+          "4973/C4"
+        ],
+        "depths": [
+          6.129,
+          8.182,
+          9.471
+        ],
+        "height": 0.018
+      },
+      "readyAt": 4190,
+      "id": "rig/rally/3/point",
+      "ballId": "rig/rally/3",
+      "credited": false,
+      "reviewSuggested": true,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "review"
+    },
+    {
+      "start": 4267.52,
+      "serve": {
+        "start": 4267.52,
+        "side": -1,
+        "serverX": -1.432,
+        "formationFrames": 9,
+        "serverFrames": 6,
+        "rayIds": [
+          "9026/C1",
+          "9026/C2",
+          "9027/C1",
+          "9027/C2",
+          "9028/C1",
+          "9028/C2",
+          "9029/C1",
+          "9029/C2",
+          "9030/C1",
+          "9030/C2",
+          "9031/C1",
+          "9031/C2",
+          "9032/C1",
+          "9032/C2"
+        ],
+        "observedUntil": 4267.64,
+        "closingSpeed": 20.633,
+        "projectedX": -0.469,
+        "attempts": [
+          {
+            "start": 4267.52,
+            "side": -1,
+            "serverX": -1.432,
+            "formationFrames": 9,
+            "serverFrames": 6,
+            "rayIds": [
+              "9026/C1",
+              "9026/C2",
+              "9027/C1",
+              "9027/C2",
+              "9028/C1",
+              "9028/C2",
+              "9029/C1",
+              "9029/C2",
+              "9030/C1",
+              "9030/C2",
+              "9031/C1",
+              "9031/C2",
+              "9032/C1",
+              "9032/C2"
+            ],
+            "observedUntil": 4267.64,
+            "closingSpeed": 20.633,
+            "projectedX": -0.469
+          }
+        ]
+      },
+      "observed": 651,
+      "reason": "unknown_ending",
+      "winnerSide": null,
+      "t": null,
+      "endings": [],
+      "readyAt": 4345,
+      "id": "rig/rally/4/point",
+      "ballId": "rig/rally/4",
+      "credited": false,
+      "reviewSuggested": true,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "review"
+    }
+  ],
+  "estimatedScore": {
+    "mode": "estimated",
+    "estimated": true,
+    "confirmed": false,
+    "scoreEligible": false,
+    "status": "review",
+    "reason": "unresolved_score_continuity",
+    "stale": true,
+    "points": [
+      0,
+      0
+    ],
+    "displayPoints": [
+      "0",
+      "0"
+    ],
+    "games": [
+      0,
+      0
+    ],
+    "sets": [
+      0,
+      0
+    ],
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": 0,
+    "pointCount": 0,
+    "pointResults": [],
+    "fullRefereeCertified": false,
+    "pendingIds": [
+      "rig/rally/1/point",
+      "rig/rally/2/point",
+      "rig/rally/3/point",
+      "rig/rally/4/point"
+    ]
+  },
+  "officialPoints": null,
+  "ordinaryPointCount": 0,
+  "confirmed": false,
+  "scoreEligible": false,
+  "complete": false,
+  "replay": {
+    "fps": 50,
+    "ticks": 12900,
+    "deadlineSeconds": 0.2,
+    "historySeconds": 0.1,
+    "maxAngleRadians": 0.25,
+    "dropped": 61,
+    "late": 0,
+    "onTimeRays": 3916,
+    "isolatedRays": 650,
+    "footTicks": 1290,
+    "departures": true,
+    "calibration": {
+      "schema": "twin-sigma-v1",
+      "split": "val",
+      "high": 0.99,
+      "groups": {
+        "mesh": {
+          "n": 602,
+          "sigmaPx": 0.9690685760190911
+        },
+        "direct": {
+          "n": 398,
+          "sigmaPx": 0.9082555157046035
+        },
+        "mesh_high": {
+          "n": 1296,
+          "sigmaPx": 0.6105045755275695
+        },
+        "direct_high": {
+          "n": 1583,
+          "sigmaPx": 0.3652611346494968
+        }
+      }
+    },
+    "allowMonoNet": true,
+    "id": "game28",
+    "feetProvided": true,
+    "framesReleased": 12891
+  }
+}

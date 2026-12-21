@@ -1,0 +1,194 @@
+{
+  "success": true,
+  "fullReferenceGame": true,
+  "start": 3978,
+  "end": 4087,
+  "nearTeam": 0,
+  "maxUpdateLagSeconds": 10,
+  "referencePoints": 5,
+  "candidates": 5,
+  "credited": 5,
+  "matched": 5,
+  "correctStates": 5,
+  "longestCorrectRun": 5,
+  "missed": 0,
+  "extra": 0,
+  "wrongWinner": 0,
+  "unresolved": 0,
+  "missingCredits": 0,
+  "extraCredits": 0,
+  "maxDelaySeconds": 4.501,
+  "firstServeErrors": null,
+  "rows": [
+    {
+      "candidate": 1,
+      "event": 111,
+      "matched": true,
+      "correct": true,
+      "credited": true,
+      "start": 3992.4,
+      "t": 3999.032,
+      "readyAt": 4002,
+      "winner": "bottom",
+      "delaySeconds": 2.968,
+      "displayPoints": [
+        "0",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 4002.0,
+      "referenceWinner": "bottom",
+      "referencePoints": [
+        "0",
+        "15"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "4:2 0:15",
+      "updateLagSeconds": 2.968,
+      "winnerCorrect": true,
+      "stateCorrect": true
+    },
+    {
+      "candidate": 2,
+      "event": 112,
+      "matched": true,
+      "correct": true,
+      "credited": true,
+      "start": 4008.785,
+      "t": 4014.666,
+      "readyAt": 4019,
+      "winner": "top",
+      "delaySeconds": 4.334,
+      "displayPoints": [
+        "15",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 4017.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "15",
+        "15"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "4:2 15:15",
+      "updateLagSeconds": 2.334,
+      "winnerCorrect": true,
+      "stateCorrect": true
+    },
+    {
+      "candidate": 3,
+      "event": 113,
+      "matched": true,
+      "correct": true,
+      "credited": true,
+      "start": 4029.085,
+      "t": 4035.499,
+      "readyAt": 4040,
+      "winner": "top",
+      "delaySeconds": 4.501,
+      "displayPoints": [
+        "30",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 4038.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "30",
+        "15"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "4:2 30:15",
+      "updateLagSeconds": 2.501,
+      "winnerCorrect": true,
+      "stateCorrect": true
+    },
+    {
+      "candidate": 4,
+      "event": 114,
+      "matched": true,
+      "correct": true,
+      "credited": true,
+      "start": 4054.495,
+      "t": 4059.732,
+      "readyAt": 4063,
+      "winner": "top",
+      "delaySeconds": 3.268,
+      "displayPoints": [
+        "40",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 4063.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "40",
+        "15"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "4:2 40:15",
+      "updateLagSeconds": 3.268,
+      "winnerCorrect": true,
+      "stateCorrect": true
+    },
+    {
+      "candidate": 5,
+      "event": 115,
+      "matched": true,
+      "correct": true,
+      "credited": true,
+      "start": 4074.35,
+      "t": 4077.666,
+      "readyAt": 4082,
+      "winner": "top",
+      "delaySeconds": 4.334,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        1,
+        0
+      ],
+      "scoreUpdate": 4080.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "0",
+        "0"
+      ],
+      "referenceGames": [
+        1,
+        0
+      ],
+      "referenceScore": "5:2 0:0",
+      "updateLagSeconds": 2.334,
+      "winnerCorrect": true,
+      "stateCorrect": true
+    }
+  ]
+}

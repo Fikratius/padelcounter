@@ -1,0 +1,187 @@
+{
+  "success": false,
+  "fullReferenceGame": true,
+  "start": 3740,
+  "end": 3850,
+  "nearTeam": 0,
+  "maxUpdateLagSeconds": 10,
+  "referencePoints": 4,
+  "candidates": 4,
+  "credited": 0,
+  "matched": 3,
+  "correctStates": 0,
+  "longestCorrectRun": 0,
+  "missed": 1,
+  "extra": 1,
+  "wrongWinner": 0,
+  "unresolved": 1,
+  "missingCredits": 4,
+  "extraCredits": 0,
+  "maxDelaySeconds": null,
+  "firstServeErrors": null,
+  "rows": [
+    {
+      "candidate": 1,
+      "event": null,
+      "matched": false,
+      "correct": false,
+      "credited": false,
+      "start": 3756.36,
+      "t": null,
+      "readyAt": 3785,
+      "winner": null,
+      "delaySeconds": null,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "reason": "unknown_ending",
+      "winnerSide": null
+    },
+    {
+      "candidate": null,
+      "event": 101,
+      "matched": false,
+      "correct": false,
+      "credited": false,
+      "scoreUpdate": 3768.0,
+      "referenceWinner": "bottom",
+      "referencePoints": [
+        "0",
+        "15"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:1 0:15"
+    },
+    {
+      "candidate": 2,
+      "event": 102,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3784.3,
+      "t": 3787.6,
+      "readyAt": 3791,
+      "winner": "bottom",
+      "delaySeconds": 3.4,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3790.0,
+      "referenceWinner": "bottom",
+      "referencePoints": [
+        "0",
+        "30"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:1 0:30",
+      "updateLagSeconds": 2.4,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "deep_seam_reversal",
+      "winnerSide": 1
+    },
+    {
+      "candidate": 3,
+      "event": 103,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3797.86,
+      "t": 3800.1,
+      "readyAt": 3803.5,
+      "winner": "bottom",
+      "delaySeconds": 3.4,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3804.0,
+      "referenceWinner": "bottom",
+      "referencePoints": [
+        "0",
+        "40"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:1 0:40",
+      "updateLagSeconds": 3.9,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "high_lateral_reversal",
+      "winnerSide": 1
+    },
+    {
+      "candidate": 4,
+      "event": 104,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3808.86,
+      "t": 3834.3,
+      "readyAt": 3838.5,
+      "winner": "bottom",
+      "delaySeconds": 4.2,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3841.0,
+      "referenceWinner": "bottom",
+      "referencePoints": [
+        "0",
+        "0"
+      ],
+      "referenceGames": [
+        0,
+        1
+      ],
+      "referenceScore": "3:2 0:0",
+      "updateLagSeconds": 6.7,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "attack_then_apparent_reset",
+      "winnerSide": 1
+    }
+  ],
+  "clip": "primary",
+  "scoreSequenceMatches": false,
+  "creditClockValid": true,
+  "engineJournalMatches": true,
+  "completeBeforeNextServeOrEnd": false,
+  "winnerLabelBaseline": {
+    "alwaysNearCorrect": 0,
+    "alwaysFarCorrect": 4,
+    "bothSidesWonPoints": false
+  },
+  "referenceClock": "operator_score_update",
+  "contactTimingVerified": false,
+  "referenceSha256": "14483e914b4befdd2709170cea5fe1894c8bc3b5c7a4216d29938cc668e810df",
+  "predictionSha256": "cad70882d6272e6d6ff8569e7969517f67dde4e968d16906178377367ac6d611",
+  "referenceSource": "PARI 8 Marta, 2026-09-20, historical OCR score ledger with manual corrections"
+}

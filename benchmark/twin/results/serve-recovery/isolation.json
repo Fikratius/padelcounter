@@ -1,0 +1,20 @@
+{
+  "inputHashes": {
+    "next/C1.mp4": "3b9457e09ce9133ceaee731573fc111f6f03717fba50d61c5825cc997b5973c4",
+    "next/C2.mp4": "3e10ae45aa224616e65357dfb48fc449945448a1fb6318839511df65f768bc4c",
+    "next/C3.mp4": "8e6ef26061cba33a8f4e523a472e0647ac514ad24e934ac1677d3e5671961145",
+    "next/C4.mp4": "5d7ef9078dd4f282f3f118a04dda634499d0bca40198c360d27fd74347403bf1",
+    "next/clock.json": "efe417ee7125a39776bf092636e050f4ac6c6474f0706d6285215a6c6a3358a6",
+    "next/video.json": "1aadcf59f5ccd7c174a0a9c8b61305b61ec39c28ac2f692c62c1564a91ba8e9d",
+    "calibration.json": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+    "ball/ball.pt": "f5e5b970854b8c5780e685825ba17c31e234bf4cef81c0b110ad8d0f9db73516"
+  },
+  "identicalResults": {
+    "next-cnn.jsonl": "945ec639f4173252e568e186db750937b3b27e2170b28fe4f9d9578f298d37e5",
+    "next-feet.json": "1438a421a633391297f3f453af19e427d6e5cba424d53c0f454091e6507afcfc",
+    "next-tracks.jsonl": "34ed67c15b8afb73fac124cebcb797b19d6b03b785a87dde97742478246b7074",
+    "next.refined.pred.json": "183b8a8f99cd90534dccabb58e9b5de2975dc3f6cdd9264a82c5dbfa6aee3dec",
+    "next.refined.check.json": "08b677d7fb63e695d3690780c3b357f2c40bf37881aa63c4f872b724798203b5"
+  },
+  "physicalCapture": false
+}

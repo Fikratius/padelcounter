@@ -1,0 +1,345 @@
+{
+  "windows": [
+    {
+      "event": 116,
+      "lo": 4087,
+      "hi": 4102,
+      "groups": [
+        {
+          "first": {
+            "start": 4096.74,
+            "side": -1,
+            "end": 4097.1,
+            "stage": "formation",
+            "speed": 6.329,
+            "originX": 1.376,
+            "targetX": -5.677,
+            "poses": 10,
+            "formed": 9,
+            "serverObservations": 6,
+            "serverX": 0.065,
+            "failed": [
+              "server_near_center"
+            ]
+          },
+          "count": 4,
+          "last": 4096.76
+        }
+      ]
+    },
+    {
+      "event": 117,
+      "lo": 4102,
+      "hi": 4129,
+      "groups": [
+        {
+          "first": {
+            "start": 4107.02,
+            "side": -1,
+            "end": 4107.28,
+            "stage": "accepted",
+            "speed": 11.763,
+            "originX": -1.385,
+            "targetX": 6.093,
+            "poses": 9,
+            "formed": 9,
+            "serverObservations": 6,
+            "serverX": -1.28,
+            "failed": []
+          },
+          "count": 1,
+          "last": 4107.02
+        },
+        {
+          "first": {
+            "start": 4113.8,
+            "side": -1,
+            "end": 4113.96,
+            "stage": "accepted",
+            "speed": 16.486,
+            "originX": -0.459,
+            "targetX": 0.575,
+            "poses": 9,
+            "formed": 9,
+            "serverObservations": 6,
+            "serverX": -1.164,
+            "failed": []
+          },
+          "count": 1,
+          "last": 4113.8
+        }
+      ]
+    },
+    {
+      "event": 118,
+      "lo": 4129,
+      "hi": 4157,
+      "groups": [
+        {
+          "first": {
+            "start": 4143,
+            "side": -1,
+            "end": 4143.14,
+            "stage": "formation",
+            "speed": 17.167,
+            "originX": 0.54,
+            "targetX": -3.224,
+            "poses": 9,
+            "formed": 9,
+            "serverObservations": 6,
+            "serverX": 0.035,
+            "failed": [
+              "server_near_center"
+            ]
+          },
+          "count": 3,
+          "last": 4143
+        }
+      ]
+    },
+    {
+      "event": 119,
+      "lo": 4157,
+      "hi": 4171,
+      "groups": [
+        {
+          "first": {
+            "start": 4166.88,
+            "side": -1,
+            "end": 4167.16,
+            "stage": "accepted",
+            "speed": 13.984,
+            "originX": -0.609,
+            "targetX": 3.851,
+            "poses": 9,
+            "formed": 9,
+            "serverObservations": 6,
+            "serverX": -1.343,
+            "failed": []
+          },
+          "count": 1,
+          "last": 4166.88
+        }
+      ]
+    },
+    {
+      "event": 120,
+      "lo": 4171,
+      "hi": 4258,
+      "groups": [
+        {
+          "first": {
+            "start": 4179.76,
+            "side": -1,
+            "end": 4179.98,
+            "stage": "formation",
+            "speed": 16.622,
+            "originX": 0.893,
+            "targetX": -1.355,
+            "poses": 9,
+            "formed": 9,
+            "serverObservations": 4,
+            "serverX": 0.205,
+            "failed": [
+              "server_near_center"
+            ]
+          },
+          "count": 53,
+          "last": 4179.9
+        },
+        {
+          "first": {
+            "start": 4190.86,
+            "side": 1,
+            "end": 4191,
+            "stage": "formation",
+            "speed": 21.942,
+            "originX": 0.604,
+            "targetX": -1.833,
+            "poses": 9,
+            "formed": 0,
+            "serverObservations": 0,
+            "serverX": null,
+            "failed": [
+              "formation_or_server_visibility"
+            ]
+          },
+          "count": 46,
+          "last": 4191.02
+        },
+        {
+          "first": {
+            "start": 4201.64,
+            "side": -1,
+            "end": 4202.1,
+            "stage": "formation",
+            "speed": 6.225,
+            "originX": 0.779,
+            "targetX": 0.606,
+            "poses": 10,
+            "formed": 0,
+            "serverObservations": 0,
+            "serverX": null,
+            "failed": [
+              "formation_or_server_visibility"
+            ]
+          },
+          "count": 10,
+          "last": 4201.72
+        },
+        {
+          "first": {
+            "start": 4232.32,
+            "side": -1,
+            "end": 4232.68,
+            "stage": "formation",
+            "speed": 6.952,
+            "originX": 0.985,
+            "targetX": -4.993,
+            "poses": 10,
+            "formed": 0,
+            "serverObservations": 0,
+            "serverX": null,
+            "failed": [
+              "formation_or_server_visibility"
+            ]
+          },
+          "count": 6,
+          "last": 4232.36
+        },
+        {
+          "first": {
+            "start": 4246.96,
+            "side": 1,
+            "end": 4247.08,
+            "stage": "formation",
+            "speed": 23.637,
+            "originX": 2.201,
+            "targetX": -1.848,
+            "poses": 9,
+            "formed": 0,
+            "serverObservations": 0,
+            "serverX": null,
+            "failed": [
+              "formation_or_server_visibility"
+            ]
+          },
+          "count": 25,
+          "last": 4247.08
+        },
+        {
+          "first": {
+            "start": 4248.66,
+            "side": -1,
+            "end": 4248.94,
+            "stage": "formation",
+            "speed": 14.854,
+            "originX": -2.019,
+            "targetX": -0.369,
+            "poses": 9,
+            "formed": 0,
+            "serverObservations": 0,
+            "serverX": null,
+            "failed": [
+              "formation_or_server_visibility"
+            ]
+          },
+          "count": 65,
+          "last": 4248.88
+        }
+      ]
+    },
+    {
+      "event": 121,
+      "lo": 4258,
+      "hi": 4276,
+      "groups": [
+        {
+          "first": {
+            "start": 4267.52,
+            "side": -1,
+            "end": 4267.64,
+            "stage": "accepted",
+            "speed": 20.633,
+            "originX": -0.469,
+            "targetX": 2.908,
+            "poses": 9,
+            "formed": 9,
+            "serverObservations": 6,
+            "serverX": -1.432,
+            "failed": []
+          },
+          "count": 1,
+          "last": 4267.52
+        }
+      ]
+    },
+    {
+      "event": 122,
+      "lo": 4276,
+      "hi": 4309,
+      "groups": [
+        {
+          "first": {
+            "start": 4287.66,
+            "side": -1,
+            "end": 4287.96,
+            "stage": "formation",
+            "speed": 11.906,
+            "originX": 0.891,
+            "targetX": -4.33,
+            "poses": 9,
+            "formed": 9,
+            "serverObservations": 6,
+            "serverX": 0.126,
+            "failed": [
+              "server_near_center"
+            ]
+          },
+          "count": 50,
+          "last": 4287.92
+        }
+      ]
+    },
+    {
+      "event": 123,
+      "lo": 4309,
+      "hi": 4338,
+      "groups": [
+        {
+          "first": {
+            "start": 4332.76,
+            "side": -1,
+            "end": 4332.94,
+            "stage": "formation",
+            "speed": 14.097,
+            "originX": 3.175,
+            "targetX": -3.395,
+            "poses": 9,
+            "formed": 0,
+            "serverObservations": 0,
+            "serverX": null,
+            "failed": [
+              "formation_or_server_visibility"
+            ]
+          },
+          "count": 12,
+          "last": 4332.8
+        }
+      ]
+    }
+  ],
+  "repeatChecks": [
+    {
+      "from": 4107.02,
+      "to": 4113.8,
+      "otherHalf": [
+        4112.52,
+        4112.54,
+        4112.56,
+        4112.58
+      ],
+      "close": []
+    }
+  ]
+}

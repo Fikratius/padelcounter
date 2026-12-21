@@ -1,0 +1,130 @@
+{
+  "clip": "next",
+  "rawTracksReproduced": true,
+  "onlyAvailableEvidence": true,
+  "noCreditsWithoutBallOrPlayers": true,
+  "detectorSHA256": "f5e5b970854b8c5780e685825ba17c31e234bf4cef81c0b110ad8d0f9db73516",
+  "calibrationSHA256": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+  "tracksSHA256": "34ed67c15b8afb73fac124cebcb797b19d6b03b785a87dde97742478246b7074",
+  "posesSHA256": "1438a421a633391297f3f453af19e427d6e5cba424d53c0f454091e6507afcfc",
+  "poseTicks": 640,
+  "fullFormationTicks": 427,
+  "startWindows": [
+    {
+      "start": 3867.6,
+      "side": -1,
+      "end": 3867.76,
+      "stage": "accepted",
+      "speed": 15.451,
+      "originX": 2.953,
+      "targetX": -3.618
+    },
+    {
+      "start": 3880.44,
+      "side": -1,
+      "end": 3880.76,
+      "stage": "accepted",
+      "speed": 10.684,
+      "originX": -3.21,
+      "targetX": 8.389
+    },
+    {
+      "start": 3895.4,
+      "side": -1,
+      "end": 3895.56,
+      "stage": "accepted",
+      "speed": 15.638,
+      "originX": 3.436,
+      "targetX": -5.01
+    },
+    {
+      "start": 3901.54,
+      "side": -1,
+      "end": 3901.74,
+      "stage": "accepted",
+      "speed": 13.955,
+      "originX": 3.303,
+      "targetX": -1.537
+    },
+    {
+      "start": 3926.18,
+      "side": -1,
+      "end": 3926.46,
+      "stage": "accepted",
+      "speed": 14.954,
+      "originX": -1.671,
+      "targetX": 3.056
+    },
+    {
+      "start": 3932.56,
+      "side": -1,
+      "end": 3932.76,
+      "stage": "accepted",
+      "speed": 12.613,
+      "originX": -1.457,
+      "targetX": 4.876
+    },
+    {
+      "start": 3949.4,
+      "side": -1,
+      "end": 3949.5,
+      "stage": "accepted",
+      "speed": 30.294,
+      "originX": 3.175,
+      "targetX": -2.247
+    },
+    {
+      "start": 3970.6,
+      "side": -1,
+      "end": 3970.94,
+      "stage": "accepted",
+      "speed": 13.668,
+      "originX": -1.057,
+      "targetX": 3.898
+    }
+  ],
+  "accepted": 6,
+  "clockAndTeamSwapInvariant": true,
+  "departures": [
+    {
+      "t": 3867.6,
+      "side": -1,
+      "arrivalFrames": 18
+    },
+    {
+      "t": 3880.44,
+      "side": -1,
+      "arrivalFrames": 4
+    },
+    {
+      "t": 3895.4,
+      "side": -1,
+      "arrivalFrames": 0
+    },
+    {
+      "t": 3901.54,
+      "side": -1,
+      "arrivalFrames": 11
+    },
+    {
+      "t": 3926.18,
+      "side": -1,
+      "arrivalFrames": 0
+    },
+    {
+      "t": 3932.56,
+      "side": -1,
+      "arrivalFrames": 8
+    },
+    {
+      "t": 3949.4,
+      "side": -1,
+      "arrivalFrames": 13
+    },
+    {
+      "t": 3970.6,
+      "side": -1,
+      "arrivalFrames": 3
+    }
+  ]
+}

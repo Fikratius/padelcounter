@@ -1,0 +1,373 @@
+{
+  "physicalCapture": false,
+  "scoreEligible": false,
+  "episodes": 70,
+  "videoFiles": 280,
+  "frames": 59452,
+  "perView": {
+    "C1": 14863,
+    "C2": 14863,
+    "C3": 14863,
+    "C4": 14863
+  },
+  "split": {
+    "train": 42,
+    "val": 14,
+    "test": 14
+  },
+  "orientation": {
+    "-1": 31,
+    "1": 39
+  },
+  "kinds": {
+    "double_bounce": 7,
+    "net": 7,
+    "glass": 7,
+    "lob": 7,
+    "side_wall": 7,
+    "blocked": 7,
+    "serve_fault": 7,
+    "let": 7,
+    "volley": 7,
+    "smash": 7
+  },
+  "fps": {
+    "50": 63,
+    "100": 7
+  },
+  "stress": 12,
+  "visibility": {
+    "partial": 1611,
+    "lost": 290,
+    "mesh": 1857,
+    "visible": 20411,
+    "fov": 34710,
+    "actor": 572,
+    "rim": 1
+  },
+  "simulatedSeconds": 265.04,
+  "weights": {
+    "ball/ball.pt": "f5e5b970854b8c5780e685825ba17c31e234bf4cef81c0b110ad8d0f9db73516",
+    "event/event_model.pt": "b6caeedd64e38136f851c48afca806c850d41386c7e6f63cbd27e603f3d2dc07"
+  },
+  "ablations": {
+    "none": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.7857142857142857,
+      "balanced_accuracy": 0.8055555555555555,
+      "scorable_points": 10,
+      "correct_points": 7,
+      "proposed_points": 8,
+      "correct_fraction_of_points": 0.7,
+      "precision_when_proposed": 0.875,
+      "coverage_on_points": 0.8,
+      "false_awards_on_review": 0,
+      "reviews": 6
+    },
+    "C1": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.7857142857142857,
+      "balanced_accuracy": 0.7777777777777778,
+      "scorable_points": 10,
+      "correct_points": 8,
+      "proposed_points": 10,
+      "correct_fraction_of_points": 0.8,
+      "precision_when_proposed": 0.8,
+      "coverage_on_points": 0.9,
+      "false_awards_on_review": 1,
+      "reviews": 4
+    },
+    "C2": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.8571428571428571,
+      "balanced_accuracy": 0.8611111111111112,
+      "scorable_points": 10,
+      "correct_points": 9,
+      "proposed_points": 11,
+      "correct_fraction_of_points": 0.9,
+      "precision_when_proposed": 0.8181818181818182,
+      "coverage_on_points": 1.0,
+      "false_awards_on_review": 1,
+      "reviews": 3
+    },
+    "C3": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.6388888888888888,
+      "scorable_points": 10,
+      "correct_points": 4,
+      "proposed_points": 5,
+      "correct_fraction_of_points": 0.4,
+      "precision_when_proposed": 0.8,
+      "coverage_on_points": 0.5,
+      "false_awards_on_review": 0,
+      "reviews": 9
+    },
+    "C4": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5833333333333334,
+      "scorable_points": 10,
+      "correct_points": 4,
+      "proposed_points": 6,
+      "correct_fraction_of_points": 0.4,
+      "precision_when_proposed": 0.6666666666666666,
+      "coverage_on_points": 0.6,
+      "false_awards_on_review": 0,
+      "reviews": 8
+    },
+    "C1,C2": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.7857142857142857,
+      "balanced_accuracy": 0.7777777777777778,
+      "scorable_points": 10,
+      "correct_points": 9,
+      "proposed_points": 12,
+      "correct_fraction_of_points": 0.9,
+      "precision_when_proposed": 0.75,
+      "coverage_on_points": 1.0,
+      "false_awards_on_review": 2,
+      "reviews": 2
+    },
+    "C3,C4": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          0,
+          4,
+          2
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.14285714285714285,
+      "balanced_accuracy": 0.16666666666666666,
+      "scorable_points": 10,
+      "correct_points": 0,
+      "proposed_points": 9,
+      "correct_fraction_of_points": 0.0,
+      "precision_when_proposed": 0.0,
+      "coverage_on_points": 0.7,
+      "false_awards_on_review": 2,
+      "reviews": 5
+    },
+    "C1,C2,C3,C4": {
+      "order": [
+        -1,
+        1,
+        null
+      ],
+      "confusion": [
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "episodes": 14,
+      "three_way_accuracy": 0.2857142857142857,
+      "balanced_accuracy": 0.3333333333333333,
+      "scorable_points": 10,
+      "correct_points": 0,
+      "proposed_points": 0,
+      "correct_fraction_of_points": 0.0,
+      "precision_when_proposed": null,
+      "coverage_on_points": 0.0,
+      "false_awards_on_review": 0,
+      "reviews": 14
+    }
+  },
+  "test": {
+    "total": {
+      "visible": 4060,
+      "predicted": 3703,
+      "matched": 3501
+    },
+    "through_mesh": {
+      "visible": 1375,
+      "predicted": 1273,
+      "matched": 1128
+    },
+    "direct": {
+      "visible": 2685,
+      "predicted": 2430,
+      "matched": 2373
+    },
+    "partial": {
+      "visible": 276,
+      "predicted": 152,
+      "matched": 151
+    },
+    "small": {
+      "visible": 969,
+      "predicted": 831,
+      "matched": 826
+    },
+    "large": {
+      "visible": 3091,
+      "predicted": 2709,
+      "matched": 2675
+    },
+    "ticks": 2852,
+    "ticksWithSource": 2852,
+    "ticksVisible": 2376,
+    "ticksRecovered": 2132,
+    "ticksWithTwoViews": 1369,
+    "detectionsDuringSourceGaps": 0
+  }
+}

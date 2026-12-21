@@ -1,0 +1,255 @@
+{
+  "success": false,
+  "fullReferenceGame": true,
+  "start": 3850,
+  "end": 3978,
+  "nearTeam": 0,
+  "maxUpdateLagSeconds": 10,
+  "referencePoints": 6,
+  "candidates": 6,
+  "credited": 0,
+  "matched": 6,
+  "correctStates": 0,
+  "longestCorrectRun": 0,
+  "missed": 0,
+  "extra": 0,
+  "wrongWinner": 0,
+  "unresolved": 0,
+  "missingCredits": 6,
+  "extraCredits": 0,
+  "maxDelaySeconds": null,
+  "firstServeErrors": null,
+  "rows": [
+    {
+      "candidate": 1,
+      "event": 105,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3867.6,
+      "t": 3870.38,
+      "readyAt": 3872,
+      "winner": "top",
+      "delaySeconds": 1.62,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3872.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "15",
+        "0"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:2 15:0",
+      "updateLagSeconds": 1.62,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "two_low_turns",
+      "winnerSide": -1
+    },
+    {
+      "candidate": 2,
+      "event": 106,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3880.44,
+      "t": 3885.66,
+      "readyAt": 3889,
+      "winner": "top",
+      "delaySeconds": 3.34,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3890.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "30",
+        "0"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:2 30:0",
+      "updateLagSeconds": 4.34,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "side_before_floor",
+      "winnerSide": -1
+    },
+    {
+      "candidate": 3,
+      "event": 107,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3901.54,
+      "t": 3908.92,
+      "readyAt": 3911.5,
+      "winner": "bottom",
+      "delaySeconds": 2.58,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3912.0,
+      "referenceWinner": "bottom",
+      "referencePoints": [
+        "30",
+        "15"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:2 30:15",
+      "updateLagSeconds": 3.08,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "low_turn_then_deep_descent",
+      "winnerSide": 1
+    },
+    {
+      "candidate": 4,
+      "event": 108,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3932.56,
+      "t": 3933.48,
+      "readyAt": 3936.5,
+      "winner": "bottom",
+      "delaySeconds": 3.02,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3937.0,
+      "referenceWinner": "bottom",
+      "referencePoints": [
+        "30",
+        "30"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:2 30:30",
+      "updateLagSeconds": 3.52,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "second_serve_towards_fence",
+      "winnerSide": 1
+    },
+    {
+      "candidate": 5,
+      "event": 109,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3949.4,
+      "t": 3957.98,
+      "readyAt": 3961.5,
+      "winner": "top",
+      "delaySeconds": 3.52,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3960.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "40",
+        "30"
+      ],
+      "referenceGames": [
+        0,
+        0
+      ],
+      "referenceScore": "3:2 40:30",
+      "updateLagSeconds": 2.02,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "low_net_exit",
+      "winnerSide": -1
+    },
+    {
+      "candidate": 6,
+      "event": 110,
+      "matched": true,
+      "correct": false,
+      "credited": false,
+      "start": 3970.6,
+      "t": 3973.36,
+      "readyAt": 3975,
+      "winner": "top",
+      "delaySeconds": 1.64,
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "scoreUpdate": 3976.0,
+      "referenceWinner": "top",
+      "referencePoints": [
+        "0",
+        "0"
+      ],
+      "referenceGames": [
+        1,
+        0
+      ],
+      "referenceScore": "4:2 0:0",
+      "updateLagSeconds": 2.64,
+      "winnerCorrect": true,
+      "stateCorrect": false,
+      "reason": "two_low_turns",
+      "winnerSide": -1
+    }
+  ],
+  "clip": "next",
+  "scoreSequenceMatches": false,
+  "creditClockValid": true,
+  "engineJournalMatches": true,
+  "completeBeforeNextServeOrEnd": false,
+  "winnerLabelBaseline": {
+    "alwaysNearCorrect": 4,
+    "alwaysFarCorrect": 2,
+    "bothSidesWonPoints": true
+  },
+  "referenceClock": "operator_score_update",
+  "contactTimingVerified": false,
+  "referenceSha256": "14483e914b4befdd2709170cea5fe1894c8bc3b5c7a4216d29938cc668e810df",
+  "predictionSha256": "0acc11ac1bd4cedbc4741b8a9f7b2f1b0054b6cb5b9845690aa3ecd148063090",
+  "referenceSource": "PARI 8 Marta, 2026-09-20, historical OCR score ledger with manual corrections"
+}

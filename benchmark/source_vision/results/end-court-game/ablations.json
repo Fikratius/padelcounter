@@ -1,0 +1,170 @@
+{
+  "primary": {
+    "original": {
+      "games": [
+        0,
+        1
+      ],
+      "credited": 4,
+      "sides": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "review": 2,
+      "complete": true
+    },
+    "clockMinus3000": {
+      "games": [
+        0,
+        1
+      ],
+      "credited": 4,
+      "sides": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "review": 2,
+      "complete": true
+    },
+    "sidesReversed": {
+      "games": [
+        1,
+        0
+      ],
+      "credited": 4,
+      "sides": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "review": 2,
+      "complete": true
+    },
+    "deferLow": {
+      "games": [
+        0,
+        0
+      ],
+      "credited": 1,
+      "sides": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "review": 2,
+      "complete": false
+    },
+    "noAudio": {
+      "games": [
+        0,
+        0
+      ],
+      "credited": 0,
+      "sides": [],
+      "review": 0,
+      "complete": false
+    },
+    "noBall": {
+      "games": [
+        0,
+        0
+      ],
+      "credited": 0,
+      "sides": [],
+      "review": 0,
+      "complete": false
+    }
+  },
+  "control": {
+    "original": {
+      "games": [
+        1,
+        0
+      ],
+      "credited": 5,
+      "sides": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "review": 2,
+      "complete": true
+    },
+    "clockMinus3000": {
+      "games": [
+        1,
+        0
+      ],
+      "credited": 5,
+      "sides": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "review": 2,
+      "complete": true
+    },
+    "sidesReversed": {
+      "games": [
+        0,
+        1
+      ],
+      "credited": 5,
+      "sides": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "review": 2,
+      "complete": true
+    },
+    "deferLow": {
+      "games": [
+        0,
+        0
+      ],
+      "credited": 1,
+      "sides": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "review": 2,
+      "complete": false
+    },
+    "noAudio": {
+      "games": [
+        0,
+        0
+      ],
+      "credited": 0,
+      "sides": [],
+      "review": 0,
+      "complete": false
+    },
+    "noBall": {
+      "games": [
+        0,
+        0
+      ],
+      "credited": 0,
+      "sides": [],
+      "review": 0,
+      "complete": false
+    }
+  }
+}

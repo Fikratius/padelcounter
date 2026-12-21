@@ -1,0 +1,1 @@
+{"game":"2.8","start":4087,"end":4345,"nearTeam":0,"mount":1,"workers":2,"fps":50,"seed":49307,"primary":"game28.refined.pred.json","pose":{"model":"yolov8n-pose.pt","stride":6,"silhouettes":true},"intervalSource":"PREVIOUS_CLIP_END to NEXT_GAME_CHANGE_PLUS_7","mappingSource":"masked team appearance vs 2.7","artificialViews":true,"physicalCapture":false}

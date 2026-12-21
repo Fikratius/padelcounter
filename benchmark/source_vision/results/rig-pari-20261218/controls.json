@@ -1,0 +1,618 @@
+{
+  "base": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "oppositeMount": {
+    "visible": 496,
+    "stereo": 353,
+    "inputFramesWithRays": 496,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "rotatedScene": {
+    "visible": 496,
+    "stereo": 353,
+    "inputFramesWithRays": 496,
+    "starts": 4,
+    "sides": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "credited": 4,
+    "games": [
+      1,
+      0
+    ],
+    "complete": true
+  },
+  "rotatedAndRemapped": {
+    "visible": 496,
+    "stereo": 353,
+    "inputFramesWithRays": 496,
+    "starts": 4,
+    "sides": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noBall": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 0,
+    "starts": 0,
+    "sides": [],
+    "credited": 0,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "noFeet": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 0,
+    "sides": [],
+    "credited": 0,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "strict": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "shiftClock": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "threshold3": {
+    "visible": 492,
+    "stereo": 329,
+    "inputFramesWithRays": 492,
+    "starts": 4,
+    "sides": [
+      1,
+      null,
+      1,
+      1
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "threshold4": {
+    "visible": 382,
+    "stereo": 168,
+    "inputFramesWithRays": 382,
+    "starts": 4,
+    "sides": [
+      1,
+      null,
+      null,
+      1
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "fourRequired": {
+    "visible": 453,
+    "stereo": 326,
+    "inputFramesWithRays": 453,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "wireOverPupil": {
+    "visible": 254,
+    "stereo": 148,
+    "inputFramesWithRays": 254,
+    "starts": 0,
+    "sides": [],
+    "credited": 0,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "shifted": {
+    "visible": 416,
+    "stereo": 249,
+    "inputFramesWithRays": 416,
+    "starts": 0,
+    "sides": [],
+    "credited": 0,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "narrowCell": {
+    "visible": 488,
+    "stereo": 358,
+    "inputFramesWithRays": 488,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "housing": {
+    "visible": 474,
+    "stereo": 298,
+    "inputFramesWithRays": 474,
+    "starts": 4,
+    "sides": [
+      null,
+      1,
+      1,
+      null
+    ],
+    "credited": 0,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "vibration": {
+    "visible": 492,
+    "stereo": 356,
+    "inputFramesWithRays": 492,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "largerBlockers": {
+    "visible": 477,
+    "stereo": 341,
+    "inputFramesWithRays": 477,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "exposure": {
+    "visible": 481,
+    "stereo": 352,
+    "inputFramesWithRays": 481,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "light": {
+    "visible": 416,
+    "stereo": 255,
+    "inputFramesWithRays": 416,
+    "starts": 4,
+    "sides": [
+      1,
+      null,
+      null,
+      null
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "calibration": {
+    "visible": 498,
+    "stereo": 360,
+    "inputFramesWithRays": 498,
+    "starts": 4,
+    "sides": [
+      1,
+      null,
+      1,
+      1
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "sync": {
+    "visible": 496,
+    "stereo": 357,
+    "inputFramesWithRays": 496,
+    "starts": 4,
+    "sides": [
+      1,
+      null,
+      1,
+      1
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "network": {
+    "visible": 442,
+    "stereo": 191,
+    "inputFramesWithRays": 442,
+    "starts": 2,
+    "sides": [
+      1,
+      null
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "outage": {
+    "visible": 445,
+    "stereo": 82,
+    "inputFramesWithRays": 445,
+    "starts": 2,
+    "sides": [
+      null,
+      1
+    ],
+    "credited": 0,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "clutter": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 526,
+    "starts": 1,
+    "sides": [
+      1
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "lowNoise": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "combined": {
+    "visible": 327,
+    "stereo": 126,
+    "inputFramesWithRays": 345,
+    "starts": 0,
+    "sides": [],
+    "credited": 0,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  },
+  "noiseSeed1": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed2": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed3": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed4": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed5": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed6": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed7": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed8": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed9": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "credited": 4,
+    "games": [
+      0,
+      1
+    ],
+    "complete": true
+  },
+  "noiseSeed10": {
+    "visible": 494,
+    "stereo": 357,
+    "inputFramesWithRays": 494,
+    "starts": 4,
+    "sides": [
+      1,
+      null,
+      1,
+      1
+    ],
+    "credited": 1,
+    "games": [
+      0,
+      0
+    ],
+    "complete": false
+  }
+}

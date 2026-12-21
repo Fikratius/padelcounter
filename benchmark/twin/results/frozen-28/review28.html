@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWOOSH · PARI Padel · Гейм 2.8</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,3vw,54px) 36px;background:#0b141b;color:#eff4f9;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;max-width:1750px}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:3px 0;font-size:clamp(24px,3vw,38px)}small,.eyebrow{color:#84d8e8;letter-spacing:1.6px;font-size:11px;font-weight:650}p{color:#b6c3ce;margin:10px 0 16px}.metric{font-size:23px;font-weight:700}#screen{display:grid;grid-template-columns:1fr 1fr;gap:8px}#rig{display:grid;grid-template-columns:1fr 1fr;gap:4px}video{display:block;width:100%;height:auto}.view{position:relative;background:black;display:flex;align-items:center;aspect-ratio:1.6;overflow:hidden}.view b{position:absolute;left:8px;top:7px;background:#0a1c25ec;border-left:3px solid #82d6e5;padding:3px 8px;font-size:clamp(10px,1vw,14px)}.view i{position:absolute;border:2px solid #ffdc44;box-shadow:0 0 2px #000;width:4%;aspect-ratio:1;border-radius:100%;transform:translate(-50%,-50%);pointer-events:none}
+button,select{font:inherit;background:#20313c;color:white;border:1px solid #354d5d;border-radius:7px;cursor:pointer;padding:7px 13px}button:hover,button:focus-visible,select:hover{border-color:#97ebf0}.bar{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}#toggle{color:#0a1c25;background:#a0e9f4;font-weight:bold;min-width:100px}input{accent-color:#91dfeb}#seek{display:block;width:100%;margin:12px 0}#clock{font-family:monospace;font-size:16px;margin-left:auto}#live{background:#142633;padding:10px 16px;border-radius:7px;color:#d4edf1}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:7px}#cards button{text-align:left;padding:10px;background:#12222d}#cards .current{outline:2px solid #93d9ef;outline-offset:-2px;background:#1e3544}.detail{font-size:13px;color:#afc5d6}strong{font-size:17px}.bad{color:#ffcb88}.good{color:#bcf393}#error{color:#ffa780}a{color:#97deee}h2{font-size:19px;margin:17px 0 7px}
+@media(max-width:850px){#screen{grid-template-columns:1fr}.bar{font-size:13px;gap:5px}#clock{margin-left:3px}.view b{font-size:11px}}
+</style>
+<header><div><div class="eyebrow">SWOOSH &nbsp; / &nbsp; PARI PADEL &nbsp; / &nbsp; ПРОВЕРКА БЕЗ НАСТРОЙКИ</div>
+<h1>Сет 2 · Гейм 8</h1></div><div><div class="eyebrow">ВЕРНЫЙ СЧЁТ ПОСЛЕ ОЧКА</div><div id="result" class="metric"></div></div></header>
+<p id="summary"></p>
+<div id="screen"><div class="view"><video id="source" playsinline muted preload="auto" src="source-masked.mp4"></video><b>PARI · табло закрыто</b></div><div id="rig"></div></div>
+<input type="range" min="0" value="0" step="1" id="seek" aria-label="Кадр">
+<div class="bar"><button id="toggle">Пуск</button><button id="prev">− кадр</button><button id="next">+ кадр</button>
+<select id="rate" aria-label="Скорость"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+<label><input type="checkbox" id="marks" checked> Детекции</label><output id="clock"></output></div>
+<div id="live"></div><div id="error"></div>
+<h2>Сверка с табло PARI</h2>
+<p>Выберите розыгрыш, чтобы перейти к его записи. Время в карточке относится к обновлению табло. Пометка «У центра» означает, что оценка смещения подающего от середины корта меньше 35 см. Интервалы определены по обновлениям PARI после расчёта.</p>
+<div id="cards"></div>
+<p>Слева исходная трансляция, справа четыре виртуальные камеры под белой лентой. Жёлтое кольцо отмечает детекцию. Пропуски возможны при реконструкции, перекрытии и распознавании. Для сравнения кадров используйте паузу.</p>
+<p><a href="points.csv">Таблица CSV</a> &nbsp; · &nbsp; <a href="game28.refined.pred.json">Прогноз</a> &nbsp; · &nbsp; <a href="game28.refined.check.json">Проверка</a> &nbsp; · &nbsp; <a href="frozen.json">Состав версии</a></p>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const videos=[$('source')],dots=[],cards=[];
+for(let i=1;i<=4;i++){
+ const tile=document.createElement('div'), label=document.createElement('b'), video=document.createElement('video'),dot=document.createElement('i');
+ tile.className='view';video.muted=true;video.playsInline=true;video.preload='auto';
+ video.src='game28/C'+i+'.mp4';label.textContent='C'+i+(i<=2?' · через сетку':' · напрямую');
+ tile.append(video,label,dot);$('rig').append(tile);videos.push(video);dots.push(dot);
+}
+const fmt=t=>[Math.floor(t/3600),String(Math.floor(t/60)%60).padStart(2,'0'),(t%60).toFixed(2).padStart(5,'0')].join(':');
+$('result').textContent=data.correct+' из '+data.points.length;
+$('summary').textContent='Стартов по версии SWOOSH — '+data.rallies.length+'. Начислено очков — '+data.credits+'. Сопоставлено концовок с журналом — '+data.matched+'. Вся сверка выполнена после сохранения прогноза.';
+$('seek').max=data.ticks-1;
+function addLine(card,tag,text,cls){
+ const node=document.createElement(tag);node.textContent=text;node.className=cls||'';card.append(node,document.createElement('br'));
+}
+data.points.forEach((p,i)=>{
+ const b=document.createElement('button');
+ addLine(b,'strong','№ '+(i+1)+' · '+p.update);
+ addLine(b,'span',p.reference+' · '+p.score,'detail');
+ addLine(b,'span','SWOOSH '+(p.credited||'—'));
+ addLine(b,'span',p.status,p.ok?'good':'bad');
+ if(p.serverX!==null)addLine(b,'span','Подающий · '+(p.serverX>0?'+':'')+Math.round(p.serverX*1000)/10+' см','detail');
+ const pos=p.seek;
+ b.onclick=()=>go(Math.round((pos-data.start)*data.fps));cards.push(b);$('cards').append(b);
+});
+let tick=0,playing=false,anim=null;
+function paint(i){
+ tick=Math.max(0,Math.min(data.ticks-1,i));const now=data.start+tick/data.fps;
+ $('seek').value=tick;$('clock').textContent=fmt(now)+' · '+tick;
+ dots.forEach((e,j)=>{const [x,y,p]=data.frames[tick][j];e.hidden=!p||!$('marks').checked;e.style.left=100*x+'%';e.style.top=100*y+'%'});
+ cards.forEach((c,j)=>{const p=data.points[j];c.className=now>=p.lo&&now<p.hi?'current':''});
+ const seen=data.rallies.filter(r=>r.readyAt<=now),last=seen.at(-1),credit=seen.filter(r=>r.credited).at(-1);
+ const score=!credit?'0:0':credit.games.some(Boolean)?'гейм '+credit.games.join(':'):credit.displayPoints.join(':');
+ $('live').textContent='Оценочное табло SWOOSH · '+score+'   /   '+(!last?'Пока нет решений':last.credited?'Очко начислено':'Счёт на проверке, очко не начислено');
+}
+function pause(){playing=false;cancelAnimationFrame(anim);videos.forEach(v=>v.pause());$('toggle').textContent='Пуск'}
+function go(i){pause();paint(i);videos.forEach(v=>{v.currentTime=tick/data.fps})}
+function draw(){
+ if(!playing)return;
+ const t=videos[1].currentTime;paint(Math.round(t*data.fps));
+ if(videos[1].ended||tick===data.ticks-1){go(tick);return}
+ for(const v of videos)if(!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)>.12)v.currentTime=t;
+ anim=requestAnimationFrame(draw);
+}
+$('toggle').onclick=()=>{
+ if(playing){go(tick);return}
+ if(tick===data.ticks-1)go(0);
+ playing=true;$('toggle').textContent='Пауза';
+ Promise.all(videos.map(v=>v.play())).then(draw).catch(e=>{if(playing){pause();$('error').textContent='Ошибка видео · '+e.message}});
+};
+$('marks').onchange=()=>paint(tick);
+$('rate').onchange=()=>videos.forEach(v=>v.playbackRate=Number($('rate').value));
+$('seek').oninput=()=>go(Number($('seek').value));
+$('prev').onclick=()=>go(tick-1);$('next').onclick=()=>go(tick+1);
+videos.forEach(v=>v.addEventListener('error',()=>{$('error').textContent='Проверьте наличие локальных видео рядом с отчётом.'}));
+paint(0);
+</script></html>

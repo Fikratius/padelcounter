@@ -1,0 +1,326 @@
+{
+  "total": {
+    "visible": 1548,
+    "predicted": 1869,
+    "matched": 1492
+  },
+  "through_mesh": {
+    "visible": 970,
+    "predicted": 1134,
+    "matched": 921
+  },
+  "direct": {
+    "visible": 578,
+    "predicted": 735,
+    "matched": 571
+  },
+  "partial": {
+    "visible": 29,
+    "predicted": 15,
+    "matched": 15
+  },
+  "small": {
+    "visible": 359,
+    "predicted": 340,
+    "matched": 340
+  },
+  "large": {
+    "visible": 1189,
+    "predicted": 1156,
+    "matched": 1152
+  },
+  "ticks": 5450,
+  "ticksWithSource": 959,
+  "ticksVisible": 860,
+  "ticksRecovered": 839,
+  "ticksWithTwoViews": 653,
+  "detectionsDuringSourceGaps": 352,
+  "scoreCheck": "control.refined.check.json",
+  "reconstruction": {
+    "sourceFrames": 3265,
+    "sourcePositions": 649,
+    "renderTicks": 5450,
+    "withBall": 959,
+    "fourPlayers": 4232
+  },
+  "updates": [
+    {
+      "event": 111,
+      "firstTick": 0,
+      "stopTick": 1200,
+      "score": "4:2 0:15",
+      "observedFour": 59,
+      "matched": true,
+      "correct": true,
+      "total": {
+        "visible": 237,
+        "predicted": 267,
+        "matched": 230
+      },
+      "through_mesh": {
+        "visible": 87,
+        "predicted": 106,
+        "matched": 80
+      },
+      "direct": {
+        "visible": 150,
+        "predicted": 161,
+        "matched": 150
+      },
+      "partial": {
+        "visible": 4,
+        "predicted": 3,
+        "matched": 3
+      },
+      "small": {
+        "visible": 63,
+        "predicted": 63,
+        "matched": 63
+      },
+      "large": {
+        "visible": 174,
+        "predicted": 168,
+        "matched": 167
+      },
+      "ticks": 1200,
+      "ticksWithSource": 154,
+      "ticksVisible": 139,
+      "ticksRecovered": 135,
+      "ticksWithTwoViews": 95,
+      "detectionsDuringSourceGaps": 34
+    },
+    {
+      "event": 112,
+      "firstTick": 1200,
+      "stopTick": 1950,
+      "score": "4:2 15:15",
+      "observedFour": 58,
+      "matched": true,
+      "correct": true,
+      "total": {
+        "visible": 317,
+        "predicted": 332,
+        "matched": 307
+      },
+      "through_mesh": {
+        "visible": 266,
+        "predicted": 276,
+        "matched": 256
+      },
+      "direct": {
+        "visible": 51,
+        "predicted": 56,
+        "matched": 51
+      },
+      "partial": {
+        "visible": 7,
+        "predicted": 4,
+        "matched": 4
+      },
+      "small": {
+        "visible": 53,
+        "predicted": 51,
+        "matched": 51
+      },
+      "large": {
+        "visible": 264,
+        "predicted": 259,
+        "matched": 256
+      },
+      "ticks": 750,
+      "ticksWithSource": 199,
+      "ticksVisible": 187,
+      "ticksRecovered": 184,
+      "ticksWithTwoViews": 123,
+      "detectionsDuringSourceGaps": 20
+    },
+    {
+      "event": 113,
+      "firstTick": 1950,
+      "stopTick": 3000,
+      "score": "4:2 30:15",
+      "observedFour": 64,
+      "matched": true,
+      "correct": true,
+      "total": {
+        "visible": 471,
+        "predicted": 647,
+        "matched": 451
+      },
+      "through_mesh": {
+        "visible": 289,
+        "predicted": 391,
+        "matched": 276
+      },
+      "direct": {
+        "visible": 182,
+        "predicted": 256,
+        "matched": 175
+      },
+      "partial": {
+        "visible": 6,
+        "predicted": 3,
+        "matched": 3
+      },
+      "small": {
+        "visible": 150,
+        "predicted": 137,
+        "matched": 137
+      },
+      "large": {
+        "visible": 321,
+        "predicted": 314,
+        "matched": 314
+      },
+      "ticks": 1050,
+      "ticksWithSource": 263,
+      "ticksVisible": 245,
+      "ticksRecovered": 238,
+      "ticksWithTwoViews": 213,
+      "detectionsDuringSourceGaps": 190
+    },
+    {
+      "event": 114,
+      "firstTick": 3000,
+      "stopTick": 4250,
+      "score": "4:2 40:15",
+      "observedFour": 93,
+      "matched": true,
+      "correct": true,
+      "total": {
+        "visible": 214,
+        "predicted": 246,
+        "matched": 205
+      },
+      "through_mesh": {
+        "visible": 75,
+        "predicted": 79,
+        "matched": 66
+      },
+      "direct": {
+        "visible": 139,
+        "predicted": 167,
+        "matched": 139
+      },
+      "partial": {
+        "visible": 8,
+        "predicted": 2,
+        "matched": 2
+      },
+      "small": {
+        "visible": 66,
+        "predicted": 62,
+        "matched": 62
+      },
+      "large": {
+        "visible": 148,
+        "predicted": 143,
+        "matched": 143
+      },
+      "ticks": 1250,
+      "ticksWithSource": 145,
+      "ticksVisible": 126,
+      "ticksRecovered": 124,
+      "ticksWithTwoViews": 81,
+      "detectionsDuringSourceGaps": 35
+    },
+    {
+      "event": 115,
+      "firstTick": 4250,
+      "stopTick": 5100,
+      "score": "5:2 0:0",
+      "observedFour": 72,
+      "matched": true,
+      "correct": true,
+      "total": {
+        "visible": 277,
+        "predicted": 307,
+        "matched": 271
+      },
+      "through_mesh": {
+        "visible": 222,
+        "predicted": 222,
+        "matched": 216
+      },
+      "direct": {
+        "visible": 55,
+        "predicted": 85,
+        "matched": 55
+      },
+      "partial": {
+        "visible": 1,
+        "predicted": 0,
+        "matched": 0
+      },
+      "small": {
+        "visible": 27,
+        "predicted": 27,
+        "matched": 27
+      },
+      "large": {
+        "visible": 250,
+        "predicted": 244,
+        "matched": 244
+      },
+      "ticks": 850,
+      "ticksWithSource": 148,
+      "ticksVisible": 140,
+      "ticksRecovered": 139,
+      "ticksWithTwoViews": 132,
+      "detectionsDuringSourceGaps": 33
+    }
+  ],
+  "serviceCoverage": [
+    {
+      "t": 3992.46,
+      "side": 1,
+      "stage": "departure",
+      "sourcePositions": 37,
+      "positionsOnReceivingSide": 12,
+      "observedArrivalFrames": 9
+    },
+    {
+      "t": 4008.84,
+      "side": 1,
+      "stage": "departure",
+      "sourcePositions": 37,
+      "positionsOnReceivingSide": 14,
+      "observedArrivalFrames": 12
+    },
+    {
+      "t": 4029.1,
+      "side": 1,
+      "stage": "departure",
+      "sourcePositions": 37,
+      "positionsOnReceivingSide": 10,
+      "observedArrivalFrames": 4
+    },
+    {
+      "t": 4054.62,
+      "side": 1,
+      "stage": "departure",
+      "sourcePositions": 37,
+      "positionsOnReceivingSide": 11,
+      "observedArrivalFrames": 9
+    },
+    {
+      "t": 4074.32,
+      "side": 1,
+      "stage": "departure",
+      "sourcePositions": 37,
+      "positionsOnReceivingSide": 7,
+      "observedArrivalFrames": 3
+    }
+  ],
+  "hashes": {
+    "control-tracks.jsonl": "e5c3d86c2327beac1bb1d7def38438168f2430d33018b0e52d1592b090c4d033",
+    "control-feet.json": "54a2be4edf75dcc850a2c38d13f63136ada764ff3b5e2402d94ea718f86cc80a",
+    "ball/ball.pt": "f5e5b970854b8c5780e685825ba17c31e234bf4cef81c0b110ad8d0f9db73516",
+    "control/video.json": "56bc3b3ca4a341e668464dfde051dff4070458d3a61181e48ae8da17aa24ae7a",
+    "control/clock.json": "9aac5ca69b439bcee1643c71e7619daa244ce7b2874724186ce304f98ad04ce7",
+    "control/C1.mp4": "0e3a3561c0edf4a9085e8ed012d6f800addb953a5e303288cf416efe6c42e4f2",
+    "control/C2.mp4": "fd456b117c678ddad2e5a07bfb71d976d65f21c76ed8d60835c68efddfadf68c",
+    "control/C3.mp4": "a89005c079c05e3c030c240ad7c4703c3a923e5d3bdae5a4e0a1115097a725c1",
+    "control/C4.mp4": "842b8faf8647a4e32cf559a60e67f1dea8f54c5c0c4030a888b484e4db84ed59"
+  }
+}

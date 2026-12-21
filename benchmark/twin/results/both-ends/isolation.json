@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "control/C1.mp4": "0e3a3561c0edf4a9085e8ed012d6f800addb953a5e303288cf416efe6c42e4f2",
+    "control/C2.mp4": "fd456b117c678ddad2e5a07bfb71d976d65f21c76ed8d60835c68efddfadf68c",
+    "control/C3.mp4": "a89005c079c05e3c030c240ad7c4703c3a923e5d3bdae5a4e0a1115097a725c1",
+    "control/C4.mp4": "842b8faf8647a4e32cf559a60e67f1dea8f54c5c0c4030a888b484e4db84ed59",
+    "control/clock.json": "9aac5ca69b439bcee1643c71e7619daa244ce7b2874724186ce304f98ad04ce7",
+    "control/video.json": "56bc3b3ca4a341e668464dfde051dff4070458d3a61181e48ae8da17aa24ae7a",
+    "calibration.json": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+    "ball/ball.pt": "f5e5b970854b8c5780e685825ba17c31e234bf4cef81c0b110ad8d0f9db73516"
+  },
+  "identicalResults": {
+    "control-cnn.jsonl": "3cd8de59d7fbc79d3618eaa80ed9e6b45b3b79362c8f1a9a11d7a2bf3344b73b",
+    "control-feet.json": "54a2be4edf75dcc850a2c38d13f63136ada764ff3b5e2402d94ea718f86cc80a",
+    "control-tracks.jsonl": "e5c3d86c2327beac1bb1d7def38438168f2430d33018b0e52d1592b090c4d033",
+    "control.refined.pred.json": "caefa7de40d0766fd397015bbd8ab620b389ba3cc0e8507b3ca15dff002f5c9e",
+    "control.refined.check.json": "0762f0e72bd008b006d5817b77caa20685bdfdb913c76f7fcb1ef052502807df"
+  },
+  "physicalCapture": false
+}
