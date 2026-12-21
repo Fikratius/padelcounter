@@ -7,3 +7,12 @@ research/raw/
 *.mov
 *.onnx
 *.pt
+# Local pilot state, manifests, private files and service credentials
+owner.key
+quota.json
+state.sqlite*
+swoosh500/manifests/
+swoosh500/media/
+swoosh500/scratch/
+swoosh500/signals/
+swoosh500/.env*

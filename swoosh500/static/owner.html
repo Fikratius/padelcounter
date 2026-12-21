@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>SWOOSH · Панель владельца</title>
+  <link rel="stylesheet" href="/review.css">
+  <script src="/owner.js" defer></script>
+</head>
+<body class="owner">
+  <header>
+    <div class="brand">SWOOSH / 500</div>
+    <button id="logout" class="link" hidden>Выйти</button>
+  </header>
+  <main>
+    <h1>Панель владельца</h1>
+    <form id="login">
+      <label>Токен доступа
+        <input id="token" type="password" required autocomplete="off" spellcheck="false">
+      </label>
+      <button class="primary">Открыть панель</button>
+      <small>Токен хранится в этой вкладке до выхода или закрытия вкладки.</small>
+    </form>
+    <p id="feedback" role="status"></p>
+    <div id="panel" hidden>
+      <nav><a href="/?private=1">Закрытый просмотр →</a><button id="refresh">Обновить</button></nav>
+      <div id="metrics"></div>
+      <div class="columns">
+        <div>
+          <section>
+            <h2>Источники</h2>
+            <form id="add">
+              <label>Тип
+                <select id="type">
+                  <option value="vk">VK Видео</option>
+                  <option value="manifest">Манифест</option>
+                  <option value="folder">Папка</option>
+                  <option value="file">Файл</option>
+                  <option value="drive">Google Drive</option>
+                  <option value="dropbox">Dropbox</option>
+                  <option value="multicam">Набор камер</option>
+                </select>
+              </label>
+              <label><span id="sourceLabel">Канал, плейлист или видео</span>
+                <input id="locator" value="https://vkvideo.ru/@plai.sport" required maxlength="512" spellcheck="false" autocapitalize="off">
+              </label>
+              <label>Манифест владельца
+                <input id="manifest" placeholder="Необязательно" maxlength="128" autocapitalize="off" spellcheck="false">
+              </label>
+              <small>Укажите имя подготовленного манифеста без расширения. Ссылки с токенами и ключи доступа сюда не вставляйте.</small>
+              <button class="primary">Добавить источник</button>
+            </form>
+            <ul id="sources"></ul>
+          </section>
+          <section>
+            <h2>Облачные задачи</h2>
+            <strong id="budget"></strong>
+            <p id="limits"></p>
+            <small>Облачный запуск разрешён только при статусе verified и наличии остатка бесплатной квоты. Лимит расходов — $0.</small>
+            <details><summary>Очередь и расход квоты</summary><pre id="usage"></pre></details>
+          </section>
+        </div>
+        <div>
+          <section>
+            <h2>Проверка разметки</h2>
+            <details><summary>Статистика ответов</summary><pre id="reviews"></pre></details>
+            <ul id="pending"></ul>
+            <details>
+              <summary>Показ проверенных фрагментов</summary>
+              <p>Проверьте фрагмент целиком. Табло и личные данные должны быть скрыты. Нужны отдельные права на публичный показ в манифесте оригинала.</p>
+              <button id="release" type="button" disabled>Разрешить показ выбранного клипа</button>
+              <ul id="released"></ul>
+            </details>
+            <form id="decision">
+              <label>ID задания<input id="taskId" required maxlength="128" spellcheck="false" autocapitalize="off"></label>
+              <a id="openTask" hidden>Посмотреть задание →</a>
+              <label>Решение в JSON
+                <textarea id="json" rows="4" placeholder='{"answer":"yes","confidence":1}' spellcheck="false"></textarea>
+              </label>
+              <small>Сначала проверьте эпизод. Для исправления передайте текущую revision. Отзыв помечает зависимые выборки устаревшими.</small>
+              <button class="primary">Подтвердить решение</button>
+              <button id="revoke" type="button" class="wide">Отозвать решение</button>
+            </form>
+            <pre id="decisionResult"></pre>
+            <details><summary>Матчи и аудит</summary><pre id="matches"></pre></details>
+          </section>
+          <section>
+            <h2>Эксперименты</h2>
+            <button id="run" class="wide">Запустить проверку</button>
+            <pre id="experimentResult"></pre>
+            <details><summary>Состояние экспериментов</summary><pre id="experiments"></pre></details>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
