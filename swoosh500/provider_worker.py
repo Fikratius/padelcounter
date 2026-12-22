@@ -41,6 +41,24 @@ def run(provider, train, authorize, root, max_jobs=1):
         if job.get("mode") == "pari_fresh_regression":
             result["checkpoint_id"] = ident
         return result
-    handlers = {"train": remote_handler(Path(root), store, train or temporal_train, authorize, provider),
-                "pari_evaluate": pari}
+    learn = remote_handler(Path(root), store, train or temporal_train, authorize, provider)
+    def cycle(job, lost):
+        # Validate evaluation inputs before spending training quota.
+        validation = dict(job["validation"])
+        if validation.get("mode") != "pari_fresh_regression":
+            raise ValueError("fresh PARI validation required")
+        for key in ("video_path", "clip_path", "pose_path"):
+            if not Path(validation[key]).is_file():
+                raise ValueError("missing validation input: " + key)
+        trained = learn(job, lost)
+        if lost.is_set():
+            raise RuntimeError("lease lost")
+        validation["checkpoint_id"] = trained["checkpoint_id"]
+        validation["id"] = job["id"]
+        validation["stage"] = "pari_evaluate"
+        checked = pari(validation, lost)
+        return dict(training=trained, validation=checked,
+                    checkpoint_id=trained["checkpoint_id"],
+                    promotion_eligible=False)
+    handlers = {"train": learn, "pari_evaluate": pari, "train_and_validate": cycle}
     return run_batch(queue, handlers, max_jobs=max_jobs)
