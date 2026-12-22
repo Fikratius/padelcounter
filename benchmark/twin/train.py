@@ -90,7 +90,7 @@ def validate(group,net):
     return max(candidates)
 
 
-def train(corpus,crops,out,seed=502,epochs=8):
+def train(corpus,crops,out,seed=502,epochs=8,resume=None):
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     rows = [json.loads(line) for line in (corpus/'index.jsonl').read_text().splitlines()]
@@ -103,6 +103,11 @@ def train(corpus,crops,out,seed=502,epochs=8):
         raise ValueError('need positive epochs and three distinct splits')
     out.mkdir(parents=True,exist_ok=True)
     net = BallNet()
+    if resume is not None:
+        previous = torch.load(resume,map_location='cpu',weights_only=True)
+        if previous['schema'] != SCHEMA:
+            raise ValueError('incompatible Twin checkpoint')
+        net.load_state_dict(previous['model'],strict=True)
     opt = torch.optim.AdamW(net.parameters(),lr=.002)
     loss = torch.nn.BCEWithLogitsLoss()
     x = torch.from_numpy(np.concatenate([c.samples['patches'] for c in groups['train']]))
@@ -114,7 +119,11 @@ def train(corpus,crops,out,seed=502,epochs=8):
     baseline = validate(groups['val'],net)
     print('untrained validation F1',baseline[0],flush=True)
     history = []
-    best_f1 = -1.
+    best_f1 = baseline[0] if resume is not None else -1.
+    if resume is not None:
+        state = dict(schema=SCHEMA,model=copy.deepcopy(net.state_dict()),epoch=0,
+                     threshold=baseline[1],scoreEligible=False)
+        torch.save(state,out/'ball.pt')
     for epoch in range(1,epochs+1):
         net.train()
         samples = torch.cat([pos, neg[torch.randperm(len(neg))[:4*len(pos)]]])
@@ -159,4 +168,5 @@ if __name__=='__main__':
         parser.add_argument(key,type=Path)
     parser.add_argument('--seed',type=int,default=502)
     parser.add_argument('--epochs',type=int,default=8)
+    parser.add_argument('--resume',type=Path)
     train(**vars(parser.parse_args()))
