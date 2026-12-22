@@ -1,0 +1,397 @@
+[
+  {
+    "branch": "main",
+    "sha": "799024266bb35ba7c56b86740d9862a0930e67a4",
+    "truncated": false,
+    "weights": [],
+    "modules": []
+  },
+  {
+    "branch": "swoosh/central-observability",
+    "sha": "1831c81aa31d9605fd8e56203ac4f7ae38521b7e",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/ball_appearance_crops.py",
+        "sha": "f359248652767ccbaa5eff9328565a65b8f6ce05"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_stress.py",
+        "sha": "58680bb0c5845e7189f842d5f0215f334dd14343"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_train.py",
+        "sha": "cb9ced9a808e06b7b7d51fb07e70d5a3afd06521"
+      },
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_fusion.py",
+        "sha": "fbf089c8b5162055a2d90a455f169c8246498086"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_inference.py",
+        "sha": "433a475f907187a218337c953675f73d5cbb9a74"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_tracks.py",
+        "sha": "7e74ef674621928ec5f5005af35db25e237ec47c"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      },
+      {
+        "path": "benchmark/source_vision/neural_mht_real.py",
+        "sha": "a0e41b5c2e8aeb1086b2bee1e334cc76039f5b1c"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/cloud-federation",
+    "sha": "a922ea2ecc5267172c2116dccac82b8699848fc3",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/ball_appearance_crops.py",
+        "sha": "f359248652767ccbaa5eff9328565a65b8f6ce05"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_stress.py",
+        "sha": "58680bb0c5845e7189f842d5f0215f334dd14343"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_train.py",
+        "sha": "cb9ced9a808e06b7b7d51fb07e70d5a3afd06521"
+      },
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_fusion.py",
+        "sha": "fbf089c8b5162055a2d90a455f169c8246498086"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_inference.py",
+        "sha": "433a475f907187a218337c953675f73d5cbb9a74"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_tracks.py",
+        "sha": "7e74ef674621928ec5f5005af35db25e237ec47c"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_lag_ab.py",
+        "sha": "4ed1a31877fd0838ab24b875b31fd25222169dec"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo.py",
+        "sha": "8a669b99929cb91ed6f21e01c93a5cdad1d6fe18"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo_export.py",
+        "sha": "3d97a12277b4afb3d077c8a21d1aadfe36b18c1c"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo_validation.py",
+        "sha": "0acf9bc1b946c6fb5f965f774e661f0c7d97b3aa"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      },
+      {
+        "path": "benchmark/source_vision/neural_mht_real.py",
+        "sha": "a0e41b5c2e8aeb1086b2bee1e334cc76039f5b1c"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/full-match-validation",
+    "sha": "777f3778feb8ea1e50972eb5620ad6881345590d",
+    "truncated": false,
+    "weights": [],
+    "modules": []
+  },
+  {
+    "branch": "swoosh/integrated-vision",
+    "sha": "02679ee99bf1b03c52a968e5ebd18bdeba4fd177",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/mac-integration-20261214",
+    "sha": "a4869bfb409ddeffdb7caef8590aa73fab77f4d6",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/ball_appearance_crops.py",
+        "sha": "f359248652767ccbaa5eff9328565a65b8f6ce05"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_stress.py",
+        "sha": "58680bb0c5845e7189f842d5f0215f334dd14343"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_train.py",
+        "sha": "cb9ced9a808e06b7b7d51fb07e70d5a3afd06521"
+      },
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_fusion.py",
+        "sha": "fbf089c8b5162055a2d90a455f169c8246498086"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_inference.py",
+        "sha": "433a475f907187a218337c953675f73d5cbb9a74"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_tracks.py",
+        "sha": "7e74ef674621928ec5f5005af35db25e237ec47c"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_lag_ab.py",
+        "sha": "4ed1a31877fd0838ab24b875b31fd25222169dec"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo.py",
+        "sha": "8a669b99929cb91ed6f21e01c93a5cdad1d6fe18"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo_export.py",
+        "sha": "3d97a12277b4afb3d077c8a21d1aadfe36b18c1c"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo_validation.py",
+        "sha": "0acf9bc1b946c6fb5f965f774e661f0c7d97b3aa"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      },
+      {
+        "path": "benchmark/source_vision/neural_mht_real.py",
+        "sha": "a0e41b5c2e8aeb1086b2bee1e334cc76039f5b1c"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/match-intelligence",
+    "sha": "0fffa8d387c00e4ec22061715b57908bb447bb21",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/ball_appearance_crops.py",
+        "sha": "f359248652767ccbaa5eff9328565a65b8f6ce05"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_stress.py",
+        "sha": "58680bb0c5845e7189f842d5f0215f334dd14343"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_train.py",
+        "sha": "cb9ced9a808e06b7b7d51fb07e70d5a3afd06521"
+      },
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_fusion.py",
+        "sha": "fbf089c8b5162055a2d90a455f169c8246498086"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_inference.py",
+        "sha": "433a475f907187a218337c953675f73d5cbb9a74"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_tracks.py",
+        "sha": "7e74ef674621928ec5f5005af35db25e237ec47c"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      },
+      {
+        "path": "benchmark/source_vision/neural_mht_real.py",
+        "sha": "a0e41b5c2e8aeb1086b2bee1e334cc76039f5b1c"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/net-fov-audit",
+    "sha": "f440f1d43c006afdb139edf55ff2859430874857",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/ball_appearance_crops.py",
+        "sha": "f359248652767ccbaa5eff9328565a65b8f6ce05"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_stress.py",
+        "sha": "58680bb0c5845e7189f842d5f0215f334dd14343"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_train.py",
+        "sha": "cb9ced9a808e06b7b7d51fb07e70d5a3afd06521"
+      },
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_fusion.py",
+        "sha": "fbf089c8b5162055a2d90a455f169c8246498086"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_inference.py",
+        "sha": "433a475f907187a218337c953675f73d5cbb9a74"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_tracks.py",
+        "sha": "7e74ef674621928ec5f5005af35db25e237ec47c"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      },
+      {
+        "path": "benchmark/source_vision/neural_mht_real.py",
+        "sha": "a0e41b5c2e8aeb1086b2bee1e334cc76039f5b1c"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/optics-lab",
+    "sha": "cece473c459242a42a3c5b25940e96384f48cca2",
+    "truncated": false,
+    "weights": [],
+    "modules": []
+  },
+  {
+    "branch": "swoosh/rally-serve-engine",
+    "sha": "294abdf70b6f626a5c86be58c5ae1aaca383f2b9",
+    "truncated": false,
+    "weights": [],
+    "modules": []
+  },
+  {
+    "branch": "swoosh/rate-aware-validation",
+    "sha": "9226392a6757aaaa1a7ddb03a1bdfcc0337811a3",
+    "truncated": false,
+    "weights": [],
+    "modules": []
+  },
+  {
+    "branch": "swoosh/shadow-hero",
+    "sha": "1f499d35833b42045b13c0d4ec6ab39b930a554d",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/source-vision",
+    "sha": "19021ea20dc4282cee15c08d5587d81c12000e1e",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      }
+    ]
+  },
+  {
+    "branch": "swoosh/500-pilot",
+    "sha": "c8b6aca10d8866f65e1ab7ee7e39e945e2ee81de",
+    "truncated": false,
+    "weights": [],
+    "modules": [
+      {
+        "path": "benchmark/source_vision/ball_appearance_crops.py",
+        "sha": "f359248652767ccbaa5eff9328565a65b8f6ce05"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_stress.py",
+        "sha": "58680bb0c5845e7189f842d5f0215f334dd14343"
+      },
+      {
+        "path": "benchmark/source_vision/ball_appearance_train.py",
+        "sha": "cb9ced9a808e06b7b7d51fb07e70d5a3afd06521"
+      },
+      {
+        "path": "benchmark/source_vision/continuous_track.py",
+        "sha": "5289794016f6b34e88e19af8f4c23d75191af851"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_fusion.py",
+        "sha": "fbf089c8b5162055a2d90a455f169c8246498086"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_inference.py",
+        "sha": "433a475f907187a218337c953675f73d5cbb9a74"
+      },
+      {
+        "path": "benchmark/source_vision/full_neural_tracks.py",
+        "sha": "7e74ef674621928ec5f5005af35db25e237ec47c"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_lag_ab.py",
+        "sha": "4ed1a31877fd0838ab24b875b31fd25222169dec"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo.py",
+        "sha": "8a669b99929cb91ed6f21e01c93a5cdad1d6fe18"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo_export.py",
+        "sha": "3d97a12277b4afb3d077c8a21d1aadfe36b18c1c"
+      },
+      {
+        "path": "benchmark/source_vision/joint_neural_stereo_validation.py",
+        "sha": "0acf9bc1b946c6fb5f965f774e661f0c7d97b3aa"
+      },
+      {
+        "path": "benchmark/source_vision/mono_identity.py",
+        "sha": "e93703eb07b7a71ec7f795146711c898c6ccf455"
+      },
+      {
+        "path": "benchmark/source_vision/neural_mht_real.py",
+        "sha": "a0e41b5c2e8aeb1086b2bee1e334cc76039f5b1c"
+      }
+    ]
+  }
+]
