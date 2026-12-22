@@ -96,11 +96,12 @@ def court_frame(cache, mask):
     return [round(t,4),motion,occupancy,sorted(balls,key=lambda x:-x[-1])[:24]]
 
 
-def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,player_device='cpu', *, visual_only=False):
+def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,player_device='cpu', *, visual_only=False, geometry=None):
     if not 0<=start<end:
         raise ValueError('invalid capture interval')
     mask = np.zeros((540,960),np.uint8)
-    cv2.fillConvexPoly(mask,np.array([[326,0],[592,0],[952,536],[10,536]],np.int32),255)
+    polygon = geometry['polygon'] if geometry else [[326,0],[592,0],[952,536],[10,536]]
+    cv2.fillConvexPoly(mask,np.array(polygon,np.int32),255)
     mask[:128,:290]=0
     cache, rows, rear = deque(maxlen=5),[],[]
     detector=None;players=[];last_player=-float('inf')
@@ -133,7 +134,7 @@ def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,pla
     if not rows or rows[0][0]>start+.3 or rows[-1][0]<end-.3:
         raise ValueError('incomplete video interval')
     data=dict(schema='court-pixels-v1',preset='dark-court-end-16x9',start=start,end=end,
-              mask=[0,0,.301,.235],netY=116,baselineY=345,midX=460,featureWidth=960,
+              mask=[0,0,.301,.235],netY=geometry['netY'] if geometry else 116,baselineY=geometry['baselineY'] if geometry else 345,midX=geometry['midX'] if geometry else 460,featureWidth=960,
               rows=rows,rear=rear)
     if detector is not None:data['players']=players
     if not visual_only:
@@ -155,6 +156,7 @@ if __name__=='__main__':
     a.add_argument('--player-device',default='cpu')
     a.add_argument('--progressive',action='store_true',help='replay successive one-second prefixes with independent audio thresholds')
     a.add_argument('--visual-only',action='store_true',help='skip all audio decoding for a virtual rig reconstruction')
+    a.add_argument('--geometry',type=Path)
     args=a.parse_args()
     if args.visual_only and (args.progressive or args.estimate):
         a.error('--visual-only cannot run an audio-assisted estimator')
@@ -165,7 +167,7 @@ if __name__=='__main__':
         a.error('video, pixels and prediction must be distinct paths')
     cv2.setNumThreads(1)
     data=extract(args.video,args.start,args.end,args.progressive,args.player_weights,args.player_hz,args.player_device,
-                 visual_only=args.visual_only)
+                 visual_only=args.visual_only, geometry=json.loads(args.geometry.read_text()) if args.geometry else None)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(data,separators=(',',':'))+'\n')
     print(len(data['rows']),'masked video samples',flush=True)
