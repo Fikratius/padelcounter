@@ -96,7 +96,7 @@ def court_frame(cache, mask):
     return [round(t,4),motion,occupancy,sorted(balls,key=lambda x:-x[-1])[:24]]
 
 
-def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,player_device='cpu', *, visual_only=False, geometry=None):
+def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,player_device='cpu', *, visual_only=False, geometry=None, appearance_weights=None, appearance_device='cpu'):
     if not 0<=start<end:
         raise ValueError('invalid capture interval')
     mask = np.zeros((540,960),np.uint8)
@@ -104,6 +104,11 @@ def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,pla
     cv2.fillConvexPoly(mask,np.array(polygon,np.int32),255)
     mask[:128,:290]=0
     cache, rows, rear = deque(maxlen=5),[],[]
+    appearance = None
+    color = deque(maxlen=5)
+    if appearance_weights is not None:
+        from pari_appearance import Appearance
+        appearance = Appearance(appearance_weights, appearance_device)
     detector=None;players=[];last_player=-float('inf')
     if player_weights is not None:
         from players import YoloPlayerProposals
@@ -127,9 +132,16 @@ def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,pla
                 ps=detector.detect(cv2.resize(im,(960,540),interpolation=cv2.INTER_AREA))
                 players.append(dict(t=f.time,readyAt=f.time+.1,players=ps,valid=len(ps)==4 and sum(p['side']==-1 for p in ps)==2))
                 last_player=f.time
+            if appearance is not None:
+                im = f.to_ndarray(format='bgr24')
+                im[:int(np.ceil(im.shape[0]*.235)),:int(np.ceil(im.shape[1]*.301))]=0
+                color.append(im)
             cache.append((f.time, *planes(f)))
             if len(cache)==5:
-                rows.append(court_frame(cache,mask))
+                row = court_frame(cache,mask)
+                if appearance is not None:
+                    row[3] = appearance.rank(row[3], [color[1],color[2],color[3]])
+                rows.append(row)
                 rear.append(rear_frame(cache))
     if not rows or rows[0][0]>start+.3 or rows[-1][0]<end-.3:
         raise ValueError('incomplete video interval')
@@ -157,6 +169,8 @@ if __name__=='__main__':
     a.add_argument('--progressive',action='store_true',help='replay successive one-second prefixes with independent audio thresholds')
     a.add_argument('--visual-only',action='store_true',help='skip all audio decoding for a virtual rig reconstruction')
     a.add_argument('--geometry',type=Path)
+    a.add_argument('--appearance-weights',type=Path)
+    a.add_argument('--appearance-device',default='cpu')
     args=a.parse_args()
     if args.visual_only and (args.progressive or args.estimate):
         a.error('--visual-only cannot run an audio-assisted estimator')
@@ -167,7 +181,8 @@ if __name__=='__main__':
         a.error('video, pixels and prediction must be distinct paths')
     cv2.setNumThreads(1)
     data=extract(args.video,args.start,args.end,args.progressive,args.player_weights,args.player_hz,args.player_device,
-                 visual_only=args.visual_only, geometry=json.loads(args.geometry.read_text()) if args.geometry else None)
+                 visual_only=args.visual_only, geometry=json.loads(args.geometry.read_text()) if args.geometry else None,
+                 appearance_weights=args.appearance_weights, appearance_device=args.appearance_device)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(data,separators=(',',':'))+'\n')
     print(len(data['rows']),'masked video samples',flush=True)
