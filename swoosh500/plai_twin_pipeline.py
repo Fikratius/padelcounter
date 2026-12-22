@@ -14,6 +14,7 @@ def main():
     p.add_argument('--end',type=float,required=True)
     p.add_argument('--near-team',type=int,choices=(0,1),required=True)
     p.add_argument('--mount',type=int,choices=(-1,1),required=True)
+    p.add_argument('--pose-weights',type=Path)
     p.add_argument('--recover-serves',action='store_true')
     p.add_argument('--export-pseudo',action='store_true')
     p.add_argument('--match-id')
@@ -25,7 +26,7 @@ def main():
     if a.end <= 0: p.error('positive duration required')
     a.out.mkdir(parents=True,exist_ok=False)
     recon=a.out/'reconstruction'
-    subprocess.run([sys.executable,'benchmark/source_vision/run_plai_pipeline.py',str(a.video),str(a.pose),str(recon),'--end',str(a.end),'--geometry',str(a.geometry),'--near-team',str(a.near_team),'--reconstruct-only']+(['--recover-serves'] if a.recover_serves else []),check=True)
+    subprocess.run([sys.executable,'benchmark/source_vision/run_plai_pipeline.py',str(a.video),str(a.pose),str(recon),'--end',str(a.end),'--geometry',str(a.geometry),'--near-team',str(a.near_team),'--reconstruct-only']+(['--recover-serves'] if a.recover_serves else [])+(['--pose-weights',str(a.pose_weights.resolve())] if a.pose_weights else []),check=True)
     twin=a.out/'twin'
     run(recon/'scene.json',recon/'people.json',a.weights,a.calibration,twin,0,a.near_team,a.mount)
     manifest=json.loads((twin/'prediction-manifest.json').read_text())
