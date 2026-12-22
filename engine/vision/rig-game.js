@@ -4,6 +4,8 @@
 // occlusions cannot be certified by this estimator.
 const {camerasForMount}=require('./observability');
 const {valid}=require('./ray-flight');
+const {createTerminalBounceCues}=require('./terminal-bounce-cues');
+const {fitMonoNetDrop}=require('./mono-net-drop');
 const {triangulate}=require('./tracker');
 const {netApproach}=require('./net-approach');
 const {serveWindows}=require('./serve-windows');
@@ -54,7 +56,7 @@ function createObserver({mountSide,start,end}){
   const st=rs.length===2&&triangulate(rs,{minAngle:.005,maxSigma:2,allowOutside:true});
   const side=rs[0].side;
   const pos=st&&Math.sign(st.position[0])===side?st.position:null;
-  ball.push({t,side,ids,rayEvidence:rs,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
+  ball.push({t,readyAt,side,ids,rayEvidence:rs,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
    v:mean(rs.map(r=>Math.asin(r.direction[2]))),d:pos?Math.abs(pos[0]):null,z:pos?.[2]??null});
  }
  return {ball,poses,ambiguous,end:last+.000001};
@@ -181,6 +183,12 @@ function attackReset(a,i,poses){
  return {reason:'attack_then_apparent_reset',winnerSide:-p.side,t:p.t,confidence:'low',
   alternative:'live_return',evidence:{rayIds:proof([...near,...back]),advance:n(advance)}};
 }
+function auditPhysicalEndings(play){
+ const rows=play.filter(p=>p.rayEvidence?.length&&Number.isFinite(p.readyAt));
+ const bounce=createTerminalBounceCues();
+ for(const p of rows)bounce.push({t:p.t,readyAt:p.readyAt,candidates:p.rayEvidence});
+ return {bounce:bounce.report(),net:fitMonoNetDrop(rows.map(p=>({t:p.t,readyAt:p.readyAt,rs:p.rayEvidence}))),scoreEligible:false};
+}
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
 }
@@ -225,4 +233,4 @@ function analyzeObservations({ball,poses,ambiguous,end},{allowMonoNet,departures
  }
  return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous}};
 }
-module.exports={observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};
+module.exports={auditPhysicalEndings,observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};
