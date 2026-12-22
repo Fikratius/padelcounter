@@ -1,7 +1,8 @@
 """Debounce decoded OCR states; never invent points across unresolved gaps."""
 from .scoreboard_transitions import transition
+from .scoreboard_rules import winner
 
-def build(rows,min_samples=3,min_confidence=70,max_gap=2.5):
+def build(rows,min_samples=3,min_confidence=70,max_gap=2.5,*,golden=False,tiebreak_target=7):
     stable=None; pending=None; count=0; first=None; last=None; events=[]; review=[]; blocked=False
     for row in rows:
         t=float(row['t'])
@@ -15,7 +16,7 @@ def build(rows,min_samples=3,min_confidence=70,max_gap=2.5):
         if count!=min_samples:continue
         if stable is None:stable=state;continue
         if state==stable:continue
-        try:team=transition(stable,state)
+        try:team=winner(stable,state,golden=golden,tiebreak_target=tiebreak_target) if len(stable)==len(state)==3 else transition(stable,state) if len(stable)==len(state)==2 else None
         except (ValueError,IndexError):team=None
         if team is None:
             review.append(dict(t=first,before=stable,after=state,reason='unresolved_transition'));blocked=True
