@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-22",
+  "runs": [
+    {
+      "provider": "modal",
+      "app": "ap-KQbttOXn8dqIcMcIpB1SxH",
+      "video": "-227334855_456241847",
+      "sha256": "c508614a28137ffc74fd9c2a0bcdae6c495e96e849492761b29f181a5f41751f",
+      "duration": 269.783,
+      "frames": 8068,
+      "poses": 1346,
+      "observed": 0,
+      "rallies": 0,
+      "credited": 0,
+      "scoreCertified": false,
+      "trainingPerformed": false
+    },
+    {
+      "provider": "kaggle",
+      "kernel": "filippgezalov/swoosh-plai-geometry-ab",
+      "commit": "3972b9e7ed74303a3274ae391f1f91aaed9d5d91",
+      "duration": 300,
+      "rallies": 5,
+      "credited": 0,
+      "scoreCertified": false,
+      "trainingPerformed": false
+    }
+  ]
+}
