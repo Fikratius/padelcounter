@@ -25,7 +25,11 @@ def main():
     parser.add_argument("--mount", type=int, choices=[-1, 1], default=1)
     parser.add_argument("--diameter", type=float, default=2.5)
     parser.add_argument("--defer-low", action="store_true")
+    parser.add_argument("--appearance-weights", type=Path)
+    parser.add_argument("--appearance-device", default="cpu")
     args = parser.parse_args()
+    if args.appearance_weights and not args.video:
+        parser.error("appearance weights require fresh video extraction")
     if args.pose and not args.clip:
         parser.error("--pose requires the masked clip")
     if args.out:
@@ -37,7 +41,8 @@ def main():
     if args.video:
         pixels = out / "primary.pixels.json"
         scene = out / "primary.scene.json"
-        run(sys.executable, BENCH / "court_video.py", args.video, 3740, 3850, pixels, "--visual-only")
+        run(sys.executable, BENCH / "court_video.py", args.video, 3740, 3850, pixels, "--visual-only",
+            *(["--appearance-weights", args.appearance_weights, "--appearance-device", args.appearance_device] if args.appearance_weights else []))
         run("node", BENCH / "rig_pari_scene.js", pixels, scene)
     if args.pose:
         people = out / "primary.enhanced.people.json"
