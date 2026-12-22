@@ -8,6 +8,7 @@ from .federated_learning import remote_handler
 from .cloud_executor import run_batch
 from .pari_worker import evaluate
 from .temporal_trainer import train as temporal_train
+from .twin_trainer import train as twin_train
 
 def run(provider, train, authorize, root, max_jobs=1):
     if provider not in ("kaggle","modal"):
@@ -42,6 +43,7 @@ def run(provider, train, authorize, root, max_jobs=1):
             result["checkpoint_id"] = ident
         return result
     learn = remote_handler(Path(root), store, train or temporal_train, authorize, provider)
+    twin_learn = remote_handler(Path(root), store, twin_train, authorize, provider)
     def cycle(job, lost):
         # Validate evaluation inputs before spending training quota.
         validation = dict(job["validation"])
@@ -60,5 +62,5 @@ def run(provider, train, authorize, root, max_jobs=1):
         return dict(training=trained, validation=checked,
                     checkpoint_id=trained["checkpoint_id"],
                     promotion_eligible=False)
-    handlers = {"train": learn, "pari_evaluate": pari, "train_and_validate": cycle}
+    handlers = {"twin_train": twin_learn, "train": learn, "pari_evaluate": pari, "train_and_validate": cycle}
     return run_batch(queue, handlers, max_jobs=max_jobs)
