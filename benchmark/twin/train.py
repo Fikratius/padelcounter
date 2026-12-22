@@ -90,7 +90,7 @@ def validate(group,net):
     return max(candidates)
 
 
-def train(corpus,crops,out,seed=502,epochs=8,resume=None):
+def train(corpus,crops,out,seed=502,epochs=8,resume=None,continuation=None,guard=None):
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     rows = [json.loads(line) for line in (corpus/'index.jsonl').read_text().splitlines()]
@@ -109,6 +109,9 @@ def train(corpus,crops,out,seed=502,epochs=8,resume=None):
             raise ValueError('incompatible Twin checkpoint')
         net.load_state_dict(previous['model'],strict=True)
     opt = torch.optim.AdamW(net.parameters(),lr=.002)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(opt,lambda _: 1.0)
+    start_epoch = 0
+    step = 0
     loss = torch.nn.BCEWithLogitsLoss()
     x = torch.from_numpy(np.concatenate([c.samples['patches'] for c in groups['train']]))
     y = torch.from_numpy(np.concatenate([c.positive for c in groups['train']]))
@@ -124,11 +127,21 @@ def train(corpus,crops,out,seed=502,epochs=8,resume=None):
         state = dict(schema=SCHEMA,model=copy.deepcopy(net.state_dict()),epoch=0,
                      threshold=baseline[1],scoreEligible=False)
         torch.save(state,out/'ball.pt')
-    for epoch in range(1,epochs+1):
+    if continuation is not None:
+        saved = torch.load(continuation,map_location="cpu",weights_only=True)
+        net.load_state_dict(saved["model"],strict=True)
+        opt.load_state_dict(saved["optimizer"])
+        scheduler.load_state_dict(saved["scheduler"])
+        torch.set_rng_state(saved["rng"])
+        start_epoch,step = saved["epoch"],saved["step"]
+        state,best_f1 = saved["best"],saved["best_f1"]
+        torch.save(state,out/"ball.pt")
+    for epoch in range(start_epoch+1,start_epoch+epochs+1):
         net.train()
         samples = torch.cat([pos, neg[torch.randperm(len(neg))[:4*len(pos)]]])
         total = 0.
         for batch in samples[torch.randperm(len(samples))].split(256):
+            if guard is not None: guard()
             crops_t = x[batch]
             if torch.rand(())<.5:
                 crops_t = crops_t.flip(-1)
@@ -136,6 +149,8 @@ def train(corpus,crops,out,seed=502,epochs=8,resume=None):
             error = loss(net(crops_t),y[batch].float())
             error.backward()
             opt.step()
+            scheduler.step()
+            step += 1
             total += error.item()*len(batch)
         f1,threshold = validate(groups['val'],net)
         history.append(dict(epoch=epoch,loss=total/len(samples),val_f1=f1,threshold=threshold))
@@ -145,6 +160,7 @@ def train(corpus,crops,out,seed=502,epochs=8,resume=None):
             state = dict(schema=SCHEMA,model=copy.deepcopy(net.state_dict()),epoch=epoch,
                          threshold=threshold,scoreEligible=False)
             torch.save(state,out/'ball.pt')
+        torch.save(dict(model=net.state_dict(),optimizer=opt.state_dict(),scheduler=scheduler.state_dict(),rng=torch.get_rng_state(),epoch=epoch,step=step,best=state,best_f1=best_f1),out/'continuation.pt')
     net.load_state_dict(state['model'])
     cut = state['threshold']
     report = dict(schema=SCHEMA,seed=seed,deadline=DEADLINE,threshold=cut,best_epoch=state['epoch'],
