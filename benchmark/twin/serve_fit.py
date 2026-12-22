@@ -6,12 +6,22 @@ synthesised outside the interval supported by image observations.
 """
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import numpy as np
 from .physics import G, R, _advance, _floor_time, _to_plane
 
 _CAL = json.loads((Path(__file__).resolve().parents[1] /
                    'source_vision/rig_pari_calibration.json').read_text())
+_override = os.environ.get('SWOOSH_EXPERIMENTAL_CAMERA')
+if _override:
+    _CAL = json.loads(Path(_override).read_text())
+    _CAL['C'] = [10-_CAL['C'][0],20-_CAL['C'][1],_CAL['C'][2]]
+    _CAL['R'] = [[-x,-y,z] for x,y,z in _CAL['R']]
+    _CAL['f'] *= .5
+    _CAL['c'] = [x*.5 for x in _CAL['c']]
+    _CAL.setdefault('k1',0.)
+    _CAL.setdefault('k2',0.)
 _ROT = np.array(_CAL['R']) * [1., -1., 1.]
 _CENTER = np.array(_CAL['C'])
 _CENTER[1] = 20. - _CENTER[1]

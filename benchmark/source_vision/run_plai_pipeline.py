@@ -4,7 +4,7 @@ from pathlib import Path
 BENCH=Path(__file__).resolve().parent
 REPO=BENCH.parents[1]
 def main():
- p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('pose',type=Path);p.add_argument('out',type=Path);p.add_argument('--end',type=float,required=True);p.add_argument('--geometry',type=Path);p.add_argument('--near-team',type=int,choices=[0,1],required=True);p.add_argument("--reconstruct-only",action="store_true");a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('pose',type=Path);p.add_argument('out',type=Path);p.add_argument('--end',type=float,required=True);p.add_argument('--geometry',type=Path);p.add_argument('--near-team',type=int,choices=[0,1],required=True);p.add_argument("--reconstruct-only",action="store_true");p.add_argument("--recover-serves",action="store_true");a=p.parse_args()
  a.out.mkdir(parents=True,exist_ok=True)
  cal=json.loads(a.pose.read_text()); cal['C']=[10-cal['C'][0],20-cal['C'][1],cal['C'][2]]
  cal['R']=[[-x,-y,z] for x,y,z in cal['R']];cal['f']*=.5;cal['c']=[x*.5 for x in cal['c']];cal.setdefault('k2',0)
@@ -27,6 +27,10 @@ def main():
   run(f'pixels-{i}',[sys.executable,BENCH/'court_video.py',a.video,max(0,start-.2),end,pixels,'--visual-only']+(['--geometry',a.geometry] if a.geometry else []),[pixels])
   run(f'scene-{i}',['node',BENCH/'rig_pari_scene.js',pixels,scene],[scene])
   run(f'people-{i}',[sys.executable,BENCH/'rig_pari_people.py',a.video,start,'unused',camera,persons,'--end',end,'--foreground-only'],[persons])
+  if a.recover_serves:
+   recovered=d/'recovered.json';diagnostics=d/'recovery.json'
+   run(f'recover-{i}',[sys.executable,'-m','benchmark.twin.recover_serves',pixels,scene,persons,recovered,diagnostics],[recovered,diagnostics])
+   scene=recovered
   positions.extend(q for q in json.loads(scene.read_text())['positions'] if q[0]>=start)
   people.extend(json.loads(persons.read_text()))
  scene=a.out/'scene.json';scene.write_text(json.dumps({'start':0,'end':a.end,'positions':positions}))
