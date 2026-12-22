@@ -4,7 +4,7 @@ app=modal.App("swoosh-learning-smoke")
 image=modal.Image.debian_slim(python_version="3.12").pip_install("torch==2.5.1",index_url="https://download.pytorch.org/whl/cpu")
 @app.function(image=image,cpu=1,memory=2048,timeout=120,max_containers=1)
 def smoke():
-    import torch, io, hashlib
+    import torch, io, hashlib, json
     from torch import nn
     from torch.nn import functional as F
     class Encoder(nn.Module):
@@ -35,8 +35,8 @@ def smoke():
     restored=Encoder(9)
     restored.load_state_dict(state["weights"])
     assert torch.equal(model(x)[0],restored(x)[0])
-    return dict(synthetic=True,steps=2,checkpoint_sha256=hashlib.sha256(b.getvalue()).hexdigest(),checkpoint_bytes=len(b.getvalue()),weights_roundtrip=True,torch=torch.__version__)
+    return json.dumps(dict(synthetic=True,steps=2,checkpoint_sha256=hashlib.sha256(b.getvalue()).hexdigest(),checkpoint_bytes=len(b.getvalue()),weights_roundtrip=True,torch=str(torch.__version__)))
 @app.local_entrypoint()
 def main():
     import json
-    print(json.dumps(smoke.remote()))
+    print(smoke.remote())
