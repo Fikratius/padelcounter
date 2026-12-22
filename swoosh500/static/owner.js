@@ -25,6 +25,8 @@ function logout() {
   el('decision').reset();
   el('released').replaceChildren();
   selected=null;
+  show('cloudStats','');
+  show('cloudLog','');
   el('openTask').hidden=true;
 }
 async function request(path,data) {
@@ -49,7 +51,15 @@ async function request(path,data) {
   return response.json();
 }
 async function status() {
-  const {catalog,reviews,budget,experiments,matches,pending,counters,released}=await request('status');
+  const {catalog,reviews,budget,experiments,matches,pending,counters,released,cloud_reviews=[]}=await request('status');
+  show('cloudLog',cloud_reviews);
+  const latest=cloud_reviews[0];
+  if (!latest) show('cloudStats','Нет отчётов.');
+  else if (latest.status==='measured') {
+    const {before,after,visual_only}=latest.scores;
+    show('cloudStats','По скорости '+before.correct+'/'+before.n+' · По внешнему виду '+
+      visual_only.correct+'/'+before.n+' · После обучения '+after.correct+'/'+after.n);
+  } else show('cloudStats','Последняя проверка остановлена · '+latest.reason);
   el('login').hidden=true;
   el('panel').hidden=el('logout').hidden=false;
   const counts=[

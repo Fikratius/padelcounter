@@ -59,7 +59,10 @@ def owner_status(db, root):
     released = [dict(r) for r in db.execute("""SELECT t.id,t.episode,max(p.revision) AS revision
                 FROM review_access t JOIN review_releases p ON p.task_id=t.id
                 WHERE t.can_publish GROUP BY t.id ORDER BY t.episode""")]
+    runs = [json.loads(row[0]) for row in db.execute(
+        'SELECT summary FROM cloud_reviews ORDER BY run_id DESC,attempt DESC LIMIT 10')]
     return dict(catalog=info, reviews=reviews.stats(db), budget=worker.budget(root), released=released,
+                cloud_reviews=runs,
                 counters=counters.report(db), experiments=experiment.report(db), matches=summary, pending=pending)
 
 

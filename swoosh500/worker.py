@@ -57,6 +57,8 @@ def init(root):
       CREATE TABLE IF NOT EXISTS receipts(job_id TEXT PRIMARY KEY,key TEXT,cache_hit INTEGER,
         seconds_sampled REAL,tasks TEXT);
       CREATE TABLE IF NOT EXISTS calibrations(inputs TEXT PRIMARY KEY, run_id TEXT, cpu_seconds REAL);
+      CREATE TABLE IF NOT EXISTS cloud_reviews(run_id INTEGER,attempt INTEGER,summary TEXT,
+        PRIMARY KEY(run_id,attempt));
     """)
     return db
 
