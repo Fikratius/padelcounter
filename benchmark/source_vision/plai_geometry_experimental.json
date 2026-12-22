@@ -1,0 +1,25 @@
+{
+  "polygon": [
+    [
+      300,
+      0
+    ],
+    [
+      660,
+      0
+    ],
+    [
+      959,
+      540
+    ],
+    [
+      0,
+      540
+    ]
+  ],
+  "netY": 115,
+  "baselineY": 345,
+  "midX": 460,
+  "certified": false,
+  "notes": "Provisional expanded search polygon; net tape center estimated from preview at y=198/928. Baseline and midX retain legacy defaults pending audit."
+}
