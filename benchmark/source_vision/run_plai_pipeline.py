@@ -4,7 +4,7 @@ from pathlib import Path
 BENCH=Path(__file__).resolve().parent
 REPO=BENCH.parents[1]
 def main():
- p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('pose',type=Path);p.add_argument('out',type=Path);p.add_argument('--end',type=float,required=True);p.add_argument('--geometry',type=Path);p.add_argument('--near-team',type=int,choices=[0,1],required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('pose',type=Path);p.add_argument('out',type=Path);p.add_argument('--end',type=float,required=True);p.add_argument('--geometry',type=Path);p.add_argument('--near-team',type=int,choices=[0,1],required=True);p.add_argument("--reconstruct-only",action="store_true");a=p.parse_args()
  a.out.mkdir(parents=True,exist_ok=True)
  cal=json.loads(a.pose.read_text()); cal['C']=[10-cal['C'][0],20-cal['C'][1],cal['C'][2]]
  cal['R']=[[-x,-y,z] for x,y,z in cal['R']];cal['f']*=.5;cal['c']=[x*.5 for x in cal['c']];cal.setdefault('k2',0)
@@ -31,6 +31,9 @@ def main():
   people.extend(json.loads(persons.read_text()))
  scene=a.out/'scene.json';scene.write_text(json.dumps({'start':0,'end':a.end,'positions':positions}))
  persons=a.out/'people.json';persons.write_text(json.dumps(people))
+ if a.reconstruct_only:
+  (a.out/'report.json').write_text(json.dumps({'stages':stages,'physicalCapture':False,'scoreCertified':False,'trainingPerformed':False,'reconstructionOnly':True},indent=2))
+  return
  prefix=a.out/'rig';rays=a.out/'rig.rays.json';pred=a.out/'prediction.json'
  run('virtual-rig',['node',BENCH/'rig_pari_replay.js',scene,persons,prefix,1,2.5],[rays])
  run('estimated-score',['node',REPO/'engine/integration/rig-game.js',rays,a.near_team,pred,'--defer-low'],[pred])
