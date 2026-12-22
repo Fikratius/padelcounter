@@ -144,6 +144,7 @@ function rejectJumps(rows){
 function reconstruct(data){
  if(data.featureWidth!==960||JSON.stringify(data.mask)!=='[0,0,0.301,0.235]'||
     data.schema!=='court-pixels-v1'||data.rear.length!==data.rows.length)throw Error('wrong camera preset');
+ const netY=data.netY??116;
  const byT=new Map();
  function put(samples,quality){
   for(const [p,xyz] of samples)if((byT.get(p.t)?.quality??0)<quality&&xyz[2]<8)
@@ -189,8 +190,8 @@ function reconstruct(data){
   }
   for(let i=5;i<tr.length-5;i++){
    const p=tr[i],prev=tr[i-5],tail=tr.slice(i).filter(q=>q.t-p.t<=.4);
-   if(p.y<108||p.y>127||prev.y-p.y<17||tail.length<7||tail.some(a=>Math.abs(a.x-p.x)>15)||
-      Math.max(...tail.map(a=>a.y))<140||Math.min(...tail.map(a=>a.y))<p.y-2)continue;
+   if(p.y<netY-8||p.y>netY+11||prev.y-p.y<17||tail.length<7||tail.some(a=>Math.abs(a.x-p.x)>15)||
+      Math.max(...tail.map(a=>a.y))<netY+24||Math.min(...tail.map(a=>a.y))<p.y-2)continue;
    const approach=tr.slice(0,i+1).filter(q=>q.t>=p.t-.44);
    const a=approach[0],edge=C[1]-10-.04,rate=(edge-depth(a,.9))/(p.t-a.t);
    if(rate<4||rate>27)continue;
