@@ -29,7 +29,7 @@ def main():
   run(f'people-{i}',[sys.executable,BENCH/'rig_pari_people.py',a.video,start,'unused',camera,persons,'--end',end,'--foreground-only'],[persons])
   if a.recover_serves:
    recovered=d/'recovered.json';diagnostics=d/'recovery.json'
-   run(f'recover-{i}',[sys.executable,'-m','benchmark.twin.recover_serves',pixels,scene,persons,recovered,diagnostics],[recovered,diagnostics])
+   run(f'recover-{i}',[sys.executable,'-m','benchmark.twin.recover_serves',pixels,scene,persons,recovered,diagnostics,"--returns"],[recovered,diagnostics])
    scene=recovered
   positions.extend(q for q in json.loads(scene.read_text())['positions'] if q[0]>=start)
   people.extend(json.loads(persons.read_text()))
