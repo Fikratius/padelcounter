@@ -110,7 +110,7 @@ function buildDevice(video, clocks, tracks, start, feet = [], calibration=null) 
   return {device:{start, end:start + count / fps, mountSide:mount, frames}, stats};
 }
 
-function replay(episode, file, start, feetFile, {calibrationFile,allowMonoNet=false,nearTeam=0,allowLowConfidence=true,departures=false}={}) {
+function replay(episode, file, start, feetFile, {calibrationFile,allowMonoNet=false,nearTeam=0,allowLowConfidence=true,departures=false,physicalAudit=false}={}) {
   const id = path.basename(path.resolve(episode));
   const read = name => JSON.parse(fs.readFileSync(name, 'utf8'));
   const rows = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(s => s.trim())
@@ -120,6 +120,12 @@ function replay(episode, file, start, feetFile, {calibrationFile,allowMonoNet=fa
   const {device, stats} = buildDevice(read(path.join(episode,'video.json')),
     read(path.join(episode,'clock.json')), rows[0], start, feetFile ? read(feetFile) : [],calibration);
   const result = estimateRigGame(device, {nearTeam,allowMonoNet,allowLowConfidence,departures});
+  if(physicalAudit){
+    const {createObserver,auditPhysicalEndings}=require('../../engine/vision/rig-game');
+    const released=device.frames.filter(f=>f.readyAt<=device.end);
+    const ball=released.length?createObserver(device)(released).ball:[];
+    result.physicalAudit=result.rallies.map((r,i)=>({start:r.start,end:Math.min(result.rallies[i+1]?.start??device.end,r.readyAt),...auditPhysicalEndings(ball.filter(p=>p.t>=r.start&&p.t<Math.min(result.rallies[i+1]?.start??device.end,r.readyAt)&&p.readyAt<=r.readyAt))}));
+  }
   if(departures) stats.departures = true;
   if (calibration||allowMonoNet) Object.assign(stats,{calibration,allowMonoNet});
   result.replay = {...stats, id, feetProvided:Boolean(feetFile),
@@ -132,14 +138,14 @@ module.exports = {buildDevice, replay};
 if (require.main === module) {
   const {values,positionals}=require('node:util').parseArgs({allowPositionals:true,options:{
     feet:{type:'string'},calibration:{type:'string'},'near-team':{type:'string',default:'0'},
-    'mono-net':{type:'boolean'},'defer-low':{type:'boolean'},departures:{type:'boolean'}
+    'mono-net':{type:'boolean'},'defer-low':{type:'boolean'},departures:{type:'boolean'},'physical-audit':{type:'boolean'}
   }});
   const [episode,input,start,output]=positionals;
   if (positionals.length!==4||!start.trim()||!['0','1'].includes(values['near-team']))
     throw Error('expected EPISODE TRACKS.jsonl START_SEC OUT.pred.json [--feet PATH] [--calibration PATH] [--mono-net] [--near-team 0|1] [--defer-low]');
   const result = replay(episode,input,Number(start),values.feet,{calibrationFile:values.calibration,
     allowMonoNet:!!values['mono-net'],nearTeam:Number(values['near-team']),allowLowConfidence:!values['defer-low'],
-    departures:!!values.departures});
+    departures:!!values.departures,physicalAudit:!!values['physical-audit']});
   fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify({replay:result.replay, diagnostics:result.diagnostics,
     rallies:result.rallies.length, points:result.estimatedScore.pointCount, complete:result.complete}));
