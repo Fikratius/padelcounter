@@ -90,7 +90,7 @@ def validate(group,net):
     return max(candidates)
 
 
-def train(corpus,crops,out,seed=502,epochs=8,resume=None,continuation=None,guard=None):
+def train(corpus,crops,out,seed=502,epochs=8,resume=None,continuation=None,guard=None,pseudo=None):
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     rows = [json.loads(line) for line in (corpus/'index.jsonl').read_text().splitlines()]
@@ -115,6 +115,23 @@ def train(corpus,crops,out,seed=502,epochs=8,resume=None,continuation=None,guard
     loss = torch.nn.BCEWithLogitsLoss()
     x = torch.from_numpy(np.concatenate([c.samples['patches'] for c in groups['train']]))
     y = torch.from_numpy(np.concatenate([c.positive for c in groups['train']]))
+    if pseudo is not None:
+        import hashlib
+        manifest = json.loads((pseudo/'manifest.json').read_text())
+        target = pseudo/'candidates.npz'
+        if manifest.get('trainingEligible') is not True or manifest.get('split') != 'train':
+            raise ValueError('pseudo labels require reviewed training-only admission')
+        if hashlib.sha256(target.read_bytes()).hexdigest() != manifest['sha256']:
+            raise ValueError('pseudo dataset hash mismatch')
+        with np.load(target,allow_pickle=False) as data:
+            px,py = data['patches'],data['y']
+            if px.shape[1:] != tuple(x.shape[1:]) or len(px)!=len(py) or not np.isin(py,[0,1]).all():
+                raise ValueError('invalid pseudo patches')
+            # Bound reconstructed data to 10% of original training patches.
+            rng=np.random.default_rng(seed)
+            ids=rng.permutation(len(py))[:len(x)//10]
+            x=torch.cat((x,torch.from_numpy(px[ids])))
+            y=torch.cat((y,torch.from_numpy(py[ids].astype(bool))))
     pos,neg = torch.where(y)[0],torch.where(~y)[0]
     if not len(pos) or not len(neg):
         raise ValueError('no matched positives or negatives')
@@ -185,4 +202,6 @@ if __name__=='__main__':
     parser.add_argument('--seed',type=int,default=502)
     parser.add_argument('--epochs',type=int,default=8)
     parser.add_argument('--resume',type=Path)
+    parser.add_argument('--pseudo',type=Path)
+    parser.add_argument('--continuation',type=Path)
     train(**vars(parser.parse_args()))
