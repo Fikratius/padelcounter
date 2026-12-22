@@ -3,7 +3,7 @@ import os
 import time
 from pathlib import Path
 from .supabase_queue import Queue
-from .remote_checkpoint import SupabaseObjects
+from .remote_checkpoint import SupabaseObjects, download
 from .federated_learning import remote_handler
 from .cloud_executor import run_batch
 from .pari_worker import evaluate
@@ -23,7 +23,24 @@ def run(provider, train, authorize, root, max_jobs=1):
         if (permit.get("max_charge_usd") != 0 or permit.get("overage_blocked") is not True
                 or not time.time() < permit.get("expires", 0) <= time.time()+86400):
             raise PermissionError("zero budget not verified")
-        return evaluate(job, lost)
+        job = dict(job)
+        if job.get("mode") == "pari_fresh_regression":
+            ident = job["checkpoint_id"]
+            if lost.is_set():
+                raise RuntimeError("lease lost")
+            record = download(store, Path(root), ident)
+            weights = [a for a in record["artifacts"] if a["role"] == "weights"]
+            if len(weights) != 1:
+                raise ValueError("expected exactly one weights artifact")
+            job["weights_path"] = str(Path(root) / ident / weights[0]["name"])
+            if lost.is_set():
+                raise RuntimeError("lease lost")
+        result = evaluate(job, lost)
+        if lost.is_set():
+            raise RuntimeError("lease lost")
+        if job.get("mode") == "pari_fresh_regression":
+            result["checkpoint_id"] = ident
+        return result
     handlers = {"train": remote_handler(Path(root), store, train or temporal_train, authorize, provider),
                 "pari_evaluate": pari}
     return run_batch(queue, handlers, max_jobs=max_jobs)
