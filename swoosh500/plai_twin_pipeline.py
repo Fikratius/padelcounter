@@ -15,7 +15,9 @@ def main():
     p.add_argument('--near-team',type=int,choices=(0,1),required=True)
     p.add_argument('--mount',type=int,choices=(-1,1),required=True)
     p.add_argument('--reference',type=Path)
+    p.add_argument('--reference-sha')
     a=p.parse_args()
+    if bool(a.reference) != bool(a.reference_sha): p.error('reference and independently registered SHA required together')
     if a.end <= 0: p.error('positive duration required')
     a.out.mkdir(parents=True,exist_ok=False)
     recon=a.out/'reconstruction'
@@ -27,7 +29,7 @@ def main():
         for name,digest in manifest['predictions'].items():
             pred=twin/name
             if hashlib.sha256(pred.read_bytes()).hexdigest()!=digest: raise RuntimeError('prediction changed')
-            subprocess.run([sys.executable,'benchmark/source_vision/check_rig_pari.py',str(pred),str(a.reference),str(twin/name.replace('.pred.','.check.'))],check=False)
+            subprocess.run([sys.executable,'benchmark/source_vision/check_external_score.py',str(pred),str(a.reference),str(twin/name.replace('.pred.','.check.')),'--prediction-sha',digest,'--reference-sha',a.reference_sha],check=True)
             if hashlib.sha256(pred.read_bytes()).hexdigest()!=digest: raise RuntimeError('prediction changed during check')
     (a.out/'pipeline.json').write_text(json.dumps(dict(physicalCapture=False,trainingPerformed=False,scoreCertified=False,referenceProvided=bool(a.reference),predictions=manifest['predictions']),indent=2))
 
