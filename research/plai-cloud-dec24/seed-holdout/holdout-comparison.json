@@ -1,0 +1,7028 @@
+{
+  "top1": {
+    "counts": {
+      "frames": 5991,
+      "selected": 151,
+      "mono": 113,
+      "competing": 0,
+      "competingSelected": 0,
+      "alternativeSelected": 0,
+      "revisions": 145,
+      "observedSelected": 151
+    },
+    "stats": {
+      "fps": 50,
+      "ticks": 6000,
+      "deadlineSeconds": 0.2,
+      "historySeconds": 0.1,
+      "maxAngleRadians": 0.25,
+      "dropped": 26,
+      "late": 0,
+      "onTimeRays": 2908,
+      "isolatedRays": 781,
+      "footTicks": 0
+    },
+    "seedWindow": 0.1,
+    "selections": [
+      {
+        "t": 12.3,
+        "observationIds": [
+          "615/C3",
+          "615/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.32,
+        "observationIds": [
+          "616/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.34,
+        "observationIds": [
+          "617/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.38,
+        "observationIds": [
+          "619/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.46,
+        "observationIds": [
+          "623/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.5,
+        "observationIds": [
+          "625/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.52,
+        "observationIds": [
+          "626/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.54,
+        "observationIds": [
+          "627/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.6,
+        "observationIds": [
+          "680/C3",
+          "680/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.62,
+        "observationIds": [
+          "681/C3",
+          "681/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.64,
+        "observationIds": [
+          "682/C3",
+          "682/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.66,
+        "observationIds": [
+          "683/C3",
+          "683/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.68,
+        "observationIds": [
+          "684/C3",
+          "684/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 18.72,
+        "observationIds": [
+          "936/C3",
+          "936/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 18.74,
+        "observationIds": [
+          "937/C3",
+          "937/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 18.76,
+        "observationIds": [
+          "938/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.38,
+        "observationIds": [
+          "969/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.4,
+        "observationIds": [
+          "970/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.42,
+        "observationIds": [
+          "971/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.52,
+        "observationIds": [
+          "976/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.66,
+        "observationIds": [
+          "983/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.76,
+        "observationIds": [
+          "988/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.38,
+        "observationIds": [
+          "1269/C3",
+          "1269/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.52,
+        "observationIds": [
+          "1276/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.68,
+        "observationIds": [
+          "1284/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.7,
+        "observationIds": [
+          "1285/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26,
+        "observationIds": [
+          "1300/C3",
+          "1300/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.06,
+        "observationIds": [
+          "1303/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.1,
+        "observationIds": [
+          "1305/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.12,
+        "observationIds": [
+          "1306/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.14,
+        "observationIds": [
+          "1307/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.26,
+        "observationIds": [
+          "1313/C3",
+          "1313/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.28,
+        "observationIds": [
+          "1314/C3",
+          "1314/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.3,
+        "observationIds": [
+          "1315/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.34,
+        "observationIds": [
+          "1317/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.36,
+        "observationIds": [
+          "1318/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.38,
+        "observationIds": [
+          "1319/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.48,
+        "observationIds": [
+          "1324/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.8,
+        "observationIds": [
+          "1340/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.82,
+        "observationIds": [
+          "1341/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.84,
+        "observationIds": [
+          "1342/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.86,
+        "observationIds": [
+          "1343/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27,
+        "observationIds": [
+          "1350/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.02,
+        "observationIds": [
+          "1351/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.04,
+        "observationIds": [
+          "1352/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.06,
+        "observationIds": [
+          "1353/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.08,
+        "observationIds": [
+          "1354/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.1,
+        "observationIds": [
+          "1355/C1",
+          "1355/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.12,
+        "observationIds": [
+          "1356/C1",
+          "1356/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.14,
+        "observationIds": [
+          "1357/C1",
+          "1357/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.2,
+        "observationIds": [
+          "1360/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.56,
+        "observationIds": [
+          "1378/C3",
+          "1378/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.6,
+        "observationIds": [
+          "1380/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.62,
+        "observationIds": [
+          "1381/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.68,
+        "observationIds": [
+          "1384/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.7,
+        "observationIds": [
+          "1385/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.72,
+        "observationIds": [
+          "1386/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.76,
+        "observationIds": [
+          "1388/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.78,
+        "observationIds": [
+          "1389/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.8,
+        "observationIds": [
+          "1390/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.84,
+        "observationIds": [
+          "1392/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.86,
+        "observationIds": [
+          "1393/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.92,
+        "observationIds": [
+          "1396/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.94,
+        "observationIds": [
+          "1397/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.96,
+        "observationIds": [
+          "1398/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.98,
+        "observationIds": [
+          "1399/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28,
+        "observationIds": [
+          "1400/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.02,
+        "observationIds": [
+          "1401/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.04,
+        "observationIds": [
+          "1402/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.06,
+        "observationIds": [
+          "1403/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.08,
+        "observationIds": [
+          "1404/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.1,
+        "observationIds": [
+          "1405/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.12,
+        "observationIds": [
+          "1406/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.14,
+        "observationIds": [
+          "1407/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.16,
+        "observationIds": [
+          "1408/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.18,
+        "observationIds": [
+          "1409/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.2,
+        "observationIds": [
+          "1410/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.22,
+        "observationIds": [
+          "1411/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.24,
+        "observationIds": [
+          "1412/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.26,
+        "observationIds": [
+          "1413/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.28,
+        "observationIds": [
+          "1414/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.34,
+        "observationIds": [
+          "1417/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.36,
+        "observationIds": [
+          "1418/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.38,
+        "observationIds": [
+          "1419/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.4,
+        "observationIds": [
+          "1420/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.42,
+        "observationIds": [
+          "1421/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.48,
+        "observationIds": [
+          "1424/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.84,
+        "observationIds": [
+          "1442/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.86,
+        "observationIds": [
+          "1443/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.88,
+        "observationIds": [
+          "1444/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.94,
+        "observationIds": [
+          "1447/C3",
+          "1447/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.02,
+        "observationIds": [
+          "1451/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.04,
+        "observationIds": [
+          "1452/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.06,
+        "observationIds": [
+          "1453/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.08,
+        "observationIds": [
+          "1454/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.12,
+        "observationIds": [
+          "1456/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.18,
+        "observationIds": [
+          "1459/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.24,
+        "observationIds": [
+          "1462/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.26,
+        "observationIds": [
+          "1463/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.44,
+        "observationIds": [
+          "1472/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.46,
+        "observationIds": [
+          "1473/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.52,
+        "observationIds": [
+          "1476/C3",
+          "1476/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.54,
+        "observationIds": [
+          "1477/C3",
+          "1477/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.56,
+        "observationIds": [
+          "1478/C3",
+          "1478/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.58,
+        "observationIds": [
+          "1479/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.6,
+        "observationIds": [
+          "1480/C3",
+          "1480/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.62,
+        "observationIds": [
+          "1481/C3",
+          "1481/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.64,
+        "observationIds": [
+          "1482/C3",
+          "1482/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.66,
+        "observationIds": [
+          "1483/C3",
+          "1483/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.68,
+        "observationIds": [
+          "1484/C3",
+          "1484/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.7,
+        "observationIds": [
+          "1485/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.8,
+        "observationIds": [
+          "1490/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.82,
+        "observationIds": [
+          "1491/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.84,
+        "observationIds": [
+          "1492/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.86,
+        "observationIds": [
+          "1493/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.04,
+        "observationIds": [
+          "1502/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.08,
+        "observationIds": [
+          "1504/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.4,
+        "observationIds": [
+          "1520/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 33.42,
+        "observationIds": [
+          "1671/C3",
+          "1671/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 33.5,
+        "observationIds": [
+          "1675/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 33.54,
+        "observationIds": [
+          "1677/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 33.56,
+        "observationIds": [
+          "1678/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.04,
+        "observationIds": [
+          "3702/C3",
+          "3702/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.06,
+        "observationIds": [
+          "3703/C3",
+          "3703/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.08,
+        "observationIds": [
+          "3704/C3",
+          "3704/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.1,
+        "observationIds": [
+          "3705/C3",
+          "3705/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.16,
+        "observationIds": [
+          "3708/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.18,
+        "observationIds": [
+          "3709/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.46,
+        "observationIds": [
+          "3723/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 79.82,
+        "observationIds": [
+          "3991/C1",
+          "3991/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.2,
+        "observationIds": [
+          "4460/C3",
+          "4460/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.22,
+        "observationIds": [
+          "4461/C3",
+          "4461/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.32,
+        "observationIds": [
+          "4466/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.4,
+        "observationIds": [
+          "4470/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.42,
+        "observationIds": [
+          "4471/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.44,
+        "observationIds": [
+          "4472/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.46,
+        "observationIds": [
+          "4473/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.68,
+        "observationIds": [
+          "4484/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.76,
+        "observationIds": [
+          "4488/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.78,
+        "observationIds": [
+          "4489/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.8,
+        "observationIds": [
+          "4490/C1",
+          "4490/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 90.58,
+        "observationIds": [
+          "4529/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 90.6,
+        "observationIds": [
+          "4530/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 91.22,
+        "observationIds": [
+          "4561/C1",
+          "4561/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 91.24,
+        "observationIds": [
+          "4562/C1",
+          "4562/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 91.26,
+        "observationIds": [
+          "4563/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.32,
+        "observationIds": [
+          "5316/C3",
+          "5316/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.4,
+        "observationIds": [
+          "5320/C3",
+          "5320/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.64,
+        "observationIds": [
+          "5332/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.66,
+        "observationIds": [
+          "5333/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.78,
+        "observationIds": [
+          "5339/C3"
+        ],
+        "observed": true
+      }
+    ],
+    "scoreEligible": false
+  },
+  "top3": {
+    "counts": {
+      "frames": 5991,
+      "selected": 192,
+      "mono": 149,
+      "competing": 269,
+      "competingSelected": 86,
+      "alternativeSelected": 38,
+      "revisions": 195,
+      "observedSelected": 192
+    },
+    "stats": {
+      "fps": 50,
+      "ticks": 6000,
+      "deadlineSeconds": 0.2,
+      "historySeconds": 0.1,
+      "maxAngleRadians": 0.25,
+      "dropped": 26,
+      "late": 0,
+      "onTimeRays": 3552,
+      "isolatedRays": 884,
+      "footTicks": 0
+    },
+    "seedWindow": 0.1,
+    "selections": [
+      {
+        "t": 4.14,
+        "observationIds": [
+          "207/C1/1",
+          "207/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 4.28,
+        "observationIds": [
+          "214/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 10.12,
+        "observationIds": [
+          "506/C1",
+          "506/C2/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 10.28,
+        "observationIds": [
+          "514/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 10.3,
+        "observationIds": [
+          "515/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 10.32,
+        "observationIds": [
+          "516/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 10.34,
+        "observationIds": [
+          "517/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 10.64,
+        "observationIds": [
+          "532/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 10.7,
+        "observationIds": [
+          "535/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.34,
+        "observationIds": [
+          "617/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.42,
+        "observationIds": [
+          "621/C3",
+          "621/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.46,
+        "observationIds": [
+          "623/C4/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.48,
+        "observationIds": [
+          "624/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.5,
+        "observationIds": [
+          "625/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 12.54,
+        "observationIds": [
+          "627/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.6,
+        "observationIds": [
+          "680/C3",
+          "680/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.62,
+        "observationIds": [
+          "681/C3",
+          "681/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.64,
+        "observationIds": [
+          "682/C3",
+          "682/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.66,
+        "observationIds": [
+          "683/C3",
+          "683/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.68,
+        "observationIds": [
+          "684/C3",
+          "684/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 13.98,
+        "observationIds": [
+          "699/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14,
+        "observationIds": [
+          "700/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.02,
+        "observationIds": [
+          "701/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.04,
+        "observationIds": [
+          "702/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.1,
+        "observationIds": [
+          "705/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.12,
+        "observationIds": [
+          "706/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.22,
+        "observationIds": [
+          "711/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.24,
+        "observationIds": [
+          "712/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.86,
+        "observationIds": [
+          "743/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 14.9,
+        "observationIds": [
+          "745/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 15.04,
+        "observationIds": [
+          "752/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 15.12,
+        "observationIds": [
+          "756/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 15.14,
+        "observationIds": [
+          "757/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 15.16,
+        "observationIds": [
+          "758/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 18.72,
+        "observationIds": [
+          "936/C3",
+          "936/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 18.74,
+        "observationIds": [
+          "937/C3",
+          "937/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 18.76,
+        "observationIds": [
+          "938/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.38,
+        "observationIds": [
+          "969/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.4,
+        "observationIds": [
+          "970/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.42,
+        "observationIds": [
+          "971/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.52,
+        "observationIds": [
+          "976/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.66,
+        "observationIds": [
+          "983/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 19.76,
+        "observationIds": [
+          "988/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.42,
+        "observationIds": [
+          "1271/C3/1",
+          "1271/C4/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.44,
+        "observationIds": [
+          "1272/C3/1",
+          "1272/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.46,
+        "observationIds": [
+          "1273/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.48,
+        "observationIds": [
+          "1274/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.68,
+        "observationIds": [
+          "1284/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 25.7,
+        "observationIds": [
+          "1285/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.06,
+        "observationIds": [
+          "1303/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.14,
+        "observationIds": [
+          "1307/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.16,
+        "observationIds": [
+          "1308/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.22,
+        "observationIds": [
+          "1311/C3",
+          "1311/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.24,
+        "observationIds": [
+          "1312/C3",
+          "1312/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.26,
+        "observationIds": [
+          "1313/C3",
+          "1313/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.28,
+        "observationIds": [
+          "1314/C3",
+          "1314/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.3,
+        "observationIds": [
+          "1315/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.34,
+        "observationIds": [
+          "1317/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.38,
+        "observationIds": [
+          "1319/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.48,
+        "observationIds": [
+          "1324/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.5,
+        "observationIds": [
+          "1325/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.76,
+        "observationIds": [
+          "1338/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.78,
+        "observationIds": [
+          "1339/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.8,
+        "observationIds": [
+          "1340/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.82,
+        "observationIds": [
+          "1341/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.84,
+        "observationIds": [
+          "1342/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 26.86,
+        "observationIds": [
+          "1343/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27,
+        "observationIds": [
+          "1350/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.02,
+        "observationIds": [
+          "1351/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.04,
+        "observationIds": [
+          "1352/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.06,
+        "observationIds": [
+          "1353/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.08,
+        "observationIds": [
+          "1354/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.1,
+        "observationIds": [
+          "1355/C1",
+          "1355/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.12,
+        "observationIds": [
+          "1356/C1",
+          "1356/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.14,
+        "observationIds": [
+          "1357/C1",
+          "1357/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.2,
+        "observationIds": [
+          "1360/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.32,
+        "observationIds": [
+          "1366/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.58,
+        "observationIds": [
+          "1379/C3",
+          "1379/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.6,
+        "observationIds": [
+          "1380/C3",
+          "1380/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.62,
+        "observationIds": [
+          "1381/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.64,
+        "observationIds": [
+          "1382/C4/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.66,
+        "observationIds": [
+          "1383/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.68,
+        "observationIds": [
+          "1384/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.7,
+        "observationIds": [
+          "1385/C4/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.74,
+        "observationIds": [
+          "1387/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.78,
+        "observationIds": [
+          "1389/C3/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.8,
+        "observationIds": [
+          "1390/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.92,
+        "observationIds": [
+          "1396/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 27.98,
+        "observationIds": [
+          "1399/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28,
+        "observationIds": [
+          "1400/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.02,
+        "observationIds": [
+          "1401/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.08,
+        "observationIds": [
+          "1404/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.1,
+        "observationIds": [
+          "1405/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.12,
+        "observationIds": [
+          "1406/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.28,
+        "observationIds": [
+          "1414/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.3,
+        "observationIds": [
+          "1415/C3/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.32,
+        "observationIds": [
+          "1416/C3/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.34,
+        "observationIds": [
+          "1417/C3/1",
+          "1417/C4/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.44,
+        "observationIds": [
+          "1422/C4/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.5,
+        "observationIds": [
+          "1425/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.52,
+        "observationIds": [
+          "1426/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.54,
+        "observationIds": [
+          "1427/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.56,
+        "observationIds": [
+          "1428/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.58,
+        "observationIds": [
+          "1429/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.6,
+        "observationIds": [
+          "1430/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.62,
+        "observationIds": [
+          "1431/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.64,
+        "observationIds": [
+          "1432/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.66,
+        "observationIds": [
+          "1433/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.68,
+        "observationIds": [
+          "1434/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.7,
+        "observationIds": [
+          "1435/C3/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.82,
+        "observationIds": [
+          "1441/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.84,
+        "observationIds": [
+          "1442/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.86,
+        "observationIds": [
+          "1443/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.88,
+        "observationIds": [
+          "1444/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.9,
+        "observationIds": [
+          "1445/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.96,
+        "observationIds": [
+          "1448/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 28.98,
+        "observationIds": [
+          "1449/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29,
+        "observationIds": [
+          "1450/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.04,
+        "observationIds": [
+          "1452/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.06,
+        "observationIds": [
+          "1453/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.08,
+        "observationIds": [
+          "1454/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.1,
+        "observationIds": [
+          "1455/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.14,
+        "observationIds": [
+          "1457/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.16,
+        "observationIds": [
+          "1458/C3/2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.18,
+        "observationIds": [
+          "1459/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.24,
+        "observationIds": [
+          "1462/C4/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.4,
+        "observationIds": [
+          "1470/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.52,
+        "observationIds": [
+          "1476/C3",
+          "1476/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.54,
+        "observationIds": [
+          "1477/C3",
+          "1477/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.56,
+        "observationIds": [
+          "1478/C3",
+          "1478/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.58,
+        "observationIds": [
+          "1479/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.6,
+        "observationIds": [
+          "1480/C3",
+          "1480/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.62,
+        "observationIds": [
+          "1481/C3",
+          "1481/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.64,
+        "observationIds": [
+          "1482/C3",
+          "1482/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.66,
+        "observationIds": [
+          "1483/C3",
+          "1483/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.68,
+        "observationIds": [
+          "1484/C3",
+          "1484/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.7,
+        "observationIds": [
+          "1485/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.8,
+        "observationIds": [
+          "1490/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.82,
+        "observationIds": [
+          "1491/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.84,
+        "observationIds": [
+          "1492/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 29.86,
+        "observationIds": [
+          "1493/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.04,
+        "observationIds": [
+          "1502/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.06,
+        "observationIds": [
+          "1503/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.08,
+        "observationIds": [
+          "1504/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.16,
+        "observationIds": [
+          "1508/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.24,
+        "observationIds": [
+          "1512/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.34,
+        "observationIds": [
+          "1517/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.4,
+        "observationIds": [
+          "1520/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.42,
+        "observationIds": [
+          "1521/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.44,
+        "observationIds": [
+          "1522/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.46,
+        "observationIds": [
+          "1523/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.5,
+        "observationIds": [
+          "1525/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.62,
+        "observationIds": [
+          "1531/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.64,
+        "observationIds": [
+          "1532/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.66,
+        "observationIds": [
+          "1533/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.68,
+        "observationIds": [
+          "1534/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.7,
+        "observationIds": [
+          "1535/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.72,
+        "observationIds": [
+          "1536/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.74,
+        "observationIds": [
+          "1537/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 30.76,
+        "observationIds": [
+          "1538/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 33.42,
+        "observationIds": [
+          "1671/C3",
+          "1671/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 33.5,
+        "observationIds": [
+          "1675/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 33.54,
+        "observationIds": [
+          "1677/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.04,
+        "observationIds": [
+          "3702/C3",
+          "3702/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.06,
+        "observationIds": [
+          "3703/C3",
+          "3703/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.08,
+        "observationIds": [
+          "3704/C3",
+          "3704/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.1,
+        "observationIds": [
+          "3705/C3",
+          "3705/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.16,
+        "observationIds": [
+          "3708/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 74.18,
+        "observationIds": [
+          "3709/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 79.82,
+        "observationIds": [
+          "3991/C1",
+          "3991/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.2,
+        "observationIds": [
+          "4460/C3",
+          "4460/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.22,
+        "observationIds": [
+          "4461/C3",
+          "4461/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.32,
+        "observationIds": [
+          "4466/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.4,
+        "observationIds": [
+          "4470/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.42,
+        "observationIds": [
+          "4471/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.44,
+        "observationIds": [
+          "4472/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.46,
+        "observationIds": [
+          "4473/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.68,
+        "observationIds": [
+          "4484/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.76,
+        "observationIds": [
+          "4488/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.78,
+        "observationIds": [
+          "4489/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 89.8,
+        "observationIds": [
+          "4490/C1",
+          "4490/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 90.54,
+        "observationIds": [
+          "4527/C1/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 90.58,
+        "observationIds": [
+          "4529/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 90.6,
+        "observationIds": [
+          "4530/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 91.22,
+        "observationIds": [
+          "4561/C1",
+          "4561/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 91.24,
+        "observationIds": [
+          "4562/C1",
+          "4562/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 91.26,
+        "observationIds": [
+          "4563/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.32,
+        "observationIds": [
+          "5316/C3",
+          "5316/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.4,
+        "observationIds": [
+          "5320/C3",
+          "5320/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.64,
+        "observationIds": [
+          "5332/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.66,
+        "observationIds": [
+          "5333/C4"
+        ],
+        "observed": true
+      },
+      {
+        "t": 106.78,
+        "observationIds": [
+          "5339/C3"
+        ],
+        "observed": true
+      }
+    ],
+    "scoreEligible": false
+  },
+  "seedSweep": [
+    {
+      "counts": {
+        "frames": 5991,
+        "selected": 199,
+        "mono": 154,
+        "competing": 269,
+        "competingSelected": 90,
+        "alternativeSelected": 39,
+        "revisions": 202,
+        "observedSelected": 199
+      },
+      "stats": {
+        "fps": 50,
+        "ticks": 6000,
+        "deadlineSeconds": 0.2,
+        "historySeconds": 0.1,
+        "maxAngleRadians": 0.25,
+        "dropped": 26,
+        "late": 0,
+        "onTimeRays": 3552,
+        "isolatedRays": 884,
+        "footTicks": 0
+      },
+      "seedWindow": 0.15,
+      "selections": [
+        {
+          "t": 4.14,
+          "observationIds": [
+            "207/C1/1",
+            "207/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 4.28,
+          "observationIds": [
+            "214/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.12,
+          "observationIds": [
+            "506/C1",
+            "506/C2/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.28,
+          "observationIds": [
+            "514/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.3,
+          "observationIds": [
+            "515/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.32,
+          "observationIds": [
+            "516/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.34,
+          "observationIds": [
+            "517/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.64,
+          "observationIds": [
+            "532/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.7,
+          "observationIds": [
+            "535/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.34,
+          "observationIds": [
+            "617/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.42,
+          "observationIds": [
+            "621/C3",
+            "621/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.46,
+          "observationIds": [
+            "623/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.48,
+          "observationIds": [
+            "624/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.5,
+          "observationIds": [
+            "625/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.54,
+          "observationIds": [
+            "627/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.6,
+          "observationIds": [
+            "680/C3",
+            "680/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.62,
+          "observationIds": [
+            "681/C3",
+            "681/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.64,
+          "observationIds": [
+            "682/C3",
+            "682/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.66,
+          "observationIds": [
+            "683/C3",
+            "683/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.68,
+          "observationIds": [
+            "684/C3",
+            "684/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.98,
+          "observationIds": [
+            "699/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14,
+          "observationIds": [
+            "700/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.02,
+          "observationIds": [
+            "701/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.04,
+          "observationIds": [
+            "702/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.1,
+          "observationIds": [
+            "705/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.12,
+          "observationIds": [
+            "706/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.22,
+          "observationIds": [
+            "711/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.24,
+          "observationIds": [
+            "712/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.86,
+          "observationIds": [
+            "743/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.9,
+          "observationIds": [
+            "745/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.04,
+          "observationIds": [
+            "752/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.12,
+          "observationIds": [
+            "756/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.14,
+          "observationIds": [
+            "757/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.16,
+          "observationIds": [
+            "758/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.72,
+          "observationIds": [
+            "936/C3",
+            "936/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.74,
+          "observationIds": [
+            "937/C3",
+            "937/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.76,
+          "observationIds": [
+            "938/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.38,
+          "observationIds": [
+            "969/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.4,
+          "observationIds": [
+            "970/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.42,
+          "observationIds": [
+            "971/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.52,
+          "observationIds": [
+            "976/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.66,
+          "observationIds": [
+            "983/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.76,
+          "observationIds": [
+            "988/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.42,
+          "observationIds": [
+            "1271/C3/1",
+            "1271/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.44,
+          "observationIds": [
+            "1272/C3/1",
+            "1272/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.46,
+          "observationIds": [
+            "1273/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.48,
+          "observationIds": [
+            "1274/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.68,
+          "observationIds": [
+            "1284/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.7,
+          "observationIds": [
+            "1285/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.06,
+          "observationIds": [
+            "1303/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.14,
+          "observationIds": [
+            "1307/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.16,
+          "observationIds": [
+            "1308/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.22,
+          "observationIds": [
+            "1311/C3",
+            "1311/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.24,
+          "observationIds": [
+            "1312/C3",
+            "1312/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.26,
+          "observationIds": [
+            "1313/C3",
+            "1313/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.28,
+          "observationIds": [
+            "1314/C3",
+            "1314/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.3,
+          "observationIds": [
+            "1315/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.34,
+          "observationIds": [
+            "1317/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.38,
+          "observationIds": [
+            "1319/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.48,
+          "observationIds": [
+            "1324/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.5,
+          "observationIds": [
+            "1325/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.76,
+          "observationIds": [
+            "1338/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.78,
+          "observationIds": [
+            "1339/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.8,
+          "observationIds": [
+            "1340/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.82,
+          "observationIds": [
+            "1341/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.84,
+          "observationIds": [
+            "1342/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.86,
+          "observationIds": [
+            "1343/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27,
+          "observationIds": [
+            "1350/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.02,
+          "observationIds": [
+            "1351/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.04,
+          "observationIds": [
+            "1352/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.06,
+          "observationIds": [
+            "1353/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.08,
+          "observationIds": [
+            "1354/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.1,
+          "observationIds": [
+            "1355/C1",
+            "1355/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.12,
+          "observationIds": [
+            "1356/C1",
+            "1356/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.14,
+          "observationIds": [
+            "1357/C1",
+            "1357/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.2,
+          "observationIds": [
+            "1360/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.32,
+          "observationIds": [
+            "1366/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.58,
+          "observationIds": [
+            "1379/C3",
+            "1379/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.6,
+          "observationIds": [
+            "1380/C3",
+            "1380/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.62,
+          "observationIds": [
+            "1381/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.64,
+          "observationIds": [
+            "1382/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.66,
+          "observationIds": [
+            "1383/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.68,
+          "observationIds": [
+            "1384/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.7,
+          "observationIds": [
+            "1385/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.74,
+          "observationIds": [
+            "1387/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.78,
+          "observationIds": [
+            "1389/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.8,
+          "observationIds": [
+            "1390/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.92,
+          "observationIds": [
+            "1396/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.98,
+          "observationIds": [
+            "1399/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28,
+          "observationIds": [
+            "1400/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.02,
+          "observationIds": [
+            "1401/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.08,
+          "observationIds": [
+            "1404/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.1,
+          "observationIds": [
+            "1405/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.12,
+          "observationIds": [
+            "1406/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.24,
+          "observationIds": [
+            "1412/C3/1",
+            "1412/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.26,
+          "observationIds": [
+            "1413/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.28,
+          "observationIds": [
+            "1414/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.3,
+          "observationIds": [
+            "1415/C3",
+            "1415/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.32,
+          "observationIds": [
+            "1416/C3/1",
+            "1416/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.34,
+          "observationIds": [
+            "1417/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.44,
+          "observationIds": [
+            "1422/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.5,
+          "observationIds": [
+            "1425/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.52,
+          "observationIds": [
+            "1426/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.54,
+          "observationIds": [
+            "1427/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.56,
+          "observationIds": [
+            "1428/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.58,
+          "observationIds": [
+            "1429/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.6,
+          "observationIds": [
+            "1430/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.62,
+          "observationIds": [
+            "1431/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.64,
+          "observationIds": [
+            "1432/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.66,
+          "observationIds": [
+            "1433/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.68,
+          "observationIds": [
+            "1434/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.7,
+          "observationIds": [
+            "1435/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.8,
+          "observationIds": [
+            "1440/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.82,
+          "observationIds": [
+            "1441/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.84,
+          "observationIds": [
+            "1442/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.86,
+          "observationIds": [
+            "1443/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.88,
+          "observationIds": [
+            "1444/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.9,
+          "observationIds": [
+            "1445/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.96,
+          "observationIds": [
+            "1448/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.98,
+          "observationIds": [
+            "1449/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29,
+          "observationIds": [
+            "1450/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.04,
+          "observationIds": [
+            "1452/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.06,
+          "observationIds": [
+            "1453/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.08,
+          "observationIds": [
+            "1454/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.1,
+          "observationIds": [
+            "1455/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.14,
+          "observationIds": [
+            "1457/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.16,
+          "observationIds": [
+            "1458/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.18,
+          "observationIds": [
+            "1459/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.24,
+          "observationIds": [
+            "1462/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.4,
+          "observationIds": [
+            "1470/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.54,
+          "observationIds": [
+            "1477/C3",
+            "1477/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.56,
+          "observationIds": [
+            "1478/C3",
+            "1478/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.58,
+          "observationIds": [
+            "1479/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.6,
+          "observationIds": [
+            "1480/C3",
+            "1480/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.62,
+          "observationIds": [
+            "1481/C3",
+            "1481/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.64,
+          "observationIds": [
+            "1482/C3",
+            "1482/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.66,
+          "observationIds": [
+            "1483/C3",
+            "1483/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.68,
+          "observationIds": [
+            "1484/C3",
+            "1484/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.7,
+          "observationIds": [
+            "1485/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.8,
+          "observationIds": [
+            "1490/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.82,
+          "observationIds": [
+            "1491/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.84,
+          "observationIds": [
+            "1492/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.86,
+          "observationIds": [
+            "1493/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.04,
+          "observationIds": [
+            "1502/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.06,
+          "observationIds": [
+            "1503/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.08,
+          "observationIds": [
+            "1504/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.16,
+          "observationIds": [
+            "1508/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.24,
+          "observationIds": [
+            "1512/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.34,
+          "observationIds": [
+            "1517/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.4,
+          "observationIds": [
+            "1520/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.42,
+          "observationIds": [
+            "1521/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.44,
+          "observationIds": [
+            "1522/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.46,
+          "observationIds": [
+            "1523/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.5,
+          "observationIds": [
+            "1525/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.62,
+          "observationIds": [
+            "1531/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.64,
+          "observationIds": [
+            "1532/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.66,
+          "observationIds": [
+            "1533/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.68,
+          "observationIds": [
+            "1534/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.7,
+          "observationIds": [
+            "1535/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.72,
+          "observationIds": [
+            "1536/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.74,
+          "observationIds": [
+            "1537/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.76,
+          "observationIds": [
+            "1538/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.42,
+          "observationIds": [
+            "1671/C3",
+            "1671/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.5,
+          "observationIds": [
+            "1675/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.54,
+          "observationIds": [
+            "1677/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.68,
+          "observationIds": [
+            "3134/C1/1",
+            "3134/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.76,
+          "observationIds": [
+            "3138/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.78,
+          "observationIds": [
+            "3139/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 63.06,
+          "observationIds": [
+            "3153/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.04,
+          "observationIds": [
+            "3702/C3",
+            "3702/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.06,
+          "observationIds": [
+            "3703/C3",
+            "3703/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.08,
+          "observationIds": [
+            "3704/C3",
+            "3704/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.1,
+          "observationIds": [
+            "3705/C3",
+            "3705/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.16,
+          "observationIds": [
+            "3708/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.18,
+          "observationIds": [
+            "3709/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 79.82,
+          "observationIds": [
+            "3991/C1",
+            "3991/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.2,
+          "observationIds": [
+            "4460/C3",
+            "4460/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.22,
+          "observationIds": [
+            "4461/C3",
+            "4461/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.32,
+          "observationIds": [
+            "4466/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.4,
+          "observationIds": [
+            "4470/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.42,
+          "observationIds": [
+            "4471/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.44,
+          "observationIds": [
+            "4472/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.46,
+          "observationIds": [
+            "4473/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.68,
+          "observationIds": [
+            "4484/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.76,
+          "observationIds": [
+            "4488/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.78,
+          "observationIds": [
+            "4489/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.8,
+          "observationIds": [
+            "4490/C1",
+            "4490/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.54,
+          "observationIds": [
+            "4527/C1/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.58,
+          "observationIds": [
+            "4529/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.6,
+          "observationIds": [
+            "4530/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.22,
+          "observationIds": [
+            "4561/C1",
+            "4561/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.24,
+          "observationIds": [
+            "4562/C1",
+            "4562/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.26,
+          "observationIds": [
+            "4563/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.32,
+          "observationIds": [
+            "5316/C3",
+            "5316/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.4,
+          "observationIds": [
+            "5320/C3",
+            "5320/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.46,
+          "observationIds": [
+            "5323/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.64,
+          "observationIds": [
+            "5332/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.66,
+          "observationIds": [
+            "5333/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.78,
+          "observationIds": [
+            "5339/C3"
+          ],
+          "observed": true
+        }
+      ],
+      "scoreEligible": false
+    },
+    {
+      "counts": {
+        "frames": 5991,
+        "selected": 201,
+        "mono": 155,
+        "competing": 269,
+        "competingSelected": 91,
+        "alternativeSelected": 40,
+        "revisions": 203,
+        "observedSelected": 201
+      },
+      "stats": {
+        "fps": 50,
+        "ticks": 6000,
+        "deadlineSeconds": 0.2,
+        "historySeconds": 0.1,
+        "maxAngleRadians": 0.25,
+        "dropped": 26,
+        "late": 0,
+        "onTimeRays": 3552,
+        "isolatedRays": 884,
+        "footTicks": 0
+      },
+      "seedWindow": 0.2,
+      "selections": [
+        {
+          "t": 4.14,
+          "observationIds": [
+            "207/C1/1",
+            "207/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 4.28,
+          "observationIds": [
+            "214/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.12,
+          "observationIds": [
+            "506/C1",
+            "506/C2/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.28,
+          "observationIds": [
+            "514/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.3,
+          "observationIds": [
+            "515/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.32,
+          "observationIds": [
+            "516/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.34,
+          "observationIds": [
+            "517/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.64,
+          "observationIds": [
+            "532/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.7,
+          "observationIds": [
+            "535/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.34,
+          "observationIds": [
+            "617/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.42,
+          "observationIds": [
+            "621/C3",
+            "621/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.46,
+          "observationIds": [
+            "623/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.48,
+          "observationIds": [
+            "624/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.5,
+          "observationIds": [
+            "625/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.54,
+          "observationIds": [
+            "627/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.6,
+          "observationIds": [
+            "680/C3",
+            "680/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.62,
+          "observationIds": [
+            "681/C3",
+            "681/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.64,
+          "observationIds": [
+            "682/C3",
+            "682/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.66,
+          "observationIds": [
+            "683/C3",
+            "683/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.68,
+          "observationIds": [
+            "684/C3",
+            "684/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.98,
+          "observationIds": [
+            "699/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14,
+          "observationIds": [
+            "700/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.02,
+          "observationIds": [
+            "701/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.04,
+          "observationIds": [
+            "702/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.1,
+          "observationIds": [
+            "705/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.12,
+          "observationIds": [
+            "706/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.22,
+          "observationIds": [
+            "711/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.24,
+          "observationIds": [
+            "712/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.86,
+          "observationIds": [
+            "743/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.9,
+          "observationIds": [
+            "745/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.04,
+          "observationIds": [
+            "752/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.12,
+          "observationIds": [
+            "756/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.14,
+          "observationIds": [
+            "757/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.16,
+          "observationIds": [
+            "758/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.72,
+          "observationIds": [
+            "936/C3",
+            "936/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.74,
+          "observationIds": [
+            "937/C3",
+            "937/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.76,
+          "observationIds": [
+            "938/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.38,
+          "observationIds": [
+            "969/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.4,
+          "observationIds": [
+            "970/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.42,
+          "observationIds": [
+            "971/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.52,
+          "observationIds": [
+            "976/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.66,
+          "observationIds": [
+            "983/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.76,
+          "observationIds": [
+            "988/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.42,
+          "observationIds": [
+            "1271/C3/1",
+            "1271/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.44,
+          "observationIds": [
+            "1272/C3/1",
+            "1272/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.46,
+          "observationIds": [
+            "1273/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.48,
+          "observationIds": [
+            "1274/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.68,
+          "observationIds": [
+            "1284/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.7,
+          "observationIds": [
+            "1285/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.06,
+          "observationIds": [
+            "1303/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.14,
+          "observationIds": [
+            "1307/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.16,
+          "observationIds": [
+            "1308/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.22,
+          "observationIds": [
+            "1311/C3",
+            "1311/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.24,
+          "observationIds": [
+            "1312/C3",
+            "1312/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.26,
+          "observationIds": [
+            "1313/C3",
+            "1313/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.28,
+          "observationIds": [
+            "1314/C3",
+            "1314/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.3,
+          "observationIds": [
+            "1315/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.34,
+          "observationIds": [
+            "1317/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.38,
+          "observationIds": [
+            "1319/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.48,
+          "observationIds": [
+            "1324/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.5,
+          "observationIds": [
+            "1325/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.76,
+          "observationIds": [
+            "1338/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.78,
+          "observationIds": [
+            "1339/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.8,
+          "observationIds": [
+            "1340/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.82,
+          "observationIds": [
+            "1341/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.84,
+          "observationIds": [
+            "1342/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.86,
+          "observationIds": [
+            "1343/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27,
+          "observationIds": [
+            "1350/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.02,
+          "observationIds": [
+            "1351/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.04,
+          "observationIds": [
+            "1352/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.06,
+          "observationIds": [
+            "1353/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.08,
+          "observationIds": [
+            "1354/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.1,
+          "observationIds": [
+            "1355/C1",
+            "1355/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.12,
+          "observationIds": [
+            "1356/C1",
+            "1356/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.14,
+          "observationIds": [
+            "1357/C1",
+            "1357/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.2,
+          "observationIds": [
+            "1360/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.32,
+          "observationIds": [
+            "1366/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.58,
+          "observationIds": [
+            "1379/C3",
+            "1379/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.6,
+          "observationIds": [
+            "1380/C3",
+            "1380/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.62,
+          "observationIds": [
+            "1381/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.64,
+          "observationIds": [
+            "1382/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.66,
+          "observationIds": [
+            "1383/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.68,
+          "observationIds": [
+            "1384/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.7,
+          "observationIds": [
+            "1385/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.74,
+          "observationIds": [
+            "1387/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.78,
+          "observationIds": [
+            "1389/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.8,
+          "observationIds": [
+            "1390/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.92,
+          "observationIds": [
+            "1396/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.98,
+          "observationIds": [
+            "1399/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28,
+          "observationIds": [
+            "1400/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.02,
+          "observationIds": [
+            "1401/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.08,
+          "observationIds": [
+            "1404/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.1,
+          "observationIds": [
+            "1405/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.12,
+          "observationIds": [
+            "1406/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.24,
+          "observationIds": [
+            "1412/C3/1",
+            "1412/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.26,
+          "observationIds": [
+            "1413/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.28,
+          "observationIds": [
+            "1414/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.3,
+          "observationIds": [
+            "1415/C3",
+            "1415/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.32,
+          "observationIds": [
+            "1416/C3/1",
+            "1416/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.34,
+          "observationIds": [
+            "1417/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.44,
+          "observationIds": [
+            "1422/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.5,
+          "observationIds": [
+            "1425/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.52,
+          "observationIds": [
+            "1426/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.54,
+          "observationIds": [
+            "1427/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.56,
+          "observationIds": [
+            "1428/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.58,
+          "observationIds": [
+            "1429/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.6,
+          "observationIds": [
+            "1430/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.62,
+          "observationIds": [
+            "1431/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.64,
+          "observationIds": [
+            "1432/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.66,
+          "observationIds": [
+            "1433/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.68,
+          "observationIds": [
+            "1434/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.7,
+          "observationIds": [
+            "1435/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.8,
+          "observationIds": [
+            "1440/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.82,
+          "observationIds": [
+            "1441/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.84,
+          "observationIds": [
+            "1442/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.86,
+          "observationIds": [
+            "1443/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.88,
+          "observationIds": [
+            "1444/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.9,
+          "observationIds": [
+            "1445/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.96,
+          "observationIds": [
+            "1448/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.98,
+          "observationIds": [
+            "1449/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29,
+          "observationIds": [
+            "1450/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.04,
+          "observationIds": [
+            "1452/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.06,
+          "observationIds": [
+            "1453/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.08,
+          "observationIds": [
+            "1454/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.1,
+          "observationIds": [
+            "1455/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.14,
+          "observationIds": [
+            "1457/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.16,
+          "observationIds": [
+            "1458/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.18,
+          "observationIds": [
+            "1459/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.24,
+          "observationIds": [
+            "1462/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.4,
+          "observationIds": [
+            "1470/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.54,
+          "observationIds": [
+            "1477/C3",
+            "1477/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.56,
+          "observationIds": [
+            "1478/C3",
+            "1478/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.58,
+          "observationIds": [
+            "1479/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.6,
+          "observationIds": [
+            "1480/C3",
+            "1480/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.62,
+          "observationIds": [
+            "1481/C3",
+            "1481/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.64,
+          "observationIds": [
+            "1482/C3",
+            "1482/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.66,
+          "observationIds": [
+            "1483/C3",
+            "1483/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.68,
+          "observationIds": [
+            "1484/C3",
+            "1484/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.7,
+          "observationIds": [
+            "1485/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.8,
+          "observationIds": [
+            "1490/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.82,
+          "observationIds": [
+            "1491/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.84,
+          "observationIds": [
+            "1492/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.86,
+          "observationIds": [
+            "1493/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.04,
+          "observationIds": [
+            "1502/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.06,
+          "observationIds": [
+            "1503/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.08,
+          "observationIds": [
+            "1504/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.16,
+          "observationIds": [
+            "1508/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.24,
+          "observationIds": [
+            "1512/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.34,
+          "observationIds": [
+            "1517/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.4,
+          "observationIds": [
+            "1520/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.42,
+          "observationIds": [
+            "1521/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.44,
+          "observationIds": [
+            "1522/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.46,
+          "observationIds": [
+            "1523/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.5,
+          "observationIds": [
+            "1525/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.62,
+          "observationIds": [
+            "1531/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.64,
+          "observationIds": [
+            "1532/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.66,
+          "observationIds": [
+            "1533/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.68,
+          "observationIds": [
+            "1534/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.7,
+          "observationIds": [
+            "1535/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.72,
+          "observationIds": [
+            "1536/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.74,
+          "observationIds": [
+            "1537/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.76,
+          "observationIds": [
+            "1538/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.42,
+          "observationIds": [
+            "1671/C3",
+            "1671/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.5,
+          "observationIds": [
+            "1675/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.54,
+          "observationIds": [
+            "1677/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.68,
+          "observationIds": [
+            "3134/C1/1",
+            "3134/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.76,
+          "observationIds": [
+            "3138/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.78,
+          "observationIds": [
+            "3139/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 63.06,
+          "observationIds": [
+            "3153/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.04,
+          "observationIds": [
+            "3702/C3",
+            "3702/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.06,
+          "observationIds": [
+            "3703/C3",
+            "3703/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.08,
+          "observationIds": [
+            "3704/C3",
+            "3704/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.1,
+          "observationIds": [
+            "3705/C3",
+            "3705/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.16,
+          "observationIds": [
+            "3708/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.18,
+          "observationIds": [
+            "3709/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 79.82,
+          "observationIds": [
+            "3991/C1",
+            "3991/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.46,
+          "observationIds": [
+            "4173/C1/1",
+            "4173/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.48,
+          "observationIds": [
+            "4174/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.2,
+          "observationIds": [
+            "4460/C3",
+            "4460/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.22,
+          "observationIds": [
+            "4461/C3",
+            "4461/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.32,
+          "observationIds": [
+            "4466/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.4,
+          "observationIds": [
+            "4470/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.42,
+          "observationIds": [
+            "4471/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.44,
+          "observationIds": [
+            "4472/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.46,
+          "observationIds": [
+            "4473/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.68,
+          "observationIds": [
+            "4484/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.76,
+          "observationIds": [
+            "4488/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.78,
+          "observationIds": [
+            "4489/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.8,
+          "observationIds": [
+            "4490/C1",
+            "4490/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.54,
+          "observationIds": [
+            "4527/C1/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.58,
+          "observationIds": [
+            "4529/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.6,
+          "observationIds": [
+            "4530/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.22,
+          "observationIds": [
+            "4561/C1",
+            "4561/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.24,
+          "observationIds": [
+            "4562/C1",
+            "4562/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.26,
+          "observationIds": [
+            "4563/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.32,
+          "observationIds": [
+            "5316/C3",
+            "5316/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.4,
+          "observationIds": [
+            "5320/C3",
+            "5320/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.46,
+          "observationIds": [
+            "5323/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.64,
+          "observationIds": [
+            "5332/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.66,
+          "observationIds": [
+            "5333/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.78,
+          "observationIds": [
+            "5339/C3"
+          ],
+          "observed": true
+        }
+      ],
+      "scoreEligible": false
+    },
+    {
+      "counts": {
+        "frames": 5991,
+        "selected": 209,
+        "mono": 163,
+        "competing": 269,
+        "competingSelected": 92,
+        "alternativeSelected": 40,
+        "revisions": 217,
+        "observedSelected": 209
+      },
+      "stats": {
+        "fps": 50,
+        "ticks": 6000,
+        "deadlineSeconds": 0.2,
+        "historySeconds": 0.1,
+        "maxAngleRadians": 0.25,
+        "dropped": 26,
+        "late": 0,
+        "onTimeRays": 3552,
+        "isolatedRays": 884,
+        "footTicks": 0
+      },
+      "seedWindow": 0.25,
+      "selections": [
+        {
+          "t": 4.14,
+          "observationIds": [
+            "207/C1/1",
+            "207/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 4.28,
+          "observationIds": [
+            "214/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.12,
+          "observationIds": [
+            "506/C1",
+            "506/C2/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.28,
+          "observationIds": [
+            "514/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.3,
+          "observationIds": [
+            "515/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.32,
+          "observationIds": [
+            "516/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.34,
+          "observationIds": [
+            "517/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.64,
+          "observationIds": [
+            "532/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 10.7,
+          "observationIds": [
+            "535/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.34,
+          "observationIds": [
+            "617/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.42,
+          "observationIds": [
+            "621/C3",
+            "621/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.46,
+          "observationIds": [
+            "623/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.48,
+          "observationIds": [
+            "624/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.5,
+          "observationIds": [
+            "625/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 12.54,
+          "observationIds": [
+            "627/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.6,
+          "observationIds": [
+            "680/C3",
+            "680/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.62,
+          "observationIds": [
+            "681/C3",
+            "681/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.64,
+          "observationIds": [
+            "682/C3",
+            "682/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.66,
+          "observationIds": [
+            "683/C3",
+            "683/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.68,
+          "observationIds": [
+            "684/C3",
+            "684/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 13.98,
+          "observationIds": [
+            "699/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14,
+          "observationIds": [
+            "700/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.02,
+          "observationIds": [
+            "701/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.04,
+          "observationIds": [
+            "702/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.1,
+          "observationIds": [
+            "705/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.12,
+          "observationIds": [
+            "706/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.22,
+          "observationIds": [
+            "711/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.24,
+          "observationIds": [
+            "712/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.86,
+          "observationIds": [
+            "743/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 14.9,
+          "observationIds": [
+            "745/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.04,
+          "observationIds": [
+            "752/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.12,
+          "observationIds": [
+            "756/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.14,
+          "observationIds": [
+            "757/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 15.16,
+          "observationIds": [
+            "758/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.72,
+          "observationIds": [
+            "936/C3",
+            "936/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.74,
+          "observationIds": [
+            "937/C3",
+            "937/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 18.76,
+          "observationIds": [
+            "938/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.38,
+          "observationIds": [
+            "969/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.4,
+          "observationIds": [
+            "970/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.42,
+          "observationIds": [
+            "971/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.52,
+          "observationIds": [
+            "976/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.66,
+          "observationIds": [
+            "983/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 19.76,
+          "observationIds": [
+            "988/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.42,
+          "observationIds": [
+            "1271/C3/1",
+            "1271/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.44,
+          "observationIds": [
+            "1272/C3/1",
+            "1272/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.46,
+          "observationIds": [
+            "1273/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.48,
+          "observationIds": [
+            "1274/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.68,
+          "observationIds": [
+            "1284/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 25.7,
+          "observationIds": [
+            "1285/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.06,
+          "observationIds": [
+            "1303/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.14,
+          "observationIds": [
+            "1307/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.16,
+          "observationIds": [
+            "1308/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.22,
+          "observationIds": [
+            "1311/C3",
+            "1311/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.24,
+          "observationIds": [
+            "1312/C3",
+            "1312/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.26,
+          "observationIds": [
+            "1313/C3",
+            "1313/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.28,
+          "observationIds": [
+            "1314/C3",
+            "1314/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.3,
+          "observationIds": [
+            "1315/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.34,
+          "observationIds": [
+            "1317/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.38,
+          "observationIds": [
+            "1319/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.48,
+          "observationIds": [
+            "1324/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.5,
+          "observationIds": [
+            "1325/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.76,
+          "observationIds": [
+            "1338/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.78,
+          "observationIds": [
+            "1339/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.8,
+          "observationIds": [
+            "1340/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.82,
+          "observationIds": [
+            "1341/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.84,
+          "observationIds": [
+            "1342/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 26.86,
+          "observationIds": [
+            "1343/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27,
+          "observationIds": [
+            "1350/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.02,
+          "observationIds": [
+            "1351/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.04,
+          "observationIds": [
+            "1352/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.06,
+          "observationIds": [
+            "1353/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.08,
+          "observationIds": [
+            "1354/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.1,
+          "observationIds": [
+            "1355/C1",
+            "1355/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.12,
+          "observationIds": [
+            "1356/C1",
+            "1356/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.14,
+          "observationIds": [
+            "1357/C1",
+            "1357/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.2,
+          "observationIds": [
+            "1360/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.32,
+          "observationIds": [
+            "1366/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.58,
+          "observationIds": [
+            "1379/C3",
+            "1379/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.6,
+          "observationIds": [
+            "1380/C3",
+            "1380/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.62,
+          "observationIds": [
+            "1381/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.64,
+          "observationIds": [
+            "1382/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.66,
+          "observationIds": [
+            "1383/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.68,
+          "observationIds": [
+            "1384/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.7,
+          "observationIds": [
+            "1385/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.74,
+          "observationIds": [
+            "1387/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.78,
+          "observationIds": [
+            "1389/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.8,
+          "observationIds": [
+            "1390/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.92,
+          "observationIds": [
+            "1396/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 27.98,
+          "observationIds": [
+            "1399/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28,
+          "observationIds": [
+            "1400/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.02,
+          "observationIds": [
+            "1401/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.08,
+          "observationIds": [
+            "1404/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.1,
+          "observationIds": [
+            "1405/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.12,
+          "observationIds": [
+            "1406/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.24,
+          "observationIds": [
+            "1412/C3/1",
+            "1412/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.26,
+          "observationIds": [
+            "1413/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.28,
+          "observationIds": [
+            "1414/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.3,
+          "observationIds": [
+            "1415/C3",
+            "1415/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.32,
+          "observationIds": [
+            "1416/C3/1",
+            "1416/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.34,
+          "observationIds": [
+            "1417/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.44,
+          "observationIds": [
+            "1422/C4/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.5,
+          "observationIds": [
+            "1425/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.52,
+          "observationIds": [
+            "1426/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.54,
+          "observationIds": [
+            "1427/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.56,
+          "observationIds": [
+            "1428/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.58,
+          "observationIds": [
+            "1429/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.6,
+          "observationIds": [
+            "1430/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.62,
+          "observationIds": [
+            "1431/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.64,
+          "observationIds": [
+            "1432/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.66,
+          "observationIds": [
+            "1433/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.68,
+          "observationIds": [
+            "1434/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.7,
+          "observationIds": [
+            "1435/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.8,
+          "observationIds": [
+            "1440/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.82,
+          "observationIds": [
+            "1441/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.84,
+          "observationIds": [
+            "1442/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.86,
+          "observationIds": [
+            "1443/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.88,
+          "observationIds": [
+            "1444/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.9,
+          "observationIds": [
+            "1445/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.96,
+          "observationIds": [
+            "1448/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 28.98,
+          "observationIds": [
+            "1449/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29,
+          "observationIds": [
+            "1450/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.04,
+          "observationIds": [
+            "1452/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.06,
+          "observationIds": [
+            "1453/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.08,
+          "observationIds": [
+            "1454/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.1,
+          "observationIds": [
+            "1455/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.14,
+          "observationIds": [
+            "1457/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.16,
+          "observationIds": [
+            "1458/C3/2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.18,
+          "observationIds": [
+            "1459/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.24,
+          "observationIds": [
+            "1462/C4/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.4,
+          "observationIds": [
+            "1470/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.54,
+          "observationIds": [
+            "1477/C3",
+            "1477/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.56,
+          "observationIds": [
+            "1478/C3",
+            "1478/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.58,
+          "observationIds": [
+            "1479/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.6,
+          "observationIds": [
+            "1480/C3",
+            "1480/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.62,
+          "observationIds": [
+            "1481/C3",
+            "1481/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.64,
+          "observationIds": [
+            "1482/C3",
+            "1482/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.66,
+          "observationIds": [
+            "1483/C3",
+            "1483/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.68,
+          "observationIds": [
+            "1484/C3",
+            "1484/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.7,
+          "observationIds": [
+            "1485/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.8,
+          "observationIds": [
+            "1490/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.82,
+          "observationIds": [
+            "1491/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.84,
+          "observationIds": [
+            "1492/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 29.86,
+          "observationIds": [
+            "1493/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.04,
+          "observationIds": [
+            "1502/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.06,
+          "observationIds": [
+            "1503/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.08,
+          "observationIds": [
+            "1504/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.16,
+          "observationIds": [
+            "1508/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.24,
+          "observationIds": [
+            "1512/C3/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.34,
+          "observationIds": [
+            "1517/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.4,
+          "observationIds": [
+            "1520/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.42,
+          "observationIds": [
+            "1521/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.44,
+          "observationIds": [
+            "1522/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.46,
+          "observationIds": [
+            "1523/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.5,
+          "observationIds": [
+            "1525/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.62,
+          "observationIds": [
+            "1531/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.64,
+          "observationIds": [
+            "1532/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.66,
+          "observationIds": [
+            "1533/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.68,
+          "observationIds": [
+            "1534/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.7,
+          "observationIds": [
+            "1535/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.72,
+          "observationIds": [
+            "1536/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.74,
+          "observationIds": [
+            "1537/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 30.76,
+          "observationIds": [
+            "1538/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.42,
+          "observationIds": [
+            "1671/C3",
+            "1671/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.5,
+          "observationIds": [
+            "1675/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 33.54,
+          "observationIds": [
+            "1677/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.68,
+          "observationIds": [
+            "3134/C1/1",
+            "3134/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.76,
+          "observationIds": [
+            "3138/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 62.78,
+          "observationIds": [
+            "3139/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 63.06,
+          "observationIds": [
+            "3153/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.04,
+          "observationIds": [
+            "3702/C3",
+            "3702/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.06,
+          "observationIds": [
+            "3703/C3",
+            "3703/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.08,
+          "observationIds": [
+            "3704/C3",
+            "3704/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.1,
+          "observationIds": [
+            "3705/C3",
+            "3705/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.16,
+          "observationIds": [
+            "3708/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 74.18,
+          "observationIds": [
+            "3709/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 79.82,
+          "observationIds": [
+            "3991/C1",
+            "3991/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.26,
+          "observationIds": [
+            "4163/C1/1",
+            "4163/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.28,
+          "observationIds": [
+            "4164/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.3,
+          "observationIds": [
+            "4165/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.32,
+          "observationIds": [
+            "4166/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.36,
+          "observationIds": [
+            "4168/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.38,
+          "observationIds": [
+            "4169/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.4,
+          "observationIds": [
+            "4170/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.42,
+          "observationIds": [
+            "4171/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.44,
+          "observationIds": [
+            "4172/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 83.46,
+          "observationIds": [
+            "4173/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.2,
+          "observationIds": [
+            "4460/C3",
+            "4460/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.22,
+          "observationIds": [
+            "4461/C3",
+            "4461/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.32,
+          "observationIds": [
+            "4466/C3"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.4,
+          "observationIds": [
+            "4470/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.42,
+          "observationIds": [
+            "4471/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.44,
+          "observationIds": [
+            "4472/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.46,
+          "observationIds": [
+            "4473/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.68,
+          "observationIds": [
+            "4484/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.76,
+          "observationIds": [
+            "4488/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.78,
+          "observationIds": [
+            "4489/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 89.8,
+          "observationIds": [
+            "4490/C1",
+            "4490/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.54,
+          "observationIds": [
+            "4527/C1/1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.58,
+          "observationIds": [
+            "4529/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 90.6,
+          "observationIds": [
+            "4530/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.22,
+          "observationIds": [
+            "4561/C1",
+            "4561/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.24,
+          "observationIds": [
+            "4562/C1",
+            "4562/C2"
+          ],
+          "observed": true
+        },
+        {
+          "t": 91.26,
+          "observationIds": [
+            "4563/C1"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.32,
+          "observationIds": [
+            "5316/C3",
+            "5316/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.4,
+          "observationIds": [
+            "5320/C3",
+            "5320/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.46,
+          "observationIds": [
+            "5323/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.64,
+          "observationIds": [
+            "5332/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 106.66,
+          "observationIds": [
+            "5333/C4"
+          ],
+          "observed": true
+        },
+        {
+          "t": 107.02,
+          "observationIds": [
+            "5351/C3"
+          ],
+          "observed": true
+        }
+      ],
+      "scoreEligible": false
+    }
+  ],
+  "independentGroundTruth": false,
+  "scoreEligible": false
+}

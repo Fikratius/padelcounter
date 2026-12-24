@@ -1,0 +1,42 @@
+[
+  {
+    "seedWindow": 0.1,
+    "selected": 151,
+    "runs": 28,
+    "longestSeconds": 0.9200000000000017,
+    "supportedRuns": 10,
+    "scoreEligible": false
+  },
+  {
+    "seedWindow": 0.1,
+    "selected": 192,
+    "runs": 37,
+    "longestSeconds": 0.46000000000000085,
+    "supportedRuns": 15,
+    "scoreEligible": false
+  },
+  {
+    "seedWindow": 0.15,
+    "selected": 199,
+    "runs": 38,
+    "longestSeconds": 1,
+    "supportedRuns": 14,
+    "scoreEligible": false
+  },
+  {
+    "seedWindow": 0.2,
+    "selected": 201,
+    "runs": 39,
+    "longestSeconds": 1,
+    "supportedRuns": 14,
+    "scoreEligible": false
+  },
+  {
+    "seedWindow": 0.25,
+    "selected": 209,
+    "runs": 39,
+    "longestSeconds": 1,
+    "supportedRuns": 15,
+    "scoreEligible": false
+  }
+]
