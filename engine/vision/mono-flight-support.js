@@ -20,7 +20,9 @@ function fitMonoFlight(rows){
  for(const phase of [0,1]){
   const train=samples.filter(q=>q.i%3!==phase),test=samples.filter(q=>q.i%3===phase);
   const f=solve(train,t,null,false);
-  if(!f||f.sigma>.25||f.chi>2.5||f.peak>4||Math.max(f.positionSigma(start),f.positionSigma(end))>.35)return {status:'depth_or_residual'};
+  if(!f)return {status:'depth_or_residual',reason:'solver_failed'};
+  const failures=[];if(f.sigma>.25)failures.push('fit_sigma');if(f.chi>2.5)failures.push('chi');if(f.peak>4)failures.push('peak');if(Math.max(f.positionSigma(start),f.positionSigma(end))>.35)failures.push('endpoint_sigma');
+  if(failures.length)return {status:'depth_or_residual',reason:failures.join('+')};
   const er=Math.sqrt(test.reduce((sum,q)=>sum+residual(f,t,q)**2,0)/test.length);
   if(er>2.5)return {status:'holdout'};
   for(let i=0;i<=12;i++){
@@ -40,7 +42,7 @@ function fitMonoFlight(rows){
 }
 function createMonoFlightSupport(){
  let rows=[],last=-Infinity,lastScan=-Infinity;
- const counts={scans:0},events=[];
+ const counts={scans:0},events=[],rejections={};
  function push(f){
   if(!finite(f.t)||f.t<=last||!finite(f.readyAt)||f.readyAt<f.t)throw Error('invalid mono support clock');
   last=f.t;
@@ -51,9 +53,9 @@ function createMonoFlightSupport(){
   if(rows.length<8||f.t-rows[0].t<.18-1e-8||f.t-lastScan<.10-1e-8)return null;
   lastScan=f.t;counts.scans++;
   const q=fitMonoFlight(rows);counts[q.status]=(counts[q.status]??0)+1;
-  if(q.status!=='flight_hypothesis')return null;
+  if(q.status!=='flight_hypothesis'){const k=q.reason??q.status;rejections[k]=(rejections[k]??0)+1;return null;}
   events.push(q);return q;
  }
- return {push,report:()=>({counts:{...counts},events:events.slice(),scoreEligible:false})};
+ return {push,report:()=>({counts:{...counts},rejections:{...rejections},events:events.slice(),scoreEligible:false})};
 }
 module.exports={fitMonoFlight,createMonoFlightSupport};
