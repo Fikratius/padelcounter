@@ -186,22 +186,25 @@ function risingDeparture(path,previous) {
     method:partial?'partial_retry':'rising_stereo_departure'}};
 }
 
-function serveWindows(ball, poses, trace=null, cursor=null) {
+function serveWindows(ball, poses, trace=null, cursor=null, diagnostics=null) {
   // The replay appends rays in capture order. A delayed pose can affect
   // an older formation, in which case scan again from the beginning.
   const resume=cursor?.ball===ball && cursor.poses===poses &&
     !(poses[cursor.poseCount]?.t<=cursor.lastTime);
+  const counts=resume&&cursor.serveDiagnostics?{...cursor.serveDiagnostics}:{observations:0,skipped:0,geometryRejected:0,shortCandidates:0,fitRejected:0,formationRejected:0,retryRejected:0,accepted:0};
   const starts = resume?cursor.starts.slice():[];
   let skipUntil = resume?cursor.skipUntil:-Infinity;
   for (let i=resume?cursor.count:0; i<ball.length; i++) {
     const p = ball[i];
-    if (p.t<skipUntil) continue;
+    counts.observations++;
+    if (p.t<skipUntil) {counts.skipped++;continue;}
     const previous=starts.at(-1);
     const side=p.side;
     const short=shortDeparture(ball,i);
     const couldRetry=previous?.side===side && previous.attempts.length===1 &&
       p.t-previous.start<=MAX_RETRY_SECONDS+HISTORY_SECONDS;
-    if (!short && !(p.d>0 && p.d<11 && (p.d<=4.5 || couldRetry))) continue;
+    if (!short && !(p.d>0 && p.d<11 && (p.d<=4.5 || couldRetry))) {counts.geometryRejected++;continue;}
+    if(short)counts.shortCandidates++;
     const path = [];
     for (let j=i; j>=0 && p.t-ball[j].t<=HISTORY_SECONDS; j--) {
       const q = ball[j];
@@ -213,12 +216,12 @@ function serveWindows(ball, poses, trace=null, cursor=null) {
       const players = formation(poses,start,p.t,side,fit);
       const retry=players && previous && flank(previous)*(fit.x ?? players.serverX)>0 &&
         retryPossible(previous,side,start,ball);
-      if (fit.method==='partial_retry' && !retry) return false;
+      if (fit.method==='partial_retry' && !retry) {counts.retryRejected++;return false;}
       const projectedX=fit.x==null?null:round(fit.x);
       if (trace) trace.push({start,side,end:p.t,stage:players?'accepted':'formation',
         speed:round(fit.speed),originX:projectedX,targetX:round(fit.target),
         ...(fit.method?{method:fit.method}:{})});
-      if (!players) return false;
+      if (!players) {counts.formationRejected++;return false;}
       const attempt = {start,side,...players,rayIds:path.flatMap(q=>q.ids),
         observedUntil:p.t,closingSpeed:round(fit.speed),projectedX,
         ...(fit.method?{method:fit.method}:{}),
@@ -228,12 +231,13 @@ function serveWindows(ball, poses, trace=null, cursor=null) {
       // proposed rally. Do not merge if an intervening return was tracked.
       const attempts = retry ? starts.pop().attempts : [];
       starts.push({...attempt,attempts:[...attempts,attempt]});
+      counts.accepted++;
       skipUntil = p.t+1;
       return true;
     }
     if (short || p.d>4.5) {
       const candidate=short ?? risingDeparture(path,previous);
-      if (candidate) accept(candidate.path,candidate.fit);
+      if (candidate) accept(candidate.path,candidate.fit);else counts.fitRejected++;
       continue;
     }
     // Test suffixes in case a preparation bounce or a stray detection
@@ -242,15 +246,17 @@ function serveWindows(ball, poses, trace=null, cursor=null) {
     while (path.length>=5) {
       const fit = departure(path);
       if (fit && accept(path,fit)) break;
+      if(!fit)counts.fitRejected++;
       path.shift();
     }
     if (path.length<5 && full.length>=12) {
       const candidate=risingDeparture(full,previous);
-      if (candidate) accept(candidate.path,candidate.fit);
+      if (candidate) accept(candidate.path,candidate.fit);else counts.fitRejected++;
     }
   }
   if(cursor)Object.assign(cursor,{ball,poses,count:ball.length,poseCount:poses.length,
-    lastTime:ball.at(-1)?.t,starts,skipUntil});
+    lastTime:ball.at(-1)?.t,starts,skipUntil,serveDiagnostics:counts});
+  if(diagnostics)Object.assign(diagnostics,counts);
   return starts;
 }
 

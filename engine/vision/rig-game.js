@@ -193,7 +193,8 @@ function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
 }
 function analyzeObservations({ball,poses,ambiguous,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
- const starts=departures?serveWindows(ball,poses,null,cursor):serviceWindows(ball,poses);
+ const serveDiagnostics={};
+ const starts=departures?serveWindows(ball,poses,null,cursor,serveDiagnostics):serviceWindows(ball,poses);
  const rallies=[];
  for(const [i,window] of starts.entries()){
   if(window.start<=closedThrough)continue;
@@ -231,6 +232,6 @@ function analyzeObservations({ball,poses,ambiguous,end},{allowMonoNet,departures
   rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
- return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous}};
+ return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,serveWindows:starts.length,serveDiagnostics}};
 }
 module.exports={auditPhysicalEndings,observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};
