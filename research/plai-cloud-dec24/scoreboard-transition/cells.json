@@ -1,0 +1,1772 @@
+{
+  "layout": {
+    "games_top": [
+      385,
+      49,
+      32,
+      28
+    ],
+    "games_bottom": [
+      385,
+      89,
+      32,
+      28
+    ],
+    "points_top": [
+      435,
+      49,
+      42,
+      28
+    ],
+    "points_bottom": [
+      435,
+      89,
+      42,
+      28
+    ]
+  },
+  "rows": [
+    {
+      "t": 384.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 384.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 384.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 384.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 385.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 385.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 385.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 385.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 386.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 386.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 386.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 386.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 387.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 387.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 387.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 387.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 388.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 388.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.4375
+          }
+        ]
+      }
+    },
+    {
+      "t": 388.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 388.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 389.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 389.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.14453125
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 389.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 97.94921875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 389.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 97.8515625
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 390.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 390.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 390.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 390.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 391.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ]
+      }
+    },
+    {
+      "t": 391.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 99.31640625
+          }
+        ]
+      }
+    },
+    {
+      "t": 391.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 99.31640625
+          }
+        ]
+      }
+    },
+    {
+      "t": 391.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 99.12109375
+          }
+        ]
+      }
+    },
+    {
+      "t": 392.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 392.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.609375
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 392.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 392.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 393.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 393.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 393.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 393.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 394.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 394.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 394.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 394.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 395.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 395.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 395.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 395.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 98.828125
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 98.2421875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.92578125
+          }
+        ]
+      }
+    },
+    {
+      "t": 396.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 396.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 396.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 396.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 397.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 397.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 397.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 397.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 398.0,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 398.25,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 398.5,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    },
+    {
+      "t": 398.75,
+      "fields": {
+        "games_top": [
+          {
+            "text": "0",
+            "confidence": 100.0
+          }
+        ],
+        "games_bottom": [
+          {
+            "text": "0",
+            "confidence": 99.4140625
+          }
+        ],
+        "points_top": [
+          {
+            "text": "30",
+            "confidence": 99.51171875
+          }
+        ],
+        "points_bottom": [
+          {
+            "text": "15",
+            "confidence": 98.6328125
+          }
+        ]
+      }
+    }
+  ],
+  "referenceVerified": false,
+  "independentOfReferee": true
+}
