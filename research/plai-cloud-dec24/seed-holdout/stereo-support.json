@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "added": {
+      "episodes": 86,
+      "baseline": {
+        "mono": 0,
+        "sameHalfStereo": 0,
+        "mixedHalf": 0
+      },
+      "experimental": {
+        "mono": 75,
+        "sameHalfStereo": 11,
+        "mixedHalf": 0
+      }
+    },
+    "removed": {
+      "episodes": 38,
+      "baseline": {
+        "mono": 32,
+        "sameHalfStereo": 6,
+        "mixedHalf": 0
+      },
+      "experimental": {
+        "mono": 0,
+        "sameHalfStereo": 0,
+        "mixedHalf": 0
+      }
+    },
+    "changed": {
+      "episodes": 25,
+      "baseline": {
+        "mono": 25,
+        "sameHalfStereo": 0,
+        "mixedHalf": 0
+      },
+      "experimental": {
+        "mono": 23,
+        "sameHalfStereo": 2,
+        "mixedHalf": 0
+      }
+    }
+  },
+  "independentGroundTruth": false,
+  "scoreEligible": false
+}
