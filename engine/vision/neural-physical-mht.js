@@ -24,8 +24,9 @@ module.exports=(function moduleBody(){
    const q=uniqueStereo([a,b],{allowOutside});if(q&&[a,b].every(r=>visible(q.xyz,r,cm)))out.push({rs:[a,b],q});
   }return out;
  }
- function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,offlineRevisions=false,sourcePriorWeight=0,rapidSurfaceTransitions=false,courtTopology=false,advancedPhysics=false,courtGeometry={},mountSide=0,mountGap=.015,mountDepth=.06}={},carry=null){
+ function run(frames,{asOf,beam=24,maxGap=.5,neuralWeight=.8,embeddingWeight=.25,margin=.5,maxPerCamera=8,maxFrames=300,context=[],reidRequests=[],lag=.5,retainStereoSeeds=false,seedWindow=.10,offlineRevisions=false,sourcePriorWeight=0,rapidSurfaceTransitions=false,courtTopology=false,advancedPhysics=false,courtGeometry={},mountSide=0,mountGap=.015,mountDepth=.06}={},carry=null){
   if(!Array.isArray(frames)||!finite(asOf)||!Number.isInteger(beam)||beam<6||beam>48||!(maxGap>=.15&&maxGap<=.5)||!(neuralWeight>=0&&neuralWeight<=2)||!(embeddingWeight>=0&&embeddingWeight<=1)||!(margin>0)||!Number.isInteger(maxPerCamera)||maxPerCamera<2||maxPerCamera>12||!Number.isInteger(maxFrames)||maxFrames<4||maxFrames>1000||frames.length>maxFrames||frames.some((f,i)=>!finite(f.t)||(i&&f.t<=frames[i-1].t)))throw Error('invalid neural MHT limits or clock');
+  if(!finite(seedWindow)||seedWindow<.10||seedWindow>.25)throw Error('invalid seed window');
   if(!finite(sourcePriorWeight)||sourcePriorWeight<0||sourcePriorWeight>1)throw Error("invalid source prior weight");
   if(!(lag>=.2&&lag<=.5))throw Error('invalid retrospective lag');
   if(!Array.isArray(reidRequests)||reidRequests.length>32)throw Error('invalid reid requests');
@@ -70,7 +71,7 @@ module.exports=(function moduleBody(){
    const next=[];
    // Seed multiple spatial candidates from two measured stereo fixes.
    for(const h of pairs)for(const a of seeds){
-    const d=t-a.t;if(d<.008||d>.10)continue;
+    const d=t-a.t;if(d<.008||d>seedWindow)continue;
     const v=h.q.xyz.map((x,i)=>(x-a.q.xyz[i])/d-(i===2?4.905*d:0));if(norm(v)>45)continue;
     const sp=Math.max(.015,h.q.sigma),sv=Math.max(.75,Math.hypot(sp,a.q.sigma)/d);if(sv>20)continue;
     const e=evidence(h.rs,t,a.bank,f.sourceNeuralPrior);
@@ -105,7 +106,7 @@ module.exports=(function moduleBody(){
    const fresh=pairs.map(h=>{const e=evidence(h.rs,t,{},f.sourceNeuralPrior);return {id:++serial,t,q:h.q,bank:e.bank,rank:e.value,path:entry(t,h.rs)};}).sort((a,b)=>b.rank-a.rank);
    // A missing frame is not proof of ball disappearance. Preserve measured
    // seed pairs for at most 100ms, without inventing rays or linking identity.
-   const old=retainStereoSeeds?seeds.filter(a=>t-a.t<=.10+eps).sort((a,b)=>b.t-a.t||b.rank-a.rank):[];
+   const old=retainStereoSeeds?seeds.filter(a=>t-a.t<=seedWindow+eps).sort((a,b)=>b.t-a.t||b.rank-a.rank):[];
    seeds=[...fresh,...old].slice(0,beam);
    states=rank(next);last=t;
    // Keep bounded retrospective path context, not 73 minutes in each beam state.
