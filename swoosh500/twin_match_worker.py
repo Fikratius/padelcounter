@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ def run(scene, people, weights, calibration, out, start, near_team, mount):
     for name in ('C1.mp4','C2.mp4','C3.mp4','C4.mp4','clock.json','video.json'):
         (pixels / name).hardlink_to(rendered / name)
     cnn, feet, tracks = (out / n for n in ('cnn.jsonl','feet.json','tracks.jsonl'))
-    call(sys.executable, '-m', 'benchmark.twin.detector', str(pixels), weights, str(cnn), '--feet', str(feet))
+    call(sys.executable, '-m', 'benchmark.twin.detector', str(pixels), weights, str(cnn), '--feet', str(feet), *(['--candidates',str(out/'candidates.json')] if os.environ.get('SWOOSH_TOPK_SHADOW')=='1' else []))
     call(sys.executable, '-m', 'benchmark.twin.reacquire', str(pixels), str(cnn), str(tracks))
     hashes = {}
     for mode in ('refined','strict'):

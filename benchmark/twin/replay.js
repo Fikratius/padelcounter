@@ -85,6 +85,8 @@ function buildDevice(video, clocks, tracks, start, feet = [], calibration=null) 
           Math.abs(capture - tick) > .49 / fps) throw Error('invalid packet clock at tick ' + i);
       if (!delivered) { stats.dropped++; return; }
       if (arrival > deadline) { stats.late++; return; }
+      const alternatives=Array.isArray(point)&&Array.isArray(point[0])?point:point.length===0?[]:[point];
+      alternatives.forEach((point,k)=>{
       if (!vector(point, 3)) throw Error('invalid detection at tick ' + i);
       const [u,v,p] = point;
       if (p === 0) return;
@@ -92,8 +94,9 @@ function buildDevice(video, clocks, tracks, start, feet = [], calibration=null) 
       const c = cameras[j];
       raw.push({camera:c.id, side:c.side, origin:origin(c), direction:direction(c,u,v,video),
         angularSigma:sigma(j,p) / Math.min(c.fx,c.fy),
-        observationId:i + '/' + c.name, provenance:'input_ray', probability:p,
+        observationId:i + '/' + c.name + (k?'/'+k:''), provenance:'input_ray', probability:p,
         capturedAt:start + capture, receivedAt:start + arrival, readyAt});
+      });
     });
     // Only earlier ticks can corroborate an observation. Their own packet
     // deadlines have already elapsed by this frame's release time.
