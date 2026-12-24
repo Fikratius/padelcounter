@@ -1,0 +1,1175 @@
+{
+  "standard": {
+    "counts": {
+      "frames": 5991,
+      "selected": 21,
+      "mono": 1,
+      "competing": 93,
+      "competingSelected": 5,
+      "alternativeSelected": 0,
+      "revisions": 44,
+      "observedSelected": 21
+    },
+    "stats": {
+      "fps": 50,
+      "ticks": 6000,
+      "deadlineSeconds": 0.2,
+      "historySeconds": 0.1,
+      "maxAngleRadians": 0.25,
+      "dropped": 26,
+      "late": 0,
+      "onTimeRays": 2297,
+      "isolatedRays": 713,
+      "footTicks": 0
+    },
+    "seedWindow": 0.15,
+    "gateMode": "standard",
+    "gateStats": {
+      "rescued": 0,
+      "forecastFrames": 0,
+      "admitted": 879
+    },
+    "selections": [
+      {
+        "t": 32.02,
+        "observationIds": [
+          "1601/C1",
+          "1601/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.04,
+        "observationIds": [
+          "1602/C1",
+          "1602/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.06,
+        "observationIds": [
+          "1603/C1",
+          "1603/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.08,
+        "observationIds": [
+          "1604/C1",
+          "1604/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.1,
+        "observationIds": [
+          "1605/C1",
+          "1605/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.12,
+        "observationIds": [
+          "1606/C1",
+          "1606/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.14,
+        "observationIds": [
+          "1607/C1",
+          "1607/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.16,
+        "observationIds": [
+          "1608/C1",
+          "1608/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.18,
+        "observationIds": [
+          "1609/C1",
+          "1609/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.34,
+        "observationIds": [
+          "2217/C1",
+          "2217/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.36,
+        "observationIds": [
+          "2218/C1",
+          "2218/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.44,
+        "observationIds": [
+          "2222/C1",
+          "2222/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.46,
+        "observationIds": [
+          "2223/C1",
+          "2223/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.72,
+        "observationIds": [
+          "2286/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.94,
+        "observationIds": [
+          "4047/C1",
+          "4047/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.96,
+        "observationIds": [
+          "4048/C1",
+          "4048/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.98,
+        "observationIds": [
+          "4049/C1",
+          "4049/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81,
+        "observationIds": [
+          "4050/C1",
+          "4050/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.02,
+        "observationIds": [
+          "4051/C1",
+          "4051/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.04,
+        "observationIds": [
+          "4052/C1",
+          "4052/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.06,
+        "observationIds": [
+          "4053/C1",
+          "4053/C2"
+        ],
+        "observed": true
+      }
+    ],
+    "continuity": {
+      "runs": 4,
+      "longestSeconds": 0.1599999999999966,
+      "supportedRuns": 2,
+      "scoreEligible": false
+    },
+    "scoreEligible": false
+  },
+  "global": {
+    "counts": {
+      "frames": 5991,
+      "selected": 59,
+      "mono": 38,
+      "competing": 93,
+      "competingSelected": 8,
+      "alternativeSelected": 2,
+      "revisions": 24,
+      "observedSelected": 59
+    },
+    "stats": {
+      "fps": 50,
+      "ticks": 6000,
+      "deadlineSeconds": 0.2,
+      "historySeconds": 0.1,
+      "maxAngleRadians": 0.25,
+      "dropped": 26,
+      "late": 0,
+      "onTimeRays": 2297,
+      "isolatedRays": 713,
+      "footTicks": 0
+    },
+    "seedWindow": 0.15,
+    "gateMode": "global",
+    "gateStats": {
+      "rescued": 0,
+      "forecastFrames": 0,
+      "admitted": 1581
+    },
+    "selections": [
+      {
+        "t": 32.02,
+        "observationIds": [
+          "1601/C1",
+          "1601/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.04,
+        "observationIds": [
+          "1602/C1",
+          "1602/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.06,
+        "observationIds": [
+          "1603/C1",
+          "1603/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.08,
+        "observationIds": [
+          "1604/C1",
+          "1604/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.1,
+        "observationIds": [
+          "1605/C1",
+          "1605/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.12,
+        "observationIds": [
+          "1606/C1",
+          "1606/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.14,
+        "observationIds": [
+          "1607/C1",
+          "1607/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.16,
+        "observationIds": [
+          "1608/C1",
+          "1608/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.18,
+        "observationIds": [
+          "1609/C1",
+          "1609/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.82,
+        "observationIds": [
+          "1641/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.88,
+        "observationIds": [
+          "1644/C3"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.9,
+        "observationIds": [
+          "1645/C3/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.34,
+        "observationIds": [
+          "2217/C1",
+          "2217/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.36,
+        "observationIds": [
+          "2218/C1",
+          "2218/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.44,
+        "observationIds": [
+          "2222/C1",
+          "2222/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.46,
+        "observationIds": [
+          "2223/C1",
+          "2223/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.62,
+        "observationIds": [
+          "2231/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.64,
+        "observationIds": [
+          "2232/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45,
+        "observationIds": [
+          "2250/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.02,
+        "observationIds": [
+          "2251/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.04,
+        "observationIds": [
+          "2252/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.06,
+        "observationIds": [
+          "2253/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.08,
+        "observationIds": [
+          "2254/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.1,
+        "observationIds": [
+          "2255/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.2,
+        "observationIds": [
+          "2260/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.22,
+        "observationIds": [
+          "2261/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.24,
+        "observationIds": [
+          "2262/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.26,
+        "observationIds": [
+          "2263/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.28,
+        "observationIds": [
+          "2264/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.3,
+        "observationIds": [
+          "2265/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.32,
+        "observationIds": [
+          "2266/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.34,
+        "observationIds": [
+          "2267/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.36,
+        "observationIds": [
+          "2268/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.38,
+        "observationIds": [
+          "2269/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.4,
+        "observationIds": [
+          "2270/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.42,
+        "observationIds": [
+          "2271/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.44,
+        "observationIds": [
+          "2272/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.46,
+        "observationIds": [
+          "2273/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.48,
+        "observationIds": [
+          "2274/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.5,
+        "observationIds": [
+          "2275/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.52,
+        "observationIds": [
+          "2276/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.54,
+        "observationIds": [
+          "2277/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.56,
+        "observationIds": [
+          "2278/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.58,
+        "observationIds": [
+          "2279/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.6,
+        "observationIds": [
+          "2280/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.64,
+        "observationIds": [
+          "2282/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.66,
+        "observationIds": [
+          "2283/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.68,
+        "observationIds": [
+          "2284/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.7,
+        "observationIds": [
+          "2285/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.74,
+        "observationIds": [
+          "2287/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.76,
+        "observationIds": [
+          "2288/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 47.58,
+        "observationIds": [
+          "2379/C1",
+          "2379/C2/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.94,
+        "observationIds": [
+          "4047/C1",
+          "4047/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.96,
+        "observationIds": [
+          "4048/C1",
+          "4048/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.98,
+        "observationIds": [
+          "4049/C1",
+          "4049/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81,
+        "observationIds": [
+          "4050/C1",
+          "4050/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.02,
+        "observationIds": [
+          "4051/C1",
+          "4051/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.04,
+        "observationIds": [
+          "4052/C1",
+          "4052/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.06,
+        "observationIds": [
+          "4053/C1",
+          "4053/C2"
+        ],
+        "observed": true
+      }
+    ],
+    "continuity": {
+      "runs": 7,
+      "longestSeconds": 0.759999999999998,
+      "supportedRuns": 3,
+      "scoreEligible": false
+    },
+    "scoreEligible": false
+  },
+  "adaptive": {
+    "counts": {
+      "frames": 5991,
+      "selected": 21,
+      "mono": 1,
+      "competing": 93,
+      "competingSelected": 5,
+      "alternativeSelected": 0,
+      "revisions": 44,
+      "observedSelected": 21
+    },
+    "stats": {
+      "fps": 50,
+      "ticks": 6000,
+      "deadlineSeconds": 0.2,
+      "historySeconds": 0.1,
+      "maxAngleRadians": 0.25,
+      "dropped": 26,
+      "late": 0,
+      "onTimeRays": 2297,
+      "isolatedRays": 713,
+      "footTicks": 0
+    },
+    "seedWindow": 0.15,
+    "gateMode": "adaptive",
+    "gateStats": {
+      "rescued": 0,
+      "forecastFrames": 30,
+      "admitted": 879
+    },
+    "selections": [
+      {
+        "t": 32.02,
+        "observationIds": [
+          "1601/C1",
+          "1601/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.04,
+        "observationIds": [
+          "1602/C1",
+          "1602/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.06,
+        "observationIds": [
+          "1603/C1",
+          "1603/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.08,
+        "observationIds": [
+          "1604/C1",
+          "1604/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.1,
+        "observationIds": [
+          "1605/C1",
+          "1605/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.12,
+        "observationIds": [
+          "1606/C1",
+          "1606/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.14,
+        "observationIds": [
+          "1607/C1",
+          "1607/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.16,
+        "observationIds": [
+          "1608/C1",
+          "1608/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.18,
+        "observationIds": [
+          "1609/C1",
+          "1609/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.34,
+        "observationIds": [
+          "2217/C1",
+          "2217/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.36,
+        "observationIds": [
+          "2218/C1",
+          "2218/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.44,
+        "observationIds": [
+          "2222/C1",
+          "2222/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.46,
+        "observationIds": [
+          "2223/C1",
+          "2223/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.72,
+        "observationIds": [
+          "2286/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.94,
+        "observationIds": [
+          "4047/C1",
+          "4047/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.96,
+        "observationIds": [
+          "4048/C1",
+          "4048/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.98,
+        "observationIds": [
+          "4049/C1",
+          "4049/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81,
+        "observationIds": [
+          "4050/C1",
+          "4050/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.02,
+        "observationIds": [
+          "4051/C1",
+          "4051/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.04,
+        "observationIds": [
+          "4052/C1",
+          "4052/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.06,
+        "observationIds": [
+          "4053/C1",
+          "4053/C2"
+        ],
+        "observed": true
+      }
+    ],
+    "continuity": {
+      "runs": 4,
+      "longestSeconds": 0.1599999999999966,
+      "supportedRuns": 2,
+      "scoreEligible": false
+    },
+    "scoreEligible": false
+  },
+  "acquisition": {
+    "counts": {
+      "frames": 5991,
+      "selected": 32,
+      "mono": 11,
+      "competing": 93,
+      "competingSelected": 6,
+      "alternativeSelected": 1,
+      "revisions": 56,
+      "observedSelected": 32
+    },
+    "stats": {
+      "fps": 50,
+      "ticks": 6000,
+      "deadlineSeconds": 0.2,
+      "historySeconds": 0.1,
+      "maxAngleRadians": 0.25,
+      "dropped": 26,
+      "late": 0,
+      "onTimeRays": 2297,
+      "isolatedRays": 713,
+      "footTicks": 0
+    },
+    "seedWindow": 0.15,
+    "gateMode": "acquisition",
+    "gateStats": {
+      "rescued": 30,
+      "forecastFrames": 30,
+      "admitted": 909
+    },
+    "selections": [
+      {
+        "t": 32.02,
+        "observationIds": [
+          "1601/C1",
+          "1601/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.04,
+        "observationIds": [
+          "1602/C1",
+          "1602/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.06,
+        "observationIds": [
+          "1603/C1",
+          "1603/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.08,
+        "observationIds": [
+          "1604/C1",
+          "1604/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.1,
+        "observationIds": [
+          "1605/C1",
+          "1605/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.12,
+        "observationIds": [
+          "1606/C1",
+          "1606/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.14,
+        "observationIds": [
+          "1607/C1",
+          "1607/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.16,
+        "observationIds": [
+          "1608/C1",
+          "1608/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 32.18,
+        "observationIds": [
+          "1609/C1",
+          "1609/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.34,
+        "observationIds": [
+          "2217/C1",
+          "2217/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.36,
+        "observationIds": [
+          "2218/C1",
+          "2218/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.44,
+        "observationIds": [
+          "2222/C1",
+          "2222/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 44.46,
+        "observationIds": [
+          "2223/C1",
+          "2223/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45,
+        "observationIds": [
+          "2250/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.02,
+        "observationIds": [
+          "2251/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.04,
+        "observationIds": [
+          "2252/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.06,
+        "observationIds": [
+          "2253/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.08,
+        "observationIds": [
+          "2254/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.1,
+        "observationIds": [
+          "2255/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.12,
+        "observationIds": [
+          "2256/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.14,
+        "observationIds": [
+          "2257/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.16,
+        "observationIds": [
+          "2258/C1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.2,
+        "observationIds": [
+          "2260/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 45.72,
+        "observationIds": [
+          "2286/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 47.58,
+        "observationIds": [
+          "2379/C1",
+          "2379/C2/1"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.94,
+        "observationIds": [
+          "4047/C1",
+          "4047/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.96,
+        "observationIds": [
+          "4048/C1",
+          "4048/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 80.98,
+        "observationIds": [
+          "4049/C1",
+          "4049/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81,
+        "observationIds": [
+          "4050/C1",
+          "4050/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.02,
+        "observationIds": [
+          "4051/C1",
+          "4051/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.04,
+        "observationIds": [
+          "4052/C1",
+          "4052/C2"
+        ],
+        "observed": true
+      },
+      {
+        "t": 81.06,
+        "observationIds": [
+          "4053/C1",
+          "4053/C2"
+        ],
+        "observed": true
+      }
+    ],
+    "continuity": {
+      "runs": 6,
+      "longestSeconds": 0.20000000000000284,
+      "supportedRuns": 3,
+      "scoreEligible": false
+    },
+    "scoreEligible": false
+  }
+}
