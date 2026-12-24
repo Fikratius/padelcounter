@@ -25,6 +25,7 @@ function createObserver({mountSide,start,end}){
  const rig=new Map(camerasForMount(mountSide,.015,.06).map(c=>[c.id,c]));
  const ball=[],poses=[],seen=new Set();
  let last=-Infinity,ready=-Infinity,ambiguous=0;
+ const depthAudit={mono:0,stereo:0,triangulationFailed:0,wrongSide:0,validDepth:0,depthBands:[0,0,0,0],poseFeetHistogram:{}};
  return frames=>{
  if(!Array.isArray(frames)||!frames.length)throw Error('invalid rig');
  for(const {t,readyAt,candidates,players:p} of frames){
@@ -36,6 +37,7 @@ function createObserver({mountSide,start,end}){
     q.xy[0]>=0&&q.xy[0]<=10&&q.xy[1]>=0&&q.xy[1]<=20&&q.side===Math.sign(q.xy[1]-10))
     .map(q=>({x:q.xy[0]-5,d:Math.abs(q.xy[1]-10),side:q.side}));
    poses.push({t:p.t,feet});
+   depthAudit.poseFeetHistogram[feet.length]=(depthAudit.poseFeetHistogram[feet.length]??0)+1;
   }
   if(!candidates.length)continue;
   const rs=candidates.filter(r=>{
@@ -56,10 +58,12 @@ function createObserver({mountSide,start,end}){
   const st=rs.length===2&&triangulate(rs,{minAngle:.005,maxSigma:2,allowOutside:true});
   const side=rs[0].side;
   const pos=st&&Math.sign(st.position[0])===side?st.position:null;
+  if(rs.length===1)depthAudit.mono++;else {depthAudit.stereo++;if(!st)depthAudit.triangulationFailed++;else if(!pos)depthAudit.wrongSide++;}
+  if(pos){depthAudit.validDepth++;const d=Math.abs(pos[0]);depthAudit.depthBands[d<=4.5?0:d<=7?1:d<11?2:3]++;}
   ball.push({t,readyAt,side,ids,rayEvidence:rs,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
    v:mean(rs.map(r=>Math.asin(r.direction[2]))),d:pos?Math.abs(pos[0]):null,z:pos?.[2]??null});
  }
- return {ball,poses,ambiguous,end:last+.000001};
+ return {ball,poses,ambiguous,depthAudit,end:last+.000001};
  };
 }
 function observe(device){
@@ -192,7 +196,7 @@ function auditPhysicalEndings(play){
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
 }
-function analyzeObservations({ball,poses,ambiguous,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
+function analyzeObservations({ball,poses,ambiguous,depthAudit,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
  const serveDiagnostics={};
  const starts=departures?serveWindows(ball,poses,null,cursor,serveDiagnostics):serviceWindows(ball,poses);
  const rallies=[];
@@ -232,6 +236,6 @@ function analyzeObservations({ball,poses,ambiguous,end},{allowMonoNet,departures
   rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
- return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,serveWindows:starts.length,serveDiagnostics}};
+ return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,serveWindows:starts.length,serveDiagnostics}};
 }
 module.exports={auditPhysicalEndings,observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};
