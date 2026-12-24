@@ -1,0 +1,25 @@
+{
+  "firstComplete": {
+    "t": 367.25,
+    "fields": {
+      "games_top": "0",
+      "games_bottom": "0",
+      "points_top": "15",
+      "points_bottom": "0"
+    }
+  },
+  "lastComplete": {
+    "t": 599.75,
+    "fields": {
+      "games_top": "1",
+      "games_bottom": "0",
+      "points_top": "0",
+      "points_bottom": "0"
+    }
+  },
+  "completeAfterFirst": 931,
+  "samplesAfterFirst": 931,
+  "preMatchHypothesis": true,
+  "referenceVerified": false,
+  "refereeInputAllowed": false
+}
