@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "variant": "experimental",
+      "indices": [
+        33,
+        34
+      ],
+      "dt": 0.019999999999999574,
+      "distance": 0.006955184927802071,
+      "speed": 0.34775924639011097,
+      "maxRayGap": 0.002475497432708068
+    },
+    {
+      "variant": "experimental",
+      "indices": [
+        43,
+        44
+      ],
+      "dt": 0.019999999999999574,
+      "distance": 0.006244179565494298,
+      "speed": 0.31220897827472155,
+      "maxRayGap": 0.004173710594443873
+    },
+    {
+      "variant": "experimental",
+      "indices": [
+        52,
+        53
+      ],
+      "dt": 0.020000000000003126,
+      "distance": 0.03365461707864962,
+      "speed": 1.6827308539322179,
+      "maxRayGap": 0.0013243024680037138
+    },
+    {
+      "variant": "experimental",
+      "indices": [
+        80,
+        83
+      ],
+      "dt": 0.060000000000002274,
+      "distance": 0.04346342039021718,
+      "speed": 0.7243903398369256,
+      "maxRayGap": 0.0030328796503251297
+    },
+    {
+      "variant": "experimental",
+      "indices": [
+        83,
+        84
+      ],
+      "dt": 0.019999999999999574,
+      "distance": 0.032614564334791415,
+      "speed": 1.6307282167396056,
+      "maxRayGap": 0.0010909316345627399
+    }
+  ],
+  "independentGroundTruth": false,
+  "scoreEligible": false,
+  "scope": "disputed stereo hypotheses only"
+}
