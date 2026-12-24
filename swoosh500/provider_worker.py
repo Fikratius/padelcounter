@@ -13,6 +13,7 @@ from .temporal_trainer import train as temporal_train
 from .twin_trainer import train as twin_train
 from .scoreboard_cell_review import run as review_cells
 from .mht_worker import evaluate as evaluate_mht
+from .plai_worker import evaluate as evaluate_plai
 
 def run(provider, train, authorize, root, max_jobs=1):
     if provider not in ("kaggle","modal"):
@@ -84,5 +85,11 @@ def run(provider, train, authorize, root, max_jobs=1):
                 or not time.time() < permit.get("expires", 0) <= time.time()+86400):
             raise PermissionError("zero budget not verified")
         return evaluate_mht(job, lost, root)
-    handlers = {"mht_audit": mht, "scoreboard_review": scoreboard_review, "twin_train": twin_learn, "train": learn, "pari_evaluate": pari, "train_and_validate": cycle}
+    def plai(job, lost):
+        permit = authorize(provider, job)
+        if (permit.get("max_charge_usd") != 0 or permit.get("overage_blocked") is not True
+                or not time.time() < permit.get("expires", 0) <= time.time()+86400):
+            raise PermissionError("zero budget not verified")
+        return evaluate_plai(job, lost, root)
+    handlers = {"plai_pilot": plai, "mht_audit": mht, "scoreboard_review": scoreboard_review, "twin_train": twin_learn, "train": learn, "pari_evaluate": pari, "train_and_validate": cycle}
     return run_batch(queue, handlers, max_jobs=max_jobs)
