@@ -1,0 +1,30 @@
+[
+  {
+    "seedWindow": 0.1,
+    "shared": 112,
+    "exact": 89,
+    "overlap": 90,
+    "scoreEligible": false
+  },
+  {
+    "seedWindow": 0.15,
+    "shared": 113,
+    "exact": 88,
+    "overlap": 89,
+    "scoreEligible": false
+  },
+  {
+    "seedWindow": 0.2,
+    "shared": 113,
+    "exact": 88,
+    "overlap": 89,
+    "scoreEligible": false
+  },
+  {
+    "seedWindow": 0.25,
+    "shared": 112,
+    "exact": 87,
+    "overlap": 88,
+    "scoreEligible": false
+  }
+]
