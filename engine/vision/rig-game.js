@@ -1,4 +1,5 @@
 'use strict';
+const {auditMonoDepth}=require('./mono-depth-audit');
 // Experimental, **estimated** single-game scorer. Input consists exclusively
 // of calibrated device observations. Wall/floor order and the identity across
 // occlusions cannot be certified by this estimator.
@@ -236,6 +237,6 @@ function analyzeObservations({ball,poses,ambiguous,depthAudit,end},{allowMonoNet
   rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
- return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,serveWindows:starts.length,serveDiagnostics}};
+ return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),serveWindows:starts.length,serveDiagnostics}};
 }
 module.exports={auditPhysicalEndings,observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};
