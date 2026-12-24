@@ -2,6 +2,7 @@
 import argparse,json,hashlib
 from pathlib import Path
 from .scoreboard_ledger import build
+from .scoreboard_quality import assess
 FIELDS=('games_top','games_bottom','points_top','points_bottom')
 def run(data, min_confidence=65, max_gap=2.5):
     if data.get('independentOfReferee') is not True: raise ValueError('independent source required')
@@ -21,6 +22,7 @@ def run(data, min_confidence=65, max_gap=2.5):
         partial.append(dict(t=row['t'],fields=fields))
     ledger=build(rows,min_confidence=min_confidence,max_gap=max_gap)
     ledger.update(independentOfReferee=True,samples=len(rows),decoded=sum(r['state'] is not None for r in rows),coverage={f:sum(r['fields'][f] is not None for r in partial) for f in FIELDS},partial=partial)
+    ledger["referenceAdmission"]=assess(ledger)
     return ledger
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('out',type=Path);a=p.parse_args();raw=a.source.read_bytes();result=run(json.loads(raw));result['sourceSha256']=hashlib.sha256(raw).hexdigest();a.out.write_text(json.dumps(result,indent=2))
