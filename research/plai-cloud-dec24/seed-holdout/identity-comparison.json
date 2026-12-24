@@ -1,0 +1,69 @@
+{
+  "top1": {
+    "counts": {
+      "links": 105,
+      "gaps": 27,
+      "noSharedCamera": 16,
+      "pixelDiscontinuity": 2,
+      "invalid": 0
+    },
+    "identityCertified": false,
+    "scoreEligible": false,
+    "threshold": "heuristic image displacement only"
+  },
+  "top3": {
+    "counts": {
+      "links": 136,
+      "gaps": 36,
+      "noSharedCamera": 17,
+      "pixelDiscontinuity": 2,
+      "invalid": 0
+    },
+    "identityCertified": false,
+    "scoreEligible": false,
+    "threshold": "heuristic image displacement only"
+  },
+  "seedSweep": [
+    {
+      "seedWindow": 0.15,
+      "counts": {
+        "links": 141,
+        "gaps": 37,
+        "noSharedCamera": 18,
+        "pixelDiscontinuity": 2,
+        "invalid": 0
+      },
+      "identityCertified": false,
+      "scoreEligible": false,
+      "threshold": "heuristic image displacement only"
+    },
+    {
+      "seedWindow": 0.2,
+      "counts": {
+        "links": 141,
+        "gaps": 38,
+        "noSharedCamera": 18,
+        "pixelDiscontinuity": 3,
+        "invalid": 0
+      },
+      "identityCertified": false,
+      "scoreEligible": false,
+      "threshold": "heuristic image displacement only"
+    },
+    {
+      "seedWindow": 0.25,
+      "counts": {
+        "links": 150,
+        "gaps": 38,
+        "noSharedCamera": 18,
+        "pixelDiscontinuity": 2,
+        "invalid": 0
+      },
+      "identityCertified": false,
+      "scoreEligible": false,
+      "threshold": "heuristic image displacement only"
+    }
+  ],
+  "independentGroundTruth": false,
+  "scoreEligible": false
+}
