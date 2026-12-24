@@ -36,3 +36,14 @@ function validateMonoDepth(ball){
  return {eligible,...stats(errors),bands:bands.map(stats),reference:'stereo_proxy',scoreEligible:false};
 }
 module.exports.validateMonoDepth=validateMonoDepth;
+
+// Measure temporal coverage without inventing motion across gaps or sides.
+function auditContinuity(ball,maxGap=.18){
+ const runs=[];let run=null;
+ for(const q of ball){
+  if(!run||q.side!==run.side||q.t-run.end>maxGap||q.t<=run.end){run={side:q.side,start:q.t,end:q.t,n:0,depth:0};runs.push(run)}
+  run.end=q.t;run.n++;if(Number.isFinite(q.d)&&q.d>0)run.depth++;
+ }
+ return {runs:runs.length,longestSeconds:runs.reduce((m,r)=>Math.max(m,r.end-r.start),0),supportedRuns:runs.filter(r=>r.depth>=5&&r.end-r.start>=.099).length,segments:runs,scoreEligible:false};
+}
+module.exports.auditContinuity=auditContinuity;
