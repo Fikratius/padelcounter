@@ -1,0 +1,41 @@
+{
+  "stages": [
+    {
+      "stage": "pixels-0",
+      "exit": 0
+    },
+    {
+      "stage": "scene-0",
+      "exit": 0
+    },
+    {
+      "stage": "people-0",
+      "exit": 0
+    },
+    {
+      "stage": "recover-0",
+      "exit": 0
+    },
+    {
+      "stage": "pixels-1",
+      "exit": 0
+    },
+    {
+      "stage": "scene-1",
+      "exit": 0
+    },
+    {
+      "stage": "people-1",
+      "exit": 0
+    },
+    {
+      "stage": "recover-1",
+      "exit": 0
+    }
+  ],
+  "physicalCapture": false,
+  "scoreCertified": false,
+  "trainingPerformed": false,
+  "reconstructionOnly": true,
+  "peopleMode": "pose-two-scale-silhouettes"
+}
