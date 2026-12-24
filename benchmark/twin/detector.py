@@ -41,6 +41,20 @@ def best(samples, confidence):
     return by_frame
 
 
+def top_candidates(samples, meta, confidence, k=3, threshold=.1):
+    """Shadow export only: retain ranked alternatives without changing tracks."""
+    if k < 1 or not 0 <= threshold <= 1:
+        raise ValueError('invalid candidate settings')
+    result = [[] for _ in samples['available']]
+    for i in np.argsort(-confidence, kind='stable'):
+        j = int(samples['index'][i])
+        if not samples['available'][j] or len(result[j]) >= k or confidence[i] < threshold:
+            continue
+        x,y = samples['xy'][i]/[meta['width'],meta['height']]
+        result[j].append([float(x),float(y),float(confidence[i])])
+    return [result[i:i+4] for i in range(0,len(result),4)]
+
+
 def tracks(samples, meta, confidence, chosen, threshold):
     result = np.full((len(chosen),3),[-1.,-1.,0.],np.float64)
     ids = np.flatnonzero((chosen>=0) & samples['available'])
@@ -50,7 +64,7 @@ def tracks(samples, meta, confidence, chosen, threshold):
     return result.reshape(-1,4,3).round(7).tolist()
 
 
-def infer(root, model, feet_out=None):
+def infer(root, model, feet_out=None, candidates_out=None):
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
     state = torch.load(model,map_location='cpu',weights_only=True)
@@ -68,6 +82,8 @@ def infer(root, model, feet_out=None):
     if observer is not None:
         feet_out.write_text(json.dumps(observer.rows(),allow_nan=False)+'\n')
     prob = scores(net,samples['patches'])
+    if candidates_out is not None:
+        candidates_out.write_text(json.dumps(dict(frames=top_candidates(samples,meta,prob),scoreEligible=False),allow_nan=False))
     frames = tracks(samples,meta,prob,best(samples,prob),state['threshold'])
     return dict(id=root.name, fps=meta['fps'], mount=meta['mount'], frames=frames,
                 synthetic=meta['synthetic'], confirmed=False, scoreEligible=False)
@@ -79,5 +95,6 @@ if __name__=='__main__':
     parser.add_argument('model',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--feet',type=Path,help='also export observed player positions in the same pass')
+    parser.add_argument('--candidates',type=Path)
     args = parser.parse_args()
-    args.out.write_text(json.dumps(infer(args.episode,args.model,args.feet),allow_nan=False)+'\n')
+    args.out.write_text(json.dumps(infer(args.episode,args.model,args.feet,args.candidates),allow_nan=False)+'\n')

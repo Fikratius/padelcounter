@@ -1,5 +1,6 @@
 'use strict';
 const {createRecoveryLane}=require('../integration/recovery-lane');
+const {createContinuousMHT}=require('./neural-physical-mht');
 const {createMonoFlightSupport}=require('./mono-flight-support');
 const {auditMonoDepth,validateMonoDepth,auditContinuity}=require('./mono-depth-audit');
 // Experimental, **estimated** single-game scorer. Input consists exclusively
@@ -67,7 +68,7 @@ function createObserver({mountSide,start,end}){
   ball.push({t,readyAt,side,ids,rayEvidence:rs,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
    v:mean(rs.map(r=>Math.asin(r.direction[2]))),d:pos?Math.abs(pos[0]):null,z:pos?.[2]??null});
  }
- return {ball,poses,ambiguous,depthAudit,recoveryFrames,end:last+.000001};
+ return {ball,poses,ambiguous,depthAudit,recoveryFrames,mountSide,end:last+.000001};
  };
 }
 function observe(device){
@@ -199,9 +200,14 @@ function auditPhysicalEndings(play){
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
 }
-function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
+function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mountSide,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
  const recovery=createRecoveryLane();
  for(const q of recoveryFrames??ball.map(q=>({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]})))if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)recovery.push(q,{});
+ const mhtAudit={frames:0,selected:0,monoSelected:0,competingFrames:0,competingSelected:0,scoreEligible:false};
+ if(process.env.SWOOSH_MHT_SHADOW==='1'&&recoveryFrames?.length&&[-1,1].includes(mountSide)){
+  const tracker=createContinuousMHT({mountSide,mountGap:.015,mountDepth:.06,lag:.5,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
+  for(const f of recoveryFrames){const q=tracker.push([f]).rows[0];mhtAudit.frames++;mhtAudit.selected+=+!!q?.selected;mhtAudit.monoSelected+=+(q?.selected?.observationIds?.length===1);if(f.candidates.length>2){mhtAudit.competingFrames++;mhtAudit.competingSelected+=+!!q?.selected;}}
+ }
  const monoFlight=createMonoFlightSupport();
  for(const q of ball)if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)monoFlight.push({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]});
  const serveDiagnostics={};
@@ -243,6 +249,6 @@ function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,end
   rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
- return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),recoveryLaneAudit:{...recovery.report(),scoreEligible:false},serveWindows:starts.length,serveDiagnostics}};
+ return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),recoveryLaneAudit:{...recovery.report(),scoreEligible:false},mhtAudit,serveWindows:starts.length,serveDiagnostics}};
 }
 module.exports={auditPhysicalEndings,observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};
