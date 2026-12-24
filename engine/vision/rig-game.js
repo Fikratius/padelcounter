@@ -1,4 +1,5 @@
 'use strict';
+const {createRecoveryLane}=require('../integration/recovery-lane');
 const {createMonoFlightSupport}=require('./mono-flight-support');
 const {auditMonoDepth,validateMonoDepth,auditContinuity}=require('./mono-depth-audit');
 // Experimental, **estimated** single-game scorer. Input consists exclusively
@@ -199,6 +200,8 @@ function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
 }
 function analyzeObservations({ball,poses,ambiguous,depthAudit,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
+ const recovery=createRecoveryLane();
+ for(const q of ball)if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)recovery.push({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]},{});
  const monoFlight=createMonoFlightSupport();
  for(const q of ball)if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)monoFlight.push({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]});
  const serveDiagnostics={};
@@ -240,6 +243,6 @@ function analyzeObservations({ball,poses,ambiguous,depthAudit,end},{allowMonoNet
   rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
- return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),serveWindows:starts.length,serveDiagnostics}};
+ return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),recoveryLaneAudit:{...recovery.report(),scoreEligible:false},serveWindows:starts.length,serveDiagnostics}};
 }
 module.exports={auditPhysicalEndings,observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};
