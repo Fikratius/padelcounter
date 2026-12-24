@@ -20,9 +20,10 @@ def run(provider, train, authorize, root, max_jobs=1):
         raise ValueError("unsupported provider")
     if os.environ.get("SWOOSH_CLOUD_WORKER") != "1":
         raise PermissionError("cloud execution not enabled")
-    store = SupabaseObjects(os.environ["SUPABASE_URL"],
-                            os.environ["SWOOSH_STORAGE_TOKEN"],
-                            os.environ["SWOOSH_CHECKPOINT_BUCKET"])
+    def storage():
+        return SupabaseObjects(os.environ["SUPABASE_URL"],
+                               os.environ["SWOOSH_STORAGE_TOKEN"],
+                               os.environ["SWOOSH_CHECKPOINT_BUCKET"])
     queue = Queue(provider+"-01")
     def pari(job, lost):
         permit = authorize(provider, job)
@@ -34,7 +35,7 @@ def run(provider, train, authorize, root, max_jobs=1):
             ident = job["checkpoint_id"]
             if lost.is_set():
                 raise RuntimeError("lease lost")
-            record = download(store, Path(root), ident)
+            record = download(storage(), Path(root), ident)
             weights = [a for a in record["artifacts"] if a["role"] == "weights"]
             if len(weights) != 1:
                 raise ValueError("expected exactly one weights artifact")
@@ -47,8 +48,10 @@ def run(provider, train, authorize, root, max_jobs=1):
         if job.get("mode") == "pari_fresh_regression":
             result["checkpoint_id"] = ident
         return result
-    learn = remote_handler(Path(root), store, train or temporal_train, authorize, provider)
-    twin_learn = remote_handler(Path(root), store, twin_train, authorize, provider)
+    def learn(job, lost):
+        return remote_handler(Path(root), storage(), train or temporal_train, authorize, provider)(job, lost)
+    def twin_learn(job, lost):
+        return remote_handler(Path(root), storage(), twin_train, authorize, provider)(job, lost)
     def cycle(job, lost):
         # Validate evaluation inputs before spending training quota.
         validation = dict(job["validation"])
