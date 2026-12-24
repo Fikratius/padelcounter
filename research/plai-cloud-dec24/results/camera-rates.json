@@ -1,0 +1,186 @@
+{
+  "C1": {
+    "positives": 93,
+    "negatives": 175,
+    "metrics": [
+      {
+        "threshold": 0.5,
+        "tp": 81,
+        "fp": 2,
+        "fn": 12,
+        "recall": 0.8709677419354839,
+        "precision": 0.9759036144578314
+      },
+      {
+        "threshold": 0.4,
+        "tp": 83,
+        "fp": 2,
+        "fn": 10,
+        "recall": 0.8924731182795699,
+        "precision": 0.9764705882352941
+      },
+      {
+        "threshold": 0.3,
+        "tp": 85,
+        "fp": 3,
+        "fn": 8,
+        "recall": 0.9139784946236559,
+        "precision": 0.9659090909090909
+      },
+      {
+        "threshold": 0.2,
+        "tp": 89,
+        "fp": 7,
+        "fn": 4,
+        "recall": 0.956989247311828,
+        "precision": 0.9270833333333334
+      },
+      {
+        "threshold": 0.1,
+        "tp": 91,
+        "fp": 10,
+        "fn": 2,
+        "recall": 0.978494623655914,
+        "precision": 0.900990099009901
+      }
+    ]
+  },
+  "C2": {
+    "positives": 94,
+    "negatives": 161,
+    "metrics": [
+      {
+        "threshold": 0.5,
+        "tp": 89,
+        "fp": 0,
+        "fn": 5,
+        "recall": 0.9468085106382979,
+        "precision": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "tp": 90,
+        "fp": 1,
+        "fn": 4,
+        "recall": 0.9574468085106383,
+        "precision": 0.989010989010989
+      },
+      {
+        "threshold": 0.3,
+        "tp": 90,
+        "fp": 1,
+        "fn": 4,
+        "recall": 0.9574468085106383,
+        "precision": 0.989010989010989
+      },
+      {
+        "threshold": 0.2,
+        "tp": 91,
+        "fp": 2,
+        "fn": 3,
+        "recall": 0.9680851063829787,
+        "precision": 0.978494623655914
+      },
+      {
+        "threshold": 0.1,
+        "tp": 92,
+        "fp": 4,
+        "fn": 2,
+        "recall": 0.9787234042553191,
+        "precision": 0.9583333333333334
+      }
+    ]
+  },
+  "C3": {
+    "positives": 61,
+    "negatives": 254,
+    "metrics": [
+      {
+        "threshold": 0.5,
+        "tp": 60,
+        "fp": 0,
+        "fn": 1,
+        "recall": 0.9836065573770492,
+        "precision": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "tp": 61,
+        "fp": 2,
+        "fn": 0,
+        "recall": 1.0,
+        "precision": 0.9682539682539683
+      },
+      {
+        "threshold": 0.3,
+        "tp": 61,
+        "fp": 2,
+        "fn": 0,
+        "recall": 1.0,
+        "precision": 0.9682539682539683
+      },
+      {
+        "threshold": 0.2,
+        "tp": 61,
+        "fp": 2,
+        "fn": 0,
+        "recall": 1.0,
+        "precision": 0.9682539682539683
+      },
+      {
+        "threshold": 0.1,
+        "tp": 61,
+        "fp": 4,
+        "fn": 0,
+        "recall": 1.0,
+        "precision": 0.9384615384615385
+      }
+    ]
+  },
+  "C4": {
+    "positives": 62,
+    "negatives": 266,
+    "metrics": [
+      {
+        "threshold": 0.5,
+        "tp": 61,
+        "fp": 1,
+        "fn": 1,
+        "recall": 0.9838709677419355,
+        "precision": 0.9838709677419355
+      },
+      {
+        "threshold": 0.4,
+        "tp": 61,
+        "fp": 1,
+        "fn": 1,
+        "recall": 0.9838709677419355,
+        "precision": 0.9838709677419355
+      },
+      {
+        "threshold": 0.3,
+        "tp": 61,
+        "fp": 1,
+        "fn": 1,
+        "recall": 0.9838709677419355,
+        "precision": 0.9838709677419355
+      },
+      {
+        "threshold": 0.2,
+        "tp": 61,
+        "fp": 4,
+        "fn": 1,
+        "recall": 0.9838709677419355,
+        "precision": 0.9384615384615385
+      },
+      {
+        "threshold": 0.1,
+        "tp": 61,
+        "fp": 8,
+        "fn": 1,
+        "recall": 0.9838709677419355,
+        "precision": 0.8840579710144928
+      }
+    ]
+  }
+}

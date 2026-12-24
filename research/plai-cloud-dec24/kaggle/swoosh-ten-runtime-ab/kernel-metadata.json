@@ -1,0 +1,27 @@
+{
+  "id": "filippgezalov/swoosh-ten-runtime-ab",
+  "id_no": 154704168,
+  "title": "SWOOSH Ten Runtime AB",
+  "code_file": "swoosh-ten-runtime-ab.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "filippgezalov/swoosh-plai-twin-code",
+    "filippgezalov/swoosh-twin-baseline"
+  ],
+  "kernel_sources": [
+    "filippgezalov/swoosh-cloud-probe",
+    "filippgezalov/swoosh-plai-pose",
+    "filippgezalov/swoosh-plai-ten-v3",
+    "filippgezalov/swoosh-twin-shadow-ten"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}

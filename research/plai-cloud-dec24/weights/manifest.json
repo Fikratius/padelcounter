@@ -1,0 +1,9 @@
+{
+  "experimental": true,
+  "productionEligible": false,
+  "independentGroundTruth": false,
+  "sha256": {
+    "shadow-ten.pt": "58b88b96317515299fdef596a3b1e5b01190d0cade75c13fd68529c12d6fce4d",
+    "shadow-adapt.pt": "b43a472ef71668264869350b4df4c892770913c825f59effddaaeeb808af0453"
+  }
+}

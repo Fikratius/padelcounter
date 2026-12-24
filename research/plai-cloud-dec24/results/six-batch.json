@@ -1,0 +1,68 @@
+[
+  {
+    "match_id": "plai-456242208",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 1167,
+    "negatives": 6229,
+    "excluded": 24492,
+    "sha256": "022eb7cc719d7317e6c60f1fb391f8c3ba2386678bd83df9b261f185f3f54f47"
+  },
+  {
+    "match_id": "plai-456242219",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 226,
+    "negatives": 1215,
+    "excluded": 51042,
+    "sha256": "a0a484c4a73824f20dd381dc0e6784244ce0fb2af331c40ed08cd0f4a769fa35"
+  },
+  {
+    "match_id": "plai-456242232",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 62,
+    "negatives": 310,
+    "excluded": 39567,
+    "sha256": "f031b53cca37d29482eb6af647b9ba7dcde3b733e816d88df2ea84786c4a24e2"
+  },
+  {
+    "match_id": "plai-456242234",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 607,
+    "negatives": 3079,
+    "excluded": 48679,
+    "sha256": "c89d2a0e7f016241f57c697e600164427f3e3993bc8496075cf535ce29e4bfca"
+  },
+  {
+    "match_id": "plai-456242455",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 220,
+    "negatives": 1166,
+    "excluded": 54400,
+    "sha256": "d6159b18823db954af79c6505aa9726864d8f8e50385a8f0f4134d36233984a4"
+  },
+  {
+    "match_id": "plai-456242681",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 0,
+    "negatives": 0,
+    "excluded": 28359,
+    "sha256": "84e67938f6a9fdba08ea168a26d973a5fe889f346cf8b6a12d0a446fac7b18b8"
+  }
+]
