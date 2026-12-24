@@ -19,3 +19,20 @@ function auditMonoDepth(ball){
  return {estimated:estimates.length,estimates,scoreEligible:false};
 }
 module.exports={auditMonoDepth};
+
+// Leave-one-out proxy validation. Stereo depth is a reference, not ground truth.
+function validateMonoDepth(ball){
+ const errors=[],bands=[[],[],[]];let eligible=0;
+ for(let i=1;i<ball.length-1;i++){
+  const a=ball[i-1],q=ball[i],b=ball[i+1];
+  if(![a,q,b].every(p=>Number.isFinite(p.d)&&p.d>0&&p.side===q.side))continue;
+  if(b.t-a.t>.18||!(a.t<q.t&&q.t<b.t))continue;
+  eligible++;
+  const masked={...q,d:null,ids:q.ids.slice(0,1)};
+  const r=auditMonoDepth([a,masked,b]).estimates[0];if(!r)continue;
+  const e=Math.abs(r.estimatedDepth-q.d);errors.push(e);bands[q.d<=4.5?0:q.d<=7?1:2].push(e);
+ }
+ const stats=xs=>({n:xs.length,mae:xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null,max:xs.length?Math.max(...xs):null});
+ return {eligible,...stats(errors),bands:bands.map(stats),reference:'stereo_proxy',scoreEligible:false};
+}
+module.exports.validateMonoDepth=validateMonoDepth;
