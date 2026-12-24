@@ -1,0 +1,104 @@
+{
+  "runs": [
+    {
+      "start": 0.0,
+      "end": 0.0,
+      "state": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "samples": 1
+    },
+    {
+      "start": 0.25,
+      "end": 367.0,
+      "state": [
+        "0",
+        "0",
+        null,
+        null
+      ],
+      "samples": 1468
+    },
+    {
+      "start": 367.25,
+      "end": 389.0,
+      "state": [
+        "0",
+        "0",
+        "15",
+        "0"
+      ],
+      "samples": 88
+    },
+    {
+      "start": 389.25,
+      "end": 391.0,
+      "state": [
+        "0",
+        "0",
+        "30",
+        "0"
+      ],
+      "samples": 8
+    },
+    {
+      "start": 391.25,
+      "end": 411.0,
+      "state": [
+        "0",
+        "0",
+        "30",
+        "15"
+      ],
+      "samples": 80
+    },
+    {
+      "start": 411.25,
+      "end": 431.0,
+      "state": [
+        "0",
+        "0",
+        "30",
+        "30"
+      ],
+      "samples": 80
+    },
+    {
+      "start": 431.25,
+      "end": 447.0,
+      "state": [
+        "0",
+        "0",
+        "40",
+        "30"
+      ],
+      "samples": 64
+    },
+    {
+      "start": 447.25,
+      "end": 2439.75,
+      "state": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "samples": 7971
+    }
+  ],
+  "longestCompleteRun": {
+    "start": 447.25,
+    "end": 2439.75,
+    "state": [
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    "samples": 7971
+  },
+  "referenceVerified": false
+}
