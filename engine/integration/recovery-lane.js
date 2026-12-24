@@ -19,6 +19,7 @@ function createRecoveryLane({lag=.5}={}){
  const imm=createIMMFlightTracker({temporal:true,depthMixture:true});
  const mono=createMonoFlightSupport();
  const counts={frames:0,usableFrames:0,immHypothesisFrames:0,immMonoFrames:0,immAmbiguousFrames:0,immEventFrames:0,monoFits:0,fixedLagAttempts:0,fixedLagPositions:0,fixedLagContacts:0,continuations:0,conflicts:0,graphTrajectoryInputs:0,graphFixedLagInputs:0};
+ const fixedReasons={};
  let history=[],fixedHistory=[],lastFit=-Infinity;
  function push(f,q){
   counts.frames++;
@@ -32,7 +33,7 @@ function createRecoveryLane({lag=.5}={}){
   history.push({t:f.t,readyAt:f.readyAt,rayEvidence:rs,imm:x});history=history.filter(r=>f.t-r.t<=lag+.12);
   let fixed=null;
   if(history.length>=10&&f.t-lastFit>=.1&&history.slice(-3).every(r=>r.rayEvidence.length===2)&&history.at(-4)?.rayEvidence.length!==2&&history.some(r=>r.rayEvidence.length===1)){
-   lastFit=f.t;counts.fixedLagAttempts++;fixed=smoothFixedLag(history,{lag});counts.fixedLagPositions+=fixed.positions.length;counts.fixedLagContacts+=fixed.contacts.length;
+   lastFit=f.t;counts.fixedLagAttempts++;fixed=smoothFixedLag(history,{lag});for(const [k,v] of Object.entries(fixed.status??{}))fixedReasons[k]=(fixedReasons[k]??0)+v;if(!Object.keys(fixed.status??{}).length)fixedReasons.noEligibleWindow=(fixedReasons.noEligibleWindow??0)+1;counts.fixedLagPositions+=fixed.positions.length;counts.fixedLagContacts+=fixed.contacts.length;
    if(fixed.contacts.length)fixedHistory.push({contacts:fixed.contacts,support:history.map(r=>({t:r.t,ids:r.rayEvidence.map(q=>q.observationId).sort()})),readyAt:f.readyAt});
   }
   fixedHistory=fixedHistory.filter(r=>f.t-r.readyAt<=lag+.12);
@@ -62,6 +63,6 @@ function createRecoveryLane({lag=.5}={}){
   counts.graphTrajectoryInputs+=trajectory.length;counts.graphFixedLagInputs+=contacts.length;
   return {trajectory,fixedLag:{contacts}};
  }
- return {push,graphContext,report:()=>({...counts,mono:mono.report().counts})};
+ return {push,graphContext,report:()=>({...counts,fixedReasons:{...fixedReasons},mono:mono.report().counts,monoRejections:mono.report().rejections??{}})};
 }
 module.exports={route,createRecoveryLane};
