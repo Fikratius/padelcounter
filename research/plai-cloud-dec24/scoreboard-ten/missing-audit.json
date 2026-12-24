@@ -1,0 +1,298 @@
+[
+  {
+    "t": 0.0,
+    "text": "\\ Wess\n<a VX \\\\\n"
+  },
+  {
+    "t": 5.0,
+    "text": "TOCTb 1 / FOCTb 3 0\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 10.0,
+    "text": "[TOCTb 1 / FOCTb 3 0\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 15.0,
+    "text": "[TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 \u00a9,\n"
+  },
+  {
+    "t": 20.0,
+    "text": "[TOCTb 1 / FOCTb 3 0\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 25.0,
+    "text": "TOCTb 1 / FOCTb 3 0 :\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 30.0,
+    "text": "TOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 35.0,
+    "text": "TOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 40.0,
+    "text": "TOCTb 1 / FOCTb 3 0 :\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 45.0,
+    "text": "[TOCTb 1 / FOCTb 3 O 3\n[TOCTb 2 / FOCTb 4 0 :\n"
+  },
+  {
+    "t": 50.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 55.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 60.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 65.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 70.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 75.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0 ;\n"
+  },
+  {
+    "t": 80.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 85.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0 :\n"
+  },
+  {
+    "t": 90.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 95.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 100.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O g\nTOCTb 2 / FOCTb 4 0 -\n"
+  },
+  {
+    "t": 105.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 110.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O s\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 115.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 120.0,
+    "text": "\u00aeTOCTb 1 / fOCTb 3 O ;\n[TOCTb 2 / FOCTb 4 0 :\n"
+  },
+  {
+    "t": 125.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O :\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 130.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O :\nTOCTb 2 / FOCTb 4 0 = \u2018\n"
+  },
+  {
+    "t": 135.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O .\nTOCTb 2 / FOCTb 4 0 a\\\n"
+  },
+  {
+    "t": 140.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0 a\n"
+  },
+  {
+    "t": 145.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0 y\n"
+  },
+  {
+    "t": 150.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0 : \\\n"
+  },
+  {
+    "t": 155.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O >\n[TOCTb 2 / FOCTb 4 0 :\n"
+  },
+  {
+    "t": 160.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O \u00b0\n[OCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 165.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O \\.\nTOCTb 2 / FOCTb 4 0 \\\n"
+  },
+  {
+    "t": 170.0,
+    "text": "\u00bbTOCTh 1 / TOCTbh 3 0\nroctb 2 / rocTh4 @ \u00a9 A\\\n"
+  },
+  {
+    "t": 175.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 0\nrOCTb 2 / fOcTbh 4 @\n"
+  },
+  {
+    "t": 180.0,
+    "text": "\u00aeTOCTb 1 / fOCTbh3 O ..\nTOCTb 2 / FOCTb 4 0 <i\n"
+  },
+  {
+    "t": 185.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O mS\n[TOCTb 2 / FOCTb 4 0 \u201ca\n"
+  },
+  {
+    "t": 190.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTbh 4 0 =\n"
+  },
+  {
+    "t": 195.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 200.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 205.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0 ;\n"
+  },
+  {
+    "t": 210.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O \\\nTOCTb 2 / FOCTbh 4 O =\\\n"
+  },
+  {
+    "t": 215.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O e\nTOCTb 2 / FOCTh 4 Os\n"
+  },
+  {
+    "t": 220.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 O y\n"
+  },
+  {
+    "t": 225.0,
+    "text": "\u00aeTOCTb 1 / FOCTbh3 O ,\n[TOCTb 2 / FOCTb 4 0 ox\n"
+  },
+  {
+    "t": 230.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0 ?\n"
+  },
+  {
+    "t": 235.0,
+    "text": "\u00aeTOCTb 1 / FOCTh 3 0.\nTOCTb 2 / rocTb 4 9 -*\u201d\n"
+  },
+  {
+    "t": 240.0,
+    "text": "\u00b0rOcTb 1/ fOCTh 3 9  ~\nTOCTb 2 / fOCTh 4 0%\n"
+  },
+  {
+    "t": 245.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O x\nTOCTb 2 / FOCTb 4 0 \u00a2\u20ac\n"
+  },
+  {
+    "t": 250.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0 .\n"
+  },
+  {
+    "t": 255.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0 ;\n"
+  },
+  {
+    "t": 260.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 265.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O x\nTOCTb 2 / FOCTb 4 0 %\n"
+  },
+  {
+    "t": 270.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 \u00a9 -\nTOCTb 2 / FOCTb 4 0 %\n"
+  },
+  {
+    "t": 275.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 280.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0 ?\n"
+  },
+  {
+    "t": 285.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O :\n[TOCTb 2 / FOCTb 4 0 7\n"
+  },
+  {
+    "t": 290.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[OCTb 2 / FOCTb 4 O-\n"
+  },
+  {
+    "t": 295.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0 x \u2018\n"
+  },
+  {
+    "t": 300.0,
+    "text": "\u00aeTOCTh 1 / FOCTh 3 0. -\nrOcTb 2 / FOcTh 4 @ *%\n"
+  },
+  {
+    "t": 305.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O 3\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 310.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O s\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 315.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 320.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0 *\u00ae..\n"
+  },
+  {
+    "t": 325.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 330.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 335.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 340.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 345.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 350.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O :\n[TOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 355.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 360.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 0\n"
+  },
+  {
+    "t": 365.0,
+    "text": "\u00aeTOCTb 1 / FOCTb 3 O\n[TOCTb 2 / FOCTb 4 0 ;\n"
+  }
+]
