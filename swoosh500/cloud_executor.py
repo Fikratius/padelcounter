@@ -1,6 +1,12 @@
 """Bounded queue execution. Provider entrypoints supply stage handlers."""
 import threading
 
+def handler_input(job):
+    payload=job.get("payload") or {}
+    if not isinstance(payload,dict): raise ValueError("invalid job payload")
+    return {**payload,**job}
+
+
 def run_batch(queue, handlers, max_jobs=1, heartbeat_seconds=60):
     if not 1 <= max_jobs <= 100 or not 1 <= heartbeat_seconds <= 300:
         raise ValueError("invalid limits")
@@ -29,7 +35,7 @@ def run_batch(queue, handlers, max_jobs=1, heartbeat_seconds=60):
             if not queue.heartbeat(job):
                 lost.set()
             else:
-                result=handler(job,lost)
+                result=handler(handler_input(job),lost)
                 if not lost.is_set() and queue.complete(job,result):
                     stats["completed"]+=1
                 else:
