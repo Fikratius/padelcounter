@@ -1,0 +1,192 @@
+{
+  "layout": {
+    "games_top": [
+      385,
+      49,
+      32,
+      28
+    ],
+    "games_bottom": [
+      385,
+      89,
+      32,
+      28
+    ],
+    "points_top": [
+      435,
+      49,
+      42,
+      28
+    ],
+    "points_bottom": [
+      435,
+      89,
+      42,
+      28
+    ]
+  },
+  "rows": [
+    {
+      "t": 0,
+      "text": "TOCTb 1 / FOCTb 3 O |\nfOCTb 2 / FOCTbh 4 O.;\n"
+    },
+    {
+      "t": 30,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / fOCTbh 4 O \u00bb\n"
+    },
+    {
+      "t": 60,
+      "text": "FOCTb 1 / FOCTb 3 O\nrOCTb 2 / frOcTbh 4 O\n"
+    },
+    {
+      "t": 90,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 O e&\n"
+    },
+    {
+      "t": 120,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 O =\n"
+    },
+    {
+      "t": 150,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / FOCTbh 4 O ~\n"
+    },
+    {
+      "t": 180,
+      "text": "TOCTb 1 / FOCTb 3 QO\nTOCTb 2 / FOCTbh 4 OO ..\n"
+    },
+    {
+      "t": 210,
+      "text": "rOCTb 1 / FOCTb 3 O\nFOCTb 2 / FOCTbh 4 O.\n"
+    },
+    {
+      "t": 240,
+      "text": "TOCTb 1 / FOCTb 3 O\nrOCTb 2 / fOCTbh 4 QO ..\n"
+    },
+    {
+      "t": 270,
+      "text": "TOCTb 1 / FOCTb 3 O :\nTOCTb 2 / FOCTb 4 O\n"
+    },
+    {
+      "t": 300,
+      "text": "TOCTb 1 / FOCTb 3 O\nrOCTb 2 / FOCTbh 4 O..\n"
+    },
+    {
+      "t": 330,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 O :\n"
+    },
+    {
+      "t": 360,
+      "text": "TOCTb 1 / FOCTb 3 O .\nrOCTb 2 / fOCTbh 4 O..\n"
+    },
+    {
+      "t": 390,
+      "text": "TOCTb 1 / FOCTb 3 O\nrOCTb 2 / fOCTbh4 O = 4.\n"
+    },
+    {
+      "t": 420,
+      "text": "TOCTb 1 / FOCTb 3 O\nfOCTb 2 / FOCTbh 4 O\u00bb .\n"
+    },
+    {
+      "t": 450,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / FOCTbh 4 0 ..\n"
+    },
+    {
+      "t": 480,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / fOCTbh 4 O..\n"
+    },
+    {
+      "t": 510,
+      "text": "TOCTb 1 / FOCTb 3 O AL\nfOCTb 2 / FOCTh 4 O . &\n"
+    },
+    {
+      "t": 540,
+      "text": "TOCTb 1 / FOCTb 3 O :\nTOCTb 2 / FOCTb 4 O :\n"
+    },
+    {
+      "t": 570,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / FOCTb 4 O aN\n"
+    },
+    {
+      "t": 600,
+      "text": "rOCTb 1 / FOCTb 3 O |\n[OCTb 2 / FOCTbh 4 QO ..\n"
+    },
+    {
+      "t": 630,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / FOCTb 4 O :\n"
+    },
+    {
+      "t": 660,
+      "text": "TOCTb 1 / FOCTb 3 O |\nrOCTb 2 / FOCTbh4 O..\n"
+    },
+    {
+      "t": 690,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 O :\n"
+    },
+    {
+      "t": 720,
+      "text": "TOCTb 1 / FOCTb 3 O |\nrOCTb 2 / FOCTb 4 On :\n"
+    },
+    {
+      "t": 750,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FTOCTb 4 O om\n"
+    },
+    {
+      "t": 780,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 O ot\n"
+    },
+    {
+      "t": 810,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / FOCTbh 4 O ..\n"
+    },
+    {
+      "t": 840,
+      "text": "TOCTb 1 / FOCTb 3 O AL\nrOCTb 2 / fOCTh 4 O &\\\n"
+    },
+    {
+      "t": 870,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / FOCTb 4 @O :\n"
+    },
+    {
+      "t": 900,
+      "text": "TOCTb 1 / FOCTb 3 O\nrOCTb 2 / frOCTbh 4 OB\n"
+    },
+    {
+      "t": 930,
+      "text": "TOCTb 1 / FOCTb 3 O\nFOCTb 2 / FOCTb 4 O *'\n"
+    },
+    {
+      "t": 960,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / FOCTbh 4 O..\n"
+    },
+    {
+      "t": 990,
+      "text": "roctb 1 / FOCTbh 3 O\nTOCTb 2 / FOCTb 4 O\n"
+    },
+    {
+      "t": 1020,
+      "text": "TOCTb 1 / FOCTb 3 O\nTOCTb 2 / fOCTbh 4 O .\n"
+    },
+    {
+      "t": 1050,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / FOCTbh 4 QO ..\n"
+    },
+    {
+      "t": 1080,
+      "text": "rOCTb 1 / FOCTb 3 \u00a9\nrOCcTb 2 / FOCTh 4 \u00a9\n"
+    },
+    {
+      "t": 1110,
+      "text": "TOCTb 1 / FOCTb 3 O |\nrOCTb 2 / frOCTbh 4 O\u00b0 +\n"
+    },
+    {
+      "t": 1140,
+      "text": "rOCTb 1 / FOCTb 3 O\nrOCTb 2 / frOCcTbh 4 O..\n"
+    },
+    {
+      "t": 1170,
+      "text": "TOCTb 1 / FOCTb 3 O |\nTOCTb 2 / fOCTbh 4 O..\n"
+    }
+  ],
+  "referenceVerified": false,
+  "independentOfReferee": true
+}
