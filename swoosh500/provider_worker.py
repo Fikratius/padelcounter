@@ -1,5 +1,7 @@
 """Common cloud worker entrypoint. No credentials or quota assertions in source."""
 import os
+import json
+import hashlib
 import time
 from pathlib import Path
 from .supabase_queue import Queue
@@ -9,6 +11,7 @@ from .cloud_executor import run_batch
 from .pari_worker import evaluate
 from .temporal_trainer import train as temporal_train
 from .twin_trainer import train as twin_train
+from .scoreboard_cell_review import run as review_cells
 
 def run(provider, train, authorize, root, max_jobs=1):
     if provider not in ("kaggle","modal"):
@@ -62,5 +65,17 @@ def run(provider, train, authorize, root, max_jobs=1):
         return dict(training=trained, validation=checked,
                     checkpoint_id=trained["checkpoint_id"],
                     promotion_eligible=False)
-    handlers = {"twin_train": twin_learn, "train": learn, "pari_evaluate": pari, "train_and_validate": cycle}
+    def scoreboard_review(job, lost):
+        permit = authorize(provider, job)
+        if (permit.get("max_charge_usd") != 0 or permit.get("overage_blocked") is not True
+                or not time.time() < permit.get("expires", 0) <= time.time()+86400):
+            raise PermissionError("zero budget not verified")
+        if lost.is_set(): raise RuntimeError("lease lost")
+        raw = json.dumps(job["observations"], sort_keys=True, separators=(",", ":")).encode()
+        result = review_cells(json.loads(raw))
+        if lost.is_set(): raise RuntimeError("lease lost")
+        result.pop("partial", None)
+        result["sourceSha256"] = hashlib.sha256(raw).hexdigest()
+        return result
+    handlers = {"scoreboard_review": scoreboard_review, "twin_train": twin_learn, "train": learn, "pari_evaluate": pari, "train_and_validate": cycle}
     return run_batch(queue, handlers, max_jobs=max_jobs)
