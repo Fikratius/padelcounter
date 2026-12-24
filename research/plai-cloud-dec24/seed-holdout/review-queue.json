@@ -1,0 +1,1573 @@
+{
+  "match": "plai-456242455",
+  "seedWindow": 0.15,
+  "sourceOffsetApprox": 360,
+  "independentGroundTruth": false,
+  "trainingEligible": false,
+  "counts": {
+    "added": 86,
+    "removed": 38,
+    "changed": 25
+  },
+  "rows": [
+    {
+      "t": 4.14,
+      "sourceTimeApprox": 364.14,
+      "baseline": [],
+      "experimental": [
+        "207/C1/1",
+        "207/C2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 4.28,
+      "sourceTimeApprox": 364.28,
+      "baseline": [],
+      "experimental": [
+        "214/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 10.12,
+      "sourceTimeApprox": 370.12,
+      "baseline": [],
+      "experimental": [
+        "506/C1",
+        "506/C2/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 10.28,
+      "sourceTimeApprox": 370.28,
+      "baseline": [],
+      "experimental": [
+        "514/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 10.3,
+      "sourceTimeApprox": 370.3,
+      "baseline": [],
+      "experimental": [
+        "515/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 10.32,
+      "sourceTimeApprox": 370.32,
+      "baseline": [],
+      "experimental": [
+        "516/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 10.34,
+      "sourceTimeApprox": 370.34,
+      "baseline": [],
+      "experimental": [
+        "517/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 10.64,
+      "sourceTimeApprox": 370.64,
+      "baseline": [],
+      "experimental": [
+        "532/C2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 10.7,
+      "sourceTimeApprox": 370.7,
+      "baseline": [],
+      "experimental": [
+        "535/C2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 12.3,
+      "sourceTimeApprox": 372.3,
+      "baseline": [
+        "615/C3",
+        "615/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 12.32,
+      "sourceTimeApprox": 372.32,
+      "baseline": [
+        "616/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 12.34,
+      "sourceTimeApprox": 372.34,
+      "baseline": [
+        "617/C4"
+      ],
+      "experimental": [
+        "617/C3/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 12.38,
+      "sourceTimeApprox": 372.38,
+      "baseline": [
+        "619/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 12.42,
+      "sourceTimeApprox": 372.42,
+      "baseline": [],
+      "experimental": [
+        "621/C3",
+        "621/C4"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 12.46,
+      "sourceTimeApprox": 372.46,
+      "baseline": [
+        "623/C4"
+      ],
+      "experimental": [
+        "623/C4/2"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 12.48,
+      "sourceTimeApprox": 372.48,
+      "baseline": [],
+      "experimental": [
+        "624/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 12.5,
+      "sourceTimeApprox": 372.5,
+      "baseline": [
+        "625/C3"
+      ],
+      "experimental": [
+        "625/C4"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 12.52,
+      "sourceTimeApprox": 372.52,
+      "baseline": [
+        "626/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 13.98,
+      "sourceTimeApprox": 373.98,
+      "baseline": [],
+      "experimental": [
+        "699/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14,
+      "sourceTimeApprox": 374,
+      "baseline": [],
+      "experimental": [
+        "700/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.02,
+      "sourceTimeApprox": 374.02,
+      "baseline": [],
+      "experimental": [
+        "701/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.04,
+      "sourceTimeApprox": 374.04,
+      "baseline": [],
+      "experimental": [
+        "702/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.1,
+      "sourceTimeApprox": 374.1,
+      "baseline": [],
+      "experimental": [
+        "705/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.12,
+      "sourceTimeApprox": 374.12,
+      "baseline": [],
+      "experimental": [
+        "706/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.22,
+      "sourceTimeApprox": 374.22,
+      "baseline": [],
+      "experimental": [
+        "711/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.24,
+      "sourceTimeApprox": 374.24,
+      "baseline": [],
+      "experimental": [
+        "712/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.86,
+      "sourceTimeApprox": 374.86,
+      "baseline": [],
+      "experimental": [
+        "743/C4"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 14.9,
+      "sourceTimeApprox": 374.9,
+      "baseline": [],
+      "experimental": [
+        "745/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 15.04,
+      "sourceTimeApprox": 375.04,
+      "baseline": [],
+      "experimental": [
+        "752/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 15.12,
+      "sourceTimeApprox": 375.12,
+      "baseline": [],
+      "experimental": [
+        "756/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 15.14,
+      "sourceTimeApprox": 375.14,
+      "baseline": [],
+      "experimental": [
+        "757/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 15.16,
+      "sourceTimeApprox": 375.16,
+      "baseline": [],
+      "experimental": [
+        "758/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 25.38,
+      "sourceTimeApprox": 385.38,
+      "baseline": [
+        "1269/C3",
+        "1269/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 25.42,
+      "sourceTimeApprox": 385.42,
+      "baseline": [],
+      "experimental": [
+        "1271/C3/1",
+        "1271/C4/2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 25.44,
+      "sourceTimeApprox": 385.44,
+      "baseline": [],
+      "experimental": [
+        "1272/C3/1",
+        "1272/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 25.46,
+      "sourceTimeApprox": 385.46,
+      "baseline": [],
+      "experimental": [
+        "1273/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 25.48,
+      "sourceTimeApprox": 385.48,
+      "baseline": [],
+      "experimental": [
+        "1274/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 25.52,
+      "sourceTimeApprox": 385.52,
+      "baseline": [
+        "1276/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 26,
+      "sourceTimeApprox": 386,
+      "baseline": [
+        "1300/C3",
+        "1300/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 26.06,
+      "sourceTimeApprox": 386.06,
+      "baseline": [
+        "1303/C4"
+      ],
+      "experimental": [
+        "1303/C3"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 26.1,
+      "sourceTimeApprox": 386.1,
+      "baseline": [
+        "1305/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 26.12,
+      "sourceTimeApprox": 386.12,
+      "baseline": [
+        "1306/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 26.16,
+      "sourceTimeApprox": 386.16,
+      "baseline": [],
+      "experimental": [
+        "1308/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 26.22,
+      "sourceTimeApprox": 386.22,
+      "baseline": [],
+      "experimental": [
+        "1311/C3",
+        "1311/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 26.24,
+      "sourceTimeApprox": 386.24,
+      "baseline": [],
+      "experimental": [
+        "1312/C3",
+        "1312/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 26.36,
+      "sourceTimeApprox": 386.36,
+      "baseline": [
+        "1318/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 26.38,
+      "sourceTimeApprox": 386.38,
+      "baseline": [
+        "1319/C4"
+      ],
+      "experimental": [
+        "1319/C4/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 26.5,
+      "sourceTimeApprox": 386.5,
+      "baseline": [],
+      "experimental": [
+        "1325/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 26.76,
+      "sourceTimeApprox": 386.76,
+      "baseline": [],
+      "experimental": [
+        "1338/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 26.78,
+      "sourceTimeApprox": 386.78,
+      "baseline": [],
+      "experimental": [
+        "1339/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 27.32,
+      "sourceTimeApprox": 387.32,
+      "baseline": [],
+      "experimental": [
+        "1366/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 27.56,
+      "sourceTimeApprox": 387.56,
+      "baseline": [
+        "1378/C3",
+        "1378/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 27.58,
+      "sourceTimeApprox": 387.58,
+      "baseline": [],
+      "experimental": [
+        "1379/C3",
+        "1379/C4"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 27.6,
+      "sourceTimeApprox": 387.6,
+      "baseline": [
+        "1380/C3"
+      ],
+      "experimental": [
+        "1380/C3",
+        "1380/C4/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 27.64,
+      "sourceTimeApprox": 387.64,
+      "baseline": [],
+      "experimental": [
+        "1382/C4/2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 27.66,
+      "sourceTimeApprox": 387.66,
+      "baseline": [],
+      "experimental": [
+        "1383/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 27.68,
+      "sourceTimeApprox": 387.68,
+      "baseline": [
+        "1384/C3"
+      ],
+      "experimental": [
+        "1384/C4"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 27.7,
+      "sourceTimeApprox": 387.7,
+      "baseline": [
+        "1385/C3"
+      ],
+      "experimental": [
+        "1385/C4/2"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 27.72,
+      "sourceTimeApprox": 387.72,
+      "baseline": [
+        "1386/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 27.74,
+      "sourceTimeApprox": 387.74,
+      "baseline": [],
+      "experimental": [
+        "1387/C4"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 27.76,
+      "sourceTimeApprox": 387.76,
+      "baseline": [
+        "1388/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 27.78,
+      "sourceTimeApprox": 387.78,
+      "baseline": [
+        "1389/C3"
+      ],
+      "experimental": [
+        "1389/C3/2"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 27.84,
+      "sourceTimeApprox": 387.84,
+      "baseline": [
+        "1392/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 27.86,
+      "sourceTimeApprox": 387.86,
+      "baseline": [
+        "1393/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 27.92,
+      "sourceTimeApprox": 387.92,
+      "baseline": [
+        "1396/C2"
+      ],
+      "experimental": [
+        "1396/C1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 27.94,
+      "sourceTimeApprox": 387.94,
+      "baseline": [
+        "1397/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 27.96,
+      "sourceTimeApprox": 387.96,
+      "baseline": [
+        "1398/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 27.98,
+      "sourceTimeApprox": 387.98,
+      "baseline": [
+        "1399/C2"
+      ],
+      "experimental": [
+        "1399/C4"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28,
+      "sourceTimeApprox": 388,
+      "baseline": [
+        "1400/C2"
+      ],
+      "experimental": [
+        "1400/C4"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.02,
+      "sourceTimeApprox": 388.02,
+      "baseline": [
+        "1401/C2"
+      ],
+      "experimental": [
+        "1401/C4/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.04,
+      "sourceTimeApprox": 388.04,
+      "baseline": [
+        "1402/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.06,
+      "sourceTimeApprox": 388.06,
+      "baseline": [
+        "1403/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.08,
+      "sourceTimeApprox": 388.08,
+      "baseline": [
+        "1404/C2"
+      ],
+      "experimental": [
+        "1404/C4"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.1,
+      "sourceTimeApprox": 388.1,
+      "baseline": [
+        "1405/C2"
+      ],
+      "experimental": [
+        "1405/C4"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.12,
+      "sourceTimeApprox": 388.12,
+      "baseline": [
+        "1406/C2"
+      ],
+      "experimental": [
+        "1406/C4"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.14,
+      "sourceTimeApprox": 388.14,
+      "baseline": [
+        "1407/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.16,
+      "sourceTimeApprox": 388.16,
+      "baseline": [
+        "1408/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.18,
+      "sourceTimeApprox": 388.18,
+      "baseline": [
+        "1409/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.2,
+      "sourceTimeApprox": 388.2,
+      "baseline": [
+        "1410/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.22,
+      "sourceTimeApprox": 388.22,
+      "baseline": [
+        "1411/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.24,
+      "sourceTimeApprox": 388.24,
+      "baseline": [
+        "1412/C2"
+      ],
+      "experimental": [
+        "1412/C3/1",
+        "1412/C4/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.26,
+      "sourceTimeApprox": 388.26,
+      "baseline": [
+        "1413/C2"
+      ],
+      "experimental": [
+        "1413/C3"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.28,
+      "sourceTimeApprox": 388.28,
+      "baseline": [
+        "1414/C2"
+      ],
+      "experimental": [
+        "1414/C3"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.3,
+      "sourceTimeApprox": 388.3,
+      "baseline": [],
+      "experimental": [
+        "1415/C3",
+        "1415/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.32,
+      "sourceTimeApprox": 388.32,
+      "baseline": [],
+      "experimental": [
+        "1416/C3/1",
+        "1416/C4"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.34,
+      "sourceTimeApprox": 388.34,
+      "baseline": [
+        "1417/C2"
+      ],
+      "experimental": [
+        "1417/C3"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 28.36,
+      "sourceTimeApprox": 388.36,
+      "baseline": [
+        "1418/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.38,
+      "sourceTimeApprox": 388.38,
+      "baseline": [
+        "1419/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.4,
+      "sourceTimeApprox": 388.4,
+      "baseline": [
+        "1420/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.42,
+      "sourceTimeApprox": 388.42,
+      "baseline": [
+        "1421/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.44,
+      "sourceTimeApprox": 388.44,
+      "baseline": [],
+      "experimental": [
+        "1422/C4/2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.48,
+      "sourceTimeApprox": 388.48,
+      "baseline": [
+        "1424/C1"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.5,
+      "sourceTimeApprox": 388.5,
+      "baseline": [],
+      "experimental": [
+        "1425/C4"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.52,
+      "sourceTimeApprox": 388.52,
+      "baseline": [],
+      "experimental": [
+        "1426/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.54,
+      "sourceTimeApprox": 388.54,
+      "baseline": [],
+      "experimental": [
+        "1427/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.56,
+      "sourceTimeApprox": 388.56,
+      "baseline": [],
+      "experimental": [
+        "1428/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.58,
+      "sourceTimeApprox": 388.58,
+      "baseline": [],
+      "experimental": [
+        "1429/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.6,
+      "sourceTimeApprox": 388.6,
+      "baseline": [],
+      "experimental": [
+        "1430/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.62,
+      "sourceTimeApprox": 388.62,
+      "baseline": [],
+      "experimental": [
+        "1431/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.64,
+      "sourceTimeApprox": 388.64,
+      "baseline": [],
+      "experimental": [
+        "1432/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.66,
+      "sourceTimeApprox": 388.66,
+      "baseline": [],
+      "experimental": [
+        "1433/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.68,
+      "sourceTimeApprox": 388.68,
+      "baseline": [],
+      "experimental": [
+        "1434/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.7,
+      "sourceTimeApprox": 388.7,
+      "baseline": [],
+      "experimental": [
+        "1435/C3/2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.8,
+      "sourceTimeApprox": 388.8,
+      "baseline": [],
+      "experimental": [
+        "1440/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.82,
+      "sourceTimeApprox": 388.82,
+      "baseline": [],
+      "experimental": [
+        "1441/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.9,
+      "sourceTimeApprox": 388.9,
+      "baseline": [],
+      "experimental": [
+        "1445/C4/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.94,
+      "sourceTimeApprox": 388.94,
+      "baseline": [
+        "1447/C3",
+        "1447/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 28.96,
+      "sourceTimeApprox": 388.96,
+      "baseline": [],
+      "experimental": [
+        "1448/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 28.98,
+      "sourceTimeApprox": 388.98,
+      "baseline": [],
+      "experimental": [
+        "1449/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 29,
+      "sourceTimeApprox": 389,
+      "baseline": [],
+      "experimental": [
+        "1450/C4"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 29.02,
+      "sourceTimeApprox": 389.02,
+      "baseline": [
+        "1451/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 29.06,
+      "sourceTimeApprox": 389.06,
+      "baseline": [
+        "1453/C4"
+      ],
+      "experimental": [
+        "1453/C3/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 29.08,
+      "sourceTimeApprox": 389.08,
+      "baseline": [
+        "1454/C4"
+      ],
+      "experimental": [
+        "1454/C3/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 29.1,
+      "sourceTimeApprox": 389.1,
+      "baseline": [],
+      "experimental": [
+        "1455/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 29.12,
+      "sourceTimeApprox": 389.12,
+      "baseline": [
+        "1456/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 29.14,
+      "sourceTimeApprox": 389.14,
+      "baseline": [],
+      "experimental": [
+        "1457/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 29.16,
+      "sourceTimeApprox": 389.16,
+      "baseline": [],
+      "experimental": [
+        "1458/C3/2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 29.18,
+      "sourceTimeApprox": 389.18,
+      "baseline": [
+        "1459/C4"
+      ],
+      "experimental": [
+        "1459/C3"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 29.24,
+      "sourceTimeApprox": 389.24,
+      "baseline": [
+        "1462/C4"
+      ],
+      "experimental": [
+        "1462/C4/1"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 29.26,
+      "sourceTimeApprox": 389.26,
+      "baseline": [
+        "1463/C3"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 29.4,
+      "sourceTimeApprox": 389.4,
+      "baseline": [],
+      "experimental": [
+        "1470/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 29.44,
+      "sourceTimeApprox": 389.44,
+      "baseline": [
+        "1472/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 29.46,
+      "sourceTimeApprox": 389.46,
+      "baseline": [
+        "1473/C2"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 29.52,
+      "sourceTimeApprox": 389.52,
+      "baseline": [
+        "1476/C3",
+        "1476/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 30.06,
+      "sourceTimeApprox": 390.06,
+      "baseline": [],
+      "experimental": [
+        "1503/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.16,
+      "sourceTimeApprox": 390.16,
+      "baseline": [],
+      "experimental": [
+        "1508/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.24,
+      "sourceTimeApprox": 390.24,
+      "baseline": [],
+      "experimental": [
+        "1512/C3/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.34,
+      "sourceTimeApprox": 390.34,
+      "baseline": [],
+      "experimental": [
+        "1517/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.4,
+      "sourceTimeApprox": 390.4,
+      "baseline": [
+        "1520/C4"
+      ],
+      "experimental": [
+        "1520/C3"
+      ],
+      "category": "changed",
+      "review": null
+    },
+    {
+      "t": 30.42,
+      "sourceTimeApprox": 390.42,
+      "baseline": [],
+      "experimental": [
+        "1521/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.44,
+      "sourceTimeApprox": 390.44,
+      "baseline": [],
+      "experimental": [
+        "1522/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.46,
+      "sourceTimeApprox": 390.46,
+      "baseline": [],
+      "experimental": [
+        "1523/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.5,
+      "sourceTimeApprox": 390.5,
+      "baseline": [],
+      "experimental": [
+        "1525/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.62,
+      "sourceTimeApprox": 390.62,
+      "baseline": [],
+      "experimental": [
+        "1531/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.64,
+      "sourceTimeApprox": 390.64,
+      "baseline": [],
+      "experimental": [
+        "1532/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.66,
+      "sourceTimeApprox": 390.66,
+      "baseline": [],
+      "experimental": [
+        "1533/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.68,
+      "sourceTimeApprox": 390.68,
+      "baseline": [],
+      "experimental": [
+        "1534/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.7,
+      "sourceTimeApprox": 390.7,
+      "baseline": [],
+      "experimental": [
+        "1535/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.72,
+      "sourceTimeApprox": 390.72,
+      "baseline": [],
+      "experimental": [
+        "1536/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.74,
+      "sourceTimeApprox": 390.74,
+      "baseline": [],
+      "experimental": [
+        "1537/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 30.76,
+      "sourceTimeApprox": 390.76,
+      "baseline": [],
+      "experimental": [
+        "1538/C3"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 33.56,
+      "sourceTimeApprox": 393.56,
+      "baseline": [
+        "1678/C4"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 62.68,
+      "sourceTimeApprox": 422.68,
+      "baseline": [],
+      "experimental": [
+        "3134/C1/1",
+        "3134/C2"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 62.76,
+      "sourceTimeApprox": 422.76,
+      "baseline": [],
+      "experimental": [
+        "3138/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 62.78,
+      "sourceTimeApprox": 422.78,
+      "baseline": [],
+      "experimental": [
+        "3139/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 63.06,
+      "sourceTimeApprox": 423.06,
+      "baseline": [],
+      "experimental": [
+        "3153/C1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 74.46,
+      "sourceTimeApprox": 434.46,
+      "baseline": [
+        "3723/C1"
+      ],
+      "experimental": [],
+      "category": "removed",
+      "review": null
+    },
+    {
+      "t": 90.54,
+      "sourceTimeApprox": 450.54,
+      "baseline": [],
+      "experimental": [
+        "4527/C1/1"
+      ],
+      "category": "added",
+      "review": null
+    },
+    {
+      "t": 106.46,
+      "sourceTimeApprox": 466.46,
+      "baseline": [],
+      "experimental": [
+        "5323/C4"
+      ],
+      "category": "added",
+      "review": null
+    }
+  ]
+}
