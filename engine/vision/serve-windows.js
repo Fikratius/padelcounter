@@ -191,7 +191,7 @@ function serveWindows(ball, poses, trace=null, cursor=null, diagnostics=null) {
   // an older formation, in which case scan again from the beginning.
   const resume=cursor?.ball===ball && cursor.poses===poses &&
     !(poses[cursor.poseCount]?.t<=cursor.lastTime);
-  const counts=resume&&cursor.serveDiagnostics?{...cursor.serveDiagnostics}:{observations:0,skipped:0,geometryRejected:0,shortCandidates:0,fitRejected:0,formationRejected:0,retryRejected:0,accepted:0};
+  const counts=resume&&cursor.serveDiagnostics?{...cursor.serveDiagnostics}:{observations:0,skipped:0,geometryRejected:0,missingDepth:0,deepFirstAttempt:0,invalidDepth:0,shortCandidates:0,fitRejected:0,formationRejected:0,retryRejected:0,accepted:0};
   const starts = resume?cursor.starts.slice():[];
   let skipUntil = resume?cursor.skipUntil:-Infinity;
   for (let i=resume?cursor.count:0; i<ball.length; i++) {
@@ -203,7 +203,7 @@ function serveWindows(ball, poses, trace=null, cursor=null, diagnostics=null) {
     const short=shortDeparture(ball,i);
     const couldRetry=previous?.side===side && previous.attempts.length===1 &&
       p.t-previous.start<=MAX_RETRY_SECONDS+HISTORY_SECONDS;
-    if (!short && !(p.d>0 && p.d<11 && (p.d<=4.5 || couldRetry))) {counts.geometryRejected++;continue;}
+    if (!short && !(p.d>0 && p.d<11 && (p.d<=4.5 || couldRetry))) {counts.geometryRejected++;if(p.d==null)counts.missingDepth++;else if(!(p.d>0&&p.d<11))counts.invalidDepth++;else counts.deepFirstAttempt++;continue;}
     if(short)counts.shortCandidates++;
     const path = [];
     for (let j=i; j>=0 && p.t-ball[j].t<=HISTORY_SECONDS; j--) {
