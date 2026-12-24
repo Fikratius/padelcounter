@@ -26,7 +26,7 @@ const proof=a=>a.flatMap(q=>q.ids);
 function createObserver({mountSide,start,end}){
  if(![-1,1].includes(mountSide)||!(end>start))throw Error('invalid rig');
  const rig=new Map(camerasForMount(mountSide,.015,.06).map(c=>[c.id,c]));
- const ball=[],poses=[],seen=new Set();
+ const ball=[],poses=[],recoveryFrames=[],seen=new Set();
  let last=-Infinity,ready=-Infinity,ambiguous=0;
  const depthAudit={mono:0,stereo:0,triangulationFailed:0,wrongSide:0,validDepth:0,depthBands:[0,0,0,0],poseFeetHistogram:{}};
  return frames=>{
@@ -52,6 +52,7 @@ function createObserver({mountSide,start,end}){
    return f>0&&Math.abs(dot(r.direction,c.r))<=f*Math.tan(55*Math.PI/180)&&Math.abs(r.direction[2])<=f;
   });
   if(!rs.length)continue;
+  recoveryFrames.push({t,readyAt,candidates:rs});
   if(rs.length>2||rs.length===2&&(rs[0].side!==rs[1].side||rs[0].camera===rs[1].camera||
     rs[0].observationId===rs[1].observationId)){ambiguous++;continue;}
   const ids=rs.map(r=>r.observationId);
@@ -66,12 +67,11 @@ function createObserver({mountSide,start,end}){
   ball.push({t,readyAt,side,ids,rayEvidence:rs,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
    v:mean(rs.map(r=>Math.asin(r.direction[2]))),d:pos?Math.abs(pos[0]):null,z:pos?.[2]??null});
  }
- return {ball,poses,ambiguous,depthAudit,end:last+.000001};
+ return {ball,poses,ambiguous,depthAudit,recoveryFrames,end:last+.000001};
  };
 }
 function observe(device){
- const {ball,poses,ambiguous}=createObserver(device)(device.frames);
- return {ball,poses,ambiguous};
+ return createObserver(device)(device.frames);
 }
 function serviceWindows(ball,poses,trace=null){
  const starts=[];
@@ -199,9 +199,9 @@ function auditPhysicalEndings(play){
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
 }
-function analyzeObservations({ball,poses,ambiguous,depthAudit,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
+function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
  const recovery=createRecoveryLane();
- for(const q of ball)if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)recovery.push({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]},{});
+ for(const q of recoveryFrames??ball.map(q=>({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]})))if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)recovery.push(q,{});
  const monoFlight=createMonoFlightSupport();
  for(const q of ball)if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)monoFlight.push({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]});
  const serveDiagnostics={};
