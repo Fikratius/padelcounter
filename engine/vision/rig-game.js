@@ -247,6 +247,7 @@ function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mou
   const decision=endings.length===1?endings[0]:{reason:endings.length?'competing_outcomes':'unknown_ending',winnerSide:null,t:null,endings};
   const lastObservedAt=departures&&decision.t==null?stalledAt(play,limit):undefined;
   rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
+   ...(process.env.SWOOSH_TERMINAL_SHADOW==='1'?{physicalEndingAudit:auditPhysicalEndings(play)}:{}),
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
  return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),recoveryLaneAudit:{...recovery.report(),scoreEligible:false},mhtAudit,serveWindows:starts.length,serveDiagnostics}};
