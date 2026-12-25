@@ -1,0 +1,460 @@
+{
+  "456242234": {
+    "cameras": [
+      {
+        "threshold": 0.2,
+        "camera": 1,
+        "n": 1851,
+        "tp": 307,
+        "fp": 19,
+        "fn": 0
+      },
+      {
+        "threshold": 0.2,
+        "camera": 2,
+        "n": 1835,
+        "tp": 298,
+        "fp": 25,
+        "fn": 2
+      },
+      {
+        "threshold": 0.2,
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.2,
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.3,
+        "camera": 1,
+        "n": 1851,
+        "tp": 307,
+        "fp": 12,
+        "fn": 0
+      },
+      {
+        "threshold": 0.3,
+        "camera": 2,
+        "n": 1835,
+        "tp": 298,
+        "fp": 17,
+        "fn": 2
+      },
+      {
+        "threshold": 0.3,
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.3,
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.4,
+        "camera": 1,
+        "n": 1851,
+        "tp": 304,
+        "fp": 9,
+        "fn": 3
+      },
+      {
+        "threshold": 0.4,
+        "camera": 2,
+        "n": 1835,
+        "tp": 297,
+        "fp": 16,
+        "fn": 3
+      },
+      {
+        "threshold": 0.4,
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.4,
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.5,
+        "camera": 1,
+        "n": 1851,
+        "tp": 303,
+        "fp": 7,
+        "fn": 4
+      },
+      {
+        "threshold": 0.5,
+        "camera": 2,
+        "n": 1835,
+        "tp": 296,
+        "fp": 9,
+        "fn": 4
+      },
+      {
+        "threshold": 0.5,
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.5,
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.6,
+        "camera": 1,
+        "n": 1851,
+        "tp": 301,
+        "fp": 6,
+        "fn": 6
+      },
+      {
+        "threshold": 0.6,
+        "camera": 2,
+        "n": 1835,
+        "tp": 296,
+        "fp": 7,
+        "fn": 4
+      },
+      {
+        "threshold": 0.6,
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.6,
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.7,
+        "camera": 1,
+        "n": 1851,
+        "tp": 300,
+        "fp": 4,
+        "fn": 7
+      },
+      {
+        "threshold": 0.7,
+        "camera": 2,
+        "n": 1835,
+        "tp": 295,
+        "fp": 6,
+        "fn": 5
+      },
+      {
+        "threshold": 0.7,
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.7,
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.8,
+        "camera": 1,
+        "n": 1851,
+        "tp": 299,
+        "fp": 2,
+        "fn": 8
+      },
+      {
+        "threshold": 0.8,
+        "camera": 2,
+        "n": 1835,
+        "tp": 293,
+        "fp": 4,
+        "fn": 7
+      },
+      {
+        "threshold": 0.8,
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "threshold": 0.8,
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    ],
+    "independentGroundTruth": false
+  },
+  "456242455": {
+    "cameras": [
+      {
+        "threshold": 0.2,
+        "camera": 1,
+        "n": 517,
+        "tp": 84,
+        "fp": 5,
+        "fn": 1
+      },
+      {
+        "threshold": 0.2,
+        "camera": 2,
+        "n": 509,
+        "tp": 77,
+        "fp": 9,
+        "fn": 2
+      },
+      {
+        "threshold": 0.2,
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 6,
+        "fn": 1
+      },
+      {
+        "threshold": 0.2,
+        "camera": 4,
+        "n": 180,
+        "tp": 26,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "threshold": 0.3,
+        "camera": 1,
+        "n": 517,
+        "tp": 84,
+        "fp": 2,
+        "fn": 1
+      },
+      {
+        "threshold": 0.3,
+        "camera": 2,
+        "n": 509,
+        "tp": 77,
+        "fp": 9,
+        "fn": 2
+      },
+      {
+        "threshold": 0.3,
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 6,
+        "fn": 1
+      },
+      {
+        "threshold": 0.3,
+        "camera": 4,
+        "n": 180,
+        "tp": 26,
+        "fp": 0,
+        "fn": 2
+      },
+      {
+        "threshold": 0.4,
+        "camera": 1,
+        "n": 517,
+        "tp": 84,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "threshold": 0.4,
+        "camera": 2,
+        "n": 509,
+        "tp": 76,
+        "fp": 8,
+        "fn": 3
+      },
+      {
+        "threshold": 0.4,
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 6,
+        "fn": 1
+      },
+      {
+        "threshold": 0.4,
+        "camera": 4,
+        "n": 180,
+        "tp": 25,
+        "fp": 0,
+        "fn": 3
+      },
+      {
+        "threshold": 0.5,
+        "camera": 1,
+        "n": 517,
+        "tp": 84,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "threshold": 0.5,
+        "camera": 2,
+        "n": 509,
+        "tp": 76,
+        "fp": 7,
+        "fn": 3
+      },
+      {
+        "threshold": 0.5,
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 5,
+        "fn": 1
+      },
+      {
+        "threshold": 0.5,
+        "camera": 4,
+        "n": 180,
+        "tp": 25,
+        "fp": 0,
+        "fn": 3
+      },
+      {
+        "threshold": 0.6,
+        "camera": 1,
+        "n": 517,
+        "tp": 83,
+        "fp": 1,
+        "fn": 2
+      },
+      {
+        "threshold": 0.6,
+        "camera": 2,
+        "n": 509,
+        "tp": 75,
+        "fp": 6,
+        "fn": 4
+      },
+      {
+        "threshold": 0.6,
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 4,
+        "fn": 1
+      },
+      {
+        "threshold": 0.6,
+        "camera": 4,
+        "n": 180,
+        "tp": 25,
+        "fp": 0,
+        "fn": 3
+      },
+      {
+        "threshold": 0.7,
+        "camera": 1,
+        "n": 517,
+        "tp": 82,
+        "fp": 1,
+        "fn": 3
+      },
+      {
+        "threshold": 0.7,
+        "camera": 2,
+        "n": 509,
+        "tp": 75,
+        "fp": 1,
+        "fn": 4
+      },
+      {
+        "threshold": 0.7,
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 4,
+        "fn": 1
+      },
+      {
+        "threshold": 0.7,
+        "camera": 4,
+        "n": 180,
+        "tp": 25,
+        "fp": 0,
+        "fn": 3
+      },
+      {
+        "threshold": 0.8,
+        "camera": 1,
+        "n": 517,
+        "tp": 81,
+        "fp": 0,
+        "fn": 4
+      },
+      {
+        "threshold": 0.8,
+        "camera": 2,
+        "n": 509,
+        "tp": 74,
+        "fp": 0,
+        "fn": 5
+      },
+      {
+        "threshold": 0.8,
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 3,
+        "fn": 1
+      },
+      {
+        "threshold": 0.8,
+        "camera": 4,
+        "n": 180,
+        "tp": 25,
+        "fp": 0,
+        "fn": 3
+      }
+    ],
+    "independentGroundTruth": false
+  }
+}
