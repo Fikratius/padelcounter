@@ -192,13 +192,16 @@ function attackReset(a,i,poses){
   alternative:'live_return',evidence:{rayIds:proof([...near,...back]),advance:n(advance)}};
 }
 const {createNetBridgeAudit}=require('./net-blind-zone-bridge');
+const {createMixedBounceCues}=require('./mixed-bounce-fit');
 function auditPhysicalEndings(play,mountSide){
  const rows=play.filter(p=>p.rayEvidence?.length&&Number.isFinite(p.readyAt));
  const bounce=createTerminalBounceCues();
  const bridge=[-1,1].includes(mountSide)?createNetBridgeAudit({mountSide}):null;
  let last=-Infinity;for(const p of rows)if(p.t>last){bridge?.push({t:p.t,readyAt:p.readyAt,candidates:p.rayEvidence});last=p.t;}
  for(const p of rows)bounce.push({t:p.t,readyAt:p.readyAt,candidates:p.rayEvidence});
- return {bridge:bridge?.report()??null,bounce:bounce.report(),net:fitMonoNetDrop(rows.map(p=>({t:p.t,readyAt:p.readyAt,rs:p.rayEvidence}))),scoreEligible:false};
+ const mixed=process.env.SWOOSH_MIXED_BOUNCE_SHADOW==='1'?createMixedBounceCues():null;
+ if(mixed)for(const p of rows)mixed.push({t:p.t,readyAt:p.readyAt,candidates:p.rayEvidence});
+ return {mixedBounce:mixed?.report()??null,bridge:bridge?.report()??null,bounce:bounce.report(),net:fitMonoNetDrop(rows.map(p=>({t:p.t,readyAt:p.readyAt,rs:p.rayEvidence}))),scoreEligible:false};
 }
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
