@@ -1,0 +1,138 @@
+{
+  "schema": "wpt-estimated-score-v1",
+  "videoSha256": "1ec35c94ce13ad7f1a53fb75e303973500bb86a3c515b35c31d142590f096caa",
+  "estimated": true,
+  "confirmed": false,
+  "productionEligible": false,
+  "scoreEligible": false,
+  "assumptions": {
+    "zeroStart": true,
+    "rule": "golden",
+    "teamMap": "clip_nearTeam"
+  },
+  "status": "review",
+  "stale": true,
+  "blockedBy": {
+    "index": 6,
+    "start": 2526,
+    "end": 2739,
+    "reason": "ambiguous_restart"
+  },
+  "skipped": 1,
+  "duplicates": 0,
+  "pointCount": 5,
+  "displayPoints": [
+    "0",
+    "0"
+  ],
+  "games": [
+    1,
+    0
+  ],
+  "sets": [
+    0,
+    0
+  ],
+  "states": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 325,
+      "nearTeam": 0,
+      "winner": 0,
+      "points": [
+        "15",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "tiebreak": false
+    },
+    {
+      "index": 2,
+      "start": 390,
+      "end": 848,
+      "nearTeam": 0,
+      "winner": 0,
+      "points": [
+        "30",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "tiebreak": false
+    },
+    {
+      "index": 3,
+      "start": 848,
+      "end": 1361,
+      "nearTeam": 0,
+      "winner": 1,
+      "points": [
+        "30",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "tiebreak": false
+    },
+    {
+      "index": 4,
+      "start": 1361,
+      "end": 2335,
+      "nearTeam": 0,
+      "winner": 0,
+      "points": [
+        "40",
+        "15"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "tiebreak": false
+    },
+    {
+      "index": 5,
+      "start": 2335,
+      "end": 2526,
+      "nearTeam": 0,
+      "winner": 0,
+      "points": [
+        "0",
+        "0"
+      ],
+      "games": [
+        1,
+        0
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "tiebreak": false
+    }
+  ]
+}

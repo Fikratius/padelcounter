@@ -1,0 +1,37 @@
+{
+  "annotatedRange": [
+    12,
+    21472
+  ],
+  "historyFromTruth": false,
+  "firstProposal": {
+    "targets": 19259,
+    "within5": 4461,
+    "within10": 6406,
+    "within15": 6650,
+    "missing": 0
+  },
+  "network": {
+    "targets": 19259,
+    "within5": 12277,
+    "within10": 13684,
+    "within15": 13921,
+    "missing": 0
+  },
+  "colourAndSupport": {
+    "targets": 19259,
+    "within5": 13703,
+    "within10": 15223,
+    "within15": 15489,
+    "missing": 2752
+  },
+  "withInterpolation": {
+    "targets": 19259,
+    "within5": 14140,
+    "within10": 15856,
+    "within15": 16215,
+    "missing": 1627
+  },
+  "scoreEligible": false,
+  "developmentOnly": true
+}

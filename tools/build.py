@@ -29,6 +29,8 @@ if a.v2:
  factories=[]
  for path in module_paths:
   key=path.relative_to(root).as_posix()
+  # Offline archive tools import Node built-ins on load. Keep them out of the browser scorer.
+  if key in ('engine/integration/rig-recheck.js','engine/integration/wpt-estimated.js'):continue
   js=path.read_text(encoding='utf-8')
   factories.append(json.dumps(key)+':function(require,module,exports){\n'+js+'\n}')
  loader="""(function(){const factories={"""+',\n'.join(factories)+"""},cache={};
