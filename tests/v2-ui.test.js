@@ -43,3 +43,17 @@ function uiChecks(n,assert){
  return 19;
 }
 const assert=(x,msg)=>{if(!x)throw Error(msg)};console.log('V2 UI: '+uiChecks(id=>doc.getElementById(id),assert)+' checks passed');
+
+// Run the same short demo through the assembled offline page.
+async function checkOpticalPanel(){
+ const n=id=>doc.getElementById('st'+id);
+ n('Stop').disabled=true;
+ await n('Short').events.click();
+ assert(n('Game0').textContent==1&&n('Game1').textContent==0,'stream game');
+ assert(n('Point0').textContent==='15'&&n('Point1').textContent==='15','stream points');
+ assert(n('Count').textContent==6&&n('Ends').textContent==1,'stream change of sides');
+ assert(!n('Export').disabled&&n('Stop').disabled,'stream buttons');
+ assert(n('History').children.length===6,'stream history');
+ console.log('Stream UI: 5 demo checks passed');
+}
+checkOpticalPanel().catch(e=>{console.error(e);process.exitCode=1;});

@@ -20,7 +20,8 @@ def replace(m):
 s=re.sub(r'<!-- SWOOSH_BLOCK_\d+ -->',replace,s)
 if len(seen)!=len(blocks) or set(seen)!=set(blocks):raise ValueError('Missing or duplicated source blocks')
 if a.v2:
- panel=(root/'src/v2/panel.html').read_text(encoding='utf-8')
+ panel=''.join((root/'src/v2'/name).read_text(encoding='utf-8') for name in ['stream.html','panel.html'])
+ s=s.replace('<title>SWOOSH 2+2 · Реальный матч PadelVic</title>','<title>SWOOSH · Автоматический счёт</title>')
  if s.count('<main>')!=1 or s.count('</body></html>')!=1:raise ValueError('Unexpected template')
  s=s.replace('<main>','<main>'+panel,1)
  # Scope CommonJS modules: both MHT implementations export createMHT.
@@ -36,7 +37,7 @@ if a.v2:
  factories[id](q=>{if(!q.startsWith('.'))throw Error('External dependency '+q);const parts=id.split('/').slice(0,-1);
  for(const p of q.split('/')){if(p==='..')parts.pop();else if(p!=='.')parts.push(p);}return load(parts.join('/'));},m,m.exports);return m.exports;}
  globalThis.SWOOSHCore=load('engine/index.js');})();"""
- sources=[loader]+[(root/path).read_text(encoding='utf-8') for path in ['research/padelvic-pilot/real14/layout.js','src/v2/panel.js']]
+ sources=[loader]+[(root/path).read_text(encoding='utf-8') for path in ['research/padelvic-pilot/real14/layout.js','src/v2/panel.js','src/v2/stream.js']]
  s=s.replace('</body></html>','<script>'+'\n'.join(sources)+'</script></body></html>')
 out=s.encode('utf-8');sha=hashlib.sha256(out).hexdigest()
 if a.verify and sha!=cfg['original_sha256']:raise SystemExit('Reconstructed app differs from the archived release')

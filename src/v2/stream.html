@@ -1,0 +1,48 @@
+<section id="stream" aria-label="Автоматический подсчёт">
+<style>
+#stream{background:#0e1c2b;border:1px solid #385267;padding:clamp(16px,3vw,36px);border-radius:19px;margin-bottom:24px;color:#f1f6fd;font-variant-numeric:tabular-nums}
+#stream .stFlex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#stream .stBrand{font-weight:900;letter-spacing:-.06em;font-style:italic;font-size:26px;color:#dbfa71}
+#stream .stLabel{font-size:12px;font-weight:650;letter-spacing:.09em;color:#a2bcce;text-transform:uppercase}
+#stream .stGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:clamp(16px,3vw,36px);margin:19px 0 23px}
+#stream .stScore{display:grid;grid-template-columns:minmax(96px,1.6fr) repeat(3,1fr);text-align:center;gap:4px;align-items:center}
+#stream .stScore span:nth-child(4n+1){text-align:left}
+#stream .stScore b{font-size:clamp(26px,4.3vw,55px);font-weight:650;letter-spacing:-.04em}
+#stream .stScore b:nth-child(4n){color:#dcfa74;background:#22382f;border-radius:9px}
+#stream .stScore span:not(.stLabel){font-weight:650;font-size:clamp(16px,2vw,22px)}
+#stream .stSide{border-left:1px solid #344c61;padding-left:24px;display:grid;gap:12px;align-content:center}
+#stream .stSide b{font-size:21px;font-weight:600}#stream .stDot{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#76dbea}#stream .stB{background:#deb3f3}
+#stream button,#stream label.stPicker{font:inherit;font-weight:650;color:#e2ecf6;cursor:pointer;border:1px solid #405876;padding:9px 13px;border-radius:9px;background:#1a3044}#stream button:first-child{background:#dbfa71;color:#183327;border-color:transparent}#stream button:disabled{opacity:.45;cursor:default}
+#stream .stActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#stream .stActions input{display:none}
+#stream .stRun{font-size:15px;margin:18px 0 8px;color:#c7ecf6;min-height:24px}
+#stream .stHelp{font-size:13px;color:#a6bdd1;max-width:94ch}
+#stream .stRow{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap}
+#stream .stRow span{color:#0a1b2e;border-radius:4px;padding:2px 5px;min-width:21px;text-align:center;font-weight:800;font-size:12px}
+#stream details{font-size:14px;color:#c3d6e7;margin-top:14px}
+#stream progress{width:100%;accent-color:#dbfa71;height:7px}
+@media(max-width:780px){#stream .stGrid{grid-template-columns:1fr}#stream .stSide{border:none;padding-left:0;grid-template-columns:1fr 1fr;gap:8px}#stream .stSide b{font-size:17px}#stream .stLabel{letter-spacing:0;font-size:11px}}
+</style>
+<div class="stFlex"><span class="stBrand">SWOOSH</span><span class="stLabel">Предварительный счёт · 4 камеры</span></div>
+<div class="stGrid"><div class="stScore">
+<span class="stLabel">Команды</span><span class="stLabel">Сеты</span><span class="stLabel">Геймы</span><span class="stLabel">Очки</span>
+<span><i class="stDot"></i>Пара A</span><b id="stSet0">–</b><b id="stGame0">–</b><b id="stPoint0">–</b>
+<span><i class="stDot stB"></i>Пара B</span><b id="stSet1">–</b><b id="stGame1">–</b><b id="stPoint1">–</b>
+</div><div class="stSide">
+<div><div class="stLabel">Завершённые сеты</div><b id="stSets">–</b></div>
+<div><div class="stLabel">Розыгрыши с решением</div><b id="stCount">0</b></div>
+<div><div class="stLabel">Смены сторон</div><b id="stEnds">0</b></div>
+<div><div class="stLabel">Время записи</div><b id="stClock">00:00</b></div>
+</div></div>
+<div class="stActions">
+<button id="stShort">Демо на 6 очков</button><button id="stFull">Три сета</button>
+<button id="stImport">Загрузить JSONL</button><input id="stFile" type="file" accept=".jsonl,.ndjson,.txt">
+<button id="stStop" disabled>Остановить</button><button id="stExport" disabled>Сохранить журнал</button>
+</div>
+<p class="stRun" role="status" id="stStatus">Выберите демо или запись наблюдений четырёх камер.</p>
+<progress id="stProgress" value="0" max="1" aria-label="Ход расчёта"></progress>
+<div class="stRow" aria-label="Последние очки" id="stHistory"></div>
+<p class="stHelp">Демо моделирует заключительные удары и два отскока. В полном примере 216 очков, обработка занимает несколько минут. Результаты видеооценки не попадают на подтверждённое табло.</p>
+<details><summary>Что получает счётчик</summary>
+<p>После старта движок получает кадры с направлениями на мяч и наблюдениями игроков. Положение пар после перехода он проверяет по признакам внешности четырёх игроков. При нехватке данных расчёт может остановиться. Цветные метки показывают последние 40 начислений.</p>
+<p>Для собственной записи используйте формат <code>swoosh-rays-v1</code> из документации проекта. Нужны готовые направления на мяч, формат MP4 не поддерживается. Данные обрабатываются локально.</p></details>
+</section>

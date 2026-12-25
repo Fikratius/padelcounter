@@ -65,4 +65,5 @@ function runSwoosh({frames=[],cameras=[],optics=null,initial=null,contextSamples
 function unifiedStateAt(result,t){
  return {mht:result.mht.filter(p=>p.readyAt<=t).at(-1)??null,contacts:result.contacts.filter(p=>p.readyAt<=t),count:result.mht.filter(p=>p.readyAt<=t).length};
 }
-module.exports={createLiveRuntime,runMultimodal,fitGlassRays,scanGlassRays,createIMMFlightTracker,createRayFlightTracker,...tracker,...match,...optical,runSwoosh,unifiedStateAt,packetCandidates,judgeRally,judgeService,detectServeAttempts,clearanceEnvelope,recoverSourceCandidates,contactCandidates,createMHT:mht.createMHT};
+module.exports={createOpticalSession:require('./integration/optical-session').createOpticalSession,
+ simulateOpticalFrames:require('./vision/optical-fixture').frames,createLiveRuntime,runMultimodal,fitGlassRays,scanGlassRays,createIMMFlightTracker,createRayFlightTracker,...tracker,...match,...optical,runSwoosh,unifiedStateAt,packetCandidates,judgeRally,judgeService,detectServeAttempts,clearanceEnvelope,recoverSourceCandidates,contactCandidates,createMHT:mht.createMHT};
