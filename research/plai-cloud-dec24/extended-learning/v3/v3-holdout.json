@@ -1,0 +1,22 @@
+{
+  "456242234": {
+    "tp": 603,
+    "fp": 18,
+    "fn": 4,
+    "f1": 0.9820846905537459,
+    "hardCorrected": 11,
+    "hardTotal": 27,
+    "brier": 0.004696905147284269,
+    "independentGroundTruth": false
+  },
+  "456242455": {
+    "tp": 213,
+    "fp": 10,
+    "fn": 7,
+    "f1": 0.9616252821670429,
+    "hardCorrected": 14,
+    "hardTotal": 27,
+    "brier": 0.010133103467524052,
+    "independentGroundTruth": false
+  }
+}
