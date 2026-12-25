@@ -1,0 +1,24 @@
+[
+  {
+    "match_id": "plai-456242164",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 4532,
+    "negatives": 21612,
+    "excluded": 270472,
+    "sha256": "b30240742a1bea1e05b72091d49b7f19a2d5b66d9c2de68c9da150a9aca1a85b"
+  },
+  {
+    "match_id": "plai-456242208",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 2922,
+    "negatives": 14419,
+    "excluded": 578851,
+    "sha256": "17e26e12538507c86fbb4378242043b3653f173e3eeb181e6b1230b6544b7c95"
+  }
+]
