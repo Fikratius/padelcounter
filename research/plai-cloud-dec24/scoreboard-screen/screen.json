@@ -1,0 +1,872 @@
+[
+  {
+    "video": "-227334855_456242152.mp4",
+    "duration": 2443.7690333333335,
+    "samples": [
+      {
+        "t": 116.36995396825398,
+        "frameHash": "d7a0d24f8e0908557ec9ae87bd268527462217b54a93a3889c97551716d80c53"
+      },
+      {
+        "t": 232.73990793650796,
+        "frameHash": "cd4658d39299364986d7fa47de900389d3ad096303edf85f8091004c00730680"
+      },
+      {
+        "t": 349.1098619047619,
+        "frameHash": "4b76041c77182087bb1a332837d4060f7c35c688c07dd0db190d6a045f4e22f2"
+      },
+      {
+        "t": 465.4798158730159,
+        "frameHash": "d3b3c92a4c2bfd52a0b77af77e589ff7197c03c71506d6505cab456a6e70f419"
+      },
+      {
+        "t": 581.8497698412699,
+        "frameHash": "e1bb9d9abd1e5877c85f02834d4fcf213e161f0858f4a7dce45a0287405dfe9b"
+      },
+      {
+        "t": 698.2197238095238,
+        "frameHash": "3d457a8849f497b67a059b8b1e18f439d10b3b2e8d829fb15656e557a0099df8"
+      },
+      {
+        "t": 814.5896777777778,
+        "frameHash": "9911582f68da06049151c85d13dd49095adcf42fd5c0a3f64aa8647fde856146"
+      },
+      {
+        "t": 930.9596317460318,
+        "frameHash": "b9bd54f8f9409c5e87a406151e57d2e17adb6b317ee299e8ab26b477d9fce81d"
+      },
+      {
+        "t": 1047.3295857142857,
+        "frameHash": "5eb830673b5250b28d24e674365720c6067d73099549e03ae8bfea4429a5daba"
+      },
+      {
+        "t": 1163.6995396825398,
+        "frameHash": "db19874076f12f7b1302332d27e4871f41dd73cdaa1ef10c22351935fec67aad"
+      },
+      {
+        "t": 1280.069493650794,
+        "frameHash": "f0f6d2dfc9ca51605637d9ee332e539dc6045139c125da82a55add4ccd4f4977"
+      },
+      {
+        "t": 1396.4394476190475,
+        "frameHash": "fa717b7a850d46de1de4f58c2e52fac1c8d83227a53e33ac509d5d4bbab61fcd"
+      },
+      {
+        "t": 1512.8094015873016,
+        "frameHash": "ed70ef00f85dacfbb1d6894d1981ebc55c0999d9179b0206ad011eeac3e4fbac"
+      },
+      {
+        "t": 1629.1793555555555,
+        "frameHash": "136ca6d15167f6249a8874e8b8b0cb49ec512ed8558fd958d8db82f39ed50e2b"
+      },
+      {
+        "t": 1745.5493095238098,
+        "frameHash": "8e12ba4a5f6947ccc32af66a387375a5009446ecc736237d94e71b741b1cbb49"
+      },
+      {
+        "t": 1861.9192634920637,
+        "frameHash": "c47c54140e80ce4209891bdc677f07911ddff5991d875586353fdcfe9a90a3e1"
+      },
+      {
+        "t": 1978.2892174603173,
+        "frameHash": "c9f760d7b2c568ae6f1e85a8a475bddcdee209a85a1bcb74073c19eac3308bf6"
+      },
+      {
+        "t": 2094.6591714285714,
+        "frameHash": "7db415781326adca3bda5d8aa45cc602c4defc3bf7efaec72ffc19831a73a921"
+      },
+      {
+        "t": 2211.0291253968253,
+        "frameHash": "4f37c38dd3e884b12459aede671b8c19898fb9da9df7fbcb56864d9e13d1b4d4"
+      },
+      {
+        "t": 2327.3990793650796,
+        "frameHash": "ca8e1bc462265b3d8bf87afd7e15015271f2c36bada2d126d04bf0b0f3fc0263"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242154.mp4",
+    "duration": 8178.303033333333,
+    "samples": [
+      {
+        "t": 389.4430015873016,
+        "frameHash": "6add984271bd03566a8f88d9aed0c8197cf0921d97c4a2fe54543907ae389998"
+      },
+      {
+        "t": 778.8860031746032,
+        "frameHash": "0bd36359f2e36ca56ef1b360f3883b70b570d9b3c91b7e4756d8921a0c4d0782"
+      },
+      {
+        "t": 1168.3290047619046,
+        "frameHash": "65bb638826d0f2915c9b0b0fc9c424572b25f0b4a1a5a39739f625d77da047ff"
+      },
+      {
+        "t": 1557.7720063492063,
+        "frameHash": "4e27fd360624b9db5c50f5870b98c4a1d9fb6c32bbc0d86f454d7f388c97ff28"
+      },
+      {
+        "t": 1947.2150079365078,
+        "frameHash": "a0b8c1d0eeead504294d888c54614fee72ecc81a23203f55cc99d23c9f796a4a"
+      },
+      {
+        "t": 2336.658009523809,
+        "frameHash": "38d470c5d1fd316f97c4a597574c76e0626f81275a3df9d2e855757f1a7b6565"
+      },
+      {
+        "t": 2726.101011111111,
+        "frameHash": "119e60858846f6fc48f272e81ad4ef44bb3810cf619a8a6563611defe609f326"
+      },
+      {
+        "t": 3115.5440126984126,
+        "frameHash": "83349a11c93145e59a8a6bd2bb2ab7add7dab095836c278ff7d1aeed5dd1f65b"
+      },
+      {
+        "t": 3504.9870142857144,
+        "frameHash": "7f866c9968a5d0e40083ffba6f48f8ffc026bbaef583c08daac16a903e425b54"
+      },
+      {
+        "t": 3894.4300158730157,
+        "frameHash": "377f0a59646228ee2e6b4363950e575a0a2877a69b2d2477533d7d2cc68fc7a0"
+      },
+      {
+        "t": 4283.873017460317,
+        "frameHash": "f13fa33bee2b6ecd27039a5b14a4a5d96b053c7c79e20dec51f2429850b5d731"
+      },
+      {
+        "t": 4673.316019047618,
+        "frameHash": "e57d4336bcc2fbf0d23b51a00fe81edf5169f5b8952d9760055e5d0c0085f563"
+      },
+      {
+        "t": 5062.75902063492,
+        "frameHash": "c6185588f4576cd0ca6e47047cfa01e201d7dbae63f358f732f9ceaf3f496b0c"
+      },
+      {
+        "t": 5452.202022222222,
+        "frameHash": "8257989c6582db2a9b8641777800fc6097c870a101259a67519fd28688866245"
+      },
+      {
+        "t": 5841.645023809523,
+        "frameHash": "9cd043810bed071081f4e022f93b26e5d8e486bdfe46e561f0f062314f32450b"
+      },
+      {
+        "t": 6231.088025396825,
+        "frameHash": "9e922adfa1ce18df54be85d015a17a76025258989e23b8327e657895528ed724"
+      },
+      {
+        "t": 6620.531026984127,
+        "frameHash": "8cfeb83f911e3105a26295d0fa3a3a4b756fe76c0819240d26177fa9e86e3406"
+      },
+      {
+        "t": 7009.974028571429,
+        "frameHash": "6c64c7eab0ad8a8f5bee1fa80c84d85276ca445b76bf190d93e7c09007dc7081"
+      },
+      {
+        "t": 7399.41703015873,
+        "frameHash": "be8c3eb95c5e876548c857153b331305028b4f8f5a8a00289e9fee832ad24ef1"
+      },
+      {
+        "t": 7788.860031746031,
+        "frameHash": "87c83162b810390b2b65602dda871a77bc286361c9abd96667858af2edfaca6a"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242164.mp4",
+    "duration": 6661.369033333333,
+    "samples": [
+      {
+        "t": 317.2080492063492,
+        "frameHash": "7a20007014cd0f3bb1a4473319751ee6eccfd54cd4ce39c109cd33294897501d"
+      },
+      {
+        "t": 634.4160984126984,
+        "frameHash": "010e8b517850760e1113ce057ae53be34a79bbecdcfc808b440206735d662107"
+      },
+      {
+        "t": 951.6241476190477,
+        "frameHash": "71283b159306faa43911d9fadbfaba7a49951df0a661b1754170e1eb3ca1710c"
+      },
+      {
+        "t": 1268.8321968253967,
+        "frameHash": "1789b131cf0507f2486b27123bb7cdaf069004a111fe502cbf894b71bbfb7d9b"
+      },
+      {
+        "t": 1586.040246031746,
+        "frameHash": "dc19bf39ecc3543111d039c7b520f9470aadfe258b2a6c43e6eeb2349bd7cf65"
+      },
+      {
+        "t": 1903.2482952380954,
+        "frameHash": "923b8415380fca35e119ec07ac4f3c1a05b33e9bf714315b44da1b78e64d6e2c"
+      },
+      {
+        "t": 2220.4563444444443,
+        "frameHash": "7e1c40dfd4febf05c25dab4a2089bfc20fb5f290cbb67b7a9d58febb4c1f1ce1"
+      },
+      {
+        "t": 2537.6643936507935,
+        "frameHash": "fcdc0f1cb1d8e61a78b88853856585caeaf51648baf400dca99881fd83eb7c47"
+      },
+      {
+        "t": 2854.872442857143,
+        "frameHash": "32471c439b88029ad83412c77934db8b8812167c7fb67ba07176b8461dfcae43"
+      },
+      {
+        "t": 3172.080492063492,
+        "frameHash": "fcc0a16193b1eb8a31d69a260f32907992235ea0c96857c10cce59cd4cc3cf93"
+      },
+      {
+        "t": 3489.2885412698415,
+        "frameHash": "1c8cd5e50b6ca756e12f4262e4b7130806e6d865fba05c40ddb5cdfe870984f8"
+      },
+      {
+        "t": 3806.4965904761907,
+        "frameHash": "98ffe605825b7ea5e79865d9bde9cbf3cf750eed2256f671f542038480f3ca64"
+      },
+      {
+        "t": 4123.70463968254,
+        "frameHash": "5f85f348ea60a19e2d77c94dccf86c74d833f1f32a12cf0ea66dede75b986d28"
+      },
+      {
+        "t": 4440.912688888889,
+        "frameHash": "e7a140ff1df20f85f31a44a9cb5619c40db9b3056e1fe0cf1978a1c914383668"
+      },
+      {
+        "t": 4758.120738095238,
+        "frameHash": "e7039f82f64ebb72cbf84bb02ef6399af033a008b37d0dffceae37a991ccd95b"
+      },
+      {
+        "t": 5075.328787301587,
+        "frameHash": "a292a3eaa2bb5ba5a6588730bb216b8592e530ddc76a630917682b33944c1722"
+      },
+      {
+        "t": 5392.536836507937,
+        "frameHash": "a046621d385f32eb010f6aa08a1df61b34ec981fbff249ce87f6f8de6369b191"
+      },
+      {
+        "t": 5709.744885714286,
+        "frameHash": "9d9b22885852d9a2e68d330950d42324fb6537f7e0cfe8024cf70e956e3e6532"
+      },
+      {
+        "t": 6026.952934920635,
+        "frameHash": "dd27c3ed6f1cd0c56642918b097b3cdfc694b48d876ec6f4d192f54aff42c9b0"
+      },
+      {
+        "t": 6344.160984126984,
+        "frameHash": "f6c3e911c5abb7614600eca001616f450abade1a7d931ce041be3c666d1371f1"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242190.mp4",
+    "duration": 10844.431999999999,
+    "samples": [
+      {
+        "t": 516.4015238095237,
+        "frameHash": "b305b1cf65739372d9b4923a6e580219c6ab502299bbd064e4d67e7248bdf26c"
+      },
+      {
+        "t": 1032.8030476190474,
+        "frameHash": "95df720602f501ec79418b7d009c0c6f6c9c2dfd6edc12f8a2fb9b9cf65e33cc"
+      },
+      {
+        "t": 1549.2045714285712,
+        "frameHash": "702f6b79f91d55746f798e0bd7f4f7a141a26469d51330ab861ea96d49f59fc8"
+      },
+      {
+        "t": 2065.606095238095,
+        "frameHash": "6840580804599e8ad57eb0c22cc22969d320bddab01fad79a49c931f3994cff7"
+      },
+      {
+        "t": 2582.007619047619,
+        "frameHash": "57dc05c3f34de7f2a7df75cd46a8b7e9b16b7c46651bc6afdc5933359eb45ed5"
+      },
+      {
+        "t": 3098.4091428571423,
+        "frameHash": "cbc2afc3e54537807e3687f96ff5c98524fcbc31bc2d5c059450da45982e77f5"
+      },
+      {
+        "t": 3614.8106666666663,
+        "frameHash": "83978497c5afe3f64a39a53db2735771a3a87bcd1d1de418bf67b318d0b68dce"
+      },
+      {
+        "t": 4131.21219047619,
+        "frameHash": "9a479fcf54fdb56859755f5b42b6113d827e637dbd6fc225770c165c7361b6e3"
+      },
+      {
+        "t": 4647.613714285714,
+        "frameHash": "93774c4cd79de1d1250b0231f12d5311db76d39fee3fe1e797e938f4bf2e7e7d"
+      },
+      {
+        "t": 5164.015238095238,
+        "frameHash": "ba96fba74e8e204c95951d3456f859d16ece265ae5d6afcae4b50e8fcc90300f"
+      },
+      {
+        "t": 5680.416761904761,
+        "frameHash": "290baecb6ab4afb652469e22a65cac43122c8484c5a9e09f687e0915288f08b2"
+      },
+      {
+        "t": 6196.818285714285,
+        "frameHash": "b81a9be1b246b3de22ee005d56482702a304a5c6e0bc00255a6fafa87cf74755"
+      },
+      {
+        "t": 6713.219809523808,
+        "frameHash": "490c4fac6238bd872882c6b6cba87e52e0084f31db47ebfd26ea40bef40a3f2b"
+      },
+      {
+        "t": 7229.621333333333,
+        "frameHash": "0c0d8386a57a8ec57d98ce7f7a21731a86ff3eb8d310e8d675e1b4f5c6b2de8a"
+      },
+      {
+        "t": 7746.022857142856,
+        "frameHash": "777474ba7e6bf0a580cd7ba317de23ee2dcc1198a6a784c7a48902eaf7c34fed"
+      },
+      {
+        "t": 8262.42438095238,
+        "frameHash": "697bcf80aab51d36a4977434f05a7aa5bfa06799aaea59c0ccb17568c50bed8c"
+      },
+      {
+        "t": 8778.825904761903,
+        "frameHash": "73c7fd7d9467fdaa85f7918dc41f4dab2c4cb2f5083b0e9afa3b2ab5de580952"
+      },
+      {
+        "t": 9295.227428571428,
+        "frameHash": "ade817ba07670844f02731a1bfb1a1c19383a6330e6dce0c000750f3fcaca6d9"
+      },
+      {
+        "t": 9811.628952380952,
+        "frameHash": "dc0c66266f45637c67d75609558ffbf33cf5a32cc3cfb3f76f3bfb8e67381428"
+      },
+      {
+        "t": 10328.030476190475,
+        "frameHash": "37d588a555be336d662ae42bfb793c48d439b473991f023cb85f9fe8bea1b6a9"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242208.mp4",
+    "duration": 7398.036033333334,
+    "samples": [
+      {
+        "t": 352.28743015873016,
+        "frameHash": "16f8c748e486aa5349917fa10489be05930b948ce551dd54231fe5a0c1170402"
+      },
+      {
+        "t": 704.5748603174603,
+        "frameHash": "f2394a38b68bbf411779154d3f082a76dd12d395551f7f894524613cb600562b"
+      },
+      {
+        "t": 1056.8622904761905,
+        "frameHash": "7ff99221133ff498e34ba4ac46edb2319fafbf60f7f332ddf260d3850baeca98"
+      },
+      {
+        "t": 1409.1497206349206,
+        "frameHash": "3e4d0c8bba30da343961ff4afda14a6b579bc6dc0faa4fee549aca225f55f622"
+      },
+      {
+        "t": 1761.437150793651,
+        "frameHash": "8c64a68808ceda48a20ed2e010665d15c02e1f8c771ba6e4789967ab1459a8e4"
+      },
+      {
+        "t": 2113.724580952381,
+        "frameHash": "6b8e498cd52017f76ac05beb73099f9efc1e965fdf359ded4479b15267d58f5c"
+      },
+      {
+        "t": 2466.012011111111,
+        "frameHash": "6012e8350fe30ebe2c095508a2ab31feaa6029a5da94012020ec2f02c82738dc"
+      },
+      {
+        "t": 2818.2994412698413,
+        "frameHash": "ecbf04e2809c699fffb4d43fe03564d136a5c500db5488199d7e2374f6fd4efa"
+      },
+      {
+        "t": 3170.5868714285716,
+        "frameHash": "17c699a00ccec9f1007c19781486203ce125c73d19ad3d498ebc0fb0f4a2f1e0"
+      },
+      {
+        "t": 3522.874301587302,
+        "frameHash": "17886b3a98dec160fd9439b8d112c3d567ad00e91d9bc5cbe7c54bddf6868522"
+      },
+      {
+        "t": 3875.161731746032,
+        "frameHash": "308af918351e32144559cb437aac27ae869c33af23d68efd1452050de5ba4c46"
+      },
+      {
+        "t": 4227.449161904762,
+        "frameHash": "53bb40e03968d386bc9e3f20823486cd00b693f6664311f43e1d538c7a220d87"
+      },
+      {
+        "t": 4579.736592063493,
+        "frameHash": "33afb843525652711a236a408ce8675e924a9b60aa60b25af6687fa15ae9d833"
+      },
+      {
+        "t": 4932.024022222222,
+        "frameHash": "2b0b7153e962062aa9537c44004891d528ee916f774a43af4a2bed402dd51983"
+      },
+      {
+        "t": 5284.311452380953,
+        "frameHash": "795bda07007795ec300ea6a9174efc7c76e3375f99273caa273a1998e02b481a"
+      },
+      {
+        "t": 5636.598882539683,
+        "frameHash": "5bc29e91dd62795adf0610810202a76d044deafdd8d87e4f9c3599dae9b2158b"
+      },
+      {
+        "t": 5988.886312698413,
+        "frameHash": "b875b34794aaaed025d3601c58bf8da2da99e123e8e20acc663aaf40ed429522"
+      },
+      {
+        "t": 6341.173742857143,
+        "frameHash": "73dc964d6a1f406b71cb3398f278a5d3008dba4526252a3ea6786d74bf7b5e51"
+      },
+      {
+        "t": 6693.461173015874,
+        "frameHash": "7c27e61a82f5e36a9e657898df65c689ea6ad1ae3887594a91b9a0d3f62415c2"
+      },
+      {
+        "t": 7045.748603174604,
+        "frameHash": "9a95dc846d18982e64510f06ffa8b1ba8dcfc5f906fe4920620b180b606fb4ef"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242219.mp4",
+    "duration": 2781.503033333333,
+    "samples": [
+      {
+        "t": 132.45252539682537,
+        "frameHash": "e22a803295b0d82e1e86123b84bad5b360ede387fa4b832c0421bf4daded9584"
+      },
+      {
+        "t": 264.90505079365073,
+        "frameHash": "f2e3d0ee5f7debb5a2b82bf8cac2e30c436f5c7189ba659b1df5e21c647a0dd9"
+      },
+      {
+        "t": 397.35757619047615,
+        "frameHash": "bcdf739e16bbb59f76f87bea4805901d5853ca7876c5314a49e6c4bc93a78c03"
+      },
+      {
+        "t": 529.8101015873015,
+        "frameHash": "60a5a95fba330e6ca6a14d4c1b02d8a93c7a62b05ec9e1eda608118ff1af3a71"
+      },
+      {
+        "t": 662.2626269841269,
+        "frameHash": "79b8edbf322d42b21a3bb16d346b7cb5f3058d004c739d397c13261fa64ac315"
+      },
+      {
+        "t": 794.7151523809523,
+        "frameHash": "66b2408a333324d67768785b724b4b260b324cb6b376f1226b3ecc223606d848"
+      },
+      {
+        "t": 927.1676777777776,
+        "frameHash": "5cafb16def7bd6ac454ddbde8a30d72dab38d645a811e5bafb8f2c4e09b9224c"
+      },
+      {
+        "t": 1059.620203174603,
+        "frameHash": "087130af8a74811cae4324736f22b27770bea98b7ae35d666d9074387d0e7523"
+      },
+      {
+        "t": 1192.0727285714286,
+        "frameHash": "b5c9d5db6b181f9de1d83714f539933beae5bc77691f8bdb6e244421d3a7090d"
+      },
+      {
+        "t": 1324.5252539682538,
+        "frameHash": "ebe702c6eb99233e8880a3548f9c326012ed46bac210cb2a5e8d49d9023f183b"
+      },
+      {
+        "t": 1456.9777793650792,
+        "frameHash": "6cf65fd32a6f287131c1eb49e0866886dad882ac2eba025ea385851a8fdfad22"
+      },
+      {
+        "t": 1589.4303047619046,
+        "frameHash": "9649f53eab1b2d11150242ac2570892fabd5ca12bf13235eb6ff7f01a7abbf1f"
+      },
+      {
+        "t": 1721.88283015873,
+        "frameHash": "6639e0bc80d7969cbb920c571a841d1244ad883bb5c1863e5ee6ce9f3f4dba08"
+      },
+      {
+        "t": 1854.3353555555552,
+        "frameHash": "60bbcd3de51ec4fb5d8f10fdaa846e2e41d5300935344d5a085bffc903ed6638"
+      },
+      {
+        "t": 1986.7878809523806,
+        "frameHash": "11eaf839dee12bee0adc25d7859c28eb81fecdb4c8e644f757d9ee1787157711"
+      },
+      {
+        "t": 2119.240406349206,
+        "frameHash": "d0e781709d00bb9c46ad9155835331d84f08efccab75178f5ba5788c8e8e626b"
+      },
+      {
+        "t": 2251.6929317460317,
+        "frameHash": "b8d20ee6264d5f6c437c656adf5ac5157e64749ecd84aa7708856dfef2460a35"
+      },
+      {
+        "t": 2384.145457142857,
+        "frameHash": "56e5fbb65445378687ddf5f3195e4e117fc005d44d69dab95ce20c0ec4fe9a74"
+      },
+      {
+        "t": 2516.597982539682,
+        "frameHash": "ba84c7c71e6d6c903e73a5b9f8e749e777993abc4fbbc2c763e31d364401a505"
+      },
+      {
+        "t": 2649.0505079365075,
+        "frameHash": "989cc1e10539a6dd43836ce511850d2109b0737235f23d19234e3ef262a2eba3"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242232.mp4",
+    "duration": 10936.366,
+    "samples": [
+      {
+        "t": 520.7793333333333,
+        "frameHash": "113f67ed6c44faf36c0afa7f9bf6ef3f501bf7329f17a88fa4fac4a7a73389b4"
+      },
+      {
+        "t": 1041.5586666666666,
+        "frameHash": "8d403a12180987c1bb00fa5643b69035eab49bb610a3e486caee3ffa3aab28c8"
+      },
+      {
+        "t": 1562.338,
+        "frameHash": "00dc5bbd237616984b8a0ab6b09e7f77acd1d61b280d74ca34042ec047bd2950"
+      },
+      {
+        "t": 2083.117333333333,
+        "frameHash": "faeea501630b26dfead25361b761f59068a96dccf81f4b3d4018078b49c28db7"
+      },
+      {
+        "t": 2603.8966666666665,
+        "frameHash": "86a8d04952ea2b731c8a51a6c787c0283b5a9b7db6aa26d27ad2b100496b3652"
+      },
+      {
+        "t": 3124.676,
+        "frameHash": "597a8fb98b78cf1101a71e753ffd61ceaaeaacf3a1835ccc4638bd59d7a2d95f"
+      },
+      {
+        "t": 3645.455333333334,
+        "frameHash": "493a667a602d3c520ec7c3fa83f1d6689398455f6b41735dc1490e21327185e8"
+      },
+      {
+        "t": 4166.234666666666,
+        "frameHash": "579f5a48942905898c5c23cc59a93328eea623f43433f1d669adfcbdafc64d08"
+      },
+      {
+        "t": 4687.014,
+        "frameHash": "67212673b61118f9b900d1ea6d34ab2953fd2113be8288a9f12dc8cea9f2bb17"
+      },
+      {
+        "t": 5207.793333333333,
+        "frameHash": "d2de9264474b0652bf3ec227cf0da5527cf0dd56b6c2d03f9d3bcfbf0f8ca700"
+      },
+      {
+        "t": 5728.572666666667,
+        "frameHash": "71f811c08e3f8c84e06fc125a288c2b98c8532be8ec5b0473105bfb375797bfd"
+      },
+      {
+        "t": 6249.352,
+        "frameHash": "10da4fb873feb9424e423a3de0fac8880002b6462cb8ff50004e742c00feba87"
+      },
+      {
+        "t": 6770.131333333334,
+        "frameHash": "d945478df86dd155b630fc0da85d266759c89d8da52b48284341fd8d59ccdcd3"
+      },
+      {
+        "t": 7290.910666666668,
+        "frameHash": "335ed2c127920bb0949fbff2392d54d8c267da607226d8a4fee20c1222fac44b"
+      },
+      {
+        "t": 7811.69,
+        "frameHash": "b1e9bc756df1ea480c45d68e8fd06eb3e7043be9fc34e935c6c7acb927984907"
+      },
+      {
+        "t": 8332.469333333333,
+        "frameHash": "b367958449bc69dae6150a2af21802d03f01f1e4231c58cfbca61ab1a140b7c1"
+      },
+      {
+        "t": 8853.248666666666,
+        "frameHash": "bb4e90905b93cbff33f4ad7c7cfc2b96049e8a2ed4cc47cecd19dce5f199ff1f"
+      },
+      {
+        "t": 9374.028,
+        "frameHash": "8965ba3d04f36fa69355815e8435a7fc6408dfc7f9709ea71a5031789b34c839"
+      },
+      {
+        "t": 9894.807333333334,
+        "frameHash": "db73fe96e8114f82dad2c3d3d3c3e3edb6582c05b1038ecdccd18ad7df619e3c"
+      },
+      {
+        "t": 10415.586666666666,
+        "frameHash": "3b7e502eed151dda6827a3b2d07a50ee0d05565d26a394d101ad77451447cbcf"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242234.mp4",
+    "duration": 4681.103033333333,
+    "samples": [
+      {
+        "t": 222.90966825396822,
+        "frameHash": "51bcdaaa7cd086afcdd852e4df97c4088f11135801d16169cecccb80ba03da6a"
+      },
+      {
+        "t": 445.81933650793644,
+        "frameHash": "2b75ebd74a6f16b615d5c8330f3c6616300c6b8154897913dc5d65ad353357f4"
+      },
+      {
+        "t": 668.7290047619047,
+        "frameHash": "771424a763e278a89f511498c883a42aa09d234f9c3d6a61391b2351552d6514"
+      },
+      {
+        "t": 891.6386730158729,
+        "frameHash": "aeb6b9fd8f959949bc1501bbd486280156136bad893ae5f467c3b3cd45b48198"
+      },
+      {
+        "t": 1114.548341269841,
+        "frameHash": "9c57a13bf2430c2e5c2eea21601271d349b7ecf993c5add5544807b3d2f0e2fa"
+      },
+      {
+        "t": 1337.4580095238093,
+        "frameHash": "755cd139db5aec19d551a03a65572f173f6527f7058a328ff6ea995534690c38"
+      },
+      {
+        "t": 1560.3676777777775,
+        "frameHash": "7cd59fe8a1cf9beb4a9b433c894e5087ff1abf3c04c071a9b3de0adad32029ff"
+      },
+      {
+        "t": 1783.2773460317458,
+        "frameHash": "27086a3413ecf8d87aba7aeb2a2a39e4c51522a2258570d55892b80865875fd1"
+      },
+      {
+        "t": 2006.187014285714,
+        "frameHash": "2b5645e6d42f2710c084facee7abee96651fe0124dc14bde928fe63d36e1cdbf"
+      },
+      {
+        "t": 2229.096682539682,
+        "frameHash": "94f0e15e5c3af45708ce03ce4dcb3a0d90f9751e8587d29e978b6e5874fe21f2"
+      },
+      {
+        "t": 2452.0063507936507,
+        "frameHash": "7590d3e24ade5d18066717393235ef1ca8a78225223d8428b2c7b80c751f64ca"
+      },
+      {
+        "t": 2674.9160190476186,
+        "frameHash": "4d146ee891abb8e3ba6582ca17ec7587044143d8cbba0af2bc867e397a05b372"
+      },
+      {
+        "t": 2897.825687301587,
+        "frameHash": "b3afff2b4644b27a244b3fd861bbe9732adee74c5b7cc3b92793fe3b80d366dd"
+      },
+      {
+        "t": 3120.735355555555,
+        "frameHash": "ffba1feea70f8dac70fd9b28a98ce55f40e97e8e5584c5b8b58474add860dd6e"
+      },
+      {
+        "t": 3343.6450238095235,
+        "frameHash": "2201bf6093d2f957108ab7846296eea3d844f8eb57485770d52e6c544ee7cfad"
+      },
+      {
+        "t": 3566.5546920634915,
+        "frameHash": "5a2da01dc2e551823880d2942fd900f9c1a98d2c469ff4ea703502dd469d68ed"
+      },
+      {
+        "t": 3789.46436031746,
+        "frameHash": "0707c4c189d76e4c8a59a12377a97fbad910f1e41fdf4c99856d45ab276a7740"
+      },
+      {
+        "t": 4012.374028571428,
+        "frameHash": "4c9bed42683ce7066b54225d183b585ba74efda728ae9cdf8b34d4ef16036c81"
+      },
+      {
+        "t": 4235.283696825396,
+        "frameHash": "fa80b3692ed36fe6ea81e87beffac73213d7307cc34bfd44cfeaceadf62ba515"
+      },
+      {
+        "t": 4458.193365079364,
+        "frameHash": "e39dcdc805f931ea2970beb1c83e853611e0245bceaaa5032ab2874453d5b224"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242455.mp4",
+    "duration": 7935.7110999999995,
+    "samples": [
+      {
+        "t": 377.89100476190475,
+        "frameHash": "e4112c31ec1f8dec9d956a30af57ee0eeb517a6d3622bc1b23a4100b35a1b0c5"
+      },
+      {
+        "t": 755.7820095238095,
+        "frameHash": "b00ca11e48ef1b15a75e980d8b4fb5712af709940457a0e97964ddd17f926f68"
+      },
+      {
+        "t": 1133.673014285714,
+        "frameHash": "a62a9f1e7863ac48c1d2cc2be6abcedc7435ef916d0dd42c6080fd5a0ad3177e"
+      },
+      {
+        "t": 1511.564019047619,
+        "frameHash": "b92fdbae4b804a47a17389e2e0b1281ff38d980b9532600de402e4e08fa5963f"
+      },
+      {
+        "t": 1889.4550238095235,
+        "frameHash": "f1631adc5976b414e3a42dcf3f443986c834e7703dc6b0093f4591c815580273"
+      },
+      {
+        "t": 2267.346028571428,
+        "frameHash": "91daa524bc898c325a39735a2cb47206e385751389db1b0261f8b2754c95bade"
+      },
+      {
+        "t": 2645.2370333333333,
+        "frameHash": "15e1664f8405efc29d2d6d63472c9431cd6149f52d4064039cc079a1ea9a87f0"
+      },
+      {
+        "t": 3023.128038095238,
+        "frameHash": "3683431d19518a7ed9f4c225f9bb93225eaf91bfe77187b4dea591deb53ecc14"
+      },
+      {
+        "t": 3401.0190428571423,
+        "frameHash": "c24926dd2aecdf11f33cd88cd22cbd7fdf39b363301ab2e45423d64a8a48a582"
+      },
+      {
+        "t": 3778.910047619047,
+        "frameHash": "e65ff7b821cc25348329107140f8e13c6fb018fbcfce99ad1ac41fbcc63b4336"
+      },
+      {
+        "t": 4156.801052380952,
+        "frameHash": "4cc30495f77036131b13eab1e3660b667f103723adfe1e5e13ed4699804fddf8"
+      },
+      {
+        "t": 4534.692057142856,
+        "frameHash": "ef023b07e6434772a6a07caec35dbb05cbe3031461fba9d44692c75d28fe4116"
+      },
+      {
+        "t": 4912.583061904761,
+        "frameHash": "90fd28e4421ff6077ad0625f78cb6d3f754d02a969086d149017be2e925a8845"
+      },
+      {
+        "t": 5290.474066666667,
+        "frameHash": "b9ca6cee2c8a082bfcd71e4140081a04980ea50475f0ac9c5214d7e1650207b0"
+      },
+      {
+        "t": 5668.365071428571,
+        "frameHash": "49721b49f9c72be839c6510cefa6783d50267503475daccdc756b796f96f9d3c"
+      },
+      {
+        "t": 6046.256076190476,
+        "frameHash": "05bc23c4e16638d54264fee4aa0e84202742f0ab86210eac86b1d231a6a1cd84"
+      },
+      {
+        "t": 6424.147080952381,
+        "frameHash": "377088381773b2ffb22bfdd0f23acb7148fbe490be5a0b6bc79d16ef1ab63e49"
+      },
+      {
+        "t": 6802.0380857142845,
+        "frameHash": "3318aa7c6f8e5973d9108c586e33ad433b7fca462c1034fdd13d62bcd63b52bf"
+      },
+      {
+        "t": 7179.92909047619,
+        "frameHash": "76051e04eb649dc92db07279d5978141524da3e2e0f1285ba45271c33bde4a3c"
+      },
+      {
+        "t": 7557.820095238094,
+        "frameHash": "d0f3430ea0bb22df6c0faa874da6eec94aca5f53edc0d7d0f7024c4b08d8379f"
+      }
+    ],
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242681.mp4",
+    "duration": 7436.103033333333,
+    "samples": [
+      {
+        "t": 354.1001444444444,
+        "frameHash": "1e4c8fc5d89498376aebf93e60f6a455ab8479059bce14f53dddc47f9cc7a835"
+      },
+      {
+        "t": 708.2002888888888,
+        "frameHash": "a7bc50812b6cd5dc8525e855f2d90a98e6c6a6c575b2a3bacf1f2616babada1f"
+      },
+      {
+        "t": 1062.3004333333333,
+        "frameHash": "779ea7185cc13830a4ad4899270d02baba2dce45bbf476f8d71953e774686ae4"
+      },
+      {
+        "t": 1416.4005777777777,
+        "frameHash": "9b87674bb7b795bdb84d62ed8c4371d3375ceee68f2987d1d7df556e70c31e29"
+      },
+      {
+        "t": 1770.500722222222,
+        "frameHash": "f48620bfc0ac6ace2149497474b67272a37ed6431e7fa8f099f77c1d11ba760c"
+      },
+      {
+        "t": 2124.6008666666667,
+        "frameHash": "562e10217e0e353e2a2ca6772ae858d49156f120cbbc5b1cedb8ab22e610fe27"
+      },
+      {
+        "t": 2478.701011111111,
+        "frameHash": "bc32800c74ac9c6979e30057012b4af979503c21cf0f969a8ede7c6ddcfa19e0"
+      },
+      {
+        "t": 2832.8011555555554,
+        "frameHash": "ec2137f928e86a4e7d5eb7e8860e7bbdbc9b42ed8ad643f825c80de79e67d63c"
+      },
+      {
+        "t": 3186.9013,
+        "frameHash": "42f4668356c35c15fd4485d19d0128c34da7b53405fb9b7e19e87da048dc533f"
+      },
+      {
+        "t": 3541.001444444444,
+        "frameHash": "13e6a97abdc53b540831e58d29b23cc1f3e0b9f7a6df184f6861aa7e78d2496c"
+      },
+      {
+        "t": 3895.1015888888887,
+        "frameHash": "8c25a403fb6123a18535eec697a0b65598f5662d4247bcfa28f0df030ab0f730"
+      },
+      {
+        "t": 4249.201733333333,
+        "frameHash": "986055a687ea4d53e14bcb06ab62cb09b7cbf2c17a94420f5f4532119154b8be"
+      },
+      {
+        "t": 4603.301877777778,
+        "frameHash": "6441d2896636bf974b10d172b92d99a50196e336a71afbbe5fd9eec1f9d1fb5c"
+      },
+      {
+        "t": 4957.402022222222,
+        "frameHash": "7fc3b9870be5aaec6de80afaa61f8f3a36b81c68cf4a7a2ac74a2916ef246198"
+      },
+      {
+        "t": 5311.502166666666,
+        "frameHash": "2a3709f7753b128ef59518cc4344738844b482eb403114d9fbe00e3c89e2b4aa"
+      },
+      {
+        "t": 5665.602311111111,
+        "frameHash": "03e1c4d45e8c4b645a1faf53830d9e3ec68792ebf3bd1fa678d7a6800632a2ff"
+      },
+      {
+        "t": 6019.702455555555,
+        "frameHash": "4b89905ed53a80d42426b45dfabd64c6547d86557344b63d4794c3c451d4bc4c"
+      },
+      {
+        "t": 6373.8026,
+        "frameHash": "372c3870ac1a40db4d4d81065f099b74d51b03fef5f8434d927a4f8a37edd188"
+      },
+      {
+        "t": 6727.902744444445,
+        "frameHash": "574278891d4ddfc57695ae96b5e64053a02e2bb268e16b2f50109768e820c547"
+      },
+      {
+        "t": 7082.002888888888,
+        "frameHash": "0c8be4c514d7c8cca4e1f0ba2465aad6fe0d9a6184c5f442ab407d70636b51d2"
+      }
+    ],
+    "referenceVerified": false
+  }
+]
