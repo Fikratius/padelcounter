@@ -17,11 +17,11 @@ const canonical=p=>[p[1]+5,p[0]+10,p[2]],direction=d=>[d[1],d[0],d[2]];
 function valid(r){return r&&typeof r.camera==='string'&&r.camera&&[r.origin,r.direction].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))&&norm(r.direction)>1e-8&&Number.isFinite(r.angularSigma)&&r.angularSigma>0&&(r.side===1||r.side===-1||r.side===0);}
 function ray(r){return {...r,origin:canonical(r.origin),direction:unit(direction(r.direction))};}
 function inCourt(p){return p[0]>=-.2&&p[0]<=10.2&&p[1]>=-.2&&p[1]<=20.2&&p[2]>=-.05&&p[2]<=7;}
-function uniqueStereo(rays,{allowOutside=false}={}){
+function uniqueStereo(rays,{allowOutside=false,onReject}={}){
  const candidates=[];
  for(let i=0;i<rays.length;i++)for(let j=i+1;j<rays.length;j++){
   const a=rays[i],b=rays[j];if(a.side!==b.side)continue;
-  const q=triangulate([a,b],{allowOutside});if(!q||(a.side!==0&&Math.sign(q.position[0])!==a.side))continue;
+  const q=triangulate([a,b],{allowOutside,onReject});if(!q||(a.side!==0&&Math.sign(q.position[0])!==a.side))continue;
   const p=canonical(q.position);if(allowOutside?p[0]>=-3&&p[0]<=13&&p[1]>=-3&&p[1]<=23&&p[2]>=-.05&&p[2]<=9:inCourt(p))candidates.push({xyz:p,sigma:q.sigma,rays:[a,b]});
  }
  // Do not choose among competing candidate pairs here.

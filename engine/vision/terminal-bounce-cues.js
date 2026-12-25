@@ -21,12 +21,12 @@ function bounce(rows){
 }
 function createTerminalBounceCues(){
  let recent=[],segment=[],prior=null,last=-Infinity,lastBounce=-Infinity;
- const events=[],counts={windows:0,bounces:0,doubleBounce:0,brokenContinuity:0,frames:0,validRayHistogram:{},stereoRejected:0,sigmaRejected:0,stereoAccepted:0,maxConsecutive:0};
+ const events=[],counts={windows:0,bounces:0,doubleBounce:0,brokenContinuity:0,frames:0,validRayHistogram:{},stereoRejected:0,triangulationReasons:{},sigmaRejected:0,stereoAccepted:0,maxConsecutive:0};
  function push(f){
   if(!Number.isFinite(f.t)||f.t<=last||!Number.isFinite(f.readyAt)||f.readyAt<f.t)throw Error('invalid bounce clock');last=f.t;
   const rs=(f.candidates??[]).filter(r=>valid(r)&&r.provenance==='input_ray'&&r.readyAt>=f.t&&r.readyAt<=f.readyAt&&!r.predicted);
   counts.frames++;counts.validRayHistogram[rs.length]=(counts.validRayHistogram[rs.length]??0)+1;
-  const st=rs.length===2&&rs[0].camera!==rs[1].camera?uniqueStereo(rs):null;
+  const st=rs.length===2&&rs[0].camera!==rs[1].camera?uniqueStereo(rs,{onReject:r=>{counts.triangulationReasons[r]=(counts.triangulationReasons[r]??0)+1;}}):null;
   if(!st){if(rs.length===2)counts.stereoRejected++;return null;}
   if(st.sigma>.15){counts.sigmaRejected++;return null;}counts.stereoAccepted++;
   const p={t:f.t,readyAt:f.readyAt,xyz:st.xyz,sigma:st.sigma,ids:rs.map(r=>r.observationId).filter(x=>typeof x==='string'&&x)};

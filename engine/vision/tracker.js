@@ -1,13 +1,16 @@
-function triangulate(rays,{maxGap=.12,minAngle=.015,maxSigma=.35,allowOutside=false}={}){
+function triangulate(rays,{maxGap=.12,minAngle=.015,maxSigma=.35,allowOutside=false,onReject}={}){
+ const reject=reason=>{onReject?.(reason);return null;};
  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),sub=(a,b)=>a.map((x,i)=>x-b[i]),add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,k)=>a.map(x=>x*k),norm=a=>Math.hypot(...a);
- if(!Array.isArray(rays)||rays.length!==2||rays[0].camera===rays[1].camera||rays.some(r=>!r.camera||!Array.isArray(r.origin)||!Array.isArray(r.direction)||r.origin.length!==3||r.direction.length!==3||![...r.origin,...r.direction,r.angularSigma].every(Number.isFinite)||r.angularSigma<=0||norm(r.direction)<1e-8))return null;
+ if(!Array.isArray(rays)||rays.length!==2||rays[0].camera===rays[1].camera||rays.some(r=>!r.camera||!Array.isArray(r.origin)||!Array.isArray(r.direction)||r.origin.length!==3||r.direction.length!==3||![...r.origin,...r.direction,r.angularSigma].every(Number.isFinite)||r.angularSigma<=0||norm(r.direction)<1e-8))return reject("invalid_rays");
  const [a,b]=rays,u=mul(a.direction,1/norm(a.direction)),v=mul(b.direction,1/norm(b.direction)),w=sub(a.origin,b.origin),c=dot(u,v),den=1-c*c;
- if(den<minAngle**2)return null;
+ if(den<minAngle**2)return reject("small_angle");
  const s=(c*dot(v,w)-dot(u,w))/den,t=(dot(v,w)-c*dot(u,w))/den;
- if(s<=0||t<=0)return null;
+ if(s<=0||t<=0)return reject("behind_camera");
  const p=add(a.origin,mul(u,s)),q=add(b.origin,mul(v,t)),gap=norm(sub(p,q)),position=mul(add(p,q),.5);
  const sigma=Math.hypot(s*a.angularSigma,t*b.angularSigma,gap/2)/Math.sqrt(den);
- if(gap>maxGap||sigma>maxSigma||Math.abs(position[0])>(allowOutside?13:10.2)||Math.abs(position[1])>(allowOutside?8:5.2)||position[2]<-.05||position[2]>12)return null;
+ if(gap>maxGap)return reject("ray_gap");
+ if(sigma>maxSigma)return reject("uncertainty");
+ if(Math.abs(position[0])>(allowOutside?13:10.2)||Math.abs(position[1])>(allowOutside?8:5.2)||position[2]<-.05||position[2]>12)return reject("outside_bounds");
  return {position,sigma,gap,angle:Math.asin(Math.sqrt(den)),cameras:[a.camera,b.camera]};
 }
 
