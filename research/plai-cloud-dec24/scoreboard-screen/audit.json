@@ -1,0 +1,322 @@
+[
+  {
+    "video": "-227334855_456242152",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 3,
+    "distinctNumericPatterns": 3,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242152",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 3,
+    "distinctNumericPatterns": 2,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242152",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 17,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242152",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242154",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242154",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242154",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 10,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242154",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 4,
+    "distinctNumericPatterns": 4,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242164",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 2,
+    "distinctNumericPatterns": 2,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242164",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 2,
+    "distinctNumericPatterns": 2,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242164",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 8,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242164",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 19,
+    "distinctNumericPatterns": 8,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242190",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242190",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242190",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 19,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242190",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 11,
+    "distinctNumericPatterns": 3,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242208",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242208",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242208",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 13,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242208",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 11,
+    "distinctNumericPatterns": 7,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242219",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242219",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242219",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 20,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242219",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 9,
+    "distinctNumericPatterns": 6,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242232",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242232",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242232",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 20,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242232",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 10,
+    "distinctNumericPatterns": 6,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242234",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242234",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242234",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 20,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242234",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 10,
+    "distinctNumericPatterns": 7,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242455",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 1,
+    "distinctNumericPatterns": 1,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242455",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242455",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 18,
+    "distinctNumericPatterns": 17,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242455",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 7,
+    "distinctNumericPatterns": 4,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242681",
+    "region": "bottom_left",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242681",
+    "region": "bottom_right",
+    "samples": 20,
+    "numericSamples": 0,
+    "distinctNumericPatterns": 0,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242681",
+    "region": "top_left",
+    "samples": 20,
+    "numericSamples": 20,
+    "distinctNumericPatterns": 12,
+    "referenceVerified": false
+  },
+  {
+    "video": "-227334855_456242681",
+    "region": "top_right",
+    "samples": 20,
+    "numericSamples": 8,
+    "distinctNumericPatterns": 6,
+    "referenceVerified": false
+  }
+]
