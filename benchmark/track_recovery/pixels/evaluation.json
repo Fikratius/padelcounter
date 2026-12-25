@@ -1,0 +1,197 @@
+{
+  "game": "FinalM",
+  "videoSha256": "1ec35c94ce13ad7f1a53fb75e303973500bb86a3c515b35c31d142590f096caa",
+  "labelsSha256": "5d278d17a33f852ea2524377700b6c6b6389dc70c67c64ec6d790d3464331b46",
+  "proposalSha256": "d4a1ade4946408a7cffbbfe998d192e500cca1efeebbdbf0bdb03080997276b5",
+  "av": "19.1.0",
+  "numpy": "2.3.5",
+  "torch": "2.6.0+cpu",
+  "seed": 4671,
+  "scoreEligible": false,
+  "history": "eight annotated centres",
+  "gapFrames": 3,
+  "overlapping": true,
+  "test": [
+    [
+      0,
+      53953
+    ]
+  ],
+  "weightsSha256": "afd9c11e1451fd6ce13c5fbdfb36099e6f4a34e0c1ebcaebed871ecab5efd380",
+  "all": {
+    "n": 17063,
+    "valid": 17030,
+    "refined": 16102,
+    "prior": {
+      "within10": 9002,
+      "within25": 13349,
+      "medianValidPx": 9.088,
+      "p90ValidPx": 48.012
+    },
+    "combined": {
+      "within10": 14394,
+      "within25": 15235,
+      "medianValidPx": 2.811,
+      "p90ValidPx": 28.851
+    },
+    "gained10": 5622,
+    "lost10": 230
+  },
+  "firstTarget": 31,
+  "lastTarget": 21471,
+  "disjoint": {
+    "n": 1662,
+    "valid": 1660,
+    "refined": 1569,
+    "prior": {
+      "within10": 864,
+      "within25": 1288,
+      "medianValidPx": 9.383,
+      "p90ValidPx": 47.858
+    },
+    "combined": {
+      "within10": 1406,
+      "within25": 1488,
+      "medianValidPx": 2.914,
+      "p90ValidPx": 26.322
+    },
+    "gained10": 561,
+    "lost10": 19
+  },
+  "shiftedRoiControl": {
+    "n": 17063,
+    "valid": 17030,
+    "refined": 16088,
+    "prior": {
+      "within10": 9002,
+      "within25": 13349,
+      "medianValidPx": 9.088,
+      "p90ValidPx": 48.012
+    },
+    "combined": {
+      "within10": 5402,
+      "within25": 11296,
+      "medianValidPx": 16.322,
+      "p90ValidPx": 53.393
+    },
+    "gained10": 568,
+    "lost10": 4168
+  },
+  "shift": 8531,
+  "byStart": {
+    "0": {
+      "n": 7596,
+      "valid": 7585,
+      "refined": 7187,
+      "prior": {
+        "within10": 4105,
+        "within25": 6002,
+        "medianValidPx": 8.793,
+        "p90ValidPx": 47.505
+      },
+      "combined": {
+        "within10": 6482,
+        "within25": 6810,
+        "medianValidPx": 2.751,
+        "p90ValidPx": 26.433
+      },
+      "gained10": 2465,
+      "lost10": 88
+    },
+    "10000": {
+      "n": 8719,
+      "valid": 8699,
+      "refined": 8189,
+      "prior": {
+        "within10": 4439,
+        "within25": 6723,
+        "medianValidPx": 9.646,
+        "p90ValidPx": 49.632
+      },
+      "combined": {
+        "within10": 7239,
+        "within25": 7730,
+        "medianValidPx": 2.897,
+        "p90ValidPx": 34.927
+      },
+      "gained10": 2940,
+      "lost10": 140
+    },
+    "20000": {
+      "n": 748,
+      "valid": 746,
+      "refined": 726,
+      "prior": {
+        "within10": 458,
+        "within25": 624,
+        "medianValidPx": 6.771,
+        "p90ValidPx": 35.973
+      },
+      "combined": {
+        "within10": 673,
+        "within25": 695,
+        "medianValidPx": 2.596,
+        "p90ValidPx": 9.269
+      },
+      "gained10": 217,
+      "lost10": 2
+    },
+    "30000": {
+      "n": 0,
+      "valid": 0,
+      "refined": 0,
+      "prior": {
+        "within10": 0,
+        "within25": 0,
+        "medianValidPx": null,
+        "p90ValidPx": null
+      },
+      "combined": {
+        "within10": 0,
+        "within25": 0,
+        "medianValidPx": null,
+        "p90ValidPx": null
+      },
+      "gained10": 0,
+      "lost10": 0
+    },
+    "40000": {
+      "n": 0,
+      "valid": 0,
+      "refined": 0,
+      "prior": {
+        "within10": 0,
+        "within25": 0,
+        "medianValidPx": null,
+        "p90ValidPx": null
+      },
+      "combined": {
+        "within10": 0,
+        "within25": 0,
+        "medianValidPx": null,
+        "p90ValidPx": null
+      },
+      "gained10": 0,
+      "lost10": 0
+    },
+    "50000": {
+      "n": 0,
+      "valid": 0,
+      "refined": 0,
+      "prior": {
+        "within10": 0,
+        "within25": 0,
+        "medianValidPx": null,
+        "p90ValidPx": null
+      },
+      "combined": {
+        "within10": 0,
+        "within25": 0,
+        "medianValidPx": null,
+        "p90ValidPx": null
+      },
+      "gained10": 0,
+      "lost10": 0
+    }
+  }
+}

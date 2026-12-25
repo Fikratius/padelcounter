@@ -1,0 +1,221 @@
+{
+  "game": "FinalF",
+  "videoSha256": "ae0df5e0c3852d087f2972087198d1170f63b48edd3f2e92e5c917d9b66b93ad",
+  "labelsSha256": "5d278d17a33f852ea2524377700b6c6b6389dc70c67c64ec6d790d3464331b46",
+  "proposalSha256": "d4a1ade4946408a7cffbbfe998d192e500cca1efeebbdbf0bdb03080997276b5",
+  "av": "19.1.0",
+  "numpy": "2.3.5",
+  "torch": "2.6.0+cpu",
+  "seed": 4671,
+  "scoreEligible": false,
+  "history": "eight annotated centres",
+  "gapFrames": 3,
+  "overlapping": true,
+  "train": [
+    [
+      0,
+      3000
+    ],
+    [
+      14900,
+      17900
+    ],
+    [
+      29600,
+      32600
+    ]
+  ],
+  "val": [
+    [
+      36747,
+      40747
+    ]
+  ],
+  "windowsTrain": 6199,
+  "eligibleTrain": 6210,
+  "windowsVal": 1828,
+  "selection": [
+    {
+      "epoch": 1,
+      "threshold": 0.1,
+      "hits": 1535
+    },
+    {
+      "epoch": 1,
+      "threshold": 0.3,
+      "hits": 1516
+    },
+    {
+      "epoch": 1,
+      "threshold": 0.5,
+      "hits": 1487
+    },
+    {
+      "epoch": 1,
+      "threshold": 0.7,
+      "hits": 1422
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.1,
+      "hits": 1547
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.3,
+      "hits": 1536
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.5,
+      "hits": 1513
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.7,
+      "hits": 1446
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.1,
+      "hits": 1561
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.3,
+      "hits": 1551
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.5,
+      "hits": 1532
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.7,
+      "hits": 1471
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.1,
+      "hits": 1564
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.3,
+      "hits": 1559
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.5,
+      "hits": 1545
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.7,
+      "hits": 1504
+    },
+    {
+      "epoch": 5,
+      "threshold": 0.1,
+      "hits": 1572
+    },
+    {
+      "epoch": 5,
+      "threshold": 0.3,
+      "hits": 1566
+    },
+    {
+      "epoch": 5,
+      "threshold": 0.5,
+      "hits": 1549
+    },
+    {
+      "epoch": 5,
+      "threshold": 0.7,
+      "hits": 1505
+    },
+    {
+      "epoch": 6,
+      "threshold": 0.1,
+      "hits": 1562
+    },
+    {
+      "epoch": 6,
+      "threshold": 0.3,
+      "hits": 1555
+    },
+    {
+      "epoch": 6,
+      "threshold": 0.5,
+      "hits": 1533
+    },
+    {
+      "epoch": 6,
+      "threshold": 0.7,
+      "hits": 1496
+    },
+    {
+      "epoch": 7,
+      "threshold": 0.1,
+      "hits": 1573
+    },
+    {
+      "epoch": 7,
+      "threshold": 0.3,
+      "hits": 1566
+    },
+    {
+      "epoch": 7,
+      "threshold": 0.5,
+      "hits": 1550
+    },
+    {
+      "epoch": 7,
+      "threshold": 0.7,
+      "hits": 1517
+    },
+    {
+      "epoch": 8,
+      "threshold": 0.1,
+      "hits": 1573
+    },
+    {
+      "epoch": 8,
+      "threshold": 0.3,
+      "hits": 1568
+    },
+    {
+      "epoch": 8,
+      "threshold": 0.5,
+      "hits": 1550
+    },
+    {
+      "epoch": 8,
+      "threshold": 0.7,
+      "hits": 1515
+    }
+  ],
+  "validation": {
+    "n": 1828,
+    "valid": 1828,
+    "refined": 1723,
+    "prior": {
+      "within10": 994,
+      "within25": 1437,
+      "medianValidPx": 8.736,
+      "p90ValidPx": 50.015
+    },
+    "combined": {
+      "within10": 1573,
+      "within25": 1669,
+      "medianValidPx": 2.667,
+      "p90ValidPx": 18.262
+    },
+    "gained10": 586,
+    "lost10": 7
+  },
+  "epoch": 7,
+  "threshold": 0.1,
+  "weightsSha256": "afd9c11e1451fd6ce13c5fbdfb36099e6f4a34e0c1ebcaebed871ecab5efd380"
+}
