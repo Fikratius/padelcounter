@@ -56,7 +56,7 @@ function joinBounces(a,b,rows){
  }
  return {kind:'double_bounce_candidate',t:b.t,readyAt:b.readyAt,firstBounce:a,secondBounce:b,conditionalWinnerSide:-b.side,arcObservationIds:ids,arcMaxResidual:max,mixedBearingFit:true,confirmed:false,scoreEligible:false,assumptions:['same_ball_unverified','receiving_side_assumed','live_rally_unverified']};
 }
-function createMixedBounceCues({window=.26,maxGap=.065}={}){
+function createMixedBounceCues({window=.26,maxGap=.065,allowStereoOnly=false}={}){
  if(!Number.isFinite(window)||window<.26||window>.5||!Number.isFinite(maxGap)||maxGap<.065||maxGap>.1)throw Error("invalid mixed bounce experiment");
  let rows=[],prior=null,last=-Infinity,lastScan=-Infinity,lastBounce=-Infinity;
  const counts={scans:0,bounces:0,doubleBounce:0,gaps:0},events=[];
@@ -67,7 +67,7 @@ function createMixedBounceCues({window=.26,maxGap=.065}={}){
   if(rows.length&&(f.t-rows.at(-1).t>maxGap||rs[0].side!==rows.at(-1).rs[0].side)){rows=[];prior=null;counts.gaps++;}
   rows.push({t:f.t,readyAt:f.readyAt,rs});rows=rows.filter(q=>f.t-q.t<=2.4);
   const w=rows.filter(q=>f.t-q.t<=window+1e-8);
-  if(w.length<9||f.t-lastScan<.019||!rows.some(q=>q.rs.length===1))return null;
+  if(w.length<9||f.t-lastScan<.019||(!allowStereoOnly&&!rows.some(q=>q.rs.length===1)))return null;
   // A floor arc is only searched if bearings point below the camera.
   // Rig directions have the same vertical sign in canonical coords.
   if(!w.every(q=>q.rs.every(r=>r.direction[2]<0)))return null;

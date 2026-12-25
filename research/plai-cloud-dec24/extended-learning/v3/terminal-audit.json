@@ -1,0 +1,881 @@
+{
+  "schema": "rig-pari-game-v1",
+  "mode": "offline_scene_prefix_replay",
+  "physicalCapture": false,
+  "start": 0,
+  "end": 60,
+  "nearTeam": 0,
+  "mountSide": 1,
+  "allowLowConfidence": false,
+  "diagnostics": {
+    "observed": 408,
+    "poses": 300,
+    "ambiguous": 4,
+    "depthAudit": {
+      "mono": 132,
+      "stereo": 276,
+      "triangulationFailed": 33,
+      "wrongSide": 0,
+      "validDepth": 243,
+      "depthBands": [
+        42,
+        119,
+        82,
+        0
+      ],
+      "poseFeetHistogram": {
+        "0": 21,
+        "2": 3,
+        "3": 68,
+        "4": 208
+      },
+      "sigmaBands": [
+        9,
+        23,
+        50,
+        126,
+        35
+      ]
+    },
+    "monoDepthAudit": {
+      "estimated": 9,
+      "estimates": [
+        {
+          "t": 1.66,
+          "side": 1,
+          "estimatedDepth": 4.845208446332103,
+          "anchorTimes": [
+            1.64,
+            1.74
+          ],
+          "observedRayIds": [
+            "83/C4"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 1.72,
+          "side": 1,
+          "estimatedDepth": 4.829395483650285,
+          "anchorTimes": [
+            1.64,
+            1.74
+          ],
+          "observedRayIds": [
+            "86/C3"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 1.8,
+          "side": 1,
+          "estimatedDepth": 5.694446382075548,
+          "anchorTimes": [
+            1.74,
+            1.84
+          ],
+          "observedRayIds": [
+            "90/C4"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 1.82,
+          "side": 1,
+          "estimatedDepth": 5.984553677404172,
+          "anchorTimes": [
+            1.74,
+            1.84
+          ],
+          "observedRayIds": [
+            "91/C4"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 26.14,
+          "side": -1,
+          "estimatedDepth": 6.221669882865851,
+          "anchorTimes": [
+            26.12,
+            26.24
+          ],
+          "observedRayIds": [
+            "1307/C2"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 26.16,
+          "side": -1,
+          "estimatedDepth": 6.29523542125445,
+          "anchorTimes": [
+            26.12,
+            26.24
+          ],
+          "observedRayIds": [
+            "1308/C2"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 26.18,
+          "side": -1,
+          "estimatedDepth": 6.368800959643049,
+          "anchorTimes": [
+            26.12,
+            26.24
+          ],
+          "observedRayIds": [
+            "1309/C2"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 26.2,
+          "side": -1,
+          "estimatedDepth": 6.442366498031648,
+          "anchorTimes": [
+            26.12,
+            26.24
+          ],
+          "observedRayIds": [
+            "1310/C2"
+          ],
+          "scoreEligible": false
+        },
+        {
+          "t": 26.22,
+          "side": -1,
+          "estimatedDepth": 6.515932036420247,
+          "anchorTimes": [
+            26.12,
+            26.24
+          ],
+          "observedRayIds": [
+            "1311/C2"
+          ],
+          "scoreEligible": false
+        }
+      ],
+      "scoreEligible": false
+    },
+    "monoDepthValidation": {
+      "eligible": 183,
+      "n": 181,
+      "mae": 0.20849426302474153,
+      "max": 1.0496448133641563,
+      "bands": [
+        {
+          "n": 35,
+          "mae": 0.05883506223994963,
+          "max": 0.21282074022958275
+        },
+        {
+          "n": 88,
+          "mae": 0.22033565134058455,
+          "max": 1.0496448133641563
+        },
+        {
+          "n": 58,
+          "mae": 0.28083960536394037,
+          "max": 0.902170531095698
+        }
+      ],
+      "reference": "stereo_proxy",
+      "scoreEligible": false
+    },
+    "trajectoryContinuity": {
+      "runs": 33,
+      "longestSeconds": 0.8999999999999997,
+      "supportedRuns": 16,
+      "segments": [
+        {
+          "side": 1,
+          "start": 1.36,
+          "end": 2.26,
+          "n": 35,
+          "depth": 29
+        },
+        {
+          "side": -1,
+          "start": 2.46,
+          "end": 2.98,
+          "n": 27,
+          "depth": 21
+        },
+        {
+          "side": -1,
+          "start": 5.32,
+          "end": 5.68,
+          "n": 15,
+          "depth": 14
+        },
+        {
+          "side": -1,
+          "start": 9.5,
+          "end": 9.5,
+          "n": 1,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 11.8,
+          "end": 12.08,
+          "n": 15,
+          "depth": 15
+        },
+        {
+          "side": -1,
+          "start": 12.46,
+          "end": 12.92,
+          "n": 21,
+          "depth": 14
+        },
+        {
+          "side": -1,
+          "start": 13.46,
+          "end": 13.76,
+          "n": 16,
+          "depth": 16
+        },
+        {
+          "side": -1,
+          "start": 15.5,
+          "end": 15.86,
+          "n": 14,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 17.4,
+          "end": 17.66,
+          "n": 12,
+          "depth": 1
+        },
+        {
+          "side": -1,
+          "start": 18.2,
+          "end": 18.52,
+          "n": 13,
+          "depth": 0
+        },
+        {
+          "side": 1,
+          "start": 20.58,
+          "end": 20.58,
+          "n": 1,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 22.2,
+          "end": 22.48,
+          "n": 12,
+          "depth": 10
+        },
+        {
+          "side": -1,
+          "start": 23.52,
+          "end": 23.92,
+          "n": 17,
+          "depth": 17
+        },
+        {
+          "side": -1,
+          "start": 26.1,
+          "end": 26.62,
+          "n": 27,
+          "depth": 22
+        },
+        {
+          "side": -1,
+          "start": 27.16,
+          "end": 27.4,
+          "n": 13,
+          "depth": 12
+        },
+        {
+          "side": 1,
+          "start": 29.4,
+          "end": 29.56,
+          "n": 9,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 29.7,
+          "end": 29.82,
+          "n": 5,
+          "depth": 0
+        },
+        {
+          "side": 1,
+          "start": 31.3,
+          "end": 31.3,
+          "n": 1,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 31.82,
+          "end": 32.42,
+          "n": 15,
+          "depth": 7
+        },
+        {
+          "side": -1,
+          "start": 32.66,
+          "end": 32.72,
+          "n": 4,
+          "depth": 2
+        },
+        {
+          "side": 1,
+          "start": 33.1,
+          "end": 33.26,
+          "n": 9,
+          "depth": 9
+        },
+        {
+          "side": 1,
+          "start": 33.52,
+          "end": 33.54,
+          "n": 2,
+          "depth": 0
+        },
+        {
+          "side": 1,
+          "start": 33.92,
+          "end": 34.5,
+          "n": 17,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 37.46,
+          "end": 37.62,
+          "n": 6,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 37.9,
+          "end": 38.16,
+          "n": 8,
+          "depth": 0
+        },
+        {
+          "side": 1,
+          "start": 39,
+          "end": 39.06,
+          "n": 3,
+          "depth": 0
+        },
+        {
+          "side": 1,
+          "start": 40.94,
+          "end": 41.38,
+          "n": 10,
+          "depth": 1
+        },
+        {
+          "side": 1,
+          "start": 42.3,
+          "end": 42.3,
+          "n": 1,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 49.42,
+          "end": 49.82,
+          "n": 20,
+          "depth": 18
+        },
+        {
+          "side": -1,
+          "start": 50.36,
+          "end": 50.66,
+          "n": 16,
+          "depth": 16
+        },
+        {
+          "side": 1,
+          "start": 56.66,
+          "end": 56.72,
+          "n": 2,
+          "depth": 0
+        },
+        {
+          "side": -1,
+          "start": 57.52,
+          "end": 58.14,
+          "n": 28,
+          "depth": 13
+        },
+        {
+          "side": -1,
+          "start": 58.4,
+          "end": 58.64,
+          "n": 13,
+          "depth": 6
+        }
+      ],
+      "scoreEligible": false
+    },
+    "monoFlightSupport": {
+      "counts": {
+        "scans": 1,
+        "depth_or_residual": 1
+      },
+      "rejections": {
+        "solver_failed": 1
+      },
+      "events": [],
+      "scoreEligible": false
+    },
+    "recoveryLaneAudit": {
+      "frames": 412,
+      "usableFrames": 408,
+      "immHypothesisFrames": 72,
+      "immMonoFrames": 32,
+      "immAmbiguousFrames": 10,
+      "immEventFrames": 0,
+      "monoFits": 0,
+      "fixedLagAttempts": 7,
+      "fixedLagPositions": 0,
+      "fixedLagContacts": 0,
+      "continuations": 4,
+      "conflicts": 0,
+      "graphTrajectoryInputs": 0,
+      "graphFixedLagInputs": 0,
+      "fixedReasons": {
+        "noEligibleWindow": 3,
+        "window_limits": 3,
+        "clock_gap": 1
+      },
+      "mono": {
+        "scans": 1,
+        "depth_or_residual": 1
+      },
+      "monoRejections": {
+        "solver_failed": 1
+      },
+      "scoreEligible": false
+    },
+    "mhtAudit": {
+      "frames": 0,
+      "selected": 0,
+      "monoSelected": 0,
+      "competingFrames": 0,
+      "competingSelected": 0,
+      "scoreEligible": false
+    },
+    "serveWindows": 2,
+    "serveDiagnostics": {
+      "observations": 408,
+      "skipped": 10,
+      "geometryRejected": 303,
+      "missingDepth": 164,
+      "deepFirstAttempt": 139,
+      "invalidDepth": 0,
+      "shortCandidates": 0,
+      "fitRejected": 164,
+      "formationRejected": 0,
+      "retryRejected": 0,
+      "accepted": 2
+    }
+  },
+  "rallies": [
+    {
+      "start": 13.46,
+      "serve": {
+        "start": 13.46,
+        "side": -1,
+        "serverX": -2.653,
+        "formationFrames": 9,
+        "serverFrames": 6,
+        "rayIds": [
+          "673/C1",
+          "673/C2",
+          "674/C1",
+          "674/C2",
+          "675/C1",
+          "675/C2",
+          "676/C1",
+          "676/C2",
+          "677/C1",
+          "677/C2",
+          "678/C1",
+          "678/C2",
+          "679/C1",
+          "679/C2",
+          "680/C1",
+          "680/C2",
+          "681/C1",
+          "681/C2",
+          "682/C1",
+          "682/C2",
+          "683/C1",
+          "683/C2"
+        ],
+        "observedUntil": 13.66,
+        "closingSpeed": 12.381,
+        "projectedX": -3.733,
+        "attempts": [
+          {
+            "start": 13.46,
+            "side": -1,
+            "serverX": -2.653,
+            "formationFrames": 9,
+            "serverFrames": 6,
+            "rayIds": [
+              "673/C1",
+              "673/C2",
+              "674/C1",
+              "674/C2",
+              "675/C1",
+              "675/C2",
+              "676/C1",
+              "676/C2",
+              "677/C1",
+              "677/C2",
+              "678/C1",
+              "678/C2",
+              "679/C1",
+              "679/C2",
+              "680/C1",
+              "680/C2",
+              "681/C1",
+              "681/C2",
+              "682/C1",
+              "682/C2",
+              "683/C1",
+              "683/C2"
+            ],
+            "observedUntil": 13.66,
+            "closingSpeed": 12.381,
+            "projectedX": -3.733
+          }
+        ]
+      },
+      "observed": 112,
+      "reason": "unknown_ending",
+      "winnerSide": null,
+      "t": null,
+      "endings": [],
+      "readyAt": 27.5,
+      "physicalEndingAudit": {
+        "wideMixedBounce": {
+          "counts": {
+            "scans": 0,
+            "bounces": 0,
+            "doubleBounce": 0,
+            "gaps": 8
+          },
+          "events": [],
+          "confirmedPoints": 0,
+          "scoreEligible": false
+        },
+        "mixedBounce": {
+          "counts": {
+            "scans": 0,
+            "bounces": 0,
+            "doubleBounce": 0,
+            "gaps": 11
+          },
+          "events": [],
+          "confirmedPoints": 0,
+          "scoreEligible": false
+        },
+        "bridge": {
+          "counts": {},
+          "events": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        "bounce": {
+          "counts": {
+            "windows": 0,
+            "bounces": 0,
+            "doubleBounce": 0,
+            "brokenContinuity": 0,
+            "frames": 112,
+            "validRayHistogram": {
+              "1": 30,
+              "2": 82
+            },
+            "stereoRejected": 73,
+            "triangulationReasons": {
+              "uncertainty": 42,
+              "small_angle": 31
+            },
+            "sigmaRejected": 5,
+            "stereoAccepted": 4,
+            "maxConsecutive": 4
+          },
+          "events": [],
+          "confirmedPoints": 0,
+          "scoreEligible": false
+        },
+        "net": {
+          "counts": {
+            "insufficient_arcs": 1
+          },
+          "hypotheses": [],
+          "scoreEligible": false
+        },
+        "scoreEligible": false
+      },
+      "id": "rig/rally/1/point",
+      "ballId": "rig/rally/1",
+      "credited": false,
+      "reviewSuggested": true,
+      "coverageGap": {
+        "first": 13.46,
+        "pausedAt": 21.5,
+        "lastObservedAt": 15.86,
+        "recoveredAt": null
+      },
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "review"
+    },
+    {
+      "start": 27.16,
+      "serve": {
+        "start": 27.16,
+        "side": -1,
+        "serverX": 2.125,
+        "formationFrames": 9,
+        "serverFrames": 6,
+        "rayIds": [
+          "1358/C1",
+          "1358/C2",
+          "1359/C1",
+          "1359/C2",
+          "1360/C1",
+          "1360/C2",
+          "1361/C1",
+          "1361/C2",
+          "1362/C1",
+          "1362/C2",
+          "1363/C1",
+          "1363/C2",
+          "1364/C1",
+          "1364/C2",
+          "1365/C1",
+          "1365/C2"
+        ],
+        "observedUntil": 27.3,
+        "closingSpeed": 19.04,
+        "projectedX": 1.589,
+        "attempts": [
+          {
+            "start": 27.16,
+            "side": -1,
+            "serverX": 2.125,
+            "formationFrames": 9,
+            "serverFrames": 6,
+            "rayIds": [
+              "1358/C1",
+              "1358/C2",
+              "1359/C1",
+              "1359/C2",
+              "1360/C1",
+              "1360/C2",
+              "1361/C1",
+              "1361/C2",
+              "1362/C1",
+              "1362/C2",
+              "1363/C1",
+              "1363/C2",
+              "1364/C1",
+              "1364/C2",
+              "1365/C1",
+              "1365/C2"
+            ],
+            "observedUntil": 27.3,
+            "closingSpeed": 19.04,
+            "projectedX": 1.589
+          }
+        ]
+      },
+      "observed": 182,
+      "reason": "unknown_ending",
+      "winnerSide": null,
+      "t": null,
+      "endings": [],
+      "readyAt": 60,
+      "physicalEndingAudit": {
+        "wideMixedBounce": {
+          "counts": {
+            "scans": 6,
+            "bounces": 0,
+            "doubleBounce": 0,
+            "gaps": 28
+          },
+          "events": [],
+          "confirmedPoints": 0,
+          "scoreEligible": false
+        },
+        "mixedBounce": {
+          "counts": {
+            "scans": 6,
+            "bounces": 0,
+            "doubleBounce": 0,
+            "gaps": 30
+          },
+          "events": [],
+          "confirmedPoints": 0,
+          "scoreEligible": false
+        },
+        "bridge": {
+          "counts": {},
+          "events": [],
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        "bounce": {
+          "counts": {
+            "windows": 0,
+            "bounces": 0,
+            "doubleBounce": 0,
+            "brokenContinuity": 0,
+            "frames": 182,
+            "validRayHistogram": {
+              "1": 88,
+              "2": 94
+            },
+            "stereoRejected": 79,
+            "triangulationReasons": {
+              "uncertainty": 39,
+              "small_angle": 40
+            },
+            "sigmaRejected": 10,
+            "stereoAccepted": 5,
+            "maxConsecutive": 5
+          },
+          "events": [],
+          "confirmedPoints": 0,
+          "scoreEligible": false
+        },
+        "net": {
+          "counts": {
+            "insufficient_arcs": 13,
+            "free_unresolved": 1
+          },
+          "hypotheses": [],
+          "scoreEligible": false
+        },
+        "scoreEligible": false
+      },
+      "id": "rig/rally/2/point",
+      "ballId": "rig/rally/2",
+      "credited": false,
+      "reviewSuggested": true,
+      "coverageGap": {
+        "first": 27.16,
+        "pausedAt": 47,
+        "lastObservedAt": 41.38,
+        "recoveredAt": null
+      },
+      "displayPoints": [
+        "0",
+        "0"
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "status": "review"
+    }
+  ],
+  "estimatedScore": {
+    "mode": "estimated",
+    "estimated": true,
+    "confirmed": false,
+    "scoreEligible": false,
+    "status": "review",
+    "reason": "unresolved_score_continuity",
+    "stale": true,
+    "points": [
+      0,
+      0
+    ],
+    "displayPoints": [
+      "0",
+      "0"
+    ],
+    "games": [
+      0,
+      0
+    ],
+    "sets": [
+      0,
+      0
+    ],
+    "setScores": [],
+    "tiebreak": false,
+    "nearTeam": 0,
+    "pointCount": 0,
+    "pointResults": [],
+    "fullRefereeCertified": false,
+    "pendingIds": [
+      "rig/rally/1/point",
+      "rig/rally/2/point"
+    ]
+  },
+  "officialPoints": null,
+  "ordinaryPointCount": 0,
+  "confirmed": false,
+  "scoreEligible": false,
+  "complete": false,
+  "replay": {
+    "fps": 50,
+    "ticks": 3000,
+    "deadlineSeconds": 0.2,
+    "historySeconds": 0.1,
+    "maxAngleRadians": 0.25,
+    "dropped": 14,
+    "late": 0,
+    "onTimeRays": 813,
+    "isolatedRays": 111,
+    "footTicks": 300,
+    "departures": true,
+    "calibration": {
+      "schema": "twin-sigma-v1",
+      "split": "val",
+      "high": 0.99,
+      "groups": {
+        "mesh": {
+          "n": 602,
+          "sigmaPx": 0.9690685760190911
+        },
+        "direct": {
+          "n": 398,
+          "sigmaPx": 0.9082555157046035
+        },
+        "mesh_high": {
+          "n": 1296,
+          "sigmaPx": 0.6105045755275695
+        },
+        "direct_high": {
+          "n": 1583,
+          "sigmaPx": 0.3652611346494968
+        }
+      }
+    },
+    "allowMonoNet": true,
+    "id": "pixels",
+    "feetProvided": true,
+    "framesReleased": 2991
+  }
+}
