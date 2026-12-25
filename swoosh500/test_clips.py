@@ -79,6 +79,23 @@ class PrivateClipTests(unittest.TestCase):
         self.assertLess(task["media_times"][-1], 12)
         self.assertGreater(len({b-a for a, b in zip(output, output[1:])}), 1)
 
+    def test_missing_last_decoded_frame_rejects_clip(self):
+        run = screen._run
+
+        def drop_last(cmd, error):
+            proc = run(cmd, error)
+            if error == "clip_probe_failed":
+                probe = json.loads(proc.stdout)
+                probe["frames"].pop()
+                proc.stdout = json.dumps(probe).encode()
+            return proc
+
+        with patch.object(screen, "_run", side_effect=drop_last):
+            with self.assertRaisesRegex(screen.ScreenError, "clip_timeline_mismatch"):
+                self.propose()
+        self.assertEqual(list(self.media.iterdir()), [])
+        self.assertEqual(reviews.stats(self.db)["tasks"], 0)
+
     def test_first_discrepancy_wins_and_prediction_stays_blind(self):
         control, = self.propose()
         result = dict(self.result, anomalies=[

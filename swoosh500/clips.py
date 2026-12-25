@@ -104,6 +104,10 @@ def _encode(source, destination, meta, start, length):
         "-map_metadata", "-1", "-map_chapters", "-1", "-an", "-sn", "-dn", "-vf", vf,
         "-c:v", "libx264", "-threads", "1", "-preset", "veryfast", "-crf", "22",
         "-maxrate", "5M", "-bufsize", "5M", "-bf", "0", "-enc_time_base", meta["time_base"],
+        # A zero-duration final packet can land outside the MP4 edit list.
+        # With no B-frames the previous PTS interval is a usable fallback.
+        # Keep any supplied duration and all original presentation ticks.
+        "-bsf:v", r"setts=duration=if(gt(DURATION\,0)\,DURATION\,if(N\,max(1\,PTS-PREV_OUTPTS)\,1))",
         "-fps_mode", "passthrough", "-movflags", "+faststart", "-fs", str(_MAX_BYTES-100000),
         "-frames:v", "4000", "-f", "mp4", str(destination)], "clip_encode_failed")
     if not 0 < destination.stat().st_size <= _MAX_BYTES:
