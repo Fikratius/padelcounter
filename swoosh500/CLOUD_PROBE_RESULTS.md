@@ -1,5 +1,8 @@
 # Kaggle cloud probe — 2026-12-22
 
+> **Обновление 25.12.2026:** [единый актуальный контракт непрерывного обучения](../docs/SWOOSH-CONTINUOUS-LEARNING.md). Ниже сохранён исторический снимок; текущие статусы и приоритеты определяются новым документом. Kaggle и Modal реально использованы, V2 обучен экспериментально; автономная цепочка Supabase и независимый полный счёт пока не подтверждены.
+
+
 Private notebook: https://www.kaggle.com/code/filippgezalov/swoosh-cloud-probe
 
 ## Verified

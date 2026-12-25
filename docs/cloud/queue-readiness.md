@@ -1,5 +1,8 @@
 # Queue readiness
 
+> **Обновление 25.12.2026:** [единый актуальный контракт непрерывного обучения](../SWOOSH-CONTINUOUS-LEARNING.md). Ниже сохранён исторический снимок; текущие статусы и приоритеты определяются новым документом. Kaggle и Modal реально использованы, V2 обучен экспериментально; автономная цепочка Supabase и независимый полный счёт пока не подтверждены.
+
+
 Modal PostgreSQL connection and EXECUTE privileges for claim_job, heartbeat,
 complete_job and fail_job verified remotely. Worker cannot INSERT jobs or CREATE
 in schema swoosh. Object storage credentials are not present in the Modal secret.

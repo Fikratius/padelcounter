@@ -1,5 +1,8 @@
 # PLAI cloud experiments — 2026-12-24
 
+> **Обновление 25.12.2026:** [единый актуальный контракт непрерывного обучения](../../docs/SWOOSH-CONTINUOUS-LEARNING.md). Ниже сохранён исторический снимок; текущие статусы и приоритеты определяются новым документом. Kaggle и Modal реально использованы, V2 обучен экспериментально; автономная цепочка Supabase и независимый полный счёт пока не подтверждены.
+
+
 Experimental archive, not production integration. Original PARI weights and referee defaults remain unchanged. All metrics use reconstructed virtual-camera pseudo-labels, not independent ground truth or physical capture. No score certification.
 
 - Ten videos downloaded; first 60 seconds processed per video: 3,270 positive and 15,073 negative candidates; one video yielded none.

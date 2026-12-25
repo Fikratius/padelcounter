@@ -1,5 +1,8 @@
 # SWOOSH-500 cloud federation (proposal, not deployed)
 
+> **Обновление 25.12.2026:** [единый актуальный контракт непрерывного обучения](../docs/SWOOSH-CONTINUOUS-LEARNING.md). Ниже сохранён исторический снимок; текущие статусы и приоритеты определяются новым документом. Kaggle и Modal реально использованы, V2 обучен экспериментально; автономная цепочка Supabase и независимый полный счёт пока не подтверждены.
+
+
 Base: c8b6aca. Preserve existing rights-aware catalogue, review and calibration. No Mac dependency. No paid fallback, no quota evasion, no credentials in Git.
 
 ## Control plane
