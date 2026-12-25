@@ -272,7 +272,7 @@ def save_json(path, payload):
 
 
 def run(roots, out, *, extra=(), v3=V3, resume=None, epochs=1, reuse=False, check=False,
-        new_matches=False):
+        new_matches=False, parent_checkpoint=None):
     require(type(epochs) is int and epochs > 0, 'epochs must be positive')
     if new_matches:
         require(not (extra or reuse), 'new matches cannot use legacy prefix options')
@@ -290,6 +290,17 @@ def run(roots, out, *, extra=(), v3=V3, resume=None, epochs=1, reuse=False, chec
     opt = torch.optim.AdamW(model.parameters(), lr=.0001)
     epoch = step = 0
     parent = V3_SHA
+    if parent_checkpoint is not None:
+        # The cycle controller has already checked both control exports,
+        # the per-match cursor and the independent Modal replay of these weights.
+        require(not (resume or new_matches or reuse), 'invalid parent mode')
+        path, parent = parent_checkpoint
+        previous = load_weights(path, parent)
+        require(previous.get('v3Sha256') == V3_SHA and previous.get('productionEligible') is False
+                and previous.get('synthetic') is info['synthetic']
+                and previous.get('datasetSha256') != signature, 'incompatible cycle parent')
+        model.load_state_dict(previous['model'], strict=True)
+        # Fresh optimizer on a new chunk. Exact resumes below restore its state.
     if resume:
         marker = json.loads((resume / 'latest.json').read_text())
         name = marker['file']
@@ -304,7 +315,7 @@ def run(roots, out, *, extra=(), v3=V3, resume=None, epochs=1, reuse=False, chec
         epoch, step = state['epoch'], state['step']
     report = dict(**FLAGS, datasetSha256=signature, data=info, threshold=.5,
                   source='reconstructed_virtual_pixels', synthetic=info['synthetic'],
-                  v3Sha256=V3_SHA, baselineV3=original, before=evaluate(model, evaluation),
+                  v3Sha256=V3_SHA, parentSha256=parent, baselineV3=original, before=evaluate(model, evaluation),
                   trainingPerformed=False, metric='virtual_candidate_classification')
     if check:
         return report

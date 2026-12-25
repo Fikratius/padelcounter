@@ -4,7 +4,13 @@ from pathlib import Path
 BENCH=Path(__file__).resolve().parent
 REPO=BENCH.parents[1]
 def main():
- p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('pose',type=Path);p.add_argument('out',type=Path);p.add_argument('--end',type=float,required=True);p.add_argument('--geometry',type=Path);p.add_argument('--near-team',type=int,choices=[0,1],required=True);p.add_argument("--reconstruct-only",action="store_true");p.add_argument("--recover-serves",action="store_true");p.add_argument("--pose-weights",type=Path);p.add_argument("--appearance-weights",type=Path);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('pose',type=Path);p.add_argument('out',type=Path);p.add_argument('--end',type=float,required=True);p.add_argument('--geometry',type=Path);p.add_argument('--near-team',type=int,choices=[0,1],required=True);p.add_argument("--reconstruct-only",action="store_true");p.add_argument("--recover-serves",action="store_true");p.add_argument("--pose-weights",type=Path);p.add_argument("--appearance-weights",type=Path)
+ p.add_argument('--segment-start',type=int,default=0,help='absolute seconds, reconstruction only')
+ a=p.parse_args()
+ if a.segment_start < 0 or a.segment_start >= a.end or (a.segment_start and not a.reconstruct_only):
+  p.error('invalid reconstruction interval')
+ if a.segment_start and a.out.exists():
+  p.error('use a fresh output for a nonzero time origin')
  if a.appearance_weights and not a.appearance_weights.is_file():p.error("appearance checkpoint missing")
  if a.pose_weights and not a.pose_weights.is_file():p.error("pose checkpoint missing")
  a.out.mkdir(parents=True,exist_ok=True)
@@ -21,7 +27,7 @@ def main():
   (a.out/'progress.json').write_text(json.dumps(stages,indent=2))
   if r.returncode or not all(x.exists() for x in outputs): raise RuntimeError(name)
  positions=[];people=[]
- for i,start in enumerate(range(0,int(a.end)+1,60)):
+ for i,start in enumerate(range(a.segment_start,int(a.end)+1,60)):
   end=min(start+60,a.end)
   if end-start<.5:break
   d=a.out/f'chunk-{i:04d}';d.mkdir(exist_ok=True)
@@ -35,7 +41,7 @@ def main():
    scene=recovered
   positions.extend(q for q in json.loads(scene.read_text())['positions'] if q[0]>=start)
   people.extend(json.loads(persons.read_text()))
- scene=a.out/'scene.json';scene.write_text(json.dumps({'start':0,'end':a.end,'positions':positions}))
+ scene=a.out/'scene.json';scene.write_text(json.dumps({'start':a.segment_start,'end':a.end,'positions':positions}))
  persons=a.out/'people.json';persons.write_text(json.dumps(people))
  if a.reconstruct_only:
   (a.out/'report.json').write_text(json.dumps({'stages':stages,'physicalCapture':False,'scoreCertified':False,'trainingPerformed':False,'reconstructionOnly':True,'appearanceEnabled':bool(a.appearance_weights),'peopleMode':'pose-two-scale-silhouettes' if a.pose_weights else 'foreground-only'},indent=2))

@@ -289,22 +289,24 @@ def sync_inventory(db, source, directory):
         raise ValueError('invalid inventory') from error
 
 
-def claim(db, *, lease_seconds=1800, now=None, skip=()):
-    """Lease the next eligible job, skipping only IDs deferred in this worker pass."""
+def claim(db, *, lease_seconds=1800, now=None, skip=(), only=None):
+    """Lease an eligible job, optionally restricting both cleanup and claim to one ID."""
+    if only is not None:
+        only=key(only)
     # Bind one JSON array so a large skipped batch cannot hit SQLite's variable limit.
     omitted=json.dumps([key(job_id) for job_id in (skip or ())])
     with db:
         db.execute('BEGIN IMMEDIATE')
         t=time.time() if now is None else now
         db.execute("""UPDATE jobs SET state='failed', reason='retry_limit' WHERE
-          state='running' AND expires<=? AND attempts>=3""",(t,))
+          state='running' AND expires<=? AND attempts>=3 AND (? IS NULL OR id=?)""",(t,only,only))
         row=db.execute("""SELECT j.id FROM jobs j JOIN recordings r ON j.recording=r.id
           JOIN sources s ON s.id=r.source_id
           WHERE r.process=1 AND coalesce(s.manifest_status,'') NOT IN ('blocked','waiting')
-          AND j.id NOT IN (SELECT value FROM json_each(?))
+          AND (? IS NULL OR j.id=?) AND j.id NOT IN (SELECT value FROM json_each(?))
           AND j.attempts<3 AND (j.state IN ('queued','waiting') OR
           (j.state='running' AND j.expires<=?)) ORDER BY j.attempts,j.rowid LIMIT 1""",
-          (omitted,t)).fetchone()
+          (only,only,omitted,t)).fetchone()
         if not row:
             return
         token=secrets.token_hex(16)
