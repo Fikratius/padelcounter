@@ -29,7 +29,7 @@ function createObserver({mountSide,start,end}){
  const rig=new Map(camerasForMount(mountSide,.015,.06).map(c=>[c.id,c]));
  const ball=[],poses=[],recoveryFrames=[],seen=new Set();
  let last=-Infinity,ready=-Infinity,ambiguous=0;
- const depthAudit={mono:0,stereo:0,triangulationFailed:0,wrongSide:0,validDepth:0,depthBands:[0,0,0,0],poseFeetHistogram:{}};
+ const depthAudit={mono:0,stereo:0,triangulationFailed:0,wrongSide:0,validDepth:0,depthBands:[0,0,0,0],poseFeetHistogram:{},sigmaBands:[0,0,0,0,0]};
  return frames=>{
  if(!Array.isArray(frames)||!frames.length)throw Error('invalid rig');
  for(const {t,readyAt,candidates,players:p} of frames){
@@ -64,7 +64,7 @@ function createObserver({mountSide,start,end}){
   const side=rs[0].side;
   const pos=st&&Math.sign(st.position[0])===side?st.position:null;
   if(rs.length===1)depthAudit.mono++;else {depthAudit.stereo++;if(!st)depthAudit.triangulationFailed++;else if(!pos)depthAudit.wrongSide++;}
-  if(pos){depthAudit.validDepth++;const d=Math.abs(pos[0]);depthAudit.depthBands[d<=4.5?0:d<=7?1:d<11?2:3]++;}
+  if(pos){depthAudit.sigmaBands[st.sigma<=.15?0:st.sigma<=.35?1:st.sigma<=.75?2:st.sigma<=1.5?3:4]++;depthAudit.validDepth++;const d=Math.abs(pos[0]);depthAudit.depthBands[d<=4.5?0:d<=7?1:d<11?2:3]++;}
   ball.push({t,readyAt,side,ids,rayEvidence:rs,h:mean(rs.map(r=>Math.atan2(r.direction[1],Math.abs(r.direction[0])))),
    v:mean(rs.map(r=>Math.asin(r.direction[2]))),d:pos?Math.abs(pos[0]):null,z:pos?.[2]??null});
  }
