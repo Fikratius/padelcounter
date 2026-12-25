@@ -1,20 +1,34 @@
 [
   {
     "start": 553.46,
-    "lastObservedAt": null,
-    "observedDuration": null,
+    "lastObservedAt": 555.86,
+    "observedDuration": 2.4,
     "reason": "unknown_ending",
     "observations": 117,
     "review": null,
-    "scoreEligible": false
+    "scoreEligible": false,
+    "coverageGap": {
+      "first": 553.46,
+      "pausedAt": 561.5,
+      "lastObservedAt": 555.86,
+      "recoveredAt": null
+    },
+    "continuousTrackingVerified": false
   },
   {
     "start": 567.16,
-    "lastObservedAt": null,
-    "observedDuration": null,
+    "lastObservedAt": 578.16,
+    "observedDuration": 11.0,
     "reason": "unknown_ending",
     "observations": 159,
     "review": null,
-    "scoreEligible": false
+    "scoreEligible": false,
+    "coverageGap": {
+      "first": 567.16,
+      "pausedAt": 583.5,
+      "lastObservedAt": 578.16,
+      "recoveredAt": null
+    },
+    "continuousTrackingVerified": false
   }
 ]
