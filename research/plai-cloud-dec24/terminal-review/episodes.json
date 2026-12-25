@@ -1,0 +1,20 @@
+[
+  {
+    "start": 553.46,
+    "lastObservedAt": null,
+    "observedDuration": null,
+    "reason": "unknown_ending",
+    "observations": 117,
+    "review": null,
+    "scoreEligible": false
+  },
+  {
+    "start": 567.16,
+    "lastObservedAt": null,
+    "observedDuration": null,
+    "reason": "unknown_ending",
+    "observations": 159,
+    "review": null,
+    "scoreEligible": false
+  }
+]
