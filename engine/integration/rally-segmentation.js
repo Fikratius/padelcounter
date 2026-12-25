@@ -17,7 +17,7 @@ function supportsFlight(r,anchor,v,t){
  return depth>0&&dist(p,origin.map((x,j)=>x+depth*direction[j]))<=.08+dt*.65;
 }
 const validPlayer=p=>Array.isArray(p?.xy)&&p.xy.length===2&&p.xy.every(finite)&&p.xy[0]>=0&&p.xy[0]<=10&&p.xy[1]>=0&&p.xy[1]<=20&&[-1,1].includes(p.side)&&side(p.xy[1])===p.side;
-function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.12}={}){
+function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.12,checkDepartureUncertainty=false}={}){
  let last=-Infinity,watermark=-Infinity,frames=0,phase='unknown',previousPlayers=null,quietSince=null,quietProof=[],prevBall=null,lastBall=null,active=null,lastMap=null,mapCandidate=null;
  const events=[],attempts=[],intervals=[],counts={};let interval=null;
  let lastVelocity=null,monoAt=-Infinity,firstFlight=null,priorDeparture=null,exchangePrev=null;
@@ -110,12 +110,12 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
   last=f.t;watermark=Math.max(watermark,f.readyAt);frames++;
   updatePlayers(f.players,f.t,watermark);
   const q=f.selected,rs=freshRays(f);
-  let ball=q&&q.observed===true&&!q.predicted&&Array.isArray(q.xyz)&&q.xyz.length===3&&q.xyz.every(finite)&&finite(q.sigma)&&q.sigma>=0&&q.sigma<=.35&&Array.isArray(q.observationIds)&&q.observationIds.length===2&&new Set(q.observationIds).size===2&&q.trackId!=null?{t:f.t,xyz:q.xyz.slice(),id:q.trackId,ids:q.observationIds.slice()}:null;
+  let ball=q&&q.observed===true&&!q.predicted&&Array.isArray(q.xyz)&&q.xyz.length===3&&q.xyz.every(finite)&&finite(q.sigma)&&q.sigma>=0&&q.sigma<=.35&&Array.isArray(q.observationIds)&&q.observationIds.length===2&&new Set(q.observationIds).size===2&&q.trackId!=null?{t:f.t,xyz:q.xyz.slice(),sigma:q.sigma,id:q.trackId,ids:q.observationIds.slice()}:null;
   // Keep the unique directly measured pair as its own advisory movement
   // witness. MHT track IDs can change across fragments and must not hide
   // consecutive measured departures. No new identity certificate.
   const st=rs.length===2&&rs[0].camera!==rs[1].camera?uniqueStereo(rs):null;
-  const direct=st&&st.sigma<=.35?{t:f.t,xyz:st.xyz,id:null,ids:rs.map(r=>r.observationId).filter(x=>x!=null)}:null;
+  const direct=st&&st.sigma<=.35?{t:f.t,xyz:st.xyz,sigma:st.sigma,id:null,ids:rs.map(r=>r.observationId).filter(x=>x!=null)}:null;
   if(!ball&&direct)ball=direct;
   const old=prevBall,dt=ball&&old?ball.t-old.t:Infinity;
   const linked=ball&&old&&ball.id===old.id&&dt>0&&(dt<=ballMaxGap+1e-8||
@@ -185,10 +185,14 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
     lastMoving=f.t;
     if(active?.startCandidate!=null&&!active.endCandidate&&f.t-active.lastMotion<=.5)active.lastMotion=f.t;
    }
-   if(ev&&speed>=2&&speed<=45&&es&&side(eo.xyz[1])===es&&-ev[1]*es>=3&&Math.abs(ev[1])>=.55*speed){
-    if(!firstFlight||firstFlight.side!==es||firstFlight.last!==eo.t)firstFlight={t:eo.t,xyz:eo.xyz,side:es,trackId:eo.id,n:1};
+   // Short apparent reversals near the floor can be stereo depth noise.
+   // A new departure must clear the combined endpoint uncertainty.
+   const plausible=ev&&(!checkDepartureUncertainty||(eo.xyz[2]>=0&&eb.xyz[2]>=0));
+   if(plausible&&speed>=2&&speed<=45&&es&&side(eo.xyz[1])===es&&-ev[1]*es>=3&&Math.abs(ev[1])>=.55*speed){
+    if(!firstFlight||firstFlight.side!==es||firstFlight.last!==eo.t)firstFlight={t:eo.t,xyz:eo.xyz,sigma:eo.sigma,side:es,trackId:eo.id,n:1};
     firstFlight.last=eb.t;firstFlight.n++;
-    if(!firstFlight.sent&&firstFlight.n>=3&&eb.t-firstFlight.t>=.039&&Math.abs(eb.xyz[1]-firstFlight.xyz[1])>=.35){
+    const minTravel=checkDepartureUncertainty?Math.max(.35,2*Math.hypot(firstFlight.sigma,eb.sigma)):.35;
+    if(!firstFlight.sent&&firstFlight.n>=3&&eb.t-firstFlight.t>=.039&&Math.abs(eb.xyz[1]-firstFlight.xyz[1])>=minTravel){
      firstFlight.sent=true;
      departure({t:firstFlight.t,xyz:firstFlight.xyz,side:es,trackId:firstFlight.trackId,observations:firstFlight.n},f.t);
     }

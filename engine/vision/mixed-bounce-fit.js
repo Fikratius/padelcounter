@@ -9,20 +9,22 @@ function error(f,t,q,arc=q.arc){
  const d=sub(pos(f,t,q.t,arc),q.r.origin),z=dot(d,q.r.direction);
  return z>.045?norm(d.map((v,j)=>v-z*q.r.direction[j]))/Math.max(.003,z*q.r.angularSigma):Infinity;
 }
-function fitBounce(rows,{maxGap=.065}={}){
+function fitBounce(rows,{maxGap=.065,pivot=null}={}){
  if(rows.length<9||rows.length>30||rows.at(-1).t-rows[0].t>.52)return null;
  const s=rows[0].rs[0].side;
  if(![-1,1].includes(s)||rows.some((q,i)=>!q.rs.length||q.rs.length>2||q.rs.some(r=>!valid(r)||r.side!==s)||i&&q.t-rows[i-1].t>maxGap))return null;
  const possible=[];
  for(let k=4;k<=rows.length-4;k++){
   const lo=rows[k-1].t,hi=rows[k].t;
+  if(pivot!==null&&pivot!==lo&&pivot!==hi)continue;
   if(lo-rows[0].t<.055||rows.at(-1).t-hi<.055)continue;
   const ss=rows.flatMap((q,i)=>q.rs.map(r=>({t:q.t,arc:+(i>=k),r:ray(r),i})));
   const train=ss.filter(q=>q.i%4!==1),test=ss.filter(q=>q.i%4===1);
   if(![0,1].every(a=>new Set(train.filter(q=>q.arc===a).map(q=>q.t)).size>=3&&test.some(q=>q.arc===a)))continue;
   const mid=(lo+hi)/2,free=solve(train,mid,null,false);
-  for(let n=0;n<=4;n++){
-   const t=lo+(hi-lo)*n/4,f=solve(train,t,{axis:2,p:R},true);
+  const divisions=pivot===null?4:Math.min(32,Math.ceil((hi-lo)/.0015));
+  for(let n=0;n<=divisions;n++){
+   const t=lo+(hi-lo)*n/divisions,f=solve(train,t,{axis:2,p:R},true);
    if(!f||f.sigma>.15||f.chi>2.5||f.peak>4)continue;
    const [u,v]=f.velocity,p=f.position;
    if(u[2]>-1||v[2]<.5||-v[2]/u[2]>1.05||norm(u)>35||norm(v)>35||Math.hypot(u[0]-v[0],u[1]-v[1])>2.5)continue;

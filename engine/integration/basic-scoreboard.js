@@ -55,7 +55,11 @@ function createScoreMachine({started=false,nearTeam=null,rule='advantage',setsTo
   // not a verified sensor fact or a scoring event. Permit initial binding
   // and explicit confirmation after the expected side change only.
   if(estimated&&e.kind==='side_map'){
-   if(!started||![0,1].includes(e.nearTeam)||e.source!=='user_game_setup'||
+   const observation=e.source==='player_appearance'&&nearTeam===null&&awards.length>0&&
+      e.afterPoint===awards.at(-1).id&&e.firstSample>awards.at(-1).readyAt&&e.samples>=3;
+   const a=awards.at(-1);
+   if(nearTeam===null&&a&&e.nearTeam!==(a.winnerSide===-1?1-a.team:a.team))return stop('unexpected_estimated_side_change');
+   if(!started||![0,1].includes(e.nearTeam)||(!observation&&e.source!=='user_game_setup')||
       e.confirmed!==false||e.scoreEligible!==false||nearTeam!==null&&nearTeam!==e.nearTeam)return stop('conflicting_estimated_side_map');
    nearTeam=e.nearTeam;return true;
   }
@@ -89,7 +93,7 @@ function createScoreMachine({started=false,nearTeam=null,rule='advantage',setsTo
   if(!apply(e)&&!reason)stop(started?'unknown_side_map':'unknown_start');
   return snapshot();
  }
- return {apply,submit,snapshot,freeze};
+ return {apply,submit,snapshot,freeze,context:()=>({started,finished,reason,nearTeam,prior:awards.at(-1)})};
 }
 
 function createBasicScoreboard(config){
@@ -106,11 +110,13 @@ function replayBasicScore(events,config){
 }
 
 function createEstimatedScoreboard(config){
+ const ends=config?.autoChangeEnds===true && config.started
+  ? require('./observed-ends').createEndObserver(config.nearTeam) : null;
  const settings={...config},rows=new Map(),history=[],seen=new Set();
  let board=createScoreMachine(settings,true),sealed=false;
  function snapshot(){
   const q=board.snapshot(),applied=new Set(q.pointResults.map(e=>e.id));
-  return {...q,pendingIds:[...rows.values()].filter(e=>e.kind==='unresolved_point'||e.kind==='estimate'&&!applied.has(e.id)).map(e=>e.id)};
+  return {...q,...(ends?{endObserver:ends.report()}:{}),pendingIds:[...rows.values()].filter(e=>e.kind==='unresolved_point'||e.kind==='estimate'&&!applied.has(e.id)).map(e=>e.id)};
  }
  function freeze(reason){sealed=true;board.freeze(reason);return snapshot();}
  function rebuild(){
@@ -146,6 +152,12 @@ function createEstimatedScoreboard(config){
   if(![0,1].includes(nearTeam))throw Error('invalid estimated side map');
   return record({kind:'side_map',id,t,readyAt,nearTeam,source:'user_game_setup',confirmed:false,scoreEligible:false});
  }
- return {submitEstimate,submitSideMap,markGap,freeze,snapshot,journal:()=>copy(history)};
+ function observePlayers(p,t,asOf){
+  if(!ends||sealed||!p)return;
+  const e=ends.observe(p,t,asOf,board.context());
+  if(e?.conflict)return freeze('unexpected_observed_side_change');
+  if(e)return record(e);
+ }
+ return {submitEstimate,submitSideMap,observePlayers,markGap,freeze,snapshot,journal:()=>copy(history)};
 }
 module.exports={createBasicScoreboard,createEstimatedScoreboard,formatPoints,replayBasicScore};

@@ -131,3 +131,18 @@ console.log('Segmentation: tracking recovery vetoes stale endings and repeated u
  assert.equal(legacy.report().counts.pause_candidate,undefined);
  console.log('Default player cadence: 500ms context preserved, legacy 350ms gate loses it');
 }
+
+// A coarse stereo depth fluctuation at floor height is not a new return.
+function departureWithNoise(sigma,z,travel){
+ const seg=createRallySegmentation({checkDepartureUncertainty:true});
+ for(const [t,y] of [[0,5],[.05,5.5],[.1,6]])seg.push(sample(t,ball(t,y),null));
+ for(let j=0;j<3;j++){
+  const t=1+j*.02;
+  seg.push(sample(t,{...ball(t,15,2),sigma,xyz:[3,15-travel*j/2,j===0?z:.08]},null));
+ }
+ return seg.report().counts.exchange_candidate??0;
+}
+assert.equal(departureWithNoise(.29,.03,.54),0);
+assert.equal(departureWithNoise(.02,-.02,.54),0);
+assert.equal(departureWithNoise(.02,.03,.54),1);
+assert.equal(departureWithNoise(.29,.03,1),1);
