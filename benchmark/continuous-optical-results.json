@@ -1,0 +1,792 @@
+{
+  "schema": "continuous-optical-replay-v1",
+  "base": "46d7e29679362ad08981b376eab5433dcf2f46cd",
+  "certified": false,
+  "independentMatch": false,
+  "scope": "Synthetic trials share the same winner schedule. SHA-256 covers the ordered sequence of JSON.stringify(frame) values. PadelVic uses virtual projections and has no independent point journal.",
+  "timeToleranceSeconds": 0.085,
+  "synthetic": {
+    "original": {
+      "seed": 77,
+      "quantum": 0.125,
+      "hz": 50,
+      "drop": 0,
+      "mountSide": 1,
+      "autoChangeEnds": false,
+      "robust": false,
+      "frames": 59273,
+      "sha256": "7f26ca6b19ae4647217c6e800389224a1c5ae646d1b7e1c193a7ccea6006069b",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 216,
+        "predicted": 4,
+        "correct": 4,
+        "wrong": 0,
+        "missed": 212,
+        "unmatched": 0,
+        "extra": 0
+      },
+      "physicalSides": {
+        "reference": 216,
+        "predicted": 216,
+        "correct": 216,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": 0
+      },
+      "expected": [
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "sets": [],
+      "status": "await_side_map",
+      "reason": "unknown_side_map",
+      "starts": 216,
+      "bounce": 216,
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [],
+      "reviewExamples": []
+    },
+    "autoEnds": {
+      "seed": 77,
+      "quantum": 0.125,
+      "hz": 50,
+      "drop": 0,
+      "mountSide": 1,
+      "autoChangeEnds": true,
+      "robust": false,
+      "frames": 59273,
+      "sha256": "7f26ca6b19ae4647217c6e800389224a1c5ae646d1b7e1c193a7ccea6006069b",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 216,
+        "predicted": 216,
+        "correct": 216,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": 0
+      },
+      "physicalSides": {
+        "reference": 216,
+        "predicted": 216,
+        "correct": 216,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": 0
+      },
+      "expected": [
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "sets": [
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "status": "finished",
+      "reason": null,
+      "changes": 18,
+      "starts": 216,
+      "bounce": 216,
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [],
+      "reviewExamples": []
+    },
+    "coarseBefore": {
+      "seed": 173,
+      "quantum": 0.5,
+      "hz": 50,
+      "drop": 0,
+      "mountSide": 1,
+      "autoChangeEnds": true,
+      "robust": false,
+      "frames": 8520,
+      "sha256": "ad5b15a2a28d69a8eb45377610515529f2d25501dcdedcd0b4bb76dc6e480edf",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 32,
+        "predicted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "missed": 32,
+        "unmatched": 0,
+        "extra": null
+      },
+      "physicalSides": {
+        "reference": 32,
+        "predicted": 2,
+        "correct": 2,
+        "wrong": 0,
+        "missed": 30,
+        "unmatched": 0,
+        "extra": null
+      },
+      "sets": [],
+      "status": "review",
+      "reason": "unresolved_score_continuity",
+      "changes": 0,
+      "starts": 32,
+      "bounce": 2,
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [
+        3.727571505673695,
+        9.347203795479146,
+        13.692591128789354,
+        26.048925451787653,
+        30.689157237911132,
+        36.70502415233524,
+        41.1188222122076,
+        46.290304138485816,
+        52.001461181945636,
+        56.593873081898785,
+        61.93539170113159,
+        67.85834970962487,
+        72.23250152462862,
+        76.64096437963889,
+        88.32995841180207,
+        93.75562714434926,
+        98.1279552029562,
+        102.74571633415994,
+        110.64688151670852,
+        116.17076302447123,
+        120.73730489729203,
+        126.73031357301166,
+        132.69811367877992,
+        137.17454262449175,
+        141.9639806418144,
+        147.5448863031226,
+        152.34653939537938,
+        156.99209583071757,
+        163.57278896368342,
+        169.63167910589604
+      ],
+      "reviewExamples": [
+        {
+          "kind": "review",
+          "id": "review:exchange:1",
+          "t": 6.86,
+          "readyAt": 6.9,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:1",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "review",
+          "id": "review:exchange:6",
+          "t": 12.48,
+          "readyAt": 12.52,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:6",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "review",
+          "id": "review:exchange:11",
+          "t": 16.82,
+          "readyAt": 16.86,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:11",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ]
+    },
+    "coarseAfter": {
+      "seed": 173,
+      "quantum": 0.5,
+      "hz": 50,
+      "drop": 0,
+      "mountSide": 1,
+      "autoChangeEnds": true,
+      "robust": true,
+      "frames": 8520,
+      "sha256": "ad5b15a2a28d69a8eb45377610515529f2d25501dcdedcd0b4bb76dc6e480edf",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "physicalSides": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "sets": [],
+      "status": "live",
+      "reason": null,
+      "changes": 3,
+      "starts": 32,
+      "bounce": 2,
+      "rayFits": {
+        "scans": 103,
+        "bounces": 64,
+        "doubleBounce": 32,
+        "breaks": 121
+      },
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [],
+      "reviewExamples": []
+    },
+    "dropoutBefore": {
+      "seed": 723,
+      "quantum": 0.125,
+      "hz": 50,
+      "drop": 0.08,
+      "mountSide": -1,
+      "autoChangeEnds": true,
+      "robust": false,
+      "frames": 8645,
+      "sha256": "2edeface9d61dca56999c2bf945e94d041c83209e3c0a71a116c91165b2f64a7",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 32,
+        "predicted": 1,
+        "correct": 1,
+        "wrong": 0,
+        "missed": 31,
+        "unmatched": 0,
+        "extra": null
+      },
+      "physicalSides": {
+        "reference": 32,
+        "predicted": 14,
+        "correct": 14,
+        "wrong": 0,
+        "missed": 18,
+        "unmatched": 0,
+        "extra": null
+      },
+      "sets": [],
+      "status": "review",
+      "reason": "unresolved_score_continuity",
+      "changes": 0,
+      "starts": 32,
+      "bounce": 14,
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [
+        8.891216533773113,
+        14.954526446822566,
+        31.341537625568453,
+        37.25133482672042,
+        42.09865568661365,
+        46.67231075963704,
+        52.61842426346848,
+        57.229409792271916,
+        84.60445949865736,
+        89.24534869711613,
+        105.40796448665903,
+        118.67730172173353,
+        124.613770263053,
+        135.18708891791988,
+        148.85408536115895,
+        154.11732043442083,
+        167.4399210638064,
+        172.14029541101536
+      ],
+      "reviewExamples": [
+        {
+          "kind": "review",
+          "id": "review:exchange:22",
+          "t": 12.04,
+          "readyAt": 12.079999999999998,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:22",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "review",
+          "id": "review:exchange:31",
+          "t": 18.1,
+          "readyAt": 18.14,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:31",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "review",
+          "id": "review:exchange:84",
+          "t": 34.5,
+          "readyAt": 34.54,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:84",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ]
+    },
+    "dropoutAfter": {
+      "seed": 723,
+      "quantum": 0.125,
+      "hz": 50,
+      "drop": 0.08,
+      "mountSide": -1,
+      "autoChangeEnds": true,
+      "robust": true,
+      "frames": 8645,
+      "sha256": "2edeface9d61dca56999c2bf945e94d041c83209e3c0a71a116c91165b2f64a7",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "physicalSides": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "sets": [],
+      "status": "live",
+      "reason": null,
+      "changes": 3,
+      "starts": 32,
+      "bounce": 14,
+      "rayFits": {
+        "scans": 97,
+        "bounces": 64,
+        "doubleBounce": 32,
+        "breaks": 125
+      },
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [],
+      "reviewExamples": []
+    },
+    "combinedBeforeRefinement": {
+      "seed": 102,
+      "quantum": 1,
+      "hz": 50,
+      "drop": 0.04,
+      "mountSide": -1,
+      "autoChangeEnds": true,
+      "robust": true,
+      "frames": 8493,
+      "sha256": "886606f415e58d2ffe59ccdb6c9fff6a3fa90a470f3b476ce355715c88aa5eda",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 32,
+        "predicted": 6,
+        "correct": 6,
+        "wrong": 0,
+        "missed": 26,
+        "unmatched": 0,
+        "extra": null
+      },
+      "physicalSides": {
+        "reference": 32,
+        "predicted": 29,
+        "correct": 29,
+        "wrong": 0,
+        "missed": 3,
+        "unmatched": 0,
+        "extra": null
+      },
+      "sets": [],
+      "status": "review",
+      "reason": "unresolved_score_continuity",
+      "changes": 1,
+      "starts": 32,
+      "bounce": 0,
+      "rayFits": {
+        "scans": 103,
+        "bounces": 63,
+        "doubleBounce": 30,
+        "breaks": 122
+      },
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [
+        37.493976905248125,
+        51.99557339535095,
+        141.07813159347046
+      ],
+      "reviewExamples": [
+        {
+          "kind": "review",
+          "id": "review:exchange:66",
+          "t": 40.6,
+          "readyAt": 40.64,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:66",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "review",
+          "id": "review:exchange:99",
+          "t": 55.14,
+          "readyAt": 55.18,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:99",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        },
+        {
+          "kind": "review",
+          "id": "review:exchange:291",
+          "t": 144.2,
+          "readyAt": 144.23999999999998,
+          "reason": "exchange_timeout_without_outcome",
+          "attemptId": "exchange:291",
+          "winnerSide": null,
+          "confirmed": false,
+          "scoreEligible": false
+        }
+      ]
+    },
+    "combinedAfter": {
+      "seed": 102,
+      "quantum": 1,
+      "hz": 50,
+      "drop": 0.04,
+      "mountSide": -1,
+      "autoChangeEnds": true,
+      "robust": true,
+      "frames": 8493,
+      "sha256": "886606f415e58d2ffe59ccdb6c9fff6a3fa90a470f3b476ce355715c88aa5eda",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "physicalSides": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "sets": [],
+      "status": "live",
+      "reason": null,
+      "changes": 3,
+      "starts": 32,
+      "bounce": 0,
+      "rayFits": {
+        "scans": 100,
+        "bounces": 64,
+        "doubleBounce": 32,
+        "breaks": 122
+      },
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [],
+      "reviewExamples": []
+    },
+    "combinedNewSeed": {
+      "seed": 2051,
+      "quantum": 1,
+      "hz": 50,
+      "drop": 0.04,
+      "mountSide": 1,
+      "autoChangeEnds": true,
+      "robust": true,
+      "frames": 8885,
+      "sha256": "633a7977273e1c5913b894731c11f8f2dc0d7910b758403a05bd28f6bb84afc4",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "physicalSides": {
+        "reference": 32,
+        "predicted": 32,
+        "correct": 32,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": null
+      },
+      "sets": [],
+      "status": "live",
+      "reason": null,
+      "changes": 3,
+      "starts": 32,
+      "bounce": 0,
+      "rayFits": {
+        "scans": 105,
+        "bounces": 64,
+        "doubleBounce": 32,
+        "breaks": 128
+      },
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [],
+      "reviewExamples": []
+    },
+    "mirrorFull": {
+      "seed": 1319,
+      "quantum": 0.5,
+      "hz": 50,
+      "drop": 0,
+      "mountSide": -1,
+      "autoChangeEnds": true,
+      "robust": true,
+      "frames": 57994,
+      "sha256": "649df6f166adab2d49e6d32062f2d8ecc09e7a752680dad895bdb6255088f826",
+      "synthetic": true,
+      "certified": false,
+      "counts": {
+        "reference": 216,
+        "predicted": 216,
+        "correct": 216,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": 0
+      },
+      "physicalSides": {
+        "reference": 216,
+        "predicted": 216,
+        "correct": 216,
+        "wrong": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "extra": 0
+      },
+      "expected": [
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "sets": [
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "status": "finished",
+      "reason": null,
+      "changes": 18,
+      "starts": 216,
+      "bounce": 23,
+      "rayFits": {
+        "scans": 667,
+        "bounces": 432,
+        "doubleBounce": 216,
+        "breaks": 831
+      },
+      "strict": 0,
+      "ordinary": 0,
+      "missedOrWrongSideAt": [],
+      "reviewExamples": []
+    }
+  },
+  "padelvic": {
+    "optimistic": {
+      "source": 11827,
+      "rayFrames": 10149,
+      "deadlineExcluded": 0,
+      "metrics": {
+        "frames": 219402,
+        "lateRays": 0,
+        "receivedRays": 18062,
+        "selected": 5440,
+        "monoSelected": 460,
+        "graphUpdates": 8777,
+        "graphAccepted": 115,
+        "graphAmbiguous": 110,
+        "graphNoSupport": 8662,
+        "revisionCount": 2196,
+        "graphCorrections": 0,
+        "peakRing": 51,
+        "peakPathEntries": 624,
+        "overflows": 0
+      },
+      "verifiedPoints": 0,
+      "automatic": {
+        "frames": 219402,
+        "exchangeStarts": 18,
+        "scans": 48,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 8,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 18
+      },
+      "floor": {
+        "scans": 63,
+        "bounces": 0,
+        "doubleBounce": 0,
+        "breaks": 1318
+      },
+      "boardPoints": 0
+    },
+    "archived": {
+      "source": 11827,
+      "rayFrames": 10149,
+      "deadlineExcluded": 10149,
+      "metrics": {
+        "frames": 219402,
+        "lateRays": 18062,
+        "receivedRays": 18062,
+        "selected": 0,
+        "monoSelected": 0,
+        "graphUpdates": 8777,
+        "graphAccepted": 0,
+        "graphAmbiguous": 0,
+        "graphNoSupport": 8777,
+        "revisionCount": 0,
+        "graphCorrections": 0,
+        "peakRing": 51,
+        "peakPathEntries": 0,
+        "overflows": 0
+      },
+      "verifiedPoints": 0,
+      "automatic": {
+        "frames": 219402,
+        "exchangeStarts": 0,
+        "scans": 0,
+        "netFits": 0,
+        "monoFits": 0,
+        "monoEstimates": 0,
+        "doubleBounceEstimates": 0,
+        "doubleBounceRejected": 0,
+        "monoContinuationFrames": 0,
+        "floorMissing": 0,
+        "contradictions": 0,
+        "estimates": 0,
+        "reviews": 0
+      },
+      "floor": {
+        "scans": 0,
+        "bounces": 0,
+        "doubleBounce": 0,
+        "breaks": 0
+      },
+      "boardPoints": 0
+    }
+  },
+  "browserExportAudit": {
+    "synthetic": true,
+    "certified": false,
+    "frames": 57994,
+    "checked": 216,
+    "changes": 18,
+    "setScores": [
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "maxTimeErrorSeconds": 0.03078218741575256,
+    "maxSimulatedDelaySeconds": 0.1188089644140291
+  }
+}
