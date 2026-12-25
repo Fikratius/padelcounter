@@ -208,7 +208,9 @@ function auditPhysicalEndings(play,mountSide){
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
 }
-function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mountSide,end},{allowMonoNet,departures},closedThrough=-Infinity,cursor=null){
+// These trackers only feed the report. The prefix scorer consumes no
+// audit output, so a full replay needs one pass over the released rays.
+function auditRigObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mountSide}){
  const recovery=createRecoveryLane();
  for(const q of recoveryFrames??ball.map(q=>({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]})))if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)recovery.push(q,{});
  const mhtAudit={frames:0,selected:0,monoSelected:0,competingFrames:0,competingSelected:0,scoreEligible:false};
@@ -218,6 +220,10 @@ function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mou
  }
  const monoFlight=createMonoFlightSupport();
  for(const q of ball)if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)monoFlight.push({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]});
+ return {observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),recoveryLaneAudit:{...recovery.report(),scoreEligible:false},mhtAudit};
+}
+function analyzeObservations(observed,{allowMonoNet,departures,collectDiagnostics=true},closedThrough=-Infinity,cursor=null){
+ const {ball,poses,mountSide,end}=observed;
  const serveDiagnostics={};
  const starts=departures?serveWindows(ball,poses,null,cursor,serveDiagnostics):serviceWindows(ball,poses);
  const rallies=[];
@@ -258,6 +264,8 @@ function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mou
    ...(process.env.SWOOSH_TERMINAL_SHADOW==='1'?{physicalEndingAudit:auditPhysicalEndings(play,mountSide)}:{}),
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
- return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),recoveryLaneAudit:{...recovery.report(),scoreEligible:false},mhtAudit,serveWindows:starts.length,serveDiagnostics}};
+ const diagnostics=collectDiagnostics?
+  {...auditRigObservations(observed),serveWindows:starts.length,serveDiagnostics}:null;
+ return {rallies,diagnostics};
 }
 module.exports={auditPhysicalEndings,observe,serviceWindows,analyzeRigGame,createObserver,analyzeObservations};

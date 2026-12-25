@@ -23,7 +23,7 @@ function estimateRigGame(device,{nearTeam,allowLowConfidence=true,allowMonoNet=f
   while(count<frames.length&&frames[count].readyAt<=asOf)count++;
   if(count===firstFrame&&(!count||asOf<end))continue;
   if(count!==firstFrame)observed=ingest(frames.slice(firstFrame,count));
-  const processed=analyzeObservations(observed,{allowMonoNet,departures},rallies.at(-1)?.start,cursor);
+  const processed=analyzeObservations(observed,{allowMonoNet,departures,collectDiagnostics:asOf===end},rallies.at(-1)?.start,cursor);
   diagnostics=processed.diagnostics;
   for(const [j,q] of processed.rallies.entries()){
    const launches=attempts(q.serve),first=launches[0].start;

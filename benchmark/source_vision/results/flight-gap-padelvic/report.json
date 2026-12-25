@@ -1,0 +1,135 @@
+{
+  "schema": "padelvic-flight-gap-v1",
+  "frames": 219402,
+  "fps": 50,
+  "scoreEligible": false,
+  "independentGroundTruth": false,
+  "identityCertified": false,
+  "clockCertified": false,
+  "observedOnly": {
+    "frames": 11827,
+    "runs": 2479,
+    "longestFrames": 33,
+    "framesInRunsAtLeast10": 4967,
+    "framesInRunsAtLeast20": 711
+  },
+  "observedAndEstimated": {
+    "frames": 12179,
+    "runs": 2250,
+    "longestFrames": 35,
+    "framesInRunsAtLeast10": 5758,
+    "framesInRunsAtLeast20": 1024
+  },
+  "sameLocalTracks": {
+    "observedOnly": {
+      "frames": 11827,
+      "runs": 4576,
+      "longestFrames": 13,
+      "framesInRunsAtLeast10": 98,
+      "framesInRunsAtLeast20": 0
+    },
+    "observedAndEstimated": {
+      "frames": 12179,
+      "runs": 4347,
+      "longestFrames": 13,
+      "framesInRunsAtLeast10": 156,
+      "framesInRunsAtLeast20": 0
+    }
+  },
+  "estimates": 352,
+  "bridges": 229,
+  "rejections": {
+    "support": 956,
+    "association": 139,
+    "reprojection": 71,
+    "net": 1,
+    "speed": 6,
+    "surface": 15
+  },
+  "maximumAvailabilityLagSeconds": 0.44,
+  "masked": [
+    {
+      "gapFrames": 1,
+      "maskedFrames": 1424,
+      "estimatedFrames": 124,
+      "linearPixels": {
+        "count": 124,
+        "medianPx": 0.5807,
+        "p90Px": 1.3391,
+        "within3Px": 121,
+        "over5Px": 0
+      },
+      "gravityRays": {
+        "count": 124,
+        "medianPx": 1.7308,
+        "p90Px": 2.6586,
+        "within3Px": 118,
+        "over5Px": 2
+      },
+      "correctedProjection": {
+        "count": 124,
+        "medianPx": 0.5462,
+        "p90Px": 1.2701,
+        "within3Px": 122,
+        "over5Px": 0
+      }
+    },
+    {
+      "gapFrames": 2,
+      "maskedFrames": 2222,
+      "estimatedFrames": 116,
+      "linearPixels": {
+        "count": 116,
+        "medianPx": 0.7267,
+        "p90Px": 1.5887,
+        "within3Px": 113,
+        "over5Px": 0
+      },
+      "gravityRays": {
+        "count": 116,
+        "medianPx": 1.7419,
+        "p90Px": 2.7806,
+        "within3Px": 109,
+        "over5Px": 1
+      },
+      "correctedProjection": {
+        "count": 116,
+        "medianPx": 0.6713,
+        "p90Px": 1.6313,
+        "within3Px": 113,
+        "over5Px": 0
+      }
+    },
+    {
+      "gapFrames": 3,
+      "maskedFrames": 2616,
+      "estimatedFrames": 45,
+      "linearPixels": {
+        "count": 45,
+        "medianPx": 0.9091,
+        "p90Px": 1.9004,
+        "within3Px": 44,
+        "over5Px": 1
+      },
+      "gravityRays": {
+        "count": 45,
+        "medianPx": 1.777,
+        "p90Px": 2.5871,
+        "within3Px": 43,
+        "over5Px": 1
+      },
+      "correctedProjection": {
+        "count": 45,
+        "medianPx": 0.5677,
+        "p90Px": 1.5729,
+        "within3Px": 44,
+        "over5Px": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Offline estimates only. No additional optical observations, verified contacts or awarded points.",
+    "Masks test recovery after archival selection and association, not detector recall or same-ball identity.",
+    "Each mask length is a separate trial on the same recording. Errors use the worse camera on accepted frames only."
+  ]
+}
