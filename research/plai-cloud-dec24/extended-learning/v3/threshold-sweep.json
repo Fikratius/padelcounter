@@ -1,0 +1,134 @@
+{
+  "456242234": {
+    "tp": 603,
+    "fp": 18,
+    "fn": 4,
+    "f1": 0.9820846905537459,
+    "hardCorrected": 11,
+    "hardTotal": 27,
+    "brier": 0.004696905612945557,
+    "independentGroundTruth": false,
+    "thresholds": [
+      {
+        "threshold": 0.1,
+        "tp": 606,
+        "fp": 68,
+        "fn": 1
+      },
+      {
+        "threshold": 0.2,
+        "tp": 605,
+        "fp": 38,
+        "fn": 2
+      },
+      {
+        "threshold": 0.3,
+        "tp": 605,
+        "fp": 29,
+        "fn": 2
+      },
+      {
+        "threshold": 0.4,
+        "tp": 605,
+        "fp": 21,
+        "fn": 2
+      },
+      {
+        "threshold": 0.5,
+        "tp": 603,
+        "fp": 18,
+        "fn": 4
+      },
+      {
+        "threshold": 0.6,
+        "tp": 600,
+        "fp": 14,
+        "fn": 7
+      },
+      {
+        "threshold": 0.7,
+        "tp": 597,
+        "fp": 9,
+        "fn": 10
+      },
+      {
+        "threshold": 0.8,
+        "tp": 593,
+        "fp": 7,
+        "fn": 14
+      },
+      {
+        "threshold": 0.9,
+        "tp": 586,
+        "fp": 2,
+        "fn": 21
+      }
+    ]
+  },
+  "456242455": {
+    "tp": 213,
+    "fp": 10,
+    "fn": 7,
+    "f1": 0.9616252821670429,
+    "hardCorrected": 14,
+    "hardTotal": 27,
+    "brier": 0.010133102536201477,
+    "independentGroundTruth": false,
+    "thresholds": [
+      {
+        "threshold": 0.1,
+        "tp": 216,
+        "fp": 32,
+        "fn": 4
+      },
+      {
+        "threshold": 0.2,
+        "tp": 215,
+        "fp": 20,
+        "fn": 5
+      },
+      {
+        "threshold": 0.3,
+        "tp": 213,
+        "fp": 16,
+        "fn": 7
+      },
+      {
+        "threshold": 0.4,
+        "tp": 213,
+        "fp": 15,
+        "fn": 7
+      },
+      {
+        "threshold": 0.5,
+        "tp": 213,
+        "fp": 10,
+        "fn": 7
+      },
+      {
+        "threshold": 0.6,
+        "tp": 213,
+        "fp": 7,
+        "fn": 7
+      },
+      {
+        "threshold": 0.7,
+        "tp": 210,
+        "fp": 4,
+        "fn": 10
+      },
+      {
+        "threshold": 0.8,
+        "tp": 207,
+        "fp": 4,
+        "fn": 13
+      },
+      {
+        "threshold": 0.9,
+        "tp": 203,
+        "fp": 2,
+        "fn": 17
+      }
+    ]
+  }
+}
