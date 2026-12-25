@@ -1,0 +1,246 @@
+{
+  "rows": [
+    {
+      "frame": "01.jpg",
+      "games": [
+        "",
+        ""
+      ],
+      "points": [
+        "40",
+        "40"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "frame": "02.jpg",
+      "games": [
+        "",
+        ""
+      ],
+      "points": [
+        "40",
+        "40"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "frame": "03.jpg",
+      "games": [
+        "3",
+        ""
+      ],
+      "points": [
+        "15",
+        ""
+      ],
+      "status": "incomplete"
+    },
+    {
+      "frame": "04.jpg",
+      "games": [
+        "4",
+        ""
+      ],
+      "points": [
+        "30",
+        "30"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "frame": "05.jpg",
+      "games": [
+        "5",
+        ""
+      ],
+      "points": [
+        "45",
+        "30"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "frame": "06.jpg",
+      "games": [
+        "5",
+        "1"
+      ],
+      "points": [
+        "30",
+        "15"
+      ],
+      "status": "ordinary_compatible"
+    },
+    {
+      "frame": "07.jpg",
+      "games": [
+        "5",
+        "2"
+      ],
+      "points": [
+        "40",
+        "30"
+      ],
+      "status": "ordinary_compatible"
+    },
+    {
+      "frame": "08.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "9",
+        ""
+      ],
+      "status": "incomplete"
+    },
+    {
+      "frame": "09.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "0",
+        "1"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "10.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "1",
+        ""
+      ],
+      "status": "incomplete"
+    },
+    {
+      "frame": "11.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "1",
+        "2"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "12.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "2",
+        "3"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "13.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "2",
+        "3"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "14.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "3",
+        "3"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "15.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "6",
+        "3"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "16.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "5",
+        "5"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "17.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "6",
+        "5"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "18.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "6",
+        "5"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "19.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "6",
+        "6"
+      ],
+      "status": "numeric_points_format_review"
+    },
+    {
+      "frame": "20.jpg",
+      "games": [
+        "6",
+        "3"
+      ],
+      "points": [
+        "6",
+        "6"
+      ],
+      "status": "numeric_points_format_review"
+    }
+  ],
+  "formatVerified": false,
+  "referenceEligible": false
+}
