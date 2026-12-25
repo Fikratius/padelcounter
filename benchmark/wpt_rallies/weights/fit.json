@@ -1,0 +1,50 @@
+{
+  "seed": 52769,
+  "source": "ae0df5e0c3852d087f2972087198d1170f63b48edd3f2e92e5c917d9b66b93ad",
+  "labels": "5d278d17a33f852ea2524377700b6c6b6389dc70c67c64ec6d790d3464331b46",
+  "trainEnd": 34000,
+  "validationStart": 36747,
+  "every": 4,
+  "positives": 24383,
+  "negatives": 73149,
+  "selection": [
+    {
+      "epoch": 1,
+      "hits": 1448,
+      "windows": 1716
+    },
+    {
+      "epoch": 2,
+      "hits": 1459,
+      "windows": 1716
+    },
+    {
+      "epoch": 3,
+      "hits": 1460,
+      "windows": 1716
+    },
+    {
+      "epoch": 4,
+      "hits": 1462,
+      "windows": 1716
+    },
+    {
+      "epoch": 5,
+      "hits": 1463,
+      "windows": 1716
+    },
+    {
+      "epoch": 6,
+      "hits": 1473,
+      "windows": 1716
+    },
+    {
+      "epoch": 7,
+      "hits": 1471,
+      "windows": 1716
+    }
+  ],
+  "epoch": 6,
+  "detectorSha256": "0db09fd3d01ca1a421cf2095b58939534870818773bbca8fb2a1089877a6c445",
+  "scoreEligible": false
+}

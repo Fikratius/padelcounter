@@ -1,0 +1,33 @@
+{
+  "cuts": 78,
+  "labels": 75,
+  "aligned": 75,
+  "used": 74,
+  "nearWins": 34,
+  "validation": "five chronological blocks of labels, same detector, development only",
+  "correct": {
+    "forest": [
+      13,
+      13,
+      10,
+      11,
+      12
+    ],
+    "geometric": [
+      13,
+      14,
+      9,
+      11,
+      12
+    ],
+    "blend": [
+      13,
+      14,
+      9,
+      11,
+      12
+    ]
+  },
+  "selected": "forest",
+  "sideSha256": "2b1ba7d666ff397909575fc8fbb947a8356b04488c912a1f8b5f9cbbd7e3785e"
+}
