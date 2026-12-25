@@ -1,0 +1,21 @@
+{
+  "observed": 2692,
+  "validDepth": null,
+  "depthCoverage": null,
+  "serveWindows": 2,
+  "rallies": 2,
+  "points": 0,
+  "serveRejections": {
+    "observations": 2692,
+    "skipped": 9,
+    "geometryRejected": 2456,
+    "shortCandidates": 0,
+    "fitRejected": 727,
+    "formationRejected": 189,
+    "retryRejected": 0,
+    "accepted": 2
+  },
+  "firstEmptyStage": "points",
+  "scoreCertified": false,
+  "countsAreNotUniqueEvents": true
+}

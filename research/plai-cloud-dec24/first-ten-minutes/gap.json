@@ -1,0 +1,156 @@
+{
+  "temporalMatches": [],
+  "unmatchedPredictions": [],
+  "ambiguousLinks": 0,
+  "teamMappingVerified": false,
+  "predictedPoints": 0,
+  "decodedReferenceEvents": 5,
+  "countDifference": -5,
+  "unmatchedReferenceCandidates": [
+    {
+      "t": 389.25,
+      "confirmed_at": 389.75,
+      "winner_team": 0,
+      "before": [
+        [
+          0,
+          0
+        ],
+        [
+          "15",
+          "0"
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0
+        ],
+        [
+          "30",
+          "0"
+        ]
+      ]
+    },
+    {
+      "t": 391.25,
+      "confirmed_at": 391.75,
+      "winner_team": 1,
+      "before": [
+        [
+          0,
+          0
+        ],
+        [
+          "30",
+          "0"
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0
+        ],
+        [
+          "30",
+          "15"
+        ]
+      ]
+    },
+    {
+      "t": 411.25,
+      "confirmed_at": 411.75,
+      "winner_team": 1,
+      "before": [
+        [
+          0,
+          0
+        ],
+        [
+          "30",
+          "15"
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0
+        ],
+        [
+          "30",
+          "30"
+        ]
+      ]
+    },
+    {
+      "t": 431.25,
+      "confirmed_at": 431.75,
+      "winner_team": 0,
+      "before": [
+        [
+          0,
+          0
+        ],
+        [
+          "30",
+          "30"
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0
+        ],
+        [
+          "40",
+          "30"
+        ]
+      ]
+    },
+    {
+      "t": 447.25,
+      "confirmed_at": 447.75,
+      "winner_team": 0,
+      "before": [
+        [
+          0,
+          0
+        ],
+        [
+          "40",
+          "30"
+        ]
+      ],
+      "after": [
+        [
+          1,
+          0
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "referenceReview": [],
+  "referenceVerified": false,
+  "referenceComplete": false,
+  "scoreCertified": false,
+  "diagnostics": {
+    "observed": 2692,
+    "poses": 3000,
+    "ambiguous": 26,
+    "serveWindows": 2,
+    "serveDiagnostics": {
+      "observations": 2692,
+      "skipped": 9,
+      "geometryRejected": 2456,
+      "shortCandidates": 0,
+      "fitRejected": 727,
+      "formationRejected": 189,
+      "retryRejected": 0,
+      "accepted": 2
+    }
+  }
+}
