@@ -9,10 +9,10 @@ function error(f,t,q,arc=q.arc){
  const d=sub(pos(f,t,q.t,arc),q.r.origin),z=dot(d,q.r.direction);
  return z>.045?norm(d.map((v,j)=>v-z*q.r.direction[j]))/Math.max(.003,z*q.r.angularSigma):Infinity;
 }
-function fitBounce(rows){
+function fitBounce(rows,{maxGap=.065}={}){
  if(rows.length<9||rows.length>30||rows.at(-1).t-rows[0].t>.52)return null;
  const s=rows[0].rs[0].side;
- if(![-1,1].includes(s)||rows.some((q,i)=>!q.rs.length||q.rs.length>2||q.rs.some(r=>!valid(r)||r.side!==s)||i&&q.t-rows[i-1].t>.065))return null;
+ if(![-1,1].includes(s)||rows.some((q,i)=>!q.rs.length||q.rs.length>2||q.rs.some(r=>!valid(r)||r.side!==s)||i&&q.t-rows[i-1].t>maxGap))return null;
  const possible=[];
  for(let k=4;k<=rows.length-4;k++){
   const lo=rows[k-1].t,hi=rows[k].t;
@@ -56,22 +56,23 @@ function joinBounces(a,b,rows){
  }
  return {kind:'double_bounce_candidate',t:b.t,readyAt:b.readyAt,firstBounce:a,secondBounce:b,conditionalWinnerSide:-b.side,arcObservationIds:ids,arcMaxResidual:max,mixedBearingFit:true,confirmed:false,scoreEligible:false,assumptions:['same_ball_unverified','receiving_side_assumed','live_rally_unverified']};
 }
-function createMixedBounceCues(){
+function createMixedBounceCues({window=.26,maxGap=.065}={}){
+ if(!Number.isFinite(window)||window<.26||window>.5||!Number.isFinite(maxGap)||maxGap<.065||maxGap>.1)throw Error("invalid mixed bounce experiment");
  let rows=[],prior=null,last=-Infinity,lastScan=-Infinity,lastBounce=-Infinity;
  const counts={scans:0,bounces:0,doubleBounce:0,gaps:0},events=[];
  function push(f){
   if(!Number.isFinite(f.t)||f.t<=last||!Number.isFinite(f.readyAt)||f.readyAt<f.t)throw Error('invalid mixed bounce clock');last=f.t;
   const rs=(f.candidates??[]).filter(r=>valid(r)&&r.provenance==='input_ray'&&!r.predicted&&Number.isFinite(r.readyAt)&&r.readyAt>=f.t&&r.readyAt<=f.readyAt);
   if(!rs.length||rs.length>2||new Set(rs.map(r=>r.camera)).size!==rs.length||rs.some(r=>r.side!==rs[0].side))return null;
-  if(rows.length&&(f.t-rows.at(-1).t>.065||rs[0].side!==rows.at(-1).rs[0].side)){rows=[];prior=null;counts.gaps++;}
+  if(rows.length&&(f.t-rows.at(-1).t>maxGap||rs[0].side!==rows.at(-1).rs[0].side)){rows=[];prior=null;counts.gaps++;}
   rows.push({t:f.t,readyAt:f.readyAt,rs});rows=rows.filter(q=>f.t-q.t<=2.4);
-  const w=rows.filter(q=>f.t-q.t<=.26+1e-8);
+  const w=rows.filter(q=>f.t-q.t<=window+1e-8);
   if(w.length<9||f.t-lastScan<.019||!rows.some(q=>q.rs.length===1))return null;
   // A floor arc is only searched if bearings point below the camera.
   // Rig directions have the same vertical sign in canonical coords.
   if(!w.every(q=>q.rs.every(r=>r.direction[2]<0)))return null;
   lastScan=f.t;counts.scans++;
-  const b=fitBounce(w)??fitBounce(w.filter(q=>f.t-q.t<=.22+1e-8));
+  const b=fitBounce(w,{maxGap})??fitBounce(w.filter(q=>f.t-q.t<=.22+1e-8),{maxGap});
   if(!b||b.t-lastBounce<.14)return null;lastBounce=b.t;counts.bounces++;
   const e=joinBounces(prior,b,rows);prior=b;
   if(e){counts.doubleBounce++;events.push(e);prior=null;return e;}
