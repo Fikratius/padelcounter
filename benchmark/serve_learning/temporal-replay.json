@@ -1,0 +1,73 @@
+{
+  "game": "FinalM",
+  "developmentReplay": true,
+  "scoreEligible": false,
+  "sha256": {
+    "temporal-weights.json": "09633f369f1f1cb26df41f8f4bdc67905968c9eb0d041e8c86b0f32fba311c95",
+    "temporal.py": "46a533947205fbf6ed4106696f73c3464eb7e8f1d82efc635a92e0bdc3d330fb",
+    "train.py": "fb8fb39631d5f3015da2e96aaba3a826eb8510e0260c4bd5f144e35f2c823e2f",
+    "predict.py": "c31bb4aae47ec50d79774fa485a6c665770523267d28665b7d10807f66131a6e"
+  },
+  "result": {
+    "windows": 39,
+    "proposed": 32,
+    "inside": {
+      "hits": 14,
+      "extra": 18,
+      "missed": 25,
+      "precision": 0.4375,
+      "recall": 0.35897,
+      "f1": 0.39437
+    },
+    "onset200": {
+      "hits": 17,
+      "extra": 15,
+      "missed": 22,
+      "precision": 0.53125,
+      "recall": 0.4359,
+      "f1": 0.47887
+    },
+    "onset500": {
+      "hits": 23,
+      "extra": 9,
+      "missed": 16,
+      "precision": 0.71875,
+      "recall": 0.58974,
+      "f1": 0.64789
+    },
+    "ticks": [
+      14,
+      403,
+      460,
+      862,
+      1375,
+      2349,
+      2540,
+      2753,
+      3155,
+      3287,
+      3746,
+      4274,
+      5205,
+      7689,
+      8674,
+      8933,
+      8978,
+      9644,
+      9973,
+      10755,
+      11371,
+      11417,
+      11662,
+      11882,
+      12112,
+      12733,
+      13542,
+      14998,
+      15566,
+      16007,
+      18419,
+      19611
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "serve-proposal-v1",
+  "fps": 30,
+  "scoreEligible": false,
+  "source": "Roberto Bada-Nerín et al., PadelTracker100 v2, FinalF, CC BY 4.0",
+  "doi": "10.5281/zenodo.17020011",
+  "features": [
+    "partner_depth",
+    "partner_depth_deviation",
+    "server_depth",
+    "receiver_shallow",
+    "receiver_deep",
+    "receiver_width",
+    "receiver_midpoint_offset",
+    "formation_depth_gap"
+  ],
+  "bias": -15.542490961,
+  "weights": [
+    0.1706084203,
+    -0.7922172378,
+    0.6042556615,
+    0.5049217711,
+    0.5337641006,
+    -0.0947761854,
+    0.2712188115,
+    1.216816355
+  ],
+  "cooldown": 45,
+  "history": 3,
+  "threshold": 0.7
+}

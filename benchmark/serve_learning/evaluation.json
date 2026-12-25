@@ -1,0 +1,123 @@
+{
+  "archiveMD5": "8f8e6ab3fd520c7bbeae9eff9b396265",
+  "final": "2022_BCN_FinalM_1",
+  "sha256": {
+    "weights.json": "78ef16b5b198233fff9a4813d24e6493018448538a60fa52005864e7359dab3f",
+    "predict.py": "c31bb4aae47ec50d79774fa485a6c665770523267d28665b7d10807f66131a6e",
+    "train.py": "fb8fb39631d5f3015da2e96aaba3a826eb8510e0260c4bd5f144e35f2c823e2f"
+  },
+  "result": {
+    "rows": 20035,
+    "usable": 18944,
+    "serveFrames": 891,
+    "windows": 39,
+    "first": 0,
+    "last": 20099,
+    "geometry": {
+      "proposals": 83,
+      "inside": {
+        "hits": 3,
+        "extra": 80,
+        "missed": 36,
+        "precision": 0.03614,
+        "recall": 0.07692,
+        "f1": 0.04918
+      },
+      "onset100": {
+        "hits": 5,
+        "extra": 78,
+        "missed": 34,
+        "precision": 0.06024,
+        "recall": 0.12821,
+        "f1": 0.08197
+      },
+      "onset200": {
+        "hits": 9,
+        "extra": 74,
+        "missed": 30,
+        "precision": 0.10843,
+        "recall": 0.23077,
+        "f1": 0.14754
+      },
+      "onset500": {
+        "hits": 21,
+        "extra": 62,
+        "missed": 18,
+        "precision": 0.25301,
+        "recall": 0.53846,
+        "f1": 0.34426
+      }
+    },
+    "serviceLine": {
+      "proposals": 49,
+      "inside": {
+        "hits": 1,
+        "extra": 48,
+        "missed": 38,
+        "precision": 0.02041,
+        "recall": 0.02564,
+        "f1": 0.02273
+      },
+      "onset100": {
+        "hits": 4,
+        "extra": 45,
+        "missed": 35,
+        "precision": 0.08163,
+        "recall": 0.10256,
+        "f1": 0.09091
+      },
+      "onset200": {
+        "hits": 8,
+        "extra": 41,
+        "missed": 31,
+        "precision": 0.16327,
+        "recall": 0.20513,
+        "f1": 0.18182
+      },
+      "onset500": {
+        "hits": 23,
+        "extra": 26,
+        "missed": 16,
+        "precision": 0.46939,
+        "recall": 0.58974,
+        "f1": 0.52273
+      }
+    },
+    "trained": {
+      "proposals": 41,
+      "inside": {
+        "hits": 0,
+        "extra": 41,
+        "missed": 39,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "onset100": {
+        "hits": 3,
+        "extra": 38,
+        "missed": 36,
+        "precision": 0.07317,
+        "recall": 0.07692,
+        "f1": 0.075
+      },
+      "onset200": {
+        "hits": 6,
+        "extra": 35,
+        "missed": 33,
+        "precision": 0.14634,
+        "recall": 0.15385,
+        "f1": 0.15
+      },
+      "onset500": {
+        "hits": 18,
+        "extra": 23,
+        "missed": 21,
+        "precision": 0.43902,
+        "recall": 0.46154,
+        "f1": 0.45
+      }
+    }
+  },
+  "scoreEligible": false
+}

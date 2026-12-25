@@ -1,0 +1,277 @@
+{
+  "selection": "mean F1 for inside and onset500, then onset200",
+  "split": 14000,
+  "purgeFrames": 60,
+  "trainedOn": "FinalF",
+  "sha256": {
+    "temporal-weights.json": "09633f369f1f1cb26df41f8f4bdc67905968c9eb0d041e8c86b0f32fba311c95",
+    "temporal.py": "46a533947205fbf6ed4106696f73c3464eb7e8f1d82efc635a92e0bdc3d330fb",
+    "train.py": "fb8fb39631d5f3015da2e96aaba3a826eb8510e0260c4bd5f144e35f2c823e2f",
+    "predict.py": "c31bb4aae47ec50d79774fa485a6c665770523267d28665b7d10807f66131a6e"
+  },
+  "validation": {
+    "windows": 9,
+    "proposed": 9,
+    "inside": {
+      "hits": 8,
+      "extra": 1,
+      "missed": 1,
+      "precision": 0.88889,
+      "recall": 0.88889,
+      "f1": 0.88889
+    },
+    "onset200": {
+      "hits": 2,
+      "extra": 7,
+      "missed": 7,
+      "precision": 0.22222,
+      "recall": 0.22222,
+      "f1": 0.22222
+    },
+    "onset500": {
+      "hits": 8,
+      "extra": 1,
+      "missed": 1,
+      "precision": 0.88889,
+      "recall": 0.88889,
+      "f1": 0.88889
+    },
+    "ticks": [
+      14864,
+      15361,
+      16340,
+      16665,
+      17522,
+      17909,
+      18228,
+      18916,
+      19584
+    ]
+  },
+  "trials": [
+    {
+      "meanF1": 0.483875,
+      "onset200F1": 0.51613,
+      "steps": 6,
+      "threshold": 0.55,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.592595,
+      "onset200F1": 0.37037,
+      "steps": 6,
+      "threshold": 0.55,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.576925,
+      "onset200F1": 0.61538,
+      "steps": 6,
+      "threshold": 0.7,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.7272700000000001,
+      "onset200F1": 0.45455,
+      "steps": 6,
+      "threshold": 0.7,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.7142850000000001,
+      "onset200F1": 0.7619,
+      "steps": 6,
+      "threshold": 0.85,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.7777799999999999,
+      "onset200F1": 0.55556,
+      "steps": 6,
+      "threshold": 0.85,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.64706,
+      "onset200F1": 0.70588,
+      "steps": 6,
+      "threshold": 0.95,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.75,
+      "onset200F1": 0.625,
+      "steps": 6,
+      "threshold": 0.95,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.6153850000000001,
+      "onset200F1": 0.38462,
+      "steps": 9,
+      "threshold": 0.55,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.6666650000000001,
+      "onset200F1": 0.41667,
+      "steps": 9,
+      "threshold": 0.55,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.695655,
+      "onset200F1": 0.43478,
+      "steps": 9,
+      "threshold": 0.7,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.761905,
+      "onset200F1": 0.47619,
+      "steps": 9,
+      "threshold": 0.7,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.736845,
+      "onset200F1": 0.52632,
+      "steps": 9,
+      "threshold": 0.85,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.7777799999999999,
+      "onset200F1": 0.55556,
+      "steps": 9,
+      "threshold": 0.85,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.705885,
+      "onset200F1": 0.58824,
+      "steps": 9,
+      "threshold": 0.95,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.75,
+      "onset200F1": 0.625,
+      "steps": 9,
+      "threshold": 0.95,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.7083349999999999,
+      "onset200F1": 0.25,
+      "steps": 12,
+      "threshold": 0.55,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.81818,
+      "onset200F1": 0.18182,
+      "steps": 12,
+      "threshold": 0.55,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.772725,
+      "onset200F1": 0.27273,
+      "steps": 12,
+      "threshold": 0.7,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.85714,
+      "onset200F1": 0.19048,
+      "steps": 12,
+      "threshold": 0.7,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.789475,
+      "onset200F1": 0.31579,
+      "steps": 12,
+      "threshold": 0.85,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.88889,
+      "onset200F1": 0.22222,
+      "steps": 12,
+      "threshold": 0.85,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.8125,
+      "onset200F1": 0.375,
+      "steps": 12,
+      "threshold": 0.95,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.875,
+      "onset200F1": 0.25,
+      "steps": 12,
+      "threshold": 0.95,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.75,
+      "onset200F1": 0.16667,
+      "steps": 15,
+      "threshold": 0.55,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.608695,
+      "onset200F1": 0.17391,
+      "steps": 15,
+      "threshold": 0.55,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.81818,
+      "onset200F1": 0.18182,
+      "steps": 15,
+      "threshold": 0.7,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.65,
+      "onset200F1": 0.2,
+      "steps": 15,
+      "threshold": 0.7,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.88889,
+      "onset200F1": 0.22222,
+      "steps": 15,
+      "threshold": 0.85,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.722225,
+      "onset200F1": 0.22222,
+      "steps": 15,
+      "threshold": 0.85,
+      "confirm": 3
+    },
+    {
+      "meanF1": 0.875,
+      "onset200F1": 0.25,
+      "steps": 15,
+      "threshold": 0.95,
+      "confirm": 1
+    },
+    {
+      "meanF1": 0.75,
+      "onset200F1": 0.25,
+      "steps": 15,
+      "threshold": 0.95,
+      "confirm": 3
+    }
+  ]
+}

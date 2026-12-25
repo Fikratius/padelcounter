@@ -1,0 +1,125 @@
+{
+  "game": "FinalM",
+  "scoreEligible": false,
+  "sparseRows": 300,
+  "eligible": 95,
+  "weightsSha256": "d4a1ade4946408a7cffbbfe998d192e500cca1efeebbdbf0bdb03080997276b5",
+  "framesSha256": "27ff92097a95a5e12dc1c9312ae76302554aa66f25ba0645ead84f0cfeaf5c22",
+  "priorAnnotatedPositions": 7,
+  "detectorPositions": 1,
+  "offlineOnly": true,
+  "modelSelection": false,
+  "results": {
+    "annotated": {
+      "measuredLast": 95,
+      "linear": {
+        "1": {
+          "windows": 95,
+          "withHint": 95,
+          "within10": 63
+        },
+        "3": {
+          "windows": 95,
+          "withHint": 95,
+          "within10": 17
+        },
+        "6": {
+          "windows": 95,
+          "withHint": 95,
+          "within10": 6
+        }
+      },
+      "learned": {
+        "1": {
+          "windows": 95,
+          "withHint": 95,
+          "within10": 74
+        },
+        "3": {
+          "windows": 95,
+          "withHint": 95,
+          "within10": 46
+        },
+        "6": {
+          "windows": 95,
+          "withHint": 95,
+          "within10": 29
+        }
+      }
+    },
+    "tracknetv3_detector": {
+      "measuredLast": 83,
+      "linear": {
+        "1": {
+          "windows": 95,
+          "withHint": 83,
+          "within10": 48
+        },
+        "3": {
+          "windows": 95,
+          "withHint": 82,
+          "within10": 15
+        },
+        "6": {
+          "windows": 95,
+          "withHint": 80,
+          "within10": 4
+        }
+      },
+      "learned": {
+        "1": {
+          "windows": 95,
+          "withHint": 83,
+          "within10": 53
+        },
+        "3": {
+          "windows": 95,
+          "withHint": 83,
+          "within10": 37
+        },
+        "6": {
+          "windows": 95,
+          "withHint": 83,
+          "within10": 25
+        }
+      }
+    },
+    "tracknet_then_color": {
+      "measuredLast": 85,
+      "linear": {
+        "1": {
+          "windows": 95,
+          "withHint": 84,
+          "within10": 49
+        },
+        "3": {
+          "windows": 95,
+          "withHint": 83,
+          "within10": 15
+        },
+        "6": {
+          "windows": 95,
+          "withHint": 81,
+          "within10": 4
+        }
+      },
+      "learned": {
+        "1": {
+          "windows": 95,
+          "withHint": 85,
+          "within10": 54
+        },
+        "3": {
+          "windows": 95,
+          "withHint": 84,
+          "within10": 38
+        },
+        "6": {
+          "windows": 95,
+          "withHint": 84,
+          "within10": 25
+        }
+      }
+    }
+  }
+}

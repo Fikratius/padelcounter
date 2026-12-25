@@ -1,0 +1,289 @@
+{
+  "weightsSha256": "d4a1ade4946408a7cffbbfe998d192e500cca1efeebbdbf0bdb03080997276b5",
+  "sameGameAsEvaluation": true,
+  "scoreEligible": false,
+  "subsets": {
+    "all": {
+      "learned": {
+        "1": {
+          "n": 16247,
+          "within10": 12951,
+          "within25": 15307,
+          "medianPx": 3.521,
+          "p90Px": 17.142
+        },
+        "3": {
+          "n": 16247,
+          "within10": 8608,
+          "within25": 12743,
+          "medianPx": 9.038,
+          "p90Px": 47.817
+        },
+        "6": {
+          "n": 16247,
+          "within10": 4713,
+          "within25": 9198,
+          "medianPx": 20.064,
+          "p90Px": 113.927
+        }
+      },
+      "linear": {
+        "1": {
+          "n": 16247,
+          "within10": 10627,
+          "within25": 14477,
+          "medianPx": 6.02,
+          "p90Px": 26.283
+        },
+        "3": {
+          "n": 16247,
+          "within10": 3424,
+          "within25": 9572,
+          "medianPx": 20.326,
+          "p90Px": 68.593
+        },
+        "6": {
+          "n": 16247,
+          "within10": 1015,
+          "within25": 4327,
+          "medianPx": 40.534,
+          "p90Px": 144.187
+        }
+      },
+      "leastSquares8": {
+        "1": {
+          "n": 16247,
+          "within10": 6886,
+          "within25": 12702,
+          "medianPx": 11.697,
+          "p90Px": 42.582
+        },
+        "3": {
+          "n": 16247,
+          "within10": 1291,
+          "within25": 7761,
+          "medianPx": 26.063,
+          "p90Px": 90.183
+        },
+        "6": {
+          "n": 16247,
+          "within10": 544,
+          "within25": 1606,
+          "medianPx": 59.246,
+          "p90Px": 181.787
+        }
+      },
+      "stationary": {
+        "1": {
+          "n": 16247,
+          "within10": 6603,
+          "within25": 12468,
+          "medianPx": 12.907,
+          "p90Px": 38.793
+        },
+        "3": {
+          "n": 16247,
+          "within10": 1441,
+          "within25": 4908,
+          "medianPx": 38.778,
+          "p90Px": 102.96
+        },
+        "6": {
+          "n": 16247,
+          "within10": 555,
+          "within25": 1813,
+          "medianPx": 77.658,
+          "p90Px": 196.035
+        }
+      }
+    },
+    "disjoint": {
+      "learned": {
+        "1": {
+          "n": 1252,
+          "within10": 1010,
+          "within25": 1188,
+          "medianPx": 3.638,
+          "p90Px": 16.546
+        },
+        "3": {
+          "n": 1252,
+          "within10": 646,
+          "within25": 982,
+          "medianPx": 9.56,
+          "p90Px": 45.579
+        },
+        "6": {
+          "n": 1252,
+          "within10": 360,
+          "within25": 732,
+          "medianPx": 19.958,
+          "p90Px": 105.57
+        }
+      },
+      "linear": {
+        "1": {
+          "n": 1252,
+          "within10": 833,
+          "within25": 1123,
+          "medianPx": 6.145,
+          "p90Px": 25.154
+        },
+        "3": {
+          "n": 1252,
+          "within10": 257,
+          "within25": 715,
+          "medianPx": 21.36,
+          "p90Px": 63.832
+        },
+        "6": {
+          "n": 1252,
+          "within10": 81,
+          "within25": 357,
+          "medianPx": 40.554,
+          "p90Px": 135.274
+        }
+      },
+      "leastSquares8": {
+        "1": {
+          "n": 1252,
+          "within10": 532,
+          "within25": 975,
+          "medianPx": 11.887,
+          "p90Px": 40.537
+        },
+        "3": {
+          "n": 1252,
+          "within10": 98,
+          "within25": 602,
+          "medianPx": 26.336,
+          "p90Px": 84.47
+        },
+        "6": {
+          "n": 1252,
+          "within10": 38,
+          "within25": 121,
+          "medianPx": 59.94,
+          "p90Px": 170.112
+        }
+      },
+      "stationary": {
+        "1": {
+          "n": 1252,
+          "within10": 493,
+          "within25": 961,
+          "medianPx": 13.066,
+          "p90Px": 37.397
+        },
+        "3": {
+          "n": 1252,
+          "within10": 112,
+          "within25": 345,
+          "medianPx": 39.379,
+          "p90Px": 96.84
+        },
+        "6": {
+          "n": 1252,
+          "within10": 41,
+          "within25": 137,
+          "medianPx": 76.418,
+          "p90Px": 196.85
+        }
+      }
+    },
+    "nearShot": {
+      "learned": {
+        "1": {
+          "n": 7348,
+          "within10": 5385,
+          "within25": 6729,
+          "medianPx": 4.612,
+          "p90Px": 21.828
+        },
+        "3": {
+          "n": 7348,
+          "within10": 3184,
+          "within25": 5154,
+          "medianPx": 12.415,
+          "p90Px": 64.268
+        },
+        "6": {
+          "n": 7348,
+          "within10": 1446,
+          "within25": 3207,
+          "medianPx": 31.154,
+          "p90Px": 153.43
+        }
+      },
+      "linear": {
+        "1": {
+          "n": 7348,
+          "within10": 4497,
+          "within25": 6424,
+          "medianPx": 7.079,
+          "p90Px": 28.41
+        },
+        "3": {
+          "n": 7348,
+          "within10": 1305,
+          "within25": 3899,
+          "medianPx": 23.346,
+          "p90Px": 79.667
+        },
+        "6": {
+          "n": 7348,
+          "within10": 333,
+          "within25": 1566,
+          "medianPx": 49.953,
+          "p90Px": 173.596
+        }
+      },
+      "leastSquares8": {
+        "1": {
+          "n": 7348,
+          "within10": 2575,
+          "within25": 5275,
+          "medianPx": 13.966,
+          "p90Px": 53.886
+        },
+        "3": {
+          "n": 7348,
+          "within10": 442,
+          "within25": 2864,
+          "medianPx": 31.616,
+          "p90Px": 115.521
+        },
+        "6": {
+          "n": 7348,
+          "within10": 113,
+          "within25": 580,
+          "medianPx": 72.026,
+          "p90Px": 218.999
+        }
+      },
+      "stationary": {
+        "1": {
+          "n": 7348,
+          "within10": 2671,
+          "within25": 5515,
+          "medianPx": 14.424,
+          "p90Px": 39.98
+        },
+        "3": {
+          "n": 7348,
+          "within10": 428,
+          "within25": 1806,
+          "medianPx": 42.365,
+          "p90Px": 108.368
+        },
+        "6": {
+          "n": 7348,
+          "within10": 86,
+          "within25": 534,
+          "medianPx": 86.646,
+          "p90Px": 204.584
+        }
+      }
+    }
+  }
+}
