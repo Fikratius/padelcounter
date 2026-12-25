@@ -1,0 +1,98 @@
+{
+  "456242234": {
+    "tp": 603,
+    "fp": 18,
+    "fn": 4,
+    "f1": 0.9820846905537459,
+    "hardCorrected": 11,
+    "hardTotal": 27,
+    "brier": 0.004696905612945557,
+    "independentGroundTruth": false,
+    "cameras": [
+      {
+        "camera": 1,
+        "tp": 307,
+        "fp": 9,
+        "fn": 0,
+        "missFrames": []
+      },
+      {
+        "camera": 2,
+        "tp": 296,
+        "fp": 9,
+        "fn": 4,
+        "missFrames": [
+          462,
+          463,
+          464,
+          1001
+        ]
+      },
+      {
+        "camera": 3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missFrames": []
+      },
+      {
+        "camera": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missFrames": []
+      }
+    ]
+  },
+  "456242455": {
+    "tp": 213,
+    "fp": 10,
+    "fn": 7,
+    "f1": 0.9616252821670429,
+    "hardCorrected": 14,
+    "hardTotal": 27,
+    "brier": 0.010133102536201477,
+    "independentGroundTruth": false,
+    "cameras": [
+      {
+        "camera": 1,
+        "tp": 84,
+        "fp": 0,
+        "fn": 1,
+        "missFrames": [
+          260
+        ]
+      },
+      {
+        "camera": 2,
+        "tp": 76,
+        "fp": 5,
+        "fn": 3,
+        "missFrames": [
+          235,
+          260,
+          264
+        ]
+      },
+      {
+        "camera": 3,
+        "tp": 27,
+        "fp": 5,
+        "fn": 1,
+        "missFrames": [
+          489
+        ]
+      },
+      {
+        "camera": 4,
+        "tp": 26,
+        "fp": 0,
+        "fn": 2,
+        "missFrames": [
+          489,
+          496
+        ]
+      }
+    ]
+  }
+}
