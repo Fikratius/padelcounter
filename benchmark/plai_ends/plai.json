@@ -1,0 +1,88 @@
+{
+  "source": "archived PLAI V3 reports",
+  "sourceAndClockVerified": false,
+  "scoreEligible": false,
+  "sourceFramesReplayed": false,
+  "automaticMerge": false,
+  "rows": [
+    {
+      "id": "rig/rally/1/point",
+      "window": {
+        "index": 0,
+        "id": "rig/rally/1/point",
+        "after": 553.68,
+        "before": 564.56
+      },
+      "offset": 540,
+      "commonLaunchRays": 22,
+      "primaryLaunchRays": 24,
+      "full": {
+        "start": 553.46,
+        "observations": 117,
+        "lastBeforePause": 555.86,
+        "pausedAt": 561.5
+      },
+      "clip": {
+        "start": 13.46,
+        "observations": 112,
+        "lastBeforePause": 15.86,
+        "stereo": 82,
+        "accepted": 4,
+        "triangulationRejected": {
+          "uncertainty": 42,
+          "small_angle": 31
+        },
+        "additionalSigmaRejects": 5,
+        "bestStereoRunCappedAt7": 4,
+        "minFramesForOneBounceWindow": 7,
+        "bounceWindows": 0,
+        "wideMixedScans": 0,
+        "wideMixedBounces": 0,
+        "net": {
+          "insufficient_arcs": 1
+        }
+      },
+      "hypotheticalLastDifference": 0
+    },
+    {
+      "id": "rig/rally/2/point",
+      "window": {
+        "index": 1,
+        "id": "rig/rally/2/point",
+        "after": 567.3,
+        "before": 600
+      },
+      "offset": 540,
+      "commonLaunchRays": 16,
+      "primaryLaunchRays": 16,
+      "full": {
+        "start": 567.16,
+        "observations": 169,
+        "lastBeforePause": 578.16,
+        "pausedAt": 583.5
+      },
+      "clip": {
+        "start": 27.16,
+        "observations": 182,
+        "lastBeforePause": 41.38,
+        "stereo": 94,
+        "accepted": 5,
+        "triangulationRejected": {
+          "uncertainty": 39,
+          "small_angle": 40
+        },
+        "additionalSigmaRejects": 10,
+        "bestStereoRunCappedAt7": 5,
+        "minFramesForOneBounceWindow": 7,
+        "bounceWindows": 0,
+        "wideMixedScans": 6,
+        "wideMixedBounces": 0,
+        "net": {
+          "insufficient_arcs": 13,
+          "free_unresolved": 1
+        }
+      },
+      "hypotheticalLastDifference": 3.22
+    }
+  ]
+}

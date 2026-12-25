@@ -1,0 +1,310 @@
+{
+  "game": "FinalM",
+  "videoSha256": "1ec35c94ce13ad7f1a53fb75e303973500bb86a3c515b35c31d142590f096caa",
+  "complete": false,
+  "referenceOnly": true,
+  "scoreEligible": false,
+  "independentOfModel": true,
+  "winnerSource": "FinalM.json scoreboard transitions",
+  "timeMeaning": "approximate visible end of play, seconds from frame 0",
+  "causesCertified": false,
+  "points": [
+    {
+      "displayFrame": 300,
+      "team": 0,
+      "nearTeam": 0,
+      "frameWindow": [
+        180,
+        205
+      ],
+      "t": 6.417,
+      "timeWindow_s": [
+        6.0,
+        6.833
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "После смэша голубых мяч вернулся на ближнюю половину, соперники остановились.",
+      "nextEditCandidateFrame": 325
+    },
+    {
+      "displayFrame": 855,
+      "team": 0,
+      "nearTeam": 0,
+      "frameWindow": [
+        778,
+        796
+      ],
+      "t": 26.233,
+      "timeWindow_s": [
+        25.933,
+        26.533
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "Игрок дальней пары слева не успел к мячу после атаки с центра у сетки.",
+      "nextEditCandidateFrame": 848
+    },
+    {
+      "displayFrame": 1365,
+      "team": 1,
+      "nearTeam": 0,
+      "frameWindow": [
+        1301,
+        1320
+      ],
+      "t": 43.683,
+      "timeWindow_s": [
+        43.367,
+        44.0
+      ],
+      "apparentCause": "net",
+      "causeConfidence": "medium",
+      "note": "После попытки голубых из левого угла мяч у основания сетки, видимого продолжения нет.",
+      "nextEditCandidateFrame": 1361
+    },
+    {
+      "displayFrame": 2340,
+      "team": 0,
+      "nearTeam": 0,
+      "frameWindow": [
+        2243,
+        2255
+      ],
+      "t": 74.967,
+      "timeWindow_s": [
+        74.767,
+        75.167
+      ],
+      "apparentCause": "out",
+      "causeConfidence": "medium",
+      "note": "Удар дальней пары в сторону правой стенки. Контакт со стеной вероятен до пола, порядок с этого ракурса не подтверждён.",
+      "nextEditCandidateFrame": 2335
+    },
+    {
+      "displayFrame": 2565,
+      "team": 0,
+      "nearTeam": 0,
+      "frameWindow": [
+        2499,
+        2513
+      ],
+      "t": 83.533,
+      "timeWindow_s": [
+        83.3,
+        83.767
+      ],
+      "apparentCause": "net",
+      "causeConfidence": "medium",
+      "note": "Ответ дальней пары справа остановился в районе сетки. Голубые приветствуют друг друга до смены сторон.",
+      "nextEditCandidateFrame": 2526
+    },
+    {
+      "displayFrame": 3150,
+      "team": 0,
+      "nearTeam": 1,
+      "frameWindow": [
+        3070,
+        3090
+      ],
+      "t": 102.667,
+      "timeWindow_s": [
+        102.333,
+        103.0
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "high",
+      "note": "Игрок ближней пары справа тянется за мячом и пропускает его к задней стенке.",
+      "nextEditCandidateFrame": 3141
+    },
+    {
+      "displayFrame": 3735,
+      "team": 0,
+      "nearTeam": 1,
+      "frameWindow": [
+        3690,
+        3710
+      ],
+      "t": 123.333,
+      "timeWindow_s": [
+        123.0,
+        123.667
+      ],
+      "apparentCause": "out",
+      "causeConfidence": "medium",
+      "note": "После удара чёрных из центра мяч у дальней задней стенки. Голубые не продолжают игру. Точка первого контакта неясна.",
+      "nextEditCandidateFrame": 3732
+    },
+    {
+      "displayFrame": 4260,
+      "team": 0,
+      "nearTeam": 1,
+      "frameWindow": [
+        4241,
+        4255
+      ],
+      "t": 141.6,
+      "timeWindow_s": [
+        141.367,
+        141.833
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "После смэша дальней пары ближний игрок справа бежит к выходу за пределы площадки. Следует склейка.",
+      "nextEditCandidateFrame": 4260
+    },
+    {
+      "displayFrame": 5205,
+      "team": 1,
+      "nearTeam": 1,
+      "frameWindow": [
+        5116,
+        5138
+      ],
+      "t": 170.9,
+      "timeWindow_s": [
+        170.533,
+        171.267
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "Игрок дальней пары в выпаде к сетке не возвращает короткий мяч в игру.",
+      "nextEditCandidateFrame": 5191
+    },
+    {
+      "displayFrame": 5835,
+      "team": 1,
+      "nearTeam": 1,
+      "frameWindow": [
+        5787,
+        5812
+      ],
+      "t": 193.317,
+      "timeWindow_s": [
+        192.9,
+        193.733
+      ],
+      "apparentCause": "unclear",
+      "causeConfidence": "low",
+      "note": "После погони к правой стенке игра остановилась. Обзор мяча частично перекрыт.",
+      "nextEditCandidateFrame": 5826
+    },
+    {
+      "displayFrame": 6675,
+      "team": 0,
+      "nearTeam": 1,
+      "frameWindow": [
+        6580,
+        6607
+      ],
+      "t": 219.783,
+      "timeWindow_s": [
+        219.333,
+        220.233
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "После смэша голубых игрок чёрных слева пытается догнать мяч вне корта.",
+      "nextEditCandidateFrame": 6675
+    },
+    {
+      "displayFrame": 7125,
+      "team": 0,
+      "nearTeam": 1,
+      "frameWindow": [
+        7040,
+        7063
+      ],
+      "t": 235.05,
+      "timeWindow_s": [
+        234.667,
+        235.433
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "После удара голубых у сетки мяч от площадки поднимается обратно на дальнюю половину.",
+      "nextEditCandidateFrame": 7114
+    },
+    {
+      "displayFrame": 7350,
+      "team": 0,
+      "nearTeam": 1,
+      "frameWindow": [
+        7272,
+        7297
+      ],
+      "t": 242.817,
+      "timeWindow_s": [
+        242.4,
+        243.233
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "Смэш голубых в ближнюю левую зону, игрок чёрных поздно подходит к левому выходу.",
+      "nextEditCandidateFrame": 7347
+    },
+    {
+      "displayFrame": 7680,
+      "team": 0,
+      "nearTeam": 1,
+      "frameWindow": [
+        7575,
+        7598
+      ],
+      "t": 252.883,
+      "timeWindow_s": [
+        252.5,
+        253.267
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "high",
+      "note": "Игрок в чёрном справа не дотянулся до уходящего к стенке мяча.",
+      "nextEditCandidateFrame": 7675
+    },
+    {
+      "displayFrame": 8670,
+      "team": 1,
+      "nearTeam": 0,
+      "frameWindow": [
+        8620,
+        8647
+      ],
+      "t": 287.783,
+      "timeWindow_s": [
+        287.333,
+        288.233
+      ],
+      "apparentCause": "unreturned",
+      "causeConfidence": "medium",
+      "note": "Мяч уходит влево после удара дальней пары у сетки. Игрок в голубом выбегает к выходу.",
+      "nextEditCandidateFrame": 8660
+    }
+  ],
+  "skipped": [
+    {
+      "displayFrame": 2745,
+      "frameWindow": [
+        2680,
+        2705
+      ],
+      "team": null,
+      "reason": "Один видимый конец, но счёт изменился с 0:0 сразу на 0:30. Привязка к конкретному очку не доказана.",
+      "nextEditCandidateFrame": 2739
+    }
+  ],
+  "repeatCandidates": [
+    {
+      "displayFrame": 3735,
+      "before": "1:0 15:30",
+      "serveWindowStarts": [
+        3159,
+        3282
+      ],
+      "confirmedSameScore": true,
+      "awardBetween": false,
+      "reason": "unknown",
+      "note": "Повторная подача из той же половины после склейки. Не установлено, была ли это вторая подача или переигровка.",
+      "cutFrame": 3273
+    }
+  ]
+}

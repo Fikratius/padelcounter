@@ -1,0 +1,40 @@
+{
+  "source": "PARI-8-Marta-2.8",
+  "referenceSha256": "14483e914b4befdd2709170cea5fe1894c8bc3b5c7a4216d29938cc668e810df",
+  "referencePoints": 8,
+  "comparison": "ordered winners and states",
+  "timingVerified": false,
+  "developmentClip": true,
+  "physicalCapture": false,
+  "scoreEligible": false,
+  "stats": {
+    "first": {
+      "unknown": 2,
+      "correctSides": 6,
+      "low": 6,
+      "credited": 0,
+      "correctCredits": 0
+    },
+    "partial": {
+      "unknown": 0,
+      "correctSides": 8,
+      "low": 8,
+      "credited": 8,
+      "correctCredits": 8
+    },
+    "strict": {
+      "unknown": 0,
+      "correctSides": 8,
+      "low": 8,
+      "credited": 0,
+      "correctCredits": 0
+    },
+    "full": {
+      "unknown": 0,
+      "correctSides": 8,
+      "low": 8,
+      "credited": 8,
+      "correctCredits": 8
+    }
+  }
+}
