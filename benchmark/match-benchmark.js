@@ -34,7 +34,12 @@ function evaluateMatch(ref,pred,{tolerance=.75}={}){
  const unmatched=b.filter((_,i)=>!used.has(i)),correct=rows.filter(x=>x.status==='correct').length,wrong=rows.filter(x=>x.status==='wrong_winner').length,missed=n-correct-wrong;
  const rulesValid=rules=>!!rules&&['advantage','golden'].includes(rules.format)&&[1,2,3].includes(rules.setsToWin);
  const c=pred.coverage, coverageCertified=!!c&&c.continuousCertified===true&&Number.isFinite(c.duration)&&c.duration>0&&Number.isFinite(c.coveredSeconds)&&Math.abs(c.coveredSeconds-c.duration)<=1e-6&&Number.isFinite(c.uncoveredSeconds)&&Math.abs(c.uncoveredSeconds)<=1e-6&&Array.isArray(c.gaps)&&c.gaps.length===0&&b.every(p=>p.t<=c.duration)&&a.every(p=>p.t<=c.duration);
- const complete=ref.complete===true,eligible=complete&&pred.complete===true&&coverageCertified&&team&&rulesValid(ref.rules)&&rulesValid(pred.rules)&&ref.rules.format===pred.rules.format&&ref.rules.setsToWin===pred.rules.setsToWin;
+ // Sorting is useful for diagnosis but cannot repair a reordered journal
+ // or turn manually supplied or explicitly provisional points into a pass.
+ const ordered=doc=>doc.points.every((p,i)=>!i||p.t>doc.points[i-1].t);
+ const admissible=pred.scoreEligible!==false&&pred.estimated!==true&&pred.channel!=='video_estimate'&&
+  b.every(p=>p.scoreEligible!==false&&!p.estimated&&!p.manual&&p.source!=='video_estimate');
+ const complete=ref.complete===true,eligible=ordered(ref)&&ordered(pred)&&admissible&&complete&&pred.complete===true&&coverageCertified&&team&&rulesValid(ref.rules)&&rulesValid(pred.rules)&&ref.rules.format===pred.rules.format&&ref.rules.setsToWin===pred.rules.setsToWin;
  const score=(journal,doc)=>{if(!team||!rulesValid(doc.rules))return null;try{return scoreJournal(journal,doc.rules);}catch(e){return {status:'invalid',reason:e.message,finished:false};}};
  const refScore=complete?score(a,ref):null,predScore=pred.complete===true?score(b,pred):null;
  const scoreEqual=eligible&&refScore?.finished&&predScore?.finished?JSON.stringify(refScore.setScores)===JSON.stringify(predScore.setScores):null;

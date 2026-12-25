@@ -17,6 +17,16 @@ function regressionReport(index,reference,events){
  const used=new Set();let correct=0,wrong=0,missed=0,ambiguous=0;
  for(const p of reference.points){const near=events.map((e,i)=>({e,i})).filter(({e})=>Math.abs(e.t-p.t)<=.75);if(!near.length){missed++;continue;}if(near.length!==1||used.has(near[0].i)||reference.points.some(q=>q!==p&&Math.abs(q.t-near[0].e.t)<=.75)){ambiguous++;continue;}used.add(near[0].i);if(near[0].e.team===p.team)correct++;else wrong++;}
  const extra=events.length-used.size;
- return {status:"evaluated",fullMatchPass:correct===reference.points.length&&!extra&&!wrong&&!missed&&!ambiguous,correct,wrong,missed,ambiguous,extra};
+ // A list of agreeing events is not sufficient to certify a match.
+ // A clipped replay may never claim continuity on the basis of clip spans.
+ const {evaluateMatch}=require('./match-benchmark');
+ const metadata=!!reference.matchId&&!!reference.clockId&&reference.coordinateSystem==='stable-team'&&
+   index.matchId===reference.matchId&&index.clockId===reference.clockId;
+ const fullMatchPass=metadata&&index.continuousCertified===true&&
+   !extra&&!wrong&&!missed&&!ambiguous&&correct>0&&evaluateMatch(reference,{
+    matchId:index.matchId,clockId:index.clockId,coordinateSystem:'stable-team',
+    rules:index.rules,points:events,coverage:index,complete:true
+   }).fullMatchPass;
+ return {status:"evaluated",fullMatchPass,correct,wrong,missed,ambiguous,extra};
 }
 module.exports={coverageIndex,partialReference,regressionReport};

@@ -6,7 +6,7 @@ function judgeService(f={}){
  const review=reason=>({status:'review',reason});
  const result=(status,rule,reason)=>({status,rule,reason});
  if(f.coverageComplete!==true||f.confirmed!==true)return review('unverified_service');
- if(f.receiverReady===false&&f.receiverAttemptedReturn!==true)return result('let','9.2a','receiver_not_ready');
+ if(f.receiverReady===false&&f.receiverAttemptedReturn===false)return result('let','9.2a','receiver_not_ready');
  if(f.receiverReady!==true&&f.receiverAttemptedReturn!==true)return review('receiver_readiness_unknown');
  // FIP 2026 Rule 6.2: the ball must remain within the server's box
  // between the preparatory bounce and contact. Separate from bounce position.

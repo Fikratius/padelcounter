@@ -12,3 +12,19 @@ const cases=[
 ];
 for(const [name,p,expected] of cases)assert.equal(evaluateMatch(ref,p).fullMatchPass,expected,name);
 console.log('Full-match coverage regression: 5 passed');
+
+const {regressionReport}=require('./coverage');
+const idx={...coverage,...ref};
+const pass=(i,r,p)=>regressionReport(i,r,p).fullMatchPass;
+assert.equal(pass(idx,ref,ref.points),true);
+for(const n of [0,1,23]){
+ const short={...ref,points:ref.points.slice(0,n)};
+ assert.equal(pass(idx,short,short.points),false);
+}
+assert.equal(pass({complete:true},ref,ref.points),false);
+assert.equal(pass({...idx,clockId:'other'},ref,ref.points),false);
+for(const points of [[...ref.points].reverse(),ref.points.map(p=>({...p,manual:true})),ref.points.map(p=>({...p,estimated:true}))]){
+ assert.equal(pass(idx,ref,points),false);
+ assert.equal(evaluateMatch(ref,{...ref,points,coverage}).fullMatchPass,false);
+}
+console.log('Full match requires an ordered completed game sequence, matching clocks and non-provisional decisions.');

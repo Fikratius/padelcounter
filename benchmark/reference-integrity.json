@@ -1,0 +1,225 @@
+{
+  "schema": "reference-integrity-v1",
+  "refereeInputAllowed": false,
+  "scoreCertified": false,
+  "pari": {
+    "records": 165,
+    "games": 25,
+    "sets": [
+      "4:6",
+      "6:2",
+      "1:6"
+    ],
+    "breaks": [
+      {
+        "game": "1.4",
+        "between": [
+          26,
+          27
+        ],
+        "after": "1:2 40:40",
+        "before": "1:2 30:40",
+        "corrections": [
+          [
+            1060.0,
+            "1:2 30:40"
+          ]
+        ],
+        "documented": true
+      },
+      {
+        "game": "1.10",
+        "between": [
+          69,
+          70
+        ],
+        "after": "4:5 30:40",
+        "before": "4:5 15:30",
+        "corrections": [
+          [
+            2496.0,
+            "4:5 30:30"
+          ],
+          [
+            2505.0,
+            "4:5 15:30"
+          ]
+        ],
+        "documented": true
+      }
+    ],
+    "continuousGames": 23,
+    "continuousGameRecords": 148,
+    "excludedEvents": [
+      [
+        19,
+        27
+      ],
+      [
+        65,
+        72
+      ]
+    ],
+    "developmentReplay": {
+      "game": "2.8",
+      "first": 116,
+      "start": 4102.0,
+      "clean": true,
+      "last": 123,
+      "end": 4338.0,
+      "replayWindow": [
+        4087,
+        4345
+      ],
+      "eventIDsAgree": true,
+      "clock": "operator_score_update",
+      "contactTimingVerified": false
+    },
+    "finalDisplayAgrees": true,
+    "sameCSVAsRig": true,
+    "archivedReplayHashes": {
+      "observations.tar.gz": true,
+      "game28.refined.pred.json": true,
+      "game28.refined.check.json": true
+    },
+    "replayFolder": "twin/results/continuity-28",
+    "blockers": [
+      "corrected_games",
+      "display_times_only",
+      "development_replay"
+    ]
+  },
+  "plai": {
+    "variants": {
+      "full": {
+        "events": 5,
+        "samples": 9760,
+        "decoded": 8291,
+        "invalid": [],
+        "review": 0,
+        "sameEventsAsFull": true,
+        "verified": false,
+        "complete": false
+      },
+      "ten": {
+        "events": 5,
+        "samples": 2400,
+        "decoded": 931,
+        "invalid": [],
+        "review": 0,
+        "sameEventsAsFull": true,
+        "verified": false,
+        "complete": false
+      },
+      "dense": {
+        "events": 5,
+        "samples": 720,
+        "decoded": 451,
+        "invalid": [],
+        "review": 0,
+        "sameEventsAsFull": true,
+        "verified": false,
+        "complete": false
+      },
+      "discovery": {
+        "events": 0,
+        "samples": 2440,
+        "decoded": 2014,
+        "invalid": [],
+        "review": 1,
+        "sameEventsAsFull": false,
+        "verified": false,
+        "complete": false
+      },
+      "five": {
+        "events": 0,
+        "samples": 2440,
+        "decoded": 2072,
+        "invalid": [],
+        "review": 4,
+        "sameEventsAsFull": false,
+        "verified": false,
+        "complete": false
+      },
+      "template": {
+        "events": 0,
+        "samples": 240,
+        "decoded": 155,
+        "invalid": [],
+        "review": 0,
+        "sameEventsAsFull": false,
+        "verified": false,
+        "complete": false
+      }
+    },
+    "firstBefore": "0:0 15:0",
+    "transitionTimes": [
+      389.25,
+      391.25,
+      411.25,
+      431.25,
+      447.25
+    ],
+    "lastStateRun": {
+      "start": 447.25,
+      "end": 2439.75,
+      "state": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "samples": 7971
+    },
+    "sourceIdentityVerified": false,
+    "format219Verified": false,
+    "cellsOnly": {
+      "second": 40,
+      "transition": 60
+    },
+    "screeningVideos": 10,
+    "blockers": [
+      "nonzero_first_display",
+      "long_unchanged_display",
+      "unverified_teams_and_events"
+    ]
+  },
+  "padelvic": {
+    "intervals": 54,
+    "historicalSides": 8,
+    "duplicateSideList": true,
+    "uncoveredTailSeconds": 3335.82,
+    "reviewedBlocks": 0,
+    "totalBlocks": 15,
+    "independentPoints": 0,
+    "teamIdentityVerified": false,
+    "blockers": [
+      "partial_side_labels",
+      "unverified_teams",
+      "incomplete_match"
+    ]
+  },
+  "barcelona": {
+    "womensFinalSets": [
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "pointJournalAbsent": true,
+    "imageLabels": 99822,
+    "multiBallFrames": 62,
+    "blockers": [
+      "final_sets_only",
+      "tracking_labels_not_point_events"
+    ]
+  }
+}

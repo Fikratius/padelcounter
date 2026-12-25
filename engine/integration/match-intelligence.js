@@ -9,7 +9,7 @@ const finite=Number.isFinite, side=x=>x===-1||x===1;
 const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const signature=x=>JSON.stringify(canonical(x));
-const trusted=e=>e.confirmed===true&&e.source==='independent_verified_sensor'&&Array.isArray(e.proof)&&e.proof.length>0&&e.proof.every(p=>typeof p==='string'&&p.length>0);
+const trusted=e=>e.confirmed===true&&e.source==='independent_verified_sensor'&&Array.isArray(e.proof)&&e.proof.length>0&&e.proof.every(p=>typeof p==='string'&&p.trim().length>0);
 
 function createEventTimeline(){
  const rows=new Map(),windows=[];
@@ -43,12 +43,26 @@ function replayMatchTimeline(events,config={}){
  const ids=config.teamIds;
  if(!Array.isArray(ids)||ids.length!==2||ids[0]===ids[1]||ids.some(x=>typeof x!=='string'||!x))throw Error('invalid stable team ids');
  const engine=createMatchEngine(config),timeline=createEventTimeline();
+ // Older recordings have no point/attempt fields (or null). Numeric
+ // point IDs are one-based engine ordinals. A producer may instead use
+ // an opaque ID, which must remain bound to one point across retries.
+ const pointAliases=new Map();
+ let aliasPoint=null,alias=null;
+ function samePoint(id,ordinal){
+  if(id==null)return true;
+  if(typeof id==='number')return id===ordinal;
+  if(typeof id!=='string'||!id.trim())return false;
+  if(/^\d+$/.test(id))return Number(id)===ordinal;
+  if(aliasPoint===ordinal&&id!==alias||pointAliases.has(id)&&pointAliases.get(id)!==ordinal)return false;
+  pointAliases.set(id,ordinal);aliasPoint=ordinal;alias=id;return true;
+ }
  for(const e of events)timeline.append(e);
  const ordered=timeline.snapshot().events;
  function stop(reason){return result('review',reason,engine.snapshot());}
  function consume(e,kind,extra={}){
   const before=engine.snapshot();
-  const after=engine.consume({id:e.id+':'+kind,t:e.t,confirmed:true,kind,...extra});
+  const after=engine.consume({id:e.id+':'+kind,t:e.t,confirmed:true,kind,
+   pointId:e.pointId==null?undefined:before.pointId,attempt:e.attempt==null?undefined:Number(e.attempt),...extra});
   if(after.pointId>before.pointId){
    const p=engine.journal().at(-1);
    points.push({id:String(p.pointId),t:p.t,teamId:ids[p.team],teamMappingVerified:true,confirmed:true,status:'terminal',reason:p.reason,scoreBefore:stateView(before),scoreAfter:stateView(after),evidence:extra.proof??e.proof});
@@ -73,6 +87,13 @@ function replayMatchTimeline(events,config={}){
    audit.push({id:e.id,kind:e.kind,t:e.t,readyAt:e.readyAt,before:stateView(state),after:stateView(state)});ended=true;continue;
   }
   if(state.phase==='finished')return stop('unexpected_event_after_finished_match');
+  // Validate the association before interpreting any fact, including
+  // contacts that are buffered rather than passed directly to consume().
+  if(['serve','serve_facts','contact','rally_end'].includes(e.kind)){
+   if(!samePoint(e.pointId,state.pointId))return stop('point_association_conflict:'+e.id);
+   if(e.attempt!=null&&e.attempt!==state.attempt&&e.attempt!==String(state.attempt))
+    return stop('attempt_association_conflict:'+e.id);
+  }
   if(e.kind==='side_map'){
    if(state.phase!=='await_serve'||rally||![0,1].includes(e.nearTeam))return stop('side_mapping_outside_pause');
    if(consume(e,'side_map',{nearTeam:e.nearTeam}).phase==='review')return stop('team_mapping_conflict');
@@ -91,7 +112,8 @@ function replayMatchTimeline(events,config={}){
    if(d.status==='legal'){rally.serveLegalAt=e.t;rally.serveProof=proof;}else rally=null;
   }else if(e.kind==='contact'){
    if(!rally||state.phase!=='rally'||e.ballId!==rally.ballId||e.t<=rally.serveLegalAt||typeof e.contactKind!=='string')return stop('contact_without_live_context');
-   rally.contacts.push({id:e.id,t:e.t,kind:e.contactKind,side:e.side,ballId:e.ballId,confirmed:true,legalContact:e.legalContact,route:e.route,proof:e.proof,readyAt:e.readyAt});
+   rally.contacts.push({id:e.id,t:e.t,kind:e.contactKind,side:e.side,ballId:e.ballId,confirmed:true,legalContact:e.legalContact,route:e.route,proof:e.proof,readyAt:e.readyAt,
+    ...(e.pointId!=null?{pointId:e.pointId}:{}),...(e.attempt!=null?{attempt:e.attempt}:{})});
    audit.push({id:e.id,kind:'contact_observed',contactKind:e.contactKind,t:e.t,readyAt:e.readyAt,ballId:e.ballId,side:e.side,pointId:state.pointId,pendingAdjudication:true});
   }else if(e.kind==='rally_end'){
    if(!rally||state.phase!=='rally'||e.ballId!==rally.ballId||e.coverageComplete!==true)return stop('missing_complete_rally_context');
