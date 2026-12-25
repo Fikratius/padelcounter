@@ -1,0 +1,13 @@
+[
+  {
+    "match_id": "plai-456242154",
+    "source": "reconstructed_virtual_pixels",
+    "physicalCapture": false,
+    "independentGroundTruth": false,
+    "trainingEligible": false,
+    "positives": 6197,
+    "negatives": 28498,
+    "excluded": 505138,
+    "sha256": "478b61ab4f7db089662bbb536514ecc2cdf2be7b7e065cddceed73cb353b7015"
+  }
+]
