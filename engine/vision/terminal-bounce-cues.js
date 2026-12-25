@@ -21,15 +21,18 @@ function bounce(rows){
 }
 function createTerminalBounceCues(){
  let recent=[],segment=[],prior=null,last=-Infinity,lastBounce=-Infinity;
- const events=[],counts={windows:0,bounces:0,doubleBounce:0,brokenContinuity:0};
+ const events=[],counts={windows:0,bounces:0,doubleBounce:0,brokenContinuity:0,frames:0,validRayHistogram:{},stereoRejected:0,sigmaRejected:0,stereoAccepted:0,maxConsecutive:0};
  function push(f){
   if(!Number.isFinite(f.t)||f.t<=last||!Number.isFinite(f.readyAt)||f.readyAt<f.t)throw Error('invalid bounce clock');last=f.t;
   const rs=(f.candidates??[]).filter(r=>valid(r)&&r.provenance==='input_ray'&&r.readyAt>=f.t&&r.readyAt<=f.readyAt&&!r.predicted);
+  counts.frames++;counts.validRayHistogram[rs.length]=(counts.validRayHistogram[rs.length]??0)+1;
   const st=rs.length===2&&rs[0].camera!==rs[1].camera?uniqueStereo(rs):null;
-  if(!st||st.sigma>.15)return null;
+  if(!st){if(rs.length===2)counts.stereoRejected++;return null;}
+  if(st.sigma>.15){counts.sigmaRejected++;return null;}counts.stereoAccepted++;
   const p={t:f.t,readyAt:f.readyAt,xyz:st.xyz,sigma:st.sigma,ids:rs.map(r=>r.observationId).filter(x=>typeof x==='string'&&x)};
   if(segment.length&&p.t-segment.at(-1).t>.045){recent=[];segment=[];prior=null;counts.brokenContinuity++;}
   segment.push(p);segment=segment.filter(q=>p.t-q.t<=2.2);recent.push(p);if(recent.length>7)recent.shift();
+  counts.maxConsecutive=Math.max(counts.maxConsecutive,recent.length);
   if(recent.length<7)return null;counts.windows++;
   const b=bounce(recent);if(!b||b.t-lastBounce<.14)return null;lastBounce=b.t;counts.bounces++;
   let e=null;
