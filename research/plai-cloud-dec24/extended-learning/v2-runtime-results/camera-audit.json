@@ -1,0 +1,68 @@
+{
+  "456242234": {
+    "cameras": [
+      {
+        "camera": 1,
+        "n": 1851,
+        "tp": 303,
+        "fp": 7,
+        "fn": 4
+      },
+      {
+        "camera": 2,
+        "n": 1835,
+        "tp": 296,
+        "fp": 9,
+        "fn": 4
+      },
+      {
+        "camera": 3,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "camera": 4,
+        "n": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    ],
+    "independentGroundTruth": false
+  },
+  "456242455": {
+    "cameras": [
+      {
+        "camera": 1,
+        "n": 517,
+        "tp": 84,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "camera": 2,
+        "n": 509,
+        "tp": 76,
+        "fp": 7,
+        "fn": 3
+      },
+      {
+        "camera": 3,
+        "n": 180,
+        "tp": 27,
+        "fp": 5,
+        "fn": 1
+      },
+      {
+        "camera": 4,
+        "n": 180,
+        "tp": 25,
+        "fp": 0,
+        "fn": 3
+      }
+    ],
+    "independentGroundTruth": false
+  }
+}
