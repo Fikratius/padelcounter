@@ -32,8 +32,8 @@ function createRecoveryLane({lag=.5}={}){
   const m=mono.push({...f,candidates:rs});counts.monoFits+=+!!m;
   history.push({t:f.t,readyAt:f.readyAt,rayEvidence:rs,imm:x});history=history.filter(r=>f.t-r.t<=lag+.12);
   let fixed=null;
-  if(history.length>=10&&f.t-lastFit>=.1&&history.slice(-3).every(r=>r.rayEvidence.length===2)&&history.at(-4)?.rayEvidence.length!==2&&history.some(r=>r.rayEvidence.length===1)){
-   lastFit=f.t;counts.fixedLagAttempts++;fixed=smoothFixedLag(history,{lag});for(const [k,v] of Object.entries(fixed.status??{}))fixedReasons[k]=(fixedReasons[k]??0)+v;if(!Object.keys(fixed.status??{}).length)fixedReasons.noEligibleWindow=(fixedReasons.noEligibleWindow??0)+1;counts.fixedLagPositions+=fixed.positions.length;counts.fixedLagContacts+=fixed.contacts.length;
+  if(history.length>=10&&f.t-lastFit>=.1&&history.slice(-3).every(r=>r.rayEvidence.length===2)&&history.at(-4)?.rayEvidence.length!==2&&history.some(r=>r.rayEvidence.length===1||(process.env.SWOOSH_FULL_OCCLUSION_SHADOW==='1'&&!r.rayEvidence.length))){
+   lastFit=f.t;counts.fixedLagAttempts++;fixed=smoothFixedLag(history,{lag,fullOcclusionShadow:process.env.SWOOSH_FULL_OCCLUSION_SHADOW==='1'});for(const [k,v] of Object.entries(fixed.status??{}))fixedReasons[k]=(fixedReasons[k]??0)+v;if(!Object.keys(fixed.status??{}).length)fixedReasons.noEligibleWindow=(fixedReasons.noEligibleWindow??0)+1;counts.fixedLagPositions+=fixed.positions.length;counts.fixedLagContacts+=fixed.contacts.length;
    if(fixed.contacts.length)fixedHistory.push({contacts:fixed.contacts,support:history.map(r=>({t:r.t,ids:r.rayEvidence.map(q=>q.observationId).sort()})),readyAt:f.readyAt});
   }
   fixedHistory=fixedHistory.filter(r=>f.t-r.readyAt<=lag+.12);

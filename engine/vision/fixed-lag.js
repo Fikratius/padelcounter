@@ -24,7 +24,7 @@ function impactOK(f,w){
  if(w.kind==='floor')return a[2]<-1&&b[2]>.5&&Math.abs(a[0]-b[0])<=4&&Math.abs(a[1]-b[1])<=4;
  return a[1]*w.sign<-1&&b[1]*w.sign>.1&&f.position[2]>=R&&f.position[2]<=.88+R;
 }
-function fitWindow(window,from,to,{step=.005,maxSigma=.25}={}){
+function fitWindow(window,from,to,{step=.005,maxSigma=.25,fullOcclusionShadow=false}={}){
  const samples=[],origins=new Map();let side=null;
  for(const f of window){
   if(f.rayEvidence.length>2||new Set(f.rayEvidence.map(r=>r.camera)).size!==f.rayEvidence.length)return {status:'ambiguous_rays'};
@@ -58,7 +58,7 @@ function fitWindow(window,from,to,{step=.005,maxSigma=.25}={}){
  if(best.kink&&generic.some(q=>q.score<=best.score+6&&dist(q.f.position,best.f.position)>.30))return {status:'interior_competes'};
  const readyAt=Math.max(...window.map(f=>Math.max(f.t,f.readyAt??f.t))),positions=[];
  for(const row of window.filter(f=>f.t>=from&&f.t<to)){
-  if(!row.rayEvidence.length)continue;
+  if(!row.rayEvidence.length&&!fullOcclusionShadow)continue;
   const p=point(best.f,row.t,best.t,best.kink),sigma=Math.max(...near.map(q=>q.f.positionSigma(row.t,+(q.kink&&row.t>q.t))+dist(p,point(q.f,row.t,q.t,q.kink))));
   if(sigma>maxSigma||!Number.isFinite(sigma))continue;
   positions.push({t:row.t,xyz:p,sigma,readyAt,observed:false,confirmed:false,identityCertified:false,scoreEligible:false,source:'fixed_lag_ray_refit'});
@@ -67,7 +67,7 @@ function fitWindow(window,from,to,{step=.005,maxSigma=.25}={}){
  const contact=best.kink&&positions.length&&best.f.sigma<=maxSigma?{kind:best.kind,surface:best.surface,t:best.t,xyz:best.f.position,sigma:best.f.sigma,timeInterval,readyAt,confirmed:false,identityCertified:false,scoreEligible:false}:null;
  return {status:positions.length?'refined':'uncertain',positions,contact,model:best.kind,readyAt};
 }
-function smoothFixedLag(frames,{lag=.5,anchorCount=3,minMono=.08,step=.005,maxSigma=.25}={}){
+function smoothFixedLag(frames,{lag=.5,anchorCount=3,minMono=.08,step=.005,maxSigma=.25,fullOcclusionShadow=false}={}){
  if(![lag,minMono,step,maxSigma].every(Number.isFinite)||lag<.2||lag>.5||!Number.isInteger(anchorCount)||anchorCount<2||anchorCount>5||step<.003||minMono<.04||maxSigma<=0)throw Error('invalid fixed-lag configuration');
  if(!Array.isArray(frames)||frames.some((f,i)=>!Number.isFinite(f.t)||(i&&f.t<=frames[i-1].t)||!Array.isArray(f.rayEvidence)))throw Error('invalid smoother timeline');
  const positions=[],contacts=[],windows=[],status={};let loss=null,streak=0;
@@ -86,16 +86,16 @@ function smoothFixedLag(frames,{lag=.5,anchorCount=3,minMono=.08,step=.005,maxSi
   if(streak<anchorCount)continue;
   const {start,left,returnAt,mono}=loss;loss=null;
   const from=frames[start].t,to=frames[returnAt].t,window=frames.slice(left,i+1);
-  if(f.t-frames[left].t>lag+1e-8||to-from<minMono||mono<5){mark('window_limits');continue;}
+  if(f.t-frames[left].t>lag+1e-8||to-from<minMono||(!fullOcclusionShadow&&mono<5)){mark('window_limits');continue;}
   if(window.some((r,j)=>j&&r.t-window[j-1].t>.05+1e-8)){mark('clock_gap');continue;}
   // A prolonged complete disappearance cannot be bridged just because
   // a ball appears later; a reappearing object may not be the same ball.
   let seen=window[0].t,tooLong=false;
   for(const r of window)if(r.rayEvidence.length){if(r.t-seen>.12+1e-8)tooLong=true;seen=r.t;}
-  if(tooLong){mark('observation_gap');continue;}
+  if(tooLong&&!fullOcclusionShadow){mark('observation_gap');continue;}
   const available=Math.max(...window.map(r=>Math.max(r.t,r.readyAt??r.t)));
   if(!Number.isFinite(available)||available-frames[left].t>lag+1e-8){mark('availability_limit');continue;}
-  const q=fitWindow(window,from,to,{step,maxSigma});mark(q.status);
+  const q=fitWindow(window,from,to,{step,maxSigma,fullOcclusionShadow});mark(q.status);
   windows.push({from,to,readyAt:q.readyAt??f.t,status:q.status,model:q.model??null});
   if(q.positions)positions.push(...q.positions);if(q.contact)contacts.push(q.contact);
  }
