@@ -16,3 +16,6 @@ swoosh500/media/
 swoosh500/scratch/
 swoosh500/signals/
 swoosh500/.env*
+# Local training inputs and per-recording plans
+/private/
+candidates.npz
