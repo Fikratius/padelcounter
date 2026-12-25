@@ -191,11 +191,14 @@ function attackReset(a,i,poses){
  return {reason:'attack_then_apparent_reset',winnerSide:-p.side,t:p.t,confidence:'low',
   alternative:'live_return',evidence:{rayIds:proof([...near,...back]),advance:n(advance)}};
 }
-function auditPhysicalEndings(play){
+const {createNetBridgeAudit}=require('./net-blind-zone-bridge');
+function auditPhysicalEndings(play,mountSide){
  const rows=play.filter(p=>p.rayEvidence?.length&&Number.isFinite(p.readyAt));
  const bounce=createTerminalBounceCues();
+ const bridge=[-1,1].includes(mountSide)?createNetBridgeAudit({mountSide}):null;
+ let last=-Infinity;for(const p of rows)if(p.t>last){bridge?.push({t:p.t,readyAt:p.readyAt,candidates:p.rayEvidence});last=p.t;}
  for(const p of rows)bounce.push({t:p.t,readyAt:p.readyAt,candidates:p.rayEvidence});
- return {bounce:bounce.report(),net:fitMonoNetDrop(rows.map(p=>({t:p.t,readyAt:p.readyAt,rs:p.rayEvidence}))),scoreEligible:false};
+ return {bridge:bridge?.report()??null,bounce:bounce.report(),net:fitMonoNetDrop(rows.map(p=>({t:p.t,readyAt:p.readyAt,rs:p.rayEvidence}))),scoreEligible:false};
 }
 function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
  return analyzeObservations({...observe(device),end:device.end},{allowMonoNet,departures});
@@ -247,7 +250,7 @@ function analyzeObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mou
   const decision=endings.length===1?endings[0]:{reason:endings.length?'competing_outcomes':'unknown_ending',winnerSide:null,t:null,endings};
   const lastObservedAt=departures&&decision.t==null?stalledAt(play,limit):undefined;
   rallies.push({start:serve.start,serve,observed:play.length,...decision,readyAt:end,
-   ...(process.env.SWOOSH_TERMINAL_SHADOW==='1'?{physicalEndingAudit:auditPhysicalEndings(play)}:{}),
+   ...(process.env.SWOOSH_TERMINAL_SHADOW==='1'?{physicalEndingAudit:auditPhysicalEndings(play,mountSide)}:{}),
    ...(lastObservedAt!=null?{lastObservedAt}:{})});
  }
  return {rallies,diagnostics:{observed:ball.length,poses:poses.length,ambiguous,depthAudit,monoDepthAudit:auditMonoDepth(ball),monoDepthValidation:validateMonoDepth(ball),trajectoryContinuity:auditContinuity(ball),monoFlightSupport:monoFlight.report(),recoveryLaneAudit:{...recovery.report(),scoreEligible:false},mhtAudit,serveWindows:starts.length,serveDiagnostics}};
