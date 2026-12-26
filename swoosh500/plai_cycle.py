@@ -50,6 +50,34 @@ def one(paths):
     return found[0]
 
 
+def preview_metadata():
+    """Read the standalone trainer's split and pins without executing ML imports.
+
+    Modal ships resume.py on its own. Keep it the single source of truth, and
+    reject any nonliteral or missing pin rather than guessing a fallback.
+    """
+    import ast
+    from types import SimpleNamespace
+
+    fields = {'PREFIX', 'EVAL_SHA', 'V3_SHA'}
+    values = {}
+    for node in ast.parse((ROOT/TRAINER).read_bytes()).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            key = getattr(node.targets[0], 'id', None)
+            if key in fields:
+                check(key not in values, 'duplicate trainer metadata')
+                values[key] = ast.literal_eval(node.value)
+    check(values.keys() == fields, 'missing trainer metadata')
+    pins = SimpleNamespace(**values)
+    check(sha(pins.V3_SHA) and isinstance(pins.PREFIX, dict) and pins.PREFIX
+          and isinstance(pins.EVAL_SHA, dict) and len(pins.EVAL_SHA) == 2
+          and pins.PREFIX.keys().isdisjoint(pins.EVAL_SHA)
+          and all(sha(v) for v in pins.EVAL_SHA.values())
+          and all(type(s) is int and s > 0 and s % STEP == 0 for s in pins.PREFIX.values()),
+          'invalid trainer metadata')
+    return pins
+
+
 def check_metrics(run, report, trainer):
     """Modal must actually reproduce both Kaggle confusion matrices for this candidate."""
     check(run['schema'] == SCHEMA and run['scoreEligible'] is False
@@ -347,7 +375,8 @@ def main():
     read = lambda p: json.loads(p.read_bytes()) if p else None
     records = read(ROOT/'research/plai-cloud-dec24/scoreboard-screen/screen.json')
     durations = {r['video']:r['duration'] for r in records}
-    request = plan(_trainer(), a.source, a.video_sha256 or KNOWN.get(a.source), read(a.previous),
+    trainer = _trainer() if a.permit or a.submit else preview_metadata()
+    request = plan(trainer, a.source, a.video_sha256 or KNOWN.get(a.source), read(a.previous),
                    read(a.modal), durations[VK+a.source+'.mp4'])
     grant = read(a.permit)
     status = dict(request=request,requestSha256=fingerprint(request),job=name(request),submitted=False)

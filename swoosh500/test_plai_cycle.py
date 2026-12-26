@@ -5,12 +5,50 @@ import importlib.util
 import json
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
 
 from swoosh500 import plai_cycle as c
+
+
+class TestPreview(unittest.TestCase):
+    def test_without_installed_packages(self):
+        # -S omits site-packages, including NumPy, PyTorch and provider SDKs.
+        cli = [sys.executable, '-B', '-S', '-m', 'swoosh500.plai_cycle']
+        plan = json.loads(subprocess.check_output(cli, cwd=c.ROOT))
+        self.assertFalse(plan['submitted'])
+        self.assertEqual((plan['request']['start'], plan['request']['end']), (60, 120))
+        self.assertEqual(plan['request']['parentSha256'],
+                         c.digest(c.ROOT/'research/plai-cloud-dec24/extended-learning/v3/v3-shadow-ball.pt'))
+        self.assertEqual(set(plan['request']['controls']), {'plai-456242234', 'plai-456242455'})
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/'preview'
+            status = json.loads(subprocess.check_output([*cli, '--out', str(out)], cwd=c.ROOT))
+            self.assertEqual(plan['requestSha256'], status['requestSha256'])
+            self.assertFalse(status['ready'] or status['submitted'])
+            metadata = json.loads((out/'kernel-metadata.json').read_bytes())
+            self.assertTrue(metadata['is_private'])
+            self.assertFalse(metadata['enable_gpu'] or metadata['enable_tpu'] or metadata['enable_internet'])
+            with self.assertRaisesRegex(PermissionError, 'preview only'):
+                runpy.run_path(str(out/'run.py'), run_name='__main__')
+
+    def test_preview_preserves_source_and_split_validation(self):
+        metadata = c.preview_metadata()
+        for key in metadata.EVAL_SHA:
+            with self.assertRaisesRegex(ValueError, 'not a V3 training video'):
+                c.plan(metadata, key[5:], 'a'*64)
+        with self.assertRaisesRegex(ValueError, 'unverified original'):
+            c.plan(metadata, '456242152', 'f'*64)
+
+    def test_preview_fails_closed_on_missing_or_dynamic_values(self):
+        for data in (b'', b"V3_SHA = str(12)", b"PREFIX = {}\nPREFIX = {}"):
+            with patch.object(Path, 'read_bytes', return_value=data):
+                with self.assertRaises(ValueError):
+                    c.preview_metadata()
 
 
 @unittest.skipUnless(importlib.util.find_spec('torch'), 'requires CPU torch')
@@ -40,6 +78,8 @@ class TestCycle(unittest.TestCase):
                     expires=time.time()+1800,evidence_id='test',max_charge_usd=0,overage_blocked=True)
 
     def test_split_and_cutoff(self):
+        for key, value in vars(c.preview_metadata()).items():
+            self.assertEqual(value, getattr(self.trainer, key))
         for key in self.trainer.PREFIX:
             ident = key[5:]
             q = c.plan(self.trainer,ident,self.sha)
