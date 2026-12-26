@@ -122,6 +122,46 @@ def _align(ref, pred, tolerance):
             i, j = a + 1, b + 1
 
 
+def _zero_start(doc):
+    # Match state and recording origin are distinct. A match need not award
+    # its first point at t=0. Explicit clip offsets contradict full coverage.
+    return doc.get('zeroStart') is True and all(
+        _number(doc[k]) and doc[k] == 0 for k in ('sourceStart', 'start') if k in doc)
+
+
+def _coverage(doc):
+    """Use the same whole-recording contract as benchmark/match-benchmark.js."""
+    c = doc.get('coverage')
+    if (not isinstance(c, dict) or c.get('continuousCertified') is not True or _interrupted(c)
+            or c.get('gaps') != [] or c.get('complete', True) is not True):
+        return False
+    for key, expected in (('duration', doc['duration']), ('coveredSeconds', doc['duration']),
+                          ('uncoveredSeconds', 0)):
+        if not _number(c.get(key)) or abs(c[key] - expected) > 1e-6:
+            return False
+    return all(_number(c[k]) and c[k] == expected for k, expected in
+               (('sourceStart', 0), ('start', 0), ('end', doc['duration'])) if k in c)
+
+
+def _interrupted(doc):
+    return (any(doc.get(k) for k in ('gaps', 'review', 'cuts', 'openTail', 'blockedBy', 'stale'))
+            or doc.get('continuous', True) is not True)
+
+
+def _identified(doc):
+    return (doc.get('sourceIdentityVerified') is True and doc.get('teamMappingVerified') is True
+            and doc.get('coordinateSystem') == 'stable-team')
+
+
+def _simulated(doc):
+    if doc.get('synthetic') is not False or doc.get('realVideo', True) is not True:
+        return True
+    if str(doc.get('clockId')).strip().lower() in ('simulation', 'simulated', 'synthetic'):
+        return True
+    return any(row.get(k, False) is not False for row in (doc, *doc['points'])
+               for k in ('synthetic', 'simulation', 'simulated'))
+
+
 def _compare(pred, ref, tolerance):
     if not _number(tolerance) or tolerance < 0:
         raise ValueError('invalid time tolerance')
@@ -130,38 +170,48 @@ def _compare(pred, ref, tolerance):
             raise ValueError('journal mismatch: ' + key)
     reference, forecast = ref['points'], pred['points']
     rules = ref['rules']
-    ref_score = score_progress(reference, rules) if ref['complete'] and ref.get('zeroStart', True) is True else None
-    pred_score = score_progress(forecast, rules) if pred['complete'] and pred.get('zeroStart', True) is True else None
+    clock = pred.get('clockId')
+    if clock != ref.get('clockId'):
+        raise ValueError('journal mismatch: clockId')
+    # A missing identity attestation cannot turn equal numeric IDs into winners.
+    verified_ref = ref.get('verified') is True and ref.get('independent') is True and _identified(ref)
+    winners = verified_ref and _identified(pred)
+    coverage = (_coverage(pred) and pred.get('continuous') is True and not _interrupted(pred)
+                and _zero_start(pred))
+    ref_whole = (ref['complete'] and verified_ref and _zero_start(ref) and not _interrupted(ref)
+                 and ('coverage' not in ref or _coverage(ref)))
+    pred_whole = (pred['complete'] and _identified(pred) and _zero_start(pred) and not _interrupted(pred)
+                  and ('coverage' not in pred or coverage))
+    ref_score = score_progress(reference, rules) if ref_whole else None
+    pred_score = score_progress(forecast, rules) if pred_whole else None
     blockers = []
-    for doc, required in ((ref, ('independent', 'verified', 'complete')),
-                          (pred, ('realVideo', 'heldOut', 'continuous', 'complete', 'overlayMasked'))):
+    for name, doc, required in (('reference', ref, ('independent', 'verified', 'complete')),
+                                ('prediction', pred, ('realVideo', 'heldOut', 'continuous', 'complete', 'overlayMasked'))):
         for key in required:
             if doc.get(key) is not True:
-                blockers.append(('reference.' if doc is ref else 'prediction.') + key)
-    for doc in (ref, pred):
-        if (doc.get('coordinateSystem', 'stable-team') != 'stable-team'
-                or doc.get('zeroStart', True) is not True
-                or doc.get('teamMappingVerified', True) is not True
-                or doc.get('sourceIdentityVerified', True) is not True):
-            blockers.append('unverified_team_source_or_start')
-    if pred.get('clockId') != ref.get('clockId'):
-        raise ValueError('journal mismatch: clockId')
-    if pred.get('manual') is not False or any(p.get('manual') for p in forecast):
+                blockers.append(name + '.' + key)
+        if not _identified(doc):
+            blockers.append(name + '.unverified_team_or_source')
+        if not _zero_start(doc):
+            blockers.append(name + '.zero_start_unverified')
+        if _interrupted(doc):
+            blockers.append(name + '.gap_or_stoppage')
+    if pred.get('referenceProvided') is not False or any(
+            p.get('referenceProvided', False) is not False for p in forecast):
+        blockers.append('reference_provided_or_unspecified')
+    if pred.get('manual') is not False or any(p.get('manual', False) is not False for p in forecast):
         blockers.append('manual_or_unspecified')
-    if (pred.get('synthetic') is not False or ref.get('synthetic') is not False
-            or any(p.get('synthetic') for p in reference + forecast)):
+    if _simulated(pred) or _simulated(ref):
         blockers.append('synthetic_or_unspecified')
-    if ref.get('gaps') or ref.get('review') or not (ref_score and ref_score['finished']):
+    if not (ref_score and ref_score['finished']):
         blockers.append('reference_not_whole_match')
-    if pred.get('gaps') or pred.get('blockedBy') or pred.get('stale'):
-        blockers.append('prediction_gap_or_stoppage')
+    if not (pred_score and pred_score['finished']):
+        blockers.append('prediction_not_whole_match')
 
     rows, prefix, first = [], 0, None
-    known_full = bool(ref_score and ref_score['finished'] and ref.get('verified') is True
-                      and ref.get('independent') is True and not ref.get('gaps')
-                      and not ref.get('review') and 'unverified_team_source_or_start' not in blockers)
+    known_full = bool(ref_score and ref_score['finished'] and pred.get('sourceIdentityVerified') is True)
     counts = dict(reference=len(reference), predicted=len(forecast), correct=0,
-                  wrong=0, missed=0, abstained=0, unmatchedPredictions=0)
+                  wrong=0, missed=0, abstained=0, unmapped=0, unmatchedPredictions=0)
     for i, j in _align(reference, forecast, tolerance):
         a = reference[i] if i is not None else {}
         b = forecast[j] if j is not None else {}
@@ -171,6 +221,8 @@ def _compare(pred, ref, tolerance):
             kind = 'missed'
         elif b['team'] is None:
             kind = 'abstained'
+        elif not winners:
+            kind = 'unmapped'
         else:
             kind = 'correct' if a['team'] == b['team'] else 'wrong'
         counts[kind] += 1
@@ -183,18 +235,26 @@ def _compare(pred, ref, tolerance):
         if first is None:
             if kind == 'correct':
                 prefix += 1
-            else:
+            elif status not in ('unlabelled', 'unmapped'):
                 first = row
     counts['extra'] = counts['unmatchedPredictions'] if known_full else None
     exact = bool(not blockers and first is None and pred_score and pred_score['finished']
                  and pred_score['setScores'] == ref_score['setScores'])
-    if (pred.get('scoreEligible') is not True or pred.get('estimated')
-            or pred.get('productionEligible', True) is not True
-            or any(p.get('estimated') or p.get('scoreEligible') is False for p in forecast)):
+    # A diagnostic match of sealed journals alone cannot establish coverage.
+    if not isinstance(clock, str) or not clock.strip():
+        blockers.append('clock_id_missing')
+    if not coverage:
+        blockers.append('prediction.coverage_not_certified')
+    if (pred.get('scoreEligible') is not True or pred.get('estimated') is not False
+            or pred.get('productionEligible') is not True or pred.get('channel') == 'video_estimate'
+            or any(p.get('estimated', False) is not False or p.get('scoreEligible', True) is not True
+                   or p.get('productionEligible', True) is not True or p.get('source') == 'video_estimate'
+                   for p in forecast)):
         blockers.append('experimental_or_unapproved')
     return dict(schema='plai-blind-audit-v1', videoSha256=ref['videoSha256'],
                 toleranceSeconds=tolerance, counts=counts, firstMismatch=first,
-                correctScorePrefix=prefix if known_full and pred['complete'] else None,
+                coverageCertified=coverage, winnerComparisonAvailable=winners,
+                correctScorePrefix=prefix if known_full and pred_whole and winners else None,
                 referenceScore=ref_score, predictedScore=pred_score,
                 blindMatchExact=exact, fullMatchPass=exact and not blockers,
                 scoreCertified=False, blockers=blockers, rows=rows)
