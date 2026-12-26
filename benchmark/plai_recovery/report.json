@@ -1,0 +1,88 @@
+{
+  "match": "plai-456242455",
+  "source": "four_virtual_cameras",
+  "physicalCapture": false,
+  "trainingEligible": false,
+  "trainingPerformed": false,
+  "independentGroundTruth": false,
+  "scoreEligible": false,
+  "pointsAwarded": 0,
+  "score": null,
+  "inputSha256": {
+    "review-queue": "24e321a1a7bf965cffd732f9c98c1e44cdc389469130f8b6e3d8f2d5db10002c",
+    "clock-evidence": "8c6e66cb300c1f662d8e61839043b8809fe438d98b9c1a44ed7463f2ce6c2b1a",
+    "holdout-comparison": "58ebdb60f81bbf3d8f83eaca04ff0dc151e019d7fb55fc44ec3d0fb06f162521",
+    "stereo-geometry": "41c0c810ed30d5cb19400f82f47acbb9c9b162c80f3f1507032ba89b36c428a3"
+  },
+  "scope": {
+    "selectionTicks": 237,
+    "commonTicksWithoutPixels": 88,
+    "disputedTicks": 149,
+    "distinctDetections": 192,
+    "singleView": 111,
+    "conflict": 10,
+    "original": 18,
+    "recombined": 10,
+    "archivedGeometriesReproduced": 19
+  },
+  "original": {
+    "eligibleTicks": 8,
+    "linkedTicks": 7,
+    "longestRun": 3,
+    "sevenFixWindows": 0,
+    "bounceCandidates": 0
+  },
+  "withRecombination": {
+    "eligibleTicks": 10,
+    "linkedTicks": 9,
+    "longestRun": 3,
+    "sevenFixWindows": 0,
+    "bounceCandidates": 0
+  },
+  "rejectedRecombinations": {
+    "behind_camera": 1,
+    "epipolar": 5,
+    "small_angle": 1,
+    "uncertainty": 1
+  },
+  "proposals": [
+    {
+      "tick": 1453,
+      "clipTime": 29.06,
+      "sourceTimeApprox": 389.06,
+      "observationIds": [
+        "1453/C3/1",
+        "1453/C4"
+      ],
+      "xyzMetres": [
+        5.306154,
+        11.490715,
+        1.661993
+      ],
+      "epipolarPx": 2.142503,
+      "sigmaMetres": 0.110035,
+      "passesOf16HalfPixelCorners": 12,
+      "confirmed": false,
+      "scoreEligible": false
+    },
+    {
+      "tick": 1454,
+      "clipTime": 29.08,
+      "sourceTimeApprox": 389.08,
+      "observationIds": [
+        "1454/C3/1",
+        "1454/C4"
+      ],
+      "xyzMetres": [
+        5.276738,
+        11.496735,
+        1.661658
+      ],
+      "epipolarPx": 1.956806,
+      "sigmaMetres": 0.106226,
+      "passesOf16HalfPixelCorners": 13,
+      "confirmed": false,
+      "scoreEligible": false
+    }
+  ]
+}
