@@ -1,4 +1,5 @@
 """Synthetic clock/overlay/score invariants only. These tests do not measure winners."""
+from collections import deque
 import shutil
 from pathlib import Path
 import subprocess
@@ -7,13 +8,20 @@ import unittest
 
 import numpy as np
 
-from .replay import project, replay, save, sha
+from .replay import bilateral, project, replay, save, sha
 from .verify import score_progress
 
 RULES = dict(format='golden',setsToWin=2)
 
 
 class Movement(unittest.TestCase):
+    def test_half_second_lag_is_bounded(self):
+        recent = deque(maxlen=4)
+        gate = np.array([18,9])
+        moves = np.array([[18,0],[0,0],[0,0],[0,9],[0,0],[0,0],[0,0],[20,0],[20,9]])
+        self.assertEqual([i for i,m in enumerate(moves) if bilateral(m,gate,recent,True)], [3,8])
+        self.assertEqual([i for i,m in enumerate(moves) if bilateral(m,gate,recent,False)], [8])
+
     def test_change_ends_unknowns_and_cuts(self):
         rows = [dict(t=t, side='near') for t in range(1,10)]
         self.assertEqual([r['team'] for r in project(rows,RULES,[])], [0]*4+[1]*5)

@@ -77,7 +77,17 @@ def projection():
     return (sy/6).astype(int), (sx/6).clip(0,159).astype(int)
 
 
-def proposals(stream, model):
+def bilateral(power, threshold, recent, lagged):
+    """Require motion on both halves. An optional 0.5s lag covers player response time."""
+    if not lagged:
+        return bool((power >= threshold).all())
+    seen = power >= threshold
+    recent.append(seen)
+    # End on an actual moving frame. Never extend through a completely quiet frame.
+    return bool(seen.any() and np.any(recent,axis=0).all())
+
+
+def proposals(stream, model, *, lagged=False):
     """One continuous state machine across minute boundaries with bounded pixel memory."""
     sy, sx = projection()
     y, x = np.indices((H,W))
@@ -89,6 +99,7 @@ def proposals(stream, model):
     hot = n = 0
     pixel_digest = hashlib.sha256()
     threshold = np.array([18, 9])
+    recent = deque(maxlen=4)
     for i, source in enumerate(stream):
         n += 1
         frame = source[sy, sx]
@@ -109,6 +120,7 @@ def proposals(stream, model):
             bg.clear()
             tail.clear()
             activity.clear()
+            recent.clear()
             threshold = np.array([18, 9])
             continue
         power = np.array([moved[near].sum(), moved[far].sum()])
@@ -116,7 +128,7 @@ def proposals(stream, model):
         if len(activity) >= 15*HZ and i % (5*HZ) == 0:
             low, high = np.percentile(activity, [30, 90], axis=0)
             threshold = np.maximum([18, 9], low + .38*(high-low))
-        if (power >= threshold).all():
+        if bilateral(power, threshold, recent, lagged):
             if start is None:
                 start = i
             last = i
@@ -166,7 +178,7 @@ def project(windows, rules, cuts):
     return points
 
 
-def replay(path, rules, expected=None):
+def replay(path, rules, expected=None, *, lagged=False):
     path = path.resolve(strict=True)
     if not path.is_file() or path.suffix.lower() not in ('.mp4','.mov'):
         raise ValueError('local MP4 or MOV required')
@@ -179,14 +191,15 @@ def replay(path, rules, expected=None):
     model = json.loads(weights)
     if model['schema'] != 'wpt-player-motion-v1' or model['trainingVideo'] == digest:
         raise ValueError('wrong model or training video')
-    data = proposals(frames(path), model)
+    data = proposals(frames(path), model, lagged=lagged)
     if abs(data['samples'] - duration*HZ) > 1.5 or sha(path) != digest:
         raise ValueError('incomplete decode or input changed')
     points = project(data.pop('windows'), rules, data['cuts'])
     progress = score_progress(points, rules)
     return dict(schema='plai-blind-prediction-v1', videoSha256=digest, duration=duration,
                 videoPackets=packets, rules=rules, points=points, projectedFromZero=progress,
-                modelSha256=hashlib.sha256(weights).hexdigest(), method='wpt-motion-on-plai-v1',
+                modelSha256=hashlib.sha256(weights).hexdigest(),
+                method='wpt-motion-on-plai-lag-v1' if lagged else 'wpt-motion-on-plai-v1',
                 mask=[0,0,.35,.28], overlayMasked=True, referenceProvided=False, manual=False,
                 realVideo=None, synthetic=None, heldOut=False, teamMappingVerified=False,
                 sourceIdentityVerified=expected is not None, complete=False, zeroStart=False,
@@ -206,12 +219,13 @@ def main():
     parser.add_argument('video', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--expect-sha256')
+    parser.add_argument('--lagged', action='store_true', help='test a 0.5 s bilateral response lag')
     parser.add_argument('--format', choices=('golden','advantage'), required=True)
     parser.add_argument('--sets-to-win', type=int, choices=(1,2,3), required=True)
     args = parser.parse_args()
     if args.out.exists():
         parser.error('use a new output path')
-    doc = replay(args.video, dict(format=args.format, setsToWin=args.sets_to_win), args.expect_sha256)
+    doc = replay(args.video, dict(format=args.format, setsToWin=args.sets_to_win), args.expect_sha256, lagged=args.lagged)
     digest = save(doc, args.out)
     print(json.dumps(dict(predictionSha256=digest, seconds=doc['duration'], samples=doc['samples'],
                           windows=len(doc['points']), sideVotes=sum(p['side'] is not None for p in doc['points']),
