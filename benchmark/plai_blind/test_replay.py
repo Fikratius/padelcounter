@@ -67,8 +67,14 @@ class Video(unittest.TestCase):
         return path
 
     def test_changing_board_has_no_effect(self):
-        a = replay(self.fixture(0),RULES)
-        b = replay(self.fixture(137),RULES)
+        first, second = self.fixture(0), self.fixture(137)
+        for mode in ({},{'lagged':True},{'adaptive':True}):
+            with self.subTest(**mode):
+                self.assert_invariant(first,second,mode)
+
+    def assert_invariant(self,first,second,mode):
+        a = replay(first,RULES,**mode)
+        b = replay(second,RULES,**mode)
         self.assertNotEqual(a.pop('videoSha256'), b.pop('videoSha256'))
         self.assertEqual(a,b)
         self.assertEqual(a['samples'],90)

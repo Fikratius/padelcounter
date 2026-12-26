@@ -12,6 +12,7 @@ import numpy as np
 
 from benchmark.wpt_rallies.motion_features import contextual, vote
 from swoosh500.scoreboard_rules import advance
+from .activity import CourtActivity
 from .verify import score_progress
 
 WEIGHTS = Path(__file__).resolve().parents[1] / 'wpt_rallies/weights/context.json'
@@ -87,12 +88,13 @@ def bilateral(power, threshold, recent, lagged):
     return bool(seen.any() and np.any(recent,axis=0).all())
 
 
-def proposals(stream, model, *, lagged=False):
+def proposals(stream, model, *, lagged=False, adaptive=False):
     """One continuous state machine across minute boundaries with bounded pixel memory."""
     sy, sx = projection()
     y, x = np.indices((H,W))
     court = (abs(x-80) < (y*.43+23)) & (y>=19) & (y<78)
     near, far = court & (y>=43), court & (y<43)
+    soft = CourtActivity(near,far,sy,sx) if adaptive else None
     tail, bg, activity = deque(maxlen=52), deque(maxlen=61), deque(maxlen=120*HZ)
     windows, cuts = [], []
     start = last = prior = None
@@ -111,7 +113,8 @@ def proposals(stream, model, *, lagged=False):
         if prior is None:
             prior = current
             continue
-        moved = np.abs(current-prior) > 22
+        delta = np.abs(current-prior)
+        moved = delta > 22
         prior = current
         if moved[court].mean() > .36:
             cuts.append(round(i/HZ, 4))
@@ -121,6 +124,8 @@ def proposals(stream, model, *, lagged=False):
             tail.clear()
             activity.clear()
             recent.clear()
+            if soft is not None:
+                soft.reset()
             threshold = np.array([18, 9])
             continue
         power = np.array([moved[near].sum(), moved[far].sum()])
@@ -128,7 +133,8 @@ def proposals(stream, model, *, lagged=False):
         if len(activity) >= 15*HZ and i % (5*HZ) == 0:
             low, high = np.percentile(activity, [30, 90], axis=0)
             threshold = np.maximum([18, 9], low + .38*(high-low))
-        if bilateral(power, threshold, recent, lagged):
+        active = soft.update(delta) if soft is not None else bilateral(power, threshold, recent, lagged)
+        if active:
             if start is None:
                 start = i
             last = i
@@ -178,7 +184,9 @@ def project(windows, rules, cuts):
     return points
 
 
-def replay(path, rules, expected=None, *, lagged=False):
+def replay(path, rules, expected=None, *, lagged=False, adaptive=False):
+    if lagged and adaptive:
+        raise ValueError("choose a single segmentation method")
     path = path.resolve(strict=True)
     if not path.is_file() or path.suffix.lower() not in ('.mp4','.mov'):
         raise ValueError('local MP4 or MOV required')
@@ -191,7 +199,7 @@ def replay(path, rules, expected=None, *, lagged=False):
     model = json.loads(weights)
     if model['schema'] != 'wpt-player-motion-v1' or model['trainingVideo'] == digest:
         raise ValueError('wrong model or training video')
-    data = proposals(frames(path), model, lagged=lagged)
+    data = proposals(frames(path), model, lagged=lagged, adaptive=adaptive)
     if abs(data['samples'] - duration*HZ) > 1.5 or sha(path) != digest:
         raise ValueError('incomplete decode or input changed')
     points = project(data.pop('windows'), rules, data['cuts'])
@@ -199,7 +207,8 @@ def replay(path, rules, expected=None, *, lagged=False):
     return dict(schema='plai-blind-prediction-v1', videoSha256=digest, duration=duration,
                 videoPackets=packets, rules=rules, points=points, projectedFromZero=progress,
                 modelSha256=hashlib.sha256(weights).hexdigest(),
-                method='wpt-motion-on-plai-lag-v1' if lagged else 'wpt-motion-on-plai-v1',
+                method=('wpt-motion-on-plai-adaptive-v1' if adaptive else
+                        'wpt-motion-on-plai-lag-v1' if lagged else 'wpt-motion-on-plai-v1'),
                 mask=[0,0,.35,.28], overlayMasked=True, referenceProvided=False, manual=False,
                 realVideo=None, synthetic=None, heldOut=False, teamMappingVerified=False,
                 sourceIdentityVerified=expected is not None, complete=False, zeroStart=False,
@@ -219,13 +228,16 @@ def main():
     parser.add_argument('video', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--expect-sha256')
-    parser.add_argument('--lagged', action='store_true', help='test a 0.5 s bilateral response lag')
+    gate = parser.add_mutually_exclusive_group()
+    gate.add_argument('--adaptive',action='store_true', help='normalize energy by visible area and contrast')
+    gate.add_argument('--lagged', action='store_true', help='test a 0.5 s bilateral response lag')
     parser.add_argument('--format', choices=('golden','advantage'), required=True)
     parser.add_argument('--sets-to-win', type=int, choices=(1,2,3), required=True)
     args = parser.parse_args()
     if args.out.exists():
         parser.error('use a new output path')
-    doc = replay(args.video, dict(format=args.format, setsToWin=args.sets_to_win), args.expect_sha256, lagged=args.lagged)
+    doc = replay(args.video, dict(format=args.format, setsToWin=args.sets_to_win), args.expect_sha256,
+                 lagged=args.lagged, adaptive=args.adaptive)
     digest = save(doc, args.out)
     print(json.dumps(dict(predictionSha256=digest, seconds=doc['duration'], samples=doc['samples'],
                           windows=len(doc['points']), sideVotes=sum(p['side'] is not None for p in doc['points']),

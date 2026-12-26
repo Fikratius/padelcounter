@@ -72,7 +72,8 @@ def run(video, prediction, prediction_sha256, out=None):
         raise ValueError('forecast hash mismatch')
     doc = json.loads(raw)
     _validate(doc, 'prediction')
-    if (doc.get('method') != 'wpt-motion-on-plai-v1' or doc.get('mask') != [0,0,.35,.28]
+    allowed = ('wpt-motion-on-plai-v1','wpt-motion-on-plai-lag-v1','wpt-motion-on-plai-adaptive-v1')
+    if (doc.get('method') not in allowed or doc.get('mask') != [0,0,.35,.28]
             or doc.get('overlayMasked') is not True or 'terminalEvidence' in doc
             or any(doc.get(k) is not False for k in
                    ('scoreCertified','scoreEligible','referenceProvided','manual','complete'))):
