@@ -142,7 +142,10 @@ function rejectJumps(rows){
  });
 }
 function reconstruct(data){
- if(data.featureWidth!==960||JSON.stringify(data.mask)!=='[0,0,0.301,0.235]'||
+ const mask=JSON.stringify(data.mask);
+ const plai=mask==='[0,0,0.35,0.28]'&&data.audioUsed===false&&data.overlayMasked===true&&
+    !('audio' in data)&&!('audioPrefixes' in data);
+ if(data.featureWidth!==960||(!plai&&mask!=='[0,0,0.301,0.235]')||
     data.schema!=='court-pixels-v1'||data.rear.length!==data.rows.length)throw Error('wrong camera preset');
  const netY=data.netY??116;
  const byT=new Map();

@@ -8,10 +8,10 @@ from pathlib import Path
 import av
 import cv2
 import numpy as np
-from scipy.signal import find_peaks
 
 
 def transients(file, start, end, progressive=False):
+    from scipy.signal import find_peaks
     pcm = subprocess.check_output(['ffmpeg','-nostdin','-v','error','-ss',str(start),
         '-i',str(file),'-t',str(end-start),'-vn','-ar','16000','-ac','1','-f','s16le','-'])
     samples = np.frombuffer(pcm,'<i2').astype('f')
@@ -29,12 +29,15 @@ def transients(file, start, end, progressive=False):
     return [[t,detect(energy[:int((t-start)*200)])] for t in steps]
 
 
-def planes(frame):
+def planes(frame, *, overlay=None):
     # Mask all pixels above the left gate including overlay margins before resizing or differencing.
     def plane(i, mode):
         p = frame.planes[i]
         a = np.frombuffer(p, np.uint8).reshape(p.height,p.line_size)[:,:p.width].copy()
-        a[:int(.235*p.height),:int(.301*p.width)] = 16 if i==0 else 128
+        if overlay is None:
+            a[:int(.235*p.height),:int(.301*p.width)] = 16 if i==0 else 128
+        else:
+            overlay(a, 16 if i==0 else 128)
         scaled = cv2.resize(a, (960,540), interpolation=mode)
         if i == 0:
             native = a if a.shape==(1080,1920) else cv2.resize(a,(1920,1080))
@@ -96,13 +99,33 @@ def court_frame(cache, mask):
     return [round(t,4),motion,occupancy,sorted(balls,key=lambda x:-x[-1])[:24]]
 
 
-def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,player_device='cpu', *, visual_only=False, geometry=None, appearance_weights=None, appearance_device='cpu'):
+def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,player_device='cpu', *, visual_only=False, plai=False, geometry=None, appearance_weights=None, appearance_device='cpu'):
     if not 0<=start<end:
         raise ValueError('invalid capture interval')
+    if plai:
+        if progressive:
+            raise ValueError('PLAI does not support audio-assisted replay')
+        if __package__:
+            from .plai_visual import hide, metadata
+        else:
+            from plai_visual import hide, metadata
+        visual_only = True
     mask = np.zeros((540,960),np.uint8)
     polygon = geometry['polygon'] if geometry else [[326,0],[592,0],[952,536],[10,536]]
     cv2.fillConvexPoly(mask,np.array(polygon,np.int32),255)
-    mask[:128,:290]=0
+    if plai:
+        hide(mask)
+    else:
+        mask[:128,:290]=0
+
+    def masked_bgr(frame):
+        im = frame.to_ndarray(format='bgr24')
+        if plai:
+            hide(im)
+        else:
+            im[:int(np.ceil(im.shape[0]*.235)),:int(np.ceil(im.shape[1]*.301))]=0
+        return im
+
     cache, rows, rear = deque(maxlen=5),[],[]
     appearance = None
     color = deque(maxlen=5)
@@ -128,15 +151,13 @@ def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,pla
             if f.time<start:continue
             if f.time>=end:break
             if detector is not None and f.time-last_player>=1/player_hz-1e-6:
-                im=f.to_ndarray(format='bgr24');im[:int(np.ceil(im.shape[0]*.235)),:int(np.ceil(im.shape[1]*.301))]=0
+                im=masked_bgr(f)
                 ps=detector.detect(cv2.resize(im,(960,540),interpolation=cv2.INTER_AREA))
                 players.append(dict(t=f.time,readyAt=f.time+.1,players=ps,valid=len(ps)==4 and sum(p['side']==-1 for p in ps)==2))
                 last_player=f.time
             if appearance is not None:
-                im = f.to_ndarray(format='bgr24')
-                im[:int(np.ceil(im.shape[0]*.235)),:int(np.ceil(im.shape[1]*.301))]=0
-                color.append(im)
-            cache.append((f.time, *planes(f)))
+                color.append(masked_bgr(f))
+            cache.append((f.time, *planes(f, overlay=hide if plai else None)))
             if len(cache)==5:
                 row = court_frame(cache,mask)
                 if appearance is not None:
@@ -149,6 +170,8 @@ def extract(file,start,end,progressive=False,player_weights=None,player_hz=2,pla
               mask=[0,0,.301,.235],netY=geometry['netY'] if geometry else 116,baselineY=geometry['baselineY'] if geometry else 345,midX=geometry['midX'] if geometry else 460,featureWidth=960,
               rows=rows,rear=rear)
     if detector is not None:data['players']=players
+    if plai:
+        data.update(metadata())
     if not visual_only:
         data['audioPrefixes' if progressive else 'audio']=transients(file,start,end,progressive)
     return data
@@ -168,11 +191,12 @@ if __name__=='__main__':
     a.add_argument('--player-device',default='cpu')
     a.add_argument('--progressive',action='store_true',help='replay successive one-second prefixes with independent audio thresholds')
     a.add_argument('--visual-only',action='store_true',help='skip all audio decoding for a virtual rig reconstruction')
+    a.add_argument('--plai',action='store_true',help='apply the PLAI scoreboard mask and forbid audio')
     a.add_argument('--geometry',type=Path)
     a.add_argument('--appearance-weights',type=Path)
     a.add_argument('--appearance-device',default='cpu')
     args=a.parse_args()
-    if args.visual_only and (args.progressive or args.estimate):
+    if (args.visual_only or args.plai) and (args.progressive or args.estimate):
         a.error('--visual-only cannot run an audio-assisted estimator')
     if (args.estimate is None)!=(args.near_team is None) or (args.defer_low and not args.estimate):
         a.error('specify --estimate and --near-team together to score a game')
@@ -181,7 +205,7 @@ if __name__=='__main__':
         a.error('video, pixels and prediction must be distinct paths')
     cv2.setNumThreads(1)
     data=extract(args.video,args.start,args.end,args.progressive,args.player_weights,args.player_hz,args.player_device,
-                 visual_only=args.visual_only, geometry=json.loads(args.geometry.read_text()) if args.geometry else None,
+                 visual_only=args.visual_only, plai=args.plai, geometry=json.loads(args.geometry.read_text()) if args.geometry else None,
                  appearance_weights=args.appearance_weights, appearance_device=args.appearance_device)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(data,separators=(',',':'))+'\n')

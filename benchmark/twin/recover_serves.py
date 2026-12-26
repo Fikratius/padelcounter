@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import numpy as np
+from ..source_vision.plai_visual import require_court_mask
 from .serve_fit import fit_serve, project, _planes, _CENTER
 from .physics import R
 
@@ -42,7 +43,8 @@ def formation(people, t, far=False):
 
 def candidates(raw):
     """Use the native far crop too. Tiny balls lose their chroma in YUV420."""
-    if raw['schema'] != 'court-pixels-v1' or raw['mask'] != [0, 0, .301, .235] or raw['featureWidth'] != 960:
+    require_court_mask(raw)
+    if raw['schema'] != 'court-pixels-v1' or raw['featureWidth'] != 960:
         raise ValueError('expected masked PARI features')
     frames = {}
     for (t, _, _, cs), (tr, rear) in zip(raw['rows'], raw['rear'], strict=True):

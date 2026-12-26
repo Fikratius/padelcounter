@@ -14,6 +14,7 @@ import tempfile
 import time
 import zipfile
 
+from benchmark.source_vision.plai_visual import metadata as visual_metadata, require_visual
 from .plai_modal_check import _trainer, TRAINER
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -156,6 +157,7 @@ def extract(video, pose, out, request, deadline):
          request['start'], '--end', request['end'], '--geometry',
          ROOT/'benchmark/source_vision/plai_geometry_experimental.json',
          '--near-team', '0', '--reconstruct-only')
+    require_visual(json.loads((recon/'report.json').read_bytes()))
     scene = json.loads((recon/'scene.json').read_bytes())
     check(scene['start'] == request['start'] and scene['end'] == request['end']
           and scene['positions'] and all(scene['start'] <= t < scene['end']+.001
@@ -173,7 +175,7 @@ def extract(video, pose, out, request, deadline):
     path = out/'pseudo/manifest.json'
     meta = json.loads(path.read_bytes())
     meta.update(start_frame=request['start']*50, fps=50, video_sha256=request['videoSha256'],
-                split='train', group_id='plai-'+request['source'])
+                split='train', group_id='plai-'+request['source'], **visual_metadata())
     path.write_text(json.dumps(meta,sort_keys=True)+'\n')
     return path.parent
 
@@ -260,7 +262,7 @@ def run_step(inputs, out, request, permit, source_sha=None):
         r = dict(schema=SCHEMA,id=name(request),request=request,poseSha256=permit['poseSha256'],
                  candidateSha256=q['sha256'],parentSha256=q['parentSha256'],sourceSha256=source_sha,
                  exportSha256=data['sha256'],datasetSha256=q['datasetSha256'],
-                 trainingPerformed=True,synthetic=False,trainRows=len(ticks),
+                 trainingPerformed=True,synthetic=False,trainRows=len(ticks),**visual_metadata(),
                  baselineV3=q['baselineV3'],before=q['before'],after=q['after'],
                  independentGroundTruth=False,physicalCapture=False,scoreEligible=False,
                  productionEligible=False)
@@ -275,7 +277,7 @@ def package():
              'research/plai-cloud-dec24/extended-learning/v3/v3-shadow-ball.pt']
     names += ['benchmark/source_vision/'+p for p in (
         'rig_pari_scene.js','rig_pari_camera.js','camera_adapter.js','rig_pari_calibration.json',
-        'run_plai_pipeline.py','rig_pari_people.py','court_video.py','plai_geometry_experimental.json')]
+        'run_plai_pipeline.py','rig_pari_people.py','court_video.py','plai_visual.py','plai_geometry_experimental.json')]
     names += ['benchmark/twin/'+p+'.py' for p in (
         'actors','court','optics','physics','render','pari','proposals')]
     stream = io.BytesIO()

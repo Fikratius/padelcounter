@@ -5,6 +5,7 @@ change of motion and short reprojection residuals on both sides. No samples
 outside observed spans, guesses from score, or completions past occlusions.
 """
 import numpy as np
+from ..source_vision.plai_visual import require_court_mask
 from .physics import G, R
 from .serve_fit import _CENTER, _DRAG, _planes, project
 
@@ -273,7 +274,8 @@ def refine(scene,tracks,people,*,raw=None,protected=()):
             for k, point in enumerate(xyz,i):
                 rows[k][1] = point.tolist()
     if raw is not None:
-        if (raw.get('mask')!=[0,0,.301,.235] or raw.get('featureWidth')!=960 or
+        require_court_mask(raw)
+        if (raw.get('featureWidth')!=960 or
                 not np.array_equal([t for t,_ in raw['rear']],ts) or
                 not np.array_equal([r[0] for r in raw['rows']],ts)):
             raise ValueError('wrong source calibration, mask or timestamps')

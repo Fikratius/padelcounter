@@ -14,7 +14,12 @@ import cv2
 import numpy as np
 
 
-def frames(path, start, stride, end=None):
+def frames(path, start, stride, end=None, *, plai=False):
+    if plai:
+        if __package__:
+            from .plai_visual import hide
+        else:
+            from plai_visual import hide
     with av.open(str(path)) as clip:
         stream = clip.streams.video[0]
         stream.codec_context.thread_count = 2
@@ -35,7 +40,10 @@ def frames(path, start, stride, end=None):
             h, w = image.shape[:2]
             if abs(w/h - 16/9) > .01:
                 raise ValueError('only the 16:9 end-court preset is supported')
-            image[:math.ceil(.235*h), :math.ceil(.301*w)] = 0
+            if plai:
+                hide(image)
+            else:
+                image[:math.ceil(.235*h), :math.ceil(.301*w)] = 0
             if (h,w) != (540,960):
                 image = cv2.resize(image,(960,540))
             yield round((start if end is None else 0) + frame.time, 3), image
@@ -202,6 +210,7 @@ def main():
     parser.add_argument('camera', type=Path, help='JSON pinhole + radial distortion fit')
     parser.add_argument('output', type=Path)
     parser.add_argument('--stride', type=int, default=6)
+    parser.add_argument('--plai', action='store_true', help='mask the PLAI overlay before pose or foreground detection')
     parser.add_argument('--end', type=float, help='read interval from a full recording instead of an extracted clip')
     parser.add_argument('--silhouettes', action='store_true',
                         help='fill missed far-player detections using the offline masked background')
@@ -213,8 +222,8 @@ def main():
     calibration = json.loads(args.camera.read_text())
     if args.end is not None and not 0 <= args.start < args.end:
         parser.error('invalid interval')
-    cache = args.end is not None or args.foreground_only
-    images = list(frames(args.video,args.start,args.stride,args.end)) if cache else None
+    cache = args.end is not None or args.foreground_only or args.plai
+    images = list(frames(args.video,args.start,args.stride,args.end,plai=args.plai)) if cache else None
     silhouettes = None
     if args.silhouettes or args.foreground_only:
         silhouettes = far_silhouettes(args.video,args.start,args.stride,images)

@@ -1,6 +1,10 @@
 """One-command experimental PLAI replay; no reference score enters inference."""
 import argparse,json,os,subprocess,sys
 from pathlib import Path
+if __package__:
+ from .plai_visual import metadata, require_visual
+else:
+ from plai_visual import metadata, require_visual
 BENCH=Path(__file__).resolve().parent
 REPO=BENCH.parents[1]
 def main():
@@ -9,8 +13,8 @@ def main():
  a=p.parse_args()
  if a.segment_start < 0 or a.segment_start >= a.end or (a.segment_start and not a.reconstruct_only):
   p.error('invalid reconstruction interval')
- if a.segment_start and a.out.exists():
-  p.error('use a fresh output for a nonzero time origin')
+ if a.out.exists() and (a.segment_start or any(a.out.iterdir())):
+  p.error('PLAI requires fresh output, cached features may be unmasked or audio-assisted')
  if a.appearance_weights and not a.appearance_weights.is_file():p.error("appearance checkpoint missing")
  if a.pose_weights and not a.pose_weights.is_file():p.error("pose checkpoint missing")
  a.out.mkdir(parents=True,exist_ok=True)
@@ -21,7 +25,7 @@ def main():
  env=dict(os.environ,SWOOSH_EXPERIMENTAL_CAMERA=str(a.pose.resolve()))
  stages=[]
  def run(name,cmd,outputs):
-  if all(x.exists() for x in outputs): stages.append({'stage':name,'status':'cached_unverified'});return
+  if any(x.exists() for x in outputs): raise ValueError('refusing unverified cached PLAI stage')
   r=subprocess.run([str(x) for x in cmd],env=env,check=False)
   stages.append({'stage':name,'exit':r.returncode})
   (a.out/'progress.json').write_text(json.dumps(stages,indent=2))
@@ -32,22 +36,24 @@ def main():
   if end-start<.5:break
   d=a.out/f'chunk-{i:04d}';d.mkdir(exist_ok=True)
   pixels=d/'pixels.json';scene=d/'scene.json';persons=d/'people.json'
-  run(f'pixels-{i}',[sys.executable,BENCH/'court_video.py',a.video,max(0,start-.2),end,pixels,'--visual-only']+(['--geometry',a.geometry] if a.geometry else [])+(['--appearance-weights',a.appearance_weights] if a.appearance_weights else []),[pixels])
+  run(f'pixels-{i}',[sys.executable,BENCH/'court_video.py',a.video,max(0,start-.2),end,pixels,'--visual-only','--plai']+(['--geometry',a.geometry] if a.geometry else [])+(['--appearance-weights',a.appearance_weights] if a.appearance_weights else []),[pixels])
+  require_visual(json.loads(pixels.read_bytes()))
   run(f'scene-{i}',['node',BENCH/'rig_pari_scene.js',pixels,scene],[scene])
-  run(f'people-{i}',[sys.executable,BENCH/'rig_pari_people.py',a.video,start,a.pose_weights or 'unused',camera,persons,'--end',end,'--silhouettes' if a.pose_weights else '--foreground-only'],[persons])
+  run(f'people-{i}',[sys.executable,BENCH/'rig_pari_people.py',a.video,start,a.pose_weights or 'unused',camera,persons,'--plai','--end',end,'--silhouettes' if a.pose_weights else '--foreground-only'],[persons])
   if a.recover_serves:
    recovered=d/'recovered.json';diagnostics=d/'recovery.json'
    run(f'recover-{i}',[sys.executable,'-m','benchmark.twin.recover_serves',pixels,scene,persons,recovered,diagnostics,"--returns"],[recovered,diagnostics])
    scene=recovered
   positions.extend(q for q in json.loads(scene.read_text())['positions'] if q[0]>=start)
   people.extend(json.loads(persons.read_text()))
+ if not stages: raise ValueError('empty PLAI interval')
  scene=a.out/'scene.json';scene.write_text(json.dumps({'start':a.segment_start,'end':a.end,'positions':positions}))
  persons=a.out/'people.json';persons.write_text(json.dumps(people))
  if a.reconstruct_only:
-  (a.out/'report.json').write_text(json.dumps({'stages':stages,'physicalCapture':False,'scoreCertified':False,'trainingPerformed':False,'reconstructionOnly':True,'appearanceEnabled':bool(a.appearance_weights),'peopleMode':'pose-two-scale-silhouettes' if a.pose_weights else 'foreground-only'},indent=2))
+  (a.out/'report.json').write_text(json.dumps({**metadata(),'stages':stages,'physicalCapture':False,'scoreCertified':False,'trainingPerformed':False,'reconstructionOnly':True,'appearanceEnabled':bool(a.appearance_weights),'peopleMode':'pose-two-scale-silhouettes' if a.pose_weights else 'foreground-only'},indent=2))
   return
  prefix=a.out/'rig';rays=a.out/'rig.rays.json';pred=a.out/'prediction.json'
  run('virtual-rig',['node',BENCH/'rig_pari_replay.js',scene,persons,prefix,1,2.5],[rays])
  run('estimated-score',['node',REPO/'engine/integration/rig-game.js',rays,a.near_team,pred,'--defer-low'],[pred])
- (a.out/'report.json').write_text(json.dumps({'stages':stages,'physicalCapture':False,'scoreCertified':False,'trainingPerformed':False,'limitations':['PARI pixel thresholds and masks retained','pose plus silhouettes' if a.pose_weights else 'foreground player estimates only','assumed initial score and team mapping','no independent reference']},indent=2))
+ (a.out/'report.json').write_text(json.dumps({**metadata(),'stages':stages,'physicalCapture':False,'scoreCertified':False,'trainingPerformed':False,'limitations':['PARI pixel thresholds retained','pose plus silhouettes' if a.pose_weights else 'foreground player estimates only','assumed initial score and team mapping','no independent reference']},indent=2))
 if __name__=='__main__':main()
