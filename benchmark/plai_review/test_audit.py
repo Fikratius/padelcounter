@@ -47,6 +47,14 @@ class TestAudit(unittest.TestCase):
         self.assertEqual(a.compare_times(events,points),
                          a.compare_times(events,[dict(t=p['t']) for p in points]))
 
+    def test_time_control(self):
+        points = [dict(t=3,team=0),dict(t=33,team=1)]
+        self.assertIsNone(a.timing_control([],points,420))
+        out = a.timing_control([dict(t=4),dict(t=35)],points,420)
+        self.assertEqual(out['observed'],2)
+        self.assertEqual(out['shifts'],20)
+        self.assertEqual(out['shiftMax'],0)
+
     def test_seal_video_binding_and_private_result(self):
         with tempfile.TemporaryDirectory() as tmp:
             video=Path(tmp)/'video.mp4'

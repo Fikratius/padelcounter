@@ -216,6 +216,20 @@ def compare_times(events,points):
                 withinOneSecond=count(0,1),minusOneToPlusFiveSeconds=count(2,3))
 
 
+def timing_control(events, points, duration):
+    """Cyclic time shifts keep spacing and event counts, unrelated to the display."""
+    if not events or not points:
+        return None
+    observed = compare_times(events, points)['minusOneToPlusFiveSeconds']
+    controls = []
+    for k in range(1,21):
+        shifted = sorted((p['t'] + duration*k/21) % duration for p in points)
+        controls.append(compare_times(events,[{'t':t} for t in shifted])['minusOneToPlusFiveSeconds'])
+    return dict(observed=observed, shifts=len(controls), shiftMedian=float(np.median(controls)),
+                shiftMin=min(controls), shiftMax=max(controls),
+                shiftsMeetingOrExceedingObserved=sum(x >= observed for x in controls))
+
+
 def audit(video,forecast,expected_sha256,source):
     if source!='456242219':
         raise ValueError('no supported layout for this recording')
@@ -234,6 +248,8 @@ def audit(video,forecast,expected_sha256,source):
         raise ValueError('input changed during audit')
     return dict(schema='plai-overlay-timing-review-v1',**stats,**compare_times(events,pred['points']),
                 visualTimingOnly=compare_times(visual,pred['points']),
+                numericControl=timing_control(events,pred['points'],pred['duration']),
+                visualControl=timing_control(visual,pred['points'],pred['duration']),
                 sameVideoDigest=True,templateSource='same_recording',
                 teamMappingVerified=False,referenceVerified=False,complete=False,
                 scoreEligible=False,scoreCertified=False)
