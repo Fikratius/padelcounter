@@ -108,6 +108,7 @@ class Visual(unittest.TestCase):
             def process(cmd, **kwargs):
                 if cmd[1].endswith('court_video.py'):
                     self.assertIn('--visual-only',cmd)
+                    self.assertEqual(float(cmd[4]),60.25)
                     self.assertIn('--plai',cmd)
                     Path(cmd[5]).write_text(json.dumps(visual.metadata()))
                 elif cmd[1].endswith('rig_pari_people.py'):
@@ -116,7 +117,7 @@ class Visual(unittest.TestCase):
                 else:
                     Path(cmd[3]).write_text('{"positions":[]}')
                 return SimpleNamespace(returncode=0)
-            cli = ['runner','test.mp4',str(pose),str(out),'--near-team','0','--end','1','--reconstruct-only']
+            cli = ['runner','test.mp4',str(pose),str(out),'--near-team','0','--end','60.25','--reconstruct-only']
             with patch.object(sys,'argv',cli), patch.object(subprocess,'run',side_effect=process) as run:
                 pipeline.main()
                 visual.require_visual(json.loads((out/'report.json').read_bytes()))

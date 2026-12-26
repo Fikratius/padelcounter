@@ -33,6 +33,8 @@ def main():
  positions=[];people=[]
  for i,start in enumerate(range(a.segment_start,int(a.end)+1,60)):
   end=min(start+60,a.end)
+  # Fold a fractional tail into the preceding chunk instead of dropping it.
+  if 0<a.end-end<.5:end=a.end
   if end-start<.5:break
   d=a.out/f'chunk-{i:04d}';d.mkdir(exist_ok=True)
   pixels=d/'pixels.json';scene=d/'scene.json';persons=d/'people.json'
