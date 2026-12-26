@@ -1,0 +1,300 @@
+{
+  "schema": "plai-cpu-experiments-v1",
+  "scoreCertified": false,
+  "independentReference": false,
+  "heldOutMatchPass": false,
+  "predictionMethod": "wpt-motion-on-plai-v1",
+  "mask": [
+    0,
+    0,
+    0.35,
+    0.28
+  ],
+  "formatAssumed": {
+    "format": "golden",
+    "setsToWin": 2
+  },
+  "runs": [
+    {
+      "source": "456242150",
+      "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52022565280",
+      "commit": "db994284c1f89578ad604d798dc0613698bcf5a6",
+      "videoSha256": "1acc24028c263c7943b1c4b0fbe0dfe5ed2086ab21994ba00eed31358e2f6feb",
+      "predictionSha256": "9a13f0ac9831f4a12385402b9a6c462ba45e0a5634e22dd3d9fdb98d008b2e5d",
+      "maskedPixelSha256": "9e2b8712789a2452789c389bb0431da15ec8b931846fd36661d2ffe13601b6c1",
+      "seconds": 1847.399,
+      "packets": 55423,
+      "samples": 11085,
+      "windows": 87,
+      "sideVotes": 33,
+      "weak": 54,
+      "cuts": 0,
+      "openTail": false,
+      "projectedPointPrefix": 0
+    },
+    {
+      "source": "456242152",
+      "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52022565280",
+      "commit": "db994284c1f89578ad604d798dc0613698bcf5a6",
+      "videoSha256": "0b538471853d0deb6719af6bcadceb0dab3d3cfb4ff6c26aeb32114b69e6c401",
+      "predictionSha256": "783c35b66f60dc72892961691a799502682c961d552b001fd8805314bc82a023",
+      "maskedPixelSha256": "72d2e2f60bc9a859f1279ff539f06dfc0fff64f823aa27f3c26f9f5932dc53be",
+      "seconds": 2443.769033,
+      "packets": 73314,
+      "samples": 14663,
+      "windows": 74,
+      "sideVotes": 14,
+      "weak": 60,
+      "cuts": 0,
+      "openTail": false,
+      "projectedPointPrefix": 0
+    },
+    {
+      "source": "456242219",
+      "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52022994911",
+      "commit": "b6fbc908b2369bddc2e6980a1b5ee8a6d9df7fa5",
+      "videoSha256": "4c876f5263ac353c921136c7cb80b699bf52a72791cea74e8c4180b5bd041086",
+      "predictionSha256": "874efaa4999bc2dc59311ffceb6a9202db79ec26103aef65fcef7eb66b62a749",
+      "maskedPixelSha256": "0b5178f743603eb219675e36f6f89eba7edc4532d77d6fc43a1fcdfd87fea511",
+      "seconds": 2781.503033,
+      "packets": 83446,
+      "samples": 16689,
+      "windows": 26,
+      "sideVotes": 16,
+      "weak": 10,
+      "cuts": 0,
+      "openTail": false,
+      "projectedPointPrefix": 5
+    }
+  ],
+  "timingOnly": {
+    "source": "456242219",
+    "displayTemplateClasses": 10,
+    "readableSamples": 1912,
+    "samples": 5563,
+    "stableRuns": 64,
+    "discontinuities": 3,
+    "illegalChanges": 9,
+    "localTransitions": 47,
+    "visualChanges": 136,
+    "referenceVerified": false,
+    "complete": false,
+    "teamMappingVerified": false,
+    "comparisonWindow": [
+      -1,
+      5
+    ],
+    "comparisons": {
+      "baseline": {
+        "numeric": {
+          "observed": 1,
+          "withinOneSecond": 1,
+          "shiftMedian": 2,
+          "shiftMin": 0,
+          "shiftMax": 8,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 16
+        },
+        "visual": {
+          "observed": 8,
+          "withinOneSecond": 4,
+          "shiftMedian": 6.5,
+          "shiftMin": 3,
+          "shiftMax": 11,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 8
+        }
+      },
+      "lagged": {
+        "numeric": {
+          "observed": 4,
+          "withinOneSecond": 2,
+          "shiftMedian": 4.5,
+          "shiftMin": 2,
+          "shiftMax": 11,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 15
+        },
+        "visual": {
+          "observed": 20,
+          "withinOneSecond": 8,
+          "shiftMedian": 16,
+          "shiftMin": 11,
+          "shiftMax": 22,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 1
+        }
+      },
+      "adaptive": {
+        "numeric": {
+          "observed": 8,
+          "withinOneSecond": 5,
+          "shiftMedian": 12,
+          "shiftMin": 6,
+          "shiftMax": 19,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 19
+        },
+        "visual": {
+          "observed": 33,
+          "withinOneSecond": 13,
+          "shiftMedian": 35.5,
+          "shiftMin": 28,
+          "shiftMax": 43,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 17
+        }
+      },
+      "audio": {
+        "numeric": {
+          "observed": 10,
+          "withinOneSecond": 2,
+          "shiftMedian": 6.5,
+          "shiftMin": 0,
+          "shiftMax": 10,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 1
+        },
+        "visual": {
+          "observed": 22,
+          "withinOneSecond": 6,
+          "shiftMedian": 15,
+          "shiftMin": 10,
+          "shiftMax": 21,
+          "shifts": 20,
+          "shiftsMeetingOrExceedingObserved": 0
+        }
+      }
+    }
+  },
+  "replication": {
+    "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52023705429",
+    "commit": "7ba2fafb373796bcb7d38fc355a2062f5c21ee9d",
+    "matchingPredictionHashes": 3,
+    "cacheReuseVerified": 3,
+    "tracks": [
+      {
+        "source": "456242150",
+        "windows": 87,
+        "trackWindows": 8,
+        "terminalTracks": 2,
+        "sideCues": 1,
+        "enrichedSha256": "90484bed60b17b87cb0b17ac127badeae60a7545045158774c4817b6682d9532"
+      },
+      {
+        "source": "456242152",
+        "windows": 74,
+        "trackWindows": 4,
+        "terminalTracks": 2,
+        "sideCues": 0,
+        "enrichedSha256": "8dffb2382126ad510a67c05f16ed76774a41c115102d2fa6762289cefdb6318c"
+      },
+      {
+        "source": "456242219",
+        "windows": 26,
+        "trackWindows": 0,
+        "terminalTracks": 0,
+        "sideCues": 0,
+        "enrichedSha256": "5e9dc0ce4a0d3c5b5bf9288fd630e4f4ad88892d419d4110d0518af50df09fa4"
+      }
+    ]
+  },
+  "ablations": {
+    "lagged": {
+      "source": "456242219",
+      "commit": "7ba2fafb373796bcb7d38fc355a2062f5c21ee9d",
+      "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52023705429",
+      "predictionSha256": "434f1a5648532d6f6724da07d214aad563df079e234aefd9e1d0e3b0da3391ac",
+      "windows": 60,
+      "sideVotes": 22,
+      "projectedPointPrefix": 0
+    },
+    "adaptive": {
+      "source": "456242219",
+      "commit": "632eebf2ec063b7301cbc2cdb65099260419a1f2",
+      "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52024183449",
+      "predictionSha256": "46240c6c1e68e98102ed487a74f389eb823cfa39424ee48f27f110cf89d98736",
+      "windows": 131,
+      "sideVotes": 51,
+      "projectedPointPrefix": 0,
+      "terminal": {
+        "trackWindows": 3,
+        "terminalTracks": 1,
+        "sideCues": 0,
+        "enrichedSha256": "26140d3aa374c9d093bbb2c666a4c81f5cac489bbe434a238ba6b5fc87b09701"
+      }
+    },
+    "audio": {
+      "source": "456242219",
+      "commit": "394280e20d7ea22b970b0e2ea8ff62b690fd1765",
+      "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52024613216",
+      "predictionSha256": "d11f2ca898658f2f9694c5eb32e729c037286762fa17dcd7f0b30c17a04c95fe",
+      "impulses": 753,
+      "windows": 50,
+      "sideVotes": 0,
+      "projectedPointPrefix": 0
+    }
+  },
+  "motion": {
+    "train": "456242152",
+    "test": "456242219",
+    "excludedFirstSeconds": 60,
+    "scoreEligible": false,
+    "independentGroundTruth": false,
+    "workflowRun": "https://github.com/Fikratius/padelcounter/actions/runs/52022994911",
+    "modelSha256": "81afbeea56a5a3f7b8d1152dd9ab264a41b7181e5b0449809d60de22c3b824f7",
+    "trainWindows": 2381,
+    "validation": {
+      "windows": 2779,
+      "motionFraction": 0.04078205589540602,
+      "ridge": {
+        "mae": 0.07753492592900722,
+        "mse": 0.015319106250567654
+      },
+      "persistence": {
+        "mae": 0.05313661988724961,
+        "mse": 0.01971132701611291
+      },
+      "trainMean": {
+        "mae": 0.1846279447207025,
+        "mse": 0.03816570128413827
+      },
+      "quietGaps": {
+        "correct": 0,
+        "flagged": 0,
+        "resumed": 15,
+        "total": 208
+      }
+    },
+    "seriesRun": "https://github.com/Fikratius/padelcounter/actions/runs/52023705429",
+    "checkpoints": [
+      {
+        "trainSeconds": 120,
+        "trainWindows": 118,
+        "modelSha256": "765f938f22399077482afba32e01178a4febadf21c771bee1c652197e02b77e3",
+        "mae": 0.07964544239404402,
+        "mse": 0.016892696223536924,
+        "flagged": 4,
+        "correct": 1
+      },
+      {
+        "trainSeconds": 600,
+        "trainWindows": 598,
+        "modelSha256": "957107b2890f7b20f28f66c846a08c33b652a37884faeb32e747e1eada8d991b",
+        "mae": 0.09001598701535429,
+        "mse": 0.01867235054896542,
+        "flagged": 0,
+        "correct": 0
+      },
+      {
+        "trainSeconds": 2383.67,
+        "trainWindows": 2381,
+        "modelSha256": "6d9308e672ff1228d4637cb6a7a8225c845e8e39e845baf63387fb9a0c59d2b8",
+        "mae": 0.07753492592900724,
+        "mse": 0.015319106250567656,
+        "flagged": 0,
+        "correct": 0
+      }
+    ]
+  }
+}
