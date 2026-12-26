@@ -230,9 +230,7 @@ def timing_control(events, points, duration):
                 shiftsMeetingOrExceedingObserved=sum(x >= observed for x in controls))
 
 
-def audit(video,forecast,expected_sha256,source):
-    if source!='456242219':
-        raise ValueError('no supported layout for this recording')
+def _sealed(forecast,expected_sha256):
     raw=forecast.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=expected_sha256:
         raise ValueError('forecast digest mismatch')
@@ -241,11 +239,10 @@ def audit(video,forecast,expected_sha256,source):
     if (pred.get('overlayMasked') is not True or pred.get('referenceProvided') is not False
             or pred.get('manual') is not False or abs(pred['duration']-DURATION)>1.5):
         raise ValueError('wrong source duration or unmasked forecast')
-    if not video.is_file() or video.suffix.lower() not in ('.mp4','.mov') or sha(video)!=pred['videoSha256']:
-        raise ValueError('video digest mismatch')
-    events,visual,stats=review(crops(video.resolve(),pred['duration']),pred['duration'])
-    if sha(video)!=pred['videoSha256'] or sha(forecast)!=expected_sha256:
-        raise ValueError('input changed during audit')
+    return pred
+
+
+def _timing(pred,events,visual,stats):
     return dict(schema='plai-overlay-timing-review-v1',**stats,**compare_times(events,pred['points']),
                 visualTimingOnly=compare_times(visual,pred['points']),
                 numericControl=timing_control(events,pred['points'],pred['duration']),
@@ -253,6 +250,27 @@ def audit(video,forecast,expected_sha256,source):
                 sameVideoDigest=True,templateSource='same_recording',
                 teamMappingVerified=False,referenceVerified=False,complete=False,
                 scoreEligible=False,scoreCertified=False)
+
+
+def audit_many(video, forecasts, source):
+    """Verify every seal before reading a single overlay pixel. One shared review."""
+    if source!='456242219' or not forecasts:
+        raise ValueError('no supported layout or no forecasts')
+    docs = [_sealed(path, seal) for path, seal in forecasts.items()]
+    if not video.is_file() or video.suffix.lower() not in ('.mp4','.mov'):
+        raise ValueError('missing video')
+    digest = sha(video)
+    duration = docs[0]['duration']
+    if any(p['videoSha256']!=digest or p['duration']!=duration for p in docs):
+        raise ValueError('video digest or duration mismatch')
+    reviewed = review(crops(video.resolve(),duration),duration)
+    if sha(video)!=digest or any(sha(path)!=seal for path, seal in forecasts.items()):
+        raise ValueError('input changed during audit')
+    return [_timing(p,*reviewed) for p in docs]
+
+
+def audit(video,forecast,expected_sha256,source):
+    return audit_many(video,{forecast:expected_sha256},source)[0]
 
 
 def main():

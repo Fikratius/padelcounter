@@ -55,6 +55,24 @@ class TestAudit(unittest.TestCase):
         self.assertEqual(out['shifts'],20)
         self.assertEqual(out['shiftMax'],0)
 
+    def test_all_seals_before_shared_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp)/'test.mp4'
+            video.write_bytes(b'video')
+            a1, a2 = (Path(tmp)/name for name in ('one.json','two.json'))
+            doc = dict(schema='plai-blind-prediction-v1', rules=dict(format='golden',setsToWin=2),
+                       videoSha256=a.sha(video), duration=a.DURATION, complete=False,
+                       overlayMasked=True, manual=False, referenceProvided=False)
+            for path, t in [(a1,25.), (a2,5.)]:
+                path.write_text(json.dumps(dict(doc, points=[dict(t=t,team=None)])))
+            with patch.object(a,'crops') as decode, patch.object(a,'review',return_value=([dict(t=5.)],[],{})):
+                with self.assertRaises(ValueError):
+                    a.audit_many(video,{a1:a.sha(a1), a2:'0'*64},'456242219')
+                decode.assert_not_called()
+                results = a.audit_many(video,{a1:a.sha(a1),a2:a.sha(a2)},'456242219')
+                self.assertEqual([r['withinOneSecond'] for r in results], [0,1])
+                decode.assert_called_once()
+
     def test_seal_video_binding_and_private_result(self):
         with tempfile.TemporaryDirectory() as tmp:
             video=Path(tmp)/'video.mp4'
