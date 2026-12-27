@@ -6,6 +6,13 @@ const {createLiveRuntime}=require('./live-runtime');
 function attempts(serve){
  return [...(serve.restart?.previous.attempts??[]),...(serve.attempts??[serve])];
 }
+// stalledAt already requires a five-second absence of active play. Once
+// paused, give a delayed ending one more such window to settle. A documented
+// second serve or same-box restart can establish a new chain of observations.
+function disconnected(pending,launches,t){
+ return Boolean(pending && t!=null && t>=pending.pausedAt+5 &&
+   !launches.some(a=>a.start>pending.lastObservedAt && a.start<=t));
+}
 function estimateRigGame(device,{nearTeam,allowLowConfidence=true,allowMonoNet=false,departures=false}={}){
  const {start,end,mountSide,frames}=device;
  if(![0,1].includes(nearTeam)||!(Number.isFinite(start)&&Number.isFinite(end)&&end>start))throw Error('invalid game setup');
@@ -42,7 +49,8 @@ function estimateRigGame(device,{nearTeam,allowLowConfidence=true,allowMonoNet=f
     continue;
    }
    const base={id,ballId,t:q.t??q.start,readyAt:asOf,reason:q.reason};
-   const uncertain=q.winnerSide==null||!allowLowConfidence&&q.confidence==='low';
+   const unlinked=disconnected(pending,launches,q.t);
+   const uncertain=unlinked||q.winnerSide==null||!allowLowConfidence&&q.confidence==='low';
    const estimate=uncertain?{...base,kind:'unresolved_point'}:
     {...base,estimated:true,confirmed:false,scoreEligible:false,winnerSide:q.winnerSide,
      proof:[...new Set([...launches.flatMap(a=>[...a.rayIds,...a.preparationRayIds??[]]),...q.evidence.rayIds])]};
@@ -51,7 +59,8 @@ function estimateRigGame(device,{nearTeam,allowLowConfidence=true,allowMonoNet=f
    const board=rt.display().estimatedScore;
    const credited=board.pointCount===before.pointCount+1&&board.pointResults.at(-1)?.id===id;
    rallies.push({...q,readyAt:asOf,id,ballId,credited,reviewSuggested:uncertain||q.confidence==='low',
-    ...(pending?{coverageGap:{...pending,recoveredAt:credited?asOf:null}}:{}),
+    ...(pending?{coverageGap:{...pending,recoveredAt:credited?asOf:null,
+      ...(unlinked?{blockedBy:'ending_after_lost_coverage'}:{})}}:{}),
     displayPoints:board.displayPoints,games:board.games,status:board.status});
    pending=null;
   }
@@ -62,7 +71,7 @@ function estimateRigGame(device,{nearTeam,allowLowConfidence=true,allowMonoNet=f
   officialPoints:points,ordinaryPointCount:ordinaryScore.pointCount,confirmed:false,scoreEligible:false,
   complete:rallies.length>0&&rallies.every(p=>p.credited)&&estimatedScore.games[0]+estimatedScore.games[1]===1};
 }
-module.exports={estimateRigGame};
+module.exports={estimateRigGame,disconnected};
 if(require.main===module){
  const fs=require('node:fs');
  const [file,team,output,mode]=process.argv.slice(2);

@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {disconnected}=require('../engine/integration/rig-game');
+const gap={pausedAt:7,lastObservedAt:1.75};
+const serve=[{start:1}];
+assert.equal(disconnected(null,serve,122),false);
+assert.equal(disconnected(gap,serve,null),false);
+assert.equal(disconnected(gap,serve,1.7),false);
+assert.equal(disconnected(gap,serve,122),true);
+assert.equal(disconnected(gap,serve,11.99),false);
+assert.equal(disconnected(gap,serve,12),true);
+assert.equal(disconnected(gap,[...serve,{start:1.3}],122),true);
+assert.equal(disconnected(gap,[...serve,{start:125}],122),true);
+assert.equal(disconnected(gap,[...serve,{start:118}],122),false);
+console.log('Review gap: orphaned ending cannot repair a paused score.');
