@@ -41,10 +41,14 @@ class Pixels(unittest.TestCase):
             if size == (960,540):
                 self.assertTrue(np.all(a[:303,:672]==16))
                 self.assertNotEqual(a[303,671],16)
+                self.assertTrue(np.all(a[:162,1248:]==16))
+                self.assertNotEqual(a[162,1248],16)
             return a[::a.shape[0]//size[1],::a.shape[1]//size[0]]
         def candidates(now,older):
             self.assertTrue(np.all(now[1][:152,:336]==128))
             self.assertTrue(np.all(now[2][:152,:336]==128))
+            self.assertTrue(np.all(now[1][:81,624:]==128))
+            self.assertTrue(np.all(now[2][:81,624:]==128))
             self.assertEqual(now[0][250,450],older[0][250,450])
             return np.full(12,450),np.full(12,250)
         batches = []

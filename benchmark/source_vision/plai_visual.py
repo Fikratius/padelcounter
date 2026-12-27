@@ -2,12 +2,15 @@
 from math import ceil
 
 MASK = (0, 0, .35, .28)
+# Physical display mounted high on the right wall of the PLAI court.
+WALL = (.65, 0, .35, .15)
 
 
 def hide(image, value=0):
     """Erase the scoreboard on each native-resolution plane before resampling."""
     h, w = image.shape[:2]
     image[:ceil(h * MASK[3]), :ceil(w * MASK[2])] = value
+    image[:ceil(h * WALL[3]), int(w * WALL[0]):] = value
 
 
 def metadata():

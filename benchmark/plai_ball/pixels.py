@@ -14,8 +14,8 @@ BATCH = 128
 
 def _clock(duration, packets):
     # Last packet may cover less than one frame. 219 has 83,446 video packets
-    # over 2781.503033 s. Bound the two returned arrays to a one-hour recording.
-    if type(packets) is not int or packets < 2 or not isfinite(duration) or not 1 < duration <= 3600:
+    # over 2781.503033 s. Bound the two returned arrays to the four-hour cohort limit.
+    if type(packets) is not int or packets < 2 or not isfinite(duration) or not 1 < duration <= 4*3600:
         raise ValueError('invalid PLAI length')
     rates = (25, 30000/1001, 30, 50, 60000/1001, 60)
     hz = min(rates, key=lambda r: abs(packets-duration*r))

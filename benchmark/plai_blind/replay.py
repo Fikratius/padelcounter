@@ -19,6 +19,7 @@ WEIGHTS = Path(__file__).resolve().parents[1] / 'wpt_rallies/weights/context.jso
 HZ, H, W = 6, 90, 160
 # Only for the fixed PLAI end camera. Erase before temporal sampling or resizing.
 FILTER = ('drawbox=x=0:y=0:w=ceil(iw*0.35):h=ceil(ih*0.28):color=black:t=fill,'
+          'drawbox=x=floor(iw*0.65):y=0:w=iw:h=ceil(ih*0.15):color=black:t=fill,'
           'setpts=PTS-STARTPTS,fps=6,scale=160:90:flags=area,format=yuv444p')
 LOCAL = ['-protocol_whitelist', 'file,pipe', '-f', 'mov']
 
@@ -159,7 +160,7 @@ def proposals(stream, model, *, lagged=False, adaptive=False):
                 openTail=start is not None, windows=windows)
 
 
-def project(windows, rules, cuts):
+def project(windows, rules, cuts, *, change_ends=True):
     """Hypothesis only. Team 0 starts near. Stop stable team assignment after uncertainty."""
     state = ((0,0), (0,0), ('0','0'))
     near = 0
@@ -173,7 +174,9 @@ def project(windows, rules, cuts):
             before = state
             state = advance(state, team, golden=rules['format']=='golden')
             # Change ends after odd games in each set and every six tie-break points.
-            if before[1] == (6,6):
+            if not change_ends:
+                pass
+            elif before[1] == (6,6):
                 if state[0] != before[0] or sum(map(int,state[2])) % 6 == 0:
                     near = 1-near
             elif before[1] != state[1] and sum(before[1]) % 2 == 0:
