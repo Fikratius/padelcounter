@@ -1,0 +1,738 @@
+{
+  "schema": "swoosh-plai-masked-development-v1",
+  "testVideo": "456242219",
+  "sourceSha256": "4c876f5263ac353c921136c7cb80b699bf52a72791cea74e8c4180b5bd041086",
+  "duration": 2781.503033,
+  "videoFrames": 83446,
+  "overlayMask": [
+    0,
+    0,
+    0.35,
+    0.28
+  ],
+  "wallMask": [
+    0.65,
+    0,
+    0.35,
+    0.15
+  ],
+  "appearance": {
+    "confidence": 0.7845,
+    "fixedEndsLikely": true,
+    "longestUnclearRun": 7,
+    "method": "masked-foreground-palette-v1",
+    "reason": "stable_palette",
+    "reversedBlocks": 0,
+    "scoreEligible": false,
+    "stableBlocks": 142,
+    "switchLikely": false,
+    "teamMappingVerified": false,
+    "testedBlocks": 181,
+    "uncertainBlocks": 39
+  },
+  "audioUsed": false,
+  "fullReference": false,
+  "scoreCertified": false,
+  "promoted": false,
+  "rules": {
+    "format": "golden",
+    "setsToWin": 2,
+    "verified": false,
+    "zeroStartVerified": false
+  },
+  "localDecodeAfterForecastSeal": {
+    "samples": 5563,
+    "readableSamples": 4937,
+    "openingZeroCompatible": true,
+    "terminalTieGraphicCompatible": true,
+    "zeroStartVerified": false,
+    "finishVerified": false,
+    "referenceVerified": false,
+    "teamMappingVerified": false,
+    "complete": false,
+    "scoreEligible": false,
+    "scoreCertified": false,
+    "stableRuns": 155,
+    "localTransitions": 122,
+    "blankResets": 0,
+    "gaps": 6,
+    "unresolved": 10,
+    "goldenPoints": 8,
+    "tieBreakPoints": 10,
+    "setChanges": 0,
+    "suppressedRollbacks": 2
+  },
+  "baselines": {
+    "visualChangeCandidates": 136,
+    "stableGlyphSamples": 4839,
+    "templateClasses": 10,
+    "templateBankComplete": true,
+    "samples": 5563,
+    "readableSamples": 1913,
+    "stableRuns": 64,
+    "localTransitions": 47,
+    "longStaticRuns": 0,
+    "discontinuities": 3,
+    "illegalChanges": 9
+  },
+  "artifacts": {
+    "transfer": "stops-152.json",
+    "extended": "stops-152-extended.json"
+  },
+  "replays": {
+    "transfer": {
+      "abstentions": 90,
+      "agreedTeams": 55,
+      "blocked": null,
+      "distinctEndScores": 1514,
+      "far": 36,
+      "finishedStates": 2,
+      "near": 19,
+      "openTail": false,
+      "predictionSha256": "880b4b97fd91025042ff1efa81a99cc7c74fb2427a883210ac440bc0a69770a9",
+      "processedWindows": 145,
+      "scoreCertified": false,
+      "singleSideOnly": false,
+      "strictPrefix": 0,
+      "uniquePrefix": 0,
+      "windows": 145,
+      "review": {
+        "method": "plai-transfer-v1",
+        "changeEnds": false,
+        "predictionWindows": 145,
+        "minusOneToPlusFiveSeconds": 60,
+        "unmatchedTransitions": 62,
+        "unmatchedPredictions": 85,
+        "withinOneSecond": 21,
+        "numericControl": {
+          "shifts": 20,
+          "shiftMedian": 40.0,
+          "shiftMin": 29,
+          "shiftMax": 47,
+          "shiftsMeetingOrExceedingObserved": 0
+        },
+        "strictTeams": {
+          "predictedTeams": 0,
+          "matchedTeams": 0,
+          "matchedAbstentions": 60,
+          "fractionOfTransitions": 0.0,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 0
+          },
+          "team0Bottom": {
+            "agree": 0,
+            "disagree": 0
+          }
+        },
+        "fixedEnds": {
+          "verified": false,
+          "matchedSides": 26,
+          "nearTopAgree": 12,
+          "nearBottomAgree": 14
+        },
+        "conditionalTeams": {
+          "predictedTeams": 55,
+          "matchedTeams": 26,
+          "matchedAbstentions": 34,
+          "fractionOfTransitions": 0.21311,
+          "team0Top": {
+            "agree": 12,
+            "disagree": 14
+          },
+          "team0Bottom": {
+            "agree": 14,
+            "disagree": 12
+          }
+        },
+        "legacyNumeric": {
+          "minusOneToPlusFiveSeconds": 20,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 16.5,
+            "shiftMin": 9,
+            "shiftMax": 20,
+            "shiftsMeetingOrExceedingObserved": 1
+          }
+        },
+        "visualTimingOnly": {
+          "minusOneToPlusFiveSeconds": 65,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 43.5,
+            "shiftMin": 33,
+            "shiftMax": 51,
+            "shiftsMeetingOrExceedingObserved": 0
+          }
+        }
+      },
+      "source": "456242152",
+      "weakStops": 23,
+      "folds": [
+        {
+          "detections": 5,
+          "weakEnds": 12,
+          "withinTwoSeconds": 1
+        },
+        {
+          "detections": 8,
+          "weakEnds": 10,
+          "withinTwoSeconds": 3
+        }
+      ],
+      "winnerLabels": false
+    },
+    "extended": {
+      "abstentions": 97,
+      "agreedTeams": 51,
+      "blocked": null,
+      "distinctEndScores": 1376,
+      "far": 35,
+      "finishedStates": 2,
+      "near": 16,
+      "openTail": false,
+      "predictionSha256": "ba728a0710eca0a9c8def053e0bc68433edef11846c4a8d4d4553f33d0c3bd67",
+      "processedWindows": 148,
+      "scoreCertified": false,
+      "singleSideOnly": false,
+      "strictPrefix": 1,
+      "uniquePrefix": 1,
+      "windows": 148,
+      "review": {
+        "method": "plai-transfer-v1",
+        "changeEnds": false,
+        "predictionWindows": 148,
+        "minusOneToPlusFiveSeconds": 64,
+        "unmatchedTransitions": 58,
+        "unmatchedPredictions": 84,
+        "withinOneSecond": 20,
+        "numericControl": {
+          "shifts": 20,
+          "shiftMedian": 43.0,
+          "shiftMin": 32,
+          "shiftMax": 51,
+          "shiftsMeetingOrExceedingObserved": 0
+        },
+        "strictTeams": {
+          "predictedTeams": 1,
+          "matchedTeams": 0,
+          "matchedAbstentions": 64,
+          "fractionOfTransitions": 0.0,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 0
+          },
+          "team0Bottom": {
+            "agree": 0,
+            "disagree": 0
+          }
+        },
+        "fixedEnds": {
+          "verified": false,
+          "matchedSides": 25,
+          "nearTopAgree": 9,
+          "nearBottomAgree": 16
+        },
+        "conditionalTeams": {
+          "predictedTeams": 51,
+          "matchedTeams": 25,
+          "matchedAbstentions": 39,
+          "fractionOfTransitions": 0.20492,
+          "team0Top": {
+            "agree": 9,
+            "disagree": 16
+          },
+          "team0Bottom": {
+            "agree": 16,
+            "disagree": 9
+          }
+        },
+        "legacyNumeric": {
+          "minusOneToPlusFiveSeconds": 21,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 16.0,
+            "shiftMin": 12,
+            "shiftMax": 24,
+            "shiftsMeetingOrExceedingObserved": 2
+          }
+        },
+        "visualTimingOnly": {
+          "minusOneToPlusFiveSeconds": 68,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 45.5,
+            "shiftMin": 37,
+            "shiftMax": 55,
+            "shiftsMeetingOrExceedingObserved": 0
+          }
+        }
+      },
+      "source": "456242152",
+      "weakStops": 57,
+      "folds": [
+        {
+          "detections": 18,
+          "weakEnds": 12,
+          "withinTwoSeconds": 6
+        },
+        {
+          "detections": 16,
+          "weakEnds": 10,
+          "withinTwoSeconds": 6
+        },
+        {
+          "detections": 10,
+          "weakEnds": 7,
+          "withinTwoSeconds": 2
+        },
+        {
+          "detections": 17,
+          "weakEnds": 10,
+          "withinTwoSeconds": 4
+        },
+        {
+          "detections": 22,
+          "weakEnds": 16,
+          "withinTwoSeconds": 10
+        }
+      ],
+      "winnerLabels": false
+    },
+    "drive": {
+      "abstentions": 68,
+      "agreedTeams": 131,
+      "blocked": null,
+      "distinctEndScores": 315,
+      "far": 52,
+      "finishedStates": 2,
+      "near": 79,
+      "openTail": false,
+      "predictionSha256": "aaafcbc48ff8977dc41fcbea8565b8db5f74dde5dbc0f4d8cab5e7a9aea3f766",
+      "processedWindows": 199,
+      "scoreCertified": false,
+      "singleSideOnly": false,
+      "strictPrefix": 0,
+      "uniquePrefix": 0,
+      "windows": 199,
+      "review": {
+        "method": "plai-drive-v1",
+        "changeEnds": false,
+        "predictionWindows": 199,
+        "minusOneToPlusFiveSeconds": 55,
+        "unmatchedTransitions": 67,
+        "unmatchedPredictions": 144,
+        "withinOneSecond": 10,
+        "numericControl": {
+          "shifts": 20,
+          "shiftMedian": 51.0,
+          "shiftMin": 38,
+          "shiftMax": 61,
+          "shiftsMeetingOrExceedingObserved": 7
+        },
+        "strictTeams": {
+          "predictedTeams": 0,
+          "matchedTeams": 0,
+          "matchedAbstentions": 55,
+          "fractionOfTransitions": 0.0,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 0
+          },
+          "team0Bottom": {
+            "agree": 0,
+            "disagree": 0
+          }
+        },
+        "fixedEnds": {
+          "verified": false,
+          "matchedSides": 28,
+          "nearTopAgree": 12,
+          "nearBottomAgree": 16
+        },
+        "conditionalTeams": {
+          "predictedTeams": 131,
+          "matchedTeams": 28,
+          "matchedAbstentions": 27,
+          "fractionOfTransitions": 0.22951,
+          "team0Top": {
+            "agree": 12,
+            "disagree": 16
+          },
+          "team0Bottom": {
+            "agree": 16,
+            "disagree": 12
+          }
+        },
+        "legacyNumeric": {
+          "minusOneToPlusFiveSeconds": 19,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 19.5,
+            "shiftMin": 8,
+            "shiftMax": 25,
+            "shiftsMeetingOrExceedingObserved": 14
+          }
+        },
+        "visualTimingOnly": {
+          "minusOneToPlusFiveSeconds": 62,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 56.5,
+            "shiftMin": 43,
+            "shiftMax": 64,
+            "shiftsMeetingOrExceedingObserved": 1
+          }
+        }
+      }
+    },
+    "joint": {
+      "abstentions": 4,
+      "agreedTeams": 48,
+      "blocked": "after_match_end",
+      "distinctEndScores": null,
+      "far": 67,
+      "finishedStates": null,
+      "near": 0,
+      "openTail": false,
+      "predictionSha256": "2360603592e0e27681df1246cc46633ed68bc85b1a733bb9bab626069a3a9a64",
+      "processedWindows": 51,
+      "scoreCertified": false,
+      "singleSideOnly": true,
+      "strictPrefix": 1,
+      "uniquePrefix": 1,
+      "windows": 71,
+      "review": {
+        "method": "plai-joint-v1",
+        "changeEnds": false,
+        "predictionWindows": 71,
+        "minusOneToPlusFiveSeconds": 26,
+        "unmatchedTransitions": 96,
+        "unmatchedPredictions": 45,
+        "withinOneSecond": 10,
+        "numericControl": {
+          "shifts": 20,
+          "shiftMedian": 19.0,
+          "shiftMin": 14,
+          "shiftMax": 25,
+          "shiftsMeetingOrExceedingObserved": 0
+        },
+        "strictTeams": {
+          "predictedTeams": 1,
+          "matchedTeams": 0,
+          "matchedAbstentions": 26,
+          "fractionOfTransitions": 0.0,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 0
+          },
+          "team0Bottom": {
+            "agree": 0,
+            "disagree": 0
+          }
+        },
+        "fixedEnds": {
+          "verified": false,
+          "matchedSides": 24,
+          "nearTopAgree": 12,
+          "nearBottomAgree": 12
+        },
+        "conditionalTeams": {
+          "predictedTeams": 48,
+          "matchedTeams": 16,
+          "matchedAbstentions": 10,
+          "fractionOfTransitions": 0.13115,
+          "team0Top": {
+            "agree": 8,
+            "disagree": 8
+          },
+          "team0Bottom": {
+            "agree": 8,
+            "disagree": 8
+          }
+        },
+        "legacyNumeric": {
+          "minusOneToPlusFiveSeconds": 10,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 7.0,
+            "shiftMin": 2,
+            "shiftMax": 11,
+            "shiftsMeetingOrExceedingObserved": 3
+          }
+        },
+        "visualTimingOnly": {
+          "minusOneToPlusFiveSeconds": 29,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 21.0,
+            "shiftMin": 15,
+            "shiftMax": 28,
+            "shiftsMeetingOrExceedingObserved": 0
+          }
+        }
+      }
+    },
+    "rally": {
+      "abstentions": 47,
+      "agreedTeams": 98,
+      "blocked": null,
+      "distinctEndScores": 996,
+      "far": 44,
+      "finishedStates": 4,
+      "near": 54,
+      "openTail": false,
+      "predictionSha256": "3de08b49dce4461c0c038d29b7408756a2ce9870b68af85c5501e8c2ba66e132",
+      "processedWindows": 145,
+      "scoreCertified": false,
+      "singleSideOnly": false,
+      "strictPrefix": 3,
+      "uniquePrefix": 3,
+      "windows": 145,
+      "review": {
+        "method": "plai-rally-v1",
+        "changeEnds": false,
+        "predictionWindows": 145,
+        "minusOneToPlusFiveSeconds": 40,
+        "unmatchedTransitions": 82,
+        "unmatchedPredictions": 105,
+        "withinOneSecond": 8,
+        "numericControl": {
+          "shifts": 20,
+          "shiftMedian": 39.5,
+          "shiftMin": 30,
+          "shiftMax": 46,
+          "shiftsMeetingOrExceedingObserved": 10
+        },
+        "strictTeams": {
+          "predictedTeams": 3,
+          "matchedTeams": 0,
+          "matchedAbstentions": 40,
+          "fractionOfTransitions": 0.0,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 0
+          },
+          "team0Bottom": {
+            "agree": 0,
+            "disagree": 0
+          }
+        },
+        "fixedEnds": {
+          "verified": false,
+          "matchedSides": 21,
+          "nearTopAgree": 10,
+          "nearBottomAgree": 11
+        },
+        "conditionalTeams": {
+          "predictedTeams": 98,
+          "matchedTeams": 21,
+          "matchedAbstentions": 19,
+          "fractionOfTransitions": 0.17213,
+          "team0Top": {
+            "agree": 10,
+            "disagree": 11
+          },
+          "team0Bottom": {
+            "agree": 11,
+            "disagree": 10
+          }
+        },
+        "legacyNumeric": {
+          "minusOneToPlusFiveSeconds": 15,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 16.0,
+            "shiftMin": 8,
+            "shiftMax": 23,
+            "shiftsMeetingOrExceedingObserved": 13
+          }
+        },
+        "visualTimingOnly": {
+          "minusOneToPlusFiveSeconds": 45,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 43.0,
+            "shiftMin": 34,
+            "shiftMax": 49,
+            "shiftsMeetingOrExceedingObserved": 9
+          }
+        }
+      }
+    },
+    "react": {
+      "abstentions": 177,
+      "agreedTeams": 4,
+      "blocked": null,
+      "distinctEndScores": 2431,
+      "far": 4,
+      "finishedStates": 4,
+      "near": 0,
+      "openTail": false,
+      "predictionSha256": "443fd2845a57c6235eda6a29bf598d72ad9ce3acb968c596f227bc95b01f0e08",
+      "processedWindows": 181,
+      "scoreCertified": false,
+      "singleSideOnly": true,
+      "strictPrefix": 0,
+      "uniquePrefix": 0,
+      "windows": 181,
+      "review": {
+        "method": "plai-react-v1",
+        "changeEnds": false,
+        "predictionWindows": 181,
+        "minusOneToPlusFiveSeconds": 50,
+        "unmatchedTransitions": 72,
+        "unmatchedPredictions": 131,
+        "withinOneSecond": 12,
+        "numericControl": {
+          "shifts": 20,
+          "shiftMedian": 48.5,
+          "shiftMin": 37,
+          "shiftMax": 55,
+          "shiftsMeetingOrExceedingObserved": 9
+        },
+        "strictTeams": {
+          "predictedTeams": 0,
+          "matchedTeams": 0,
+          "matchedAbstentions": 50,
+          "fractionOfTransitions": 0.0,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 0
+          },
+          "team0Bottom": {
+            "agree": 0,
+            "disagree": 0
+          }
+        },
+        "fixedEnds": {
+          "verified": false,
+          "matchedSides": 1,
+          "nearTopAgree": 0,
+          "nearBottomAgree": 1
+        },
+        "conditionalTeams": {
+          "predictedTeams": 4,
+          "matchedTeams": 1,
+          "matchedAbstentions": 49,
+          "fractionOfTransitions": 0.0082,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 1
+          },
+          "team0Bottom": {
+            "agree": 1,
+            "disagree": 0
+          }
+        },
+        "legacyNumeric": {
+          "minusOneToPlusFiveSeconds": 14,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 19.0,
+            "shiftMin": 13,
+            "shiftMax": 24,
+            "shiftsMeetingOrExceedingObserved": 19
+          }
+        },
+        "visualTimingOnly": {
+          "minusOneToPlusFiveSeconds": 56,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 53.5,
+            "shiftMin": 41,
+            "shiftMax": 61,
+            "shiftsMeetingOrExceedingObserved": 8
+          }
+        }
+      }
+    },
+    "tempo": {
+      "abstentions": 12,
+      "agreedTeams": 48,
+      "blocked": "after_match_end",
+      "distinctEndScores": null,
+      "far": 169,
+      "finishedStates": null,
+      "near": 0,
+      "openTail": false,
+      "predictionSha256": "89d2580a2fe08f955a6b8376ae1199ebeff9ef2eef84223fe5bfb174c5f67152",
+      "processedWindows": 52,
+      "scoreCertified": false,
+      "singleSideOnly": true,
+      "strictPrefix": 3,
+      "uniquePrefix": 3,
+      "windows": 181,
+      "review": {
+        "method": "plai-tempo-v1",
+        "changeEnds": false,
+        "predictionWindows": 181,
+        "minusOneToPlusFiveSeconds": 50,
+        "unmatchedTransitions": 72,
+        "unmatchedPredictions": 131,
+        "withinOneSecond": 12,
+        "numericControl": {
+          "shifts": 20,
+          "shiftMedian": 48.5,
+          "shiftMin": 37,
+          "shiftMax": 55,
+          "shiftsMeetingOrExceedingObserved": 9
+        },
+        "strictTeams": {
+          "predictedTeams": 3,
+          "matchedTeams": 0,
+          "matchedAbstentions": 50,
+          "fractionOfTransitions": 0.0,
+          "team0Top": {
+            "agree": 0,
+            "disagree": 0
+          },
+          "team0Bottom": {
+            "agree": 0,
+            "disagree": 0
+          }
+        },
+        "fixedEnds": {
+          "verified": false,
+          "matchedSides": 48,
+          "nearTopAgree": 23,
+          "nearBottomAgree": 25
+        },
+        "conditionalTeams": {
+          "predictedTeams": 48,
+          "matchedTeams": 14,
+          "matchedAbstentions": 36,
+          "fractionOfTransitions": 0.11475,
+          "team0Top": {
+            "agree": 6,
+            "disagree": 8
+          },
+          "team0Bottom": {
+            "agree": 8,
+            "disagree": 6
+          }
+        },
+        "legacyNumeric": {
+          "minusOneToPlusFiveSeconds": 14,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 19.0,
+            "shiftMin": 13,
+            "shiftMax": 24,
+            "shiftsMeetingOrExceedingObserved": 19
+          }
+        },
+        "visualTimingOnly": {
+          "minusOneToPlusFiveSeconds": 56,
+          "control": {
+            "shifts": 20,
+            "shiftMedian": 53.5,
+            "shiftMin": 41,
+            "shiftMax": 61,
+            "shiftsMeetingOrExceedingObserved": 8
+          }
+        }
+      }
+    }
+  }
+}
