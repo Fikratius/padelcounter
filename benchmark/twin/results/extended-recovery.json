@@ -116,6 +116,63 @@
         "bridges": 0,
         "bridgedEstimates": 0
       }
+    },
+    {
+      "name": "frozen-28",
+      "before": {
+        "bearingHandoffs": 0,
+        "sameSideGaps": 0,
+        "ticks": 0,
+        "linkedCrossings": 0,
+        "linkedFlights": 0,
+        "flowContinuations": 0,
+        "reasons": {},
+        "frames": 12891,
+        "starts": 2,
+        "serves": 9,
+        "retries": 2,
+        "handoffs": 0,
+        "floorBounces": 3,
+        "pairedBounces": 1,
+        "reviews": 2,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 269,
+        "refittedFrames": 3,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      },
+      "after": {
+        "bearingHandoffs": 1,
+        "sameSideGaps": 0,
+        "ticks": 4,
+        "linkedCrossings": 1,
+        "linkedFlights": 0,
+        "flowContinuations": 0,
+        "reasons": {
+          "inconsistent_flight": 10,
+          "conditional_clear_crossing": 1,
+          "heldout_rejected": 3,
+          "weak_depth": 9,
+          "uncertain_tape_clearance": 1
+        },
+        "frames": 12891,
+        "starts": 2,
+        "serves": 9,
+        "retries": 2,
+        "handoffs": 1,
+        "floorBounces": 3,
+        "pairedBounces": 1,
+        "reviews": 2,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 269,
+        "refittedFrames": 3,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      }
     }
   ]
 }
