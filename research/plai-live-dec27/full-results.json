@@ -1,0 +1,773 @@
+{
+  "source": "PLAI 456242219",
+  "audioUsed": false,
+  "scoreEligible": false,
+  "physicalCapture": false,
+  "mountedReplay": true,
+  "renderTicks": 139081,
+  "sourcePositions": 5824,
+  "additionalBallHypotheses": 1634,
+  "withBall": 10365,
+  "development": {
+    "fitSha256": "21357b606e6715188754aaaaf2b0471bb4ac3e3a1018a07904d28620f416ce99",
+    "baseSha256": "d636769e3aa58ac00d13a770e1e4a3999b1833ca337f92e941903abb8e151291",
+    "training": {
+      "152": {
+        "total": 9,
+        "near": 1,
+        "answered": 9,
+        "correct": 5
+      },
+      "154": {
+        "total": 20,
+        "near": 9,
+        "answered": 20,
+        "correct": 11
+      },
+      "232": {
+        "total": 8,
+        "near": 2,
+        "answered": 8,
+        "correct": 6
+      }
+    },
+    "timing": {
+      "152": [
+        3,
+        0,
+        0
+      ],
+      "154": [
+        7,
+        6,
+        6
+      ],
+      "232": [
+        3,
+        5,
+        6
+      ],
+      "152-600": [
+        6,
+        5,
+        4
+      ],
+      "154-570": [
+        6,
+        10,
+        9
+      ],
+      "232-1080": [
+        3,
+        2,
+        1
+      ]
+    }
+  },
+  "localization": {
+    "schema": "twin-localization-v1",
+    "scoreEligible": false,
+    "physicalCapture": false,
+    "sha256": {
+      "sealed.json": "f5ea3b8417a52adbfecc5e37acc8a60e669da21f31293d6f01a83577ba998aaf",
+      "pixels/video.json": "65187d3ef46cb0cab5d2c77d2b9dc92362f483a19499998293e3b2f7a4014c56",
+      "tracks.jsonl": "96291e6ef17767d2f6a581cf724bda1bd31c01e84aa519f857eb931cb7f48f13",
+      "cnn.jsonl": "be1855360a32b6098ae84ffeb063ac062365ff7c330fecbd0f0590d0349f1312",
+      "filtered/sealed.json": "1b1f6a0297b468323360acbb98e80595b8883d56aa187446e4a016d4d74478fc",
+      "pixels/clock.json": "bb606a05b57f20061872bd0fcc08ffbf49ea4a5bed3b69305dbc5211b990d498",
+      "pixels/C1.mp4": "506160ea5861d3f2ba0944529a3c356a38aa1149ffd4815fa7cb6f55f0bf56b0",
+      "pixels/C2.mp4": "e1d5e129f54607ab848aa8cd395e25cfcbb72f067bb59669e767f304892e0aff",
+      "pixels/C3.mp4": "f75e4b960d9cd24455de6aba44b22e4502a6b39acb731c6c8d4950badf02032e",
+      "pixels/C4.mp4": "7ca1ddf072c1c2b725efa2da35c4ddb482cfe253fca02bb65f6920f90f13d8aa",
+      "filtered/tracks.jsonl": "c93e5ccfb7ddeb589f2fbc57818bef530ba444370fa1d67d03f5e5f71c40fea7",
+      "rendered/truth.json": "b72fd1fc4eeec6e861aad78145daa42daa42326b599801b80655a14c5ff01567"
+    },
+    "tracksSealed": true,
+    "cnnSealed": false,
+    "tolerancePx": "max(3, 0.55 * diameterPx)",
+    "minVisibility": 0.4,
+    "before": {
+      "aggregate": {
+        "frames": 556324,
+        "visible": 15923,
+        "predicted": 26905,
+        "correct": 14238,
+        "precision": 0.5291953168556031,
+        "recall": 0.8941782327450857,
+        "f1": 0.6648921266461194,
+        "falsePositive": 12667,
+        "falseNoSource": 11676,
+        "falseByReason": {
+          "no_source": 11676,
+          "fov": 900,
+          "actor": 55,
+          "mesh": 3,
+          "rim": 3,
+          "off_target": 30
+        },
+        "missed": 1685,
+        "missedNoPrediction": 1655
+      },
+      "cameras": {
+        "C1": {
+          "frames": 139081,
+          "visible": 6464,
+          "predicted": 7682,
+          "correct": 5738,
+          "precision": 0.7469409008070815,
+          "recall": 0.8876856435643564,
+          "f1": 0.8112540647532871,
+          "falsePositive": 1944,
+          "falseNoSource": 1843,
+          "falseByReason": {
+            "no_source": 1843,
+            "fov": 75,
+            "actor": 13,
+            "mesh": 2,
+            "off_target": 11
+          },
+          "missed": 726,
+          "missedNoPrediction": 715
+        },
+        "C2": {
+          "frames": 139081,
+          "visible": 5640,
+          "predicted": 6805,
+          "correct": 4878,
+          "precision": 0.7168258633357825,
+          "recall": 0.8648936170212767,
+          "f1": 0.7839292888710325,
+          "falsePositive": 1927,
+          "falseNoSource": 1795,
+          "falseByReason": {
+            "no_source": 1795,
+            "actor": 17,
+            "fov": 104,
+            "rim": 1,
+            "mesh": 1,
+            "off_target": 9
+          },
+          "missed": 762,
+          "missedNoPrediction": 753
+        },
+        "C3": {
+          "frames": 139081,
+          "visible": 2070,
+          "predicted": 6639,
+          "correct": 1950,
+          "precision": 0.2937189335743335,
+          "recall": 0.9420289855072463,
+          "f1": 0.44781260764726144,
+          "falsePositive": 4689,
+          "falseNoSource": 4316,
+          "falseByReason": {
+            "no_source": 4316,
+            "fov": 356,
+            "actor": 13,
+            "off_target": 4
+          },
+          "missed": 120,
+          "missedNoPrediction": 116
+        },
+        "C4": {
+          "frames": 139081,
+          "visible": 1749,
+          "predicted": 5779,
+          "correct": 1672,
+          "precision": 0.28932341235507875,
+          "recall": 0.9559748427672956,
+          "f1": 0.4442082890541977,
+          "falsePositive": 4107,
+          "falseNoSource": 3722,
+          "falseByReason": {
+            "no_source": 3722,
+            "fov": 365,
+            "actor": 12,
+            "rim": 2,
+            "off_target": 6
+          },
+          "missed": 77,
+          "missedNoPrediction": 71
+        }
+      },
+      "ticks": {
+        "total": 139081,
+        "noSource": 128716,
+        "visible": 9084,
+        "predicted": 18106,
+        "correct": 8392,
+        "falseNoSource": 9519,
+        "pairedVisible": 6839,
+        "pairedCorrect": 5846
+      }
+    },
+    "after": {
+      "aggregate": {
+        "frames": 556324,
+        "visible": 15923,
+        "predicted": 27870,
+        "correct": 14625,
+        "precision": 0.5247578040904198,
+        "recall": 0.9184826979840482,
+        "f1": 0.6679149635786541,
+        "falsePositive": 13245,
+        "falseNoSource": 12176,
+        "falseByReason": {
+          "no_source": 12176,
+          "fov": 933,
+          "actor": 81,
+          "mesh": 3,
+          "rim": 3,
+          "off_target": 49
+        },
+        "missed": 1298,
+        "missedNoPrediction": 1249
+      },
+      "cameras": {
+        "C1": {
+          "frames": 139081,
+          "visible": 6464,
+          "predicted": 7999,
+          "correct": 5904,
+          "precision": 0.7380922615326916,
+          "recall": 0.9133663366336634,
+          "f1": 0.8164281269446173,
+          "falsePositive": 2095,
+          "falseNoSource": 1979,
+          "falseByReason": {
+            "no_source": 1979,
+            "fov": 75,
+            "actor": 23,
+            "mesh": 2,
+            "off_target": 16
+          },
+          "missed": 560,
+          "missedNoPrediction": 544
+        },
+        "C2": {
+          "frames": 139081,
+          "visible": 5640,
+          "predicted": 7121,
+          "correct": 5065,
+          "precision": 0.7112765061086926,
+          "recall": 0.8980496453900709,
+          "f1": 0.7938249353498942,
+          "falsePositive": 2056,
+          "falseNoSource": 1913,
+          "falseByReason": {
+            "no_source": 1913,
+            "actor": 18,
+            "fov": 104,
+            "rim": 1,
+            "mesh": 1,
+            "off_target": 19
+          },
+          "missed": 575,
+          "missedNoPrediction": 556
+        },
+        "C3": {
+          "frames": 139081,
+          "visible": 2070,
+          "predicted": 6774,
+          "correct": 1971,
+          "precision": 0.29096545615589015,
+          "recall": 0.9521739130434783,
+          "f1": 0.44572591587516963,
+          "falsePositive": 4803,
+          "falseNoSource": 4411,
+          "falseByReason": {
+            "no_source": 4411,
+            "fov": 365,
+            "actor": 21,
+            "off_target": 6
+          },
+          "missed": 99,
+          "missedNoPrediction": 93
+        },
+        "C4": {
+          "frames": 139081,
+          "visible": 1749,
+          "predicted": 5976,
+          "correct": 1685,
+          "precision": 0.2819611780455154,
+          "recall": 0.9634076615208691,
+          "f1": 0.4362459546925566,
+          "falsePositive": 4291,
+          "falseNoSource": 3873,
+          "falseByReason": {
+            "no_source": 3873,
+            "fov": 389,
+            "actor": 19,
+            "rim": 2,
+            "off_target": 8
+          },
+          "missed": 64,
+          "missedNoPrediction": 56
+        }
+      },
+      "ticks": {
+        "total": 139081,
+        "noSource": 128716,
+        "visible": 9084,
+        "predicted": 18564,
+        "correct": 8531,
+        "falseNoSource": 9815,
+        "pairedVisible": 6839,
+        "pairedCorrect": 6094
+      }
+    },
+    "filtered": {
+      "aggregate": {
+        "frames": 556324,
+        "visible": 15923,
+        "predicted": 20664,
+        "correct": 14357,
+        "precision": 0.6947831978319783,
+        "recall": 0.9016516988004772,
+        "f1": 0.7848142782955695,
+        "falsePositive": 6307,
+        "falseNoSource": 5744,
+        "falseByReason": {
+          "fov": 474,
+          "no_source": 5744,
+          "actor": 54,
+          "off_target": 35
+        },
+        "missed": 1566,
+        "missedNoPrediction": 1531
+      },
+      "cameras": {
+        "C1": {
+          "frames": 139081,
+          "visible": 6464,
+          "predicted": 6419,
+          "correct": 5777,
+          "precision": 0.8999844212494158,
+          "recall": 0.8937190594059405,
+          "f1": 0.8968407979507879,
+          "falsePositive": 642,
+          "falseNoSource": 577,
+          "falseByReason": {
+            "no_source": 577,
+            "fov": 40,
+            "actor": 15,
+            "off_target": 10
+          },
+          "missed": 687,
+          "missedNoPrediction": 677
+        },
+        "C2": {
+          "frames": 139081,
+          "visible": 5640,
+          "predicted": 5530,
+          "correct": 4955,
+          "precision": 0.8960216998191681,
+          "recall": 0.8785460992907801,
+          "f1": 0.8871978513876455,
+          "falsePositive": 575,
+          "falseNoSource": 509,
+          "falseByReason": {
+            "no_source": 509,
+            "actor": 9,
+            "fov": 45,
+            "off_target": 12
+          },
+          "missed": 685,
+          "missedNoPrediction": 673
+        },
+        "C3": {
+          "frames": 139081,
+          "visible": 2070,
+          "predicted": 4726,
+          "correct": 1958,
+          "precision": 0.4143038510368176,
+          "recall": 0.9458937198067633,
+          "f1": 0.5762213066509712,
+          "falsePositive": 2768,
+          "falseNoSource": 2553,
+          "falseByReason": {
+            "fov": 195,
+            "no_source": 2553,
+            "actor": 14,
+            "off_target": 6
+          },
+          "missed": 112,
+          "missedNoPrediction": 106
+        },
+        "C4": {
+          "frames": 139081,
+          "visible": 1749,
+          "predicted": 3989,
+          "correct": 1667,
+          "precision": 0.4178992228628729,
+          "recall": 0.9531160663236135,
+          "f1": 0.5810386894388289,
+          "falsePositive": 2322,
+          "falseNoSource": 2105,
+          "falseByReason": {
+            "no_source": 2105,
+            "fov": 194,
+            "actor": 16,
+            "off_target": 7
+          },
+          "missed": 82,
+          "missedNoPrediction": 75
+        }
+      },
+      "ticks": {
+        "total": 139081,
+        "noSource": 128716,
+        "visible": 9084,
+        "predicted": 12888,
+        "correct": 8398,
+        "falseNoSource": 4377,
+        "pairedVisible": 6839,
+        "pairedCorrect": 5959
+      }
+    }
+  },
+  "intake079": {
+    "seconds": 2974.603033,
+    "reviewSamples": 1440,
+    "pointsWithWinner": 9,
+    "uncertain": 1,
+    "firstFault": 1,
+    "usedForFit": false
+  },
+  "whole": {
+    "seal": "f5ea3b8417a52adbfecc5e37acc8a60e669da21f31293d6f01a83577ba998aaf",
+    "inputs": {
+      "audioUsed": false,
+      "calibration": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+      "detector": "e68c7458dea479caef5825f6c64d651d6746176ece2c9e2ec0a5f5c9308d79c5",
+      "geometry": "ee2377a1032e57501c11d35486bd5928bede27aec1d9d3169ad5af5659b42315",
+      "physicalCapture": false,
+      "pose": "69fb68a48eb151ab43e4d0f2231857b8327dd864e0581c93944b7f311cbd0330",
+      "source": "4c876f5263ac353c921136c7cb80b699bf52a72791cea74e8c4180b5bd041086"
+    },
+    "referee": {
+      "first": 0,
+      "last": 2781.42,
+      "frames": 139072,
+      "observed": 14185,
+      "exchanges": 1,
+      "verifiedPoints": 0,
+      "fit": {
+        "scans": 51,
+        "bounces": 1,
+        "doubleBounce": 0,
+        "breaks": 2586
+      },
+      "complete": false
+    },
+    "proposals": {
+      "base": {
+        "abstained": 22,
+        "dense": 13887,
+        "denseSha256": "b0b9937fabf5dcbe5e93d1f8fd8a3cae2760b13c832146b062da3b4a8142af9d",
+        "eventsSha256": "f5c66ce89a9e88408b18e4b835e7dde35075c8d94997babf1a17a47001d85396",
+        "fixedEnds": {
+          "games": [
+            0,
+            0
+          ],
+          "pointCount": 0,
+          "points": [
+            "0",
+            "0"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "graphicDiagnostic": {
+          "answered": 55,
+          "changes": 122,
+          "control": {
+            "shiftMax": 63,
+            "shiftMedian": 48.5,
+            "shiftMin": 38,
+            "shifts": 20,
+            "shiftsMeetingOrExceedingObserved": 1
+          },
+          "matched": 60,
+          "nearBottom": 31,
+          "nearTop": 24
+        },
+        "promoted": false,
+        "proposals": 181,
+        "scoreEligible": false,
+        "standardSwitches": {
+          "games": [
+            0,
+            0
+          ],
+          "pointCount": 0,
+          "points": [
+            "0",
+            "0"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "visual": {
+          "automatic": {
+            "alwaysFar": 0,
+            "alwaysNear": 1,
+            "answered": 1,
+            "correct": 1,
+            "matched": 2
+          },
+          "known": 9,
+          "timeGiven": {
+            "alwaysFar": 2,
+            "alwaysNear": 5,
+            "answered": 7,
+            "correct": 4,
+            "matched": 9
+          }
+        }
+      },
+      "added": {
+        "abstained": 4,
+        "dense": 13887,
+        "denseSha256": "424e32cf922f13731640ccbf6054fbca33df94fd6a47bfc9409569a4ff1f186c",
+        "eventsSha256": "c26f9a503fb604d8a0f58abb52bc3dfd8d3430f67a9784a2ff433bc290ea4799",
+        "fixedEnds": {
+          "games": [
+            1,
+            0
+          ],
+          "pointCount": 9,
+          "points": [
+            "15",
+            "30"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "graphicDiagnostic": {
+          "answered": 54,
+          "changes": 122,
+          "control": {
+            "shiftMax": 54,
+            "shiftMedian": 44.0,
+            "shiftMin": 31,
+            "shifts": 20,
+            "shiftsMeetingOrExceedingObserved": 0
+          },
+          "matched": 55,
+          "nearBottom": 28,
+          "nearTop": 26
+        },
+        "promoted": false,
+        "proposals": 168,
+        "scoreEligible": false,
+        "standardSwitches": {
+          "games": [
+            1,
+            0
+          ],
+          "pointCount": 9,
+          "points": [
+            "30",
+            "15"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "visual": {
+          "automatic": {
+            "alwaysFar": 0,
+            "alwaysNear": 1,
+            "answered": 1,
+            "correct": 1,
+            "matched": 1
+          },
+          "known": 9,
+          "timeGiven": {
+            "alwaysFar": 2,
+            "alwaysNear": 5,
+            "answered": 7,
+            "correct": 3,
+            "matched": 9
+          }
+        }
+      }
+    },
+    "display": {
+      "published": 360.16,
+      "awarded": 0,
+      "status": "review",
+      "reason": "exchange_timeout_without_outcome"
+    }
+  },
+  "support": {
+    "seal": "1b1f6a0297b468323360acbb98e80595b8883d56aa187446e4a016d4d74478fc",
+    "inputs": {
+      "audioUsed": false,
+      "calibration": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+      "detector": "e68c7458dea479caef5825f6c64d651d6746176ece2c9e2ec0a5f5c9308d79c5",
+      "geometry": "ee2377a1032e57501c11d35486bd5928bede27aec1d9d3169ad5af5659b42315",
+      "parent": "96291e6ef17767d2f6a581cf724bda1bd31c01e84aa519f857eb931cb7f48f13",
+      "physicalCapture": false,
+      "pose": "69fb68a48eb151ab43e4d0f2231857b8327dd864e0581c93944b7f311cbd0330",
+      "source": "4c876f5263ac353c921136c7cb80b699bf52a72791cea74e8c4180b5bd041086",
+      "supportFilter": "past-80ms-v1"
+    },
+    "referee": {
+      "first": 0,
+      "last": 2781.42,
+      "frames": 139072,
+      "observed": 11367,
+      "exchanges": 1,
+      "verifiedPoints": 0,
+      "fit": {
+        "scans": 48,
+        "bounces": 1,
+        "doubleBounce": 0,
+        "breaks": 1564
+      },
+      "complete": false
+    },
+    "proposals": {
+      "base": {
+        "abstained": 27,
+        "dense": 13887,
+        "denseSha256": "d190b223f9e2b2fafa5cbd345819aef912a6b552938dfeee4c74cda130157928",
+        "eventsSha256": "37b204f6f9bbc4e4e4bef619a3aa8f39c614f86633472e19abb79fde71bfd3c6",
+        "fixedEnds": {
+          "games": [
+            0,
+            0
+          ],
+          "pointCount": 2,
+          "points": [
+            "15",
+            "15"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "graphicDiagnostic": {
+          "answered": 56,
+          "changes": 122,
+          "control": {
+            "shiftMax": 57,
+            "shiftMedian": 45.0,
+            "shiftMin": 38,
+            "shifts": 20,
+            "shiftsMeetingOrExceedingObserved": 0
+          },
+          "matched": 61,
+          "nearBottom": 28,
+          "nearTop": 28
+        },
+        "promoted": false,
+        "proposals": 177,
+        "scoreEligible": false,
+        "standardSwitches": {
+          "games": [
+            0,
+            0
+          ],
+          "pointCount": 2,
+          "points": [
+            "15",
+            "15"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "visual": {
+          "automatic": {
+            "alwaysFar": 0,
+            "alwaysNear": 1,
+            "answered": 1,
+            "correct": 1,
+            "matched": 2
+          },
+          "known": 9,
+          "timeGiven": {
+            "alwaysFar": 2,
+            "alwaysNear": 4,
+            "answered": 6,
+            "correct": 4,
+            "matched": 9
+          }
+        }
+      },
+      "added": {
+        "abstained": 9,
+        "dense": 13887,
+        "denseSha256": "29396cf6dad1ce24901db3503e450990c7e0a8057d2c48e6b82b11504154eb72",
+        "eventsSha256": "4467781c5b95493f9813b33bc8e236fc24b6d4afaf4e1ede25d6d8be20f0d09c",
+        "fixedEnds": {
+          "games": [
+            1,
+            0
+          ],
+          "pointCount": 9,
+          "points": [
+            "0",
+            "40"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "graphicDiagnostic": {
+          "answered": 57,
+          "changes": 122,
+          "control": {
+            "shiftMax": 56,
+            "shiftMedian": 44.0,
+            "shiftMin": 33,
+            "shifts": 20,
+            "shiftsMeetingOrExceedingObserved": 0
+          },
+          "matched": 58,
+          "nearBottom": 32,
+          "nearTop": 25
+        },
+        "promoted": false,
+        "proposals": 171,
+        "scoreEligible": false,
+        "standardSwitches": {
+          "games": [
+            1,
+            0
+          ],
+          "pointCount": 9,
+          "points": [
+            "40",
+            "0"
+          ],
+          "setScores": [],
+          "status": "paused"
+        },
+        "visual": {
+          "automatic": {
+            "alwaysFar": 0,
+            "alwaysNear": 1,
+            "answered": 1,
+            "correct": 1,
+            "matched": 1
+          },
+          "known": 9,
+          "timeGiven": {
+            "alwaysFar": 2,
+            "alwaysNear": 4,
+            "answered": 6,
+            "correct": 3,
+            "matched": 9
+          }
+        }
+      }
+    },
+    "display": {
+      "published": 360.16,
+      "awarded": 0,
+      "status": "review",
+      "reason": "exchange_timeout_without_outcome"
+    }
+  }
+}
