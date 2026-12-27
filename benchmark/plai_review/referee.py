@@ -12,7 +12,7 @@ from benchmark.plai_blind.verify import _align
 from swoosh500.plai_silent import PINS, TEST
 from . import audit, point_audit
 
-METHODS = ('plai-tempo-v1', 'plai-joint-v1', 'plai-react-v1', 'plai-drive-v1', 'plai-rally-v1')
+METHODS = ('plai-tempo-v1', 'plai-joint-v1', 'plai-react-v1', 'plai-drive-v1', 'plai-rally-v1', 'plai-transfer-v1')
 
 
 def _load(path, seal):
@@ -25,6 +25,10 @@ def _load(path, seal):
             or any(p.get('manual') or p.get('side') not in ('near','far',None)
                    for p in doc['points'])):
         raise ValueError('expected private video-only 219 prediction')
+    if doc['method']=='plai-transfer-v1':
+        pin = doc.get('modelSha256')
+        if not isinstance(pin,str) or len(pin)!=64 or set(pin)-set('0123456789abcdef'):
+            raise ValueError('invalid model digest')
     if 'scorecard' in doc:
         expected = build(doc['points'],doc['rules'],doc['cuts'],change_ends=doc.get('changeEnds',True))
         # Resolve the same conditional state space before opening any crops.
@@ -74,6 +78,8 @@ def _compare(doc, events, old, visual):
                   withinOneSecond=len(_pair(events,times,offset=0,tolerance=1)),
                   numericControl=_control(events,times,duration,len(pairs)),
                   strictTeams=_coverage(events,pairs,[p['team'] for p in points]))
+    if doc['method']=='plai-transfer-v1':
+        result['modelSha256'] = doc['modelSha256']
     if not result['changeEnds']:
         # Independent of cumulative score, conditional on uninterrupted fixed ends.
         # Never turn a camera change into a fresh team assignment.
@@ -95,7 +101,7 @@ def _compare(doc, events, old, visual):
     return result
 
 
-def review(video, forecasts):
+def review(video, forecasts, *, include_dim=False):
     """Ordered (path, SHA-256) pairs. Never expose private events, names or times."""
     pairs = list(forecasts)
     if not pairs or not video.is_file() or video.suffix.lower() not in ('.mp4','.mov'):
@@ -108,11 +114,16 @@ def review(video, forecasts):
     events,stats = point_audit.decode(frames,duration)
     old,visual,legacy = audit.review(frames,duration)
     reports = [_compare(doc, events, old, visual) for doc in docs]
+    extra = {}
+    if include_dim:
+        from . import coverage
+        expanded,metrics = coverage.decode(frames,duration)
+        extra['expanded'] = dict(ocr=metrics,reports=[_compare(d,expanded,old,visual) for d in docs])
     if audit.sha(video)!=PINS[TEST][0] or any(audit.sha(path)!=seal for path,seal in pairs):
         raise ValueError('inputs changed during audit')
     return dict(schema='plai-postseal-review-v1',ocr=stats,legacy=legacy,reports=reports,
                 sameVideoDigest=True,teamMappingVerified=False,referenceVerified=False,
-                complete=False,scoreEligible=False,scoreCertified=False)
+                complete=False,scoreEligible=False,scoreCertified=False,**extra)
 
 
 def main():

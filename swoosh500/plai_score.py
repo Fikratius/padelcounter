@@ -71,7 +71,7 @@ def _summary(doc,seal):
                 openTail=doc['flight']['openTail'],scoreCertified=False)
 
 
-def _write(folder,stream,rules,digest,duration,methods,mode):
+def _write(folder,stream,rules,digest,duration,methods,mode,*,transfer=False):
     scores,mini,cuts,hz = stream
     if (hz!=30 or abs(len(scores)-duration*hz)>1.5 or abs(len(mini)-duration*6)>2
             or not np.isfinite(scores).all() or digest not in {row[0] for row in PINS.values()}):
@@ -86,21 +86,37 @@ def _write(folder,stream,rules,digest,duration,methods,mode):
     manifest = dict(**data,schema='swoosh-plai-score-v1',forecasts={},endPolicy=mode,
                     changeEnds=change,appearance=appearance,scoreCertified=False,
                     audioUsed=False,overlayMasked=True,wallMask=list(WALL))
-    for method in methods:
-        doc = _forecast(method,stream,rules,data,appearance,change)
-        seal = save(doc,folder/(method+'.json'))
-        manifest['forecasts'][method] = _summary(doc,seal)
-        if method=='rally':
+
+    def store(name,doc,viewer=None):
+        seal = save(doc,folder/(name+'.json'))
+        manifest['forecasts'][name] = _summary(doc,seal)
+        if viewer:
             html = view.render(doc)
-            fd = os.open(folder/'rally.html',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+            path = folder/(name+'.html')
+            fd = os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
             with os.fdopen(fd,'w',encoding='utf-8') as f:
                 f.write(html)
-            manifest['viewerSha256'] = sha(folder/'rally.html')
+            manifest[viewer] = sha(path)
+
+    for method in methods:
+        doc = _forecast(method,stream,rules,data,appearance,change)
+        store(method,doc,'viewerSha256' if method=='rally' else None)
+    if transfer:
+        from . import plai_transfer as trained
+        if (digest!=PINS[trained.TEST][0] or rules!=dict(format='golden',setsToWin=2)
+                or mode!='auto'):
+            raise ValueError('transfer expects pinned 219 and provisional rules')
+        for name,weights,pin in [('transfer',trained.FROZEN,trained.FROZEN_SHA),
+                                 ('extended',trained.LONG_FROZEN,trained.LONG_SHA)]:
+            if sha(weights)!=pin:
+                raise ValueError('changed transfer model')
+            doc = trained.predict(stream,duration,json.loads(weights.read_bytes()),pin)
+            store(name,doc,name+'ViewerSha256')
     save(manifest,folder/'manifest.json')
     return manifest
 
 
-def process(video, out, rules, *, compare=False, mode='auto'):
+def process(video, out, rules, *, compare=False, mode='auto', transfer=False):
     """No references, OCR or audio. Only the approved, SHA-pinned PLAI cohort."""
     path,folder = private_path(video),private_path(out)
     if folder.exists():
@@ -115,7 +131,7 @@ def process(video, out, rules, *, compare=False, mode='auto'):
     stream = pixels.extract(path,duration,packets)
     if len(stream[0])!=packets or sha(path)!=digest:
         raise ValueError('incomplete or changed recording')
-    return _write(folder,stream,rules,digest,duration,COMPARISON if compare else DEFAULT,mode)
+    return _write(folder,stream,rules,digest,duration,COMPARISON if compare else DEFAULT,mode,transfer=transfer)
 
 
 def main():
@@ -125,10 +141,11 @@ def main():
     p.add_argument('--format',choices=('golden','advantage'),required=True)
     p.add_argument('--sets-to-win',type=int,choices=(1,2,3),required=True)
     p.add_argument('--ends',choices=('auto','fixed','standard'),default='auto')
+    p.add_argument('--transfer',action='store_true',help='also run the 152 timing model on 219')
     p.add_argument('--compare',action='store_true')
     args = p.parse_args()
     rules = dict(format=args.format,setsToWin=args.sets_to_win)
-    report = process(args.video,args.out,rules,compare=args.compare,mode=args.ends)
+    report = process(args.video,args.out,rules,compare=args.compare,mode=args.ends,transfer=args.transfer)
     print(json.dumps(report,allow_nan=False))
 
 

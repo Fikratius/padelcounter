@@ -28,7 +28,9 @@ FILES = (
     'benchmark/wpt_rallies/detector.py', 'benchmark/wpt_rallies/extract.py',
     'benchmark/wpt_rallies/rallies.py', 'benchmark/wpt_rallies/weights/detector.json',
     'benchmark/wpt_rallies/weights/side.json', 'benchmark/track_recovery/model.py',
-    'benchmark/track_recovery/train.py',
+    'benchmark/track_recovery/train.py', 'benchmark/plai_review/coverage.py',
+    'swoosh500/plai_transfer.py', 'research/plai-referee-dec27/stops-152.json',
+    'research/plai-referee-dec27/stops-152-extended.json',
 )
 
 

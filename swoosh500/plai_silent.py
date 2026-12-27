@@ -145,17 +145,20 @@ def run(inputs, output, day, refresh=False, *, native=False):
     # Complete every blind method before the first review crop is decoded.
     if native:
         from swoosh500.plai_score import process
-        manifest = process(evaluation, out/'native', dict(format='golden', setsToWin=2))
-        rally = out/'native'/'rally.json'
-        seal = manifest['forecasts']['rally']['predictionSha256']
-        if sha(rally) != seal:
-            raise ValueError('native forecast seal mismatch')
-        log('SEALED', method='native-rally', sha256=seal)
+        manifest = process(evaluation, out/'native', dict(format='golden', setsToWin=2), transfer=True)
+        pairs = []
+        for name in ('rally','transfer','extended'):
+            file = out/'native'/(name+'.json')
+            seal = manifest['forecasts'][name]['predictionSha256']
+            if sha(file) != seal:
+                raise ValueError('native forecast seal mismatch')
+            log('SEALED', method=name, sha256=seal)
+            pairs.append((file,seal))
 
     # These post-seal diagnostics are never used for training or selection.
     if native:
         from benchmark.plai_review.referee import review
-        details = review(evaluation, [(rally, seal)])
+        details = review(evaluation, pairs, include_dim=True)
     from benchmark.plai_review.audit import audit_many
     timing = dict(zip(predictions, audit_many(evaluation, forecasts, TEST), strict=True))
     for name, check in timing.items():

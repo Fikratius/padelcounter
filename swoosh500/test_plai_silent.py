@@ -92,7 +92,7 @@ class SilentCycle(unittest.TestCase):
         self.assertIn('CUDA_VISIBLE_DEVICES=""', second)
         modules = {p.relative_to(notebook.ROOT).as_posix() for p in
                    (notebook.ROOT/'benchmark/plai_ball').glob('*.py')
-                   if p.name not in ('__init__.py','hypotheses.py') and not p.name.startswith('test_')}
+                   if p.name not in ('__init__.py','hypotheses.py','render.py') and not p.name.startswith('test_')}
         self.assertLessEqual(modules, set(notebook.FILES))
         with zipfile.ZipFile(io.BytesIO(payload)) as z:
             self.assertFalse(any(p.endswith(('.mp4','.mov','.jpg','.npz','.png')) or
@@ -120,7 +120,9 @@ if all(importlib.util.find_spec(m) for m in ('av','cv2','torch','scipy')):
     target = pathlib.Path('private')
     digest = plai_silent.PINS[plai_silent.TEST][0]
     clip = (np.zeros((900,12,3),np.float32), np.zeros((180,90,160,3),np.uint8), [], 30)
-    manifest = _write(target,clip,dict(format='golden',setsToWin=2),digest,30,('rally',),'auto')
+    manifest = _write(target,clip,dict(format='golden',setsToWin=2),digest,30,('rally',),'auto',transfer=True)
+    assert pixels.sha(target/'extended.json') == manifest['forecasts']['extended']['predictionSha256']
+    assert pixels.sha(target/'transfer.json') == manifest['forecasts']['transfer']['predictionSha256']
     assert pixels.sha(target/'rally.json') == manifest['forecasts']['rally']['predictionSha256']
     assert pixels.sha(target/'rally.html') == manifest['viewerSha256']
 """
@@ -149,7 +151,8 @@ if all(importlib.util.find_spec(m) for m in ('av','cv2','torch','scipy')):
                      overlayMasked=True, audioUsed=False) for k in ('one','two')]
         steps = []
 
-        def process(path, folder, rules):
+        def process(path, folder, rules, *, transfer):
+            self.assertTrue(transfer)
             self.assertEqual((path, folder, rules), (test, out/'native', dict(format='golden', setsToWin=2)))
             self.assertTrue(all((out/(d['method']+'.json')).is_file() for d in docs))
             steps.append('process')
@@ -157,11 +160,15 @@ if all(importlib.util.find_spec(m) for m in ('av','cv2','torch','scipy')):
             seal = s.save(dict(method='plai-rally-v1'), folder/'rally.json')
             if corrupt:
                 (folder/'rally.json').write_bytes(b'changed')
-            return dict(forecasts=dict(rally=dict(predictionSha256=seal)))
+            other = s.save(dict(method='plai-transfer-v1'), folder/'transfer.json')
+            long = s.save(dict(method='plai-transfer-v1',stage=2),folder/'extended.json')
+            return dict(forecasts=dict(rally=dict(predictionSha256=seal),extended=dict(predictionSha256=long),
+                                       transfer=dict(predictionSha256=other)))
 
-        def review(path, pairs):
+        def review(path, pairs, *, include_dim):
+            self.assertTrue(include_dim)
             self.assertEqual(path, test)
-            self.assertEqual(pairs, [(out/'native/rally.json',s.sha(out/'native/rally.json'))])
+            self.assertEqual(pairs,[(p,s.sha(p)) for p in [out/'native/rally.json',out/'native/transfer.json',out/'native/extended.json']])
             steps.append('review')
             return dict(scoreCertified=False)
 
