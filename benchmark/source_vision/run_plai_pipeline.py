@@ -49,7 +49,7 @@ def main():
   positions.extend(q for q in json.loads(scene.read_text())['positions'] if q[0]>=start)
   people.extend(json.loads(persons.read_text()))
  if not stages: raise ValueError('empty PLAI interval')
- scene=a.out/'scene.json';scene.write_text(json.dumps({'start':a.segment_start,'end':a.end,'positions':positions}))
+ scene=a.out/'scene.json';scene.write_text(json.dumps({'source':'PLAI','start':a.segment_start,'end':a.end,'positions':positions}))
  persons=a.out/'people.json';persons.write_text(json.dumps(people))
  if a.reconstruct_only:
   (a.out/'report.json').write_text(json.dumps({**metadata(),'stages':stages,'physicalCapture':False,'scoreCertified':False,'trainingPerformed':False,'reconstructionOnly':True,'appearanceEnabled':bool(a.appearance_weights),'peopleMode':'pose-two-scale-silhouettes' if a.pose_weights else 'foreground-only'},indent=2))

@@ -66,9 +66,12 @@ def reconstruct(scene, people, fps=50, seed=49307):
     times = np.arange(round((scene['end']-scene['start'])*fps))/fps+scene['start']
     xyz = sample_ball(scene['positions'],times)
     feet = sample_people(people,times)
-    return dict(seed=seed,kind='pari_reconstruction',fps=fps,xyz=xyz,feet=feet,
+    source = scene.get('source', 'PARI')
+    if source not in ('PLAI', 'PARI'):
+        raise ValueError('unexpected source camera')
+    return dict(seed=seed,kind=source.lower()+'_reconstruction',fps=fps,xyz=xyz,feet=feet,
                 start=scene['start'],end=scene['end'],synthetic=True,physicalCapture=False,
-                scoreEligible=False,events=[],winner=None,source='offline monocular PARI reconstruction',
+                scoreEligible=False,events=[],winner=None,source=f'offline monocular {source} reconstruction',
                 coverage=dict(sourceFrames=len(scene['positions']),
                               sourcePositions=sum(p is not None for t,p in scene['positions']),
                               renderTicks=len(xyz),withBall=sum(p is not None for p in xyz),
