@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWOOSH · Табло</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061017;color:#f4f9ff;font:bold min(3.3vh,3.65vw)/1.1 system-ui,sans-serif;
+ height:100vh;height:100dvh;padding:2.8vmin 4vmin;display:grid;grid-template-rows:12% 1fr 13%;font-variant-numeric:tabular-nums}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:2vw}
+header{font-size:.87em;color:#bcd0db}
+strong{letter-spacing:.12em;font-weight:950;font-style:italic;color:white}
+label{color:#bcff61;cursor:pointer;padding:.4em .7em;border:1px solid;border-radius:.4em}
+label:focus-within{outline:2px solid white}
+input{position:absolute;width:1px;height:1px;opacity:0}
+main{display:grid;grid-template-rows:12% 44% 44%;text-align:center}
+.grid{display:grid;grid-template-columns:24% 18% 19% 39%;align-items:center}
+.head{color:#afc6d3;font-weight:600}
+.pair{background:#101f2b;--accent:#bcff61;border-left:1.1vmin solid var(--accent);border-radius:2vmin;
+ margin:.55vmin 0;grid-template-columns:calc(24% - .84vmin) 18% 19% 1fr}
+.pair:last-child{--accent:#6ae4ff}
+.pair b,.pair span,.pair em{font:bold min(20vh,13vw)/1 Arial,sans-serif}
+.pair b,.pair em{color:var(--accent)}
+.pair em{font-size:min(27vh,22vw);letter-spacing:-.04em;justify-self:stretch}
+small{display:block;font-size:.88em;margin-top:.3em;color:#d5e6ed}
+footer{font-size:min(4.4vh,4vw)}
+#status{color:#bcff61}
+#status[data-hold="true"]{color:#ffca67}
+#detail{font-size:.76em;text-align:right;color:#bdd1dc}
+@media(max-aspect-ratio:1/1){
+ header{display:grid;grid-template-columns:1fr auto;gap:.3em}
+ header :nth-child(even){justify-self:end}
+ .pair b,.pair span{font-size:15vw}.pair em{font-size:23vw}footer{font-size:5vw}
+}
+</style>
+<header><strong>SWOOSH</strong><span>Оценка по видео</span><span id="mode">Эфир</span>
+ <label id="open" hidden>Открыть JSONL<input id="file" type="file" accept=".jsonl,.ndjson"></label></header>
+<main aria-label="Счёт матча">
+ <div class="grid head"><div>Пара</div><div>Сеты</div><div>Геймы</div><div id="unit">Очки</div></div>
+ <div class="grid pair"><div><b>A</b><small id="side0">—</small></div><span id="sets0">–</span><span id="games0">–</span><em id="p0">–</em></div>
+ <div class="grid pair"><div><b>B</b><small id="side1">—</small></div><span id="sets1">–</span><span id="games1">–</span><em id="p1">–</em></div>
+</main>
+<footer role="status"><div id="status" data-hold="true">Ждём начало матча</div><div id="detail"></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let last=null;
+function status(text,hold=true){
+  $('status').textContent=text;
+  $('status').dataset.hold=String(hold);
+}
+function check(e){
+  if(e.schema!=='swoosh-net-display-v1'||e.scoreEligible!==false||e.scoreCertified!==false||
+    ![e.matchId,e.clockId].every(s=>typeof s==='string'&&s.trim())||
+    !Number.isSafeInteger(e.seq)||e.seq<1||!Number.isFinite(e.published)||e.published<0||
+    !Number.isSafeInteger(e.pointCount)||e.pointCount<0||
+    ![null,0,1].includes(e.nearTeam)||!['live','review','await_side_map','finished'].includes(e.status)||
+    ![e.sets,e.games,e.displayPoints].every(a=>Array.isArray(a)&&a.length===2)||
+    ![...e.sets,...e.games].every(n=>Number.isSafeInteger(n)&&n>=0)||
+    !e.displayPoints.every(v=>typeof v==='string'&&/^(AD|\d+)$/.test(v)))throw Error('Invalid snapshot');
+  return e;
+}
+function paint(e){
+  if(last&&(e.matchId!==last.matchId||e.clockId!==last.clockId))throw Error('Changed session');
+  if(last&&e.seq<last.seq)return;
+  if(last&&e.seq===last.seq)e=last; // Restore the status after reconnect without awarding again.
+  last=e;
+  for(const i of [0,1]){
+    $('side'+i).textContent=e.nearTeam===null?'—':e.nearTeam===i?'Ближняя':'Дальняя';
+    $('sets'+i).textContent=e.sets[i];
+    $('games'+i).textContent=e.games[i];
+    $('p'+i).textContent=e.displayPoints[i];
+  }
+  $('unit').textContent=e.tiebreak?'Тай-брейк':'Очки';
+  $('detail').textContent='Сыграно очков · '+e.pointCount;
+  if(e.status==='review')status('Спорный эпизод · счёт на паузе');
+  else if(e.status==='await_side_map'||e.nearTeam===null)status('Ждём смену сторон');
+  else if(e.status==='finished')status('Матч завершён',false);
+  else status('Идёт игра',false);
+}
+if(location.protocol==='file:'){
+  $('mode').textContent='Повтор';
+  $('open').hidden=false;
+  status('Выберите запись табло');
+  let timer,version=0;
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];
+    if(!file)return;
+    const id=++version;
+    clearTimeout(timer);
+    $('file').value='';
+    try{
+      const text=await file.text();
+      if(id!==version)return;
+      const rows=text.trim().split(/\r?\n/).filter(s=>s.trim()).map(s=>check(JSON.parse(s)));
+      if(!rows.length||rows.some((e,i)=>e.matchId!==rows[0].matchId||e.clockId!==rows[0].clockId||
+        i&&(e.seq<=rows[i-1].seq||e.published<rows[i-1].published)))throw Error('Invalid replay');
+      last=null;
+      const start=performance.now();
+      function next(i){
+        paint(rows[i]);
+        if(i+1===rows.length){
+          $('mode').textContent='Конец повтора';
+          if(last.status==='live')status('Запись завершена');
+          return;
+        }
+        const due=start+1000*(rows[i+1].published-rows[0].published);
+        timer=setTimeout(()=>next(i+1),Math.max(0,due-performance.now()));
+      }
+      $('mode').textContent='Повтор';
+      next(0);
+    }catch{if(id===version)status('Не удалось прочитать запись');}
+  };
+}else{
+  const stream=new EventSource('/events');
+  function invalid(){stream.close();status('Ошибка данных · счёт на паузе');}
+  stream.onmessage=ev=>{try{paint(check(JSON.parse(ev.data)));}catch{invalid();}};
+  stream.onerror=()=>status('Связь прервана · ждём подключение');
+  stream.addEventListener('ended',()=>{stream.close();$('mode').textContent='Архив';status('Поток завершён');});
+  stream.addEventListener('invalid',invalid);
+}
+</script>
+</html>
