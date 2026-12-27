@@ -68,6 +68,8 @@ def score(root):
     check_report(audit,snapshots)
     files = [stream,root/'net.jsonl',root/'session.json',root/'tracks.jsonl',root/'feet.json',
              root/'provenance.json',*sorted((root/'pixels').iterdir())]
+    if (root/'cnn.jsonl').is_file():
+        files.append(root/'cnn.jsonl')
     seal = {str(p.relative_to(root)):sha(p) for p in files}
     print('Forecast sealed',save(seal,root/'sealed.json'),flush=True)
 
