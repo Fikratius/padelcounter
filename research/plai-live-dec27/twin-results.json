@@ -1,0 +1,168 @@
+{
+  "source": "PLAI",
+  "instrument": "SWOOSH virtual 2+2",
+  "test": "separate clips, reset each time",
+  "calibrationCertified": false,
+  "scoreCertified": false,
+  "audioUsed": false,
+  "physicalCapture": false,
+  "frozenOutcomeModel": "1865193467033a233defae9452857578703db23dd28ac568874cb60f78fcc2b3",
+  "ballNet": "e68c7458dea479caef5825f6c64d651d6746176ece2c9e2ec0a5f5c9308d79c5",
+  "pose": "69fb68a48eb151ab43e4d0f2231857b8327dd864e0581c93944b7f311cbd0330",
+  "calibration": "058a70b738be0845c44800da6fb9585883fd4d5c1ed37b3a49f5d1b3184b7acb",
+  "geometry": "ee2377a1032e57501c11d35486bd5928bede27aec1d9d3169ad5af5659b42315",
+  "clips": [
+    {
+      "id": "rig-152-330",
+      "sourceEnd": 450.0,
+      "sourceFrames": 3596,
+      "sourcePositions": 412,
+      "renderTicks": 6000,
+      "withBall": 595,
+      "fourPlayers": 1974,
+      "opticalStream": "fe7e084e4cd2b8fce139ef63483e746cd9cf79099d473b2b63eb19e0a4104cec",
+      "screen": "8c049ea73c1cd4ef7d433e03795d64a17137e5c894c55d8f41079878ded42bdc",
+      "session": "2e2cb9c0f8aa016a11f93cd322d6d29994ab203d28a01e8c9d4d862ec16973ce",
+      "released": 5991,
+      "observed": 559,
+      "scored": 0,
+      "fit": {
+        "scans": 2,
+        "bounces": 1,
+        "doubleBounce": 0,
+        "breaks": 62
+      },
+      "afterBallistic": 550
+    },
+    {
+      "id": "rig-154-310",
+      "sourceEnd": 560.0,
+      "sourceFrames": 7490,
+      "sourcePositions": 1114,
+      "renderTicks": 12500,
+      "withBall": 1557,
+      "fourPlayers": 3204,
+      "opticalStream": "bec2d083e727546988abee614f69d24144a1c4f16969512b47fd6ff12e296d5d",
+      "screen": "d1625cb48f0518f01869b8623c59cbf6302e073c37e3bb425fa2943fc4070300",
+      "session": "87e34effdb89759090e751d82ceff36653b55833d5d72a08b61372e49bd5f033",
+      "released": 12491,
+      "observed": 1437,
+      "scored": 0,
+      "fit": {
+        "scans": 26,
+        "bounces": 0,
+        "doubleBounce": 0,
+        "breaks": 178
+      },
+      "afterBallistic": 1364
+    },
+    {
+      "id": "rig-219-150",
+      "sourceEnd": 360.0,
+      "sourceFrames": 6292,
+      "sourcePositions": 383,
+      "renderTicks": 10500,
+      "withBall": 525,
+      "fourPlayers": 8718,
+      "opticalStream": "c040dfd7e0fe6ba53b17951596c8132a6d1d4f3b7d08fd45e851e491f6599d96",
+      "screen": "9bec1e149996e62871ce523c7a57489bd6011a1263e603389f0f3d86ccb4a9c4",
+      "session": "42a082a391beff761a78ae3786d7494ebdcfc1b8fcfc546598a5212a3883d950",
+      "released": 10491,
+      "observed": 976,
+      "scored": 0,
+      "fit": {
+        "scans": 6,
+        "bounces": 1,
+        "doubleBounce": 0,
+        "breaks": 189
+      },
+      "afterBallistic": 488,
+      "conditionalForecast": "efbacdc652b894cab46ba0f1b52045df975c822981767af8c087d12341b84959",
+      "knownTimeOnly": {
+        "correct": 4,
+        "wrong": 2,
+        "unknown": 1,
+        "alwaysNearOnDecided": 4
+      }
+    },
+    {
+      "id": "rig-219-360",
+      "sourceEnd": 480.0,
+      "sourceFrames": 3596,
+      "sourcePositions": 278,
+      "renderTicks": 6000,
+      "withBall": 368,
+      "fourPlayers": 4391,
+      "opticalStream": "4ff4dfbbed5fa8f2296c8d51ae93d33887a9f0d1eba0e987ac879911fa9f814c",
+      "screen": "7389e2da1491743346fad623907826566d561d62e241ac60ce43b97c139959d5",
+      "session": "58888e86f06cf4dae5ff457972598670a5126f9390ac900b555308775432af85",
+      "released": 5991,
+      "observed": 448,
+      "scored": 0,
+      "fit": {
+        "scans": 5,
+        "bounces": 0,
+        "doubleBounce": 0,
+        "breaks": 116
+      },
+      "afterBallistic": 409,
+      "conditionalForecast": "7967ddfe53d98f1fc6761fe25d13df5939bff48f22192439c425b43271435b34",
+      "knownTimeOnly": {
+        "correct": 1,
+        "wrong": 1,
+        "unknown": 0,
+        "alwaysNearOnDecided": 1
+      }
+    },
+    {
+      "id": "rig-232-1290",
+      "sourceEnd": 1490.0,
+      "sourceFrames": 5992,
+      "sourcePositions": 338,
+      "renderTicks": 10000,
+      "withBall": 467,
+      "fourPlayers": 7859,
+      "opticalStream": "c557f7c150fa05fd52ceefc320f5572afbb80d4b044df2cc113dbee2fbda888c",
+      "screen": "13fc32ec87f69209ed1e9d50a9e1734207efcdfd94dddb8ccc4a8580aecdbe0e",
+      "session": "ad8d42a85671f9dfef8fc1ca05468c0431b3fde8c07f2b5cf2a4c2c9b2e4ba59",
+      "released": 9991,
+      "observed": 609,
+      "scored": 0,
+      "fit": {
+        "scans": 4,
+        "bounces": 0,
+        "doubleBounce": 0,
+        "breaks": 143
+      },
+      "afterBallistic": 502
+    },
+    {
+      "id": "plus-219-150",
+      "sourceEnd": 360.0,
+      "sourceFrames": 6292,
+      "sourcePositions": 488,
+      "renderTicks": 10500,
+      "withBall": 688,
+      "fourPlayers": 8718,
+      "opticalStream": "355687082af4697d55409fb2d7b975392d7ff5cb1782b22caebcc875bdd0fa1e",
+      "screen": "9bec1e149996e62871ce523c7a57489bd6011a1263e603389f0f3d86ccb4a9c4",
+      "session": "2d3ec852e30c042b7d2fc5aa7f41c54485526a6ba43d239f00e04b8c4c06c109",
+      "released": 10491,
+      "observed": 1054,
+      "scored": 0,
+      "fit": {
+        "scans": 6,
+        "bounces": 1,
+        "doubleBounce": 0,
+        "breaks": 198
+      },
+      "conditionalForecast": "cdb19a8451c10578401346a90d577231176b395831cfa660dc7bfb37050a2774",
+      "knownTimeOnly": {
+        "correct": 4,
+        "wrong": 2,
+        "unknown": 1,
+        "alwaysNearOnDecided": 4
+      }
+    }
+  ]
+}
