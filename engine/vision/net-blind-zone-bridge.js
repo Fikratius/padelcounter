@@ -1,6 +1,6 @@
 'use strict';
 // Net-centre handoff hypothesis. No synthetic rays or awards.
-function fitBridge(before, after, asOf) {
+function fitBridge(before, after, asOf, history=[]) {
  const result=(status,extra={})=>({status,...extra,confirmed:false,identityCertified:false,scoreEligible:false,newMeasurement:false});
  const finite=Number.isFinite, eps=1e-8, maxSpeed=45, ballRadius=.0325, tape=.88;
  if(!Array.isArray(before)||!Array.isArray(after)||before.length!==3||after.length!==3||!finite(asOf))return result('insufficient_anchors');
@@ -37,7 +37,17 @@ function fitBridge(before, after, asOf) {
  if(tc-timeError<0||tc+timeError>gap||xyz[0]-err<ballRadius||xyz[0]+err>10-ballRadius)return result('ambiguous_geometry');
  const lo=xyz[2]-heightError-ballRadius,hi=xyz[2]+heightError+ballRadius;
  const evidence={t:epoch+tc,readyAt:Math.max(...a.map(p=>p.readyAt)),xyz:[xyz[0],10,xyz[2]],side:-s,gapSeconds:gap,observationIds:ids,heightEnvelope:[lo,hi],timeEnvelope:[epoch+tc-timeError,epoch+tc+timeError],maxNormalizedResidual:f.residual,assumptions:['same_ball_unverified','uninterrupted_flight_unverified','gravity_model_conditional'],source:'net_blind_zone_bridge'};
- if(lo>tape)return result('conditional_clear_crossing',evidence);
+ if(lo>tape){
+  const hidden=history.filter(p=>p.t>epoch&&p.t<a[3].t);
+  // Reuse the stereo fit only for genuinely empty, unopposed ticks.
+  if(lo>.92&&hidden.length&&hidden.every(p=>!p.blocked&&!p.rayEvidence.length)){
+   const positions=hidden.map(({t})=>({t,readyAt:asOf,xyz:f.pos(t-epoch),
+    sigma:Math.max(.015,f.sigma(t-epoch)),observed:false,confirmed:false,scoreEligible:false}));
+   if(positions.every(({xyz:[x,y,z],sigma})=>Math.min(x,10-x,y,20-y,z,7-z)>ballRadius+modelAllowance+3*sigma))
+    Object.assign(evidence,{from:epoch,to:a[3].t,positions,observed:false});
+  }
+  return result('conditional_clear_crossing',evidence);
+ }
  if(hi<tape)return result('conditional_below_tape',evidence);
  return result('ambiguous_tape_clearance',evidence);
 }
@@ -57,7 +67,7 @@ function createNetBridgeAudit({mountSide=0,mountGap=.015,mountDepth=.06,retainEv
  const rig=camerasForMount(mountSide,mountGap,mountDepth);
  let recent=[],before=null,pending=[],last=-Infinity;
  const counts={},events=[];
- function push(f){
+ function push(f,history=[]){
   if(!Number.isFinite(f.t)||f.t<=last)throw Error('nonmonotonic bridge clock');last=f.t;
   if(before&&f.t-before.at(-1).t>.5+.13){before=null;pending=[];}
   const p=anchorFromRow(f,rig);if(!p)return;
@@ -70,7 +80,7 @@ function createNetBridgeAudit({mountSide=0,mountGap=.015,mountDepth=.06,retainEv
    if(before)pending.push(p);
   }
   if(before&&pending.length===3){
-   const q=fitBridge(before,pending,Math.max(...before.concat(pending).map(x=>x.readyAt)));
+   const q=fitBridge(before,pending,Math.max(...before.concat(pending).map(x=>x.readyAt)),history);
    counts[q.status]=(counts[q.status]??0)+1;
    if(retainEvents&&q.observationIds)events.push(q);
    before=null;pending=[];

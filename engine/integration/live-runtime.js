@@ -23,7 +23,7 @@ const {createLiveRacketAudit}=require('../vision/live-racket-contact');
 const {createPoseSwing}=require('../vision/pose-swing');
 const {evaluate:assessServiceMotion}=require('../rally/service-motion-geometry');
 const copy=x=>JSON.parse(JSON.stringify(x));
-function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,monoNetDrop=false,doubleBounceScore=false,mixedBounceScore=false,robustBounce=false,netMotionProposal=false,userGameStartRequired=false,playerMaxGap=.65,integratedRecovery=false,onTrace=null}={}){
+function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,graphPeriod=.25,windowSeconds=1.0,graphPaths=3,matchConfig={},basicScoreConfig={},mhtOptions={},estimatedScoreConfig=null,endingMode='proposal',automaticScore=false,monoNetDrop=false,doubleBounceScore=false,mixedBounceScore=false,robustBounce=false,netMotionProposal=false,userGameStartRequired=false,playerMaxGap=.65,integratedRecovery=false,extendedRecovery=true,onTrace=null}={}){
  if(![-1,1].includes(mountSide)||!(lag>=.2&&lag<=.5)||!(graphPeriod>=.1&&graphPeriod<=1)||!(windowSeconds>=lag&&windowSeconds<=2)||!Number.isInteger(graphPaths)||graphPaths<1||graphPaths>4)throw Error('invalid live limits');
  const rig=camerasForMount(mountSide,mountGap,mountDepth),cameras=rig.map(c=>({id:c.id,s:c.side,position:c.o,forward:c.f,right:c.r}));
  // Replays must use the original roster and rules, even when the caller
@@ -37,7 +37,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  let estimates=estimatedScoreConfig?createEstimatedScoreboard(estimatedScoreConfig):null,gameStart=null,gameActive=!userGameStartRequired;
  const newTracker=()=>createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
  const rigOptions={mountSide,mountGap,mountDepth};
- const newRecovery=()=>integratedRecovery?createRecoveryLane({lag,...rigOptions}):null;
+ const newRecovery=()=>integratedRecovery?createRecoveryLane({lag,extendedRecovery,...rigOptions}):null;
  let tracker=newTracker(),recovery=newRecovery();
  if(onTrace!==null&&typeof onTrace!=='function')throw Error('invalid trace sink');
  const pipeline={frames:0,clockAccepted:0,mhtAdmissible:0,mhtRejected:0,stereoPairs:0,mhtBranches:0,neuralCues:0,embeddingCues:0,selectedFrames:0,playerFrames:0,racketFrames:0,poseFrames:0,serveCues:0,endingCues:0,bounceCues:0,netMotionCues:0,rallyStarts:0,estimates:0,reviews:0,routeReasons:{},trackingStatuses:{}};
@@ -145,7 +145,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
     Math.abs(primary.t-measuredFloorCue.t)>.08);
   const bounceCue=conflict?null:(primary??measuredFloorCue);
   const serveCue=serveCues.push(evidenceFrame),racketCue=racketAudit.push(evidenceFrame),swingCues=poseSwing.push({t:f.t,readyAt:watermark,samples:(f.poseSamples??[]).filter(p=>rig.some(c=>c.id===p.camera))});
-  const boundaries=segmentation.push({...evidenceFrame,selected:q.selected,handoff:recovered?.track.handoff,serveCue,racketCue,swingCues,endingCue,bounceCue,recoveryCue:recovered?.continuation??null});
+  const boundaries=segmentation.push({...evidenceFrame,selected:q.selected,handoff:recovered?.track.handoff,occlusion:recovered?.track.occlusion,serveCue,racketCue,swingCues,endingCue,bounceCue,recoveryCue:recovered?.continuation??null});
   // Evidence producers and the unverified video estimator have distinct input contracts.
   // An ending proposal is insufficient even to declare a gap in the point journal.
   const decisions=[];

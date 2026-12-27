@@ -40,6 +40,13 @@ function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}
    }
    if(e.kind==='exchange_candidate'&&active?.id===e.attemptId){
     active.lastExchange=e.t;active.lastSupport=f.t;active.side=e.departures?.at(-1)?.side??null;active.proof.push(e.id);
+   }else if(active&&!pending&&active.id===e.attemptId&&
+     ['net_crossing_candidate','recovered_flight_candidate'].includes(e.kind)&&
+     e.from>=active.lastExchange&&e.from<e.to&&e.to<=f.t&&e.readyAt===f.readyAt&&
+     e.from<=(active.lastSupport??active.lastExchange)+.5&&e.scoreEligible===false&&
+     e.confirmed===false&&e.observationIds?.length>=10){
+    active.lastSupport=f.t;
+    counts.delayedContinuations=(counts.delayedContinuations??0)+1;
    }else if(e.kind==='serve_attempt_candidate'&&active&&e.t>active.t){unresolved=review(f,'new_serve_before_resolution');}
   }
   const rs=(f.candidates??[]).filter(r=>valid(r)&&r.provenance==='input_ray'&&!r.predicted&&finite(r.readyAt)&&r.readyAt>=f.t&&r.readyAt<=f.readyAt);

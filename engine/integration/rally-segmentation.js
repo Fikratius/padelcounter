@@ -162,7 +162,21 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
   // A conditional handoff preserves the open attempt across cameras.
   // It cannot open an exchange, establish a legal serve or award a point.
   const handoff=f.handoff;
-  if(active&&!active.endCandidate&&handoff?.status==='conditional_clear_crossing'&&
+  const link=f.occlusion??(handoff?.source==='delayed_ray_fit'?handoff:null);
+  // Associate at release only. A fit never creates a serve, a strike or
+  // a new attempt, and must start on this attempt before tracking was lost.
+  if(active&&!active.endCandidate&&link&&link.from>=Math.max(active.start,lastServe)&&
+     link.from<=active.lastMotion+.5&&link.to<=f.t&&link.readyAt===watermark&&
+     link.scoreEligible===false&&link.confirmed===false&&rs.length&&rs.every(r=>r.side===link.side)&&
+     (!ball||side(ball.xyz[1])===link.side)){
+   active.lastMotion=f.t;active.trackId=ball?.id??link.toTrackId;
+   monoAt=f.t;
+   if(phase==='uncertain')setPhase(active.startCandidate?'rally_candidate':'serve_candidate',f.t);
+   emit(f.occlusion?'recovered_flight_candidate':'net_crossing_candidate',link.t,watermark,
+    {attemptId:active.id,side:link.side,trackId:active.trackId,from:link.from,to:link.to,
+     observationIds:link.observationIds,identityCertified:false});
+  }
+  if(!link&&active&&!active.endCandidate&&handoff?.status==='conditional_clear_crossing'&&
      handoff.t>active.start&&handoff.t>active.lastMotion-.5&&
      f.t-active.lastMotion<=.65&&handoff.readyAt<=watermark&&ball&&side(ball.xyz[1])===handoff.side){
    active.lastMotion=f.t;active.trackId=ball.id;
