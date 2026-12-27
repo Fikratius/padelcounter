@@ -17,7 +17,18 @@ FILES = (
     'benchmark/source_vision/plai_geometry_experimental.json',
     'benchmark/wpt_rallies/motion_features.py', 'benchmark/wpt_rallies/weights/context.json',
     'swoosh500/scoreboard_rules.py', 'swoosh500/scoreboard_transitions.py',
-    'swoosh500/screen.py', 'swoosh500/plai_silent.py'
+    'swoosh500/screen.py', 'swoosh500/plai_silent.py', 'swoosh500/plai_score.py',
+    'benchmark/plai_ball/__main__.py', 'benchmark/plai_ball/drive.py',
+    'benchmark/plai_ball/ends.py', 'benchmark/plai_ball/joint.py',
+    'benchmark/plai_ball/outcome.py', 'benchmark/plai_ball/pixels.py',
+    'benchmark/plai_ball/rally.py', 'benchmark/plai_ball/scorecard.py',
+    'benchmark/plai_ball/tempo.py', 'benchmark/plai_ball/tracks.py',
+    'benchmark/plai_ball/view.py', 'benchmark/plai_review/point_audit.py',
+    'benchmark/plai_review/referee.py', 'benchmark/source_vision/plai_visual.py',
+    'benchmark/wpt_rallies/detector.py', 'benchmark/wpt_rallies/extract.py',
+    'benchmark/wpt_rallies/rallies.py', 'benchmark/wpt_rallies/weights/detector.json',
+    'benchmark/wpt_rallies/weights/side.json', 'benchmark/track_recovery/model.py',
+    'benchmark/track_recovery/train.py',
 )
 
 
@@ -38,7 +49,7 @@ def build():
     raw = bundle()
     data = '\n'.join(textwrap.wrap(base64.b64encode(raw).decode(), 100))
     code = f'''# SWOOSH PLAI Silent Cycle | private Kaggle CPU only | input: SWOOSH PLAI Ten V3
-import base64, hashlib, io, os, pathlib, subprocess, sys, tempfile, zipfile
+import base64, hashlib, importlib.util, io, os, pathlib, subprocess, sys, tempfile, zipfile
 payload = base64.b64decode("""
 {data}
 """)
@@ -47,12 +58,24 @@ if hashlib.sha256(payload).hexdigest() != "{hashlib.sha256(raw).hexdigest()}":
 print("SWOOSH silent CPU", hashlib.sha256(payload).hexdigest(), flush=True)
 '''
     run = '''# Only video frames are decoded. Outputs are derived files in silent/.
+missing = [pkg for mod, pkg in (("av", "av==19.1.0"), ("cv2", "opencv-python-headless"),
+                                ("scipy", "scipy")) if importlib.util.find_spec(mod) is None]
+if missing:
+    subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
+                    "--only-binary=:all:", "--no-cache-dir", "-q", *missing],
+                   check=True, timeout=180)
+if importlib.util.find_spec("torch") is None:
+    subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
+                    "--only-binary=:all:", "--no-cache-dir", "-q", "torch",
+                    "--index-url", "https://download.pytorch.org/whl/cpu"],
+                   check=True, timeout=300)
 with tempfile.TemporaryDirectory() as code_dir:
     with zipfile.ZipFile(io.BytesIO(payload)) as archive:
         archive.extractall(code_dir)
-    proc = subprocess.Popen([sys.executable, "-B", "-u", "-m", "swoosh500.plai_silent"],
+    proc = subprocess.Popen([sys.executable, "-B", "-u", "-m", "swoosh500.plai_silent", "--native"],
                             cwd=code_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, env=dict(os.environ, OPENBLAS_NUM_THREADS="1"))
+                            text=True, env=dict(os.environ, OPENBLAS_NUM_THREADS="1",
+                                                OMP_NUM_THREADS="1", CUDA_VISIBLE_DEVICES=""))
     for line in proc.stdout:
         print(line.rstrip(), flush=True)
     if proc.wait():

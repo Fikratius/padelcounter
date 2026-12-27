@@ -94,7 +94,9 @@ def bins(h):
     return 7*counts[:,0]+counts[:,1]
 
 
-def run(inputs, output, day, refresh=False):
+def run(inputs, output, day, refresh=False, *, native=False):
+    if type(native) is not bool:
+        raise ValueError('native must be a boolean')
     inputs = private_path(inputs)
     out = private_path(output)
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -140,7 +142,20 @@ def run(inputs, output, day, refresh=False):
     metrics = motion.evaluate(raw, test)
     metrics['conditionalMedian'] = motion.metrics(y,med[bins(h)])
     log('MOTION', **metrics)
-    # Only this separate post-seal diagnostic sees the scoreboard. Never fit on it.
+    # Complete every blind method before the first review crop is decoded.
+    if native:
+        from swoosh500.plai_score import process
+        manifest = process(evaluation, out/'native', dict(format='golden', setsToWin=2))
+        rally = out/'native'/'rally.json'
+        seal = manifest['forecasts']['rally']['predictionSha256']
+        if sha(rally) != seal:
+            raise ValueError('native forecast seal mismatch')
+        log('SEALED', method='native-rally', sha256=seal)
+
+    # These post-seal diagnostics are never used for training or selection.
+    if native:
+        from benchmark.plai_review.referee import review
+        details = review(evaluation, [(rally, seal)])
     from benchmark.plai_review.audit import audit_many
     timing = dict(zip(predictions, audit_many(evaluation, forecasts, TEST), strict=True))
     for name, check in timing.items():
@@ -149,12 +164,33 @@ def run(inputs, output, day, refresh=False):
                   trainWindows=n, test=TEST, motion=metrics, blind=predictions, review=timing,
                   motionModelSha256=sha(out/'motion.npz'), medianSha256=sha(out/'median.json'),
                   promoted=False, provider='kaggle', independentReference=False)
+    if native:
+        report['native'] = dict(manifest=manifest, review=details)
     save(report, out/'summary.json')
     return report
 
 
-if __name__ == '__main__':
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--native', action='store_true', help='also run the full-frame rally referee')
+    parser.add_argument('--inputs', type=Path, help='private local Ten V3 folder (no downloads)')
+    parser.add_argument('--output', type=Path, help='new private output directory')
+    parser.add_argument('--day', type=int, help='day index for an offline replay')
+    args = parser.parse_args(argv)
+    if (args.inputs is None) != (args.output is None):
+        parser.error('local mode requires both --inputs and --output')
+    if args.day is not None and (args.inputs is None or args.day < 0):
+        parser.error('use a nonnegative --day with local inputs')
     # Day zero is 27 Dec in Dubai. Make a new output only in a clean private job.
     now = datetime.now(timezone(timedelta(hours=4))).date()
     day = (now-now.replace(year=2026, month=12, day=27)).days
-    run(Path('/kaggle/input'), Path('/kaggle/working/silent'), max(0,day), refresh=True)
+    if args.inputs is not None:
+        return run(args.inputs, args.output, args.day if args.day is not None else max(0, day),
+                   refresh=False, native=args.native)
+    return run(Path('/kaggle/input'), Path('/kaggle/working/silent'), max(0, day),
+               refresh=True, native=args.native)
+
+
+if __name__ == '__main__':
+    main()

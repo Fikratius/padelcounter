@@ -87,7 +87,16 @@ class SilentCycle(unittest.TestCase):
         first, second = [''.join(c['source']) for c in notebook.build()['cells']]
         self.assertIn(hashlib.sha256(payload).hexdigest(), first)
         compile(first+'\n'+second, 'notebook', 'exec')
+        self.assertIn('"--native"', second)
+        self.assertIn('av==19.1.0', second)
+        self.assertIn('CUDA_VISIBLE_DEVICES=""', second)
+        modules = {p.relative_to(notebook.ROOT).as_posix() for p in
+                   (notebook.ROOT/'benchmark/plai_ball').glob('*.py')
+                   if p.name not in ('__init__.py','hypotheses.py') and not p.name.startswith('test_')}
+        self.assertLessEqual(modules, set(notebook.FILES))
         with zipfile.ZipFile(io.BytesIO(payload)) as z:
+            self.assertFalse(any(p.endswith(('.mp4','.mov','.jpg','.npz','.png')) or
+                                 '/test_' in p or p.endswith('/hypotheses.py') for p in z.namelist()))
             z.extractall(self.root)
         script = """import sys
 sys.path.insert(0,'.')
@@ -95,5 +104,88 @@ from swoosh500 import plai_silent
 from benchmark.plai_flow import learned, __main__ as flow
 from benchmark.plai_review.audit import audit
 assert flow.WEIGHTS.is_file() and flow.projection()[0].shape == (90,160)
+from benchmark.plai_review.referee import review, METHODS
+from benchmark.plai_ball import pixels
+assert 'plai-rally-v1' in METHODS
+assert pixels.sha(pixels.DETECTOR) == pixels.DETECTOR_SHA
+assert flow.WEIGHTS.with_name('side.json').is_file()
+import importlib.util
+if importlib.util.find_spec('scipy'):
+    from swoosh500.plai_score import process, _write
+    from benchmark.plai_ball import view, rally, scorecard
+if all(importlib.util.find_spec(m) for m in ('av','cv2','torch','scipy')):
+    from benchmark.wpt_rallies import detector, extract, rallies
+    assert detector.restore(pixels.DETECTOR) is not None
+    import numpy as np, pathlib
+    target = pathlib.Path('private')
+    digest = plai_silent.PINS[plai_silent.TEST][0]
+    clip = (np.zeros((900,12,3),np.float32), np.zeros((180,90,160,3),np.uint8), [], 30)
+    manifest = _write(target,clip,dict(format='golden',setsToWin=2),digest,30,('rally',),'auto')
+    assert pixels.sha(target/'rally.json') == manifest['forecasts']['rally']['predictionSha256']
+    assert pixels.sha(target/'rally.html') == manifest['viewerSha256']
 """
         subprocess.run([sys.executable, '-I', '-B', '-c', script], cwd=self.root, check=True)
+
+    def test_local_cli_never_refreshes(self):
+        with patch.object(s, 'run') as run:
+            s.main(['--inputs', 'local', '--output', 'results', '--day', '0', '--native'])
+            run.assert_called_once_with(Path('local'), Path('results'), 0, refresh=False, native=True)
+            run.reset_mock()
+            s.main(['--native'])
+            self.assertTrue(run.call_args.kwargs['native'] and run.call_args.kwargs['refresh'])
+
+    def test_native_seals_before_any_review(self):
+        from benchmark.plai_review import referee
+        src = self.root/'input'
+        src.mkdir()
+        for key in (s.TEST, s.TRAIN[0]):
+            (src/(s.VK+key+'.mp4')).touch()
+        test = src/(s.VK+s.TEST+'.mp4')
+        x = np.arange(90*6-1) % 60
+        samples = np.column_stack((40*(x<30), 24*(x<30))).astype(float)
+        model = s.learned.fit({s.TRAIN[0]: samples})
+        docs = [dict(method=k, boundaryModelSha256=s.learned.fingerprint(model), points=[],
+                     duration=90, samples=540, cuts=[], openTail=False, projectedFromZero={},
+                     overlayMasked=True, audioUsed=False) for k in ('one','two')]
+        steps = []
+
+        def process(path, folder, rules):
+            self.assertEqual((path, folder, rules), (test, out/'native', dict(format='golden', setsToWin=2)))
+            self.assertTrue(all((out/(d['method']+'.json')).is_file() for d in docs))
+            steps.append('process')
+            folder.mkdir()
+            seal = s.save(dict(method='plai-rally-v1'), folder/'rally.json')
+            if corrupt:
+                (folder/'rally.json').write_bytes(b'changed')
+            return dict(forecasts=dict(rally=dict(predictionSha256=seal)))
+
+        def review(path, pairs):
+            self.assertEqual(path, test)
+            self.assertEqual(pairs, [(out/'native/rally.json',s.sha(out/'native/rally.json'))])
+            steps.append('review')
+            return dict(scoreCertified=False)
+
+        def legacy(path, forecasts, source):
+            self.assertEqual((path,source), (test,s.TEST))
+            self.assertTrue(all(s.sha(p)==seal for p,seal in forecasts.items()))
+            steps.append('legacy')
+            return [{},{}]
+
+        with patch.object(s.motion,'extract',return_value=(samples,None)), \
+                patch.object(s,'replay_pair',return_value=docs), \
+                patch('swoosh500.plai_score.process',side_effect=process), \
+                patch.object(referee,'review',side_effect=review), \
+                patch.object(audit,'audit_many',side_effect=legacy):
+            out, corrupt = self.root/'ok', False
+            result = s.run(src,out,0,native=True)
+            self.assertEqual(steps,['process','review','legacy'])
+            self.assertEqual(json.loads((out/'summary.json').read_bytes())['native'], result['native'])
+            self.assertEqual(result['native']['review'], dict(scoreCertified=False))
+            self.assertEqual(result['native']['manifest']['forecasts']['rally']['predictionSha256'],
+                             s.sha(out/'native/rally.json'))
+            self.assertFalse(list(out.rglob('*.mp4')))
+            steps.clear()
+            out, corrupt = self.root/'tampered', True
+            with self.assertRaisesRegex(ValueError,'seal mismatch'):
+                s.run(src,out,0,native=True)
+            self.assertEqual(steps,['process'])
