@@ -45,7 +45,7 @@ def classify(windows, hz, mini, cuts, model):
     return result
 
 
-def replay(path, rules):
+def replay(path, rules, *, joint=False):
     from . import pixels, tracks
     path = private_path(path)
     digest = sha(path)
@@ -61,12 +61,18 @@ def replay(path, rules):
     if (len(scores)!=packets or abs(len(mini)-duration*6)>2
             or not np.isfinite(scores).all() or sha(path)!=digest):
         raise ValueError('incomplete or changed recording')
-    windows, stats = tracks.segment(scores,cuts,hz)
+    if joint:
+        from . import joint as fusion
+        windows, stats, values = fusion.segment(scores,mini,cuts,hz)
+    else:
+        windows, stats = tracks.segment(scores,cuts,hz)
     votes = classify(windows,hz,mini,cuts,model)
+    if joint:
+        stats.update(fusion.combine(votes,windows,scores,values,hz))
     times = [round(float(i/hz),4) for i in cuts]
     points = project(votes,rules,times)
     progress = score_progress(points,rules)
-    return dict(schema='plai-blind-prediction-v1', method='plai-ball-flight-v1',
+    return dict(schema='plai-blind-prediction-v1', method='plai-joint-v1' if joint else 'plai-ball-flight-v1',
                 videoSha256=digest, duration=duration, videoPackets=packets, rules=rules,
                 samples=len(scores), points=points, projectedFromZero=progress, cuts=times,
                 modelSha256=sha(WEIGHTS), detectorSha256=sha(weights), flight=stats,
@@ -83,11 +89,12 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--format',choices=('golden','advantage'),required=True)
     p.add_argument('--sets-to-win',type=int,choices=(1,2,3),required=True)
+    p.add_argument('--joint', action='store_true', help='use joint ball and player motion')
     args = p.parse_args()
     out = private_path(args.out)
     if out.exists():
         p.error('new private output required')
-    doc = replay(args.video,dict(format=args.format,setsToWin=args.sets_to_win))
+    doc = replay(args.video,dict(format=args.format,setsToWin=args.sets_to_win),joint=args.joint)
     seal = save(doc,out)
     print(json.dumps(dict(predictionSha256=seal,samples=doc['samples'],windows=len(doc['points']),
                           sideVotes=sum(p['side'] is not None for p in doc['points']),
