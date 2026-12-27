@@ -35,9 +35,25 @@ FILES = (
 )
 
 
-def bundle():
+def bundle(annotations=None):
     buf = BytesIO()
     files = {p:(ROOT/p).read_bytes() for p in FILES}
+    if annotations is not None:
+        from .plai_live_fit import SOURCES
+        for stem in ('plai_display', 'plai_flight', 'plai_optics', 'plai_live', 'plai_live_fit', 'plai_live_cycle'):
+            path = 'swoosh500/'+stem+'.py'
+            files[path] = (ROOT/path).read_bytes()
+        for source in SOURCES:
+            # Explicitly strip any notes, names and out-of-scope records.
+            labels = json.loads((annotations/(source+'.json')).read_text())
+            rows = []
+            for row in labels:
+                if (row.get('kind', 'point') != 'point' or row['side'] not in ('near','far',None)
+                        or type(row['t']) not in (int,float)
+                        or row['confidence'] not in ('high','medium','low')):
+                    raise ValueError('invalid private point label')
+                rows.append({k:row[k] for k in ('t','side','confidence')})
+            files['annotations/'+source+'.json'] = json.dumps(rows,allow_nan=False).encode()
     for path in FILES:
         for parent in Path(path).parents:
             if parent != Path('.'):
@@ -48,8 +64,8 @@ def bundle():
     return buf.getvalue()
 
 
-def build():
-    raw = bundle()
+def build(annotations=None):
+    raw = bundle(annotations)
     data = '\n'.join(textwrap.wrap(base64.b64encode(raw).decode(), 100))
     code = f'''# SWOOSH PLAI Silent Cycle | private Kaggle CPU only | input: SWOOSH PLAI Ten V3
 import base64, hashlib, importlib.util, io, os, pathlib, subprocess, sys, tempfile, zipfile
@@ -62,7 +78,7 @@ print("SWOOSH silent CPU", hashlib.sha256(payload).hexdigest(), flush=True)
 '''
     run = '''# Only video frames are decoded. Outputs are derived files in silent/.
 missing = [pkg for mod, pkg in (("av", "av==19.1.0"), ("cv2", "opencv-python-headless"),
-                                ("scipy", "scipy")) if importlib.util.find_spec(mod) is None]
+                                ("scipy", "scipy"), ("sklearn", "scikit-learn")) if importlib.util.find_spec(mod) is None]
 if missing:
     subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
                     "--only-binary=:all:", "--no-cache-dir", "-q", *missing],
@@ -84,6 +100,14 @@ with tempfile.TemporaryDirectory() as code_dir:
     if proc.wait():
         raise RuntimeError("PLAI cycle failed")
 '''
+    if annotations is not None:
+        # Train before any of the older methods read their post-seal diagnostics.
+        marker = '    proc = subprocess.Popen'
+        run = run.replace(marker, '''    subprocess.run([sys.executable, "-B", "-u", "-m", "swoosh500.plai_live_cycle",
+                    "/kaggle/input", "annotations", "/kaggle/working/live"], cwd=code_dir,
+                   check=True, env=dict(os.environ, OPENBLAS_NUM_THREADS="1",
+                                        OMP_NUM_THREADS="1", CUDA_VISIBLE_DEVICES=""))
+''' + marker)
     cells = [dict(cell_type='code', execution_count=None, metadata={}, outputs=[],
                   source=src.splitlines(True)) for src in (code, run)]
     return dict(cells=cells, metadata=dict(kernelspec=dict(display_name='Python 3', name='python3',
@@ -91,4 +115,9 @@ with tempfile.TemporaryDirectory() as code_dir:
 
 
 if __name__ == '__main__':
-    Path(sys.argv[1]).write_text(json.dumps(build()))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--private-labels", type=Path)
+    args = parser.parse_args()
+    args.destination.write_text(json.dumps(build(args.private_labels)))
