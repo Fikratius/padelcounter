@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-27",
+  "calendar": "Asia/Dubai",
+  "evaluation": "456242219",
+  "sourceSha256": "4c876f5263ac353c921136c7cb80b699bf52a72791cea74e8c4180b5bd041086",
+  "seconds": 2781.503033,
+  "nativeFrames": 83446,
+  "train": [
+    "456242152"
+  ],
+  "trainWindows": 2381,
+  "trainStart": 60,
+  "refreshedFromVK": true,
+  "archive": "swoosh-plai-ten-v3",
+  "firstScheduled": "2026-12-28",
+  "frequency": "daily",
+  "schedule": "swoosh-plai-silent-cycle",
+  "accelerator": "none",
+  "paidFallback": false,
+  "modalUsed": false,
+  "audioUsed": false,
+  "maskedBeforeResize": [
+    0,
+    0,
+    0.35,
+    0.28
+  ],
+  "referenceUsedForPrediction": false,
+  "verifiedLedger": false,
+  "teamMappingVerified": false,
+  "completeMatchVerified": false,
+  "scoreCertified": false,
+  "heldOut": false,
+  "role": "development",
+  "productionPromoted": false,
+  "provisionalRules": {
+    "format": "golden",
+    "setsToWin": 2,
+    "initialNearTeam": 0
+  },
+  "kaggle": {
+    "v1": 388680550,
+    "v2": 388681709,
+    "v1Payload": "3db62ebdeb909861ef52f9fd85cdee3e99147006ea295ccee6ff92d7324d9357",
+    "v2Payload": "c106eb6dbce3f54d20e01d4dd5c19465ac30f9482d92712f5f8f953e8a3f221f",
+    "motionSha256": "81afbeea56a5a3f7b8d1152dd9ab264a41b7181e5b0449809d60de22c3b824f7",
+    "frozenHMM": "7eb6c80f2880364f6d0059986a5ac7541da9ee9a8dd63c7b8f1e358b0830642e",
+    "spatialForecastSameBytes": true,
+    "motionMetricsReproduced": true,
+    "v1Seconds": 1289.5,
+    "v2Seconds": 1470.7,
+    "medianSha256": "4b56e550f7430eda52510658424f8d9f8a4875701673609503f7ec9756672d98"
+  },
+  "motion": {
+    "windows": 2779,
+    "excludedAtCuts": 0,
+    "motionFraction": 0.04078205589540602,
+    "ridge": {
+      "mae": 0.07753492592900722,
+      "mse": 0.015319106250567654
+    },
+    "persistence": {
+      "mae": 0.05313661988724961,
+      "mse": 0.01971132701611291
+    },
+    "conditionalMedian": {
+      "mae": 0.04788892887129662,
+      "mse": 0.017554775898604612
+    },
+    "quietGapsRidge": {
+      "total": 208,
+      "resumed": 15,
+      "flagged": 0,
+      "correct": 0
+    }
+  },
+  "timing": {
+    "timeDifference": "overlay minus forecast",
+    "low": -1,
+    "high": 5,
+    "controlShifts": 20,
+    "referenceSamples": 5563,
+    "localTransitions": 47,
+    "visualChanges": 136,
+    "readableKaggle": 1913,
+    "readableGitHub": 1912
+  },
+  "trials": [
+    {
+      "method": "plai-ball-flight-v1",
+      "run": 52028280360,
+      "forecastSha256": "9c6e4d12c1ac7eb4427418016c85ba5fca88f6f3dcb2608625adb7e8cf6ac138",
+      "frames": 83446,
+      "proposals": 224,
+      "sideVotes": 54,
+      "estimatedPrefix": 0,
+      "verifiedPrefix": null,
+      "numeric": {
+        "matched": 24,
+        "shiftMedian": 21,
+        "shiftMin": 15,
+        "shiftMax": 28,
+        "shiftsAtLeastObserved": 5
+      },
+      "visual": {
+        "matched": 67,
+        "shiftMedian": 61.5,
+        "shiftMin": 52,
+        "shiftMax": 70,
+        "shiftsAtLeastObserved": 2
+      },
+      "candidateFrames": 47864,
+      "supportedFrames": 15038,
+      "staticPeaks": 42897,
+      "shortBouts": 210,
+      "truncatedBouts": 0
+    },
+    {
+      "method": "plai-spatial-burst-v1",
+      "run": 388680550,
+      "forecastSha256": "c858c8203497f0910454c1498acd0314f366180cdadcd39d25ad23358dedd908",
+      "frames": 16689,
+      "proposals": 115,
+      "sideVotes": 45,
+      "estimatedPrefix": 0,
+      "verifiedPrefix": null,
+      "numeric": {
+        "matched": 12,
+        "shiftMedian": 11.5,
+        "shiftMin": 4,
+        "shiftMax": 17,
+        "shiftsAtLeastObserved": 10
+      },
+      "visual": {
+        "matched": 32,
+        "shiftMedian": 32.5,
+        "shiftMin": 21,
+        "shiftMax": 43,
+        "shiftsAtLeastObserved": 12
+      }
+    },
+    {
+      "method": "plai-joint-v1",
+      "run": 52029325446,
+      "forecastSha256": "0d64a6a6a1a224ed380ce8848ef6a4b4ee42de2af772bf128a7f2a0c660c9931",
+      "frames": 83446,
+      "proposals": 74,
+      "sideVotes": 70,
+      "estimatedPrefix": 1,
+      "verifiedPrefix": null,
+      "numeric": {
+        "matched": 10,
+        "shiftMedian": 7,
+        "shiftMin": 2,
+        "shiftMax": 12,
+        "shiftsAtLeastObserved": 3
+      },
+      "visual": {
+        "matched": 30,
+        "shiftMedian": 21.5,
+        "shiftMin": 15,
+        "shiftMax": 29,
+        "shiftsAtLeastObserved": 0
+      },
+      "bridgedGaps": 14,
+      "ballVotes": 74,
+      "conflicts": 4,
+      "sideModelSha256": "2b1ba7d666ff397909575fc8fbb947a8356b04488c912a1f8b5f9cbbd7e3785e"
+    },
+    {
+      "method": "plai-motion-hmm-v1",
+      "run": 388681709,
+      "forecastSha256": "fe1474a440b7cc3712741e165af9aba3cea09d5fe9dd76968a0e85c758d9ea93",
+      "frames": 16689,
+      "proposals": 25,
+      "sideVotes": 13,
+      "estimatedPrefix": 4,
+      "verifiedPrefix": null,
+      "numeric": {
+        "matched": 1,
+        "shiftMedian": 2,
+        "shiftMin": 0,
+        "shiftMax": 5,
+        "shiftsAtLeastObserved": 18
+      },
+      "visual": {
+        "matched": 10,
+        "shiftMedian": 7,
+        "shiftMin": 4,
+        "shiftMax": 8,
+        "shiftsAtLeastObserved": 0
+      }
+    }
+  ],
+  "feasibility": {
+    "run": 52030098275,
+    "method": "plai-joint-v1",
+    "reproducedJointHash": true,
+    "predictionSha256": "0d64a6a6a1a224ed380ce8848ef6a4b4ee42de2af772bf128a7f2a0c660c9931",
+    "assumptions": {
+      "golden": {
+        "unknown": 4,
+        "assignments": 16,
+        "earlyEnd": 0,
+        "exactEnd": 0,
+        "unfinished": 16
+      },
+      "advantage": {
+        "unknown": 4,
+        "assignments": 16,
+        "earlyEnd": 0,
+        "exactEnd": 0,
+        "unfinished": 16
+      }
+    },
+    "noMissingOrExtraWindowsAssumed": true,
+    "scoreCertified": false
+  }
+}
