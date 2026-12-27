@@ -19,6 +19,7 @@ FILES = (
     'swoosh500/scoreboard_rules.py', 'swoosh500/scoreboard_transitions.py',
     'swoosh500/screen.py', 'swoosh500/plai_silent.py', 'swoosh500/plai_score.py',
     'benchmark/plai_ball/__main__.py', 'benchmark/plai_ball/drive.py',
+    'benchmark/plai_ball/partners.py', 'benchmark/plai_review/journal.py',
     'benchmark/plai_ball/ends.py', 'benchmark/plai_ball/joint.py',
     'benchmark/plai_ball/outcome.py', 'benchmark/plai_ball/pixels.py',
     'benchmark/plai_ball/rally.py', 'benchmark/plai_ball/scorecard.py',

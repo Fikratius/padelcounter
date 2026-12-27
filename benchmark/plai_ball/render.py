@@ -37,7 +37,8 @@ def verify(video, forecast, expected):
         raise ValueError('forecast SHA-256 mismatch')
     doc = json.loads(raw)
     _validate(doc, 'prediction')
-    if (doc['videoSha256']!=SOURCE or doc.get('method') not in ('plai-rally-v1','plai-transfer-v1')
+    if (doc['videoSha256']!=SOURCE or doc.get('method') not in (
+            'plai-rally-v1','plai-transfer-v1','plai-partners-v1','plai-position-v1')
             or doc.get('audioUsed') is not False or doc.get('scoreEligible') is not False
             or doc.get('overlayMasked') is not True or doc.get('referenceProvided') is not False
             or doc.get('scoreCertified') is not False or doc.get('manual') is not False
@@ -45,6 +46,8 @@ def verify(video, forecast, expected):
             or doc.get('mask')!=[0,0,.35,.28] or doc.get('wallMask')!=[.65,0,.35,.15]
             or abs(doc['duration']-2781.503033)>.001 or not 0<len(doc['points'])<=999):
         raise ValueError('requires a double-masked, silent, fixed-end PLAI 219 forecast')
+    if doc['method'] in ('plai-partners-v1','plai-position-v1') and doc.get('scenarioOnly') is not True:
+        raise ValueError('missing experimental scenario flag')
     if digest(video)!=SOURCE:
         raise ValueError('recording SHA-256 mismatch')
     card = build(doc['points'],doc['rules'],change_ends=False)
@@ -63,7 +66,7 @@ def states(points, card):
         yield p['t'],tuple(counts),row
 
 
-def board(counts, total, row):
+def board(counts, total, row, *, scenario=False):
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new('RGBA',(960,152))
     draw = ImageDraw.Draw(im)
@@ -80,7 +83,7 @@ def board(counts, total, row):
         draw.polygon([(x,24),(x+6,10),(x+11,10),(x+5,24)],fill=lime)
     text(47,17,'SWOOSH',17)
     draw.rounded_rectangle((167,6,324,28),radius=6,fill='#3A3226')
-    text(246,17,'Предварительно',14,gold,'mm')
+    text(246,17,'Гипотеза' if scenario else 'Предварительно',14,gold,'mm')
     text(15,48,'ПАРА',12,muted)
     cols = [(158,'СЕТЫ','sets'),(225,'ГЕЙМЫ','games'),(296,'ОЧКИ','points')]
     for x,label,key in cols:
@@ -96,12 +99,12 @@ def board(counts, total, row):
     variants = row.get('distinctScores')
     status = 'Старт с нуля' if not sum(counts) else 'Счёт по оценке модели'
     if variants is None:
-        status = 'Счёт не определён'
+        status = 'Подсчёт остановлен' if scenario else 'Счёт не определён'
     elif variants>1:
         status = 'Вариантов счёта  '+str(variants)
     text(15,137,status,13,gold if variants!=1 else muted)
     if variants!=1:
-        text(321,137,'—  нет согласия',12,muted,'rm')
+        text(321,137,'Ранний финиш' if scenario and not row else '—  нет согласия',12,muted,'rm')
 
     draw.rectangle((624,0,959,81),fill=dark)
     draw.rectangle((624,30,959,81),fill=panel)
@@ -128,7 +131,7 @@ def panels(work, doc, card):
         if i:
             timeline.append(f'duration {t-prev:.6f}')
         filename = f'p{i:04d}.png'
-        board(counts,len(doc['points']),row).save(work/filename)
+        board(counts,len(doc['points']),row,scenario=doc.get('scenarioOnly',False)).save(work/filename)
         timeline.append('file '+filename)
         prev = t
     (work/'boards.ffconcat').write_text('\n'.join(timeline)+'\n',encoding='ascii')

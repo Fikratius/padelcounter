@@ -105,6 +105,7 @@ from benchmark.plai_flow import learned, __main__ as flow
 from benchmark.plai_review.audit import audit
 assert flow.WEIGHTS.is_file() and flow.projection()[0].shape == (90,160)
 from benchmark.plai_review.referee import review, METHODS
+from benchmark.plai_review import journal
 from benchmark.plai_ball import pixels
 assert 'plai-rally-v1' in METHODS
 assert pixels.sha(pixels.DETECTOR) == pixels.DETECTOR_SHA
@@ -112,7 +113,7 @@ assert flow.WEIGHTS.with_name('side.json').is_file()
 import importlib.util
 if importlib.util.find_spec('scipy'):
     from swoosh500.plai_score import process, _write
-    from benchmark.plai_ball import view, rally, scorecard
+    from benchmark.plai_ball import view, rally, scorecard, partners
 if all(importlib.util.find_spec(m) for m in ('av','cv2','torch','scipy')):
     from benchmark.wpt_rallies import detector, extract, rallies
     assert detector.restore(pixels.DETECTOR) is not None
@@ -162,8 +163,8 @@ if all(importlib.util.find_spec(m) for m in ('av','cv2','torch','scipy')):
                 (folder/'rally.json').write_bytes(b'changed')
             other = s.save(dict(method='plai-transfer-v1'), folder/'transfer.json')
             long = s.save(dict(method='plai-transfer-v1',stage=2),folder/'extended.json')
-            return dict(forecasts=dict(rally=dict(predictionSha256=seal),extended=dict(predictionSha256=long),
-                                       transfer=dict(predictionSha256=other)))
+            return dict(forecasts=dict(rally=dict(predictionSha256=seal),transfer=dict(predictionSha256=other),
+                                       extended=dict(predictionSha256=long)))
 
         def review(path, pairs, *, include_dim):
             self.assertTrue(include_dim)

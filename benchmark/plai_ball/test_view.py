@@ -45,6 +45,20 @@ class Viewer(unittest.TestCase):
         self.assertEqual(data['card']['end']['nearTeam'], 0)
         self.assertIn('остаются на своих сторонах', page)
 
+    def test_compare_on_one_video_only(self):
+        src=demo()
+        alt=demo(('far',)*3)
+        alt.update(method='plai-position-v1',scenarioOnly=True)
+        page=render(src,comparisons=[alt],previews=['a'*64])
+        data=json.loads(re.search('application/json">(.*?)</script>',page)[1])
+        self.assertTrue(data['alternatives'][0]['scenario'])
+        self.assertEqual(data['alternatives'][0]['events'][0][1],'far')
+        for update in [dict(duration=6),dict(videoSha256='b'*64)]:
+            with self.assertRaises(ValueError):
+                render(src,comparisons=[dict(alt,**update)])
+        with self.assertRaises(ValueError):
+            render(src,previews=['</script>'])
+
     def test_reject_mismatch(self):
         for change in (dict(duration=2), dict(duration=float('inf')), dict(videoSha256='evil'),
                        dict(scorecard={}), dict(cuts=[2])):
@@ -53,7 +67,7 @@ class Viewer(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'Node.js unavailable')
     def test_navigation_hash_muting_and_masks(self):
-        page = render(demo())
+        page = render(demo(),comparisons=[demo(('far',)*3)])
         data = re.search('application/json">(.*?)</script>', page)[1]
         script = page.split('<script>')[1].split('</script>')[0]
         harness = r"""
@@ -67,7 +81,7 @@ function node(id){
   return {id,style:{},children:[],classList:{add(){}},getBoundingClientRect(){return {top:0,bottom:0}},
     append(child){assert.notEqual(child.id,'video');this.children.push(child);objects[child.id]=child},
     getContext(){return {fillRect(){},drawImage(v,...args){blits.push(args)}}},
-    removeAttribute(){},setAttribute(){},pause(){},load(){}};
+    removeAttribute(){},setAttribute(){},pause(){},load(){},replaceChildren(){this.children=[]}};
 }
 globalThis.document={createElement:node,getElementById:k=>objects[k]??=node(k)};
 document.getElementById('data').textContent=JSON.stringify(__JSON__);
@@ -95,6 +109,9 @@ document.getElementById('data').textContent=JSON.stringify(__JSON__);
     assert(x+w<=1920*.65||y>=1080*.15);
   }
   assert.equal(video.currentTime,2);
+  tabs[1].onclick();assert.equal(position,2);assert.equal(selected,1);assert.equal(buttons.length,3);
+  assert.equal(events[1][1],'far');assert.equal(el('unclear').checked,false);
+  tabs[0].onclick();assert.equal(events[1][1],null);assert.equal(video.currentTime,2);
 })().catch(e=>{console.error(e);process.exitCode=1});
 """
         result = subprocess.run(['node'], input=harness.replace('__JSON__', data)+script+assertions,

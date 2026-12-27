@@ -21,7 +21,7 @@ REASONS = {
 }
 
 
-def render(doc):
+def _payload(doc):
     """Render a scorecard, excluding all source paths, frame data and free text."""
     digest, duration = doc['videoSha256'], doc['duration']
     if not isinstance(digest, str) or not re.fullmatch('[a-f0-9]{64}', digest):
@@ -39,8 +39,23 @@ def render(doc):
             raise ValueError('event outside video')
         note = REASONS.get(p.get('reason'), 'Исход не определён') if p['side'] is None else ''
         events.append([p['t'], p['side'], note])
-    safe = json.dumps(dict(sha=digest, duration=duration, events=events, card=card),
-                      ensure_ascii=True, allow_nan=False, separators=(',', ':'))
+    label = {'plai-position-v1':'Положение у сетки','plai-partners-v1':'Движение пар',
+             'plai-transfer-v1':'Полёт мяча и движение игроков'}.get(doc.get('method'),'Модель')
+    return dict(sha=digest, duration=duration, events=events, card=card, label=label,
+                scenario=doc.get('scenarioOnly') is True)
+
+
+def render(doc, *, comparisons=(), previews=()):
+    """Include alternative timelines on the same video clock. Hashes are local only."""
+    data = _payload(doc)
+    data['alternatives'] = [_payload(row) for row in comparisons]
+    if any((other['sha'],other['duration'])!=(data['sha'],data['duration'])
+           for other in data['alternatives']):
+        raise ValueError('different source video or clock')
+    if any(not isinstance(v,str) or not re.fullmatch('[a-f0-9]{64}',v) for v in previews):
+        raise ValueError('invalid preview hash')
+    data['previews'] = list(previews)
+    safe = json.dumps(data,ensure_ascii=True,allow_nan=False,separators=(',', ':'))
     return PAGE.replace('__DATA__', safe.replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026'))
 
 
@@ -61,7 +76,7 @@ h2{font-size:19px;margin:0}p{margin:8px 0;color:#becdd0}.warn{color:#ffcd85}smal
 #cover{position:absolute;top:50%;left:50%;width:88%;text-align:center;transform:translate(-50%,-50%)}
 button,.choose{background:#284049;color:#f3f7fb;border:1px solid #435b65;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
 .choose,#play:enabled{color:#142616;background:#c7fa75;border-color:#c7fa75;font-weight:650}
-button:disabled{opacity:.5;cursor:default}.choose{display:inline-block;position:relative;overflow:hidden;vertical-align:middle}
+button[aria-pressed=true]{background:#c7fa75;color:#142616;font-weight:650}button:disabled{opacity:.5;cursor:default}.choose{display:inline-block;position:relative;overflow:hidden;vertical-align:middle}
 .choose input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}button:focus-visible,.choose:focus-within,input:focus-visible{outline:3px solid #6bcfde;outline-offset:2px}
 input{accent-color:#c7fa75}#seek{width:100%;margin:14px 0 8px}
 .bar{justify-content:flex-start;gap:8px}#clock{margin-left:auto;white-space:nowrap}
@@ -78,6 +93,7 @@ code{overflow-wrap:anywhere}button,summary{cursor:pointer}
 </style></head><body><main>
 <header><strong>SWOOSH / PLAI</strong><span class="badge">Оценка · счёт не подтверждён</span></header>
 <h1>Разбор игры</h1>
+<div class="bar" id="modes"></div><p id="warning" class="warn"></p>
 <p id="summary"></p><p id="ends" class="meta"></p>
 <div class="grid"><section class="panel">
 <div class="screen"><canvas id="picture" width="1280" height="720" aria-label="Видео без звука с закрытым табло"></canvas>
@@ -99,13 +115,14 @@ code{overflow-wrap:anywhere}button,summary{cursor:pointer}
 <footer><h2>Что удалось восстановить</h2><p id="total"></p><p id="alternatives"></p>
 <p id="format"></p>
 <p>Расчёт предполагает старт с нуля, одно очко на каждый эпизод и отсутствие пропусков. Пара А начинает у камеры. После склейки рассматриваются обе расстановки. Прочерк означает, что единого значения нет. Даже совпадение всех вариантов не подтверждает исход матча.</p>
-<details><summary>Проверка исходного файла SHA-256</summary><code id="digest"></code></details>
+<details><summary>Допустимые файлы по SHA-256</summary><code id="digest"></code></details>
 </footer></main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id), put=(id,v)=>{el(id).textContent=v};
-const data=JSON.parse(el('data').textContent), card=data.card, events=data.events, rows=card.timeline;
+const primary=JSON.parse(el('data').textContent), modes=[primary,...primary.alternatives];
+let data=primary, card=data.card, events=data.events, rows=card.timeline;
 const two=n=>String(n).padStart(2,'0'), clock=t=>two(Math.floor(t/60))+':'+two(Math.floor(t%60));
 const pair=x=>x?x.join('–'):'—';
 const label=side=>side==='near'?'Ближняя':side==='far'?'Дальняя':'Неясно';
@@ -116,9 +133,16 @@ video.playsInline=true;video.disablePictureInPicture=true;video.disableRemotePla
 video.controls=false;
 let ready=false, url=null, serial=0, selected=-2, position=0, stop=null, frame=0;
 const buttons=[];
+function describe(){
+put('warning',data.scenario?'Эксперимент. Даже слабые признаки могут дать очко одной из пар.':'');
+if(card.blockedBy?.reason==='after_match_end'){
+    const n=card.timeline.length;
+    put('warning','Модель завершила матч в '+clock(rows[n-1].t)+' после '+n+
+        ' начислений. Ещё '+(events.length-n)+' эпизодов противоречат этому результату.');
+}
 put('summary',clock(data.duration)+' · Эпизодов по оценке модели — '+events.length+
     '. Сторона определена в '+(events.length-card.abstentions)+' из них.');
-put('digest',data.sha);
+put('digest',[data.sha,...primary.previews].join(' · '));
 put('ends',card.assumptions.changeEnds
     ?'Допущение расчёта — пары меняются сторонами после нечётных геймов, каждых шести очков тай-брейка и при его завершении.'
     :'Допущение расчёта — пары остаются на своих сторонах корта, включая тай-брейки. Очерёдность подачи сохраняется.');
@@ -132,6 +156,8 @@ put('total','Однозначная последовательность с на
     ' Расчёт остановлен. '+(card.blockedBy.reason==='after_match_end'?'После возможного конца матча обнаружен ещё один эпизод.':'Слишком много вариантов.')));
 put('alternatives',end&&events.length?'Примеры в конце записи (сеты / геймы / очки) — '+
     end.examples.map(x=>[x.sets,x.games,x.points].map(pair).join(' / ')).join('  ·  ')+'.':'');
+}
+if(primary.previews.length)put('message','Выберите приложенный MP4 или оригинал матча. Файл остаётся на устройстве.');
 el('seek').max=data.duration;
 const zero={sets:[0,0],games:[0,0],points:['0','0'],setScores:[],agreed:true};
 function update(t){
@@ -175,6 +201,8 @@ function listRows(){
     }
     el('empty').hidden=!!count;
 }
+function rebuild(){
+describe();
 events.forEach(([t,side],i)=>{
     const b=document.createElement('button');b.className='item';
     for(const text of [i+1,clock(t),label(side),pair(rows[i]?.points)]){
@@ -185,6 +213,22 @@ events.forEach(([t,side],i)=>{
 });
 const empty=document.createElement('p');empty.id='empty';empty.textContent='Нет подходящих эпизодов.';
 el('list').append(empty);listRows();el('unclear').onchange=listRows;
+}
+const tabs=modes.length<2?[]:modes.map((mode,i)=>{
+    const b=document.createElement('button');
+    b.textContent=mode.label;
+    b.setAttribute('aria-pressed',String(i===0));
+    b.onclick=()=>{
+        if(mode===data)return;
+        pause();stop=null;
+        data=mode;card=data.card;events=data.events;rows=card.timeline;
+        tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
+        buttons.length=0;selected=-2;el('unclear').checked=false;el('list').replaceChildren();
+        rebuild();update(position);
+    };
+    el('modes').append(b);return b;
+});
+rebuild();
 function blank(){ctx.fillStyle='#0b1419';ctx.fillRect(0,0,1280,720)}
 function paint(){
     if(!ready||video.readyState<2||video.seeking)return;
@@ -241,7 +285,7 @@ video.onloadedmetadata=()=>{
         clear();put('message','Длительность или формат видео не совпадает с расчётом.');return;
     }
     ready=true;el('cover').hidden=true;el('play').disabled=false;el('replay').disabled=selected<0;
-    video.currentTime=position;put('message','Исходный файл подтверждён по SHA-256. Видео воспроизводится локально.');
+    video.currentTime=position;put('message','Файл подтверждён по SHA-256. Видео воспроизводится локально.');
 };
 el('local').onchange=async e=>{
     const file=e.target.files[0];if(!file)return;
@@ -252,7 +296,7 @@ el('local').onchange=async e=>{
         const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
         if(generation!==serial)return;
         const hex=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
-        if(hex!==data.sha){put('message','Файл не совпадает с исходной записью. Выберите оригинал.');return}
+        if(hex!==data.sha&&!primary.previews.includes(hex)){put('message','Файл не совпадает с записью этого матча.');return}
         url=URL.createObjectURL(file);silence();video.src=url;
     }catch{
         if(generation===serial)put('message','Не удалось проверить файл. Откройте HTML в актуальном браузере на компьютере со свободной памятью.');

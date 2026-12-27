@@ -12,7 +12,8 @@ from benchmark.plai_blind.verify import _align
 from swoosh500.plai_silent import PINS, TEST
 from . import audit, point_audit
 
-METHODS = ('plai-tempo-v1', 'plai-joint-v1', 'plai-react-v1', 'plai-drive-v1', 'plai-rally-v1', 'plai-transfer-v1')
+METHODS = ('plai-tempo-v1', 'plai-joint-v1', 'plai-react-v1', 'plai-drive-v1', 'plai-rally-v1', 'plai-transfer-v1',
+           'plai-partners-v1', 'plai-position-v1')
 
 
 def _load(path, seal):
@@ -25,7 +26,11 @@ def _load(path, seal):
             or any(p.get('manual') or p.get('side') not in ('near','far',None)
                    for p in doc['points'])):
         raise ValueError('expected private video-only 219 prediction')
-    if doc['method']=='plai-transfer-v1':
+    if doc['method'] in ('plai-partners-v1','plai-position-v1'):
+        if (doc.get('scenarioOnly') is not True or doc.get('changeEnds') is not False or
+                doc.get('cuts')!=[] or 'scorecard' not in doc):
+            raise ValueError('expected experimental fixed-end scenario')
+    if doc['method'] in ('plai-transfer-v1','plai-partners-v1','plai-position-v1'):
         pin = doc.get('modelSha256')
         if not isinstance(pin,str) or len(pin)!=64 or set(pin)-set('0123456789abcdef'):
             raise ValueError('invalid model digest')
@@ -116,8 +121,9 @@ def review(video, forecasts, *, include_dim=False):
     reports = [_compare(doc, events, old, visual) for doc in docs]
     extra = {}
     if include_dim:
-        from . import coverage
+        from . import coverage, journal
         expanded,metrics = coverage.decode(frames,duration)
+        extra['journal'] = journal.summary(frames,duration,docs)
         extra['expanded'] = dict(ocr=metrics,reports=[_compare(d,expanded,old,visual) for d in docs])
     if audit.sha(video)!=PINS[TEST][0] or any(audit.sha(path)!=seal for path,seal in pairs):
         raise ValueError('inputs changed during audit')

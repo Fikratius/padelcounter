@@ -147,7 +147,10 @@ def run(inputs, output, day, refresh=False, *, native=False):
         from swoosh500.plai_score import process
         manifest = process(evaluation, out/'native', dict(format='golden', setsToWin=2), transfer=True)
         pairs = []
-        for name in ('rally','transfer','extended'):
+        names = list(manifest['forecasts'])
+        if names not in (['rally','transfer','extended'],['rally','transfer','extended','partners','position']):
+            raise ValueError('unexpected native methods')
+        for name in names:
             file = out/'native'/(name+'.json')
             seal = manifest['forecasts'][name]['predictionSha256']
             if sha(file) != seal:

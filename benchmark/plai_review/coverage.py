@@ -119,9 +119,13 @@ def review(video,manifest):
     video,manifest = Path(video),Path(manifest)
     original = manifest.read_bytes()
     items = json.loads(original)['forecasts']
-    names = {s.split('-')[1] for s in referee.METHODS}
-    if set(items) not in (names,names-{'transfer'},{'rally'},{'transfer'},{'rally','transfer'},
-                          names|{'extended'},{'rally','transfer','extended'}):
+    base = {'rally','joint','drive','tempo','react'}
+    valid = [{'transfer'}]
+    for names in (base,{'rally'}):
+        for extra in (set(),{'transfer'},{'transfer','extended'},
+                      {'transfer','extended','partners','position'}):
+            valid.append(names|extra)
+    if set(items) not in valid:
         raise ValueError('missing or unexpected sealed forecasts')
     files = [(manifest.parent/(k+'.json'),v['predictionSha256']) for k,v in items.items()]
     docs = [referee._load(path,seal) for path,seal in files]
@@ -132,11 +136,13 @@ def review(video,manifest):
     frames = audit.crops(video,audit.DURATION)
     events,stats = decode(frames,audit.DURATION)
     old,visual,_ = audit.review(frames,audit.DURATION)
+    from . import journal
+    histories = journal.summary(frames,audit.DURATION,docs)
     reports = [referee._compare(d,events,old,visual) for d in docs]
     if (manifest.read_bytes()!=original or audit.sha(video)!=digest
             or any(audit.sha(p)!=s for p,s in files)):
         raise ValueError('inputs changed during review')
-    return dict(schema='plai-coverage-review-v1',ocr=stats,reports=reports,
+    return dict(schema='plai-coverage-review-v1',ocr=stats,reports=reports,journal=histories,
                 developmentOnly=True,referenceVerified=False,scoreCertified=False)
 
 

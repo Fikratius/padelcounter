@@ -87,11 +87,14 @@ def _write(folder,stream,rules,digest,duration,methods,mode,*,transfer=False):
                     changeEnds=change,appearance=appearance,scoreCertified=False,
                     audioUsed=False,overlayMasked=True,wallMask=list(WALL))
 
-    def store(name,doc,viewer=None):
+    def store(name,doc,viewer=None,comparisons=()):
         seal = save(doc,folder/(name+'.json'))
         manifest['forecasts'][name] = _summary(doc,seal)
+        if doc.get('scenarioOnly'):
+            manifest['forecasts'][name].update(scenarioOnly=True, weakDecisions=doc['weakDecisions'],
+                excludedForVisibility=doc.get('excludedForVisibility',0))
         if viewer:
-            html = view.render(doc)
+            html = view.render(doc, comparisons=comparisons)
             path = folder/(name+'.html')
             fd = os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
             with os.fdopen(fd,'w',encoding='utf-8') as f:
@@ -112,6 +115,11 @@ def _write(folder,stream,rules,digest,duration,methods,mode,*,transfer=False):
                 raise ValueError('changed transfer model')
             doc = trained.predict(stream,duration,json.loads(weights.read_bytes()),pin)
             store(name,doc,name+'ViewerSha256')
+            if name=='extended' and not doc['changeEnds'] and len(mini)>=90:
+                from benchmark.plai_ball import partners
+                scenario=partners.forecast(mini,doc)
+                store('partners',scenario,'partnersViewerSha256')
+                store('position',partners.position(scenario),'positionViewerSha256',(scenario,doc))
     save(manifest,folder/'manifest.json')
     return manifest
 
