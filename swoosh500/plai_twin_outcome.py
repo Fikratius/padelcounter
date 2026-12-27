@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 TRAIN = (('152', 330), ('154', 310), ('232', 1290))
+MORE = (('152',600,850), ('154',570,890), ('232',1080,1170))
 MODEL = 'plai-twin-side-v1'
 # All clips in this run have PTS 0.066 for their first decoded source image.
 ORIGIN = .066
@@ -77,11 +78,20 @@ def windows(file):
                 yield row['t']-POST/FPS-ORIGIN, row['readyAt']-ORIGIN, x, n
 
 
-def fit(root, labels):
+def sources(root, extra):
+    for code,start in TRAIN:
+        yield code,code,start,root
+    if extra is not None:
+        for code,start,_ in MORE:
+            yield f'{code}-{start}',code,start,extra
+
+
+def fit(root, labels, *, extra=None):
     from sklearn.linear_model import LogisticRegression
     x, y, w, used = [], [], [], {}
-    for clip,start in TRAIN:
-        file = root/f'rig-{clip}-{start}'/'optical.jsonl'
+    groups = []
+    for key,clip,start,folder in sources(root, extra):
+        file = folder/f'rig-{clip}-{start}'/'optical.jsonl'
         annotations = labels/f'456242{clip}.json'
         with file.open() as f:
             h = json.loads(next(f))
@@ -98,19 +108,38 @@ def fit(root, labels):
             if t in seen or row['side'] not in ('near','far'):
                 raise ValueError('invalid or repeated point')
             seen.add(t)
+            groups.append(clip)
             x.append(v)
             y.append(int(row['side']=='near'))
             w.append({'high':1.,'medium':.55}[row['confidence']])
-        used[clip] = dict(count=len(seen), inputSha256=digest(file), labelsSha256=digest(annotations))
-    if set(y) != {0,1} or not all(r['count'] for r in used.values()):
+        used[key] = dict(count=len(seen), inputSha256=digest(file), labelsSha256=digest(annotations))
+    if set(y) != {0,1} or not all(used[code]['count'] for code,_ in TRAIN):
         raise ValueError('insufficient examples across source clips')
     x = np.stack(x)
     # A sign reversal swaps the two halves. Forbid learning a bias towards
     # the near team from the small, unbalanced collection of selected clips.
-    scale = np.maximum(.05, np.sqrt(np.mean(x*x, axis=0)))
-    lr = LogisticRegression(fit_intercept=False, C=.05).fit(x/scale,y,sample_weight=w)
-    return dict(schema=MODEL, coefficients=(lr.coef_[0]/scale).tolist(), training=used,
-                trainingPoints=len(y), scoreEligible=False)
+    y, w, groups = map(np.asarray, (y, w, groups))
+
+    def coefficients(keep):
+        scale = np.maximum(.05, np.sqrt(np.mean(x[keep]**2, axis=0)))
+        lr = LogisticRegression(fit_intercept=False, C=.05)
+        lr.fit(x[keep]/scale, y[keep], sample_weight=w[keep])
+        return lr.coef_[0]/scale
+
+    model = dict(schema=MODEL, coefficients=coefficients(slice(None)).tolist(),
+                 training=used, trainingPoints=len(y), scoreEligible=False)
+    if extra is not None:
+        # Both excerpts of the held-out video are excluded together, including
+        # when estimating feature scales. Count ties as abstentions.
+        model['grouped'] = {}
+        for code,_ in TRAIN:
+            test = groups == code
+            margins = x[test] @ coefficients(~test)
+            model['grouped'][code] = dict(
+                total=int(test.sum()), near=int(y[test].sum()),
+                answered=int((margins != 0).sum()),
+                correct=int(((2*y[test]-1)*margins > 0).sum()))
+    return model
 
 
 def predict(model, stream):

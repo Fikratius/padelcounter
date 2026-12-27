@@ -102,5 +102,41 @@ class Trial(unittest.TestCase):
             events.training(self.root, self.root, '999', 0)
 
 
+class ExtendedClips(unittest.TestCase):
+    def test_disjoint_videos_in_calibration(self):
+        from unittest.mock import patch
+        groups_seen = []
+        root,more = Path('original'),Path('added')
+
+        def data(folder, labels, clip, start):
+            self.assertEqual(folder,root if (clip,start) in outcome.TRAIN else more)
+            return dict(group=clip,x=np.zeros((4,16)))
+
+        def fitted(parts):
+            groups_seen.append(sorted(row['group'] for row in parts))
+            return np.zeros(17)
+
+        with patch.object(events,'training',side_effect=data), \
+             patch.object(events,'linear',side_effect=fitted), \
+             patch.object(events,'counts',return_value=np.array([1,1,1])), \
+             patch.object(outcome,'fit',return_value={}):
+            fit = events.fit(root,root,extra=more)
+        self.assertEqual(len(fit['localHitExtraMiss']),6)
+        for (key,clip,*_),used in zip(outcome.sources(root,more),groups_seen):
+            self.assertNotIn(clip,used)
+            self.assertNotIn('219',used)
+            self.assertEqual(len(used),4)
+        self.assertEqual(groups_seen[-1],['152','152','154','154','232','232'])
+
+    def test_extended_side_model_rejects_wrong_videos(self):
+        import tempfile
+        from unittest.mock import patch
+        from .plai_twin_more import extra
+        with tempfile.TemporaryDirectory() as tmp, patch('swoosh500.plai_twin_more.archived',
+                                                         return_value=Path(__file__)):
+            with self.assertRaisesRegex(ValueError,'unexpected training source'):
+                extra(Path(tmp),Path(tmp)/'unused',Path(tmp)/'new')
+
+
 if __name__ == '__main__':
     unittest.main()

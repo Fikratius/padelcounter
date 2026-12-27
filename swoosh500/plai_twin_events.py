@@ -137,7 +137,7 @@ def predict(model, stream):
 
 
 def training(root, labels, clip, start):
-    if (clip, start) not in outcome.TRAIN:
+    if (clip, start) not in outcome.TRAIN and (clip, start) not in [r[:2] for r in outcome.MORE]:
         raise ValueError('unapproved training clip')
     stream = root/f'rig-{clip}-{start}'/'optical.jsonl'
     with stream.open() as f:
@@ -185,11 +185,14 @@ def counts(part, values, gate):
     return np.array([len(seen), extra, len(part['ends'])-len(seen)])
 
 
-def fit(root, labels):
-    parts = {clip:training(root, labels, clip, start) for clip, start in outcome.TRAIN}
+def fit(root, labels, *, extra=None):
+    parts, groups = {}, {}
+    for key,clip,start,folder in outcome.sources(root, extra):
+        parts[key] = training(folder, labels, clip, start)
+        groups[key] = clip
     scores = {}
     for clip, part in parts.items():
-        weights = linear([v for k, v in parts.items() if k != clip])
+        weights = linear([v for k, v in parts.items() if groups[k] != groups[clip]])
         scores[clip] = probability(weights, part['x'])
 
     def objective(gate):
@@ -199,7 +202,7 @@ def fit(root, labels):
     gate = max([.7,.65,.6,.55,.5,.45,.4], key=objective)
     folds = {k:counts(v, scores[k], gate).tolist() for k,v in parts.items()}
     return dict(schema=MODEL, gate=gate, sideMargin=SIDE_MARGIN, localHitExtraMiss=folds,
-                timing=linear(parts.values()).tolist(), outcome=outcome.fit(root, labels),
+                timing=linear(parts.values()).tolist(), outcome=outcome.fit(root, labels, extra=extra),
                 scoreEligible=False)
 
 
@@ -208,11 +211,13 @@ def main():
     modes = ap.add_subparsers(dest='mode', required=True)
     for mode, names in [('fit', ('root','labels','model')), ('predict', ('model','stream','out'))]:
         cmd = modes.add_parser(mode)
+        if mode == 'fit':
+            cmd.add_argument('--extra', type=Path)
         for name in names:
             cmd.add_argument(name, type=Path)
     args = ap.parse_args()
     if args.mode == 'fit':
-        model = fit(args.root, args.labels)
+        model = fit(args.root, args.labels, extra=args.extra)
         with args.model.open('x') as f:
             json.dump(model, f, allow_nan=False, indent=2)
         print(outcome.digest(args.model), model['gate'], model['localHitExtraMiss'])
