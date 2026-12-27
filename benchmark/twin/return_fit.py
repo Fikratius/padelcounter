@@ -5,7 +5,7 @@ change of motion and short reprojection residuals on both sides. No samples
 outside observed spans, guesses from score, or completions past occlusions.
 """
 import numpy as np
-from ..source_vision.plai_visual import require_court_mask
+from benchmark.source_vision.plai_visual import require_court_mask
 from .physics import G, R
 from .serve_fit import _CENTER, _DRAG, _planes, project
 

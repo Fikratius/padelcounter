@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import numpy as np
-from ..source_vision.plai_visual import require_court_mask
+from benchmark.source_vision.plai_visual import require_court_mask
 from .serve_fit import fit_serve, project, _planes, _CENTER
 from .physics import R
 
