@@ -1,0 +1,73 @@
+{
+  "forecastSha256": "0756df837a82b4d78cec527bfe174832d3b83cabd624b3e81bf7338fb47da5ed",
+  "lastObservation": 2781.4740666666667,
+  "modelSha256": "96b3549c6f697a91479cf2b09f8b96c5ca20ab0a12bb359a5a1a8b5eff966c0d",
+  "observations": 16689,
+  "secondsForScorer": 1.638643938000314,
+  "proposals": 120,
+  "awarded": 120,
+  "finalStatus": "live",
+  "projectedSets": [
+    [
+      6,
+      4
+    ]
+  ],
+  "uncompletedGames": [
+    5,
+    6
+  ],
+  "uncompletedPoints": [
+    "15",
+    "30"
+  ],
+  "publishedAfterEstimateSeconds": [
+    2.167,
+    2.167,
+    2.167
+  ],
+  "diagnostic": {
+    "reference": 122,
+    "nearTop": true,
+    "changeEnds": false,
+    "proposed": {
+      "matched": 40,
+      "nearCorrect": 14,
+      "nearTotal": 26,
+      "farCorrect": 7,
+      "farTotal": 14
+    },
+    "awarded": {
+      "matched": 40,
+      "nearCorrect": 14,
+      "nearTotal": 26,
+      "farCorrect": 7,
+      "farTotal": 14
+    },
+    "unmatchedReference": 82,
+    "unmatchedProposals": 80,
+    "shifts": {
+      "shifts": 20,
+      "shiftMedian": 34.5,
+      "shiftMin": 25,
+      "shiftMax": 42,
+      "shiftsMeetingOrExceedingObserved": 3
+    }
+  },
+  "manual": {
+    "reviewed": 21,
+    "known": 9,
+    "matched": 2,
+    "correct": 2,
+    "observedDelayMinMedianMaxSeconds": [
+      1.64,
+      2.453,
+      3.266
+    ]
+  },
+  "scoreCertified": false,
+  "promoted": false,
+  "audioUsed": false,
+  "overlayMasked": true,
+  "wallMasked": true
+}
