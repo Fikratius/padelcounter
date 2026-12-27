@@ -1,5 +1,5 @@
 'use strict';
-// Net-centre handoff: diagnostic only. No synthetic rays or awards.
+// Net-centre handoff hypothesis. No synthetic rays or awards.
 function fitBridge(before, after, asOf) {
  const result=(status,extra={})=>({status,...extra,confirmed:false,identityCertified:false,scoreEligible:false,newMeasurement:false});
  const finite=Number.isFinite, eps=1e-8, maxSpeed=45, ballRadius=.0325, tape=.88;
@@ -53,7 +53,7 @@ function anchorFromRow(f,rig=cameras){
  if(!q||!cs.every(c=>project(c,q.xyz).qualified))return null;
  return {t:f.t,readyAt:f.readyAt,xyz:q.xyz,sigma:q.sigma,ids:raw.map(r=>r.observationId)};
 }
-function createNetBridgeAudit({mountSide=0,mountGap=.015,mountDepth=.06}={}){
+function createNetBridgeAudit({mountSide=0,mountGap=.015,mountDepth=.06,retainEvents=true}={}){
  const rig=camerasForMount(mountSide,mountGap,mountDepth);
  let recent=[],before=null,pending=[],last=-Infinity;
  const counts={},events=[];
@@ -72,8 +72,9 @@ function createNetBridgeAudit({mountSide=0,mountGap=.015,mountDepth=.06}={}){
   if(before&&pending.length===3){
    const q=fitBridge(before,pending,Math.max(...before.concat(pending).map(x=>x.readyAt)));
    counts[q.status]=(counts[q.status]??0)+1;
-   if(q.observationIds)events.push(q);
+   if(retainEvents&&q.observationIds)events.push(q);
    before=null;pending=[];
+   return q;
   }
  }
  return {push,report:()=>({counts:{...counts},events:events.slice(),confirmed:false,scoreEligible:false})};

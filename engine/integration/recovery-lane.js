@@ -5,6 +5,7 @@ const {createIMMFlightTracker}=require('../vision/imm-flight');
 const {createMonoFlightSupport}=require('../vision/mono-flight-support');
 const {smoothFixedLag}=require('../vision/fixed-lag');
 const {valid}=require('../vision/ray-flight');
+const {createNetBridgeAudit}=require('../vision/net-blind-zone-bridge');
 function route(frame,selected){
  const raw=frame.candidates;
  // Keep all competing hypotheses when sides conflict or MHT is ambiguous.
@@ -15,26 +16,82 @@ function route(frame,selected){
  if(rs.length!==ids.size||rs.length>2||new Set(rs.map(r=>r.camera)).size!==rs.length||rs.some(r=>!valid(r)||r.predicted||r.provenance!=='input_ray'))return {rays:raw,reason:'competing_preserved'};
  return {rays:rs,reason:'mht_measured_association'};
 }
-function createRecoveryLane({lag=.5}={}){
+// Only a short loss bracketed by the same measured MHT track may
+// reconnect the two arcs. Predictions never enter the raw ray array.
+function recoveredFlight(window,fit){
+ const missing=window.slice(4,-4),left=window[3],right=window.at(-4);
+ if(!missing.length||missing.some(r=>r.rayEvidence.length)||right.t-left.t>.12+1e-8||
+    window.some(r=>r.blocked)||left.id==null||window.some(r=>r.id!==left.id||r.impactAt>=left.t)||
+    fit.windows.length!==1||fit.windows[0].model!=='flight'||fit.contacts.length||
+    fit.positions.length!==missing.length)return null;
+ const side=left.rayEvidence[0].side;
+ if(fit.positions.some((p,i)=>p.t!==missing[i].t||p.sigma>.15||p.xyz[2]<=.10||
+    (p.xyz[1]-10)*side<=.10||Math.hypot(...p.xyz.map((x,j)=>x-missing[i].forecast[j]))>.15))return null;
+ return {from:left.t,to:right.t,trackId:left.id,side,readyAt:window.at(-1).readyAt,
+  positions:fit.positions,observationIds:window.flatMap(r=>r.rayEvidence.map(q=>q.observationId)),
+  observed:false,confirmed:false,identityCertified:false,scoreEligible:false};
+}
+function createRecoveryLane({lag=.5,...rig}={}){
+ const net=createNetBridgeAudit({...rig,retainEvents:false});
+ const shadow=typeof process!=='undefined'&&process.env?.SWOOSH_FULL_OCCLUSION_SHADOW==='1';
+ let lastConflict=-Infinity;
  const imm=createIMMFlightTracker({temporal:true,depthMixture:true});
  const mono=createMonoFlightSupport();
- const counts={frames:0,usableFrames:0,immHypothesisFrames:0,immMonoFrames:0,immAmbiguousFrames:0,immEventFrames:0,monoFits:0,fixedLagAttempts:0,fixedLagPositions:0,fixedLagContacts:0,continuations:0,conflicts:0,graphTrajectoryInputs:0,graphFixedLagInputs:0};
+ const counts={frames:0,usableFrames:0,immHypothesisFrames:0,immMonoFrames:0,immAmbiguousFrames:0,immEventFrames:0,monoFits:0,fixedLagAttempts:0,fixedLagPositions:0,fixedLagContacts:0,continuations:0,conflicts:0,graphTrajectoryInputs:0,graphFixedLagInputs:0,coastFrames:0,flightBridges:0,bridgedFrames:0};
  const fixedReasons={};
- let history=[],fixedHistory=[],lastFit=-Infinity;
- function push(f,q){
+ let history=[],fixedHistory=[];
+ function push(f,q,{discarded=false}={}){
   counts.frames++;
   const routed=route(f,q.selected);
   // No ambiguous multi-pair set is force-fed into the single-association IMM.
   const rs=routed.rays.length<=2&&new Set(routed.rays.map(r=>r.camera)).size===routed.rays.length&&new Set(routed.rays.map(r=>r.side)).size<=1&&routed.rays.every(r=>valid(r)&&r.provenance==='input_ray'&&!r.predicted)?routed.rays:[];
   counts.usableFrames+=+!!rs.length;
-  const x=imm.step({t:f.t,rayEvidence:rs});
+  const racketContext=f.rackets?.find(p=>p.observed===true&&p.readyAt<=f.readyAt&&
+    p.t<=f.t&&f.t-p.t<=.025);
+  const x=imm.step({t:f.t,rayEvidence:rs,racketContext});
   counts.immHypothesisFrames+=+!!x.hypotheses.length;counts.immMonoFrames+=+(x.status==='mono'||x.status==='weak_stereo'||x.status==='temporal');counts.immAmbiguousFrames+=+(x.status==='ambiguous');counts.immEventFrames+=+!!x.eventHypothesis;
   const m=mono.push({...f,candidates:rs});counts.monoFits+=+!!m;
-  history.push({t:f.t,readyAt:f.readyAt,rayEvidence:rs,imm:x});history=history.filter(r=>f.t-r.t<=lag+.12);
-  let fixed=null;
-  if(history.length>=10&&f.t-lastFit>=.1&&history.slice(-3).every(r=>r.rayEvidence.length===2)&&history.at(-4)?.rayEvidence.length!==2&&history.some(r=>r.rayEvidence.length===1||(process.env.SWOOSH_FULL_OCCLUSION_SHADOW==='1'&&!r.rayEvidence.length))){
-   lastFit=f.t;counts.fixedLagAttempts++;fixed=smoothFixedLag(history,{lag,fullOcclusionShadow:process.env.SWOOSH_FULL_OCCLUSION_SHADOW==='1'});for(const [k,v] of Object.entries(fixed.status??{}))fixedReasons[k]=(fixedReasons[k]??0)+v;if(!Object.keys(fixed.status??{}).length)fixedReasons.noEligibleWindow=(fixedReasons.noEligibleWindow??0)+1;counts.fixedLagPositions+=fixed.positions.length;counts.fixedLagContacts+=fixed.contacts.length;
-   if(fixed.contacts.length)fixedHistory.push({contacts:fixed.contacts,support:history.map(r=>({t:r.t,ids:r.rayEvidence.map(q=>q.observationId).sort()})),readyAt:f.readyAt});
+  const coast=q.status==='coast'&&!f.candidates.length&&!discarded?q.alternatives[0]:null;
+  const state=q.selected??coast;
+  const agrees=state&&state.sigma<=.35&&state.observationIds.length===rs.length&&
+    rs.every(r=>state.observationIds.includes(r.observationId));
+  const blocked=discarded||rs.length!==f.candidates.length||q.status==='ambiguous'||
+    x.status==='ambiguous'||!!f.rackets?.length;
+  if(blocked)lastConflict=f.t;
+  const crossing=net.push({...f,candidates:rs});
+  const handoff=crossing?.status==='conditional_clear_crossing'&&
+    f.readyAt-crossing.t<=lag&&crossing.t-crossing.gapSeconds>lastConflict?crossing:null;
+  if(handoff)counts.handoffs=(counts.handoffs??0)+1;
+  if(coast&&agrees)counts.coastFrames++;
+  history.push({t:f.t,readyAt:f.readyAt,rayEvidence:rs,imm:x,blocked,
+    id:agrees?state.trackId:null,forecast:coast?.xyz,
+    impactAt:Math.max(state?.event?.t??-Infinity,x.eventHypothesis?.t??-Infinity)});
+  history=history.filter(r=>f.t-r.t<=lag+.12);
+  let fixed=null,bridge=null;
+  // Four stereo frames per end supply the solver's minimum of 16 rays
+  // even when all cameras lost sight of the ball. Fit this gap only once.
+  if(history.length>=9&&history.slice(-4).every(r=>r.rayEvidence.length===2)&&history.at(-5).rayEvidence.length!==2){
+   let i=history.length-5;
+   while(i>=0&&history[i].rayEvidence.length!==2)i--;
+   const window=history.slice(Math.max(0,i-3)),gap=window.slice(4,-4);
+   const empty=gap.length>0&&gap.every(r=>!r.rayEvidence.length);
+   const short=empty&&window.at(-4).t-window[3].t<=.12+1e-8;
+   if(i>=3&&window.slice(0,4).every(r=>r.rayEvidence.length===2)&&
+      !window.some(r=>r.blocked)&&(short||!empty||shadow)){
+    counts.fixedLagAttempts++;
+    fixed=smoothFixedLag(window,{lag,anchorCount:4,minMono:short ? .04 : .08,
+      fullOcclusionShadow:short||shadow});
+    if(short){
+     bridge=recoveredFlight(window,fixed);
+     if(bridge){counts.flightBridges++;counts.bridgedFrames+=bridge.positions.length;}
+    }
+    for(const [k,v] of Object.entries(fixed.status))fixedReasons[k]=(fixedReasons[k]??0)+v;
+    if(!Object.keys(fixed.status).length)fixedReasons.noEligibleWindow=(fixedReasons.noEligibleWindow??0)+1;
+    counts.fixedLagPositions+=fixed.positions.length;
+    counts.fixedLagContacts+=fixed.contacts.length;
+    if(fixed.contacts.length)fixedHistory.push({contacts:fixed.contacts,
+      support:window.map(r=>({t:r.t,ids:r.rayEvidence.map(q=>q.observationId).sort()})),readyAt:f.readyAt});
+   }
   }
   fixedHistory=fixedHistory.filter(r=>f.t-r.readyAt<=lag+.12);
   let continuation=null;
@@ -50,7 +107,12 @@ function createRecoveryLane({lag=.5}={}){
     continuation={t:f.t,readyAt:f.readyAt,side:rs[0].side,observationId:rs[0].observationId,xyz:a.slice(),source:m?'mono_flight_support':'imm_depth_mixture',observed:false,confirmed:false,scoreEligible:false};counts.continuations++;
    }
   }
-  return {...routed,continuation,summary:{imm:x.status,immHypotheses:x.hypotheses.length,monoFit:!!m,fixedLag:fixed?.status??null,continuation:continuation?.source??null}};
+  const track={t:f.t,readyAt:f.readyAt,status:q.status,trackId:state?.trackId??null,
+   velocity:state?.velocity?.slice()??null,
+   xyz:state?.xyz?.slice()??continuation?.xyz?.slice()??null,sigma:state?.sigma??null,
+   predicted:!!coast,observationIds:state?.observationIds.slice()??[],continuation,bridge,
+   handoff,contact:x.eventHypothesis?{...x.eventHypothesis,xyz:x.eventHypothesis.xyz.slice()}:null,identityCertified:false,confirmed:false,scoreEligible:false};
+  return {...routed,continuation,bridge,track,summary:{imm:x.status,immHypotheses:x.hypotheses.length,monoFit:!!m,fixedLag:fixed?.status??null,continuation:continuation?.source??null}};
  }
  function graphContext(rows,asOf){
   const paths=new Map(rows.map(r=>[r.t,r.rayEvidence.map(q=>q.observationId).sort().join(',')]));

@@ -43,12 +43,24 @@ function fitBounce(rows,{maxGap=.065,pivot=null}={}){
  if(near.some(q=>Math.abs(q.t-a.t)>.035||norm(sub(q.xyz,a.xyz))>.15))return null;
  return a;
 }
-function joinBounces(a,b,rows){
+function joinBounces(a,b,rows,bridge=null){
  if(!a||!b||a.side!==b.side||b.t-a.t<.18||b.t-a.t>2)return null;
  const arc=rows.filter(q=>q.t>a.t+.025&&q.t<b.t-.025);
- if(arc.length<6||arc[0].t-a.t>.085||b.t-arc.at(-1).t>.085||arc.some((q,i)=>i&&q.t-arc[i-1].t>.065||q.rs.some(r=>r.side!==a.side)))return null;
+ if(arc.length<6||arc[0].t-a.t>.085||b.t-arc.at(-1).t>.085||arc.some(q=>q.rs.some(r=>r.side!==a.side)))return null;
+ const gaps=arc.filter((q,i)=>i&&q.t-arc[i-1].t>.065);
+ if(gaps.length){
+  if(gaps.length!==1||!bridge||bridge.side!==a.side||bridge.readyAt>b.readyAt||
+     bridge.from!==arc[arc.indexOf(gaps[0])-1].t||bridge.to!==gaps[0].t||
+     bridge.to-bridge.from>.12+1e-8||!bridge.positions.length)return null;
+ }
  const dt=b.t-a.t,v=sub(b.xyz,a.xyz).map((x,j)=>x/dt+(j===2?4.905*dt:0));
  if(norm(sub(v,a.postVelocity))>2||norm(sub(v.map((x,j)=>x-(j===2?9.81*dt:0)),b.preVelocity))>2)return null;
+ // Check the refit against the independently fitted bounce velocities.
+ // Recovered positions cannot contribute to the measured proof count.
+ if(gaps.length)for(const p of bridge.positions){
+  const d=p.t-a.t;
+  if(norm(sub(p.xyz,a.xyz.map((x,j)=>x+d*v[j]-(j===2?4.905*d*d:0))))>.065)return null;
+ }
  let max=0;const ids=[];
  for(const q of arc)for(const raw of q.rs){
   const r=ray(raw),d=q.t-a.t,p=a.xyz.map((x,j)=>x+d*v[j]-(j===2?4.905*d*d:0)),delta=sub(p,r.origin),depth=dot(delta,r.direction);
@@ -56,7 +68,7 @@ function joinBounces(a,b,rows){
   if(depth<=.045||p[2]<R-.025||residual>.065)return null;
   max=Math.max(max,residual);if(typeof raw.observationId==='string')ids.push(raw.observationId);
  }
- return {kind:'double_bounce_candidate',t:b.t,readyAt:b.readyAt,firstBounce:a,secondBounce:b,conditionalWinnerSide:-b.side,arcObservationIds:ids,arcMaxResidual:max,mixedBearingFit:true,confirmed:false,scoreEligible:false,assumptions:['same_ball_unverified','receiving_side_assumed','live_rally_unverified']};
+ return {kind:'double_bounce_candidate',t:b.t,readyAt:b.readyAt,firstBounce:a,secondBounce:b,conditionalWinnerSide:-b.side,arcObservationIds:ids,arcMaxResidual:max,...(gaps.length?{flightBridge:bridge}:{}),mixedBearingFit:true,confirmed:false,scoreEligible:false,assumptions:['same_ball_unverified','receiving_side_assumed','live_rally_unverified']};
 }
 function createMixedBounceCues({window=.26,maxGap=.065,allowStereoOnly=false}={}){
  if(!Number.isFinite(window)||window<.26||window>.5||!Number.isFinite(maxGap)||maxGap<.065||maxGap>.1)throw Error("invalid mixed bounce experiment");

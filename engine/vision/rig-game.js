@@ -24,17 +24,23 @@ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const span=a=>a.at(-1).t-a[0].t;
 const during=(a,start,end)=>a.filter(q=>q.t>=start&&q.t<=end);
 const proof=a=>a.flatMap(q=>q.ids);
-function createObserver({mountSide,start,end}){
+function createObserver({mountSide,start,end},{rolling=false,mountGap=.015,mountDepth=.06}={}){
  if(![-1,1].includes(mountSide)||!(end>start))throw Error('invalid rig');
- const rig=new Map(camerasForMount(mountSide,.015,.06).map(c=>[c.id,c]));
+ const rig=new Map(camerasForMount(mountSide,mountGap,mountDepth).map(c=>[c.id,c]));
  const ball=[],poses=[],recoveryFrames=[],seen=new Set();
- let last=-Infinity,ready=-Infinity,ambiguous=0;
+ let last=-Infinity,ready=-Infinity,ambiguous=0,nextTrim=-Infinity;
  const depthAudit={mono:0,stereo:0,triangulationFailed:0,wrongSide:0,validDepth:0,depthBands:[0,0,0,0],poseFeetHistogram:{},sigmaBands:[0,0,0,0,0]};
  return frames=>{
  if(!Array.isArray(frames)||!frames.length)throw Error('invalid rig');
  for(const {t,readyAt,candidates,players:p} of frames){
   if(!(t>last&&t>=start&&t<end&&readyAt>=t&&readyAt>=ready&&Number.isFinite(readyAt)))throw Error('invalid clock');
   last=t;ready=readyAt;
+  if(rolling&&t>=nextTrim){
+   nextTrim=t+4;
+   // Retain the 14 s retry window plus preparation and formation history.
+   while(ball.length&&ball[0].t<t-18)for(const id of ball.shift().ids)seen.delete(id);
+   while(poses.length&&poses[0].t<t-18)poses.shift();
+  }
   if(readyAt-t>.50001)continue;
   if(p&&p.t>(poses.at(-1)?.t??-Infinity)&&p.t<=t&&p.readyAt>=p.t&&p.readyAt<=readyAt){
    const feet=p.players.filter(q=>q.observed&&q.xy?.length===2&&q.xy.every(Number.isFinite)&&
@@ -43,7 +49,7 @@ function createObserver({mountSide,start,end}){
    poses.push({t:p.t,feet});
    depthAudit.poseFeetHistogram[feet.length]=(depthAudit.poseFeetHistogram[feet.length]??0)+1;
   }
-  if(!candidates.length)continue;
+
   const rs=candidates.filter(r=>{
    const c=rig.get(r?.camera);
    if(!c||!valid(r)||r.predicted||r.side!==c.side||r.provenance!=='input_ray'||
@@ -52,8 +58,8 @@ function createObserver({mountSide,start,end}){
    const f=dot(r.direction,c.f);
    return f>0&&Math.abs(dot(r.direction,c.r))<=f*Math.tan(55*Math.PI/180)&&Math.abs(r.direction[2])<=f;
   });
+  if(!rolling)recoveryFrames.push({t,readyAt,candidates:rs});
   if(!rs.length)continue;
-  recoveryFrames.push({t,readyAt,candidates:rs});
   if(rs.length>2||rs.length===2&&(rs[0].side!==rs[1].side||rs[0].camera===rs[1].camera||
     rs[0].observationId===rs[1].observationId)){ambiguous++;continue;}
   const ids=rs.map(r=>r.observationId);
@@ -211,7 +217,7 @@ function analyzeRigGame(device,{allowMonoNet=false,departures=false}={}){
 // These trackers only feed the report. The prefix scorer consumes no
 // audit output, so a full replay needs one pass over the released rays.
 function auditRigObservations({ball,poses,ambiguous,depthAudit,recoveryFrames,mountSide}){
- const recovery=createRecoveryLane();
+ const recovery=createRecoveryLane({mountSide});
  for(const q of recoveryFrames??ball.map(q=>({t:q.t,readyAt:q.readyAt,candidates:q.rayEvidence??[]})))if(Number.isFinite(q.readyAt)&&q.readyAt>=q.t)recovery.push(q,{});
  const mhtAudit={frames:0,selected:0,monoSelected:0,competingFrames:0,competingSelected:0,scoreEligible:false};
  if(process.env.SWOOSH_MHT_SHADOW==='1'&&recoveryFrames?.length&&[-1,1].includes(mountSide)){

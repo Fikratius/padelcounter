@@ -145,8 +145,29 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
    emit('recovered_mono_continuation',f.t,watermark,{attemptId:active.id,observationId:rec.observationId,model:rec.source,identityCertified:false});
   }
   const sc=f.serveCue;
-  if(available(sc,f.t,watermark,.25)&&sc.kind==='serve_departure_candidate'&&[-1,1].includes(sc.side)){
-   startServe(sc.t,f.t,sc.side,ball?.id??null,{reason:sc.kind,playerTracklet:sc.playerTracklet??null});
+  const rigServe=sc?.source==='serve_windows';
+  if(available(sc,f.t,watermark,rigServe ? .66 : .25)&&sc.kind==='serve_departure_candidate'&&[-1,1].includes(sc.side)){
+   const retry=rigServe&&active&&active.start===sc.retryOf&&
+      !active.estimatedOutcome&&!active.startCandidate&&sc.side===active.side;
+   if(retry){
+    emit('serve_retry_candidate',sc.t,watermark,{attemptId:active.id,observationIds:sc.observationIds});
+    active.lastMotion=f.t;lastServe=sc.t;active.trackId=ball?.id??null;
+    active.endCandidate=null;setPhase('serve_candidate',f.t);
+   }else startServe(sc.t,f.t,sc.side,ball?.id??null,{reason:sc.kind,playerTracklet:sc.playerTracklet??null,
+      ...(rigServe?{observationIds:sc.observationIds}:{})});
+   if(rigServe&&active&&lastServe===sc.t&&sc.xyz?.every(finite)){
+    priorDeparture={t:sc.t,side:sc.side,xyz:sc.xyz,trackId:active.trackId,observations:sc.observationIds.length};
+   }
+  }
+  // A conditional handoff preserves the open attempt across cameras.
+  // It cannot open an exchange, establish a legal serve or award a point.
+  const handoff=f.handoff;
+  if(active&&!active.endCandidate&&handoff?.status==='conditional_clear_crossing'&&
+     handoff.t>active.start&&handoff.t>active.lastMotion-.5&&
+     f.t-active.lastMotion<=.65&&handoff.readyAt<=watermark&&ball&&side(ball.xyz[1])===handoff.side){
+   active.lastMotion=f.t;active.trackId=ball.id;
+   emit('net_crossing_candidate',handoff.t,watermark,{attemptId:active.id,side:handoff.side,
+    trackId:ball.id,observationIds:handoff.observationIds,identityCertified:false});
   }
   if(available(f.racketCue,f.t,watermark,.25)&&f.racketCue.status==='supported_unverified')racket=f.racketCue;
   for(const s of f.swingCues??[])if(available(s,f.t,watermark,.5)&&s.kind==='pose_swing_candidate')swing=s;
@@ -227,6 +248,6 @@ function createRallySegmentation({quietSeconds=.8,playerMaxGap=.65,ballMaxGap=.1
   return emit('outcome_linked_candidate',e.t,watermark,{attemptId:active.id,outcomeId:e.id,conditionalWinnerSide:e.winnerSide,identityCertified:false});
  }
  function report(){return {frames,phase,events:JSON.parse(JSON.stringify(events)),attempts:JSON.parse(JSON.stringify(attempts)),intervals:[...intervals,...(interval?[{...interval,end:last}]:[])],counts:{...counts},officialScore:null,scoreEligible:false,limitations:['Position-only player proposals cannot establish player identities or legal service.','Pause and rally boundaries are candidates, never certified points.','No future reference winners are used.']};}
- return {push,acceptOutcome,report};
+ return {push,acceptOutcome,report,attemptId:()=>active&&!active.endCandidate?active.id:null};
 }
 module.exports={createRallySegmentation};

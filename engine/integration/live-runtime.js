@@ -31,17 +31,19 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
  matchConfig=copy(matchConfig);
  estimatedScoreConfig=estimatedScoreConfig&&{...estimatedScoreConfig};
  const basic=createOrdinaryJournal(basicScoreConfig);
- const floorFit=robustBounce&&doubleBounceScore?require('../vision/measured-floor').createMeasuredFloor():null;
+ const floorFit=robustBounce&&doubleBounceScore?require('../vision/measured-floor').createMeasuredFloor({recoverGaps:integratedRecovery}):null;
  const netMotion=netMotionProposal?createNetMotionProposal():null;
  if(userGameStartRequired&&(!automaticScore||!estimatedScoreConfig||estimatedScoreConfig.started===true))throw Error('START mode requires an unstarted estimated score configuration');
  let estimates=estimatedScoreConfig?createEstimatedScoreboard(estimatedScoreConfig):null,gameStart=null,gameActive=!userGameStartRequired;
  const newTracker=()=>createContinuousMHT({...mhtOptions,mountSide,mountGap,mountDepth,lag,retainStereoSeeds:true,courtTopology:true,rapidSurfaceTransitions:true});
- let tracker=newTracker(),recovery=integratedRecovery?createRecoveryLane({lag}):null;
+ const rigOptions={mountSide,mountGap,mountDepth};
+ const newRecovery=()=>integratedRecovery?createRecoveryLane({lag,...rigOptions}):null;
+ let tracker=newTracker(),recovery=newRecovery();
  if(onTrace!==null&&typeof onTrace!=='function')throw Error('invalid trace sink');
  const pipeline={frames:0,clockAccepted:0,mhtAdmissible:0,mhtRejected:0,stereoPairs:0,mhtBranches:0,neuralCues:0,embeddingCues:0,selectedFrames:0,playerFrames:0,racketFrames:0,poseFrames:0,serveCues:0,endingCues:0,bounceCues:0,netMotionCues:0,rallyStarts:0,estimates:0,reviews:0,routeReasons:{},trackingStatuses:{}};
  const tally=(o,k)=>o[k]=(o[k]??0)+1;
  const autoFlow=automaticScore?createAutomaticScoreFlow({monoNetDrop,doubleBounceScore}):null;
- const segmentation=createRallySegmentation({playerMaxGap,checkDepartureUncertainty:!!floorFit}),verified=createEventTimeline(),serveCues=createLiveServeCues(),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing(),pointEnding=createPointEnding({mode:endingMode}),terminalBounce=createTerminalBounceCues(),mixedBounce=mixedBounceScore?createMixedBounceCues():null;
+ const segmentation=createRallySegmentation({playerMaxGap,checkDepartureUncertainty:!!floorFit}),verified=createEventTimeline(),serveCues=createLiveServeCues({rig:integratedRecovery?rigOptions:null}),racketAudit=createLiveRacketAudit(),poseSwing=createPoseSwing(),pointEnding=createPointEnding({mode:endingMode}),terminalBounce=createTerminalBounceCues(),mixedBounce=mixedBounceScore?createMixedBounceCues():null;
  let last=-Infinity,watermark=-Infinity,lastGraph=-Infinity,ring=[],graph=null,staleReason=null,official=null,graphLog=[],segmentsSeen=0;
  const metrics={frames:0,lateRays:0,receivedRays:0,selected:0,monoSelected:0,graphUpdates:0,graphAccepted:0,graphAmbiguous:0,graphNoSupport:0,revisionCount:0,graphCorrections:0,peakRing:0,peakPathEntries:0,overflows:0};
  const timing={frames:[],graph:[]},hist=new Map();
@@ -117,7 +119,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   const frame={t:f.t,readyAt:watermark,candidates,players,rackets};
   if(userGameStartRequired&&!gameActive){
    if(gameStart&&f.t>=gameStart.t&&watermark>=gameStart.readyAt){
-    gameActive=true;tracker=newTracker();if(recovery)recovery=createRecoveryLane({lag});ring=[];hist.clear();graph=null;lastGraph=-Infinity;
+    gameActive=true;tracker=newTracker();recovery=newRecovery();ring=[];hist.clear();graph=null;lastGraph=-Infinity;
    }else{
     // Do not feed pre-START observations into stateful scoring modules.
     // They cannot leave an unresolved episode in the new match.
@@ -128,10 +130,11 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   if(!staleReason)estimates?.observePlayers(players,f.t,watermark);
   ring.push(frame);while(ring.length&&ring[0].t<f.t-windowSeconds-1e-8)ring.shift();
   const r=tracker.push([frame]),q=r.rows[0];
+  const priorAttempt=segmentation.attemptId();
   metrics.selected+=+!!q.selected;metrics.monoSelected+=+(q.selected?.observationIds.length===1);metrics.revisionCount+=r.revisions.filter(x=>x.readyAt-x.t<=lag+1e-8).length;
   metrics.overflows+=r.diagnostics.overflows;metrics.peakRing=Math.max(metrics.peakRing,ring.length);metrics.peakPathEntries=Math.max(metrics.peakPathEntries,r.retainedPathEntries);
-  const recovered=recovery?.push(frame,q,r.diagnostics)??null;
-  const evidenceFrame=recovered?{...frame,candidates:recovered.rays}:frame;
+  const recovered=recovery?.push(frame,q,{discarded:f.candidates.length!==candidates.length})??null;
+  const evidenceFrame=recovered?{...frame,candidates:recovered.rays,flightBridge:recovered.bridge}:frame;
   const netMotionCue=netMotion?.push(evidenceFrame)??null;
   const endingCue=pointEnding.push(evidenceFrame),stereoBounceCue=terminalBounce.push(evidenceFrame),mixedBounceCue=mixedBounce?.push(evidenceFrame)??null;
   const measuredFloorCue=floorFit?.push(evidenceFrame)??null;
@@ -142,7 +145,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
     Math.abs(primary.t-measuredFloorCue.t)>.08);
   const bounceCue=conflict?null:(primary??measuredFloorCue);
   const serveCue=serveCues.push(evidenceFrame),racketCue=racketAudit.push(evidenceFrame),swingCues=poseSwing.push({t:f.t,readyAt:watermark,samples:(f.poseSamples??[]).filter(p=>rig.some(c=>c.id===p.camera))});
-  const boundaries=segmentation.push({...evidenceFrame,selected:q.selected,serveCue,racketCue,swingCues,endingCue,bounceCue,recoveryCue:recovered?.continuation??null});
+  const boundaries=segmentation.push({...evidenceFrame,selected:q.selected,handoff:recovered?.track.handoff,serveCue,racketCue,swingCues,endingCue,bounceCue,recoveryCue:recovered?.continuation??null});
   // Evidence producers and the unverified video estimator have distinct input contracts.
   // An ending proposal is insufficient even to declare a gap in the point journal.
   const decisions=[];
@@ -171,7 +174,7 @@ function createLiveRuntime({mountSide=1,mountGap=.015,mountDepth=.06,lag=.5,grap
   pipeline.frames++;pipeline.clockAccepted+=candidates.length;pipeline.mhtAdmissible+=r.diagnostics.available??0;pipeline.mhtRejected+=candidates.length-(r.diagnostics.available??0);pipeline.stereoPairs+=r.diagnostics.stereoPairs??0;pipeline.mhtBranches+=r.diagnostics.branches??0;pipeline.neuralCues+=r.diagnostics.neuralCues??0;pipeline.embeddingCues+=r.diagnostics.embeddingCues??0;pipeline.selectedFrames+=+!!q.selected;pipeline.playerFrames+=+!!players;pipeline.racketFrames+=+(rackets.length>0);pipeline.poseFrames+=+!!f.poseSamples?.length;pipeline.serveCues+=+!!serveCue;pipeline.endingCues+=+!!endingCue;pipeline.bounceCues+=+!!bounceCue;pipeline.netMotionCues+=+!!netMotionCue;pipeline.rallyStarts+=boundaries.filter(e=>e.kind==='rally_start_candidate').length;pipeline.estimates+=+(!!autoEstimate&&autoEstimate.kind!=='review');pipeline.reviews+=+(autoEstimate?.kind==='review');tally(pipeline.routeReasons,recovered?.reason??'legacy_raw');tally(pipeline.trackingStatuses,q.status);
   if(onTrace)onTrace({t:f.t,readyAt:watermark,inputRays:f.candidates.length,clockAccepted:candidates.length,mhtAdmissible:r.diagnostics.available??0,stereoPairs:r.diagnostics.stereoPairs??0,tracking:q.status,selectedIds:q.selected?.observationIds??[],routedRays:evidenceFrame.candidates.length,route:recovered?.reason??'legacy_raw',recovery:recovered?.summary??null,players:players?.players?.length??0,rackets:rackets.length,poseSamples:f.poseSamples?.length??0,cues:{serve:serveCue?.kind??null,racket:racketCue?.status??null,ending:endingCue?.status??null,bounce:bounceCue?.kind??null,net:netMotionCue?.kind??null},boundaries:boundaries.map(e=>e.kind),decision:autoEstimate?.kind??null,reason:autoEstimate?.reason??null});
   timing.frames.push(performance.now()-begin);
-  return {t:f.t,readyAt:watermark,tracking:q.status,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,netMotionCue,boundaries,decisions,autoEstimate,scoreEligible:decisions.some(d=>d.applied)};
+  return {t:f.t,readyAt:watermark,tracking:q.status,ballTrack:recovered?{...recovered.track,attemptId:segmentation.attemptId()??priorAttempt}:null,graph:graph?.status??null,serveCue,racketCue,swingCues,endingCue,bounceCue,netMotionCue,boundaries,decisions,autoEstimate,scoreEligible:decisions.some(d=>d.applied)};
  }
  // Explicit verified-input boundary, separate from the vision path.
  // Only evidence available by the live watermark can enter the journal.

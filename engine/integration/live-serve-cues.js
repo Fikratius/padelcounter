@@ -1,6 +1,8 @@
 'use strict';
 // Causal advisory service departure cue. No expected server, score or
 // future sample can establish the candidate. A departure is not a serve proof.
+const {createObserver}=require('../vision/rig-game');
+const {serveWindows}=require('../vision/serve-windows');
 const {uniqueStereo}=require('../vision/ray-flight');
 const norm=a=>Math.hypot(...a),dist=(a,b)=>norm(a.map((x,j)=>x-b[j]));
 function flight(rows){
@@ -11,10 +13,33 @@ function flight(rows){
  if(error>.18||p[0]<0||p[0]>10||Math.abs(p[1]-10)<6.65||p[1]<0||p[1]>20||p[2]<.03||p[2]>1.35||norm(v)<4||norm(v)>35||-side*v[1]<4)return null;
  return {t,xyz:p,side,velocity:v,fitResidual:error};
 }
-function createLiveServeCues(){
+function createLiveServeCues({rig=null}={}){
+ const ingest=rig&&createObserver({mountSide:rig.mountSide,start:0,end:Infinity},{...rig,rolling:true});
+ const cursor={};
+ function fromRig(f){
+  // The net stream supplies anonymous feet, without player tracklet IDs.
+  // Reuse the PARI detector on measured positions available at this tick.
+  const candidates=f.candidates.filter(r=>Array.isArray(r.direction)).map(r=>{
+   const n=Math.hypot(...r.direction);
+   return {...r,direction:r.direction.map(d=>d/n)};
+  });
+  const {ball,poses}=ingest([{...f,candidates}]);
+  if(!ball.length||ball.at(-1).t!==f.t)return null;
+  if(cursor.first!==ball[0]||cursor.firstPose!==poses[0]){
+   cursor.ball=null;cursor.first=ball[0];cursor.firstPose=poses[0];
+  }
+  const cue=serveWindows(ball,poses,null,cursor).at(-1);
+  if(!cue||cue.observedUntil!==f.t||cue.start-lastCandidate<.55)return null;
+  const first=ball.find(p=>p.t===cue.start);
+  const xyz=first?.d>0?[5+first.d*Math.tan(first.h),10+cue.side*first.d,first.z]:null;
+  return {kind:'serve_departure_candidate',source:'serve_windows',t:cue.start,
+   readyAt:f.readyAt,side:cue.side,observationIds:cue.rayIds,xyz,
+   retryOf:cue.attempts.length>1?cue.attempts[0].start:null,
+   confirmed:false,identityCertified:false,scoreEligible:false,legal:null,attempt:null};
+ }
  let last=-Infinity,previousPlayers=null,ball=[],contexts=[],lastCandidate=-Infinity;
  const tracks=new Map(),slow=new Map(),events=[],counts={departures:0,missingContext:0,incomingAlternative:0,candidates:0};
- function push(f){
+ function direct(f){
   if(!Number.isFinite(f.t)||f.t<=last||!Number.isFinite(f.readyAt)||f.readyAt<f.t)throw Error('invalid serve cue clock');
   last=f.t;const p=f.players;
   if(p&&Number.isFinite(p.readyAt)&&p.readyAt<=f.readyAt&&p.t<=f.t&&p.t!==previousPlayers&&Array.isArray(p.players)){
@@ -45,6 +70,14 @@ function createLiveServeCues(){
   for(let i=1;i<pre.length;i++){const u=pre[i-1],v=pre[i],dt=v.t-u.t;if(dt>.12||dt<.009)continue;if(q.side*(v.xyz[1]-u.xyz[1])/dt>3&&dist(v.xyz.slice(0,2),a.p.xy)<2.8)incoming=true;}
   const e={...q,readyAt:f.readyAt,serverXY:a.p.xy,playerTracklet:a.p.trackletId,kind:incoming?'incoming_rally_or_serve_review':'serve_departure_candidate',confirmed:false,identityCertified:false,scoreEligible:false,legal:null,attempt:null};
   counts[incoming?'incomingAlternative':'candidates']++;lastCandidate=q.t;events.push(e);return e;
+ }
+ function push(f){
+  const cue=direct(f);
+  const fallback=ingest?fromRig(f):null;
+  if(cue||!fallback)return cue;
+  lastCandidate=fallback.t;
+  counts.candidates++;events.push(fallback);
+  return fallback;
  }
  return {push,report:()=>({counts:{...counts},events:events.slice(),scoreEligible:false})};
 }

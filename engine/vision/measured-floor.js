@@ -28,17 +28,20 @@ function valley(rows,i) {
   return false;
 }
 
-function createMeasuredFloor(){
+function createMeasuredFloor({recoverGaps=false}={}){
+  let bridge=null;
   let rows=[],last=-Infinity,previous=null,scanTime=-Infinity,lastHit=-Infinity;
   const counts={scans:0,bounces:0,doubleBounce:0,breaks:0};
-  function clear(){rows=[];previous=null;counts.breaks++;}
+  function clear(){rows=[];previous=null;bridge=null;counts.breaks++;}
   function push(f){
     if(!Number.isFinite(f.t)||f.t<=last||!Number.isFinite(f.readyAt)||f.readyAt<f.t)
       throw Error('invalid measured floor clock');
     last=f.t;
     const rs=(f.candidates??[]).filter(r=>valid(r)&&r.provenance==='input_ray'&&!r.predicted&&!r.interpolated&&r.observed!==false&&
        Number.isFinite(r.readyAt)&&r.readyAt>=f.t&&r.readyAt<=f.readyAt);
-    if(rows.length&&f.t-rows.at(-1).t>.065) clear();
+    // Retain the previous impact briefly while waiting for the returning
+    // stereo anchors. fitBounce still requires uninterrupted local support.
+    if(rows.length&&f.t-rows.at(-1).t>(recoverGaps ? .12+1e-8 : .065)) clear();
     if(rs.length!==(f.candidates??[]).length){clear();return null;}
     if(!rs.length)return null;
     if(rs.length>2||new Set(rs.map(r=>r.camera)).size!==rs.length||new Set(rs.map(r=>r.observationId)).size!==rs.length||
@@ -48,6 +51,13 @@ function createMeasuredFloor(){
     if(rows.some(q=>q.rs.some(a=>rs.some(b=>a.observationId===b.observationId)))){clear();return null;}
     rows.push({t:f.t,readyAt:f.readyAt,rs});
     while(rows[0].t<f.t-2.4)rows.shift();
+    if(recoverGaps&&previous&&f.flightBridge){
+      const g=f.flightBridge;
+      const anchors=rows.filter(q=>q.t<=g.from).slice(-4).concat(rows.slice(-4));
+      const ids=anchors.flatMap(q=>q.rs.map(r=>r.observationId));
+      if(g.readyAt===f.readyAt&&g.from>previous.t&&g.to===rows.at(-4)?.t&&
+         g.side===previous.side&&ids.length===16&&ids.every((id,i)=>id===g.observationIds[i]))bridge=g;
+    }
     // At higher frame rates subsample the *fit* only. The whole intervening
     // arc is checked against every available observation by joinBounces.
     const window=rows.filter(p=>f.t-p.t<=.22+1e-8);
@@ -68,14 +78,15 @@ function createMeasuredFloor(){
       const longer=rows.filter(q=>f.t-q.t<=.31+1e-8&&q.t>previous.t+.025);
       if(longer.length>w.length&&longer.length<=30&&longer.every(q=>q.rs.every(r=>r.direction[2]<0))){
         const extended=fitBounce(longer,{pivot});
-        if(extended&&joinBounces(previous,extended,rows))b=extended;
+        if(extended&&joinBounces(previous,extended,rows,bridge))b=extended;
       }
     }
     if(!b||f.t-b.t>.18||b.t-lastHit<.18||
        stereo.filter(p=>p.t<b.t).length<2||stereo.filter(p=>p.t>b.t).length<2)return null;
     lastHit=b.t;
     counts.bounces++;
-    const pair=joinBounces(previous,b,rows);
+    const pair=joinBounces(previous,b,rows,bridge);
+    bridge=null;
     previous=b;
     if(!pair)return null;
     previous=null;

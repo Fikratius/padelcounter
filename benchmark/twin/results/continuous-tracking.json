@@ -1,0 +1,427 @@
+{
+  "seed": 77,
+  "recordings": [
+    {
+      "name": "serve-recovery",
+      "before": {
+        "frames": 6391,
+        "starts": 0,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 0,
+        "floorBounces": 2,
+        "pairedBounces": 1,
+        "reviews": 0,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 0,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      },
+      "after": {
+        "frames": 6391,
+        "starts": 0,
+        "serves": 6,
+        "retries": 2,
+        "handoffs": 0,
+        "floorBounces": 2,
+        "pairedBounces": 1,
+        "reviews": 0,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 121,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      }
+    },
+    {
+      "name": "both-ends",
+      "before": {
+        "frames": 5441,
+        "starts": 2,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 0,
+        "floorBounces": 2,
+        "pairedBounces": 0,
+        "reviews": 2,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 0,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      },
+      "after": {
+        "frames": 5441,
+        "starts": 2,
+        "serves": 5,
+        "retries": 0,
+        "handoffs": 0,
+        "floorBounces": 2,
+        "pairedBounces": 0,
+        "reviews": 2,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 113,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      }
+    },
+    {
+      "name": "frozen-28",
+      "before": {
+        "frames": 12891,
+        "starts": 1,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 0,
+        "floorBounces": 3,
+        "pairedBounces": 1,
+        "reviews": 1,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 0,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      },
+      "after": {
+        "frames": 12891,
+        "starts": 2,
+        "serves": 9,
+        "retries": 2,
+        "handoffs": 0,
+        "floorBounces": 3,
+        "pairedBounces": 1,
+        "reviews": 2,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 269,
+        "refittedFrames": 3,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      }
+    },
+    {
+      "name": "continuity-28",
+      "before": {
+        "frames": 12891,
+        "starts": 1,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 0,
+        "floorBounces": 3,
+        "pairedBounces": 1,
+        "reviews": 1,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 0,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      },
+      "after": {
+        "frames": 12891,
+        "starts": 2,
+        "serves": 9,
+        "retries": 2,
+        "handoffs": 0,
+        "floorBounces": 3,
+        "pairedBounces": 1,
+        "reviews": 2,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 286,
+        "refittedFrames": 3,
+        "bridges": 0,
+        "bridgedEstimates": 0
+      }
+    },
+    {
+      "loss": false,
+      "before": {
+        "frames": 2771,
+        "starts": 10,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 0,
+        "floorBounces": 20,
+        "pairedBounces": 10,
+        "reviews": 0,
+        "points": [
+          {
+            "team": 0,
+            "t": 3.62
+          },
+          {
+            "team": 0,
+            "t": 9.22
+          },
+          {
+            "team": 0,
+            "t": 14.76
+          },
+          {
+            "team": 0,
+            "t": 21.06
+          },
+          {
+            "team": 0,
+            "t": 28.52
+          },
+          {
+            "team": 1,
+            "t": 34.02
+          },
+          {
+            "team": 0,
+            "t": 38.42
+          },
+          {
+            "team": 0,
+            "t": 43.96
+          },
+          {
+            "team": 1,
+            "t": 49.96
+          },
+          {
+            "team": 1,
+            "t": 54.62
+          }
+        ],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 0,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0,
+        "correct": 10,
+        "unmatched": 0
+      },
+      "after": {
+        "frames": 2771,
+        "starts": 10,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 12,
+        "floorBounces": 20,
+        "pairedBounces": 10,
+        "reviews": 0,
+        "points": [
+          {
+            "team": 0,
+            "t": 3.62
+          },
+          {
+            "team": 0,
+            "t": 9.22
+          },
+          {
+            "team": 0,
+            "t": 14.76
+          },
+          {
+            "team": 0,
+            "t": 21.06
+          },
+          {
+            "team": 0,
+            "t": 28.52
+          },
+          {
+            "team": 1,
+            "t": 34.02
+          },
+          {
+            "team": 0,
+            "t": 38.42
+          },
+          {
+            "team": 0,
+            "t": 43.96
+          },
+          {
+            "team": 1,
+            "t": 49.96
+          },
+          {
+            "team": 1,
+            "t": 54.62
+          }
+        ],
+        "verified": 0,
+        "monoSupport": 18,
+        "coasts": 414,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0,
+        "correct": 10,
+        "unmatched": 0
+      }
+    },
+    {
+      "loss": true,
+      "before": {
+        "frames": 2771,
+        "starts": 10,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 0,
+        "floorBounces": 20,
+        "pairedBounces": 0,
+        "reviews": 9,
+        "points": [],
+        "verified": 0,
+        "monoSupport": 0,
+        "coasts": 0,
+        "refittedFrames": 0,
+        "bridges": 0,
+        "bridgedEstimates": 0,
+        "correct": 0,
+        "unmatched": 0
+      },
+      "after": {
+        "frames": 2771,
+        "starts": 10,
+        "serves": 0,
+        "retries": 0,
+        "handoffs": 12,
+        "floorBounces": 20,
+        "pairedBounces": 10,
+        "reviews": 0,
+        "points": [
+          {
+            "team": 0,
+            "t": 3.64
+          },
+          {
+            "team": 0,
+            "t": 9.244285714285715
+          },
+          {
+            "team": 0,
+            "t": 14.78
+          },
+          {
+            "team": 0,
+            "t": 21.078571428571426
+          },
+          {
+            "team": 0,
+            "t": 28.535714285714285
+          },
+          {
+            "team": 1,
+            "t": 34.03857142857143
+          },
+          {
+            "team": 0,
+            "t": 38.43571428571428
+          },
+          {
+            "team": 0,
+            "t": 43.97857142857143
+          },
+          {
+            "team": 1,
+            "t": 49.98714285714286
+          },
+          {
+            "team": 1,
+            "t": 54.65428571428571
+          }
+        ],
+        "verified": 0,
+        "monoSupport": 18,
+        "coasts": 450,
+        "refittedFrames": 36,
+        "bridges": 10,
+        "bridgedEstimates": 10,
+        "correct": 10,
+        "unmatched": 0
+      }
+    }
+  ],
+  "mirror": {
+    "seed": 1319,
+    "mountSide": -1,
+    "limit": 6,
+    "loss": true,
+    "before": {
+      "frames": 1598,
+      "starts": 6,
+      "serves": 0,
+      "retries": 0,
+      "handoffs": 0,
+      "floorBounces": 12,
+      "pairedBounces": 0,
+      "reviews": 5,
+      "points": [],
+      "verified": 0,
+      "monoSupport": 0,
+      "coasts": 0,
+      "refittedFrames": 0,
+      "bridges": 0,
+      "bridgedEstimates": 0,
+      "correct": 0,
+      "unmatched": 0
+    },
+    "after": {
+      "frames": 1598,
+      "starts": 6,
+      "serves": 0,
+      "retries": 0,
+      "handoffs": 11,
+      "floorBounces": 12,
+      "pairedBounces": 6,
+      "reviews": 0,
+      "points": [
+        {
+          "team": 0,
+          "t": 5.2
+        },
+        {
+          "team": 0,
+          "t": 10.55857142857143
+        },
+        {
+          "team": 0,
+          "t": 15.631428571428572
+        },
+        {
+          "team": 0,
+          "t": 20.154285714285713
+        },
+        {
+          "team": 0,
+          "t": 26.39
+        },
+        {
+          "team": 1,
+          "t": 31.204285714285714
+        }
+      ],
+      "verified": 0,
+      "monoSupport": 9,
+      "coasts": 233,
+      "refittedFrames": 23,
+      "bridges": 6,
+      "bridgedEstimates": 6,
+      "correct": 6,
+      "unmatched": 0
+    }
+  }
+}

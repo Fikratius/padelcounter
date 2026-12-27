@@ -113,7 +113,7 @@ module.exports=(function moduleBody(){
    if(carry)for(const s of states){s.path=s.path.filter((q,i)=>q.t>=t-lag-eps||i>=s.path.length-4).slice(-128);}
    if(!states.length){rows.push(neutral(t,seeds.length?'seeding':'unresolved'));continue;}
    const top=states[0],k=top.path.at(-1).ids.join(','),rival=states.find(s=>s.path.at(-1).ids.join(',')!==k);
-   const alternatives=states.map(s=>({trackId:s.id,rank:s.rank,mode:s.mode,event:s.event,impactHistory:s.impactHistory??[],spinMode:s.spinMode??null,outside:!!s.outside,xyz:s.x.slice(0,3),sigma:uncertainty(s).maxSigma,observationIds:s.path.at(-1).ids,observed:s.path.at(-1).observed,confirmed:false,identityCertified:false,scoreEligible:false}));
+   const alternatives=states.map(s=>({trackId:s.id,rank:s.rank,mode:s.mode,event:s.event,impactHistory:s.impactHistory??[],spinMode:s.spinMode??null,outside:!!s.outside,xyz:s.x.slice(0,3),velocity:s.x.slice(3),sigma:uncertainty(s).maxSigma,observationIds:s.path.at(-1).ids,observed:s.path.at(-1).observed,confirmed:false,identityCertified:false,scoreEligible:false}));
    const status=rival&&top.rank-rival.rank<margin?'ambiguous':!k?'coast':'hypothesis';
    rows.push({...neutral(t,status),alternatives,selected:status==='hypothesis'?alternatives[0]:null});
   }

@@ -9,7 +9,7 @@ function fields(x,keys){
   if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).some(k=>!keys.includes(k)))
     throw Error('Unexpected fields in optical stream');
 }
-function createOpticalSession(header){
+function createOpticalSession(header,{integratedRecovery=true}={}){
   fields(header,['schema','matchId','clockId','fps','mountSide','firstServerSide','start','setsToWin','format','nearTeam']);
   const {schema,matchId,clockId,fps,mountSide,firstServerSide,start,setsToWin=2,format='advantage',
          nearTeam=firstServerSide===-1?0:1}=header;
@@ -19,7 +19,7 @@ function createOpticalSession(header){
     throw Error('Invalid recording setup');
   const rig=camerasForMount(mountSide);
   const runtime=createLiveRuntime({automaticScore:true,userGameStartRequired:true,mountSide,
-    doubleBounceScore:true,robustBounce:true,graphPeriod:1,graphPaths:1,
+    integratedRecovery,doubleBounceScore:true,robustBounce:true,graphPeriod:1,graphPaths:1,
     estimatedScoreConfig:{started:false,autoChangeEnds:true,rule:format,setsToWin}});
   runtime.startGame({id:'start',t:start,readyAt:start,firstServerSide,nearTeam});
   let frames=0,first=null,last=null,observed=0;
@@ -79,7 +79,9 @@ function createOpticalSession(header){
   function finish(){
     if(!observed)throw Error('No camera observations after START');
     const result=snapshot(),audit=runtime.report();
-    return {...result,exchanges:audit.pipeline.rallyStarts,sideChanges:runtime.estimatedJournal().filter(e=>e.kind==='side_map'),
+    return {...result,tracking:{recovery:audit.pipeline.recovery,selected:audit.metrics.selected,
+      monoSelected:audit.metrics.monoSelected,segmentation:audit.segmentation.counts,
+      flow:audit.automaticScore.counts},exchanges:audit.pipeline.rallyStarts,sideChanges:runtime.estimatedJournal().filter(e=>e.kind==='side_map'),
       reviews:audit.automaticScore.reviews,fit:audit.measuredFloor?.counts,verifiedPoints:audit.verifiedPoints};
   }
   return {push,snapshot,finish};

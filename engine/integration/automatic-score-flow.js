@@ -116,6 +116,7 @@ function createAutomaticScoreFlow({monoNetDrop=false,doubleBounceScore=false}={}
     const e={id:'auto:'+active.id,ballId:'auto-ball:'+active.id,t:b.t,readyAt:f.readyAt,winnerSide:-a.side,
      reason:'continuous_double_bounce_after_exchange_estimate',proof:[...active.proof,...ids],confirmed:false,scoreEligible:false,
      source:'video_estimate',mode:'estimated',estimated:true,bounceCue:bc};
+    if(bc.flightBridge)counts.bridgedEstimates=(counts.bridgedEstimates??0)+1;
     counts.estimates++;counts.doubleBounceEstimates++;decisions.push(e);lastAward=f.t;active=null;pending=null;anchor=null;return e;
    }
    counts.doubleBounceRejected++;
