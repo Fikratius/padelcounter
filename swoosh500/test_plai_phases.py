@@ -67,6 +67,25 @@ class PhaseTests(unittest.TestCase):
         self.assertEqual(log[3]["at"], 4.0)
         self.assertEqual([q["at"] for q in log], sorted(q["at"] for q in log))
 
+    def test_stale_reply_cannot_reopen_a_published_point(self):
+        s = tape(self.passages)
+        point = self.proposal
+        normal = list(timeline(s, [point], []))
+        for reason in ("rally_continues", "one_side_handling"):
+            for contact, release in ((1.2, 4.5), (2, 4.3), (2.1, 4)):
+                late = dict(t=contact, availableAt=release, reason=reason)
+                self.assertEqual(list(timeline(s, [point], [late])), normal)
+        fresh = dict(t=4.7, availableAt=5.1, reason="rally_continues")
+        self.assertIn(
+            "rally_continues", [e["reason"] for e in timeline(s, [point], [fresh])]
+        )
+        early = dict(t=1.2, availableAt=3.8, reason="rally_continues")
+        before = [e for e in timeline(s, [], [early]) if e["at"] < 4]
+        self.assertEqual(
+            before, [e for e in timeline(s, [point], [early]) if e["at"] < 4]
+        )
+        self.assertIn("rally_continues", [e["reason"] for e in before])
+
     def test_gap_alone_cannot_award_point(self):
         s = tape(self.passages + flight(3.2, 12, -1))
         labels = [r["phase"] for r in timeline(s, [], [])]

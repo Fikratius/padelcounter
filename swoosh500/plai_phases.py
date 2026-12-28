@@ -133,12 +133,13 @@ def timeline(tape, calls, rejections):
     yield dict(at=tape.ready[0], phase=state, reason="initial")
     pending = deque(
         sorted(
-            [(q["availableAt"], "point", q["evidence"]) for q in calls]
+            [(q["availableAt"], "point", q["evidence"], q["t"]) for q in calls]
             + [
                 (
                     q["availableAt"],
                     "rally" if q["reason"] == "rally_continues" else "preparation",
                     q["reason"],
+                    q["t"],
                 )
                 for q in rejections
                 if q["reason"] in ("rally_continues", "one_side_handling")
@@ -149,6 +150,7 @@ def timeline(tape, calls, rejections):
     recent = deque()
     previous = None
     since = tape.ready[0]
+    closed = published = -1
     i = 0
     for now, ready in zip(tape.times, tape.ready):
         while i < len(tape.rows) and tape.rows[i].t <= now:
@@ -159,7 +161,13 @@ def timeline(tape, calls, rejections):
             recent.popleft()
         updated = False
         while pending and pending[0][0] <= ready:
-            at, phase, reason = pending.popleft()
+            at, phase, reason, contact = pending.popleft()
+            # The stable sort puts awards first at an equal release time.
+            # Only a published decision can close the previous exchange.
+            if phase == "point":
+                closed, published = contact, at
+            elif contact <= closed or at == published:
+                continue
             if phase in ("point", "preparation"):
                 recent.clear()
                 previous = None

@@ -48,6 +48,24 @@ class ScoreViewTests(unittest.TestCase):
         self.assertEqual(call["score"]["points"], ["15", "0"])
         self.assertFalse(call["score"]["scoreCertified"])
 
+    def test_gap_history_excludes_passes_and_late_or_untrusted_rows(self):
+        phases = [
+            dict(at=1.0, phase="preparation", reason="one_side_handling"),
+            dict(at=2.0, phase="rally", reason="rally_continues"),
+            dict(at=3.0, phase="settling", reason="await_reply"),
+            dict(at=4.0, phase="preparation", reason="no_supported_return"),
+            dict(at=5.0, phase="rally", reason="no_supported_return"),
+            dict(at=6.0, phase="preparation", reason="no_supported_return"),
+        ]
+        d = data(render([], phases, [], 0, 5, False))
+        self.assertEqual(d["gaps"], [4.0])
+        self.assertEqual(len(d["notes"]), len(d["phases"]))
+        self.assertEqual(d["notes"][-1], "")
+        self.assertIn("передачу", d["notes"][0])
+        self.assertIn("продолжается", d["notes"][1])
+        self.assertIn("не определён", d["notes"][3])
+        self.assertEqual(d["calls"], [])
+
     def test_changes_of_ends(self):
         sides = ["near"] * 5
         fixed = data(page(sides, change=False))["calls"][-1]["score"]

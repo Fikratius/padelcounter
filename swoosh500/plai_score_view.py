@@ -7,6 +7,22 @@ import math
 from .plai_display import Display
 
 
+# Local descriptions only. Do not forward arbitrary input text to the replay.
+PHASE_NOTES = {
+    ("preparation", "one_side_handling"): "Похоже на передачу мяча. Счёт сохранён.",
+    ("preparation", "no_supported_return"): "Мяч потерян из виду. Исход не определён.",
+    ("rally", "rally_continues"): "Виден ответный удар. Игра продолжается.",
+    ("rally", "observed_transfer"): "Мяч перешёл на другую сторону.",
+    ("settling", "await_reply"): "Ждём продолжения полёта.",
+    ("point", "deep_lob_exit"): "Свеча ушла глубоко. Возможен аут.",
+    ("point", "steep_net_drop"): "Мяч резко опустился у сетки. Ответ не виден.",
+    ("point", "return_below_tape"): "Низкий возврат к сетке. Перелёт не виден.",
+    ("point", "low_stranded_after_exchange"): "После обмена мяч остался низко на одной стороне.",
+    ("point", "wide_cross_then_quiet"): "После перелёта у стойки ответ не виден.",
+    ("point", "unplayed_high_exit"): "Мяч пропал на высоте. Возможен аут.",
+}
+
+
 def _clock(t):
     if type(t) not in (float, int) or not (0 <= t <= 2**53 and math.isfinite(t)):
         raise ValueError("Invalid replay clock")
@@ -25,6 +41,8 @@ def render(events, phases, scores, start, end, change_ends) -> str:
         initial=display.snapshot(),
         calls=[],
         phases=[],
+        notes=[],
+        gaps=[],
     )
     for event, score in zip(events, scores):
         at = _clock(event["availableAt"])
@@ -48,6 +66,10 @@ def render(events, phases, scores, start, end, change_ends) -> str:
         previous = at
         if at <= end:
             data["phases"].append([at, row["phase"]])
+            key = row["phase"], row.get("reason")
+            data["notes"].append(PHASE_NOTES.get(key, ""))
+            if key == ("preparation", "no_supported_return"):
+                data["gaps"].append(at)
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace(
         "<", r"\u003c"
     )
@@ -118,6 +140,10 @@ font:bold clamp(44px,6vw,78px)/1.32 system-ui;letter-spacing:-.05em}
 #last b{color:var(--ink,#eef6f6);font-size:16px}
 #detail,#sets,#notice{margin-top:5px}
 #notice{color:var(--amber);font-size:14px}
+#hint{margin-top:8px;min-height:20px}
+#gaps{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#gaps:empty{display:none}
+#gaps button{padding:6px 12px;color:var(--amber);background:#372e23;font-size:13px}
 .transport{margin-top:18px;padding:20px 26px}
 #time{font-size:20px;font-weight:650}
 .scrub{position:relative;margin:6px 0 10px;height:32px}
@@ -188,7 +214,7 @@ section:has(.feed){display:contents}
 <div class="team line a" id="a"><div class="name"><div>Пара A<small></small></div></div><span></span><span></span><span class="points"></span></div>
 <div class="team line b" id="b"><div class="name"><div>Пара B<small></small></div></div><span></span><span></span><span class="points"></span></div>
 <div id="last" aria-live="polite"><b id="winner"></b><p class="info" id="detail"></p></div>
-<p class="info" id="sets"></p><p id="notice" role="status"></p>
+<p class="info" id="hint"></p><p class="info" id="sets"></p><p id="notice" role="status"></p>
 </div>
 <div class="panel transport"><div class="row"><div><span id="time"></span> <small id="end"></small></div>
 <small id="count"></small></div>
@@ -201,7 +227,7 @@ section:has(.feed){display:contents}
 <select id="speed" aria-label="Скорость повтора"><option value=".5">0,5×</option>
 <option value="1">1×</option><option value="2">2×</option><option selected value="4">4×</option>
 <option value="8">8×</option><option value="16">16×</option><option value="32">32×</option></select>
-</div></div>
+</div><div id="gaps" aria-live="polite"></div></div>
 </section>
 <aside class="panel journal"><div class="row"><h2>Журнал решений</h2><small id="progress"></small></div>
 <div id="list"></div></aside></div>
@@ -212,7 +238,7 @@ section:has(.feed){display:contents}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const {start,end,change,initial,calls,phases}=JSON.parse($('data').textContent);
+const {start,end,change,initial,calls,phases,notes,gaps}=JSON.parse($('data').textContent);
 const pad=n=>String(n).padStart(2,'0');
 function clock(t){
  const n=Math.floor(t*10+1e-8);
@@ -226,7 +252,7 @@ const seek=$('seek'), list=$('list');
 seek.min=start;seek.max=end;seek.disabled=start===end;$('play').disabled=start===end;
 $('rules').textContent='Золотое очко. '+(change?'Смена сторон по правилам.':'Стороны закреплены.');
 $('end').textContent='/ '+clock(end);
-let now=start, index=-2, playing=false, stamp=0, frame=0;
+let now=start, gapIndex=-1, index=-2, playing=false, stamp=0, frame=0;
 const links=calls.map(({at},i)=>{
  const b=document.createElement('button');
  const n=document.createElement('small'), label=document.createElement('b'), time=document.createElement('span');
@@ -246,7 +272,24 @@ function lastBefore(values,timeOf){
 }
 function update(){
  $('time').textContent=clock(now);seek.value=now;seek.setAttribute('aria-valuetext',clock(now));
- const phase=phases[lastBefore(phases,p=>p[0])]?.[1]||'idle';
+ const phaseIndex=lastBefore(phases,p=>p[0]);
+ const phase=phases[phaseIndex]?.[1]||'idle';
+ $('hint').textContent=notes[phaseIndex]||'';
+ // Recompute even if the winner did not change. Never show future gaps.
+ const gi=lastBefore(gaps,t=>t);
+ if(gi!==gapIndex){
+  gapIndex=gi;
+  const box=$('gaps');
+  box.replaceChildren();
+  if(gi>=0){
+   const label=document.createElement('small');
+   label.textContent='Потери мяча без решения · '+(gi+1);
+   const button=document.createElement('button');
+   button.textContent='Пересмотреть · '+clock(gaps[gi]);
+   button.onclick=()=>{jump(gaps[gi]-7);toggle(true)};
+   box.append(label,button);
+  }
+ }
  $('phase').textContent=states[phase];$('phase').dataset.phase=phase;
  const i=lastBefore(calls,e=>e.at);
  $('prev').disabled=now<=start;$('next').disabled=i+1>=calls.length;

@@ -4,15 +4,17 @@ A side-looking camera can contain only part of a high lob or low skid.
 These are tentative disappearance cues, never verified wall contacts.
 """
 
+import json
 from bisect import bisect_right
 from collections import Counter
-import json
 
-from .plai_phases import WEAK, bursts, smaller_half, timeline, reconcile
+from .plai_between import filter_feeds
+from .plai_finish import high_exit, short_finish, stranded, wide_cross
+from .plai_phases import WEAK, bursts, reconcile, smaller_half, timeline
+from .plai_reception import airborne_loss, reception
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
-from .plai_reception import reception, airborne_loss
 
 WATCH = WEAK | {"lateral_low", "quiet_after_exchange", "edge_drop"}
 
@@ -109,16 +111,16 @@ def wide(tape):
             kind = "falling_wide_exit"
         else:
             continue
-        yield dict(
-            t=t,
-            start=prior[0].t,
-            availableAt=ready,
-            side=winner(last.side),
-            evidence=kind,
-            scoreEligible=False,
-            confirmed=False,
-            confidence="review",
-        )
+        yield {
+            "t": t,
+            "start": prior[0].t,
+            "availableAt": ready,
+            "side": winner(last.side),
+            "evidence": kind,
+            "scoreEligible": False,
+            "confirmed": False,
+            "confidence": "review",
+        }
 
 
 def resolve(tape, events, extra, excluded):
@@ -173,10 +175,21 @@ def retry(tape, events, excluded):
 
 def refine(optical, dest, summary, events, excluded, latched):
     tape = Tape(optical)
-    proposals = sorted([*wide(tape), *reception(tape)], key=lambda q: q["availableAt"])
+    proposals = sorted(
+        [
+            *wide(tape),
+            *reception(tape),
+            *stranded(tape),
+            *high_exit(tape),
+            *wide_cross(tape),
+            *short_finish(tape),
+        ],
+        key=lambda q: q["availableAt"],
+    )
     extra, _, _ = gate(optical, [e for e in proposals if e["availableAt"] >= latched])
     events, excluded = retry(tape, events, excluded)
     calls, removed = resolve(tape, events, extra, excluded)
+    calls, removed = filter_feeds(optical, calls, removed)
     transitions = [
         dict(e, reason="one_side_handling")
         if e["reason"] in ("low_feed", "short_transfer")
