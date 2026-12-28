@@ -5,7 +5,7 @@ These are tentative disappearance cues, never verified wall contacts.
 """
 
 import json
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter
 
 from .plai_between import filter_feeds
@@ -123,13 +123,46 @@ def wide(tape):
         }
 
 
-def resolve(tape, events, extra, excluded):
+def late_reply(tape, event):
+    """Optionally extend a sparse ending by one second on the release clock.
+
+    Wait even when the extra frames are empty. Otherwise the publication
+    time itself would reveal whether the next shot is about to arrive.
+    """
+    if event["evidence"] not in WEAK | {"quiet_after_exchange"}:
+        return event, None
+    issued = event["availableAt"]
+    i = bisect_right(tape.ready, issued) - 1
+    if i < 0:
+        raise ValueError("Missing exposure")
+    through = tape.times[i]
+    if len(tape.through(event["t"] + 0.2, through)) > 6:
+        return event, None
+    j = bisect_left(tape.ready, issued + 1)
+    if j == len(tape.ready):
+        return None, None
+    updated = dict(event, availableAt=tape.ready[j], initialDeadline=issued)
+    rows = tape.through(through, tape.times[j])
+    if rows and rows[0].t == through:
+        rows = rows[1:]
+    for group in bursts(rows):
+        if len(group) < 5:
+            continue
+        peak = max(p.pitch for p in group)
+        if peak >= 20 and peak - min(p.pitch for p in group) >= 12:
+            return updated, "rally_continues"
+    return updated, None
+
+
+def resolve(tape, events, extra, excluded, *, wait_for_reply=False):
     pending = []
     removed = list(excluded)
     previous = None
     for q in events:
         e, reason = guard(tape, q, previous)
         previous = q["t"]
+        if wait_for_reply and e and not reason:
+            e, reason = late_reply(tape, e)
         if reason:
             removed.append(dict(e, reason=reason))
         elif e:
@@ -173,7 +206,7 @@ def retry(tape, events, excluded):
     ] + rejected + again
 
 
-def refine(optical, dest, summary, events, excluded, latched):
+def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=False):
     tape = Tape(optical)
     proposals = sorted(
         [
@@ -188,7 +221,9 @@ def refine(optical, dest, summary, events, excluded, latched):
     )
     extra, _, _ = gate(optical, [e for e in proposals if e["availableAt"] >= latched])
     events, excluded = retry(tape, events, excluded)
-    calls, removed = resolve(tape, events, extra, excluded)
+    calls, removed = resolve(
+        tape, events, extra, excluded, wait_for_reply=wait_for_reply
+    )
     calls, removed = filter_feeds(optical, calls, removed)
     transitions = [
         dict(e, reason="one_side_handling")

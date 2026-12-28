@@ -5,16 +5,16 @@ of existing quartet measurements. No broadcast, scene or review accepted.
 """
 
 import argparse
-from fractions import Fraction
 import hashlib
 import json
-from pathlib import Path
 import shutil
-from statistics import median
 import subprocess
 import tempfile
+from fractions import Fraction
+from pathlib import Path
+from statistics import median
 
-from . import plai_phases, plai_reply, plai_reception
+from . import plai_phases, plai_reception, plai_reply
 from .plai_display import Display
 from .plai_rig_judge import write
 from .plai_rig_reaction import _check_training
@@ -212,9 +212,12 @@ def run(
     fixed_ends=False,
     phase_only=False,
     with_video=False,
+    wait_for_reply=False,
 ):
     if (pixels is None) == (optical is None):
         raise ValueError("Choose exactly one input")
+    if phase_only and wait_for_reply:
+        raise ValueError("Extra reply check requires the full judge")
     if with_video and not pixels:
         raise ValueError("The preview requires camera pixels")
     if output.exists() or output.is_symlink():
@@ -248,6 +251,7 @@ def run(
                 checked(root / "events.jsonl", first["forecastSha256"]),
                 checked(root / "excluded.jsonl", first["excludedSha256"]),
                 startup["latchedAt"],
+                wait_for_reply=wait_for_reply,
             )
             shutil.copyfile(root / "events.jsonl", dest / "phase-only.jsonl")
             root = revised
@@ -270,6 +274,8 @@ def run(
             report["embeddedVideoSha256"] = sha(movie)
         report["inputs"] = fingerprints
         report["replyGuard"] = "phaseOnlySha256" in report
+        if wait_for_reply:
+            report["extraReplyCheck"] = report["replyGuard"]
         (dest / "summary.json").write_text(
             json.dumps(report, indent=2, allow_nan=False)
         )
@@ -312,11 +318,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Embed a synchronized silent quartet preview in index.html (requires --pixels)",
     )
+    cli.add_argument(
+        "--wait-for-reply",
+        action="store_true",
+        help="Experimental: wait an extra second on sparse endings in exchange mode",
+    )
     args = cli.parse_args()
     # Python workers and their native subprocesses also log to stdout.
     # Route their progress to stderr, reserving stdout for the final JSON.
-    import sys
     import os
+    import sys
 
     sys.stdout.flush()
     with os.fdopen(os.dup(1), "w") as output:

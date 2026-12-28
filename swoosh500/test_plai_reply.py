@@ -3,18 +3,22 @@
 import unittest
 from dataclasses import replace
 
-from .plai_reply import guard, wide, resolve, retry
-from .test_plai_rig_exchange import tape
+from .plai_reply import guard, late_reply, resolve, retry, wide
 from .test_plai_phases import flight
+from .test_plai_rig_exchange import tape
 
 
 class ReplyTests(unittest.TestCase):
     def setUp(self):
         self.crossing = flight(0.2, 12, 1)
         self.skid = [replace(p, az=80) for p in flight(0.9, 9, -1, -13, -1)]
-        self.e = dict(
-            t=4, start=0.1, availableAt=5.9, evidence="lost_flight", side="near"
-        )
+        self.e = {
+            "t": 4,
+            "start": 0.1,
+            "availableAt": 5.9,
+            "evidence": "lost_flight",
+            "side": "near",
+        }
 
     def test_lateral_loss_needs_transfer_and_enough_time(self):
         self.assertEqual(list(wide(tape(self.skid))), [])
@@ -54,6 +58,37 @@ class ReplyTests(unittest.TestCase):
         self.assertEqual(kept, [])
         self.assertEqual(removed[0]["reason"], "rally_continues")
         self.assertEqual(removed[0]["availableAt"], q["availableAt"])
+
+    def test_extra_wait_is_causal_and_requires_motion(self):
+        sparse = tape([], through=8)
+        delayed, reason = late_reply(sparse, self.e)
+        self.assertIsNone(reason)
+        self.assertAlmostEqual(delayed["availableAt"], 6.9)
+        self.assertEqual(delayed["initialDeadline"], self.e["availableAt"])
+        self.assertEqual(late_reply(tape([], through=6.5), self.e), (None, None))
+        for rows in (
+            flight(6, 7, 1, 1, 5),
+            flight(6, 7, 1, 26, 27),
+            flight(7, 7, 1, 10, 39),
+        ):
+            self.assertEqual(late_reply(tape(rows), self.e), (delayed, None))
+        for side in (-1, 1):
+            resumed = flight(6, 7, side, 10, 39)
+            self.assertEqual(
+                late_reply(tape(resumed), self.e), (delayed, "rally_continues")
+            )
+            # A later shot is still eligible if the earlier one is vetoed.
+            other = dict(self.e, t=6.6, availableAt=8, evidence="uncleared_net")
+            kept, no = resolve(
+                tape(resumed), [self.e], [other], [], wait_for_reply=True
+            )
+            self.assertEqual(kept, [other])
+            self.assertEqual(no[0]["reason"], "rally_continues")
+
+    def test_no_extra_wait_on_dense_evidence_or_explicit_contacts(self):
+        self.assertEqual(late_reply(tape(flight(4.5, 10, 1)), self.e), (self.e, None))
+        hit = dict(self.e, evidence="glass_before_floor")
+        self.assertEqual(late_reply(tape([]), hit), (hit, None))
 
     def test_feed_and_duplicate(self):
         record = tape(self.crossing + self.skid)
