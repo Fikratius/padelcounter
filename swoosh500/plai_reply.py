@@ -12,6 +12,7 @@ from .plai_between import filter_feeds
 from .plai_finish import high_exit, short_finish, stranded, wide_cross
 from .plai_glint import relink
 from .plai_identity import Identity
+from .plai_lob_track import recover as lob_recover
 from .plai_net_path import recover as net_recover
 from .plai_phases import WEAK, bursts, reconcile, smaller_half, timeline
 from .plai_post_drop import recover as post_recover
@@ -160,6 +161,24 @@ def late_reply(tape, event):
     return updated, None
 
 
+def _prefer_tracked_lob(candidates):
+    """Break only an exact tie between a lost ball and its observed descent.
+
+    A later proposal cannot change an earlier decision. Keep the order of
+    unrelated proposals, even those released by the same camera packet.
+    """
+    lost = {}
+    ordered = sorted(candidates, key=lambda p: p["availableAt"])
+    for i, event in enumerate(ordered):
+        stamp = event["availableAt"], event["t"]
+        if event["evidence"] == "lost_flight":
+            lost.setdefault(stamp, i)
+        elif event["evidence"] == "descending_lob_after_gap" and stamp in lost:
+            j = lost.pop(stamp)
+            ordered[j], ordered[i] = event, ordered[j]
+    return ordered
+
+
 def resolve(tape, events, extra, excluded, *, wait_for_reply=False):
     pending = []
     removed = list(excluded)
@@ -174,7 +193,7 @@ def resolve(tape, events, extra, excluded, *, wait_for_reply=False):
         elif e:
             pending.append(e)
     calls = []
-    for e in sorted(pending + extra, key=lambda p: p["availableAt"]):
+    for e in _prefer_tracked_lob(pending + extra):
         if calls and (
             e["t"] - calls[-1]["t"] < 4 or e["availableAt"] <= calls[-1]["availableAt"]
         ):
@@ -229,6 +248,7 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
             *relink(linked),
             *wall_return(linked),
             *two_drops(linked),
+            *lob_recover(linked),
         ],
         key=lambda q: q["availableAt"],
     )

@@ -9,6 +9,7 @@ from .plai_display import Display
 
 # Local descriptions only. Do not forward arbitrary input text to the replay.
 PHASE_NOTES = {
+    ("point", "descending_lob_after_gap"): "Свеча пропала на подъёме и вернулась на снижении. Возможен аут.",
     ("point", "two_deep_drops"): "Два снижения в глубине корта. Возврат через сетку не виден.",
     ("point", "projected_net_stop"): "По траектории мяч не проходит над сеткой.",
     ("point", "projected_own_floor"): "Расчётное падение на своей половине до сетки.",
