@@ -1,0 +1,328 @@
+"""Score a silent four-camera simulation and publish a standalone replay.
+
+Use --pixels for the complete detector pipeline or --optical for a replay
+of existing quartet measurements. No broadcast, scene or review accepted.
+"""
+
+import argparse
+from fractions import Fraction
+import hashlib
+import json
+from pathlib import Path
+import shutil
+from statistics import median
+import subprocess
+import tempfile
+
+from . import plai_phases, plai_reply
+from .plai_display import Display
+from .plai_rig_judge import write
+from .plai_rig_reaction import _check_training
+
+PATCHES = "4543fad6323f9c2bd87c08e1ae05d2ebb4e6c3df5da25e5b90f018bdbbe13c3d"
+VIDEOS = [f"C{i}.mp4" for i in range(1, 5)]
+
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def metadata(meta, clocks):
+    if (
+        meta.get("synthetic") is not True
+        or meta.get("physicalCapture") is not False
+        or (meta["width"], meta["height"], meta["fps"], meta["mount"])
+        != (640, 400, 30, 1)
+    ):
+        raise ValueError("Expected a simulated 640x400 quartet at 30 Hz")
+    order = [(q["name"], q["id"], q["side"]) for q in meta["cameras"]]
+    if order != [
+        ("C1", "-1:0", -1),
+        ("C2", "-1:1", -1),
+        ("C3", "1:0", 1),
+        ("C4", "1:1", 1),
+    ]:
+        raise ValueError("Wrong lens order")
+    count = meta["count"]
+    if type(count) is not int or count < 1 or len(clocks) != 4:
+        raise ValueError("Invalid frame count or missing lens")
+    for samples in clocks:
+        if len(samples) != count:
+            raise ValueError("Missing capture tick")
+        for i, (t, ready, delivered) in enumerate(samples):
+            if (
+                type(delivered) is not bool
+                or not abs(t - i / 30) < 0.01
+                or not t <= ready <= t + 0.2
+            ):
+                raise ValueError("Invalid camera timing")
+    return count
+
+
+def isolated(root):
+    files = set(VIDEOS + ["video.json", "clock.json"])
+    if (
+        root.name != "pixels"
+        or {p.name for p in root.iterdir()} != files
+        or any(p.is_symlink() or not p.is_file() for p in root.iterdir())
+    ):
+        raise ValueError(
+            "Expected isolated pixels folder with four camera files and two manifests"
+        )
+    count = metadata(
+        json.loads((root / "video.json").read_bytes()),
+        json.loads((root / "clock.json").read_bytes()),
+    )
+    for name in VIDEOS:
+        info = json.loads(
+            subprocess.check_output(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-of",
+                    "json",
+                    "-show_entries",
+                    "stream=codec_type,width,height,nb_frames,avg_frame_rate",
+                    root / name,
+                ]
+            )
+        )
+        stream = info["streams"]
+        if len(stream) != 1 or stream[0]["codec_type"] != "video":
+            raise ValueError("Only one silent video track per camera is allowed")
+        v = stream[0]
+        if (
+            (v["width"], v["height"]) != (640, 400)
+            or int(v["nb_frames"]) != count
+            or Fraction(v["avg_frame_rate"]) != 30
+        ):
+            raise ValueError("Camera recording differs from declared geometry or clock")
+    hashes = {n: sha(root / n) for n in sorted(files)}
+    if len({hashes[n] for n in VIDEOS}) != 4:
+        raise ValueError("Duplicated lens input")
+    return hashes
+
+
+def detect(root, assets, stage):
+    from . import plai_luma, plai_rig_pixels
+
+    patches = assets / "patches.npz"
+    if sha(patches) != PATCHES:
+        raise ValueError("Expected the frozen synthetic patches")
+    sensors = stage / "sensors"
+    base = stage / "base"
+    extra = stage / "light.npy"
+    # Keep temporary detector files on one filesystem. The upstream
+    # camera adapter hard-links the clock files into its workspace.
+    local = stage / "pixels"
+    local.mkdir()
+    for name in VIDEOS + ["video.json", "clock.json"]:
+        shutil.copyfile(root / name, local / name)
+    plai_rig_pixels.pixels(local, base)
+    plai_luma.predict(local, patches, extra)
+    plai_luma.merge(base, extra, sensors)
+    return sensors / "optical.jsonl"
+
+
+def scoreboard(events, change_ends):
+    display = Display(golden=True, sets_to_win=2, change_ends=change_ends)
+    scores = []
+    for e in events:
+        if (
+            e.get("manual")
+            or e.get("scoreEligible") is not False
+            or e.get("confirmed")
+            or e["t"] > e["availableAt"]
+            or e["side"] not in ("near", "far")
+        ):
+            raise ValueError("Invalid quartet decision")
+        scores.append(display.push(e["availableAt"], e["side"]))
+    return scores, display.snapshot()
+
+
+def checked(path, digest):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError("Journal changed")
+    return list(map(json.loads, data.splitlines()))
+
+
+def finish(optical, root, output, change_ends):
+    from .plai_score_view import render
+
+    result = json.loads((root / "summary.json").read_bytes())
+    if (
+        result.get("schema") != "quartet-phases-v1"
+        or result.get("scoreEligible") is not False
+        or sha(optical) != result["opticalSha256"]
+    ):
+        raise ValueError("Inconsistent phase journal")
+    events = checked(root / "events.jsonl", result["forecastSha256"])
+    states = checked(root / "phases.jsonl", result["phaseSha256"])
+    checked(root / "excluded.jsonl", result["excludedSha256"])
+    if [q["at"] for q in states if q["phase"] == "point"] != [
+        q["availableAt"] for q in events
+    ]:
+        raise ValueError("Phase and score clocks disagree")
+    with optical.open() as f:
+        header = json.loads(next(f))
+        last = next(f)
+        for row in f:
+            last = row
+    if (
+        header["nearTeam"] != 0
+        or header["format"] != "golden"
+        or header["setsToWin"] != 2
+    ):
+        raise ValueError("Unsupported scoring convention")
+    start, end = header["start"], json.loads(last)["readyAt"]
+    if any(not start <= q["availableAt"] <= end for q in events):
+        raise ValueError("Call outside the exposure clock")
+    scores, current = scoreboard(events, change_ends)
+    for name in ("events.jsonl", "phases.jsonl", "excluded.jsonl"):
+        shutil.copyfile(root / name, output / name)
+    delays = [q["availableAt"] - q["t"] for q in events]
+    report = dict(
+        result,
+        schema="swoosh-quartet-v1",
+        audioUsed=False,
+        scoreCertified=False,
+        changeEnds=change_ends,
+        initialScore="assumed_zero",
+        start=start,
+        end=end,
+        scoreSha256=write(output / "score.jsonl", scores),
+        lastScore=current,
+        unawarded=sum(not q["awarded"] for q in scores),
+        medianSimulatedDelay=median(delays) if delays else None,
+    )
+    view = render(events, states, scores, start, end, change_ends)
+    (output / "index.html").write_text(view, encoding="utf-8")
+    return report
+
+
+def run(
+    assets,
+    output,
+    *,
+    pixels=None,
+    optical=None,
+    fixed_ends=False,
+    phase_only=False,
+    with_video=False,
+):
+    if (pixels is None) == (optical is None):
+        raise ValueError("Choose exactly one input")
+    if with_video and not pixels:
+        raise ValueError("The preview requires camera pixels")
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    if pixels and output.resolve().is_relative_to(pixels.resolve()):
+        raise ValueError("Keep results separate from pixels")
+    training = assets / "trainset"
+    _check_training(training)
+    fingerprints = isolated(pixels) if pixels else {"optical.jsonl": sha(optical)}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".swoosh-") as tmp:
+        stage = Path(tmp)
+        root = stage / "judgement"
+        dest = stage / "publish"
+        dest.mkdir()
+        if pixels:
+            optical = detect(pixels, assets, stage)
+            if fingerprints != {
+                name: sha(stage / "pixels" / name) for name in fingerprints
+            }:
+                raise ValueError("Input changed during detection")
+        first = plai_phases.judge(optical, training, root)
+        if first["mode"] == "exchange" and not phase_only:
+            startup = json.loads((root / "candidates/startup.json").read_bytes())
+            revised = stage / "reviewed"
+            plai_reply.refine(
+                optical,
+                revised,
+                first,
+                checked(root / "events.jsonl", first["forecastSha256"]),
+                checked(root / "excluded.jsonl", first["excludedSha256"]),
+                startup["latchedAt"],
+            )
+            shutil.copyfile(root / "events.jsonl", dest / "phase-only.jsonl")
+            root = revised
+        report = finish(optical, root, dest, not fixed_ends)
+        if not pixels and report["opticalSha256"] != fingerprints["optical.jsonl"]:
+            raise ValueError("Optical input changed")
+        if pixels:
+            shutil.copyfile(optical, dest / "optical.jsonl")
+        if with_video:
+            from .plai_mosaic import encode
+            from .plai_score_view import embed
+
+            movie = stage / "quartet.mp4"
+            encode(stage / "pixels", optical, movie)
+            html = dest / "index.html"
+            html.write_text(
+                embed(html.read_text(encoding="utf-8"), movie.read_bytes()),
+                encoding="utf-8",
+            )
+            report["embeddedVideoSha256"] = sha(movie)
+        report["inputs"] = fingerprints
+        report["replyGuard"] = "phaseOnlySha256" in report
+        (dest / "summary.json").write_text(
+            json.dumps(report, indent=2, allow_nan=False)
+        )
+        if output.exists() or output.is_symlink():
+            raise FileExistsError(output)
+        dest.rename(output)
+    return report
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    inputs = cli.add_mutually_exclusive_group(required=True)
+    inputs.add_argument(
+        "--pixels",
+        type=Path,
+        help="Isolated pixels directory, C1..C4 plus clock and geometry",
+    )
+    inputs.add_argument(
+        "--optical", type=Path, help="Replay a previous quartet optical.jsonl"
+    )
+    cli.add_argument(
+        "--assets",
+        type=Path,
+        required=True,
+        help="Directory with trainset and patches.npz",
+    )
+    cli.add_argument(
+        "--output", type=Path, required=True, help="New directory for score and review"
+    )
+    cli.add_argument(
+        "--fixed-ends", action="store_true", help="Keep the same team on each half"
+    )
+    cli.add_argument(
+        "--phase-only",
+        action="store_true",
+        help="Replay the initial phase rules without lateral recovery or reply checks",
+    )
+    cli.add_argument(
+        "--with-video",
+        action="store_true",
+        help="Embed a synchronized silent quartet preview in index.html (requires --pixels)",
+    )
+    args = cli.parse_args()
+    # Python workers and their native subprocesses also log to stdout.
+    # Route their progress to stderr, reserving stdout for the final JSON.
+    import sys
+    import os
+
+    sys.stdout.flush()
+    with os.fdopen(os.dup(1), "w") as output:
+        os.dup2(2, 1)
+        try:
+            report = run(**vars(args))
+        finally:
+            sys.stdout.flush()
+            os.dup2(output.fileno(), 1)
+    print(json.dumps(report, indent=2))

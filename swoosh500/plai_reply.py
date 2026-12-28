@@ -1,0 +1,193 @@
+"""Reconsider ambiguous finishes on the quartet release clock.
+
+A side-looking camera can contain only part of a high lob or low skid.
+These are tentative disappearance cues, never verified wall contacts.
+"""
+
+from bisect import bisect_right
+from collections import Counter
+import json
+
+from .plai_phases import WEAK, bursts, smaller_half, timeline, reconcile
+from .plai_rig_exchange import Tape, winner
+from .plai_rig_judge import write
+from .plai_rig_opening import gate
+
+WATCH = WEAK | {"lateral_low", "quiet_after_exchange", "edge_drop"}
+
+
+def guard(tape, event, previous=None):
+    """A short transfer or renewed high flight may contradict a weak ending."""
+    kind = event["evidence"]
+    if kind not in WATCH:
+        return event, None
+    t = event["t"]
+    duration = t - event["start"]
+    before = tape.through(t - 4, t)
+    if duration < 2 and kind.startswith(("angular_", "edge_", "lost_flight")):
+        return event, "short_transfer"
+    if (
+        duration < 3
+        and sum(p.pitch > 12 for p in before) < 4
+        and (kind != "lateral_low" or (previous is not None and t - previous < 8))
+    ):
+        return event, "low_feed"
+    i = bisect_right(tape.ready, event["availableAt"])
+    if not i:
+        raise ValueError("Missing exposure")
+    stop = t + 2.6
+    through = tape.times[i - 1]
+    seen = tape.through(t + 0.25, min(through, stop))
+    # Wait only if there is a hint of renewed activity. A truncated
+    # buffer cannot satisfy that wait.
+    if through < stop and (
+        any(p.pitch > 12 for p in seen)
+        or (0 < len(seen) <= 3 and len(tape.through(t - 10, t)) < 90)
+    ):
+        deadline = tape.release(stop)
+        if deadline is None:
+            return None, None
+        event = dict(event, availableAt=deadline)
+        seen = tape.through(t + 0.25, stop)
+    high = sum(p.pitch > 15 for p in seen)
+    if high >= 4 and (high >= 0.6 * len(seen) or smaller_half(seen) >= 2):
+        return event, "rally_continues"
+    return event, None
+
+
+def wide(tape):
+    """A transfer followed by a lateral disappearance in a sparse rally."""
+    for group in bursts(tape.rows):
+        if len(group) < 5:
+            continue
+        first, last = group[0], group[-1]
+        t = last.t
+        if abs(last.az) < 40:
+            continue
+        ready = tape.release(t + 2.1)
+        if ready is None:
+            continue
+        tail = tape.through(t, t + 2.1)[1:]
+        if len(tail) > 4 or any(p.pitch > 12 for p in tail):
+            continue
+        prior = tape.through(t - 10, first.t)[:-1]
+        other = [p for p in prior if p.side != last.side]
+        if len(other) < 5 or len(prior) + len(group) > 90:
+            continue
+        lag = first.t - other[-1].t
+        low = min(p.pitch for p in group)
+        if abs(last.az) > 75 and low < -4 and last.pitch < 0:
+            # A low streak reaching the edge after a crossing, or a skid
+            # across the receiver's half following a high defensive shot.
+            if lag > 1.5 and not (
+                abs(last.az - first.az) > 50
+                and len(prior) >= 30
+                and max(p.pitch for p in prior) > 28
+            ):
+                continue
+            kind = "low_wide_exit"
+        elif (
+            last.pitch > 32
+            and last.pitch - first.pitch > 6
+            and low > 5
+            and len(other) >= 8
+            and lag <= 1.2
+            and len(group) >= 8
+        ):
+            kind = "high_wide_exit"
+        elif (
+            abs(last.az) > 70
+            and first.pitch - last.pitch > 15
+            and first.pitch > 20
+            and abs(last.az - first.az) > 30
+            and lag <= 1.5
+            and not tail
+        ):
+            kind = "falling_wide_exit"
+        else:
+            continue
+        yield dict(
+            t=t,
+            start=prior[0].t,
+            availableAt=ready,
+            side=winner(last.side),
+            evidence=kind,
+            scoreEligible=False,
+            confirmed=False,
+            confidence="review",
+        )
+
+
+def resolve(tape, events, extra, excluded):
+    pending = []
+    removed = list(excluded)
+    previous = None
+    for q in events:
+        e, reason = guard(tape, q, previous)
+        previous = q["t"]
+        if reason:
+            removed.append(dict(e, reason=reason))
+        elif e:
+            pending.append(e)
+    calls = []
+    for e in sorted(pending + extra, key=lambda p: p["availableAt"]):
+        if calls and (
+            e["t"] - calls[-1]["t"] < 4 or e["availableAt"] <= calls[-1]["availableAt"]
+        ):
+            removed.append(dict(e, reason="same_exchange"))
+        else:
+            calls.append(e)
+    return calls, sorted(removed, key=lambda p: p["availableAt"])
+
+
+def retry(tape, events, excluded):
+    """A coherent opposite-side reply vetoes a proposed quiet break.
+
+    Reapply the existing arbitration to allow a later finish which the
+    early quiet call had suppressed. No rejected call is backdated.
+    """
+    keep = []
+    rejected = []
+    for q in events:
+        if q["evidence"] == "quiet_after_exchange":
+            after = tape.through(q["t"], q["t"] + 2.3)[1:]
+            if sum(p.pitch > 0 and winner(p.side) != q["side"] for p in after) >= 4:
+                rejected.append(dict(q, reason="rally_continues"))
+                continue
+        keep.append(q)
+    if not rejected:
+        return events, excluded
+    prior = [
+        {k: v for k, v in q.items() if k != "reason"}
+        for q in excluded
+        if q["reason"] == "same_exchange"
+    ]
+    proposals, again = reconcile(tape, keep, prior)
+    return proposals, [
+        q for q in excluded if q["reason"] != "same_exchange"
+    ] + rejected + again
+
+
+def refine(optical, dest, summary, events, excluded, latched):
+    tape = Tape(optical)
+    extra, _, _ = gate(optical, [e for e in wide(tape) if e["availableAt"] >= latched])
+    events, excluded = retry(tape, events, excluded)
+    calls, removed = resolve(tape, events, extra, excluded)
+    transitions = [
+        dict(e, reason="one_side_handling")
+        if e["reason"] in ("low_feed", "short_transfer")
+        else e
+        for e in removed
+    ]
+    states = list(timeline(tape, calls, transitions))
+    dest.mkdir()
+    data = dict(
+        summary,
+        phaseOnlySha256=summary["forecastSha256"],
+        events=len(calls),
+        reasons=Counter(e["reason"] for e in removed),
+        forecastSha256=write(dest / "events.jsonl", calls),
+        phaseSha256=write(dest / "phases.jsonl", states),
+        excludedSha256=write(dest / "excluded.jsonl", removed),
+    )
+    (dest / "summary.json").write_text(json.dumps(data, indent=2))
