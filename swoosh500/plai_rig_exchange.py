@@ -56,7 +56,7 @@ def bearing(t, rays):
 
 
 class Tape:
-    def __init__(self, optical):
+    def __init__(self, optical, *, identity=None):
         self.times, self.ready, self.stamps, self.rows = [], [], [], []
         check = RangeTracker()
         with optical.open() as f:
@@ -79,6 +79,8 @@ class Tape:
                 self.times.append(t)
                 self.ready.append(ready)
                 p = bearing(t,rays)
+                if identity is not None:
+                    identity.observe(t, rays, p)
                 if p:
                     self.rows.append(p)
                     self.stamps.append(t)

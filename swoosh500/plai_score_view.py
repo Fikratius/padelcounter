@@ -9,6 +9,13 @@ from .plai_display import Display
 
 # Local descriptions only. Do not forward arbitrary input text to the replay.
 PHASE_NOTES = {
+    ("point", "two_deep_drops"): "Два снижения в глубине корта. Возврат через сетку не виден.",
+    ("point", "projected_net_stop"): "По траектории мяч не проходит над сеткой.",
+    ("point", "projected_own_floor"): "Расчётное падение на своей половине до сетки.",
+    ("point", "unsupported_post_drop"): "После потери у стойки виден низкий спад без ответа.",
+    ("point", "detached_low_arc"): "После паузы у стойки видна отдельная низкая дуга.",
+    ("point", "deep_drop_past_fixed_ray"): "Мяч опустился в глубине корта. Другая отметка почти неподвижна.",
+    ("point", "high_rebound_then_roll"): "Высокий возврат из глубины. Возможно касание стекла до пола.",
     ("preparation", "one_side_handling"): "Похоже на передачу мяча. Счёт сохранён.",
     ("preparation", "no_supported_return"): "Мяч потерян из виду. Исход не определён.",
     ("rally", "rally_continues"): "Виден ответный удар. Игра продолжается.",

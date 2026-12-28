@@ -10,11 +10,17 @@ from collections import Counter
 
 from .plai_between import filter_feeds
 from .plai_finish import high_exit, short_finish, stranded, wide_cross
+from .plai_glint import relink
+from .plai_identity import Identity
+from .plai_net_path import recover as net_recover
 from .plai_phases import WEAK, bursts, reconcile, smaller_half, timeline
+from .plai_post_drop import recover as post_recover
 from .plai_reception import airborne_loss, reception
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
+from .plai_two_drops import recover as two_drops
+from .plai_wall_return import wall_return
 
 WATCH = WEAK | {"lateral_low", "quiet_after_exchange", "edge_drop"}
 
@@ -207,7 +213,9 @@ def retry(tape, events, excluded):
 
 
 def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=False):
-    tape = Tape(optical)
+    identity = Identity()
+    tape = Tape(optical, identity=identity)
+    linked = identity.augment(tape)
     proposals = sorted(
         [
             *wide(tape),
@@ -216,6 +224,11 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
             *high_exit(tape),
             *wide_cross(tape),
             *short_finish(tape),
+            *net_recover(linked),
+            *post_recover(linked),
+            *relink(linked),
+            *wall_return(linked),
+            *two_drops(linked),
         ],
         key=lambda q: q["availableAt"],
     )
@@ -235,6 +248,7 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     dest.mkdir()
     data = dict(
         summary,
+        identity=identity.stats,
         phaseOnlySha256=summary["forecastSha256"],
         events=len(calls),
         reasons=Counter(e["reason"] for e in removed),
