@@ -14,7 +14,7 @@ from statistics import median
 import subprocess
 import tempfile
 
-from . import plai_phases, plai_reply
+from . import plai_phases, plai_reply, plai_reception
 from .plai_display import Display
 from .plai_rig_judge import write
 from .plai_rig_reaction import _check_training
@@ -236,7 +236,8 @@ def run(
                 name: sha(stage / "pixels" / name) for name in fingerprints
             }:
                 raise ValueError("Input changed during detection")
-        first = plai_phases.judge(optical, training, root)
+        judge = plai_phases.judge if phase_only else plai_reception.judge
+        first = judge(optical, training, root)
         if first["mode"] == "exchange" and not phase_only:
             startup = json.loads((root / "candidates/startup.json").read_bytes())
             revised = stage / "reviewed"

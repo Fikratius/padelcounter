@@ -12,6 +12,7 @@ from .plai_phases import WEAK, bursts, smaller_half, timeline, reconcile
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
+from .plai_reception import reception, airborne_loss
 
 WATCH = WEAK | {"lateral_low", "quiet_after_exchange", "edge_drop"}
 
@@ -19,6 +20,8 @@ WATCH = WEAK | {"lateral_low", "quiet_after_exchange", "edge_drop"}
 def guard(tape, event, previous=None):
     """A short transfer or renewed high flight may contradict a weak ending."""
     kind = event["evidence"]
+    if airborne_loss(tape, event):
+        return event, "airborne_uncertain"
     if kind not in WATCH:
         return event, None
     t = event["t"]
@@ -170,7 +173,8 @@ def retry(tape, events, excluded):
 
 def refine(optical, dest, summary, events, excluded, latched):
     tape = Tape(optical)
-    extra, _, _ = gate(optical, [e for e in wide(tape) if e["availableAt"] >= latched])
+    proposals = sorted([*wide(tape), *reception(tape)], key=lambda q: q["availableAt"])
+    extra, _, _ = gate(optical, [e for e in proposals if e["availableAt"] >= latched])
     events, excluded = retry(tape, events, excluded)
     calls, removed = resolve(tape, events, extra, excluded)
     transitions = [
