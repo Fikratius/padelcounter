@@ -26,12 +26,12 @@ def _closing(samples):
     return early >= 2.25 and late < 1.8 and early - late >= 0.8
 
 
-def _distances(window, t, deadline, side):
+def _distances(window, t, deadline, side, *, lookback=0):
     for row in window:
         packet = row["players"]
         if not (
-            t <= row["t"] <= t + WAIT
-            and t <= packet["t"] <= t + WAIT
+            t - lookback <= row["t"] <= t + WAIT
+            and t - lookback <= packet["t"] <= t + WAIT
             and row["readyAt"] <= deadline
             and packet["readyAt"] <= deadline
         ):
@@ -70,28 +70,83 @@ def _drives(tape):
         yield group[0].t, t, ready, b.side
 
 
+def _rallies(tape):
+    """Require a preceding attack and a sustained last track on the other half."""
+    for group in bursts(tape.rows):
+        last = group[-1]
+        t = last.t
+        if len(group) < 8 or tape.through(t, t + WAIT)[1:]:
+            continue
+        ready = tape.release(t + WAIT)
+        if ready is None:
+            continue
+        high = [
+            p for p in tape.through(t - 6, t) if p.side != last.side and p.pitch > 10
+        ]
+        if len(high) >= 4 and max(p.pitch for p in high) >= 18:
+            yield high[0].t, t, ready, last.side
+
+
+def _regroup(samples, t):
+    """A previously split pair moves together across the end of play.
+
+    Compare repeated observations, not single frames or player IDs. This
+    behavior supports a direction already suggested by the last exchange.
+    """
+    if len(samples) < 10 or any(b[0] <= a[0] for a, b in pairwise(samples)):
+        return False
+    for i, (at, _) in enumerate(samples):
+        if at < t + 0.8:
+            continue
+        prior = [d for s, d in samples[:i] if at - 3.6 <= s < at - 1.5]
+        now = [d for s, d in samples[: i + 1] if at - 0.6 <= s]
+        if (
+            len(prior) >= 4
+            and len(now) >= 3
+            and median(prior) >= 3.25
+            and median(now) <= 1.6
+        ):
+            return True
+    return False
+
+
 def recover(tape, optical):
+    candidates = [(q, "deep_drive_partners") for q in _drives(tape)]
+    candidates.extend((q, "regroup_after_attack") for q in _rallies(tape))
+    if not candidates:
+        return
     window = deque()
     with optical.open() as f:
         next(f)
         packets = map(json.loads, f)
         row = next(packets, None)
-        for start, t, ready, side in _drives(tape):
+        seen = set()
+        for (start, t, ready, side), kind in sorted(
+            candidates, key=lambda item: item[0][1]
+        ):
+            if t in seen:
+                continue
             while row is not None and row["t"] <= t + WAIT:
-                if row.get("players") and row["t"] >= t:
+                if row.get("players") and row["t"] >= t - 3:
                     window.append(row)
                 row = next(packets, None)
-            while window and window[0]["t"] < t:
+            while window and window[0]["t"] < t - 3:
                 window.popleft()
-            if _closing(list(_distances(window, t, ready, -side))) and not _closing(
-                list(_distances(window, t, ready, side))
-            ):
+            regroup = kind == "regroup_after_attack"
+            responses = []
+            for half in (-side, side):
+                samples = list(
+                    _distances(window, t, ready, half, lookback=3 if regroup else 0)
+                )
+                responses.append(_regroup(samples, t) if regroup else _closing(samples))
+            if responses == [True, False]:
+                seen.add(t)
                 yield {
                     "start": start,
                     "t": t,
                     "availableAt": ready,
                     "side": winner(side),
-                    "evidence": "deep_drive_partners",
+                    "evidence": kind,
                     "confidence": "review",
                     "confirmed": False,
                     "scoreEligible": False,

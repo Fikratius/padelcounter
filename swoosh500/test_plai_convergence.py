@@ -31,7 +31,9 @@ class ConvergenceTests(unittest.TestCase):
                 for x in [2, 5 - i * 0.15]
             ]
             packet = {
-                "t": t, "readyAt": t + 0.2 + delay, "players": pair[:: (-1 if i % 2 else 1)]
+                "t": t,
+                "readyAt": t + 0.2 + delay,
+                "players": pair[:: (-1 if i % 2 else 1)],
             }
             rows.append({"t": t, "readyAt": t + 0.2, "players": packet})
         self.optical.write_text("".join(json.dumps(r) + "\n" for r in rows))
@@ -61,3 +63,31 @@ class ConvergenceTests(unittest.TestCase):
             [replace(p, depth=6) for p in self.drive],
         ]:
             self.assertFalse(list(recover(tape(rows), self.optical)))
+
+    def test_partner_approach_overlaps_the_last_supported_crossing(self):
+        for side in (-1, 1):
+            arc = [Bearing(1 + i / 30, -side, 20, 25 - i) for i in range(9)]
+            entry = [Bearing(3.6 + i / 30, side, 10, 4 - i) for i in range(10)]
+            rows = []
+            for i in range(29):
+                at = 1 + i / 5
+                positions = [
+                    {"xy": [x, 10 - 5 * side], "side": -side, "observed": True}
+                    for x in [1, 1 + max(1.3, 5.5 - i * 0.17)]
+                ]
+                packet = {"players": positions, "t": at, "readyAt": at + 0.2}
+                rows.append({"t": at, "readyAt": at + 0.2, "players": packet})
+            self.optical.write_text("".join(json.dumps(v) + "\n" for v in [{}] + rows))
+            [q] = recover(tape(arc + entry), self.optical)
+            self.assertEqual(q["evidence"], "regroup_after_attack")
+            self.assertEqual(q["side"], winner(side))
+            self.assertFalse(q["confirmed"] or q["scoreEligible"])
+            for track in (
+                entry,
+                arc + entry[:4],
+                arc + entry + [Bearing(6, -side, 20, 22)],
+            ):
+                self.assertFalse(list(recover(tape(track), self.optical)))
+            self.assertFalse(
+                list(recover(tape(arc + entry, through=7.0), self.optical))
+            )

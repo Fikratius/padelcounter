@@ -17,6 +17,7 @@ from .plai_finish import high_exit, short_finish, stranded, wide_cross
 from .plai_glint import relink
 from .plai_identity import Identity
 from .plai_lob_track import recover as lob_recover
+from .plai_low_exit import recover as low_exit
 from .plai_net_path import recover as net_recover
 from .plai_phases import WEAK, bursts, reconcile, smaller_half, timeline
 from .plai_post_drop import recover as post_recover
@@ -260,6 +261,7 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
             *exchange_tail(linked),
             *short_overhead(linked),
             *convergence(linked, optical),
+            *low_exit(linked),
         ],
         key=lambda q: q["availableAt"],
     )
