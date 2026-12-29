@@ -1,6 +1,7 @@
 """The runner must keep calibration inputs and previous receipts out of judging."""
 
 import json
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -79,7 +80,7 @@ class Trial(TestCase):
             }
             (dest / "render.json").write_text(json.dumps(data))
 
-        def evaluate(assets, dest, *, pixels, temporal_depth):
+        def evaluate(assets, dest, *, pixels, temporal_depth, experimental_endings):
             self.assertTrue(temporal_depth)
             self.assertEqual(pixels.name, "pixels")
             dest.mkdir()
@@ -90,8 +91,16 @@ class Trial(TestCase):
                 "summary.json",
             ]:
                 (dest / name).write_text("{}")
+            (dest / "optical-raw.jsonl").write_text('{"candidates":[1]}\n')
+            (dest / "ray-identity.jsonl").write_text('{"removedIds":[1]}\n')
             return {
                 "inputs": {"C1.mp4": "sample"},
+                "experimentalEndings": experimental_endings,
+                "opticalSha256": trial.swoosh.sha(dest / "optical.jsonl"),
+                "rayIdentity": {
+                    "rawSha256": trial.swoosh.sha(dest / "optical-raw.jsonl"),
+                    "auditSha256": trial.swoosh.sha(dest / "ray-identity.jsonl"),
+                },
                 "audioUsed": False,
                 "scoreEligible": False,
                 "simulated": True,
@@ -125,7 +134,19 @@ class Trial(TestCase):
             )
             args = (intake, video, model, marks, assets)
             seal = trial.run(*args, out)
+            self.assertFalse(seal["experimentalEndingsRequested"])
+            self.assertFalse(seal["experimentalEndingsActive"])
+            extra = trial.run(*args, root / "extra", experimental_endings=True)
+            self.assertTrue(extra["experimentalEndingsRequested"])
+            self.assertTrue(extra["experimentalEndingsActive"])
             self.assertEqual(seal, json.loads((out / "seal.json").read_text()))
+            for name in ("optical-raw.jsonl", "ray-identity.jsonl"):
+                self.assertEqual(
+                    seal["forecast"][name], trial.swoosh.sha(out / "forecast" / name)
+                )
+            self.assertNotEqual(
+                seal["forecast"]["optical-raw.jsonl"], seal["forecast"]["optical.jsonl"]
+            )
             self.assertEqual(
                 set(out.iterdir()),
                 {out / "seal.json", out / "scene.json", out / "forecast"},
@@ -133,14 +154,21 @@ class Trial(TestCase):
             with self.assertRaises(FileExistsError):
                 trial.run(*args, out)
 
-            def broken(*args, **kwargs):
+            def broken(*args, target, **kwargs):
                 data = evaluate(*args, **kwargs)
-                (args[1] / "score.jsonl").write_text("changed")
+                (args[1] / target).write_text("changed")
                 return data
 
-            with (
-                patch.object(trial.swoosh, "run", broken),
-                self.assertRaisesRegex(ValueError, "journal"),
+            for target in (
+                "score.jsonl",
+                "optical.jsonl",
+                "optical-raw.jsonl",
+                "ray-identity.jsonl",
             ):
-                trial.run(*args, root / "broken")
-            self.assertFalse((root / "broken").exists())
+                with (
+                    self.subTest(target=target),
+                    patch.object(trial.swoosh, "run", partial(broken, target=target)),
+                    self.assertRaisesRegex(ValueError, "journal"),
+                ):
+                    trial.run(*args, root / "broken")
+                self.assertFalse((root / "broken").exists())

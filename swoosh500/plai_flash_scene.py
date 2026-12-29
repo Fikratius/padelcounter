@@ -10,12 +10,12 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import numpy as np
-from benchmark.source_vision.plai_ballistic import Camera, fit, physical, compatible
 
+from benchmark.source_vision.plai_ballistic import Camera, compatible, fit, physical
 
 # Approximate manual landmarks in a masked 960x540 frame. Before Camera's
 # scene conversion X grows to the viewer's right. Y grows towards far glass.
@@ -58,13 +58,13 @@ def landmark_rms(camera):
     return float(np.sqrt(np.mean(np.sum((project(camera,xyz)-points[:,3:])**2,axis=1))))
 
 
-def blocks(frames,xy):
+def blocks(frames,xy, *, jitter=2.4):
     """Split at gaps and changes in screen velocity before applying gravity."""
     dt = np.diff(frames)
     velocity = np.diff(xy,axis=0)/dt[:,None]
     speed = np.linalg.norm(velocity,axis=1)
     changes = np.linalg.norm(np.diff(velocity,axis=0),axis=1)
-    large = changes > (2.4 + .21 * np.maximum(speed[:-1],speed[1:]) + .5*(dt[:-1]+dt[1:]-2))
+    large = changes > (jitter + .21 * np.maximum(speed[:-1],speed[1:]) + .5*(dt[:-1]+dt[1:]-2))
     cut = ((dt>2) | (speed>60))
     cut[1:] |= large
     yield from np.split(np.arange(len(frames)),1+np.flatnonzero(cut))
@@ -83,6 +83,28 @@ def gravity(camera,frames,ts,xy,uv):
                 if arc is not None:
                     xyz,rms,sigma=arc
                     yield indices,xyz,rms,sigma
+                    break
+
+
+def search_short_arcs(camera, frames, ts, xy, uv):
+    """Rescue undersampled far-court flights on a jittery source.
+
+    Widen proposal generation only. A distant ball can travel much less
+    than 70 pixels in 1/3 second. Inspect every possible window up to the
+    ballistic solver's time limit. A frame gap or an impossible pixel
+    speed still splits the search. Only emit original ray indices.
+    """
+    for segment in blocks(frames, xy, jitter=6.0):
+        for i in range(len(segment) - 9):
+            for length in range(min(26, len(segment) - i), 9, -1):
+                ix = segment[i : i + length]
+                if ts[ix[-1]] - ts[ix[0]] > 0.86:
+                    continue
+                if math.dist(xy[ix[-1]], xy[ix[0]]) < 20:
+                    continue
+                arc = fit(camera, ts[ix], uv[ix])
+                if arc is not None:
+                    yield ix, *arc
                     break
 
 
@@ -237,13 +259,13 @@ def reconstruct(pts, tracks, bounces):
         error=np.linalg.norm(project(camera,np.array(list(keep.values())))-xy[indices],axis=1)
         if not error.max()<.1:
             raise ValueError("Unstable inverse distortion")
-    coverage=dict(dots=len(tracks),gravityWindows=len(free),
-                  acceptedContactFits=len(ground),contactCandidates=len(bounces),
-                  sourcePositions=len(keep),sourceFrames=len(t))
-    return dict(source='PLAI',start=0,end=math.ceil((t[-1]+1/30)*50)/50,
-                physicalCapture=False,synthetic=True,offline=True,scoreEligible=False,
-                calibrationCertified=False,landmarkRmsPx=round(landmark_rms(camera),4),
-                coverage=coverage,positions=[[s,by_frame.get(i)] for i,s in enumerate(t)])
+    coverage={'dots': len(tracks),'gravityWindows': len(free),
+                  'acceptedContactFits': len(ground),'contactCandidates': len(bounces),
+                  'sourcePositions': len(keep),'sourceFrames': len(t)}
+    return {'source': 'PLAI','start': 0,'end': math.ceil((t[-1]+1/30)*50)/50,
+                'physicalCapture': False,'synthetic': True,'offline': True,'scoreEligible': False,
+                'calibrationCertified': False,'landmarkRmsPx': round(landmark_rms(camera),4),
+                'coverage': coverage,'positions': [[s,by_frame.get(i)] for i,s in enumerate(t)]}
 
 
 def timestamps(video):

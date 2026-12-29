@@ -72,7 +72,9 @@ def validate(report, catalog, earlier, masked):
             raise ValueError("Previously reviewed recording")
 
 
-def run(intake, video, model, marks, assets, output, *, previous=()):
+def run(
+    intake, video, model, marks, assets, output, *, previous=(), experimental_endings=False
+):
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
     sources = [intake, video, marks, model, *previous]
@@ -105,7 +107,11 @@ def run(intake, video, model, marks, assets, output, *, previous=()):
         print("Rendered", lens["frames"], flush=True)
         result = stage / "forecast"
         summary = swoosh.run(
-            assets, result, pixels=render / "pixels", temporal_depth=True
+            assets,
+            result,
+            pixels=render / "pixels",
+            temporal_depth=True,
+            experimental_endings=experimental_endings,
         )
         if (
             summary["inputs"] != lens["outputs"]
@@ -121,6 +127,19 @@ def run(intake, video, model, marks, assets, output, *, previous=()):
             k: swoosh.sha(result / k)
             for k in ("optical.jsonl", "events.jsonl", "score.jsonl", "summary.json")
         }
+        if "rayIdentity" in summary:
+            identity = summary["rayIdentity"]
+            raw = "optical-raw.jsonl"
+            audit = "ray-identity.jsonl"
+            journals[audit] = swoosh.sha(result / audit)
+            if identity["rawSha256"] != summary["opticalSha256"]:
+                journals[raw] = swoosh.sha(result / raw)
+            if (
+                journals["optical.jsonl"] != summary["opticalSha256"]
+                or journals.get(raw, journals["optical.jsonl"]) != identity["rawSha256"]
+                or journals[audit] != identity["auditSha256"]
+            ):
+                raise ValueError("Ray identity journal changed")
         if (
             journals["events.jsonl"] != summary["forecastSha256"]
             or journals["score.jsonl"] != summary["scoreSha256"]
@@ -135,6 +154,8 @@ def run(intake, video, model, marks, assets, output, *, previous=()):
             "previous": pins[4:],
             "render": lens,
             "forecast": journals,
+            "experimentalEndingsRequested": experimental_endings,
+            "experimentalEndingsActive": summary.get("experimentalEndings", False),
         }
         (stage / "seal.json").write_text(json.dumps(seal, indent=2))
         if output.exists() or output.is_symlink():
@@ -148,4 +169,8 @@ if __name__ == "__main__":
     for argument in ("intake", "video", "model", "marks", "assets", "output"):
         cli.add_argument(argument, type=Path)
     cli.add_argument("--previous", action="append", default=[], type=Path)
+    cli.add_argument(
+        "--experimental-endings", action="store_true",
+        help="Enable additional deep-flight hypotheses before freezing the forecast",
+    )
     print(json.dumps(run(**vars(cli.parse_args()))))

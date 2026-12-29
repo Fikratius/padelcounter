@@ -21,12 +21,15 @@ from .plai_corner_drop import recover as corner_recover
 from .plai_detached import reconsider
 from .plai_exchange_tail import recover as exchange_tail
 from .plai_finish import high_exit, short_finish, stranded, wide_cross
+from .plai_follow_end import recover as follow_end
 from .plai_glint import relink
 from .plai_hidden_wall import recover as hidden_wall
 from .plai_identity import Identity
+from .plai_live_return import filter_returns
 from .plai_lob_track import recover as lob_recover
 from .plai_low_exit import recover as low_exit
 from .plai_net_path import recover as net_recover
+from .plai_net_review import filter_net
 from .plai_phases import WEAK, bursts, reconcile, smaller_half, timeline
 from .plai_post_drop import recover as post_recover
 from .plai_post_rebound import recover as post_rebound
@@ -268,7 +271,10 @@ def retry(tape, events, excluded):
     ] + rejected + again
 
 
-def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=False):
+def refine(
+    optical, dest, summary, events, excluded, latched,
+    *, wait_for_reply=False, experimental_endings=False,
+):
     identity = Identity()
     tape = Tape(optical, identity=identity)
     linked = identity.augment(tape)
@@ -298,6 +304,8 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
                     kept.append(event)
             events = kept
             supported = list(supplemental(optical, tape, times, latched))
+            supported.extend(e for e in follow_end(tape) if e["availableAt"] >= latched)
+            supported.sort(key=lambda e:e["availableAt"])
             supported, _, _ = gate(optical, supported)
             supported, removed = resolve(tape, supported, [], removed)
             supported, removed = filter_feeds(optical, supported, removed)
@@ -309,7 +317,14 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
         calls, removed = _merge(events, extra, removed)
         return _publish(dest, summary, identity, tape, calls, removed)
     virtual = rig_input.simulated()
-    extra_ends = [*terminal_gap(tape), *hidden_wall(optical, tape)] if virtual else []
+    extra_ends = (
+        [*terminal_gap(tape), *hidden_wall(optical, tape), *follow_end(tape)]
+        if virtual else []
+    )
+    if virtual and experimental_endings:
+        from .plai_wing import recover as deep_ends
+
+        extra_ends.extend(deep_ends(tape))
     proposals = sorted(
         [
             *wide(tape),
@@ -351,6 +366,8 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
         calls = plai_wall_arrival.recheck(optical, tape, calls)
         calls, removed = filter_replays(tape, calls, removed)
         calls, removed = review_lobs(tape, calls, removed)
+        calls, removed = filter_returns(tape, calls, removed)
+        calls, removed = filter_net(optical, tape, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 

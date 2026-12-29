@@ -9,11 +9,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .plai_flash_scene import Camera, POSE, gravity, merge, project
-from .plai_scene_extend import accept, measurements, check_rays
 from .plai_depth_prior import motion, smooth
-from .plai_sparse_scene import _people
+from .plai_flash_scene import POSE, Camera, gravity, merge, project
+from .plai_scene_extend import accept, check_rays, measurements
 from .plai_sparse_recover import stabilize
+from .plai_sparse_scene import _people
 
 # Court corners, both service lines, net base and net tape in masked pixels.
 MARKS = np.array([
@@ -67,8 +67,8 @@ def geometry():
 def positions(cam, track, n):
     from sklearn.ensemble import ExtraTreesRegressor
     clock = np.arange(n)/30
-    blank = dict(source='PLAI', offline=True, physicalCapture=False, scoreEligible=False,
-                 synthetic=True, calibrationCertified=False, positions=[[float(t),None] for t in clock])
+    blank = {'source': 'PLAI', 'offline': True, 'physicalCapture': False, 'scoreEligible': False,
+                 'synthetic': True, 'calibrationCertified': False, 'positions': [[float(t),None] for t in clock]}
     pts, xyz, pixels = measurements(blank, track, cam)
     ids = np.flatnonzero(np.isfinite(pixels[:,0]))
     xy = pixels[ids]
@@ -76,9 +76,20 @@ def positions(cam, track, n):
         raise ValueError('Too few observed rays')
     uv = cam.rays(xy)
     anchors = merge(pts[ids], gravity(cam,ids,pts[ids],xy,uv))
+    features, links, breaks, moving = motion(ids,xy)
+    supported = sum(bool(moving[j]) for j in anchors)
+    if supported < 150:
+        # Revisit the same measured rays before abandoning a sparse scene.
+        # Never blend incompatible paths or relax the minimum training set.
+        from .plai_flash_scene import search_short_arcs
+
+        anchors = merge(pts[ids], search_short_arcs(cam, ids, pts[ids], xy, uv))
+        blank["arcSearch"] = {
+            'method': "short_arcs", 'initialMoving': supported,
+            'finalMoving': sum(bool(moving[j]) for j in anchors),
+        }
     for j,p in anchors.items():
         xyz[ids[j]] = p
-    features, links, breaks, moving = motion(ids,xy)
     fixed = np.isfinite(xyz[ids,0])
     use = moving & fixed
     if use.sum()<150:
@@ -101,8 +112,8 @@ def positions(cam, track, n):
     check_rays(cam,xyz,pixels)
     blank.update(positions=[[float(t),p.tolist() if np.isfinite(p[0]) else None]
                             for t,p in zip(pts,xyz)],provenance=provenance,
-                 coverage=dict(frames=n,observations=len(ids),gravityAnchors=len(anchors),
-                               estimatedDepths=len(extra),renderedPositions=len(anchors)+len(extra)))
+                 coverage={'frames': n,'observations': len(ids),'gravityAnchors': len(anchors),
+                               'estimatedDepths': len(extra),'renderedPositions': len(anchors)+len(extra)})
     return blank
 
 

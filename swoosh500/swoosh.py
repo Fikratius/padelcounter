@@ -236,7 +236,11 @@ def run(
     phase_only=False,
     with_video=False,
     wait_for_reply=False,
+    keep_raw_rays=False,
+    experimental_endings=False,
 ):
+    if experimental_endings and (phase_only or not rig_input.simulated()):
+        raise ValueError("Experimental endings require the virtual rally judge")
     if (pixels is None) == (optical is None):
         raise ValueError("Choose exactly one input")
     # Keep switching independent of predicted winners. A missed rally must
@@ -268,6 +272,17 @@ def run(
                 name: sha(stage / "pixels" / name) for name in fingerprints
             }:
                 raise ValueError("Input changed during detection")
+        # Keep the original receipt independent of the filtered judge input.
+        raw = optical
+        raw_sha = sha(raw) if pixels else fingerprints["optical.jsonl"]
+        filtering = rig_input.simulated() and not phase_only and not keep_raw_rays
+        if filtering:
+            from .plai_ray_identity import clean
+
+            optical = stage / "filtered.jsonl"
+            reach = clean(raw, optical)
+            if sha(raw) != raw_sha:
+                raise ValueError("Optical input changed during identity check")
         judge = plai_phases.judge if phase_only else plai_reception.judge
         first = judge(optical, training, root)
         if not phase_only:
@@ -281,14 +296,25 @@ def run(
                 checked(root / "excluded.jsonl", first["excludedSha256"]),
                 startup["latchedAt"],
                 wait_for_reply=wait_for_reply,
+                experimental_endings=experimental_endings,
             )
             shutil.copyfile(root / "events.jsonl", dest / "phase-only.jsonl")
             root = revised
         swaps = observed_ends.detect(optical) if watch_ends else None
         report = finish(optical, root, dest, not (fixed_ends or watch_ends), swaps)
-        if watch_ends and not pixels:
+        if not pixels and (watch_ends or filtering):
             shutil.copyfile(optical, dest / "optical.jsonl")
-        if not pixels and report["opticalSha256"] != fingerprints["optical.jsonl"]:
+        if filtering:
+            changes = reach.pop("audit")
+            report["rayIdentity"] = dict(
+                reach, rawSha256=raw_sha,
+                auditSha256=write(dest / "ray-identity.jsonl", changes)
+            )
+            if report["opticalSha256"] != raw_sha:
+                shutil.copyfile(raw, dest / "optical-raw.jsonl")
+                if sha(dest / "optical-raw.jsonl") != raw_sha:
+                    raise ValueError("Raw journal changed before publication")
+        if sha(raw) != raw_sha:
             raise ValueError("Optical input changed")
         if pixels:
             info = json.loads((stage / "pixels" / "video.json").read_bytes())
@@ -317,6 +343,8 @@ def run(
         report["replyGuard"] = (
             report["mode"] == "exchange" and "phaseOnlySha256" in report
         )
+        if experimental_endings:
+            report["experimentalEndings"] = report["replyGuard"]
         if wait_for_reply:
             report["extraReplyCheck"] = report["replyGuard"]
         (dest / "summary.json").write_text(
@@ -380,6 +408,15 @@ if __name__ == "__main__":
         "--temporal-depth",
         action="store_true",
         help="Log provisional monocular ranges separately from scoring",
+    )
+    cli.add_argument(
+        "--keep-raw-rays", action="store_true",
+        help="Control experiment only: score without the virtual reachability filter",
+    )
+    cli.add_argument(
+        "--experimental-endings",
+        action="store_true",
+        help="Research replay only: try tentative endings on deep and wide flights",
     )
     args = cli.parse_args()
     # Python workers and their native subprocesses also log to stdout.

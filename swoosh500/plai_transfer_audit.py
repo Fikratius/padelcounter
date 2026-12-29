@@ -11,10 +11,57 @@ import json
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from . import observed_ends
 from .plai_rig_eval import TOLERANCE, _checked, _number, _sealed, _unique_links, assess
-from .swoosh import scoreboard
+from .plai_rig_judge import write
+from .swoosh import scoreboard, sha
+
+
+def _verify_identity(run: Path, meta: dict) -> None:
+    """Recreate the released rays and every exclusion from the original packets."""
+    raw = run / "optical-raw.jsonl"
+    optical = run / "optical.jsonl"
+    changes = run / "ray-identity.jsonl"
+    if "rayIdentity" not in meta and not raw.exists() and not changes.exists():
+        if optical.is_file():
+            _checked(optical, meta.get("opticalSha256"))
+        return
+
+    from .plai_ray_identity import clean
+
+    info = meta.get("rayIdentity")
+    inputs = meta.get("inputs", {})
+    if (
+        not isinstance(info, dict)
+        or info.get("schema") != "quartet-ray-identity-v1"
+        or not isinstance(inputs, dict)
+    ):
+        raise ValueError("Missing or invalid ray identity metadata")
+    # The publisher omits a duplicate raw journal for an unchanged stream.
+    if not raw.exists() and info.get("rawSha256") == meta.get("opticalSha256"):
+        raw = optical
+    for path, digest in (
+        (raw, info.get("rawSha256")),
+        (optical, meta.get("opticalSha256")),
+        (changes, info.get("auditSha256")),
+    ):
+        if not path.is_file() or sha(path) != digest:
+            raise ValueError(f"Missing or inconsistent identity journal: {path.name}")
+    if "optical.jsonl" in inputs and inputs["optical.jsonl"] != info["rawSha256"]:
+        raise ValueError("Optical receipt does not match the original rays")
+
+    with TemporaryDirectory() as root:
+        replay = Path(root) / optical.name
+        expected = clean(raw, replay)
+        expected["auditSha256"] = write(Path(root) / changes.name, expected.pop("audit"))
+        expected["rawSha256"] = sha(raw)
+        # Strict JSON comparison also distinguishes false from zero.
+        if sha(replay) != meta["opticalSha256"] or json.dumps(
+            expected, sort_keys=True
+        ) != json.dumps(info, sort_keys=True):
+            raise ValueError("Ray identity replay disagrees with the released journals")
 
 
 def _journals(
@@ -64,8 +111,7 @@ def _journals(
             Counter(json.loads(row)["method"] for row in lines)
         ) != info.get("methods"):
             raise ValueError("Inconsistent depth statistics")
-    if (run / "optical.jsonl").is_file():
-        _checked(run / "optical.jsonl", meta.get("opticalSha256"))
+    _verify_identity(run, meta)
     if [p["at"] for p in phases if p["phase"] == "point"] != [
         e["availableAt"] for e in calls
     ]:

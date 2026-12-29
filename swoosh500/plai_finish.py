@@ -2,6 +2,7 @@
 
 from math import isfinite
 
+from . import rig_input
 from .plai_phases import bursts, smaller_half
 from .plai_rig_exchange import winner
 
@@ -200,6 +201,35 @@ def _stereo_end(group, prior):
         return "return_below_tape"
 
 
+def _low_reappearance(last, tail):
+    """Veto a speculative lob exit if the receiver-side ball dips then rises.
+
+    Use the same two seconds already released by short_finish. Require a
+    local reversal in both stereo height and elevation, not isolated rays
+    from different bursts. No point is awarded by this check.
+    """
+    for group in bursts(p for p in tail if last.t < p.t <= last.t + 2):
+        if group[0].side != last.side:
+            continue
+        pairs = [
+            p for p in group
+            if 0 < p.depth <= 10 and isfinite(p.height)
+        ]
+        for dip in pairs:
+            if dip.height > 0.35 or dip.pitch >= 0:
+                continue
+            shoulders = [
+                p for p in pairs
+                if 0.05 <= abs(p.t - dip.t) <= 0.30
+                and p.height - dip.height >= 0.15
+                and p.pitch - dip.pitch >= 1
+                and abs(p.az - dip.az) <= 10
+            ]
+            if shoulders and shoulders[0].t < dip.t < shoulders[-1].t:
+                return True
+    return False
+
+
 def short_finish(tape):
     """Look for a missed reply after a short exchange. Contacts are inferred."""
     for group in bursts(tape.rows):
@@ -224,6 +254,8 @@ def short_finish(tape):
                 or (p.t - t < 1 and (p.pitch > 0 or len(tail) > 3))
                 for p in tail
             ):
+                continue
+            if rig_input.simulated() and _low_reappearance(last, tail):
                 continue
             side = winner(-last.side)
         else:
