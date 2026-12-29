@@ -12,6 +12,30 @@ from .test_plai_intake_probe import CATALOG
 
 
 class UnseenReview(TestCase):
+    def test_long_extract_metadata_tracks_selected_duration(self):
+        from unittest.mock import MagicMock
+
+        src = MagicMock()
+        src.streams = MagicMock(video=[MagicMock(width=1920, height=1080, time_base=1)])
+        src.streams.__len__.return_value = 1
+        reader, writer = MagicMock(), MagicMock()
+        reader.__enter__.return_value = src
+        with (
+            TemporaryDirectory() as td,
+            patch("av.open", side_effect=[reader, writer]),
+            patch.object(review, "exposed", return_value=True),
+            patch.object(review, "downsample", return_value=SimpleNamespace()),
+            patch.object(
+                review, "window", return_value=[(0, 200, None), (17999, 200, None)]
+            ) as take,
+        ):
+            movie = Path(td) / "masked.mp4"
+            movie.touch()
+            result = review.extract(None, movie, 1000, window_seconds=600)
+            self.assertEqual(take.call_args.args[1:], (200, 18000))
+            self.assertEqual(result["frames"], 18000)
+            self.assertEqual(result["end"], 800)
+
     def test_skip_reserved_seen_and_cursor_across_wrap(self):
         seen = CATALOG[14:17] + [CATALOG[-1]]
         order = review.candidates(CATALOG, CATALOG[-1], seen)
@@ -41,7 +65,8 @@ class UnseenReview(TestCase):
                 read(bad)
 
     def test_received_artifact_is_masked_only(self):
-        def extract(video, movie, seconds):
+        def extract(video, movie, seconds, *, window_seconds):
+            self.assertEqual(window_seconds, 180)
             self.assertEqual(seconds, 1150)
             movie.write_bytes(b"masked")
             return {"overlayMasked": True, "wallMasked": True}
@@ -83,7 +108,8 @@ class UnseenReview(TestCase):
         self.assertTrue(review.exposed(frame))
 
     def test_black_window_advances_to_next_source_without_moving_offset(self):
-        def extract(video, movie, seconds):
+        def extract(video, movie, seconds, *, window_seconds):
+            self.assertEqual(window_seconds, 180)
             movie.write_bytes(b"private")
             if len(attempts) == 0:
                 attempts.append(seconds)
@@ -134,3 +160,18 @@ class UnseenReview(TestCase):
             review.notebook(
                 unseen=(CATALOG[15], []), native_review=(CATALOG[15], "2" * 64)
             )
+
+    def test_planned_long_review_notebook(self):
+        book = review.notebook(unseen=(CATALOG[15], []), review_seconds=600)
+        code = "".join(book["cells"][0]["source"])
+        compile(code, "intake", "exec")
+        runner = next(
+            line.strip() for line in code.splitlines() if line.startswith("    runner=")
+        )
+        self.assertIn("window_seconds=600", runner)
+        self.assertIn("600 s window", code)
+        for value in (181, 0, True, 600.0):
+            with self.assertRaises(ValueError):
+                review.notebook(unseen=(CATALOG[15], []), review_seconds=value)
+        with self.assertRaises(ValueError):
+            review.notebook(review_seconds=600)

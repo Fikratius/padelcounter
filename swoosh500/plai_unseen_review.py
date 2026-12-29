@@ -23,6 +23,14 @@ from .plai_intake_probe import (
 from .plai_native_review import downsample
 
 SECONDS = 180
+WINDOWS = (SECONDS, 600)
+
+
+def check_window(seconds):
+    """The duration is chosen before intake, never from observed rallies."""
+    if type(seconds) is not int or seconds not in WINDOWS:
+        raise ValueError("Expected a preselected 180 or 600 second excerpt")
+    return seconds
 
 
 def candidates(catalog, after, seen):
@@ -73,9 +81,10 @@ def exposed(image):
     return np.count_nonzero(field >= 60) >= 0.01 * field.size
 
 
-def extract(video, movie, seconds):
+def extract(video, movie, seconds, *, window_seconds=SECONDS):
     import av
 
+    check_window(window_seconds)
     start = int(0.20 * seconds)
     with (
         av.open(
@@ -92,7 +101,7 @@ def extract(video, movie, seconds):
         writer.width, writer.height, writer.pix_fmt = 960, 540, "yuv420p"
         writer.options = {"crf": "20", "preset": "veryfast", "threads": "2"}
         visible = 0
-        for n, first, frame in window(src.decode(track), start, 30 * SECONDS):
+        for n, first, frame in window(src.decode(track), start, 30 * window_seconds):
             image = downsample(frame)
             if n % 30 == 0:
                 visible += int(exposed(image))
@@ -107,7 +116,7 @@ def extract(video, movie, seconds):
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     return {
         "first": first,
-        "end": first + SECONDS,
+        "end": first + window_seconds,
         "exposedSamples": visible,
         "frames": n + 1,
         "fps": 30,
@@ -117,13 +126,15 @@ def extract(video, movie, seconds):
     }
 
 
-def run(root, after, seen, catalog):
+def run(root, after, seen, catalog, *, window_seconds=SECONDS):
+    check_window(window_seconds)
     order = candidates(catalog, after, seen)
     report = {
         "after": after,
         "seen": list(seen),
         "order": order,
         "downloaded": False,
+        "windowSeconds": window_seconds,
         "training": False,
         "audioUsed": False,
         "automaticLabels": False,
@@ -150,7 +161,9 @@ def run(root, after, seen, catalog):
             try:
                 silent_copy(raw, silent)
                 info = inspect(silent)
-                excerpt = extract(silent, movie, info["seconds"])
+                excerpt = extract(
+                    silent, movie, info["seconds"], window_seconds=window_seconds
+                )
             except (ValueError, TypeError, IndexError, OSError) as exc:
                 status.update(status="invalid_media", error=type(exc).__name__)
                 continue
@@ -172,7 +185,8 @@ if __name__ == "__main__":
     p.add_argument("after")
     p.add_argument("output", type=Path)
     p.add_argument("--seen", action="append", default=[])
+    p.add_argument("--window-seconds", type=int, choices=WINDOWS, default=SECONDS)
     args = p.parse_args()
-    book = notebook(unseen=(args.after, args.seen))
+    book = notebook(unseen=(args.after, args.seen), review_seconds=args.window_seconds)
     with args.output.open("x") as stream:
         json.dump(book, stream)

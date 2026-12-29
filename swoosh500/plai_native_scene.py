@@ -134,9 +134,11 @@ def run(video, model, marks, output, *, guard_identity=False, net_plane=False):
         alternate = positions(cam, filtered, n) if skipped else scene
         recover(cam, scene, alternate, skipped)
     if net_plane:
+        from .plai_competing import refine as keep_flight
         from .plai_net_plane import refine
 
         refine(cam, scene, spots, people)
+        keep_flight(cam, scene, spots, people)
     scene.update(
         people=people,
         audioUsed=False,

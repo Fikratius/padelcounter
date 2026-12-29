@@ -326,7 +326,9 @@ def refine(
             plai_edge_review,
             plai_flank,
             plai_mesh_cutoff,
+            plai_near_stop,
             plai_oblique,
+            plai_rear_flight,
             plai_return_net,
         )
         from .plai_wing import recover as deep_ends
@@ -337,6 +339,8 @@ def refine(
         extra_ends.extend(plai_oblique.recover(tape, optical))
         extra_ends.extend(plai_return_net.recover(tape))
         extra_ends.extend(plai_flank.recover(tape, optical))
+        extra_ends.extend(plai_near_stop.recover(tape, optical))
+        extra_ends.extend(plai_rear_flight.recover(tape, optical))
     proposals = sorted(
         [
             *wide(tape),
@@ -391,6 +395,7 @@ def refine(
             calls, removed = filter_volley(tape, calls, removed)
             calls, removed = filter_resets(optical, tape, calls, removed)
             calls, removed = filter_warmup(optical, calls, removed)
+            calls, removed = plai_near_stop.filter_replies(tape, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 

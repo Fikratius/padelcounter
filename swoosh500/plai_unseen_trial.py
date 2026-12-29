@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 from . import plai_native_scene, plai_quartet, swoosh
-from .plai_unseen_review import SECONDS, candidates
+from .plai_unseen_review import SECONDS, WINDOWS, candidates, check_window
 
 CATALOG = Path(__file__).parent / "kaggle/plai-ten-v2/catalog.json"
 
@@ -24,15 +24,21 @@ def _hash(value):
     )
 
 
-def validate(report, catalog, earlier, masked):
+def validate(report, catalog, earlier, masked, *, window_seconds=SECONDS):
     """Enforce the planned sample and reject an exact duplicate under a new ID."""
+    check_window(window_seconds)
+    if (
+        "windowSeconds" in report
+        and check_window(report["windowSeconds"]) != window_seconds
+    ):
+        raise ValueError("Intake interval differs from the review plan")
     after = report["after"]
     seen = report["seen"]
     order = candidates(catalog, after, seen)
     attempts = report["attempts"]
     if "exposedSamples" in report:
         count = report["exposedSamples"]
-        if type(count) is not int or not 1 <= count <= SECONDS:
+        if type(count) is not int or not 1 <= count <= window_seconds:
             raise ValueError("Invalid masked exposure sample count")
     if (
         not isinstance(attempts, list)
@@ -57,10 +63,12 @@ def validate(report, catalog, earlier, masked):
             for k in ("wallMasked", "overlayMasked", "downloaded")
         )
         or report["fps"] != 30
-        or report["frames"] != 30 * SECONDS
+        or report["frames"] != 30 * window_seconds
         or not 750 <= report["seconds"] <= 12000
         or not 0 <= report["first"] - int(0.20 * report["seconds"]) <= 0.04
-        or not math.isclose(report["end"] - report["first"], SECONDS, abs_tol=1e-6)
+        or not math.isclose(
+            report["end"] - report["first"], window_seconds, abs_tol=1e-6
+        )
         or not _hash(report["videoSha256"])
         or report["maskedSha256"] != masked
     ):
@@ -77,7 +85,17 @@ def validate(report, catalog, earlier, masked):
 
 
 def run(
-    intake, video, model, marks, assets, output, *, previous=(), experimental_endings=False, net_plane=False
+    intake,
+    video,
+    model,
+    marks,
+    assets,
+    output,
+    *,
+    previous=(),
+    experimental_endings=False,
+    net_plane=False,
+    window_seconds=SECONDS,
 ):
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
@@ -89,6 +107,7 @@ def run(
         json.loads(CATALOG.read_bytes()),
         [json.loads(p.read_bytes()) for p in previous],
         pins[1],
+        window_seconds=window_seconds,
     )
     cfg = json.loads(marks.read_bytes())
     if cfg["videoSha256"] != pins[1] or cfg["appearanceSha256"] != pins[3]:
@@ -99,7 +118,9 @@ def run(
         stage = work / "trial"
         stage.mkdir()
         scene = stage / "scene.json"
-        coverage = plai_native_scene.run(video, model, marks, scene, net_plane=net_plane)
+        coverage = plai_native_scene.run(
+            video, model, marks, scene, net_plane=net_plane
+        )
         if coverage["frames"] != info["frames"]:
             raise ValueError("Reconstruction does not cover the planned window")
         print("Reconstructed", coverage, flush=True)
@@ -123,7 +144,7 @@ def run(
             or summary["scoreEligible"] is not False
             or summary["simulated"] is not True
             or summary["start"] != 0
-            or abs(summary["end"] - SECONDS) > 1e-6
+            or abs(summary["end"] - window_seconds) > 1e-6
             or [swoosh.sha(path) for path in sources] != pins
         ):
             raise ValueError("Forecast inputs changed or clock truncated")
@@ -152,6 +173,7 @@ def run(
         seal = {
             "source": info["source"],
             "intake": pins[0],
+            "windowSeconds": window_seconds,
             "masked": pins[1],
             "marks": pins[2],
             "appearance": pins[3],
@@ -174,13 +196,16 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for argument in ("intake", "video", "model", "marks", "assets", "output"):
         cli.add_argument(argument, type=Path)
+    cli.add_argument("--window-seconds", type=int, choices=WINDOWS, default=SECONDS)
     cli.add_argument("--previous", action="append", default=[], type=Path)
     cli.add_argument(
-        "--experimental-endings", action="store_true",
+        "--experimental-endings",
+        action="store_true",
         help="Enable additional deep-flight hypotheses before freezing the forecast",
     )
     cli.add_argument(
-        "--net-plane", action="store_true",
+        "--net-plane",
+        action="store_true",
         help="Use measured approaches and drops near the mesh during reconstruction",
     )
     print(json.dumps(run(**vars(cli.parse_args()))))

@@ -58,6 +58,29 @@ class Trial(TestCase):
             with self.subTest(key=k), self.assertRaises(ValueError):
                 trial.validate({**self.report, k: v}, CATALOG, [], "b" * 64)
 
+    def test_long_clip_requires_the_original_plan(self):
+        long = {
+            **self.report,
+            "end": 800.01,
+            "frames": 18000,
+            "exposedSamples": 600,
+            "windowSeconds": 600,
+        }
+        trial.validate(long, CATALOG, [], "b" * 64, window_seconds=600)
+        with self.assertRaises(ValueError):
+            trial.validate(long, CATALOG, [], "b" * 64)
+        for change in (
+            {"frames": 5400},
+            {"end": 380.01},
+            {"windowSeconds": 180},
+            {"exposedSamples": 601},
+            {"windowSeconds": 600.0},
+        ):
+            with self.assertRaises(ValueError):
+                trial.validate(
+                    {**long, **change}, CATALOG, [], "b" * 64, window_seconds=600
+                )
+
     def test_previous_source_digest_even_with_another_id(self):
         previous = {"source": CATALOG[-2], "videoSha256": "c" * 64}
         trial.validate(self.report, CATALOG, [previous], "b" * 64)
@@ -141,7 +164,9 @@ class Trial(TestCase):
             self.assertFalse(seal["experimentalEndingsActive"])
             self.assertFalse(seal["netPlaneRequested"])
             self.assertEqual(seal["netPlaneBearings"], 0)
-            extra = trial.run(*args, root / "extra", experimental_endings=True, net_plane=True)
+            extra = trial.run(
+                *args, root / "extra", experimental_endings=True, net_plane=True
+            )
             self.assertTrue(extra["netPlaneRequested"])
             self.assertEqual(extra["netPlaneBearings"], 18)
             self.assertTrue(extra["experimentalEndingsRequested"])

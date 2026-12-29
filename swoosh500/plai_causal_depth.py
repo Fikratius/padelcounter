@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from . import rig_input
+from .plai_depth_conflict import GravityConflict
 from .plai_ray_range import RangeTracker
 from .plai_rig_bounce import sample
 from .plai_rig_judge import HEADER, write
@@ -136,6 +137,7 @@ class CausalDepth:
         self.last = -np.inf
         self.ready = -np.inf
         self.check = RangeTracker()
+        self.conflict = GravityConflict()
 
     def push(self, frame):
         """Release at most one estimate. Previously emitted records are final."""
@@ -156,6 +158,7 @@ class CausalDepth:
         ):
             raise ValueError("Invalid quartet lens")
         self.last, self.ready = t, ready
+        self.conflict.observe(t, rays)
         if not rays:
             return
         if (
@@ -190,6 +193,8 @@ class CausalDepth:
             tried = len(recent)
             result = _fit(recent)
             if result:
+                if self.conflict.ambiguous(result, DRAG, G):
+                    return
                 return dict(result, readyAt=ready)
 
 
