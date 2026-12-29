@@ -4,36 +4,97 @@ import json
 import math
 from base64 import b64encode
 
+from .observed_ends import near_at
 from .plai_display import Display
 
 # Local descriptions only. Do not forward arbitrary input text to the replay.
 PHASE_NOTES = {
-    ("point", "projected_side_before_floor"): "По траектории мяч достиг боковой стены до первого отскока.",
-    ("point", "projected_glass_before_floor"): "По траектории мяч достиг заднего стекла до первого отскока.",
-    ("point", "low_rebound_drop"): "После низкого отскока мяч снова снижается в том же секторе. Ответа не видно.",
-    ("point", "low_post_reversal"): "У стойки мяч развернулся ниже камер и остался на той же стороне.",
-    ("point", "post_crest"): "У края обзора мяч резко снизился до высоты сетки. Ответа не видно.",
-    ("point", "stereo_long_lob"): "По траектории свеча достигает заднего стекла до отскока.",
+    (
+        "point",
+        "projected_side_before_floor",
+    ): "По траектории мяч достиг боковой стены до первого отскока.",
+    (
+        "point",
+        "projected_glass_before_floor",
+    ): "По траектории мяч достиг заднего стекла до первого отскока.",
+    (
+        "point",
+        "low_rebound_drop",
+    ): "После низкого отскока мяч снова снижается в том же секторе. Ответа не видно.",
+    (
+        "point",
+        "low_post_reversal",
+    ): "У стойки мяч развернулся ниже камер и остался на той же стороне.",
+    (
+        "point",
+        "post_crest",
+    ): "У края обзора мяч резко снизился до высоты сетки. Ответа не видно.",
+    (
+        "point",
+        "stereo_long_lob",
+    ): "По траектории свеча достигает заднего стекла до отскока.",
     ("point", "stereo_low_net"): "Оценка по двум камерам указывает на удар ниже ленты.",
     ("point", "stereo_low_sweep"): "Низкий мяч уходит в сторону. Перелёта не видно.",
-    ("point", "detached_reversal"): "После ухода у стойки низкий след движется обратно. Возможно, это другой мяч.",
-    ("point", "detached_crossing"): "Слишком резкая смена направления и глубины. Последний след под вопросом.",
-    ("point", "deep_drive_partners"): "После снижения мяча в глубине корта соперники принимающей пары сблизились.",
-    ("point", "regroup_after_attack"): "После атаки мяч исчез на другой половине, а партнёры атакующей пары сблизились.",
-    ("point", "low_edge_exit"): "Последний низкий след уходит к краю обзора. Возврат не виден.",
-    ("point", "occluded_corner_descent"): "После паузы мяч снова виден ниже в том же углу. Возможен аут.",
-    ("point", "interrupted_high_return"): "После свечи видно короткое снижение. Ответ не подтверждён.",
+    (
+        "point",
+        "detached_reversal",
+    ): "После ухода у стойки низкий след движется обратно. Возможно, это другой мяч.",
+    (
+        "point",
+        "detached_crossing",
+    ): "Слишком резкая смена направления и глубины. Последний след под вопросом.",
+    (
+        "point",
+        "deep_drive_partners",
+    ): "После снижения мяча в глубине корта соперники принимающей пары сблизились.",
+    (
+        "point",
+        "regroup_after_attack",
+    ): "После атаки мяч исчез на другой половине, а партнёры атакующей пары сблизились.",
+    (
+        "point",
+        "low_edge_exit",
+    ): "Последний низкий след уходит к краю обзора. Возврат не виден.",
+    (
+        "point",
+        "occluded_corner_descent",
+    ): "После паузы мяч снова виден ниже в том же углу. Возможен аут.",
+    (
+        "point",
+        "interrupted_high_return",
+    ): "После свечи видно короткое снижение. Ответ не подтверждён.",
     ("point", "stranded_wide_sweep"): "Мяч сместился к стойке. Возврата не видно.",
-    ("point", "unanswered_deep_drive"): "Быстрый перелёт в глубину корта без видимого ответа.",
-    ("point", "short_overhead_after_reception"): "После низкого приёма мяч резко снизился. Возврат не виден.",
-    ("point", "descending_lob_after_gap"): "Свеча пропала на подъёме и вернулась на снижении. Возможен аут.",
-    ("point", "two_deep_drops"): "Два снижения в глубине корта. Возврат через сетку не виден.",
+    (
+        "point",
+        "unanswered_deep_drive",
+    ): "Быстрый перелёт в глубину корта без видимого ответа.",
+    (
+        "point",
+        "short_overhead_after_reception",
+    ): "После низкого приёма мяч резко снизился. Возврат не виден.",
+    (
+        "point",
+        "descending_lob_after_gap",
+    ): "Свеча пропала на подъёме и вернулась на снижении. Возможен аут.",
+    (
+        "point",
+        "two_deep_drops",
+    ): "Два снижения в глубине корта. Возврат через сетку не виден.",
     ("point", "projected_net_stop"): "По траектории мяч не проходит над сеткой.",
     ("point", "projected_own_floor"): "Расчётное падение на своей половине до сетки.",
-    ("point", "unsupported_post_drop"): "После потери у стойки виден низкий спад без ответа.",
+    (
+        "point",
+        "unsupported_post_drop",
+    ): "После потери у стойки виден низкий спад без ответа.",
     ("point", "detached_low_arc"): "После паузы у стойки видна отдельная низкая дуга.",
-    ("point", "deep_drop_past_fixed_ray"): "Мяч опустился в глубине корта. Другая отметка почти неподвижна.",
-    ("point", "high_rebound_then_roll"): "Высокий возврат из глубины. Возможно касание стекла до пола.",
+    (
+        "point",
+        "deep_drop_past_fixed_ray",
+    ): "Мяч опустился в глубине корта. Другая отметка почти неподвижна.",
+    (
+        "point",
+        "high_rebound_then_roll",
+    ): "Высокий возврат из глубины. Возможно касание стекла до пола.",
     ("preparation", "one_side_handling"): "Похоже на передачу мяча. Счёт сохранён.",
     ("preparation", "no_supported_return"): "Мяч потерян из виду. Исход не определён.",
     ("rally", "rally_continues"): "Виден ответный удар. Игра продолжается.",
@@ -42,7 +103,10 @@ PHASE_NOTES = {
     ("point", "deep_lob_exit"): "Свеча ушла глубоко. Возможен аут.",
     ("point", "steep_net_drop"): "Мяч резко опустился у сетки. Ответ не виден.",
     ("point", "return_below_tape"): "Низкий возврат к сетке. Перелёт не виден.",
-    ("point", "low_stranded_after_exchange"): "После обмена мяч остался низко на одной стороне.",
+    (
+        "point",
+        "low_stranded_after_exchange",
+    ): "После обмена мяч остался низко на одной стороне.",
     ("point", "wide_cross_then_quiet"): "После перелёта у стойки ответ не виден.",
     ("point", "unplayed_high_exit"): "Мяч пропал на высоте. Возможен аут.",
 }
@@ -54,7 +118,7 @@ def _clock(t):
     return t
 
 
-def render(events, phases, scores, start, end, change_ends) -> str:
+def render(events, phases, scores, start, end, change_ends, *, swaps=None) -> str:
     """Bind one Display snapshot to each decision at its publication time."""
     if _clock(start) > _clock(end) or len(events) != len(scores):
         raise ValueError("Invalid replay bounds or score count")
@@ -63,6 +127,7 @@ def render(events, phases, scores, start, end, change_ends) -> str:
         "start": start,
         "end": end,
         "change": change_ends,
+        "swaps": swaps,
         "initial": display.snapshot(),
         "calls": [],
         "phases": [],
@@ -73,7 +138,9 @@ def render(events, phases, scores, start, end, change_ends) -> str:
         at = _clock(event["availableAt"])
         if _clock(event["t"]) > at:
             raise ValueError("Decision precedes observation")
-        state = display.push(at, event["side"])
+        state = display.push(
+            at, event["side"], observed_near=near_at(swaps, event["t"])
+        )
         if any(score.get(k) != v for k, v in state.items()):
             raise ValueError("Score does not correspond to publication")
         if at <= end:
@@ -263,7 +330,7 @@ section:has(.feed){display:contents}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const {start,end,change,initial,calls,phases,notes,gaps}=JSON.parse($('data').textContent);
+const {start,end,change,swaps,initial,calls,phases,notes,gaps}=JSON.parse($('data').textContent);
 const pad=n=>String(n).padStart(2,'0');
 function clock(t){
  const n=Math.floor(t*10+1e-8);
@@ -275,9 +342,9 @@ const warnings={paused:'Победитель не определён. Счёт �
  finished:'По расчёту матч завершён.',contradiction:'После расчётного конца матча есть ещё решения. Счёт остановлен.'};
 const seek=$('seek'), list=$('list');
 seek.min=start;seek.max=end;seek.disabled=start===end;$('play').disabled=start===end;
-$('rules').textContent='Золотое очко. '+(change?'Смена сторон по правилам.':'Стороны закреплены.');
+$('rules').textContent='Золотое очко. '+(swaps?'Смена по движению игроков у обеих стоек.':change?'Смена сторон по правилам.':'Стороны закреплены.');
 $('end').textContent='/ '+clock(end);
-let now=start, gapIndex=-1, index=-2, playing=false, stamp=0, frame=0;
+let lastSwap=-2, now=start, gapIndex=-1, index=-2, playing=false, stamp=0, frame=0;
 const links=calls.map(({at},i)=>{
  const b=document.createElement('button');
  const n=document.createElement('small'), label=document.createElement('b'), time=document.createElement('span');
@@ -318,16 +385,19 @@ function update(){
  $('phase').textContent=states[phase];$('phase').dataset.phase=phase;
  const i=lastBefore(calls,e=>e.at);
  $('prev').disabled=now<=start;$('next').disabled=i+1>=calls.length;
- if(index===i)return;
+ const swapIndex=swaps?lastBefore(swaps,v=>v):-1;
+ if(index===i&&swapIndex===lastSwap)return;
+ lastSwap=swapIndex;
  index=i;
  const s=calls[i]?.score||initial;
+ const court=swaps&&s.status==='live'?(swapIndex+1)%2:s.nearTeam;
  $('progress').textContent=(i+1)+' / '+calls.length;
  $('count').textContent='Очков учтено · '+s.pointCount;
  $('notice').textContent=warnings[s.status]||'';
  $('sets').textContent=s.setScores.length?'Сеты по порядку · '+s.setScores.map(x=>x.join('–')).join('   '):'';
  for(const [j,line] of [$('a'),$('b')].entries()){
   line.classList.toggle('won',s.team===j);
-  line.querySelector('small').textContent=s.nearTeam===null?'Сторона не указана':s.nearTeam===j?'Ближняя сторона':'Дальняя сторона';
+  line.querySelector('small').textContent=court===null?'Сторона не указана':court===j?'Ближняя сторона':'Дальняя сторона';
   [s.sets,s.games,s.points].forEach((col,k)=>line.children[k+1].textContent=col[j]);
  }
  let last=i;

@@ -12,6 +12,7 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 
+from . import observed_ends
 from .plai_rig_eval import TOLERANCE, _checked, _number, _sealed, _unique_links, assess
 from .swoosh import scoreboard
 
@@ -62,7 +63,14 @@ def _journals(
         for q in rejected
     ):
         raise ValueError("Invalid rejection time")
-    expected, final = scoreboard(calls, meta["changeEnds"])
+    swaps = meta.get("observedEndChanges")
+    if swaps is not None and (
+        meta["changeEnds"]
+        or not (run / "optical.jsonl").is_file()
+        or swaps != observed_ends.detect(run / "optical.jsonl")
+    ):
+        raise ValueError("Missing or inconsistent end-change observations")
+    expected, final = scoreboard(calls, meta["changeEnds"], swaps)
     # Replaying the display catches even a self-consistently rehashed file.
     if (
         scores != expected
@@ -95,9 +103,43 @@ def _call(e: dict, s: dict) -> dict:
         "side": e["side"],
         "evidence": e.get("evidence"),
         "awarded": s["awarded"],
+        "team": s["team"],
         "pointCount": s["pointCount"],
         "status": s["status"],
     }
+
+
+def team_metrics(calls, scores, window):
+    """Use independently labelled teams. Never infer the reference from our display."""
+    labels = []
+    assigned = False
+    for row in window["labels"]:
+        if row["kind"] == "point" and row["side"] and row["confidence"] != "low":
+            team = row.get("team")
+            if team is None:
+                return None
+            if type(team) is not int or team not in (0, 1):
+                raise ValueError("Expected reference team 0 or 1")
+            if "nearTeam" in row:
+                near = row["nearTeam"]
+                if (
+                    type(near) is not int
+                    or near not in (0, 1)
+                    or (near == team) != (row["side"] == "near")
+                ):
+                    raise ValueError("Contradictory reference team and court side")
+            assigned = True
+            row = {**row, "side": ("near", "far")[team]}
+        labels.append(row)
+    if not assigned:
+        return None
+    # Encode teams in the same binary alphabet for reciprocal time matching.
+    paid = [
+        {**e, "side": ("near", "far")[s["team"]]}
+        for e, s in zip(calls, scores, strict=True)
+        if s["awarded"]
+    ]
+    return _metrics(paid, {**window, "labels": labels})
 
 
 def audit(run: Path, reference: Path, forecast: str, review: str | None = None) -> dict:
@@ -177,6 +219,7 @@ def audit(run: Path, reference: Path, forecast: str, review: str | None = None) 
         "bounds": window["bounds"],
         "timed": timed,
         "awarded": awarded,
+        "teamAwards": team_metrics(calls, scores, window),
         "finishedAt": finished["availableAt"] if finished else None,
         "firstUnawarded": stopped,
         "firstKnownAfterFinish": remaining[0] if remaining else None,

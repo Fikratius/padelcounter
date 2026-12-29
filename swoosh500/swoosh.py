@@ -14,7 +14,7 @@ from fractions import Fraction
 from pathlib import Path
 from statistics import median
 
-from . import plai_phases, plai_reception, plai_reply, rig_input
+from . import observed_ends, plai_phases, plai_reception, plai_reply, rig_input
 from .plai_display import Display
 from .plai_rig_judge import write
 from .plai_rig_reaction import _check_training
@@ -132,7 +132,7 @@ def detect(root, assets, stage):
     return sensors / "optical.jsonl"
 
 
-def scoreboard(events, change_ends):
+def scoreboard(events, change_ends, swaps=None):
     display = Display(golden=True, sets_to_win=2, change_ends=change_ends)
     scores = []
     for e in events:
@@ -144,7 +144,13 @@ def scoreboard(events, change_ends):
             or e["side"] not in ("near", "far")
         ):
             raise ValueError("Invalid quartet decision")
-        scores.append(display.push(e["availableAt"], e["side"]))
+        scores.append(
+            display.push(
+                e["availableAt"],
+                e["side"],
+                observed_near=observed_ends.near_at(swaps, e["t"]),
+            )
+        )
     return scores, display.snapshot()
 
 
@@ -155,7 +161,7 @@ def checked(path, digest):
     return list(map(json.loads, data.splitlines()))
 
 
-def finish(optical, root, output, change_ends):
+def finish(optical, root, output, change_ends, swaps=None):
     from .plai_score_view import render
 
     result = json.loads((root / "summary.json").read_bytes())
@@ -186,7 +192,7 @@ def finish(optical, root, output, change_ends):
     start, end = header["start"], json.loads(last)["readyAt"]
     if any(not start <= q["availableAt"] <= end for q in events):
         raise ValueError("Call outside the exposure clock")
-    scores, current = scoreboard(events, change_ends)
+    scores, current = scoreboard(events, change_ends, swaps)
     for name in ("events.jsonl", "phases.jsonl", "excluded.jsonl"):
         shutil.copyfile(root / name, output / name)
     delays = [q["availableAt"] - q["t"] for q in events]
@@ -204,7 +210,9 @@ def finish(optical, root, output, change_ends):
         unawarded=sum(not q["awarded"] for q in scores),
         medianSimulatedDelay=median(delays) if delays else None,
     )
-    view = render(events, states, scores, start, end, change_ends)
+    if swaps is not None:
+        report["observedEndChanges"] = swaps
+    view = render(events, states, scores, start, end, change_ends, swaps=swaps)
     if not rig_input.simulated():
         report["medianPacketDelay"] = report.pop("medianSimulatedDelay")
         view = view.replace("4 виртуальные камеры", "4 камеры · стенд").replace(
@@ -221,12 +229,15 @@ def run(
     pixels=None,
     optical=None,
     fixed_ends=False,
+    watch_ends=False,
     phase_only=False,
     with_video=False,
     wait_for_reply=False,
 ):
     if (pixels is None) == (optical is None):
         raise ValueError("Choose exactly one input")
+    if fixed_ends and watch_ends:
+        raise ValueError("Choose a single end-change policy")
     if phase_only and wait_for_reply:
         raise ValueError("Extra reply check requires the full judge")
     if with_video and not pixels:
@@ -266,7 +277,10 @@ def run(
             )
             shutil.copyfile(root / "events.jsonl", dest / "phase-only.jsonl")
             root = revised
-        report = finish(optical, root, dest, not fixed_ends)
+        swaps = observed_ends.detect(optical) if watch_ends else None
+        report = finish(optical, root, dest, not (fixed_ends or watch_ends), swaps)
+        if watch_ends and not pixels:
+            shutil.copyfile(optical, dest / "optical.jsonl")
         if not pixels and report["opticalSha256"] != fingerprints["optical.jsonl"]:
             raise ValueError("Optical input changed")
         if pixels:
@@ -287,7 +301,9 @@ def run(
             )
             report["embeddedVideoSha256"] = sha(movie)
         report["inputs"] = fingerprints
-        report["replyGuard"] = report["mode"] == "exchange" and "phaseOnlySha256" in report
+        report["replyGuard"] = (
+            report["mode"] == "exchange" and "phaseOnlySha256" in report
+        )
         if wait_for_reply:
             report["extraReplyCheck"] = report["replyGuard"]
         (dest / "summary.json").write_text(
@@ -321,6 +337,11 @@ if __name__ == "__main__":
     )
     cli.add_argument(
         "--fixed-ends", action="store_true", help="Keep the same team on each half"
+    )
+    cli.add_argument(
+        "--watch-ends",
+        action="store_true",
+        help="Observe pairs walking around both posts",
     )
     cli.add_argument(
         "--phase-only",

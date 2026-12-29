@@ -280,7 +280,15 @@ def observe(capture, optical, clocks, match_id, progress=None):
     }
 
 
-def score_capture(capture: Capture, assets, output, *, fixed_ends=False, on_score=None):
+def score_capture(
+    capture: Capture,
+    assets,
+    output,
+    *,
+    fixed_ends=False,
+    watch_ends=False,
+    on_score=None,
+):
     """Publish only complete runs. Optional callback uses repeatable prefixes.
 
     Callbacks block the consumer, so the driver must buffer independently.
@@ -318,7 +326,13 @@ def score_capture(capture: Capture, assets, output, *, fixed_ends=False, on_scor
             with tempfile.TemporaryDirectory(dir=stage) as prefix:
                 dest = Path(prefix) / "preview"
                 try:
-                    swoosh.run(assets, dest, optical=journal, fixed_ends=fixed_ends)
+                    swoosh.run(
+                        assets,
+                        dest,
+                        optical=journal,
+                        fixed_ends=fixed_ends,
+                        watch_ends=watch_ends,
+                    )
                 except ValueError as e:
                     if str(e) == "No players or two-sided flight in this clip":
                         return
@@ -331,7 +345,13 @@ def score_capture(capture: Capture, assets, output, *, fixed_ends=False, on_scor
                     capture, stream, clocks, match_id, refresh if on_score else None
                 )
             dest = stage / "result"
-            report = swoosh.run(assets, dest, optical=journal, fixed_ends=fixed_ends)
+            report = swoosh.run(
+                assets,
+                dest,
+                optical=journal,
+                fixed_ends=fixed_ends,
+                watch_ends=watch_ends,
+            )
             if on_score:
                 publish(dest, float("inf"))
         if report["simulated"] is not False:
@@ -363,6 +383,7 @@ if __name__ == "__main__":
     cli.add_argument("--assets", type=Path, required=True)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--fixed-ends", action="store_true")
+    cli.add_argument("--watch-ends", action="store_true")
     args = cli.parse_args()
     if args.output.resolve().is_relative_to(args.recording.resolve()):
         cli.error("Keep results separate from the capture")
@@ -373,6 +394,7 @@ if __name__ == "__main__":
                 args.assets,
                 args.output,
                 fixed_ends=args.fixed_ends,
+                watch_ends=args.watch_ends,
             ),
             indent=2,
         )

@@ -37,7 +37,7 @@ class Display:
                     setScores=[list(pair) for pair in self._history],
                     estimated=True, scoreCertified=False)
 
-    def push(self, t, side, *, kind='point'):
+    def push(self, t, side, *, kind='point', observed_near=None):
         """Publish one decision at t seconds. Invalid events leave the clock intact."""
         if (type(t) not in (int, float) or not 0 <= t <= 2**53 or not isfinite(t)
                 or (self._t is not None and t <= self._t)):
@@ -47,6 +47,10 @@ class Display:
         if type(kind) is not str or kind not in ('point', 'first_fault', 'let'):
             raise ValueError('expected point, first_fault or let')
 
+        if observed_near is not None:
+            if self._change_ends or type(observed_near) is not int or observed_near not in (0,1):
+                raise ValueError("Invalid or competing end-change policies")
+            self._near = observed_near
         self._t, self._side, self._kind, self._team = float(t), side, kind, None
         if kind != 'point' or self._status == 'paused':
             return self.snapshot()
