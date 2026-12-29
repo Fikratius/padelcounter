@@ -6,9 +6,9 @@ continues to use publication time.
 """
 import argparse
 import json
-from pathlib import Path
 import subprocess
 import tempfile
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -32,25 +32,27 @@ def center(camera, direction):
         return u, v
 
 
-def observations(optical, count):
+def observations(optical, count, fps=30):
     """Keep missing late exposures blank, never repeat the last detection."""
     rows = []
     with optical.open() as f:
         head = json.loads(next(f))
         if (head['schema'] != 'swoosh-rays-v1' or head['clockId'] != 'twin-pixels'
-                or head['fps'] != 30 or head['mountSide'] != 1):
-            raise ValueError('Expected simulated quartet at 30 Hz')
+                or fps not in (30, 50) or head['fps'] != fps or head['mountSide'] != 1):
+            raise ValueError('Expected matching quartet rate')
         for i, row in enumerate(map(json.loads, f)):
-            if i >= count or not abs(row['t'] - head['start'] - i/30) < 1e-6:
+            if i >= count or not abs(row['t'] - head['start'] - i/fps) < 1e-6:
                 raise ValueError('Camera and bearing clocks differ')
             rows.append(row['candidates'])
-    if len(rows) < count - 6:
+    if len(rows) < count - fps//5:
         raise ValueError('Truncated optical stream')
     return rows + [[] for _ in range(count-len(rows))]
 
 
-def _frames(cameras, caps, rows, pipe):
+def _frames(cameras, caps, rows, pipe, scale=1):
     mosaic = np.empty((800, 1280, 3), np.uint8)
+    if scale == 2:
+        cameras = [dict(c, fx=c["fx"]/2, fy=c["fy"]/2) for c in cameras]
     for i, rays in enumerate(rows):
         if not all(cap.grab() for cap in caps):
             raise ValueError('Truncated video')
@@ -58,8 +60,10 @@ def _frames(cameras, caps, rows, pipe):
             continue
         for j, (camera, cap) in enumerate(zip(cameras, caps)):
             ok, image = cap.retrieve()
-            if not ok or image.shape != (400, 640, 3):
+            if not ok or image.shape != (400*scale, 640*scale, 3):
                 raise ValueError('Invalid lens frame')
+            if scale == 2:
+                image = cv2.resize(image, (640, 400), interpolation=cv2.INTER_AREA)
             cv2.rectangle(image, (10, 10), (54, 36), (24, 29, 14), -1)
             cv2.putText(image, camera['name'], (18, 30), cv2.FONT_HERSHEY_SIMPLEX,
                         .58, (235, 250, 245), 2, cv2.LINE_AA)
@@ -76,7 +80,7 @@ def _frames(cameras, caps, rows, pipe):
 
 
 def encode(pixels: Path, optical: Path, output: Path) -> None:
-    """Encode one 15 Hz MP4 from four synchronous 30 Hz virtual cameras."""
+    """Encode every second exposure from four synchronous virtual cameras."""
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
     if output.resolve().is_relative_to(pixels.resolve()):
@@ -84,7 +88,7 @@ def encode(pixels: Path, optical: Path, output: Path) -> None:
     isolated(pixels)
     info = json.loads((pixels / 'video.json').read_bytes())
     cameras = info['cameras']
-    rows = observations(optical, info['count'])
+    rows = observations(optical, info['count'], info['fps'])
     output.parent.mkdir(parents=True, exist_ok=True)
     caps = []
     previous = cv2.getNumThreads()
@@ -98,13 +102,13 @@ def encode(pixels: Path, optical: Path, output: Path) -> None:
         with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
             movie = Path(tmp) / 'view.mp4'
             cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-f', 'rawvideo',
-                   '-pix_fmt', 'yuv420p', '-s', '1280x800', '-r', '15',
+                   '-pix_fmt', 'yuv420p', '-s', '1280x800', '-r', str(info['fps']//2),
                    '-i', 'pipe:0', '-an', '-c:v', 'libx264', '-threads', '3',
                    '-preset', 'veryfast', '-b:v', '500k', '-maxrate', '620k',
                    '-bufsize', '1000k', '-g', '30', '-pix_fmt', 'yuv420p',
                    '-movflags', '+faststart', str(movie)]
             with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
-                _frames(cameras, caps, rows, encoder.stdin)
+                _frames(cameras, caps, rows, encoder.stdin, info["width"]//640)
             if encoder.returncode:
                 raise subprocess.CalledProcessError(encoder.returncode, cmd)
             output.hardlink_to(movie)

@@ -9,6 +9,10 @@ from bisect import bisect_left, bisect_right
 from collections import Counter
 
 from .plai_between import filter_feeds
+from .plai_convergence import recover as convergence
+from .plai_corner_drop import recover as corner_recover
+from .plai_detached import reconsider
+from .plai_exchange_tail import recover as exchange_tail
 from .plai_finish import high_exit, short_finish, stranded, wide_cross
 from .plai_glint import relink
 from .plai_identity import Identity
@@ -20,6 +24,8 @@ from .plai_reception import airborne_loss, reception
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
+from .plai_short_overhead import recover as short_overhead
+from .plai_stereo_plane import recover as stereo_recover
 from .plai_two_drops import recover as two_drops
 from .plai_wall_return import wall_return
 
@@ -249,6 +255,11 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
             *wall_return(linked),
             *two_drops(linked),
             *lob_recover(linked),
+            *stereo_recover(linked),
+            *corner_recover(linked),
+            *exchange_tail(linked),
+            *short_overhead(linked),
+            *convergence(linked, optical),
         ],
         key=lambda q: q["availableAt"],
     )
@@ -258,6 +269,7 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
         tape, events, extra, excluded, wait_for_reply=wait_for_reply
     )
     calls, removed = filter_feeds(optical, calls, removed)
+    calls = [reconsider(tape, event) for event in calls]
     transitions = [
         dict(e, reason="one_side_handling")
         if e["reason"] in ("low_feed", "short_transfer")

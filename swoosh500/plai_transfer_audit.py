@@ -1,0 +1,195 @@
+"""Compare sealed quartet decisions and actual display awards offline.
+
+Verify all decision journals before opening a visual review. Both scores use
+the same reviewed denominator, reciprocal timing rule and unresolved barriers.
+This is a side-at-time diagnostic, not proof of a correct team or match score.
+The forecast pin binds bytes, not provenance or the date of a prediction.
+"""
+
+import argparse
+import json
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+
+from .plai_rig_eval import TOLERANCE, _checked, _number, _sealed, _unique_links, assess
+from .swoosh import scoreboard
+
+
+def _journals(
+    run: Path, forecast: str
+) -> tuple[dict, list[dict], list[dict], list[dict]]:
+    calls = _sealed(run / "events.jsonl", forecast)
+    meta = json.loads((run / "summary.json").read_bytes())
+    if (
+        meta.get("schema") != "swoosh-quartet-v1"
+        or meta.get("forecastSha256") != forecast
+        or meta.get("scoreEligible") is not False
+        or meta.get("scoreCertified") is not False
+        or meta.get("audioUsed") is not False
+        or meta.get("simulated") is not True
+        or meta.get("initialScore") != "assumed_zero"
+        or type(meta.get("changeEnds")) is not bool
+        or meta.get("events") != len(calls)
+        or not _number(meta.get("start"))
+        or not _number(meta.get("end"))
+        or any(
+            not meta["start"] <= e["t"] <= e["availableAt"] <= meta["end"]
+            for e in calls
+        )
+    ):
+        raise ValueError("Expected the corresponding silent provisional quartet run")
+
+    def journal(name: str, key: str) -> list[dict]:
+        data = _checked(run / f"{name}.jsonl", meta.get(key))
+        return list(map(json.loads, data.splitlines()))
+
+    scores = journal("score", "scoreSha256")
+    phases = journal("phases", "phaseSha256")
+    rejected = journal("excluded", "excludedSha256")
+    if "phaseOnlySha256" in meta or (run / "phase-only.jsonl").is_file():
+        _checked(run / "phase-only.jsonl", meta.get("phaseOnlySha256"))
+    if (run / "optical.jsonl").is_file():
+        _checked(run / "optical.jsonl", meta.get("opticalSha256"))
+    if [p["at"] for p in phases if p["phase"] == "point"] != [
+        e["availableAt"] for e in calls
+    ]:
+        raise ValueError("Inconsistent phase times")
+    if any(
+        not isinstance(q, dict)
+        or not _number(q.get("t"))
+        or not meta["start"] <= q["t"] <= meta["end"]
+        for q in rejected
+    ):
+        raise ValueError("Invalid rejection time")
+    expected, final = scoreboard(calls, meta["changeEnds"])
+    # Replaying the display catches even a self-consistently rehashed file.
+    if (
+        scores != expected
+        or final != meta.get("lastScore")
+        or meta.get("unawarded") != sum(not s["awarded"] for s in expected)
+    ):
+        raise ValueError("Score journal disagrees with the forecast")
+    return meta, calls, expected, rejected
+
+
+def _metrics(events: list[dict], window: dict) -> dict:
+    result = assess(events, window)
+    n = result["known"]
+    result["accuracy"] = result["correct"] / n if n else None
+    return result
+
+
+def _stage(reference: dict, linked: dict | None, nearby: list, rejected: list) -> str:
+    if linked is not None:
+        return "correct" if linked["side"] == reference["side"] else "wrong"
+    if nearby:
+        return "ambiguous"
+    return "nearbyRejected" if rejected else "noProposal"
+
+
+def _call(e: dict, s: dict) -> dict:
+    return {
+        "t": e["t"],
+        "availableAt": e["availableAt"],
+        "side": e["side"],
+        "evidence": e.get("evidence"),
+        "awarded": s["awarded"],
+        "pointCount": s["pointCount"],
+        "status": s["status"],
+    }
+
+
+def audit(run: Path, reference: Path, forecast: str, review: str | None = None) -> dict:
+    meta, calls, scores, rejected = _journals(run, forecast)
+    data = reference.read_bytes() if review is None else _checked(reference, review)
+    obj = json.loads(data)
+    window = obj.get("all", obj)
+    timed = _metrics(calls, window)
+    start, end = window["bounds"]
+    if start < meta["start"] - 1e-6 or end > meta["end"] + 1e-6:
+        raise ValueError("Review outside the capture interval")
+    records = [_call(e, s) for e, s in zip(calls, scores, strict=True)]
+    finished = next((q for q in records if q["status"] == "finished"), None)
+    stopped = next((q for q in records if not q["awarded"]), None)
+    credited = [e for e, s in zip(calls, scores, strict=True) if s["awarded"]]
+    awarded = _metrics(credited, window)
+    labels = window["labels"]
+    visible = [e for e in records if start <= e["t"] < end]
+    paid = [e for e in visible if e["awarded"]]
+    links = _unique_links(labels, visible, TOLERANCE)
+    kept = _unique_links(labels, paid, TOLERANCE)
+    rows = []
+    matched = set()
+    for i, row in enumerate(labels):
+        if row["kind"] != "point" or row["confidence"] == "low" or row["side"] is None:
+            continue
+        t = row["t"]
+        nearby = [q for q in visible if t - TOLERANCE <= q["t"] <= t + TOLERANCE]
+        excluded = [
+            {
+                "t": q["t"],
+                "side": q.get("side"),
+                "reason": q.get("reason"),
+                "evidence": q.get("evidence"),
+            }
+            for q in rejected
+            if start <= q["t"] < end and t - TOLERANCE <= q["t"] <= t + TOLERANCE
+        ]
+        call = visible[links[i]] if i in links else None
+        if call is not None:
+            matched.add(links[i])
+        award = paid[kept[i]] if i in kept else None
+        stage = _stage(row, call, nearby, excluded)
+        actual = [q for q in nearby if q["awarded"]]
+        awarded_stage = (
+            "unawarded"
+            if nearby and not actual
+            else _stage(row, award, actual, excluded)
+        )
+        rows.append(
+            {
+                "t": t,
+                "side": row["side"],
+                "confidence": row["confidence"],
+                "stage": stage,
+                "awardedStage": awarded_stage,
+                "call": call,
+                "award": award,
+                "nearby": nearby,
+                "rejected": excluded,
+            }
+        )
+    timed["stages"] = Counter(q["stage"] for q in rows)
+    awarded["stages"] = Counter(q["awardedStage"] for q in rows)
+    # A final visual label may lag the estimated contact. Do not count that
+    # same point as evidence that the display finished prematurely.
+    remaining = [
+        q["t"] for q in rows if finished and q["t"] > finished["t"] + TOLERANCE
+    ]
+    return {
+        "schema": "plai-transfer-audit-v1",
+        "forecastSha256": forecast,
+        "referenceSha256": sha256(data).hexdigest(),
+        "scoreSha256": meta["scoreSha256"],
+        "scoreEligible": False,
+        "scoreCertified": False,
+        "bounds": window["bounds"],
+        "timed": timed,
+        "awarded": awarded,
+        "finishedAt": finished["availableAt"] if finished else None,
+        "firstUnawarded": stopped,
+        "firstKnownAfterFinish": remaining[0] if remaining else None,
+        "knownAfterFinish": len(remaining),
+        "unmatchedCalls": [q for i, q in enumerate(visible) if i not in matched],
+        "rows": rows,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("reference", type=Path)
+    parser.add_argument("forecast", help="Pinned SHA-256 of events.jsonl")
+    parser.add_argument("--review", help="Optional pinned SHA-256 of review")
+    print(json.dumps(audit(**vars(parser.parse_args())), indent=2, allow_nan=False))

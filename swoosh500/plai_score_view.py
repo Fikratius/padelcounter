@@ -1,14 +1,24 @@
 """Generate a self-contained provisional replay. Optional embedded silent mosaic, no network."""
 
-from base64 import b64encode
 import json
 import math
+from base64 import b64encode
 
 from .plai_display import Display
 
-
 # Local descriptions only. Do not forward arbitrary input text to the replay.
 PHASE_NOTES = {
+    ("point", "stereo_long_lob"): "По траектории свеча достигает заднего стекла до отскока.",
+    ("point", "stereo_low_net"): "Оценка по двум камерам указывает на удар ниже ленты.",
+    ("point", "stereo_low_sweep"): "Низкий мяч уходит в сторону. Перелёта не видно.",
+    ("point", "detached_reversal"): "После ухода у стойки низкий след движется обратно. Возможно, это другой мяч.",
+    ("point", "detached_crossing"): "Слишком резкая смена направления и глубины. Последний след под вопросом.",
+    ("point", "deep_drive_partners"): "После снижения мяча в глубине корта соперники принимающей пары сблизились.",
+    ("point", "occluded_corner_descent"): "После паузы мяч снова виден ниже в том же углу. Возможен аут.",
+    ("point", "interrupted_high_return"): "После свечи видно короткое снижение. Ответ не подтверждён.",
+    ("point", "stranded_wide_sweep"): "Мяч сместился к стойке. Возврата не видно.",
+    ("point", "unanswered_deep_drive"): "Быстрый перелёт в глубину корта без видимого ответа.",
+    ("point", "short_overhead_after_reception"): "После низкого приёма мяч резко снизился. Возврат не виден.",
     ("point", "descending_lob_after_gap"): "Свеча пропала на подъёме и вернулась на снижении. Возможен аут.",
     ("point", "two_deep_drops"): "Два снижения в глубине корта. Возврат через сетку не виден.",
     ("point", "projected_net_stop"): "По траектории мяч не проходит над сеткой.",
@@ -42,16 +52,16 @@ def render(events, phases, scores, start, end, change_ends) -> str:
     if _clock(start) > _clock(end) or len(events) != len(scores):
         raise ValueError("Invalid replay bounds or score count")
     display = Display(golden=True, change_ends=change_ends)
-    data = dict(
-        start=start,
-        end=end,
-        change=change_ends,
-        initial=display.snapshot(),
-        calls=[],
-        phases=[],
-        notes=[],
-        gaps=[],
-    )
+    data = {
+        "start": start,
+        "end": end,
+        "change": change_ends,
+        "initial": display.snapshot(),
+        "calls": [],
+        "phases": [],
+        "notes": [],
+        "gaps": [],
+    }
     for event, score in zip(events, scores):
         at = _clock(event["availableAt"])
         if _clock(event["t"]) > at:
@@ -60,7 +70,7 @@ def render(events, phases, scores, start, end, change_ends) -> str:
         if any(score.get(k) != v for k, v in state.items()):
             raise ValueError("Score does not correspond to publication")
         if at <= end:
-            data["calls"].append(dict(at=at, contact=event["t"], score=state))
+            data["calls"].append({"at": at, "contact": event["t"], "score": state})
     previous = -1
     for row in phases:
         at = _clock(row["at"])

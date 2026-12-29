@@ -33,9 +33,9 @@ def metadata(meta, clocks):
         meta.get("synthetic") is not True
         or meta.get("physicalCapture") is not False
         or (meta["width"], meta["height"], meta["fps"], meta["mount"])
-        != (640, 400, 30, 1)
+        not in ((640, 400, 30, 1), (1280, 800, 50, 1))
     ):
-        raise ValueError("Expected a simulated 640x400 quartet at 30 Hz")
+        raise ValueError("Expected simulated 640x400 at 30 Hz or 1280x800 at 50 Hz")
     order = [(q["name"], q["id"], q["side"]) for q in meta["cameras"]]
     if order != [
         ("C1", "-1:0", -1),
@@ -53,7 +53,7 @@ def metadata(meta, clocks):
         for i, (t, ready, delivered) in enumerate(samples):
             if (
                 type(delivered) is not bool
-                or not abs(t - i / 30) < 0.01
+                or not abs(t - i / meta["fps"]) < 0.01
                 or not t <= ready <= t + 0.2
             ):
                 raise ValueError("Invalid camera timing")
@@ -70,8 +70,9 @@ def isolated(root):
         raise ValueError(
             "Expected isolated pixels folder with four camera files and two manifests"
         )
+    meta = json.loads((root / "video.json").read_bytes())
     count = metadata(
-        json.loads((root / "video.json").read_bytes()),
+        meta,
         json.loads((root / "clock.json").read_bytes()),
     )
     for name in VIDEOS:
@@ -94,9 +95,9 @@ def isolated(root):
             raise ValueError("Only one silent video track per camera is allowed")
         v = stream[0]
         if (
-            (v["width"], v["height"]) != (640, 400)
+            (v["width"], v["height"]) != (meta["width"], meta["height"])
             or int(v["nb_frames"]) != count
-            or Fraction(v["avg_frame_rate"]) != 30
+            or Fraction(v["avg_frame_rate"]) != meta["fps"]
         ):
             raise ValueError("Camera recording differs from declared geometry or clock")
     hashes = {n: sha(root / n) for n in sorted(files)}
@@ -109,7 +110,8 @@ def detect(root, assets, stage):
     from . import plai_luma, plai_rig_pixels
 
     patches = assets / "patches.npz"
-    if sha(patches) != PATCHES:
+    fps = json.loads((root / "video.json").read_bytes())["fps"]
+    if fps == 30 and sha(patches) != PATCHES:
         raise ValueError("Expected the frozen synthetic patches")
     sensors = stage / "sensors"
     base = stage / "base"
@@ -121,6 +123,10 @@ def detect(root, assets, stage):
     for name in VIDEOS + ["video.json", "clock.json"]:
         shutil.copyfile(root / name, local / name)
     plai_rig_pixels.pixels(local, base)
+    # The auxiliary small-patch model is calibrated only at 640x400.
+    # Keep native bearings and delivery times on high-rate cameras.
+    if fps == 50:
+        return base / "optical.jsonl"
     plai_luma.predict(local, patches, extra)
     plai_luma.merge(base, extra, sensors)
     return sensors / "optical.jsonl"
@@ -259,6 +265,9 @@ def run(
         if not pixels and report["opticalSha256"] != fingerprints["optical.jsonl"]:
             raise ValueError("Optical input changed")
         if pixels:
+            info = json.loads((stage / "pixels" / "video.json").read_bytes())
+            report["cameraFps"] = info["fps"]
+            report["lumaUsed"] = info["fps"] == 30
             shutil.copyfile(optical, dest / "optical.jsonl")
         if with_video:
             from .plai_mosaic import encode
