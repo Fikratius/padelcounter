@@ -11,7 +11,7 @@ from collections import deque
 
 import numpy as np
 
-from .plai_phases import WEAK
+from .plai_phases import WEAK, bursts
 from .plai_rig_exchange import bearing
 
 WINDOW = 3.5
@@ -73,6 +73,41 @@ def _partners(players, flight):
     )
 
 
+def _attacking_exchange(track):
+    """Slow feet can accompany a fast volley. Look for a supported return.
+
+    A pass over the net and a lone glint cannot establish a reply. Require
+    three sustained runs on alternating halves, two elevated arcs, a low
+    approach, and independent depth support on at least one arc.
+    """
+    parts = [
+        arc for arc in bursts(track) if len(arc) >= 3 and arc[-1].t - arc[0].t >= 0.06
+    ]
+    for a, b, c in zip(parts, parts[1:], parts[2:], strict=False):
+        if (
+            a[0].side != c[0].side
+            or b[0].side == c[0].side
+            or max(b[0].t - a[-1].t, c[0].t - b[-1].t) > 0.62
+            or c[-1].t - a[0].t < 1.1
+            or track[-1].t - c[-1].t > 1.1
+        ):
+            continue
+        arcs = (a, b, c)
+        if (
+            max(q.pitch for q in b) > 10
+            and sum(max(q.pitch for q in arc) > 15 for arc in arcs) >= 2
+            and min(q.pitch for arc in arcs for q in arc) < -2
+            and any(sum(math.isfinite(q.depth) for q in arc) >= 2 for arc in arcs)
+            and sum(
+                max(q.pitch for q in arc) - min(q.pitch for q in arc) > 8
+                for arc in arcs
+            )
+            >= 2
+        ):
+            return True
+    return False
+
+
 def handling(rows, event):
     if (
         event["evidence"] not in WEAK
@@ -80,7 +115,7 @@ def handling(rows, event):
         or event["t"] - event["start"] > MAX_RALLY
     ):
         return None
-    players, flight = [], []
+    players, flight, track = [], [], []
     t = event["t"]
     for row in rows:
         if not t - WINDOW <= row["t"] <= t or row["readyAt"] > event["availableAt"]:
@@ -88,6 +123,7 @@ def handling(rows, event):
         b = bearing(row["t"], row["candidates"])
         if b is not None:
             flight.append((row["t"], (b.side, b.pitch)))
+            track.append(b)
         packet = row.get("players")
         if (
             packet
@@ -105,7 +141,11 @@ def handling(rows, event):
             players.append((packet["t"], sides))
     if len(flight) < 10:
         return None
-    if max(b[1] for _, b in flight) < PITCH and _walking(players):
+    if (
+        max(b[1] for _, b in flight) < PITCH
+        and _walking(players)
+        and not _attacking_exchange(track)
+    ):
         return "walking"
     if event["evidence"] == "low_after_return" and _partners(
         [(at, xy) for at, xy in players if at >= t - PARTNER_WINDOW],

@@ -287,6 +287,7 @@ def score_capture(
     *,
     fixed_ends=False,
     watch_ends=False,
+    temporal_depth=False,
     on_score=None,
 ):
     """Publish only complete runs. Optional callback uses repeatable prefixes.
@@ -351,6 +352,7 @@ def score_capture(
                 optical=journal,
                 fixed_ends=fixed_ends,
                 watch_ends=watch_ends,
+                temporal_depth=temporal_depth,
             )
             if on_score:
                 publish(dest, float("inf"))
@@ -384,6 +386,11 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--fixed-ends", action="store_true")
     cli.add_argument("--watch-ends", action="store_true")
+    cli.add_argument(
+        "--temporal-depth",
+        action="store_true",
+        help="Log provisional monocular ranges separately from scoring",
+    )
     args = cli.parse_args()
     if args.output.resolve().is_relative_to(args.recording.resolve()):
         cli.error("Keep results separate from the capture")
@@ -395,6 +402,7 @@ if __name__ == "__main__":
                 args.output,
                 fixed_ends=args.fixed_ends,
                 watch_ends=args.watch_ends,
+                temporal_depth=args.temporal_depth,
             ),
             indent=2,
         )

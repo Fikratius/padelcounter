@@ -50,6 +50,20 @@ def _journals(
     rejected = journal("excluded", "excludedSha256")
     if "phaseOnlySha256" in meta or (run / "phase-only.jsonl").is_file():
         _checked(run / "phase-only.jsonl", meta.get("phaseOnlySha256"))
+    if "temporalDepth" in meta or (run / "depth.jsonl").is_file():
+        info = meta.get("temporalDepth")
+        if (
+            not isinstance(info, dict)
+            or info.get("schema") != "causal-depth-v1"
+            or info.get("scoreEligible") is not False
+        ):
+            raise ValueError("Invalid depth diagnostics")
+        data = _checked(run / "depth.jsonl", info.get("sha256"))
+        lines = data.splitlines()
+        if len(lines) != info.get("estimates") or dict(
+            Counter(json.loads(row)["method"] for row in lines)
+        ) != info.get("methods"):
+            raise ValueError("Inconsistent depth statistics")
     if (run / "optical.jsonl").is_file():
         _checked(run / "optical.jsonl", meta.get("opticalSha256"))
     if [p["at"] for p in phases if p["phase"] == "point"] != [
@@ -67,7 +81,11 @@ def _journals(
     if swaps is not None and (
         meta["changeEnds"]
         or not (run / "optical.jsonl").is_file()
-        or swaps != observed_ends.detect(run / "optical.jsonl")
+        or swaps
+        != observed_ends.detect(
+            run / "optical.jsonl",
+            policy=meta.get("observedEndPolicy", observed_ends.LEGACY),
+        )
     ):
         raise ValueError("Missing or inconsistent end-change observations")
     expected, final = scoreboard(calls, meta["changeEnds"], swaps)

@@ -62,6 +62,28 @@ class AuditTest(unittest.TestCase):
         )
         return meta["forecastSha256"]
 
+    def test_optional_range_journal_never_credits_points(self):
+        pin = self.seal([22], [point(22), point(44)])
+        path = self.run / "summary.json"
+        meta = json.loads(path.read_text())
+        info = {
+            "schema": "causal-depth-v1",
+            "sha256": self.journal("depth", [{"method": "crossing", "t": 44}]),
+            "methods": {"crossing": 1},
+            "estimates": 1,
+            "scoreEligible": False,
+        }
+        with self.assertRaises(ValueError):
+            audit(self.run, self.review, pin)
+        meta["temporalDepth"] = info
+        path.write_text(json.dumps(meta))
+        self.assertEqual(audit(self.run, self.review, pin)["awarded"]["correct"], 1)
+        for update in [{"scoreEligible": True}, {"estimates": 2}, {"sha256": "0" * 64}]:
+            meta["temporalDepth"] = dict(info, **update)
+            path.write_text(json.dumps(meta))
+            with self.assertRaises(ValueError):
+                audit(self.run, self.review, pin)
+
     def test_calls_after_finish_are_not_credited(self):
         times = list(range(6, 301, 6))
         pin = self.seal(times, [point(t + 0.5) for t in times])

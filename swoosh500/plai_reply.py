@@ -23,6 +23,7 @@ from .plai_net_path import recover as net_recover
 from .plai_phases import WEAK, bursts, reconcile, smaller_half, timeline
 from .plai_post_drop import recover as post_recover
 from .plai_post_rebound import recover as post_rebound
+from .plai_quiet_tail import recover as quiet_tail
 from .plai_reception import airborne_loss, reception
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
@@ -251,7 +252,11 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     # Flight mode can latch before player tracking starts. Add only the
     # angular finishes and retain its ball-only arbitration.
     if summary["mode"] == "flight":
-        extra = [e for e in post_rebound(linked) if e["availableAt"] >= latched]
+        extra = [
+            e
+            for e in (*post_rebound(linked), *quiet_tail(linked))
+            if e["availableAt"] >= latched
+        ]
         calls, removed = _merge(events, extra, list(excluded))
         return _publish(dest, summary, identity, tape, calls, removed)
     proposals = sorted(
@@ -275,6 +280,7 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
             *convergence(linked, optical),
             *low_exit(linked),
             *post_rebound(linked),
+            *quiet_tail(linked),
         ],
         key=lambda q: q["availableAt"],
     )

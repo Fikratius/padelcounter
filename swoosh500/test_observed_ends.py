@@ -92,3 +92,29 @@ class EndChanges(unittest.TestCase):
             team_metrics(calls, scores, window)
         labels[-1].pop("team")
         self.assertIsNone(team_metrics(calls, scores, window))
+
+
+class SlowExchange(unittest.TestCase):
+    @staticmethod
+    def sequence(outgoing=((1, -1), (9, 1)), returning=((1, 1), (9, -1)), pause=22):
+        deep = [(3, -5), (7, -6), (4, 5), (7, 6)]
+        steps = [deep] + [outgoing] * 5 + [()] * pause + [returning] * 4 + [deep] * 10
+        return [tick(i / 5, *points) for i, points in enumerate(steps)]
+
+    def test_opposite_paths_release_once_when_teams_are_back(self):
+        rows = self.sequence()
+        self.assertEqual(list(walks(rows)), [rows[-10]["readyAt"]])
+        self.assertEqual(list(walks(rows, slow=False)), [])
+        self.assertEqual(list(walks(rows[:-10])), [])
+        self.assertEqual(list(walks(rows[1:])), [])
+
+    def test_no_swap_on_retrieval_or_missing_observations(self):
+        for rows in [
+            self.sequence(returning=((1, -1), (9, 1))),
+            self.sequence(outgoing=((1, -1),)),
+            self.sequence(returning=((9, -1),)),
+            self.sequence(pause=65),
+            self.sequence()[:7] + self.sequence()[27:],
+            self.sequence()[:1] + self.sequence()[3:],
+        ]:
+            self.assertEqual(list(walks(rows)), [])

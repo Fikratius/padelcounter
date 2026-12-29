@@ -52,3 +52,32 @@ class CornerTests(unittest.TestCase):
                 )
             )
         )
+
+    def test_long_gap_requires_stereo_motion_and_low_entry(self):
+        for sign in (1, -1):
+            drop = [
+                replace(r, az=sign * r.az, side=sign, lateral=sign * r.lateral)
+                for r in self.drop
+            ]
+            lead = [replace(r, side=-sign) for r in self.start]
+            after = [
+                Bearing(2.1 + i / 30, sign, sign * 29, 4 - 0.25 * i) for i in range(12)
+            ]
+            for i in range(3):
+                after[9 + i] = replace(
+                    after[9 + i],
+                    depth=8 - i * 0.4,
+                    height=1.2 - i * 0.1,
+                    lateral=sign * 4,
+                )
+            (call,) = recover(tape(lead + drop + after))
+            self.assertEqual(call["side"], "near" if sign > 0 else "far")
+            self.assertEqual(call["evidence"], "late_corner_rebound")
+            self.assertFalse(call["confirmed"] or call["scoreEligible"])
+            for other in (
+                [replace(p, t=p.t - 0.4) for p in after],
+                [replace(p, depth=7) for p in after],
+                after[:-1],
+            ):
+                (call,) = recover(tape(lead + drop + other))
+                self.assertEqual(call["evidence"], "occluded_corner_descent")

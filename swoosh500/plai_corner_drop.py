@@ -5,6 +5,7 @@ ball when no low bounce or continued return contradicts it.
 """
 
 from itertools import pairwise
+from math import isfinite, radians, tan
 
 from .plai_phases import bursts
 from .plai_rig_exchange import winner
@@ -23,6 +24,28 @@ def _corner(points):
         if low < -3 or p.pitch - low > 4:
             return False
     return True
+
+
+def _late_rebound(descent, after):
+    """A falling ball still airborne too late for uninterrupted descent.
+
+    Approximate the largest height compatible with the last angle using
+    the full half-court diagonal plus mount allowance. Allow 2.5 m/s of
+    residual upward motion for perspective. A violation suggests a missed
+    rebound, never a directly measured order of glass and floor contacts.
+    """
+    last = descent[-1]
+    if last.pitch >= 45 or any(b.pitch > a.pitch for a, b in pairwise(descent)):
+        return False
+    located = [p for p in after if isfinite(p.height) and p.depth > 5]
+    if len(located) < 3:
+        return False
+    a, b = located[0], located[-1]
+    if a.depth - b.depth < 0.4 or a.height - b.height < 0.1:
+        return False
+    ceiling = 0.77 + 12 * tan(radians(last.pitch))
+    dt = a.t - last.t
+    return ceiling + 2.5 * dt - 4.905 * dt * dt < -0.3
 
 
 def recover(tape):
@@ -50,12 +73,13 @@ def recover(tape):
         prior = tape.through(t - 4, top.t)[:-1]
         if sum(p.side != last.side for p in prior) < 5:
             continue
+        rebound = _late_rebound(descent, after)
         yield {
             "t": t,
             "start": prior[0].t,
             "availableAt": ready,
-            "side": winner(-last.side),
-            "evidence": "occluded_corner_descent",
+            "side": winner(last.side if rebound else -last.side),
+            "evidence": "late_corner_rebound" if rebound else "occluded_corner_descent",
             "confirmed": False,
             "scoreEligible": False,
             "confidence": "review",

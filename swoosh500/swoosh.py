@@ -212,6 +212,7 @@ def finish(optical, root, output, change_ends, swaps=None):
     )
     if swaps is not None:
         report["observedEndChanges"] = swaps
+        report["observedEndPolicy"] = observed_ends.POLICY
     view = render(events, states, scores, start, end, change_ends, swaps=swaps)
     if not rig_input.simulated():
         report["medianPacketDelay"] = report.pop("medianSimulatedDelay")
@@ -230,6 +231,7 @@ def run(
     optical=None,
     fixed_ends=False,
     watch_ends=False,
+    temporal_depth=False,
     phase_only=False,
     with_video=False,
     wait_for_reply=False,
@@ -300,6 +302,12 @@ def run(
                 encoding="utf-8",
             )
             report["embeddedVideoSha256"] = sha(movie)
+        if temporal_depth:
+            from .plai_causal_depth import write_journal
+
+            report["temporalDepth"] = write_journal(optical, dest / "depth.jsonl")
+            if sha(optical) != report["opticalSha256"]:
+                raise ValueError("Optical input changed during depth reconstruction")
         report["inputs"] = fingerprints
         report["replyGuard"] = (
             report["mode"] == "exchange" and "phaseOnlySha256" in report
@@ -357,6 +365,11 @@ if __name__ == "__main__":
         "--wait-for-reply",
         action="store_true",
         help="Experimental: wait an extra second on sparse endings in exchange mode",
+    )
+    cli.add_argument(
+        "--temporal-depth",
+        action="store_true",
+        help="Log provisional monocular ranges separately from scoring",
     )
     args = cli.parse_args()
     # Python workers and their native subprocesses also log to stdout.

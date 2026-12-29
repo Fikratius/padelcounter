@@ -16,16 +16,79 @@ def near_at(times, t):
     return None if times is None else bisect_right(times, t) % 2
 
 
-def detect(optical):
+POLICY = "post-passage-v2"
+LEGACY = "post-passage-v1"
+
+
+def detect(optical, *, policy=POLICY):
+    if policy not in (LEGACY, POLICY):
+        raise ValueError("Unknown end-change policy")
     with optical.open() as stream:
         head = json.loads(next(stream))
         if head["fps"] not in (30, 50) or head["nearTeam"] != 0:
             raise ValueError("Invalid player clock or starting pair")
-        return list(walks(map(json.loads, stream)))
+        return list(walks(map(json.loads, stream), slow=policy == POLICY))
 
 
-def walks(rows):
+class _Passage:
+    """Bridge an empty view between two diagonal pairs of post sightings.
+
+    During a longer walk the pair leaving through one post may disappear
+    from the band before their opponents appear. Keep entry and exit
+    separate. A return to the same positions is not an exchange of ends.
+    """
+
+    def __init__(self):
+        self.approach = deque()
+        self.arrival = Counter()
+        self.inbound = set()
+        self.empty_at = -math.inf
+        self.last = None
+        self.since = -math.inf
+
+    def push(self, t, edge, visible, formed, deep):
+        # A gap in player packets is not an observation of an empty court.
+        if self.last is not None and t - self.last > 0.45:
+            self.approach.clear()
+            self.arrival.clear()
+            self.inbound.clear()
+            self.since = t
+        self.last = t
+        while self.approach and t - self.approach[0][0] > 6:
+            self.approach.popleft()
+        if (
+            not visible
+            and self.since <= deep
+            and t - deep <= 9
+            and (not self.inbound or t - self.empty_at > 12)
+        ):
+            self.empty_at = t
+            self.arrival.clear()
+            self.inbound.clear()
+            past = Counter(c for _, corners in self.approach for c in corners)
+            for left in (True, False):
+                diagonal = ((False, left), (True, not left))
+                if (
+                    min(past[c] for c in diagonal) > 0
+                    and sum(past[c] for c in diagonal) >= 5
+                ):
+                    self.inbound.add(left)
+            self.approach.clear()
+        self.approach.append((t, edge))
+        if not self.inbound or t - self.empty_at > 12:
+            return False
+        self.arrival.update(edge)
+        if not formed or t - self.empty_at < 3.5:
+            return False
+        return any(
+            min(self.arrival[False, not left], self.arrival[True, left]) >= 2
+            for left in self.inbound
+        )
+
+
+def walks(rows, *, slow=True):
     recent = deque()
+    passage = _Passage()
     waiting = None
     deep = release = previous = -math.inf
     for row in rows:
@@ -79,11 +142,13 @@ def walks(rows):
             and sum(v >= 2 for v in support.values()) >= 3
         ):
             waiting = t
+        crossed = slow and passage.push(t, edge, visible, formed, deep)
         if formed:
             deep = t
-            if waiting is not None and t - waiting > 0.6 and not edge:
+            if crossed or (waiting is not None and t - waiting > 0.6 and not edge):
                 release = ready
                 yield release
                 deep = -math.inf
                 waiting = None
                 recent.clear()
+                passage = _Passage()
