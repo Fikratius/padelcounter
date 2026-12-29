@@ -10,6 +10,7 @@ from math import hypot
 import numpy as np
 
 from .plai_flash_scene import physical, project
+from .plai_net_glide import approaches, player_artifact
 
 
 def _plane(cam, frames):
@@ -109,7 +110,7 @@ def _trace(cam, rows, k, impact, velocity, limit, tolerance, refit):
     return seq
 
 
-def _incoming(rows, cam, k, fall):
+def _incoming(rows, cam, k, fall, *, slowdown=3):
     """Seed both depth directions. Choose by measured support and residual."""
     px, pz, _ = fall[k]
     d = 10 - cam.center[1]
@@ -145,7 +146,7 @@ def _incoming(rows, cam, k, fall):
                     not 4 < abs(vy) < 37
                     or abs(vz) > 13
                     or hypot(vx, vy, vz) > 40
-                    or abs(vx + vy * (x - px) / d) < max(1.8, 3 * drift)
+                    or abs(vx + vy * (x - px) / d) < max(1.8, slowdown * drift)
                 ):
                     continue
                 t = (np.array(list(seq)) - k) / 30
@@ -252,6 +253,9 @@ def refine(cam, scene, frames, people):
         other = next((q for q in proposals if q[2] * best[2] < 0), None)
         if other and other[0] > best[0] - 2:
             candidates.append(other)
+    for proposal in approaches(cam, rows, _incoming):
+        if proposal[0] >= 10:
+            candidates.append(proposal)
     used = set()
     removed = 0
     for score, k, vy, seq, fall in sorted(
@@ -261,6 +265,22 @@ def refine(cam, scene, frames, people):
             continue
         edits = _points(cam, k, vy, seq, fall)
         if len(edits) < len(seq) + 4:
+            continue
+        oblique = k not in fall
+        # A competing ball must not be overwritten by an oblique fit.
+        # Only a slow coherent foot track can be displaced. Retain gaps.
+        if oblique and (
+            len(edits) != len(seq) + len(fall)
+            or any(
+                current[i][1] is not None
+                and np.linalg.norm(edits[i] - current[i][1]) > 0.3
+                and (
+                    tags[i] != "bearing_with_depth_prior"
+                    or not player_artifact(cam, current, people, i)
+                )
+                for i in edits
+            )
+        ):
             continue
         anchors = [i for i in edits if tags[i] == "gravity_anchor"]
         if anchors and not _player_track(cam, current, people, anchors):
@@ -277,7 +297,11 @@ def refine(cam, scene, frames, people):
         }
         if any(
             tags[j] != "bearing_with_depth_prior"
-            or not _player_ray(cam, current, people, j)
+            or not (
+                player_artifact(cam, current, people, j)
+                if oblique
+                else _player_ray(cam, current, people, j)
+            )
             for j in conflicts
         ):
             continue

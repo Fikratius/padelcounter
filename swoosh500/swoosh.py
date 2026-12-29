@@ -106,7 +106,7 @@ def isolated(root):
     return hashes
 
 
-def detect(root, assets, stage):
+def detect(root, assets, stage, *, fast_arcs=False):
     from . import plai_luma, plai_rig_pixels
 
     patches = assets / "patches.npz"
@@ -128,7 +128,7 @@ def detect(root, assets, stage):
     if fps == 50:
         return base / "optical.jsonl"
     plai_luma.predict(local, patches, extra)
-    plai_luma.merge(base, extra, sensors)
+    plai_luma.merge(base, extra, sensors, fast_arcs=fast_arcs)
     return sensors / "optical.jsonl"
 
 
@@ -267,7 +267,7 @@ def run(
         dest = stage / "publish"
         dest.mkdir()
         if pixels:
-            optical = detect(pixels, assets, stage)
+            optical = detect(pixels, assets, stage, fast_arcs=experimental_endings)
             if fingerprints != {
                 name: sha(stage / "pixels" / name) for name in fingerprints
             }:

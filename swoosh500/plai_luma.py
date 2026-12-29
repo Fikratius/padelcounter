@@ -5,9 +5,9 @@ temporal differences and displacement. At inference no original view, renderer
 truth, timing of rallies or identity of the receiver is available.
 """
 import argparse
+import json
 from collections import deque
 from concurrent.futures import ProcessPoolExecutor
-import json
 from pathlib import Path
 
 import cv2
@@ -19,8 +19,8 @@ COUNT = 56
 
 
 def training_clip(args):
-    from benchmark.twin.render import render_episode
     from benchmark.twin.physics import KINDS, make_episode
+    from benchmark.twin.render import render_episode
     i, root = args
     cv2.setNumThreads(1)
     clip = make_episode(FIRST+i, KINDS[i%len(KINDS)], 100)
@@ -152,7 +152,7 @@ def channel(args):
 
 def predict(root, archive, out, workers=4):
     from .plai_quartet import FILES
-    if root.name!='pixels' or set(p.name for p in root.iterdir())!=set(FILES):
+    if root.name!='pixels' or {p.name for p in root.iterdir()}!=set(FILES):
         raise ValueError('Pass isolated pixel input')
     model=learn(archive)
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -187,13 +187,16 @@ def supplement(record, meta, extra):
     return dict(record, frames=merged.tolist(), lumaAdditions=int(additions.sum()))
 
 
-def merge(sensors, detections, output):
+def merge(sensors, detections, output, *, fast_arcs=False):
     import shutil
     import subprocess
+
     from .plai_rig_pixels import ROOT
     meta = json.loads((sensors/'pixels'/'video.json').read_bytes())
     record = json.loads((sensors/'tracks.jsonl').read_bytes())
     result = supplement(record, meta, np.load(detections, allow_pickle=False))
+    if fast_arcs:
+        result['fastArcSupport'] = True
     with (sensors/'optical.jsonl').open() as src:
         start = json.loads(next(src))['start']
     if not np.isfinite(start) or start < 0:
