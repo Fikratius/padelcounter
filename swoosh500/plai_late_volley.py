@@ -75,10 +75,114 @@ def _overhead(rows, side):
     return False
 
 
+def _high_return(tape, event):
+    """A rising exit followed by a descending stereo reply contradicts quiet."""
+    if event.get("evidence") != "quiet_after_exchange" or any(
+        event.get(k)
+        for k in (
+            "manual",
+            "confirmed",
+            "scoreEligible",
+            "impact",
+            "serve",
+            "weakServe",
+        )
+    ):
+        return
+    t = event["t"]
+    n = bisect_right(tape.ready, event["availableAt"])
+    if not n or not t + 1 <= tape.times[n - 1] < t + 4:
+        return
+    up = tape.through(t - 0.25, t)[-4:]
+    if (
+        len(up) < 4
+        or up[-1].t < t - 0.05
+        or up[-1].pitch < 30
+        or up[-1].pitch - up[0].pitch < 10
+        or any(
+            a.side != b.side or a.pitch >= b.pitch or b.t - a.t > 0.07
+            for a, b in pairwise(up)
+        )
+    ):
+        return
+    side = up[-1].side
+    late = [p for p in tape.through(t, tape.times[n - 1]) if p.t > t]
+    if any(p.side != side for p in late):
+        return
+    for a, b in pairwise(late):
+        if (
+            a.t - t > 0.5
+            and b.t - a.t < 0.1
+            and a.depth > 0
+            and b.depth - a.depth > 3 * (b.t - a.t)
+            and a.height > b.height > 1.2
+            and a.pitch > b.pitch > 5
+            and abs(b.az - a.az) < 10
+        ):
+            return b
+
+
+def _ground_trace(tape, reply, end):
+    """A steep downwards view bounds range even without a second camera.
+
+    At 25 degrees below horizontal, the horizontal range above
+    the floor is at most 1.7 m for a 0.76 m lens. Require lateral motion there, then quiet.
+    The observation time is provisional, not the inferred time of impact.
+    """
+    later = [p for p in tape.through(reply.t, end) if p.t > reply.t]
+    groups = [g for g in bursts(later) if len(g) >= 3]
+    if len(groups) != 1 or any(p.side != reply.side or p.pitch > 5 for p in later):
+        return
+    low = groups[0]
+    if (
+        not 0.25 <= low[0].t - reply.t <= 1.5
+        or end - low[-1].t < 0.8
+        or low[-1].t - low[0].t < 0.08
+        or len(low) < 4
+        or max(p.pitch for p in low) > -25
+        or any(p.depth > 2 for p in low)
+        or abs(low[-1].az - low[0].az) < 6
+    ):
+        return
+    direction = low[-1].az - low[0].az
+    if all(
+        b.t - a.t <= 0.08 and (b.az - a.az) * direction > 0 for a, b in pairwise(low)
+    ):
+        return low[0].t
+
+
 def filter_volley(tape, calls, removed):
     """Delay both outcomes. A truncated observation window never awards a point."""
     pending, rejected = [], list(removed)
     for event in calls:
+        reply = _high_return(tape, event)
+        if reply is not None:
+            end = event["t"] + 4
+            at = tape.release(end)
+            when = _ground_trace(tape, reply, end) if at is not None else None
+            late = dict(
+                event,
+                initialDeadline=event["availableAt"],
+                availableAt=tape.ready[-1] if at is None else at,
+            )
+            if when is None:
+                rejected.append(
+                    dict(late, reason="rally_continues", check="late_descending_reply")
+                )
+            else:
+                pending.append(
+                    (
+                        at,
+                        True,
+                        dict(
+                            late,
+                            t=when,
+                            initialEnd=event["t"],
+                            evidence="low_trace_after_reply",
+                        ),
+                    )
+                )
+            continue
         candidate = _arrival(tape, event)
         if candidate:
             side, through = candidate

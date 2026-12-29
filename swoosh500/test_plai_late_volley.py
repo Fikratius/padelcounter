@@ -103,3 +103,74 @@ class LateVolleyTest(unittest.TestCase):
             self.assertEqual(
                 filter_volley(tape(rows + high + across), [e, later], [])[0], [later]
             )
+
+
+class LateGroundTest(unittest.TestCase):
+    @staticmethod
+    def exchange(side):
+        up = [Bearing(2 - i / 30, side, 16, 37 - 5 * i) for i in reversed(range(4))]
+        reply = [
+            Bearing(3.5, side, 18, 21, 3, 1, 2),
+            Bearing(3.55, side, 20, 16, 3.5, 1.3, 1.8),
+        ]
+        ground = [Bearing(4.5 + i / 30, side, 25 - 3 * i, -30 - i) for i in range(4)]
+        event = {
+            "evidence": "quiet_after_exchange",
+            "t": 2.0,
+            "side": "near" if side > 0 else "far",
+            "availableAt": 4.8,
+        }
+        return event, up, reply, ground
+
+    def test_delay_changes_event_and_publication_only_with_low_trace(self):
+        for side in (-1, 1):
+            e, up, reply, ground = self.exchange(side)
+            kept, removed = filter_volley(tape(up + reply + ground), [e], [])
+            self.assertFalse(removed)
+            self.assertEqual(
+                kept,
+                [
+                    dict(
+                        e,
+                        t=4.5,
+                        initialEnd=2,
+                        initialDeadline=4.8,
+                        availableAt=6.2,
+                        evidence="low_trace_after_reply",
+                    )
+                ],
+            )
+            for alternative in (
+                [],
+                ground[:3],
+                [replace(p, pitch=-10) for p in ground],
+                ground + [Bearing(5, -side, 10, 8)],
+            ):
+                kept, removed = filter_volley(tape(up + reply + alternative), [e], [])
+                self.assertFalse(kept)
+                self.assertEqual(removed[0]["check"], "late_descending_reply")
+
+    def test_eof_and_unreleased_evidence(self):
+        e, up, reply, ground = self.exchange(1)
+        rows = up + reply + ground
+        self.assertFalse(filter_volley(tape(rows, 5.9), [e], [])[0])
+        later = rows + [Bearing(6.1, -1, 10, 10)]
+        self.assertEqual(
+            filter_volley(tape(rows), [e], []), filter_volley(tape(later), [e], [])
+        )
+        for early in [
+            dict(e, availableAt=3.7),
+            dict(e, confirmed=True),
+            dict(e, manual=True),
+        ]:
+            self.assertEqual(filter_volley(tape(rows), [early], []), ([early], []))
+        self.assertEqual(
+            filter_volley(tape(up + reply[:1] + ground), [e], []), ([e], [])
+        )
+
+    def test_delayed_proposal_cannot_backdate_an_award(self):
+        e, up, reply, ground = self.exchange(-1)
+        intervening = {"t": 4.8, "availableAt": 5.7, "evidence": "observed"}
+        kept, removed = filter_volley(tape(up + reply + ground), [e, intervening], [])
+        self.assertEqual(kept, [intervening])
+        self.assertEqual(removed[0]["reason"], "same_exchange")
