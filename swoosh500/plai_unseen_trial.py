@@ -1,0 +1,151 @@
+"""Reconstruct, render and score a pinned private 30 Hz review window.
+
+The launch accepts static camera marks and previously seen intake receipts.
+No labels or scoreboard input. Persist a forecast and hashes for later review.
+"""
+
+import argparse
+import json
+import math
+import tempfile
+from pathlib import Path
+
+from . import plai_native_scene, plai_quartet, swoosh
+from .plai_unseen_review import SECONDS, candidates
+
+CATALOG = Path(__file__).parent / "kaggle/plai-ten-v2/catalog.json"
+
+
+def _hash(value):
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(c in "0123456789abcdef" for c in value)
+    )
+
+
+def validate(report, catalog, earlier, masked):
+    """Enforce the planned sample and reject an exact duplicate under a new ID."""
+    after = report["after"]
+    seen = report["seen"]
+    order = candidates(catalog, after, seen)
+    attempts = report["attempts"]
+    if (
+        not isinstance(attempts, list)
+        or not attempts
+        or order != report["order"]
+        or [a["source"] for a in attempts] != order[: len(attempts)]
+        or attempts[-1] != {"source": report["source"], "status": "sampled"}
+        or any(
+            a["status"] not in {"duration", "unavailable", "invalid_media"}
+            for a in attempts[:-1]
+        )
+        or sum(a["status"] != "duration" for a in attempts) > 2
+    ):
+        raise ValueError("Inconsistent source queue")
+    if (
+        any(
+            report.get(k) is not False
+            for k in ("training", "automaticLabels", "audioUsed")
+        )
+        or any(
+            report.get(k) is not True
+            for k in ("wallMasked", "overlayMasked", "downloaded")
+        )
+        or report["fps"] != 30
+        or report["frames"] != 30 * SECONDS
+        or not 750 <= report["seconds"] <= 12000
+        or not 0 <= report["first"] - int(0.20 * report["seconds"]) <= 0.04
+        or not math.isclose(report["end"] - report["first"], SECONDS, abs_tol=1e-6)
+        or not _hash(report["videoSha256"])
+        or report["maskedSha256"] != masked
+    ):
+        raise ValueError("Unexpected masked recording or clock")
+    for previous in earlier:
+        if not _hash(previous["videoSha256"]):
+            raise ValueError("Missing previous source digest")
+        if (
+            previous["source"] == report["source"]
+            or previous["videoSha256"] == report["videoSha256"]
+            or previous.get("maskedSha256") == masked
+        ):
+            raise ValueError("Previously reviewed recording")
+
+
+def run(intake, video, model, marks, assets, output, *, previous=()):
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    sources = [intake, video, marks, model, *previous]
+    pins = [swoosh.sha(path) for path in sources]
+    info = json.loads(intake.read_bytes())
+    validate(
+        info,
+        json.loads(CATALOG.read_bytes()),
+        [json.loads(p.read_bytes()) for p in previous],
+        pins[1],
+    )
+    cfg = json.loads(marks.read_bytes())
+    if cfg["videoSha256"] != pins[1] or cfg["appearanceSha256"] != pins[3]:
+        raise ValueError("Review or appearance pin has changed")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".trial-") as tmp:
+        work = Path(tmp)
+        stage = work / "trial"
+        stage.mkdir()
+        scene = stage / "scene.json"
+        coverage = plai_native_scene.run(video, model, marks, scene)
+        if coverage["frames"] != info["frames"]:
+            raise ValueError("Reconstruction does not cover the planned window")
+        print("Reconstructed", coverage, flush=True)
+        render = work / "render"
+        plai_quartet.render(scene, render)
+        lens = json.loads((render / "render.json").read_bytes())
+        if lens["frames"] != info["frames"] or lens["scene"] != swoosh.sha(scene):
+            raise ValueError("Rendering clock or scene changed")
+        print("Rendered", lens["frames"], flush=True)
+        result = stage / "forecast"
+        summary = swoosh.run(
+            assets, result, pixels=render / "pixels", temporal_depth=True
+        )
+        if (
+            summary["inputs"] != lens["outputs"]
+            or summary["audioUsed"] is not False
+            or summary["scoreEligible"] is not False
+            or summary["simulated"] is not True
+            or summary["start"] != 0
+            or abs(summary["end"] - SECONDS) > 1e-6
+            or [swoosh.sha(path) for path in sources] != pins
+        ):
+            raise ValueError("Forecast inputs changed or clock truncated")
+        journals = {
+            k: swoosh.sha(result / k)
+            for k in ("optical.jsonl", "events.jsonl", "score.jsonl", "summary.json")
+        }
+        if (
+            journals["events.jsonl"] != summary["forecastSha256"]
+            or journals["score.jsonl"] != summary["scoreSha256"]
+        ):
+            raise ValueError("Forecast journal changed")
+        seal = {
+            "source": info["source"],
+            "intake": pins[0],
+            "masked": pins[1],
+            "marks": pins[2],
+            "appearance": pins[3],
+            "previous": pins[4:],
+            "render": lens,
+            "forecast": journals,
+        }
+        (stage / "seal.json").write_text(json.dumps(seal, indent=2))
+        if output.exists() or output.is_symlink():
+            raise FileExistsError(output)
+        stage.rename(output)
+        return seal
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for argument in ("intake", "video", "model", "marks", "assets", "output"):
+        cli.add_argument(argument, type=Path)
+    cli.add_argument("--previous", action="append", default=[], type=Path)
+    print(json.dumps(run(**vars(cli.parse_args()))))

@@ -9,7 +9,10 @@ from .plai_display import Display
 
 # Local descriptions only. Do not forward arbitrary input text to the replay.
 PHASE_NOTES = {
-    ("point", "interrupted_wide_cross"): "После перелёта у стойки мяч отклонился внутрь корта. Возможно касание ограждения до пола.",
+    (
+        "point",
+        "interrupted_wide_cross",
+    ): "После перелёта у стойки мяч отклонился внутрь корта. Возможно касание ограждения до пола.",
     (
         "point",
         "late_corner_rebound",
@@ -126,7 +129,22 @@ PHASE_NOTES = {
     ("rally", "rally_continues"): "Виден ответный удар. Игра продолжается.",
     ("rally", "observed_transfer"): "Мяч перешёл на другую сторону.",
     ("settling", "await_reply"): "Ждём продолжения полёта.",
-    ("point", "projected_side_rebound"): "По полёту у стойки мяч мог коснуться боковой стены до пола.",
+    (
+        "point",
+        "stalled_near_net",
+    ): "После снижения у сетки мяч почти остановился. Ответа не видно.",
+    (
+        "point",
+        "own_half_lift",
+    ): "Высокий удар предположительно закончился на своей половине.",
+    (
+        "point",
+        "wide_fade",
+    ): "Мяч ушёл к стойке и пропал. Возможное окончание по направлению полёта.",
+    (
+        "point",
+        "projected_side_rebound",
+    ): "По полёту у стойки мяч мог коснуться боковой стены до пола.",
     ("point", "deep_lob_exit"): "Свеча ушла глубоко. Возможен аут.",
     ("point", "steep_net_drop"): "Мяч резко опустился у сетки. Ответ не виден.",
     ("point", "return_below_tape"): "Низкий возврат к сетке. Перелёт не виден.",
@@ -145,11 +163,23 @@ def _clock(t):
     return t
 
 
-def render(events, phases, scores, start, end, change_ends, *, swaps=None, provisional_end=False) -> str:
+def render(
+    events,
+    phases,
+    scores,
+    start,
+    end,
+    change_ends,
+    *,
+    swaps=None,
+    provisional_end=False,
+) -> str:
     """Bind one Display snapshot to each decision at its publication time."""
     if _clock(start) > _clock(end) or len(events) != len(scores):
         raise ValueError("Invalid replay bounds or score count")
-    display = Display(golden=True, change_ends=change_ends, provisional_end=provisional_end)
+    display = Display(
+        golden=True, change_ends=change_ends, provisional_end=provisional_end
+    )
     data = {
         "start": start,
         "end": end,

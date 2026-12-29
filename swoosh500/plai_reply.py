@@ -22,6 +22,7 @@ from .plai_detached import reconsider
 from .plai_exchange_tail import recover as exchange_tail
 from .plai_finish import high_exit, short_finish, stranded, wide_cross
 from .plai_glint import relink
+from .plai_hidden_wall import recover as hidden_wall
 from .plai_identity import Identity
 from .plai_lob_track import recover as lob_recover
 from .plai_low_exit import recover as low_exit
@@ -31,12 +32,14 @@ from .plai_post_drop import recover as post_recover
 from .plai_post_rebound import recover as post_rebound
 from .plai_quiet_tail import recover as quiet_tail
 from .plai_reception import airborne_loss, reception
+from .plai_repeat_serve import filter_replays
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
 from .plai_short_overhead import recover as short_overhead
 from .plai_spare_ball import filter_spares
 from .plai_stereo_plane import recover as stereo_recover
+from .plai_terminal_gap import recover as terminal_gap
 from .plai_two_drops import recover as two_drops
 from .plai_wall_return import wall_return
 
@@ -196,6 +199,19 @@ def _prefer_tracked_lob(candidates):
     return ordered
 
 
+def _early_exchange(event):
+    """Allow a high reply to come back into view after several crossings."""
+    return (
+        rig_input.simulated()
+        and event["evidence"] == "low_after_return"
+        and event.get("early")
+        and event.get("halves", 0) >= 4
+        and not any(
+            event.get(k) for k in ("serve", "weakServe", "confirmed", "scoreEligible")
+        )
+    )
+
+
 def resolve(tape, events, extra, excluded, *, wait_for_reply=False):
     pending = []
     removed = list(excluded)
@@ -203,7 +219,7 @@ def resolve(tape, events, extra, excluded, *, wait_for_reply=False):
     for q in events:
         e, reason = guard(tape, q, previous)
         previous = q["t"]
-        if wait_for_reply and e and not reason:
+        if e and not reason and (wait_for_reply or _early_exchange(e)):
             e, reason = late_reply(tape, e)
         if reason:
             removed.append(dict(e, reason=reason))
@@ -266,6 +282,8 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
         ]
         calls, removed = _merge(events, extra, list(excluded))
         return _publish(dest, summary, identity, tape, calls, removed)
+    virtual = rig_input.simulated()
+    extra_ends = [*terminal_gap(tape), *hidden_wall(optical, tape)] if virtual else []
     proposals = sorted(
         [
             *wide(tape),
@@ -288,6 +306,7 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
             *low_exit(linked),
             *post_rebound(linked),
             *quiet_tail(linked),
+            *extra_ends,
         ],
         key=lambda q: q["availableAt"],
     )
@@ -300,11 +319,11 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     calls = [reconsider(tape, event) for event in calls]
     calls = plai_wall_review.recheck(optical, tape, calls)
     calls = [plai_wall_seam.reconsider(tape, e) for e in calls]
-    virtual = rig_input.simulated()
     calls, removed = filter_spares(tape, calls, removed, check_repeats=virtual)
     if virtual:
         calls, removed = review_post_gaps(optical, tape, calls, removed)
         calls = plai_wall_arrival.recheck(optical, tape, calls)
+        calls, removed = filter_replays(tape, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 

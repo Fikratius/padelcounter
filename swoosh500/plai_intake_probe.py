@@ -167,7 +167,7 @@ def main(root, catalog):
         json.dump(report,f,allow_nan=False)
 
 
-def notebook(*, native_review=None):
+def notebook(*, native_review=None, unseen=None):
     # Build a self-contained private CPU notebook without any credentials.
     root = Path(__file__).resolve().parents[1]
     catalog = json.loads((root/'swoosh500/kaggle/plai-ten-v2/catalog.json').read_text())
@@ -181,6 +181,14 @@ for module,package in [('av','av==19.1.0'),('cv2','opencv-python-headless')]:
     if importlib.util.find_spec(module) is None: requirements.append(package)
 subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--no-cache-dir','--disable-pip-version-check','-q',*requirements],check=True,timeout=180)
 """
+    if unseen is not None:
+        if native_review is not None:
+            raise ValueError('Choose a single review mode')
+        from .plai_unseen_review import candidates
+        after, seen = unseen
+        candidates(catalog, after, seen)
+        files.extend(['swoosh500/plai_native_review.py', 'swoosh500/plai_unseen_review.py'])
+        code = code.replace("One masked sample per Dubai day.", "One new masked 180 s window at 30 Hz.")
     if native_review is not None:
         files.append('swoosh500/plai_native_review.py')
         code = code.replace("One masked sample per Dubai day.", "One short recording at 30 Hz.")
@@ -201,6 +209,9 @@ subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--no-
     if native_review is not None:
         source, pin = native_review
         call = f"from swoosh500.plai_native_review import run, Path;run(Path('/kaggle/working'),{source!r},{pin!r},"
+        code = code.replace("from swoosh500.plai_intake_probe import main, Path;main(Path('/kaggle/working'),",call)
+    if unseen is not None:
+        call = f"from swoosh500.plai_unseen_review import run, Path;run(Path('/kaggle/working'),{after!r},{list(seen)!r},"
         code = code.replace("from swoosh500.plai_intake_probe import main, Path;main(Path('/kaggle/working'),",call)
     return dict(cells=[dict(cell_type='code',execution_count=None,metadata={},outputs=[],
                             source=code.splitlines(True))],

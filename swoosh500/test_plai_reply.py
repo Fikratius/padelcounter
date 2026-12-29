@@ -90,6 +90,31 @@ class ReplyTests(unittest.TestCase):
         hit = dict(self.e, evidence="glass_before_floor")
         self.assertEqual(late_reply(tape([]), hit), (hit, None))
 
+    def test_only_weak_early_exchange_waits_for_a_late_lob(self):
+        from .rig_input import acquisition
+
+        e = dict(self.e, evidence="low_after_return", early=True, halves=4)
+        kept, held = resolve(tape([]), [e], [], [])
+        self.assertFalse(held)
+        self.assertEqual(kept[0]["initialDeadline"], e["availableAt"])
+        self.assertAlmostEqual(kept[0]["availableAt"], 6.9)
+        self.assertEqual(resolve(tape([], through=6.5), [e], [], []), ([], []))
+        reply = tape(flight(6.1, 8, 1, 32, 4))
+        kept, held = resolve(reply, [e], [], [])
+        self.assertFalse(kept)
+        self.assertEqual(held[0]["reason"], "rally_continues")
+        for flag in (
+            {"halves": 3},
+            {"early": False},
+            {"serve": True},
+            {"confirmed": True},
+            {"scoreEligible": True},
+        ):
+            event = dict(e, **flag)
+            self.assertEqual(resolve(reply, [event], [], []), ([event], []))
+        with acquisition("bench"):
+            self.assertEqual(resolve(reply, [e], [], []), ([e], []))
+
     def test_feed_and_duplicate(self):
         record = tape(self.crossing + self.skid)
         [event] = list(wide(record))
