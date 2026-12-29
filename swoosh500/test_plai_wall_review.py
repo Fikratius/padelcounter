@@ -68,3 +68,43 @@ class WallTest(unittest.TestCase):
             ):
                 original = {**q, **extra}
                 self.assertIs(review(rows, rays, original), original)
+
+    def test_sparse_receiver_with_late_reappearance(self):
+        for side in (-1, 1):
+            for lateral in (True, False):
+                for fps in (30, 50):
+                    rows, rays, q = shot(side, lateral, fps=fps)
+                    prior = [p for p in rows if p.side != side]
+                    rec = [p for p in rows if p.side == side]
+                    visible = prior + rec[:3] + rec[-2:]
+                    usable = {p.t: rays[p.t] for p in visible}
+                    a = review(visible, usable, q)
+                    self.assertEqual(a["side"], winner(-side))
+                    self.assertEqual(a["wallMethod"], "crossing-prefixes")
+                    self.assertGreaterEqual(a["wallFitCount"], 18)
+                    self.assertEqual(a["availableAt"], q["availableAt"])
+                    self.assertNotIn("wallMethod", q)
+                    # One prefix length cannot establish a robust contact.
+                    self.assertIs(review(prior[-4:] + rec[:3] + rec[-2:], usable, q), q)
+                    self.assertIs(review(prior + rec[:1] + rec[-2:], usable, q), q)
+
+    def test_sparse_ball_lands_first(self):
+        for side in (-1, 1):
+            for fps in (30, 50):
+                rows, rays, q = shot(side, False, height=1.15, fps=fps)
+                prior = [p for p in rows if p.side != side]
+                rec = [p for p in rows if p.side == side]
+                visible = prior + rec[:3] + rec[-2:]
+                self.assertIs(review(visible, rays, q), q)
+
+    def test_one_sided_or_contradictory_cuts_cannot_vote(self):
+        from .plai_wall_review import _consensus
+
+        _, _, q = shot(1, True)
+        fits = [("side_before_floor", 1.32, 1.2)] * 3
+        for sizes in [[(2, i) for i in range(6)], [(i, 4) for i in range(6)]]:
+            pool = [(n, m, fits) for n, m in sizes]
+            self.assertIs(_consensus(pool, 1, q, True), q)
+        pool = [(n, m, fits) for n in (2, 3, 4) for m in (4, 7)]
+        for bad in [("glass_before_floor", 1.32, 1.2), ("side_before_floor", 1.8, 0.8)]:
+            self.assertIs(_consensus([*pool, (5, 8, [bad] * 3)], 1, q, True), q)
