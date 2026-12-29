@@ -189,6 +189,49 @@ def _points(cam, k, vy, seq, fall):
     return edits
 
 
+def _unambiguous(candidates):
+    """Compare competing falls as well as competing fits for a single fall.
+
+    A second ball can stop elsewhere in the mesh in the same frames. If
+    nearly equal fits disagree about the approaching half, reject the
+    entire overlap, including weaker fits from neighbouring drop ticks.
+    """
+    group = []
+    last = -1
+    for item in sorted(candidates, key=lambda c: min(c[3])):
+        if min(item[3]) > last and group:
+            yield from _consistent(group)
+            group = []
+        group.append(item)
+        last = max(last, max(item[4]))
+    if group:
+        yield from _consistent(group)
+
+
+def _consistent(group):
+    score, _, vy, _, _ = max(group, key=lambda c: c[0])
+    if any(c[2] * vy < 0 and c[0] > score - 2 for c in group):
+        return
+    # Do not let a rejected high-quality fit fall back to the other side.
+    yield from (c for c in group if c[2] * vy > 0)
+
+
+def _player_track(cam, current, people, anchors):
+    """Only displace one coherent track with majority support on a player."""
+    if len(anchors) < 3:
+        return False
+    for i, j in itertools.pairwise(sorted(anchors)):
+        dt = j - i
+        if (
+            dt > 3
+            or np.linalg.norm(np.asarray(current[i][1]) - current[j][1])
+            > 0.3 + 1.5 * dt
+        ):
+            return False
+    matches = sum(_player_ray(cam, current, people, i) for i in anchors)
+    return matches >= 3 and matches * 2 > len(anchors)
+
+
 def refine(cam, scene, frames, people):
     """Re-rank real source spots. Preserve unsupported gaps and unrelated tracks."""
     current = scene["positions"]
@@ -203,22 +246,24 @@ def refine(cam, scene, frames, people):
         proposals = sorted(_incoming(rows, cam, k, fall), key=lambda q: -q[0])
         if not proposals or proposals[0][0] < 11:
             continue
-        score, _, vy, _, _ = proposals[0]
-        if any(p[2] * vy < 0 and p[0] > score - 2 for p in proposals):
-            continue
-        candidates.append(proposals[0])
+        best = proposals[0]
+        candidates.append(best)
+        # All fits from a single fall overlap at the same drop tick.
+        other = next((q for q in proposals if q[2] * best[2] < 0), None)
+        if other and other[0] > best[0] - 2:
+            candidates.append(other)
     used = set()
     removed = 0
-    for score, k, vy, seq, fall in sorted(candidates, key=lambda q: -q[0]):
+    for score, k, vy, seq, fall in sorted(
+        _unambiguous(candidates), key=lambda q: -q[0]
+    ):
         if used.intersection(range(min(seq), max(fall) + 1)):
             continue
         edits = _points(cam, k, vy, seq, fall)
         if len(edits) < len(seq) + 4:
             continue
         anchors = [i for i in edits if tags[i] == "gravity_anchor"]
-        if anchors and sum(_player_ray(cam, current, people, i) for i in anchors) < max(
-            3, 0.3 * len(anchors)
-        ):
+        if anchors and not _player_track(cam, current, people, anchors):
             continue
         # Reject a splice into another reliable arc. A short, incompatible
         # prior on the same player can be removed only with body support.

@@ -38,6 +38,16 @@ class MeshCutoffTests(unittest.TestCase):
                 list(recover(tape(rows + [Bearing(4.1, side, 1, 24)]))), [event]
             )
 
+    def test_mono_tail_cannot_jump_away_from_the_stereo_flight(self):
+        for side in (-1, 1):
+            rows = rally(side)
+            for changed in [{"az": -72}, {"pitch": 50}]:
+                bad = rows[:-1] + [replace(rows[-1], **changed)]
+                self.assertFalse(list(recover(tape(bad))))
+            # A second compatible ray must not conceal an earlier switch.
+            broken = replace(rows[-1], t=1.99, az=75)
+            self.assertFalse(list(recover(tape(rows + [broken]))))
+
     def test_veto_crossback_and_sustained_later_activity(self):
         rows = rally(1)
         brief = [Bearing(3.2 + i / 30, -1, 21, 4) for i in range(4)]

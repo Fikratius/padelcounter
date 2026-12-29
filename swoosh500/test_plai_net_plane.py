@@ -6,7 +6,7 @@ from .plai_flash_scene import Camera, project
 from .plai_net_plane import refine
 
 
-def synthetic(vy=-12, vx=4, crossing=False, stop=True):
+def synthetic(vy=-12, vx=4, crossing=False, stop=True, x=5):
     cam = Camera(
         {
             "C": [5, 0, 4],
@@ -21,13 +21,13 @@ def synthetic(vy=-12, vx=4, crossing=False, stop=True):
         if i <= 0 or crossing:
             xyz.append(
                 [
-                    5 + vx * t,
+                    x + vx * t,
                     10 + vy * t,
                     (1.6 if crossing else 0.66) - 2.2 * t - 4.905 * t**2,
                 ]
             )
         else:
-            xyz.append([5 + (0.1 if stop else vx) * t, 10, 0.66 - 0.066 * i])
+            xyz.append([x + (0.1 if stop else vx) * t, 10, 0.66 - 0.066 * i])
     spots = [[(x, y, 0.8)] for x, y in project(cam, np.array(xyz))]
     scene = {
         "positions": [[i / 30, None] for i in range(len(xyz))],
@@ -78,6 +78,23 @@ class NetPlane(unittest.TestCase):
         self.assertFalse(refine(cam, scene, spots, [[0.2, [[7, 6]]]]))
         self.assertTrue(refine(cam, scene, spots, [[0.2, [[3, 6]]]]))
         self.assertEqual(scene["coverage"]["gravityAnchors"], 0)
+
+    def test_two_opposing_falls_at_separate_locations_are_ambiguous(self):
+        for order in (1, -1):
+            cam, scene, left = synthetic(-9, x=4.2)
+            _, _, right = synthetic(9, x=5.8)
+            spots = [(a + b)[::order] for a, b in zip(left, right, strict=True)]
+            self.assertFalse(refine(cam, scene, spots, []))
+            self.assertEqual(scene["coverage"]["renderedPositions"], 0)
+
+    def test_player_cannot_displace_an_independent_gravity_track(self):
+        for count, offset in ((3, 4), (5, 4), (3, 1)):
+            cam, scene, spots = synthetic()
+            for i in range(3, 10):
+                scene["positions"][i][1] = [3 if i < 3 + count else 3 + offset, 6, 1.5]
+                scene["provenance"][i] = "gravity_anchor"
+            self.assertFalse(refine(cam, scene, spots, [[0.2, [[3, 6]]]]))
+            self.assertEqual(scene["coverage"]["gravityAnchors"], 7)
 
     def test_misaligned_source(self):
         cam, scene, spots = synthetic()

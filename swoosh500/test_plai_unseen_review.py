@@ -66,6 +66,54 @@ class UnseenReview(TestCase):
             for key in ("audioUsed", "automaticLabels", "training"):
                 self.assertIs(report[key], False)
 
+    def test_exposure_excludes_displays_and_row_padding(self):
+        import numpy as np
+
+        raw = np.full((540, 992), 255, dtype=np.uint8)
+        raw[168:, :960] = 28
+        frame = SimpleNamespace(
+            width=960,
+            height=540,
+            planes=[type("Plane", (bytearray,), {"line_size": 992})(raw.tobytes())],
+        )
+        self.assertFalse(review.exposed(frame))
+        # A stationary court is also valid. Do not select by player motion.
+        raw[300:310, :960] = 170
+        frame.planes[0][:] = raw.tobytes()
+        self.assertTrue(review.exposed(frame))
+
+    def test_black_window_advances_to_next_source_without_moving_offset(self):
+        def extract(video, movie, seconds):
+            movie.write_bytes(b"private")
+            if len(attempts) == 0:
+                attempts.append(seconds)
+                raise review.DarkWindow
+            return {"exposedSamples": 1}
+
+        attempts = []
+        with (
+            TemporaryDirectory() as td,
+            patch.object(review, "eligible", return_value=True),
+            patch.object(review, "receive", return_value=True),
+            patch.object(review, "silent_copy"),
+            patch.object(review, "inspect", return_value={"seconds": 1400}),
+            patch.object(review, "extract", side_effect=extract),
+        ):
+            root = Path(td)
+            review.run(root, CATALOG[14], [], CATALOG)
+            report = json.loads((root / "unseen.json").read_text())
+            self.assertEqual(
+                report["attempts"][0],
+                {
+                    "source": CATALOG[15],
+                    "status": "invalid_media",
+                    "error": "DarkWindow",
+                },
+            )
+            self.assertEqual(report["source"], CATALOG[16])
+            self.assertEqual(len(list(root.glob("*.mp4"))), 1)
+            self.assertEqual(report["exposedSamples"], 1)
+
     def test_bounded_failure_and_notebook_payload(self):
         with (
             TemporaryDirectory() as td,

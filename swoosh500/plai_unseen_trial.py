@@ -30,6 +30,10 @@ def validate(report, catalog, earlier, masked):
     seen = report["seen"]
     order = candidates(catalog, after, seen)
     attempts = report["attempts"]
+    if "exposedSamples" in report:
+        count = report["exposedSamples"]
+        if type(count) is not int or not 1 <= count <= SECONDS:
+            raise ValueError("Invalid masked exposure sample count")
     if (
         not isinstance(attempts, list)
         or not attempts

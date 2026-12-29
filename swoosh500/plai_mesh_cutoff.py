@@ -1,14 +1,37 @@
 """Tentative net losses when the very last bearings leave the stereo overlap.
 
-Use both a full and a trimmed gravity fit. The close-in monocular tail only
-sets the clock. A fit crossing below tape level cannot certify a contact.
+Use both a full and a trimmed gravity fit. Check each late monocular
+bearing against the projected arc. A fit crossing below tape level cannot certify a contact.
 """
 
 from itertools import pairwise
+from math import atan2, degrees, hypot
 
+from .plai_net_path import HEIGHT
 from .plai_phases import bursts
 from .plai_rig_exchange import winner
-from .plai_stereo_plane import _intercept
+from .plai_stereo_plane import G, _intercept, _state
+
+
+def _compatible_tail(window, last_stereo):
+    """A glint after stereo overlap must not advance the flight clock."""
+    if last_stereo.t == window[-1].t:
+        return True
+    state = _state(window)
+    if not state:
+        return False
+    depth, vx, lateral, vy, height, vz = state
+    for q in window:
+        if q.t <= last_stereo.t:
+            continue
+        dt = q.t - window[-1].t
+        x, y = depth + vx * dt, lateral + vy * dt
+        z = height + vz * dt - G * dt**2 / 2 - HEIGHT
+        az = degrees(atan2(y, x))
+        pitch = degrees(atan2(z, hypot(x, y)))
+        if not (abs(az - q.az) <= 18 and abs(pitch - q.pitch) <= 15):
+            return False
+    return True
 
 
 def _loss(group):
@@ -33,6 +56,7 @@ def _loss(group):
         and abs(whole[1] - trimmed[1]) < 0.05
         and abs(whole[2] - trimmed[2]) < 0.10
         and min(whole[2], trimmed[2]) > 0.12
+        and _compatible_tail(window, stereo[-1])
     ):
         return whole
 

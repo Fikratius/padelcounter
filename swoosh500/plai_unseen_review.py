@@ -57,6 +57,22 @@ def window(frames, start, count):
     raise ValueError("Incomplete excerpt")
 
 
+class DarkWindow(ValueError):
+    """The entire fixed excerpt is effectively black below the display masks."""
+
+
+def exposed(image):
+    """Check luma on the masked, downsized picture, irrespective of motion."""
+    import numpy as np
+
+    plane = image.planes[0]
+    y = np.frombuffer(plane, dtype=np.uint8).reshape(image.height, plane.line_size)
+    # Ignore padding and both display regions. Even a dim, empty court
+    # should show a small fraction of visible lines, walls or playing area.
+    field = y[168:, : image.width]
+    return np.count_nonzero(field >= 60) >= 0.01 * field.size
+
+
 def extract(video, movie, seconds):
     import av
 
@@ -75,18 +91,24 @@ def extract(video, movie, seconds):
         writer = out.add_stream("libx264", rate=30)
         writer.width, writer.height, writer.pix_fmt = 960, 540, "yuv420p"
         writer.options = {"crf": "20", "preset": "veryfast", "threads": "2"}
+        visible = 0
         for n, first, frame in window(src.decode(track), start, 30 * SECONDS):
             image = downsample(frame)
+            if n % 30 == 0:
+                visible += int(exposed(image))
             image.pts = n
             for packet in writer.encode(image):
                 out.mux(packet)
         for packet in writer.encode():
             out.mux(packet)
+    if not visible:
+        raise DarkWindow("No exposed court area in the fixed one-second samples")
     with movie.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     return {
         "first": first,
         "end": first + SECONDS,
+        "exposedSamples": visible,
         "frames": n + 1,
         "fps": 30,
         "overlayMasked": True,
