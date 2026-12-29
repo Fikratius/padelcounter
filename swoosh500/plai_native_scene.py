@@ -15,6 +15,7 @@ import numpy as np
 from . import plai_flash
 from .plai_blue_court import positions
 from .plai_intake_scene import geometry
+from .plai_native_identity import clean, recover
 from .plai_quartet import digest
 from .plai_sparse_recover import stabilize
 from .plai_sparse_scene import _people, _pin
@@ -111,7 +112,7 @@ def observe(path, cam, model):
     return tracks, [[float(t), p] for t, p in zip(ts, stabilize(ts, people))], count
 
 
-def run(video, model, marks, output):
+def run(video, model, marks, output, *, guard_identity=False):
     marks_pin = digest(marks)
     config = json.loads(marks.read_bytes())
     if set(config) != {"marks", "videoSha256", "appearanceSha256"}:
@@ -121,6 +122,11 @@ def run(video, model, marks, output):
     cam, rms = geometry(config["marks"])
     tracks, people, n = observe(video, cam, json.loads(model.read_bytes()))
     scene = positions(cam, tracks, n)
+    if guard_identity:
+        filtered = clean(tracks)
+        skipped = {r["frame"] for r in tracks} - {r["frame"] for r in filtered}
+        alternate = positions(cam, filtered, n) if skipped else scene
+        recover(cam, scene, alternate, skipped)
     scene.update(
         people=people,
         audioUsed=False,
@@ -145,4 +151,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("video", "model", "marks", "output"):
         cli.add_argument(name, type=Path)
+    cli.add_argument(
+        "--guard-identity",
+        action="store_true",
+        help="Offline only. Recover measured neighbours of isolated off-track flashes.",
+    )
     print(json.dumps(run(**vars(cli.parse_args()))))
