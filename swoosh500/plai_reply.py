@@ -330,6 +330,7 @@ def refine(
             plai_oblique,
             plai_rear_flight,
             plai_return_net,
+            plai_side_turn,
         )
         from .plai_wing import recover as deep_ends
 
@@ -341,6 +342,7 @@ def refine(
         extra_ends.extend(plai_flank.recover(tape, optical))
         extra_ends.extend(plai_near_stop.recover(tape, optical))
         extra_ends.extend(plai_rear_flight.recover(tape, optical))
+        extra_ends.extend(plai_side_turn.recover(tape))
     proposals = sorted(
         [
             *wide(tape),
