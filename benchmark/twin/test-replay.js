@@ -141,3 +141,32 @@ for (const [folder, clip, start, side] of [
     assert(row.readyAt<=deadline);
   }
 });
+
+test('opt-in angular acceleration keeps coherent fast exits using only on-time history', () => {
+  function recovered({angles = [-.43, -.23, .09], enabled=true, weak=false,
+                      late=false, duplicate=false, missing=false, fps=30} = {}) {
+    const [video,clocks,tracks]=sample(1,fps);
+    video.width=640;
+    video.height=400;
+    tracks.fastArcSupport=enabled;
+    const lens=video.cameras[3];
+    lens.fx=224;
+    lens.fy=200;
+    const end=missing ? 3 : 2;
+    for (let j=0; j<angles.length; j++) {
+      const x=Math.tan(angles[j]);
+      const u=.5+x*lens.fx*(1+lens.k1*x*x)/video.width;
+      const point=[u, .5, j === 2 && weak ? .85 : .999];
+      tracks.frames[j === 2 ? end : j][3]=duplicate && j===1 ? [point,point] : point;
+    }
+    if (late) clocks[3][1][1]=1/fps+.21;
+    const {device}=buildDevice(video,clocks,tracks,0);
+    assert.equal(device.frames[0].candidates.length,0);
+    return device.frames[end].candidates;
+  }
+  assert.equal(recovered().length,1);
+  assert.equal(recovered({missing:true,angles:[-.56,-.36,.18]}).length,1);
+  for (const bad of [{enabled:false},{weak:true},{late:true},{duplicate:true},{fps:50},
+      {angles:[-.45,-.24,-.77]}, {angles:[-.45,-.41,.05]}, {angles:[-.5,-.3,.28]}])
+    assert.deepEqual(recovered(bad),[],JSON.stringify(bad));
+});

@@ -51,6 +51,32 @@ function calibrationFor(calibration) {
   return (channel,p) => groups[(channel<2?'mesh':'direct')+(p>high?'_high':'')].sigmaPx;
 }
 
+// Near a lens the angular displacement can exceed ANGLE within a single
+// exposure. Require two earlier, on-time observations in that same lens,
+// consistent angular speed and direction, and a strong current detection.
+// No future support or fabricated rays, even across a missing exposure.
+function fastArc(history, ray, i) {
+  if (ray.probability < .97) return false;
+  const prior = [];
+  for (const h of history) {
+    const matches = h.raw.filter(q => q.camera === ray.camera);
+    if (matches.length > 1) return false;
+    if (matches.length === 1) prior.push([h.i, matches[0]]);
+  }
+  if (prior.length < 2) return false;
+  const [[a, first], [b, last]] = prior.slice(-2);
+  if (first.probability < .75 || last.probability < .90 || i-b > 2) return false;
+  // Both arcs share the tangent plane normal to the middle direction.
+  const u = first.direction, v = last.direction, w = ray.direction;
+  const uv = dot(u,v), vw = dot(v,w);
+  const before = Math.acos(Math.min(1,uv))/(b-a);
+  const after = Math.acos(Math.min(1,vw))/(i-b);
+  if (!(before > .07 && after <= .51 && after > .70*before && after < 1.90*before))
+    return false;
+  const tangent = (uv*vw-dot(u,w))/Math.sqrt((1-uv*uv)*(1-vw*vw));
+  return tangent > .96;
+}
+
 function buildDevice(video, clocks, tracks, start, feet = [], calibration=null) {
   const sigma=calibrationFor(calibration);
   const {fps, count, mount, cameras, width, height} = video;
@@ -102,7 +128,9 @@ function buildDevice(video, clocks, tracks, start, feet = [], calibration=null) 
     // deadlines have already elapsed by this frame's release time.
     while (history.length && i - history[0].i > HISTORY * fps) history.shift();
     const candidates = raw.filter(r => history.some(h => h.raw.some(q =>
-      r.side === q.side && dot(r.direction, q.direction) > Math.cos(ANGLE))));
+      r.side === q.side && dot(r.direction, q.direction) > Math.cos(ANGLE))) ||
+      (tracks.fastArcSupport === true && fps === 30 && width === 640 && height === 400 &&
+       raw.filter(q => q.camera === r.camera).length === 1 && fastArc(history, r, i)));
     history.push({i, raw});
     stats.onTimeRays += raw.length;
     stats.isolatedRays += raw.length - candidates.length;
