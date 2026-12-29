@@ -8,7 +8,7 @@ import json
 from bisect import bisect_left, bisect_right
 from collections import Counter
 
-from . import plai_wall_review, plai_wall_seam
+from . import plai_wall_gap, plai_wall_review, plai_wall_seam, rig_input
 from .plai_spare_ball import filter_spares
 from .plai_between import filter_feeds
 from .plai_convergence import recover as convergence
@@ -295,7 +295,21 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     calls = plai_wall_review.recheck(optical, tape, calls)
     calls = [plai_wall_seam.reconsider(tape, e) for e in calls]
     calls, removed = filter_spares(tape, calls, removed)
+    if rig_input.simulated():
+        calls, removed = review_post_gaps(optical, tape, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
+
+
+def review_post_gaps(optical, tape, calls, removed):
+    """Keep the original publication order when a post hides a side rebound."""
+    kept, rejected = [], list(removed)
+    for call in calls:
+        if plai_wall_gap.approaching_post(tape, call):
+            rejected.append(dict(call, reason="rally_continues"))
+        else:
+            kept.append(call)
+    extra = plai_wall_gap.review(optical, tape, removed)
+    return _merge(kept, extra, rejected)
 
 
 def _publish(dest, summary, identity, tape, calls, removed):
