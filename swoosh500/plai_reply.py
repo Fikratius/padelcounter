@@ -150,13 +150,13 @@ def wide(tape):
         }
 
 
-def late_reply(tape, event):
+def late_reply(tape, event, *, high_exit=False):
     """Optionally extend a sparse ending by one second on the release clock.
 
     Wait even when the extra frames are empty. Otherwise the publication
     time itself would reveal whether the next shot is about to arrive.
     """
-    if event["evidence"] not in WEAK | {"quiet_after_exchange"}:
+    if not high_exit and event["evidence"] not in WEAK | {"quiet_after_exchange"}:
         return event, None
     issued = event["availableAt"]
     i = bisect_right(tape.ready, issued) - 1
@@ -272,15 +272,41 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     identity = Identity()
     tape = Tape(optical, identity=identity)
     linked = identity.augment(tape)
-    # Flight mode can latch before player tracking starts. Add only the
-    # angular finishes and retain its ball-only arbitration.
+    # Keep the original latch. Later quartet observations can support
+    # additional calls only at their own publication deadlines.
     if summary["mode"] == "flight":
         extra = [
             e
             for e in (*post_rebound(linked), *quiet_tail(linked))
             if e["availableAt"] >= latched
         ]
-        calls, removed = _merge(events, extra, list(excluded))
+        removed = list(excluded)
+        if rig_input.simulated():
+            from .plai_flight_support import (
+                formations,
+                rising_reply,
+                settled,
+                supplemental,
+            )
+
+            times = list(formations(optical))
+            kept = []
+            for event in events:
+                if settled(times, event["t"]) and rising_reply(tape, event):
+                    removed.append(dict(event, reason="rally_continues"))
+                else:
+                    kept.append(event)
+            events = kept
+            supported = list(supplemental(optical, tape, times, latched))
+            supported, _, _ = gate(optical, supported)
+            supported, removed = resolve(tape, supported, [], removed)
+            supported, removed = filter_feeds(optical, supported, removed)
+            supported, removed = filter_spares(
+                tape, supported, removed, check_repeats=True
+            )
+            supported, removed = filter_replays(tape, supported, removed)
+            extra.extend(supported)
+        calls, removed = _merge(events, extra, removed)
         return _publish(dest, summary, identity, tape, calls, removed)
     virtual = rig_input.simulated()
     extra_ends = [*terminal_gap(tape), *hidden_wall(optical, tape)] if virtual else []
@@ -324,7 +350,39 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
         calls, removed = review_post_gaps(optical, tape, calls, removed)
         calls = plai_wall_arrival.recheck(optical, tape, calls)
         calls, removed = filter_replays(tape, calls, removed)
+        calls, removed = review_lobs(tape, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
+
+
+def review_lobs(tape, calls, removed):
+    """A player stop before a high outgoing ball cannot confirm its ending.
+
+    Check at the final gate so a weaker proposal for the same flight
+    cannot bypass the wait. The height field is the vertical component
+    of a unit direction. 0.5 corresponds to 30 degrees of elevation.
+    """
+    kept, rejected = [], list(removed)
+    for q in calls:
+        if (
+            q["evidence"] == "interrupted_return"
+            and q.get("height", 0) > 0.5
+            and q.get("toward", 0) >= 2
+            and q.get("motionPeak") is not None
+            and q["motionPeak"] < q["t"]
+            and q["availableAt"] - q["t"] < 3
+            and not any(q.get(k) for k in ("confirmed", "scoreEligible", "impact"))
+        ):
+            q, reason = late_reply(tape, q, high_exit=True)
+            if q is None:
+                continue
+            if reason:
+                rejected.append(dict(q, reason=reason))
+                continue
+        if kept and q["availableAt"] <= kept[-1]["availableAt"]:
+            rejected.append(dict(q, reason="same_exchange"))
+        else:
+            kept.append(q)
+    return kept, sorted(rejected, key=lambda e: e["availableAt"])
 
 
 def review_post_gaps(optical, tape, calls, removed):
