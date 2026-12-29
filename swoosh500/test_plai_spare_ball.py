@@ -153,3 +153,100 @@ class DisconnectedFragments(unittest.TestCase):
         )
         self.assertIsNone(check(source + [replace(p, az=-23) for p in target]))
         self.assertIsNone(check(source + arc(1, -1, 12, 6, 2)))
+
+
+class RepeatHandling(unittest.TestCase):
+    def check_pass(self, rows, reason, evidence="lost_flight"):
+        e = call(rows[-1].t, evidence=evidence, start=rows[0].t)
+        tape = Tape(rows)
+        self.assertEqual(filter_spares(tape, [e], []), ([e], []))
+        for flags in (
+            {"scoreEligible": True},
+            {"confirmed": True},
+            {"availableAt": rows[-1].t},
+        ):
+            protected = dict(e, **flags)
+            self.assertEqual(
+                filter_spares(tape, [protected], [], check_repeats=True),
+                ([protected], []),
+            )
+        self.assertEqual(
+            filter_spares(tape, [e], [], check_repeats=True),
+            ([], [dict(e, reason="low_feed", check=reason)]),
+        )
+
+    def test_short_central_toss_from_net_and_deep_attack(self):
+        for side in (-1, 1):
+            first = arc(0, side, 20, 2, 2)
+            mid = [
+                replace(q, pitch=18 + i * 2)
+                for i, q in enumerate(arc(1, side, 20, 2, 2))
+            ]
+            dst = [
+                replace(q, height=2 - i * 0.18, depth=2 + i * 0.25)
+                for i, q in enumerate(arc(2, -side, 5, 2))
+            ]
+            self.check_pass(first + mid + dst, "short_central_toss", "low_after_return")
+            for track in (
+                first + [replace(q, depth=6) for q in mid] + dst,
+                first + mid + [replace(q, depth=q.depth + 4) for q in dst],
+                first + mid + [replace(q, t=q.t - 0.4) for q in dst],
+            ):
+                self.assertIsNone(
+                    handling(track, call(track[-1].t), check_repeats=True)
+                )
+
+    def test_pickup_and_separate_edge_speck_need_held_object(self):
+        held = arc(0, -1, 23, 1, 1.2, n=24)
+        toss = arc(0.9, 1, 12, 2, az=-20)
+        edge = arc(2.4, 1, -12, az=70, n=5)
+        self.check_pass(held + toss + edge, "pickup_by_net", "low_edge_exit")
+        e = call(edge[-1].t, evidence="low_edge_exit")
+        self.assertIsNone(handling(held[:5] + toss + edge, e, check_repeats=True))
+        self.assertIsNone(
+            handling(
+                held + toss + [replace(q, depth=2, height=0.3) for q in edge],
+                e,
+                check_repeats=True,
+            )
+        )
+        self.assertIsNone(
+            handling(
+                held + toss + [replace(q, az=-70) for q in edge], e, check_repeats=True
+            )
+        )
+
+    def test_opposite_lob_and_deep_second_ball(self):
+        for side in (-1, 1):
+            first = arc(0, side, 35, 4, 3)
+            mid = [
+                replace(q, height=2.6 - 0.10 * i)
+                for i, q in enumerate(arc(1, -side, 22, 2))
+            ]
+            dst = [
+                replace(q, height=0.6 + i * 0.06)
+                for i, q in enumerate(arc(2.4, side, 0, 7))
+            ]
+            self.check_pass(first + mid + dst, "separate_rising_ball")
+            for end in (
+                [replace(q, az=i) for i, q in enumerate(dst)],
+                [replace(q, height=0.9) for q in dst],
+            ):
+                self.assertIsNone(
+                    handling(first + mid + end, call(end[-1].t), check_repeats=True)
+                )
+
+    def test_separate_lateral_roll_after_grounded_ball(self):
+        prev = arc(0, 1, 10, 5) + arc(0.85, 1, -5, 6, 0.15)
+        dst = [
+            replace(q, lateral=i * 0.2) for i, q in enumerate(arc(2.5, 1, -3, 6, 0.6))
+        ]
+        self.check_pass(prev + dst, "low_sideways_pass")
+        self.assertIsNone(
+            handling(
+                prev
+                + [replace(q, depth=q.depth + i * 0.25) for i, q in enumerate(dst)],
+                call(dst[-1].t),
+                check_repeats=True,
+            )
+        )

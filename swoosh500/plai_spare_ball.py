@@ -104,13 +104,96 @@ def _disconnected(arcs):
     return None
 
 
-def handling(track, event):
+def _net_pickup(arcs):
+    # A lingering object just above the tape, a short pass, then a detached
+    # monocular speck on the other flank. No flight links the speck to the pass.
+    held, toss, edge = arcs[-3:]
+    a, b = _stereo(held), _stereo(toss)
+    return (
+        held[0].side != toss[0].side == edge[0].side
+        and len(a) >= 4
+        and len(b) >= 4
+        and a[-1].t - a[0].t >= 0.5
+        and max(p.depth for p in a) < 1.5
+        and max(p.pitch for p in held) - min(p.pitch for p in held) < 5
+        and max(p.depth for p in b) < 3
+        and edge[0].t - toss[-1].t > 0.75
+        and not _stereo(edge)
+        and min(abs(p.az) for p in edge) > 60
+        and max(p.pitch for p in edge) < 0
+        and toss[-1].az * edge[0].az < 0
+    )
+
+
+def _repeat_handling(arcs, evidence):
+    """Distinguish multiple loose balls from one short rally near the tape."""
+    if len(arcs) < 3:
+        return None
+    if evidence == "low_edge_exit":
+        return "pickup_by_net" if _net_pickup(arcs) else None
+    if evidence not in ("lost_flight", "low_after_return"):
+        return None
+    first, mid, last = arcs[-3:]
+    a, b, c = map(_stereo, (first, mid, last))
+    if len(a) < 3 or len(b) < 3 or len(c) < 4:
+        return None
+    pause = c[0].t - b[-1].t
+    if first[0].side == mid[0].side == last[0].side:
+        # A grounded ball, then a separate below-net arc travelling across
+        # the same service box. No approach to the net between them.
+        if (
+            pause > 0.75
+            and min(p.depth for p in b + c) > 5
+            and b[-1].height < 0.3
+            and max(p.height for p in c) < 0.9
+            and abs(c[-1].lateral - c[0].lateral) > 1.5
+            and abs(c[-1].depth - c[0].depth) < 1
+        ):
+            return "low_sideways_pass"
+    elif first[0].side == mid[0].side:
+        # Repeated tosses from a compact, high area close to the net and
+        # a slow central transfer. A drive from depth fails this guard.
+        if (
+            pause > 0
+            and (b[-1].depth + c[0].depth) / pause < 7
+            and max(p.depth for p in a + b) < 3
+            and min(p.height for p in a + b) > 1.5
+            and mid[-1].pitch - mid[0].pitch > 10
+            and c[0].height - c[-1].height > 1
+            and max(p.depth for p in c) < 5
+            and max(abs(p.lateral) for p in c) < 1.5
+        ):
+            return "short_central_toss"
+    # A lob is still descending near the net across the court. After a
+    # gap the only remaining track rises nearly vertically near the
+    # baseline on the original side. Do not join it to the first ball.
+    elif (
+        first[0].side == last[0].side
+        and pause > 0.75
+        and first[-1].pitch > 30
+        and b[0].height - b[-1].height > 0.5
+        and min(p.height for p in b) > 1.2
+        and max(p.depth for p in b) < 3
+        and min(p.depth for p in c) > 6
+        and c[0].height < 0.9
+        and c[-1].height - c[0].height > 0.35
+        and max(p.az for p in last) - min(p.az for p in last) < 3
+        and max(p.depth for p in c) - min(p.depth for p in c) < 1.5
+    ):
+        return "separate_rising_ball"
+    return None
+
+
+def handling(track, event, *, check_repeats=False):
     """Test for a detached pickup, lateral toss or short lofted pass."""
     if (
         event.get("confirmed")
         or event.get("scoreEligible")
         or event.get("start") is None
-        or event["evidence"] not in WEAK
+        or (
+            event["evidence"] not in WEAK
+            and not (check_repeats and event["evidence"] == "low_edge_exit")
+        )
     ):
         return None
     arcs = [g for g in bursts(track) if len(g) >= 3]
@@ -119,6 +202,10 @@ def handling(track, event):
     last = arcs[-1]
     if event["t"] - last[-1].t > 0.15:
         return None
+    if check_repeats:
+        repeat = _repeat_handling(arcs, event["evidence"])
+        if repeat or event["evidence"] == "low_edge_exit":
+            return repeat
     reason = _disconnected(arcs)
     if reason:
         return reason
@@ -187,14 +274,14 @@ def handling(track, event):
     return None
 
 
-def filter_spares(tape, calls, excluded):
+def filter_spares(tape, calls, excluded, *, check_repeats=False):
     """Use raw bearings delivered by each deadline and retain the audit trail."""
     kept, removed = [], list(excluded)
     for e in calls:
         i = bisect_right(tape.ready, e["availableAt"])
         end = min(e["t"], tape.times[i - 1]) if i else None
         rows = tape.through(e["t"] - WINDOW, end) if i else []
-        reason = handling(rows, e)
+        reason = handling(rows, e, check_repeats=check_repeats)
         if reason:
             removed.append(dict(e, reason="low_feed", check=reason))
         else:

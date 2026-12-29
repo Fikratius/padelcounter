@@ -8,8 +8,13 @@ import json
 from bisect import bisect_left, bisect_right
 from collections import Counter
 
-from . import plai_wall_gap, plai_wall_review, plai_wall_seam, rig_input
-from .plai_spare_ball import filter_spares
+from . import (
+    plai_wall_arrival,
+    plai_wall_gap,
+    plai_wall_review,
+    plai_wall_seam,
+    rig_input,
+)
 from .plai_between import filter_feeds
 from .plai_convergence import recover as convergence
 from .plai_corner_drop import recover as corner_recover
@@ -30,6 +35,7 @@ from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
 from .plai_short_overhead import recover as short_overhead
+from .plai_spare_ball import filter_spares
 from .plai_stereo_plane import recover as stereo_recover
 from .plai_two_drops import recover as two_drops
 from .plai_wall_return import wall_return
@@ -294,9 +300,11 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     calls = [reconsider(tape, event) for event in calls]
     calls = plai_wall_review.recheck(optical, tape, calls)
     calls = [plai_wall_seam.reconsider(tape, e) for e in calls]
-    calls, removed = filter_spares(tape, calls, removed)
-    if rig_input.simulated():
+    virtual = rig_input.simulated()
+    calls, removed = filter_spares(tape, calls, removed, check_repeats=virtual)
+    if virtual:
         calls, removed = review_post_gaps(optical, tape, calls, removed)
+        calls = plai_wall_arrival.recheck(optical, tape, calls)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 

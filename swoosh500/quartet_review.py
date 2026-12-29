@@ -114,7 +114,12 @@ def _score(s):
     if not s:
         return "0–0"
     parts = list(map(_pair, s["setScores"]))
-    if s["status"] not in ("finished", "contradiction", "finish_pending", "finish_disputed"):
+    if s["status"] not in (
+        "finished",
+        "contradiction",
+        "finish_pending",
+        "finish_disputed",
+    ):
         parts += [_pair(s["games"]), _pair(s["points"])]
     return " · ".join(parts)
 
@@ -147,7 +152,7 @@ def review_html(run, reference, forecast, review, title, movie=None):
             f"{m['correct']} / {m['known']}",
             "верно по парам" if teams else "верно по сторонам",
         ),
-        (m["wrong"], "ошибка выбора"),
+        (m["wrong"], "неверно по парам" if teams else "неверно по сторонам"),
         (m["missedOrAmbiguous"], "без точного решения"),
         (m["callsWithoutUniqueKnownPoint"], "без привязки к очку"),
         (m["longestTimedRun"], "верно подряд"),
