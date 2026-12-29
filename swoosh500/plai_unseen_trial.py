@@ -73,7 +73,7 @@ def validate(report, catalog, earlier, masked):
 
 
 def run(
-    intake, video, model, marks, assets, output, *, previous=(), experimental_endings=False
+    intake, video, model, marks, assets, output, *, previous=(), experimental_endings=False, net_plane=False
 ):
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
@@ -95,7 +95,7 @@ def run(
         stage = work / "trial"
         stage.mkdir()
         scene = stage / "scene.json"
-        coverage = plai_native_scene.run(video, model, marks, scene)
+        coverage = plai_native_scene.run(video, model, marks, scene, net_plane=net_plane)
         if coverage["frames"] != info["frames"]:
             raise ValueError("Reconstruction does not cover the planned window")
         print("Reconstructed", coverage, flush=True)
@@ -154,6 +154,8 @@ def run(
             "previous": pins[4:],
             "render": lens,
             "forecast": journals,
+            "netPlaneRequested": net_plane,
+            "netPlaneBearings": coverage.get("netPlaneBearings", 0),
             "experimentalEndingsRequested": experimental_endings,
             "experimentalEndingsActive": summary.get("experimentalEndings", False),
         }
@@ -172,5 +174,9 @@ if __name__ == "__main__":
     cli.add_argument(
         "--experimental-endings", action="store_true",
         help="Enable additional deep-flight hypotheses before freezing the forecast",
+    )
+    cli.add_argument(
+        "--net-plane", action="store_true",
+        help="Use measured approaches and drops near the mesh during reconstruction",
     )
     print(json.dumps(run(**vars(cli.parse_args()))))

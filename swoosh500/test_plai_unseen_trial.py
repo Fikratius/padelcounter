@@ -67,9 +67,9 @@ class Trial(TestCase):
                 trial.validate(self.report, CATALOG, [{**previous, **same}], "b" * 64)
 
     def test_only_pixels_passed_and_no_results_on_corruption(self):
-        def reconstruct(video, model, marks, dest):
+        def reconstruct(video, model, marks, dest, *, net_plane):
             dest.write_text("{}")
-            return {"frames": 5400}
+            return {"frames": 5400, "netPlaneBearings": 18 if net_plane else 0}
 
         def render(scene, dest):
             (dest / "pixels").mkdir(parents=True)
@@ -136,7 +136,11 @@ class Trial(TestCase):
             seal = trial.run(*args, out)
             self.assertFalse(seal["experimentalEndingsRequested"])
             self.assertFalse(seal["experimentalEndingsActive"])
-            extra = trial.run(*args, root / "extra", experimental_endings=True)
+            self.assertFalse(seal["netPlaneRequested"])
+            self.assertEqual(seal["netPlaneBearings"], 0)
+            extra = trial.run(*args, root / "extra", experimental_endings=True, net_plane=True)
+            self.assertTrue(extra["netPlaneRequested"])
+            self.assertEqual(extra["netPlaneBearings"], 18)
             self.assertTrue(extra["experimentalEndingsRequested"])
             self.assertTrue(extra["experimentalEndingsActive"])
             self.assertEqual(seal, json.loads((out / "seal.json").read_text()))

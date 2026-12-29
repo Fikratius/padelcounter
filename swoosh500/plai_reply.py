@@ -322,9 +322,12 @@ def refine(
         if virtual else []
     )
     if virtual and experimental_endings:
+        from . import plai_edge_review, plai_mesh_cutoff
         from .plai_wing import recover as deep_ends
 
         extra_ends.extend(deep_ends(tape))
+        extra_ends.extend(plai_edge_review.recover(tape))
+        extra_ends.extend(plai_mesh_cutoff.recover(tape))
     proposals = sorted(
         [
             *wide(tape),
@@ -367,7 +370,11 @@ def refine(
         calls, removed = filter_replays(tape, calls, removed)
         calls, removed = review_lobs(tape, calls, removed)
         calls, removed = filter_returns(tape, calls, removed)
-        calls, removed = filter_net(optical, tape, calls, removed)
+        calls, removed = filter_net(
+            optical, tape, calls, removed, guard_pickups=experimental_endings
+        )
+        if experimental_endings:
+            calls = plai_edge_review.recheck(tape, calls)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 

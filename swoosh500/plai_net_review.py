@@ -88,8 +88,10 @@ def conflict(tape, players, event):
     return len(positions) >= 2 and first.depth - max(positions) > 1.5
 
 
-def filter_net(optical, tape, calls, removed):
+def filter_net(optical, tape, calls, removed, *, guard_pickups=False):
     """Only for validated virtual recordings. Do not flip speculative winners."""
+    from .plai_edge_review import detached_pickup
+
     players = []
     with optical.open() as stream:
         for row in map(json.loads, stream):
@@ -102,6 +104,10 @@ def filter_net(optical, tape, calls, removed):
     for event in calls:
         if conflict(tape, players, event):
             reject.append(dict(event, reason="unsupported_net_loss"))
+        elif guard_pickups and detached_pickup(tape, players, event):
+            reject.append(
+                dict(event, reason="airborne_uncertain", check="detached_pickup")
+            )
         else:
             keep.append(event)
     return keep, sorted(reject, key=lambda q: q["availableAt"])

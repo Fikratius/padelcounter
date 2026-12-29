@@ -63,7 +63,7 @@ def frames(path, *, people_only=False):
             raise ValueError("Partial recording")
 
 
-def observe(path, cam, model):
+def observe(path, cam, model, *, spots=None):
     """Stream planar pixels to the existing candidate detector, without raw dumps."""
     import cv2
 
@@ -100,7 +100,12 @@ def observe(path, cam, model):
         if proc.returncode:
             raise ValueError("Missing pixel packets")
         with packets.open() as stream:
-            tracks = list(plai_flash.track(plai_flash.scored(model, stream)))
+            candidates = plai_flash.scored(model, stream)
+            if spots is not None:
+                # Keep competing detections only for offline net ranging.
+                spots.extend(candidates)
+                candidates = spots
+            tracks = list(plai_flash.track(candidates))
         with packets.open() as stream:
             if sum(1 for _ in stream) != count:
                 raise ValueError("Temporal detector lost a frame")
@@ -112,7 +117,7 @@ def observe(path, cam, model):
     return tracks, [[float(t), p] for t, p in zip(ts, stabilize(ts, people))], count
 
 
-def run(video, model, marks, output, *, guard_identity=False):
+def run(video, model, marks, output, *, guard_identity=False, net_plane=False):
     marks_pin = digest(marks)
     config = json.loads(marks.read_bytes())
     if set(config) != {"marks", "videoSha256", "appearanceSha256"}:
@@ -120,13 +125,18 @@ def run(video, model, marks, output, *, guard_identity=False):
     for key, path in [("videoSha256", video), ("appearanceSha256", model)]:
         _pin(path, config[key])
     cam, rms = geometry(config["marks"])
-    tracks, people, n = observe(video, cam, json.loads(model.read_bytes()))
+    spots = [] if net_plane else None
+    tracks, people, n = observe(video, cam, json.loads(model.read_bytes()), spots=spots)
     scene = positions(cam, tracks, n)
     if guard_identity:
         filtered = clean(tracks)
         skipped = {r["frame"] for r in tracks} - {r["frame"] for r in filtered}
         alternate = positions(cam, filtered, n) if skipped else scene
         recover(cam, scene, alternate, skipped)
+    if net_plane:
+        from .plai_net_plane import refine
+
+        refine(cam, scene, spots, people)
     scene.update(
         people=people,
         audioUsed=False,
@@ -155,5 +165,10 @@ if __name__ == "__main__":
         "--guard-identity",
         action="store_true",
         help="Offline only. Recover measured neighbours of isolated off-track flashes.",
+    )
+    cli.add_argument(
+        "--net-plane",
+        action="store_true",
+        help="Recover observed net approaches and drops from competing source detections",
     )
     print(json.dumps(run(**vars(cli.parse_args()))))
