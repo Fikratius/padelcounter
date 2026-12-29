@@ -14,7 +14,7 @@ from fractions import Fraction
 from pathlib import Path
 from statistics import median
 
-from . import plai_phases, plai_reception, plai_reply
+from . import plai_phases, plai_reception, plai_reply, rig_input
 from .plai_display import Display
 from .plai_rig_judge import write
 from .plai_rig_reaction import _check_training
@@ -205,6 +205,11 @@ def finish(optical, root, output, change_ends):
         medianSimulatedDelay=median(delays) if delays else None,
     )
     view = render(events, states, scores, start, end, change_ends)
+    if not rig_input.simulated():
+        report["medianPacketDelay"] = report.pop("medianSimulatedDelay")
+        view = view.replace("4 виртуальные камеры", "4 камеры · стенд").replace(
+            "по четырём виртуальным камерам", "по четырём камерам на сетке"
+        )
     (output / "index.html").write_text(view, encoding="utf-8")
     return report
 
@@ -247,7 +252,7 @@ def run(
                 raise ValueError("Input changed during detection")
         judge = plai_phases.judge if phase_only else plai_reception.judge
         first = judge(optical, training, root)
-        if first["mode"] == "exchange" and not phase_only:
+        if not phase_only:
             startup = json.loads((root / "candidates/startup.json").read_bytes())
             revised = stage / "reviewed"
             plai_reply.refine(
@@ -282,7 +287,7 @@ def run(
             )
             report["embeddedVideoSha256"] = sha(movie)
         report["inputs"] = fingerprints
-        report["replyGuard"] = "phaseOnlySha256" in report
+        report["replyGuard"] = report["mode"] == "exchange" and "phaseOnlySha256" in report
         if wait_for_reply:
             report["extraReplyCheck"] = report["replyGuard"]
         (dest / "summary.json").write_text(

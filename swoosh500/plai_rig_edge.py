@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 
+from . import rig_input
 from .plai_display import Display
 from .plai_rig_bounce import LOOK
 from .plai_rig_judge import REARM, dots, write
@@ -133,7 +134,7 @@ def judge(optical, training, output):
         raise ValueError('Input changed while reviewing the edges')
     display = Display(golden=True, change_ends=False)
     scores = [display.push(e['availableAt'], e['side']) for e in events]
-    stats = dict(schema='quartet-edge-review-v1', simulated=True, scoreEligible=False,
+    stats = dict(schema='quartet-edge-review-v1', simulated=rig_input.simulated(), scoreEligible=False,
                  events=len(events), calls=Counter(e['evidence'] for e in events),
                  opticalSha256=prior['opticalSha256'], previousSha256=prior['forecastSha256'],
                  edgeSha256=write(output/'edges.jsonl', extras),

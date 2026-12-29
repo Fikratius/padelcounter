@@ -8,6 +8,7 @@ import json
 from bisect import bisect_left, bisect_right
 from collections import Counter
 
+from . import plai_wall_review
 from .plai_between import filter_feeds
 from .plai_convergence import recover as convergence
 from .plai_corner_drop import recover as corner_recover
@@ -21,6 +22,7 @@ from .plai_low_exit import recover as low_exit
 from .plai_net_path import recover as net_recover
 from .plai_phases import WEAK, bursts, reconcile, smaller_half, timeline
 from .plai_post_drop import recover as post_recover
+from .plai_post_rebound import recover as post_rebound
 from .plai_reception import airborne_loss, reception
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
@@ -199,6 +201,10 @@ def resolve(tape, events, extra, excluded, *, wait_for_reply=False):
             removed.append(dict(e, reason=reason))
         elif e:
             pending.append(e)
+    return _merge(pending, extra, removed)
+
+
+def _merge(pending, extra, removed):
     calls = []
     for e in _prefer_tracked_lob(pending + extra):
         if calls and (
@@ -242,6 +248,12 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     identity = Identity()
     tape = Tape(optical, identity=identity)
     linked = identity.augment(tape)
+    # Flight mode can latch before player tracking starts. Add only the
+    # angular finishes and retain its ball-only arbitration.
+    if summary["mode"] == "flight":
+        extra = [e for e in post_rebound(linked) if e["availableAt"] >= latched]
+        calls, removed = _merge(events, extra, list(excluded))
+        return _publish(dest, summary, identity, tape, calls, removed)
     proposals = sorted(
         [
             *wide(tape),
@@ -262,6 +274,7 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
             *short_overhead(linked),
             *convergence(linked, optical),
             *low_exit(linked),
+            *post_rebound(linked),
         ],
         key=lambda q: q["availableAt"],
     )
@@ -272,6 +285,11 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     )
     calls, removed = filter_feeds(optical, calls, removed)
     calls = [reconsider(tape, event) for event in calls]
+    calls = plai_wall_review.recheck(optical, tape, calls)
+    return _publish(dest, summary, identity, tape, calls, removed)
+
+
+def _publish(dest, summary, identity, tape, calls, removed):
     transitions = [
         dict(e, reason="one_side_handling")
         if e["reason"] in ("low_feed", "short_transfer")

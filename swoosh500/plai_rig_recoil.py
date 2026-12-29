@@ -14,6 +14,7 @@ import json
 import math
 from pathlib import Path
 
+from . import rig_input
 from .plai_display import Display
 from .plai_rig_bounce import HEIGHT, flight
 from .plai_rig_edge import judge as baseline
@@ -138,7 +139,7 @@ def judge(optical, training, output):
         events = merge(list(map(json.loads, stream)), candidates)
     display = Display(golden=True, change_ends=False)
     scores = [display.push(e['availableAt'], e['side']) for e in events]
-    summary = dict(schema='quartet-net-recoil-v1', simulated=True, scoreEligible=False,
+    summary = dict(schema='quartet-net-recoil-v1', simulated=rig_input.simulated(), scoreEligible=False,
                    opticalSha256=prior['opticalSha256'], previousSha256=prior['forecastSha256'],
                    events=len(events), calls=Counter(e['evidence'] for e in events),
                    netChange=len(events)-prior['events'],

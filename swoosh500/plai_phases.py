@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from . import rig_input
 from .plai_flight_guard import refine
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
@@ -249,7 +250,7 @@ def publish(optical, baseline, output):
     result = dict(
         schema="quartet-phases-v1",
         scoreEligible=False,
-        simulated=True,
+        simulated=rig_input.simulated(),
         mode=policy["mode"],
         sourceJournalSha256=policy["forecastSha256"],
         opticalSha256=hashlib.sha256(optical.read_bytes()).hexdigest(),

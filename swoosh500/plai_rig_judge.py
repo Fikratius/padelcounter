@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 from statistics import median
 
+from . import rig_input
 from .plai_display import Display
 from .plai_ray_range import RangeTracker
 
@@ -44,7 +45,7 @@ def dots(packets):
     """Pair a raw optical tick with its delayed, optional range hypothesis."""
     h = next(packets)
     if (set(h) != HEADER or h['schema'] != 'swoosh-rays-v1' or h['mountSide'] != 1 or
-            h['clockId'] != 'twin-pixels' or h['fps'] not in (30, 50) or
+            not rig_input.valid_clock(h) or h['fps'] not in (30, 50) or
             not math.isfinite(h['start']) or h['start'] < 0):
         raise ValueError('Expected net rig replay')
     fps = h['fps']
@@ -270,7 +271,7 @@ def judge(optical, out, training=None, pts=0.):
         last = ready
         events.append(dict(e, availableAt=ready, t=e['t']+pts, start=e['start']+pts))
         scores.append(display.push(ready, e['side']))
-    stats = dict(schema='quartet-provisional-v1', simulated=True, scoreEligible=False,
+    stats = dict(schema='quartet-provisional-v1', simulated=rig_input.simulated(), scoreEligible=False,
                  sourceClockOffset=pts, durationThrough=until+pts, events=len(events),
                  calls=Counter(r['evidence'] for r in events),
                  decisions=Counter(r['evidence'] for r in audit),

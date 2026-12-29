@@ -14,6 +14,7 @@ import json
 import math
 from pathlib import Path
 
+from . import rig_input
 from .plai_display import Display
 from .plai_four_score import judge as geometric
 from .plai_rig_judge import REARM, write
@@ -134,7 +135,7 @@ def judge(optical, training, output):
     calls = list(combine(audit, read('events'), read('rejected'), motion, stats['durationThrough']))
     display = Display(golden=True, change_ends=False)
     scores = [display.push(e['availableAt'], e['side']) for e in calls]
-    result = dict(schema='quartet-play-review-v1', simulated=True, scoreEligible=False,
+    result = dict(schema='quartet-play-review-v1', simulated=rig_input.simulated(), scoreEligible=False,
                   events=len(calls), calls=Counter(e['evidence'] for e in calls),
                   durationThrough=stats['durationThrough'], opticalSha256=stats['opticalSha256'],
                   geometricSha256=stats['forecastSha256'], motionSha256=write(output/'motion.jsonl', motion),

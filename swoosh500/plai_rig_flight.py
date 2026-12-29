@@ -13,6 +13,7 @@ from statistics import median
 
 import numpy as np
 
+from . import rig_input
 from .plai_display import Display
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
@@ -79,6 +80,12 @@ def hypothesis(rows):
     if top<-15 and len(other)>=5 and any(p.pitch>28 for p in v):
         return -s,'high_then_drop',1.75
     if len(other)>=4 and len(v)>=10 and min(p.pitch for p in v)<-9 and last.pitch<0:
+        # A low angular track can dip and recover long before it vanishes.
+        # Require more than that earlier dip to infer a terminal descent.
+        # Stereo support or a distinct higher flight retains the hypothesis.
+        if (last.pitch > -9 and last.pitch - min(p.pitch for p in v) > 4
+                and max(p.pitch for p in v) < 5 and not any(p.depth > 0 for p in v)):
+            return
         return s,'steep_stop',1.75
     if len(end)>=12 and len(deep)>=2 and abs(last.pitch)<8 and abs(last.az)<55 and len(same)>=20:
         if len(end)>=20 and len(other)>=4 and top<12 and low<-5:
@@ -130,7 +137,7 @@ def judge(optical, output):
     output.mkdir(parents=True,exist_ok=False)
     display = Display(golden=True,change_ends=False)
     scores = [display.push(q['availableAt'],q['side']) for q in calls]
-    report = dict(schema='quartet-flight-v1',simulated=True,scoreEligible=False,
+    report = dict(schema='quartet-flight-v1',simulated=rig_input.simulated(),scoreEligible=False,
                   opticalSha256=digest,events=len(calls),calls=Counter(e['evidence'] for e in calls),
                   forecastSha256=write(output/'events.jsonl',calls),
                   displaySha256=write(output/'score.jsonl',scores))

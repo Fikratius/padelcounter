@@ -13,6 +13,7 @@ import json
 import math
 from pathlib import Path
 
+from . import rig_input
 from .plai_display import Display
 from .plai_rig_bounce import flight
 from .plai_rig_faults import _drop, _measurements
@@ -88,7 +89,7 @@ def judge(optical, training, output):
     events = merge(previous, candidates)
     display = Display(golden=True, change_ends=False)
     scores = [display.push(q['availableAt'], q['side']) for q in events]
-    summary = dict(schema='quartet-sparse-v1', simulated=True, scoreEligible=False,
+    summary = dict(schema='quartet-sparse-v1', simulated=rig_input.simulated(), scoreEligible=False,
                    opticalSha256=prior['opticalSha256'], previousSha256=prior['forecastSha256'],
                    events=len(events), calls=Counter(e['evidence'] for e in events),
                    added=sum(e not in previous for e in events),

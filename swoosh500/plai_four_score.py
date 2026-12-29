@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 from statistics import median
 
+from . import rig_input
 from .plai_display import Display
 from .plai_rig_bounce import detect as bounces
 from .plai_rig_contact import contact
@@ -179,7 +180,7 @@ def judge(optical, output):
             raise ValueError('Decision after the input ended')
         calls.append(event)
         scores.append(display.push(event['availableAt'], event['side']))
-    stats = dict(schema='quartet-provisional-v2', simulated=True, scoreEligible=False,
+    stats = dict(schema='quartet-provisional-v2', simulated=rig_input.simulated(), scoreEligible=False,
                  durationThrough=until, events=len(calls),
                  calls=Counter(e['evidence'] for e in calls),
                  vetoes=Counter(e['reason'] for e in rejected),

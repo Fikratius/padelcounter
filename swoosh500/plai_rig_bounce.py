@@ -18,6 +18,7 @@ import math
 from pathlib import Path
 from statistics import median
 
+from . import rig_input
 from .plai_ray_range import RangeTracker
 from .plai_rig_judge import HEADER
 
@@ -173,7 +174,7 @@ def forecast(packets):
     it = iter(packets)
     header = next(it, None)
     if (not isinstance(header, dict) or set(header) != HEADER or
-            header['schema'] != 'swoosh-rays-v1' or header['clockId'] != 'twin-pixels'
+            header['schema'] != 'swoosh-rays-v1' or not rig_input.valid_clock(header)
             or header['mountSide'] != 1 or header['fps'] not in (30, 50)
             or not math.isfinite(header['start']) or header['start'] < 0):
         raise ValueError('Expected four-lens net clock')
@@ -190,7 +191,7 @@ def forecast(packets):
         check._check(rays, t, ready)
         for r in rays:
             s = r['side']
-            if (r['camera'] not in (f'{s}:0', f'{s}:1') or abs(r['origin'][2]-.76) > .001
+            if (r['camera'] not in (f'{s}:0', f'{s}:1') or rig_input.height_error(r['origin'][2])
                     or not abs(math.hypot(*r['direction'])-1) < .001):
                 raise ValueError('Incompatible optical bearing')
         q = sample(t, rays)

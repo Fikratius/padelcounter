@@ -15,6 +15,7 @@ import json
 import math
 from pathlib import Path
 
+from . import rig_input
 from .plai_rig_bounce import HEIGHT, flight, sample, turn
 from .plai_rig_judge import HEADER
 from .plai_ray_range import RangeTracker
@@ -28,7 +29,7 @@ def _measurements(path):
     with Path(path).open() as stream:
         head = json.loads(next(stream))
         if (set(head) != HEADER or head['schema'] != 'swoosh-rays-v1'
-                or head['clockId'] != 'twin-pixels' or head['mountSide'] != 1
+                or not rig_input.valid_clock(head) or head['mountSide'] != 1
                 or head['fps'] not in (30, 50) or not math.isfinite(head['start'])
                 or head['start'] < 0):
             raise ValueError('Expected the four-lens clock')
@@ -42,7 +43,7 @@ def _measurements(path):
             previous = ready
             check._check(rays, t, ready)
             if any(r['camera'] not in (str(r['side'])+':0', str(r['side'])+':1')
-                   or abs(r['origin'][2]-.76) > .001
+                   or rig_input.height_error(r['origin'][2])
                    or not abs(math.hypot(*r['direction'])-1) < .001 for r in rays):
                 raise ValueError('Unexpected camera geometry')
             q = sample(t, rays)

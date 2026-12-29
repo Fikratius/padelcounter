@@ -8,6 +8,11 @@ from .plai_display import Display
 
 # Local descriptions only. Do not forward arbitrary input text to the replay.
 PHASE_NOTES = {
+    ("point", "projected_side_before_floor"): "По траектории мяч достиг боковой стены до первого отскока.",
+    ("point", "projected_glass_before_floor"): "По траектории мяч достиг заднего стекла до первого отскока.",
+    ("point", "low_rebound_drop"): "После низкого отскока мяч снова снижается в том же секторе. Ответа не видно.",
+    ("point", "low_post_reversal"): "У стойки мяч развернулся ниже камер и остался на той же стороне.",
+    ("point", "post_crest"): "У края обзора мяч резко снизился до высоты сетки. Ответа не видно.",
     ("point", "stereo_long_lob"): "По траектории свеча достигает заднего стекла до отскока.",
     ("point", "stereo_low_net"): "Оценка по двум камерам указывает на удар ниже ленты.",
     ("point", "stereo_low_sweep"): "Низкий мяч уходит в сторону. Перелёта не видно.",

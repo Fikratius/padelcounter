@@ -16,6 +16,7 @@ import math
 from pathlib import Path
 from statistics import median, pstdev
 
+from . import rig_input
 from .plai_display import Display
 from .plai_ray_range import RangeTracker
 from .plai_rig_bounce import sample
@@ -44,13 +45,14 @@ def bearing(t, rays):
         # nearly parallel bearings, behind-camera solutions or clipped depth.
         (a,b,z),(c,d,w) = [q['direction'] for q in rays]
         (x,y,h),(u,v,k) = [q['origin'] for q in rays]
-        if abs(a*c) > .01 and abs(b/a-d/c) > .005 and abs(x-u) < .001:
-            shift = (v-y)/(b/a-d/c)
+        if abs(a*c) > .01 and abs(b/a-d/c) > .005 and (abs(x-u) < .001 or not rig_input.simulated()):
+            offset = 0 if rig_input.simulated() else x-u
+            shift = (v-y+offset*d/c)/(b/a-d/c)
             depth = (x+shift)*p.side
             dx = y+shift*b/a
             dz = h+shift*z/a
             if (0 < depth <= 11 and abs(dx) <= 5.5 and -.08 <= dz < 7
-                    and abs(dz-k-shift*w/c) < .10):
+                    and abs(dz-k-(shift+offset)*w/c) < .10):
                 return Bearing(*args, depth, dx, dz)
     return Bearing(*args)
 
@@ -62,7 +64,7 @@ class Tape:
         with optical.open() as f:
             head = json.loads(next(f))
             if (set(head) != HEADER or head['schema'] != 'swoosh-rays-v1'
-                    or head['clockId'] != 'twin-pixels' or head['mountSide'] != 1
+                    or not rig_input.valid_clock(head) or head['mountSide'] != 1
                     or head['fps'] not in (30, 50) or not head['start'] >= 0):
                 raise ValueError('Expected four virtual cameras')
             for i, row in enumerate(map(json.loads,f)):
@@ -73,7 +75,7 @@ class Tape:
                     raise ValueError('Invalid capture clock')
                 check._check(rays, t, ready)
                 if any(r['camera'] not in (str(r['side'])+':0',str(r['side'])+':1')
-                       or abs(r['origin'][2]-.76)>.001
+                       or rig_input.height_error(r['origin'][2])
                        or abs(math.hypot(*r['direction'])-1)>.001 for r in rays):
                     raise ValueError('Unexpected camera geometry')
                 self.times.append(t)
@@ -284,7 +286,7 @@ def publish(optical, root, output):
     display = Display(golden=True,change_ends=False)
     scores = [display.push(q['availableAt'],q['side']) for q in events]
     delays = [q['availableAt']-q['t'] for q in events]
-    result = dict(schema='quartet-exchange-v1', simulated=True, scoreEligible=False,
+    result = dict(schema='quartet-exchange-v1', simulated=rig_input.simulated(), scoreEligible=False,
                   opticalSha256=prior['opticalSha256'],previousSha256=prior['forecastSha256'],
                   events=len(events), calls=Counter(e['evidence'] for e in events),
                   displayStatus=display.snapshot()['status'], held=len(rejected),

@@ -14,6 +14,7 @@ import sys
 
 import numpy as np
 
+from . import rig_input
 from . import plai_reaction as base
 
 TRAINING_SHA256 = '8e71747812b0d37a9908ae687b046f270fd1ba55f19e1325bfecb0ed1d945473'
@@ -28,7 +29,7 @@ def _observed(path, train_id=None):
         fps = header['fps']
         if (type(fps) is not int or fps not in (30, 50)
                 or header.get('schema') != 'swoosh-rays-v1'
-                or header.get('clockId') != 'twin-pixels'
+                or not rig_input.valid_clock(header, training=train_id is not None)
                 or (train_id is not None and header.get('matchId') != train_id)):
             raise ValueError('Unexpected training clip or optical format')
         step = fps//base.HZ

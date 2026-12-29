@@ -16,6 +16,7 @@ import math
 from pathlib import Path
 from statistics import median
 
+from . import rig_input
 from .plai_display import Display
 from .plai_four_score import describe, proposal, settled
 from .plai_rig_bounce import LOOK, detect, sample
@@ -162,7 +163,7 @@ def judge(optical, training, output):
     def signature(rows):
         return [(q['start'], q['t'], q['side'], q['evidence']) for q in rows]
 
-    summary = dict(schema='quartet-early-v1', simulated=True, scoreEligible=False,
+    summary = dict(schema='quartet-early-v1', simulated=rig_input.simulated(), scoreEligible=False,
                    opticalSha256=prior['opticalSha256'], previousSha256=prior['forecastSha256'],
                    events=len(events), calls=Counter(e['evidence'] for e in events),
                    sameDecisions=signature(events) == signature(original),
