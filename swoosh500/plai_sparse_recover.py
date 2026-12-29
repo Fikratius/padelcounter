@@ -38,25 +38,7 @@ def patches(frame, prior, following, bg, candidates):
 
 
 def observe(video):
-    import cv2
-    cv2.setNumThreads(1)
-    cam, rms = sparse.geometry()
-    sample = [f for i,f in enumerate(sparse._decode(video)) if i%20==0]
-    for i,following in enumerate(sparse._decode(video)):
-        if i%480==0:
-            k=i//20
-            bg=np.median(np.stack(sample[k:k+24]),axis=0).astype('uint8')
-            dots, features, people=[[]],[[]],[sparse._people(cam,following,bg)]
-            prior,current=None,following
-            continue
-        if prior is not None:
-            row=sparse._dots(prior,current,following,bg)
-            dots.append(row)
-            features.append(patches(current,prior,following,bg,row))
-        people.append(sparse._people(cam,following,bg))
-        prior,current=current,following
-        if i%480==479:
-            yield cam,rms,dots+[[]],features+[[]],people
+    yield from sparse.observations(video, *sparse.geometry(), (480,)*3, patches)
 
 
 def learn_appearance(clips):
@@ -79,7 +61,7 @@ def learn_appearance(clips):
                                 min_samples_leaf=2,n_jobs=1,class_weight='balanced').fit(x,y)
 
 
-def trajectories(ts, dots, features, classifier):
+def trajectories(ts, dots, features, classifier, *, require_majority=False):
     """Choose one observation per frame supported by a coherent triplet."""
     flat = [x for row in features for x in row]
     if not flat:
@@ -114,6 +96,11 @@ def trajectories(ts, dots, features, classifier):
                             if score<.30:
                                 continue
                             for f, candidate in zip((i,j,k),(p,q,r)):
+                                # Two likely dots can lift an unrelated endpoint
+                                # above the triplet threshold. For new intakes
+                                # require a positive vote for that dot itself.
+                                if require_majority and candidate[2] <= .5:
+                                    continue
                                 if score>choices.get(f,(-1,))[0]:
                                     choices[f]=(score,candidate[:2])
     return {f:choices[f][1] for f in sorted(choices)}
@@ -216,16 +203,17 @@ def distances(cam, ts, pixels, anchors, model):
     return keep | anchors
 
 
-def expand(ts, keep):
+def expand(ts, keep, *, length=480):
     """Gravity interpolation limited to one absent source exposure."""
-    if np.shape(ts)!=(480,) or not np.isfinite(ts).all():
+    count = length*30//8
+    if np.shape(ts)!=(length,) or not np.isfinite(ts).all():
         raise ValueError('Invalid timestamps')
     ticks=np.rint(ts*30).astype(int)
-    if (np.any(abs(ts*30-ticks)>.04) or ticks[0]!=0 or ticks[-1]>=1800
+    if (np.any(abs(ts*30-ticks)>.04) or ticks[0]!=0 or ticks[-1]>=count
             or not np.all(np.isin(np.diff(ticks),[3,4]))):
         raise ValueError('Invalid original timestamp grid')
-    provenance=[None]*1800
-    out=[None]*1800
+    provenance=[None]*count
+    out=[None]*count
     keys=sorted(keep)
     for i in keys:
         out[ticks[i]]=keep[i]
@@ -272,16 +260,17 @@ def stabilize(ts, people):
     return out
 
 
-def recover(data, clips, source, check=None):
-    if len(data)!=3 or len(clips)!=3:
-        raise ValueError('Expected three separate clips')
+def recover(data, clips, source, check=None, *, lengths=(480,)*3,
+            montage=sparse.MONTAGE, intake=sparse.INTAKE, require_majority=False):
+    if len(data)!=len(lengths) or len(clips)!=len(lengths):
+        raise ValueError('Unexpected sparse clip count')
     times=[]
     anchors=[]
-    for (camera,_,dots,patch,people),clip in zip(data,clips):
+    for (camera,_,dots,patch,people),clip,length in zip(data,clips,lengths):
         stamps=np.asarray(clip['ptsMs'])
-        if (stamps.shape!=(480,) or stamps.dtype.kind not in 'iu' or
+        if (stamps.shape!=(length,) or stamps.dtype.kind not in 'iu' or
                 not np.all((np.diff(stamps)>=99)&(np.diff(stamps)<=135))
-                or len(dots)!=480 or len(people)!=480 or len(patch)!=480):
+                or len(dots)!=length or len(people)!=length or len(patch)!=length):
             raise ValueError('Invalid sparse clip')
         times.append((stamps-stamps[0])/1000)
         anchors.append(sparse.recover(camera,times[-1],dots)[0])
@@ -289,7 +278,7 @@ def recover(data, clips, source, check=None):
                                 for (cam,_,dots,features,_),known in zip(data,anchors)])
     depth=depth_model(data[0][0],source)
     for (cam,rms,dots,ft,people),ts,clip,known in zip(data,times,clips,anchors):
-        xy=trajectories(ts,dots,ft,appearance)
+        xy=trajectories(ts,dots,ft,appearance,require_majority=require_majority)
         for k,p in known.items():
             xy[k]=project(cam,np.array([p]))[0]
         if check is not None:
@@ -299,7 +288,7 @@ def recover(data, clips, source, check=None):
             check.extend((math.dist(hidden[k],p), (hidden[k][1]-10)*(p[1]-10)<0)
                          if k in hidden else (None,None) for k,p in known.items())
         positions=distances(cam,ts,xy,known,depth)
-        grid,provenance=expand(ts,positions)
+        grid,provenance=expand(ts,positions,length=len(ts))
         people=stabilize(ts,people)
         for k in positions:
             provenance[round(ts[k]*30)]='gravity_anchor' if k in known else 'bearing_with_depth_prior'
@@ -310,8 +299,8 @@ def recover(data, clips, source, check=None):
                    oneMissedExposure=provenance.count('one_missed_exposure'),
                    renderedPositions=sum(p is not None for _,p in grid),
                    peopleCounts=[sum(len(row)==n for row in people) for n in range(5)])
-        yield dict(source='PLAI',montageSha256=sparse.MONTAGE,intakeSha256=sparse.INTAKE,
-                   start=0,end=60,offset=clip['ptsMs'][0]/1000.,physicalCapture=False,
+        yield dict(source='PLAI',montageSha256=montage,intakeSha256=intake,
+                   start=0,end=len(ts)//8,offset=clip['ptsMs'][0]/1000.,physicalCapture=False,
                    synthetic=True,offline=True,scoreEligible=False,audioUsed=False,
                    calibrationCertified=False,landmarkRmsPx=round(rms,4),
                    people=[[float(t),p] for t,p in zip(ts,people)],positions=grid,

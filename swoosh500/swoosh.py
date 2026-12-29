@@ -132,8 +132,8 @@ def detect(root, assets, stage):
     return sensors / "optical.jsonl"
 
 
-def scoreboard(events, change_ends, swaps=None):
-    display = Display(golden=True, sets_to_win=2, change_ends=change_ends)
+def scoreboard(events, change_ends, swaps=None, *, provisional_end=False):
+    display = Display(golden=True, sets_to_win=2, change_ends=change_ends, provisional_end=provisional_end)
     scores = []
     for e in events:
         if (
@@ -192,7 +192,7 @@ def finish(optical, root, output, change_ends, swaps=None):
     start, end = header["start"], json.loads(last)["readyAt"]
     if any(not start <= q["availableAt"] <= end for q in events):
         raise ValueError("Call outside the exposure clock")
-    scores, current = scoreboard(events, change_ends, swaps)
+    scores, current = scoreboard(events, change_ends, swaps, provisional_end=True)
     for name in ("events.jsonl", "phases.jsonl", "excluded.jsonl"):
         shutil.copyfile(root / name, output / name)
     delays = [q["availableAt"] - q["t"] for q in events]
@@ -207,13 +207,14 @@ def finish(optical, root, output, change_ends, swaps=None):
         end=end,
         scoreSha256=write(output / "score.jsonl", scores),
         lastScore=current,
+        provisionalEnd=True,
         unawarded=sum(not q["awarded"] for q in scores),
         medianSimulatedDelay=median(delays) if delays else None,
     )
     if swaps is not None:
         report["observedEndChanges"] = swaps
         report["observedEndPolicy"] = observed_ends.POLICY
-    view = render(events, states, scores, start, end, change_ends, swaps=swaps)
+    view = render(events, states, scores, start, end, change_ends, swaps=swaps, provisional_end=True)
     if not rig_input.simulated():
         report["medianPacketDelay"] = report.pop("medianSimulatedDelay")
         view = view.replace("4 виртуальные камеры", "4 камеры · стенд").replace(
@@ -230,7 +231,7 @@ def run(
     pixels=None,
     optical=None,
     fixed_ends=False,
-    watch_ends=False,
+    watch_ends=None,
     temporal_depth=False,
     phase_only=False,
     with_video=False,
@@ -238,6 +239,10 @@ def run(
 ):
     if (pixels is None) == (optical is None):
         raise ValueError("Choose exactly one input")
+    # Keep switching independent of predicted winners. A missed rally must
+    # not manufacture a change of ends and feed back into the next game.
+    if watch_ends is None:
+        watch_ends = not fixed_ends
     if fixed_ends and watch_ends:
         raise ValueError("Choose a single end-change policy")
     if phase_only and wait_for_reply:
@@ -343,13 +348,18 @@ if __name__ == "__main__":
     cli.add_argument(
         "--output", type=Path, required=True, help="New directory for score and review"
     )
-    cli.add_argument(
+    ends = cli.add_mutually_exclusive_group()
+    ends.add_argument(
         "--fixed-ends", action="store_true", help="Keep the same team on each half"
     )
-    cli.add_argument(
-        "--watch-ends",
+    ends.add_argument(
+        "--watch-ends", default=None,
         action="store_true",
-        help="Observe pairs walking around both posts",
+        help="Observe pairs walking around both posts (default)",
+    )
+    ends.add_argument(
+        "--rule-ends", action="store_false", dest="watch_ends", default=None,
+        help="Legacy score-driven end changes",
     )
     cli.add_argument(
         "--phase-only",

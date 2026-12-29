@@ -88,7 +88,7 @@ def _journals(
         )
     ):
         raise ValueError("Missing or inconsistent end-change observations")
-    expected, final = scoreboard(calls, meta["changeEnds"], swaps)
+    expected, final = scoreboard(calls, meta["changeEnds"], swaps, provisional_end=meta.get("provisionalEnd", False))
     # Replaying the display catches even a self-consistently rehashed file.
     if (
         scores != expected
@@ -170,7 +170,7 @@ def audit(run: Path, reference: Path, forecast: str, review: str | None = None) 
     if start < meta["start"] - 1e-6 or end > meta["end"] + 1e-6:
         raise ValueError("Review outside the capture interval")
     records = [_call(e, s) for e, s in zip(calls, scores, strict=True)]
-    finished = next((q for q in records if q["status"] == "finished"), None)
+    finished = next((q for q in records if q["status"] in ("finished", "finish_pending")), None)
     stopped = next((q for q in records if not q["awarded"]), None)
     credited = [e for e, s in zip(calls, scores, strict=True) if s["awarded"]]
     awarded = _metrics(credited, window)
@@ -238,7 +238,8 @@ def audit(run: Path, reference: Path, forecast: str, review: str | None = None) 
         "timed": timed,
         "awarded": awarded,
         "teamAwards": team_metrics(calls, scores, window),
-        "finishedAt": finished["availableAt"] if finished else None,
+        "finishedAt": finished["availableAt"] if finished and finished["status"] == "finished" else None,
+        "projectedFinishAt": finished["availableAt"] if finished else None,
         "firstUnawarded": stopped,
         "firstKnownAfterFinish": remaining[0] if remaining else None,
         "knownAfterFinish": len(remaining),

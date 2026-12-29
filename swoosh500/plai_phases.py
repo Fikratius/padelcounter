@@ -41,8 +41,35 @@ def smaller_half(rows):
     return min(near, len(rows) - near)
 
 
+def _one_side_veto(tape, event):
+    """A disappearance on one half alone needs a resolved tail and actual quiet."""
+    if event.get("confirmed") or event.get("scoreEligible"):
+        return
+    t = event["t"]
+    i = bisect_right(tape.ready, event["availableAt"])
+    if not i or tape.times[i - 1] < t + 1.5:
+        return "one_sided_incomplete"
+    # An isolated glint is weak evidence. Several high rays in the same
+    # burst can be a live reply, a feed or another object. Do not assume
+    # which, or stitch them onto the previous ball to predict a winner.
+    after = tape.through(t + 0.25, tape.times[i - 1])
+    if any(sum(p.pitch >= 12 for p in run) >= 3 for run in bursts(after)):
+        return "one_sided_activity"
+    # Without a visible transfer, a high monocular disappearance
+    # cannot establish which pair failed to play the ball. Require
+    # either local stereo or repeated low rays on the final leg.
+    runs = list(bursts(tape.through(max(event["start"], t - 0.5), t)))
+    if not runs or t - runs[-1][-1].t > 0.10:
+        return "one_sided_unresolved"
+    last = runs[-1]
+    if sum(p.depth > 0 for p in last) < 3 and sum(p.pitch < -3 for p in last) < 3:
+        return "one_sided_unresolved"
+
+
 def veto(tape, e):
     """Inspect only bearings exposed by the proposal's publication time."""
+    if e["evidence"] == "one_sided_disappearance":
+        return _one_side_veto(tape, e)
     if e["evidence"] not in WEAK:
         return
     t = e["t"]

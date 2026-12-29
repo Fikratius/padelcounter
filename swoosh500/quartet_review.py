@@ -114,7 +114,7 @@ def _score(s):
     if not s:
         return "0–0"
     parts = list(map(_pair, s["setScores"]))
-    if s["status"] not in ("finished", "contradiction"):
+    if s["status"] not in ("finished", "contradiction", "finish_pending", "finish_disputed"):
         parts += [_pair(s["games"]), _pair(s["points"])]
     return " · ".join(parts)
 
@@ -133,6 +133,7 @@ def review_html(run, reference, forecast, review, title, movie=None):
         meta["end"],
         meta["changeEnds"],
         swaps=meta.get("observedEndChanges"),
+        provisional_end=meta.get("provisionalEnd", False),
     )
     if movie is not None:
         page = embed(page, movie.read_bytes())

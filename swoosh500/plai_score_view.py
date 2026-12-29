@@ -9,6 +9,7 @@ from .plai_display import Display
 
 # Local descriptions only. Do not forward arbitrary input text to the replay.
 PHASE_NOTES = {
+    ("point", "interrupted_wide_cross"): "После перелёта у стойки мяч отклонился внутрь корта. Возможно касание ограждения до пола.",
     (
         "point",
         "late_corner_rebound",
@@ -143,11 +144,11 @@ def _clock(t):
     return t
 
 
-def render(events, phases, scores, start, end, change_ends, *, swaps=None) -> str:
+def render(events, phases, scores, start, end, change_ends, *, swaps=None, provisional_end=False) -> str:
     """Bind one Display snapshot to each decision at its publication time."""
     if _clock(start) > _clock(end) or len(events) != len(scores):
         raise ValueError("Invalid replay bounds or score count")
-    display = Display(golden=True, change_ends=change_ends)
+    display = Display(golden=True, change_ends=change_ends, provisional_end=provisional_end)
     data = {
         "start": start,
         "end": end,
@@ -364,6 +365,8 @@ function clock(t){
 const names=['Пара A','Пара B'], sides={near:'Ближняя',far:'Дальняя'};
 const states={idle:'Начало повтора',preparation:'Подготовка',rally:'Розыгрыш',settling:'Ожидание ответа',point:'Решение'};
 const warnings={paused:'Победитель не определён. Счёт приостановлен.',
+ finish_pending:'Возможный матчбол. Итог не подтверждён, наблюдение продолжается.',
+ finish_disputed:'Игра продолжилась. Итог оспорен, следующие решения сохранены без начисления.',
  finished:'По расчёту матч завершён.',contradiction:'После расчётного конца матча есть ещё решения. Счёт остановлен.'};
 const seek=$('seek'), list=$('list');
 seek.min=start;seek.max=end;seek.disabled=start===end;$('play').disabled=start===end;

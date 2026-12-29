@@ -8,7 +8,8 @@ import json
 from bisect import bisect_left, bisect_right
 from collections import Counter
 
-from . import plai_wall_review
+from . import plai_wall_review, plai_wall_seam
+from .plai_spare_ball import filter_spares
 from .plai_between import filter_feeds
 from .plai_convergence import recover as convergence
 from .plai_corner_drop import recover as corner_recover
@@ -292,6 +293,8 @@ def refine(optical, dest, summary, events, excluded, latched, *, wait_for_reply=
     calls, removed = filter_feeds(optical, calls, removed)
     calls = [reconsider(tape, event) for event in calls]
     calls = plai_wall_review.recheck(optical, tape, calls)
+    calls = [plai_wall_seam.reconsider(tape, e) for e in calls]
+    calls, removed = filter_spares(tape, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 

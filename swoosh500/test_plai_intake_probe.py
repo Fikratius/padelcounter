@@ -25,9 +25,11 @@ class TestReviewQueue(TestCase):
                 queue.selected(invalid, 0)
 
     def test_failure_does_not_publish_labels(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(queue, 'receive', return_value=False):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(queue, 'eligible', return_value=True), \
+                patch.object(queue, 'receive', return_value=False) as receive:
             root = Path(tmp)
             queue.main(root, CATALOG)
+            self.assertEqual(receive.call_count, 2)
             self.assertEqual([p.name for p in root.iterdir()], ['intake.json'])
             report = json.loads((root/'intake.json').read_text())
             for key in ('training', 'downloaded', 'audioUsed', 'automaticLabels'):
@@ -95,3 +97,33 @@ class TestReviewQueue(TestCase):
             self.assertEqual(clips[1]['ptsMs'], list(range(480000,540000,125)))
             out.add_stream.assert_called_once_with('libx264', rate=8)
             self.assertEqual(out.add_stream.return_value.encode.call_count,1441)
+
+    def test_skip_bad_duration_and_decode_error_before_valid_clip(self):
+        from contextlib import ExitStack
+        def write_sample(video, seconds, movie, *, continuous):
+            self.assertTrue(continuous)
+            movie.write_bytes(b'onlymasked')
+            return [dict(firstFrame=0, start=158, ptsMs=list(range(158000,458000,125)))]
+        with ExitStack() as stack:
+            root=Path(stack.enter_context(tempfile.TemporaryDirectory()))
+            stack.enter_context(patch.object(queue, 'eligible', side_effect=[False,True,True]))
+            stack.enter_context(patch.object(queue, 'receive', return_value=True))
+            stack.enter_context(patch.object(queue, 'silent_copy'))
+            stack.enter_context(patch.object(queue, 'inspect',side_effect=[
+                ValueError("hidden source address"),dict(seconds=790)]))
+            stack.enter_context(patch.object(queue, 'review_samples',side_effect=write_sample))
+            queue.main(root,CATALOG)
+            data=json.loads((root/'intake.json').read_bytes())
+            self.assertEqual(data['maskedSamples'],2400)
+            self.assertEqual([a['status'] for a in data['attempts']],['duration','invalid_media','sampled'])
+            self.assertEqual(data['source'],queue.selected(CATALOG,data['day']+2))
+            self.assertNotIn('hidden source address',str(data))
+            self.assertEqual((root/('court'+data['source']+'.mp4')).read_bytes(),b'onlymasked')
+
+    def test_no_video_download_when_entire_batch_is_short(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(queue,'run',return_value=b'200') as check, \
+                patch.object(queue,'receive') as fetch:
+            queue.main(Path(tmp), CATALOG)
+            self.assertEqual(check.call_count,8)
+            fetch.assert_not_called()
+            self.assertFalse(json.loads((Path(tmp)/'intake.json').read_bytes())['downloaded'])

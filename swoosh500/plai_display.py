@@ -12,11 +12,14 @@ from .scoreboard_rules import advance
 class Display:
     """Maintain only the current score, completed sets and most recent event."""
 
-    def __init__(self, golden=True, sets_to_win=2, change_ends=False):
+    def __init__(self, golden=True, sets_to_win=2, change_ends=False, *, provisional_end=False):
         if type(golden) is not bool or type(change_ends) is not bool:
             raise ValueError('expected boolean scoring and end-change options')
         if type(sets_to_win) is not int or sets_to_win not in (1, 2, 3):
             raise ValueError('expected 1, 2 or 3 sets to win')
+        if type(provisional_end) is not bool:
+            raise ValueError('expected boolean provisional_end')
+        self._provisional_end = provisional_end
         self._golden = golden
         self._target = sets_to_win
         self._change_ends = change_ends
@@ -55,7 +58,7 @@ class Display:
         if kind != 'point' or self._status == 'paused':
             return self.snapshot()
         if self._status != 'live':
-            self._status = 'contradiction'
+            self._status = 'finish_disputed' if self._provisional_end else 'contradiction'
             return self.snapshot()
         if side is None:
             self._status = 'paused'
@@ -72,7 +75,7 @@ class Display:
             final[team] += 1
             self._history.append(tuple(final))
         if max(after[0]) == self._target:
-            self._status = 'finished'
+            self._status = 'finish_pending' if self._provisional_end else 'finished'
         elif self._change_ends:
             if before[1] == (6, 6):
                 # A tie-break ending at a multiple of six triggers one swap.

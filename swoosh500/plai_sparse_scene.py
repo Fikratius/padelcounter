@@ -28,48 +28,58 @@ MARKS = np.array([
 ], float)
 
 
-def geometry():
+def geometry(marks=MARKS):
     import cv2
     intrinsics = np.diag([POSE['f']/2, POSE['f']/2, 1.])
     intrinsics[:2, 2] = np.array(POSE['c'])/2
     distortion = np.array([POSE['k1'], POSE['k2'], 0., 0., 0.])
-    world, image = MARKS[:, :3].copy(), MARKS[:, 3:].copy()
+    world, image = marks[:, :3].copy(), marks[:, 3:].copy()
     ok, r, t = cv2.solvePnP(world, image, intrinsics, distortion)
     if not ok:
-        raise ValueError('079 court pose could not be determined')
+        raise ValueError('PLAI court pose could not be determined')
     rot = cv2.Rodrigues(r)[0]
     camera = Camera(dict(POSE, C=(-rot.T@t).ravel(), R=rot))
     world[:, 0] = 10-world[:, 0]
     rms = np.sqrt(np.mean(np.sum((project(camera, world)-image)**2, axis=1)))
     if not rms < 5 or not 3 < camera.center[2] < 5:
-        raise ValueError('079 court geometry incompatible')
+        raise ValueError('PLAI court geometry incompatible')
     return camera, float(rms)
 
 
-def _decode(video):
+def _decode(video, count=1440):
     import av
-    with av.open(str(video)) as reader:
-        if len(reader.streams.video) != 1 or reader.streams.audio:
+    with av.open(str(video), format='mov', options={'protocol_whitelist': 'file'}) as reader:
+        if len(reader.streams.video) != 1 or len(reader.streams) != 1:
             raise ValueError('Expected a silent montage')
+        i = -1
         for i, f in enumerate(reader.decode(video=0)):
-            if f.width != 960 or f.height != 540 or abs(f.time-i/8) > 1e-4:
+            if (i >= count or f.width != 960 or f.height != 540 or f.time is None
+                    or not abs(f.time-i/8) <= 1e-4):
                 raise ValueError('Unexpected frame or montage time')
             frame = f.to_ndarray(format='bgr24')
             if frame[:145, :330].mean() > 2 or frame[:74, 634:].mean() > 2:
                 raise ValueError('Missing visual masks')
             frame[:153, :337] = frame[:83, 623:] = 0
             yield frame
-        if i+1 != 1440:
+        if i+1 != count:
             raise ValueError('Incomplete montage')
 
 
-def _dots(prior, frame, following, bg):
+def _dots(prior, frame, following, bg, *, local_colour=False):
     """Small isolated yellow or white positive changes against both neighbours."""
     import cv2
     b, g, r = cv2.split(frame)
     delta = cv2.subtract(g, cv2.max(cv2.max(prior[:, :, 1], following[:, :, 1]), bg[:, :, 1]))
     yellow = cv2.subtract(g, b)
-    y, x = np.nonzero((delta > 13) & (g > 93) & (cv2.subtract(r, g) < 58)
+    if local_colour:
+        # Small bright dots inherit the court colour after chroma subsampling.
+        # The red bias of a white/yellow dot may include its local background,
+        # but should not exceed it. Compare positive excesses in unsigned BGR.
+        excess = cv2.subtract(r, g)
+        colour = (excess < 58) | (excess <= cv2.subtract(bg[:, :, 2], bg[:, :, 1]))
+    else:
+        colour = cv2.subtract(r, g) < 58
+    y, x = np.nonzero((delta > 13) & (g > 93) & colour
                        & ((yellow > 9) | (delta > 46)))
     mask = np.zeros_like(g)
     mask[y, x] = 255
@@ -129,25 +139,45 @@ def _people(camera, frame, bg):
     return keep
 
 
-def observe(video):
+def observations(video, camera, rms, lengths, patch=None, *, local_colour=False):
+    """Update the background each minute. Break motion only between clips."""
     import cv2
     cv2.setNumThreads(1)
-    camera, rms = geometry()
-    sample = [f for i, f in enumerate(_decode(video)) if i%20 == 0]
-    prior = current = None
-    for i, following in enumerate(_decode(video)):
-        if i%480 == 0:
-            k = i//20
-            bg = np.median(np.stack(sample[k:k+24]), axis=0).astype('uint8')
-            dots, people = [[]], [_people(camera, following, bg)]
-            prior, current = None, following
-            continue
-        if prior is not None:
-            dots.append(_dots(prior, current, following, bg))
-        people.append(_people(camera, following, bg))
-        prior, current = current, following
-        if i%480 == 479:
-            yield camera, rms, dots+[[]], people
+    kwargs = {'local_colour': True} if local_colour else {}
+    count = sum(lengths)
+    backgrounds, sample = [], []
+    for i, frame in enumerate(_decode(video, count)):
+        if i % 20 == 0:
+            sample.append(frame)
+        if i % 480 == 479:
+            backgrounds.append(np.median(np.stack(sample), axis=0).astype('uint8'))
+            sample.clear()
+
+    frames = _decode(video, count)
+    offset = 0
+    for length in lengths:
+        bg = backgrounds[offset//480]
+        dots, features, people = [[]], [[]], []
+        prior = current = None
+        for i in range(length):
+            following = next(frames)
+            if prior is not None:
+                row = _dots(prior, current, following, bg, **kwargs)
+                dots.append(row)
+                if patch is not None:
+                    features.append(patch(current, prior, following, bg, row))
+            bg = backgrounds[(offset+i)//480]
+            people.append(_people(camera, following, bg))
+            prior, current = current, following
+        offset += length
+        yield camera, rms, dots+[[]], features+[[]], people
+    # Exhaust the second decode so its final frame count is validated too.
+    next(frames, None)
+
+
+def observe(video):
+    for cam, rms, dots, _, people in observations(video, *geometry(), (480,)*3):
+        yield cam, rms, dots, people
 
 
 def _arc(camera, times, xy):
@@ -253,7 +283,7 @@ def recover(camera, ts, dots):
     return accepted, candidates
 
 
-def _grid(ts, keep, arcs):
+def _grid(ts, keep, arcs, count=1800):
     """Separate 30 Hz rendering hypothesis, strictly inside an accepted pair.
 
     Only consecutive measured frames belonging to the same flight qualify.
@@ -263,8 +293,8 @@ def _grid(ts, keep, arcs):
     if np.max(np.abs(ts*30-np.rint(ts*30)))>.04:
         raise ValueError('Source timestamps are not on a 30 Hz grid')
     ticks = np.rint(ts*30).astype(int)
-    pos = [None]*1800
-    provenance = [None]*1800
+    pos = [None]*count
+    provenance = [None]*count
     for i,p in keep.items():
         k = ticks[i]
         pos[k], provenance[k] = p, 'measured_ray'
@@ -287,25 +317,25 @@ def _grid(ts, keep, arcs):
     return [[i/30,p] for i,p in enumerate(pos)],provenance
 
 
-def scenes(camera, rms, clip, dots, people):
+def scenes(camera, rms, clip, dots, people, *, length=480, montage=MONTAGE, intake=INTAKE):
     stamps = np.asarray(clip['ptsMs'])
-    if (stamps.shape!=(480,) or stamps.dtype.kind not in 'iu'
+    if (stamps.shape!=(length,) or stamps.dtype.kind not in 'iu'
             or not np.all((np.diff(stamps)>=99)&(np.diff(stamps)<=135))
-            or len(dots)!=480 or len(people)!=480):
-        raise ValueError('Incomplete or invalid 079 clip')
+            or len(dots)!=length or len(people)!=length):
+        raise ValueError('Incomplete or invalid PLAI clip')
     ts=(stamps-stamps[0])/1000.
     keep, arcs = recover(camera,ts,dots)
     coverage = dict(sourceFrames=len(ts), sourcePositions=len(keep),
                     gravityWindows=len(arcs), candidateDots=sum(map(len,dots)),
                     peopleCounts=[sum(len(row)==n for row in people) for n in range(5)])
-    common = dict(source='PLAI', montageSha256=MONTAGE, intakeSha256=INTAKE,
-                  start=0,end=60,offset=int(stamps[0])/1000., physicalCapture=False,
+    common = dict(source='PLAI', montageSha256=montage, intakeSha256=intake,
+                  start=0,end=length//8,offset=int(stamps[0])/1000., physicalCapture=False,
                   synthetic=True,offline=True,scoreEligible=False,audioUsed=False,
                   calibrationCertified=False, landmarkRmsPx=round(rms,4),
                   people=[[float(t),p] for t,p in zip(ts,people)])
     raw = dict(common,coverage=coverage,positions=[[float(t),keep.get(i)] for i,t in enumerate(ts)],
                provenance=['measured_ray' if i in keep else None for i in range(len(ts))])
-    positions, provenance = _grid(ts,keep,arcs)
+    positions, provenance = _grid(ts,keep,arcs,length*30//8)
     dense = dict(common,positions=positions,provenance=provenance,
                  coverage=dict(coverage,renderFrames=len(positions),
                                modelledPositions=provenance.count('gravity_between_adjacent_rays')))
@@ -315,7 +345,7 @@ def scenes(camera, rms, clip, dots, people):
 def _pin(path, expected):
     with path.open('rb') as stream:
         if hashlib.file_digest(stream,'sha256').hexdigest()!=expected:
-            raise ValueError('Expected archived 079 montage and original clip PTS')
+            raise ValueError('Unexpected SHA-256 for pinned PLAI input')
 
 
 def run(video, intake, output):

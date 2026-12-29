@@ -286,7 +286,7 @@ def score_capture(
     output,
     *,
     fixed_ends=False,
-    watch_ends=False,
+    watch_ends=None,
     temporal_depth=False,
     on_score=None,
 ):
@@ -384,8 +384,10 @@ if __name__ == "__main__":
     cli.add_argument("recording", type=Path)
     cli.add_argument("--assets", type=Path, required=True)
     cli.add_argument("--output", type=Path, required=True)
-    cli.add_argument("--fixed-ends", action="store_true")
-    cli.add_argument("--watch-ends", action="store_true")
+    ends = cli.add_mutually_exclusive_group()
+    ends.add_argument("--fixed-ends", action="store_true")
+    ends.add_argument("--watch-ends", action="store_true", default=None)
+    ends.add_argument("--rule-ends", action="store_false", dest="watch_ends", default=None)
     cli.add_argument(
         "--temporal-depth",
         action="store_true",

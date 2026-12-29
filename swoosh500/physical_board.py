@@ -16,8 +16,9 @@ from .plai_display import Display
 _LABELS = {
     "waiting": "Ждём первое решение",
     "live": "Игра идёт",
-    "pending": "Матч завершён по расчёту. Идёт проверка",
+    "pending": "Возможный матчбол. Наблюдение продолжается",
     "finished": "Запись завершена. Итог предварительный",
+    "end_review": "Запись завершена. Итог матча не подтверждён",
     "empty": "Запись завершена без начислений",
     "stopped": "Наблюдение остановлено. Матч не завершён",
     "interrupted": "Связь прервана. Проверьте последнее очко",
@@ -152,10 +153,13 @@ class CourtBoard:
                 verified = trial.push(state["t"], state["side"], observed_near=near)
             except (ValueError, KeyError):
                 self._conflict()
+            terminal = verified["status"] == "finished"
+            if terminal and state.get("status") == "finish_pending":
+                verified["status"] = "finish_pending"
             # The caller can change ends immediately after a game.
             if any(state.get(k) != v for k, v in verified.items() if k != "nearTeam"):
                 self._conflict()
-            if verified["status"] == "finished" and state.get("nearTeam") is not None:
+            if terminal and state.get("nearTeam") is not None:
                 self._conflict()
             if verified["status"] == "live":
                 if type(state.get("nearTeam")) is not int or state["nearTeam"] not in (
@@ -165,7 +169,7 @@ class CourtBoard:
                     self._conflict()
                 verified["nearTeam"] = state["nearTeam"]
             self._publish(
-                "pending" if verified["status"] == "finished" else "live", verified
+                "pending" if terminal else "live", verified
             )
             self._display, self._last = trial, verified
 
@@ -183,6 +187,8 @@ class CourtBoard:
             self._publish(
                 "empty"
                 if not self._last
+                else "end_review"
+                if self._last["status"] == "finish_pending"
                 else "finished"
                 if self._status == "pending"
                 else "stopped",
@@ -215,7 +221,7 @@ def monitor(
     output,
     screen,
     *,
-    watch_ends=False,
+    watch_ends=None,
     fixed_ends=False,
     temporal_depth=False,
 ):
@@ -256,7 +262,8 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     ends = cli.add_mutually_exclusive_group()
     ends.add_argument("--fixed-ends", action="store_true")
-    ends.add_argument("--watch-ends", action="store_true")
+    ends.add_argument("--watch-ends", action="store_true", default=None)
+    ends.add_argument("--rule-ends", action="store_false", dest="watch_ends", default=None)
     cli.add_argument("--temporal-depth", action="store_true")
     args = vars(cli.parse_args())
     root = args.pop("recording")

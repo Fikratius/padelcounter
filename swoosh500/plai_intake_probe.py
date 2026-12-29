@@ -1,14 +1,15 @@
-"""Rotate one approved PLAI candidate per day. No automatic training labels."""
+"""Rotate the starting slot daily and keep one suitable PLAI sample. No automatic training labels."""
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 
-from .plai_screening import VK, YTDLP, numeric_state, silent_copy
+from .plai_screening import VK, YTDLP, run, silent_copy
 
 SOURCE = '-227334855_456244079'
 
@@ -53,8 +54,6 @@ def receive(path, source):
 
 def inspect(path):
     import av
-    import numpy as np
-    seen = []
     with av.open(str(path),format='mov',options={'protocol_whitelist':'file'}) as video:
         stream = video.streams.video[0]
         if len(video.streams)!=1 or (stream.width,stream.height)!=(1920,1080):
@@ -62,22 +61,13 @@ def inspect(path):
         duration = float(stream.duration*stream.time_base)
         if not 750<=duration<=12000:
             raise ValueError('unexpected duration')
-        for part in range(1,31):
-            video.seek(int(duration*part/31/stream.time_base),stream=stream)
-            frame = next(video.decode(stream),None)
-            if frame is None:
-                continue
-            raw = frame.to_ndarray(format='gray')
-            state = numeric_state(raw[40:136,360:544])
-            if state is not None and all(np.count_nonzero(state != prev)>140 for prev in seen):
-                seen.append(state)
     with path.open('rb') as f:
         digest = hashlib.file_digest(f,'sha256').hexdigest()
-    return dict(seconds=duration,distinctStates=len(seen),videoSha256=digest)
+    return dict(seconds=duration,videoSha256=digest)
 
 
-def review_samples(path, seconds, movie):
-    """Write three masked excerpts and a source PTS for each output frame."""
+def review_samples(path, seconds, movie, *, continuous=False):
+    """Write one uninterrupted five-minute sample or the legacy three excerpts."""
     import av
     import cv2
     from benchmark.source_vision.plai_visual import hide
@@ -95,7 +85,8 @@ def review_samples(path, seconds, movie):
         writer.options = {'crf': '17', 'preset': 'veryfast', 'threads': '2'}
         count = 0
         # Independent of score changes. Each excerpt starts with a seek.
-        for offset in (.20, .48, .76):
+        length = 300 if continuous else 60
+        for offset in ((.20,) if continuous else (.20, .48, .76)):
             start = int(offset * seconds)
             video.seek(int(start/stream.time_base), stream=stream)
             due = start
@@ -104,7 +95,7 @@ def review_samples(path, seconds, movie):
             for frame in video.decode(stream):
                 if frame.time is None or frame.time < due:
                     continue
-                if frame.time >= start + 60:
+                if frame.time >= start + length:
                     break
                 image = frame.to_ndarray(format='bgr24')
                 hide(image, 0)
@@ -116,51 +107,83 @@ def review_samples(path, seconds, movie):
                 pts.append(round(frame.time * 1000))
                 count += 1
                 due += .125
-            if len(pts) != 480 or any(b-a > 250 for a,b in zip(pts, pts[1:])):
+            if len(pts) != length * 8 or any(not 0 < b-a <= 250 for a,b in zip(pts, pts[1:])):
                 raise ValueError('incomplete excerpt')
         for packet in writer.encode():
             out.mux(packet)
     return clips
 
 
+def eligible(source):
+    """Screen durations before fetching video. Never log media URLs."""
+    try:
+        duration = float(run([*YTDLP, '--skip-download', '--print', 'duration',
+                              VK + source], 45, True))
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return None  # missing metadata is not evidence of a short recording
+    return 750 <= duration <= 12000
+
+
 def main(root, catalog):
     day = (datetime.now(timezone(timedelta(hours=4))).date()-date(2026,12,27)).days
-    source = selected(catalog,day)
-    print('PLAI review source',source,'day',day,flush=True)
-    report = dict(source=source,training=False,audioUsed=False,downloaded=False,
-                  automaticLabels=False,day=day)
-    with tempfile.TemporaryDirectory() as tmp:
-        raw,video = (Path(tmp)/name for name in ('source.mp4','silent.mp4'))
-        if receive(raw,source):
-            silent_copy(raw,video)
-            report.update(inspect(video),downloaded=True)
-            # Use the same job's download only. No permanent copy of the raw
-            # material or use of the score as an input to the scorer.
-            movie = Path(tmp)/'review.mp4'
-            report['clips'] = review_samples(video, report['seconds'], movie)
-            report['maskedSamples'] = sum(len(row['ptsMs']) for row in report['clips'])
-            import shutil
+    attempts = []
+    report = dict(source=selected(catalog, day), training=False, audioUsed=False,
+                  downloaded=False, automaticLabels=False, day=day, attempts=attempts)
+    downloads = 0
+    # Cap both metadata work and full transfers. No retries of the same ID.
+    for step in range(min(8, len(catalog)-14)):
+        if downloads >= 2:
+            break
+        source = selected(catalog, day+step)
+        attempt = dict(source=source)
+        attempts.append(attempt)
+        print('Checking PLAI', source, 'day', day, flush=True)
+        if eligible(source) is False:
+            attempt['status'] = 'duration'
+            continue
+        downloads += 1
+        with tempfile.TemporaryDirectory() as tmp:
+            raw, video, movie = (Path(tmp)/name for name in
+                                 ('source.mp4','silent.mp4','review.mp4'))
+            if not receive(raw,source):
+                attempt['status'] = 'unavailable'
+                continue
+            try:
+                silent_copy(raw,video)
+                info = inspect(video)
+                clips = review_samples(video, info['seconds'], movie, continuous=True)
+            except (ValueError, IndexError, TypeError, OSError) as exc:
+                attempt['status'] = 'invalid_media'
+                attempt['error'] = type(exc).__name__
+                continue
             with movie.open('rb') as src, (root/('court'+source+'.mp4')).open('xb') as out:
                 shutil.copyfileobj(src, out)
+            attempt['status'] = 'sampled'
+            report.update(info, source=source, downloaded=True, clips=clips,
+                          maskedSamples=sum(len(row['ptsMs']) for row in clips))
+            break
     print({k:v for k,v in report.items() if k != 'clips'}, flush=True)
     with (root/'intake.json').open('x') as f:
         json.dump(report,f,allow_nan=False)
 
 
-def notebook():
+def notebook(*, native_review=None):
     # Build a self-contained private CPU notebook without any credentials.
     root = Path(__file__).resolve().parents[1]
     catalog = json.loads((root/'swoosh500/kaggle/plai-ten-v2/catalog.json').read_text())
     selected(catalog,0)
     files = ['swoosh500/plai_screening.py','swoosh500/plai_intake_probe.py',
              'benchmark/source_vision/plai_visual.py']
-    code = """# PLAI private review queue. One candidate per Dubai day. CPU only.
+    code = """# PLAI private review queue. One masked sample per Dubai day. CPU only.
 import importlib.util, json, os, pathlib, subprocess, sys, tempfile
 requirements = ['yt-dlp==2026.12.12']
 for module,package in [('av','av==19.1.0'),('cv2','opencv-python-headless')]:
     if importlib.util.find_spec(module) is None: requirements.append(package)
 subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--no-cache-dir','--disable-pip-version-check','-q',*requirements],check=True,timeout=180)
 """
+    if native_review is not None:
+        files.append('swoosh500/plai_native_review.py')
+        code = code.replace("One masked sample per Dubai day.", "One short recording at 30 Hz.")
     code+='files='+repr({p:(root/p).read_text() for p in files})+'\n'
     code+='catalog='+repr(catalog)+'\n'
     code+="""with tempfile.TemporaryDirectory() as tmp:
@@ -175,6 +198,10 @@ subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--no-
     runner="from swoosh500.plai_intake_probe import main, Path;main(Path('/kaggle/working'),"+repr(catalog)+")"
     subprocess.run([sys.executable,'-B','-u','-c',runner],cwd=tmp,check=True)
 """
+    if native_review is not None:
+        source, pin = native_review
+        call = f"from swoosh500.plai_native_review import run, Path;run(Path('/kaggle/working'),{source!r},{pin!r},"
+        code = code.replace("from swoosh500.plai_intake_probe import main, Path;main(Path('/kaggle/working'),",call)
     return dict(cells=[dict(cell_type='code',execution_count=None,metadata={},outputs=[],
                             source=code.splitlines(True))],
                 metadata=dict(kernelspec=dict(display_name='Python 3',name='python3',language='python')),
