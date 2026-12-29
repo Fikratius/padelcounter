@@ -325,6 +325,7 @@ def refine(
         from . import (
             plai_edge_review,
             plai_flank,
+            plai_high_return,
             plai_mesh_cutoff,
             plai_near_stop,
             plai_oblique,
@@ -343,6 +344,7 @@ def refine(
         extra_ends.extend(plai_near_stop.recover(tape, optical))
         extra_ends.extend(plai_rear_flight.recover(tape, optical))
         extra_ends.extend(plai_side_turn.recover(tape))
+        extra_ends.extend(plai_high_return.recover(tape, optical))
     proposals = sorted(
         [
             *wide(tape),
@@ -389,8 +391,11 @@ def refine(
             optical, tape, calls, removed, guard_pickups=experimental_endings
         )
         if experimental_endings:
+            from .plai_continues import filter_continuation
             from .plai_late_volley import filter_volley
+            from .plai_service_ball import filter_handling
             from .plai_service_reset import filter_resets
+            from .plai_wall_suspect import filter_suspect
             from .plai_warmup import filter_warmup
 
             calls = plai_edge_review.recheck(tape, calls)
@@ -398,6 +403,9 @@ def refine(
             calls, removed = filter_resets(optical, tape, calls, removed)
             calls, removed = filter_warmup(optical, calls, removed)
             calls, removed = plai_near_stop.filter_replies(tape, calls, removed)
+            calls, removed = filter_continuation(tape, calls, removed)
+            calls, removed = filter_handling(tape, optical, calls, removed)
+            calls, removed = filter_suspect(tape, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 
