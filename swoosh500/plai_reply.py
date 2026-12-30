@@ -395,6 +395,7 @@ def refine(
             optical, tape, calls, removed, guard_pickups=experimental_endings
         )
         if experimental_endings:
+            from .plai_air_guard import filter_airborne
             from .plai_continues import filter_continuation
             from .plai_late_volley import filter_volley
             from .plai_service_ball import filter_handling
@@ -410,6 +411,7 @@ def refine(
             calls, removed = filter_continuation(tape, calls, removed)
             calls, removed = filter_handling(tape, optical, calls, removed)
             calls, removed = filter_suspect(tape, calls, removed)
+            calls, removed = filter_airborne(tape, optical, calls, removed)
     return _publish(dest, summary, identity, tape, calls, removed)
 
 

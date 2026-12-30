@@ -117,7 +117,16 @@ def observe(path, cam, model, *, spots=None):
     return tracks, [[float(t), p] for t, p in zip(ts, stabilize(ts, people))], count
 
 
-def run(video, model, marks, output, *, guard_identity=False, net_plane=False):
+def run(
+    video,
+    model,
+    marks,
+    output,
+    *,
+    guard_identity=False,
+    net_plane=False,
+    measured_flights=False,
+):
     marks_pin = digest(marks)
     config = json.loads(marks.read_bytes())
     if set(config) != {"marks", "videoSha256", "appearanceSha256"}:
@@ -125,13 +134,14 @@ def run(video, model, marks, output, *, guard_identity=False, net_plane=False):
     for key, path in [("videoSha256", video), ("appearanceSha256", model)]:
         _pin(path, config[key])
     cam, rms = geometry(config["marks"])
-    spots = [] if net_plane else None
+    spots = [] if net_plane or measured_flights else None
     tracks, people, n = observe(video, cam, json.loads(model.read_bytes()), spots=spots)
-    scene = positions(cam, tracks, n)
+    options = {"metric_contacts": True} if measured_flights else {}
+    scene = positions(cam, tracks, n, **options)
     if guard_identity:
         filtered = clean(tracks)
         skipped = {r["frame"] for r in tracks} - {r["frame"] for r in filtered}
-        alternate = positions(cam, filtered, n) if skipped else scene
+        alternate = positions(cam, filtered, n, **options) if skipped else scene
         recover(cam, scene, alternate, skipped)
     if net_plane:
         from .plai_competing import refine as keep_flight
@@ -139,6 +149,10 @@ def run(video, model, marks, output, *, guard_identity=False, net_plane=False):
 
         refine(cam, scene, spots, people)
         keep_flight(cam, scene, spots, people)
+    if measured_flights:
+        from .plai_measured_gap import refine as fill_measured
+
+        fill_measured(cam, scene, spots)
     scene.update(
         people=people,
         audioUsed=False,
@@ -172,5 +186,10 @@ if __name__ == "__main__":
         "--net-plane",
         action="store_true",
         help="Recover observed net approaches and drops from competing source detections",
+    )
+    cli.add_argument(
+        "--measured-flights",
+        action="store_true",
+        help="Fit court-height turns and confirm short flight extensions on observed pixels",
     )
     print(json.dumps(run(**vars(cli.parse_args()))))

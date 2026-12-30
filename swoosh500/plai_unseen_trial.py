@@ -95,6 +95,7 @@ def run(
     previous=(),
     experimental_endings=False,
     net_plane=False,
+    measured_flights=False,
     window_seconds=SECONDS,
 ):
     if output.exists() or output.is_symlink():
@@ -119,7 +120,12 @@ def run(
         stage.mkdir()
         scene = stage / "scene.json"
         coverage = plai_native_scene.run(
-            video, model, marks, scene, net_plane=net_plane
+            video,
+            model,
+            marks,
+            scene,
+            net_plane=net_plane,
+            **({"measured_flights": True} if measured_flights else {}),
         )
         if coverage["frames"] != info["frames"]:
             raise ValueError("Reconstruction does not cover the planned window")
@@ -185,6 +191,12 @@ def run(
             "experimentalEndingsRequested": experimental_endings,
             "experimentalEndingsActive": summary.get("experimentalEndings", False),
         }
+        if measured_flights:
+            seal.update(
+                measuredFlights=True,
+                floorArcRays=coverage["floorArcRays"],
+                measuredGapRays=coverage["measuredGapRays"],
+            )
         (stage / "seal.json").write_text(json.dumps(seal, indent=2))
         if output.exists() or output.is_symlink():
             raise FileExistsError(output)
@@ -207,5 +219,10 @@ if __name__ == "__main__":
         "--net-plane",
         action="store_true",
         help="Use measured approaches and drops near the mesh during reconstruction",
+    )
+    cli.add_argument(
+        "--measured-flights",
+        action="store_true",
+        help="Fit court-height turns and confirm short flight extensions on observed pixels",
     )
     print(json.dumps(run(**vars(cli.parse_args()))))

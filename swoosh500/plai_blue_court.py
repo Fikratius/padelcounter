@@ -64,7 +64,7 @@ def geometry():
     return cam, float(rms)
 
 
-def positions(cam, track, n):
+def positions(cam, track, n, *, metric_contacts=False):
     from sklearn.ensemble import ExtraTreesRegressor
     clock = np.arange(n)/30
     blank = {'source': 'PLAI', 'offline': True, 'physicalCapture': False, 'scoreEligible': False,
@@ -96,6 +96,16 @@ def positions(cam, track, n):
         raise ValueError('Insufficient local arcs')
     model = ExtraTreesRegressor(n_estimators=48,random_state=42,min_samples_leaf=6,n_jobs=1)
     model.fit(features[use], np.linalg.norm(xyz[ids[use]]-cam.center,axis=1))
+    # Keep the original training population. Constrain only observed rays
+    # near a possible floor turn, without shifting unrelated prior estimates.
+    contacts = {}
+    if metric_contacts:
+        from .plai_ground_arc import floor_anchors, stable_joins
+        contacts = floor_anchors(cam, ids, xy, uv, anchors)
+        contacts = stable_joins(pts[ids], xyz[ids], contacts)
+        for j, p in contacts.items():
+            xyz[ids[j]] = p
+        fixed = np.isfinite(xyz[ids,0])
     rays = np.c_[uv, np.ones(len(uv))]@cam.rotation
     rays /= np.linalg.norm(rays,axis=1)[:,None]
     projected = smooth(pts[ids], cam.center, rays, xyz[ids], model.predict(features),links,breaks)
@@ -103,9 +113,13 @@ def positions(cam, track, n):
     support = np.convolve(moving.astype(int),np.ones(5),mode='same')>=2
     extra = accept(pts,xyz,{int(i):p for i,p in zip(ids[valid & support & ~fixed],
                                                    projected[valid & support & ~fixed])})
+    if metric_contacts:
+        extra = stable_joins(pts, xyz, extra)
     provenance = [None]*n
     for j in anchors:
         provenance[ids[j]] = 'gravity_anchor'
+    for j in contacts:
+        provenance[ids[j]] = 'floor_arc_estimate'
     for i,p in extra.items():
         xyz[i] = p
         provenance[i] = 'bearing_with_depth_prior'
@@ -114,6 +128,10 @@ def positions(cam, track, n):
                             for t,p in zip(pts,xyz)],provenance=provenance,
                  coverage={'frames': n,'observations': len(ids),'gravityAnchors': len(anchors),
                                'estimatedDepths': len(extra),'renderedPositions': len(anchors)+len(extra)})
+    if metric_contacts:
+        blank["coverage"]["floorArcRays"] = len(contacts)
+        blank["coverage"]["estimatedDepths"] += len(contacts)
+        blank["coverage"]["renderedPositions"] += len(contacts)
     return blank
 
 

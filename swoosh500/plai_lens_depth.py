@@ -15,6 +15,7 @@ from pathlib import Path
 from . import rig_input
 from .plai_causal_depth import CausalDepth
 from .plai_floor_range import FloorRange
+from .plai_lens_consensus import add_votes, consensus
 from .plai_lens_motion import MotionWindow
 from .plai_rig_judge import HEADER, write
 
@@ -94,6 +95,8 @@ class LensDepth:
                 self.pending[t][1]["gravity"] = dict(gravity, camera=self.camera)
         elif rays and self.motion:
             self.motion = MotionWindow(self.camera)
+        if self.motion and gravity is not None:
+            add_votes(self.pending, self.history.history, gravity)
         for candidate in results:
             if candidate["floorMargin"] > 0 and candidate["t"] in self.pending:
                 self.pending[candidate["t"]][1]["floor"] = candidate
@@ -110,13 +113,22 @@ class LensDepth:
             if stamp + WAIT > t + 1e-8:
                 break
             r, choices = self.pending.pop(stamp)
+            votes = choices.pop("votes", [])
             if not choices:
-                continue
+                extra = consensus(stamp, r, votes)
+                if extra is None:
+                    continue
+                choices["consensus"] = extra
             # Disagreeing physical and statistical scales are unsafe to merge.
             values = [g["depth"] for g in choices.values()]
             if "gravity" not in choices and max(values) - min(values) > 1.45:
                 continue
-            item = choices.get("gravity") or choices.get("floor") or choices["motion"]
+            item = (
+                choices.get("gravity")
+                or choices.get("floor")
+                or choices.get("motion")
+                or choices["consensus"]
+            )
             d = item["depth"]
             xyz = (d * item["side"], item["lateral"], item["height"])
             if not (0.06 <= d <= 10 and abs(xyz[1]) <= 5.001 and 0.01 <= xyz[2] <= 7):
