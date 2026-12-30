@@ -139,3 +139,29 @@ class RepeatServiceTests(unittest.TestCase):
         self.assertEqual(removed[0], prior)
         self.assertEqual(removed[1]["availableAt"], e["availableAt"])
         self.assertNotIn("reason", e)
+
+    def test_projected_net_after_backcourt_handling(self):
+        for side in (-1, 1):
+            for fps in (30, 50):
+                setup = [
+                    Bearing(i / fps, side, 0, -3, 8.5 - i / fps, 1, 0.4)
+                    for i in range(int(1.2 * fps))
+                ]
+                launch = [
+                    Bearing(1.4 + i / fps, side, 0, 5, 6 - 12 * i / fps, 1, 1.1)
+                    for i in range(int(0.3 * fps))
+                ]
+                rows = setup + launch
+                e = dict(
+                    candidate(1.75, "uncleared_net"), method="below_tape_projection"
+                )
+                self.assert_removed(rows, e, "backcourt_setup")
+                self.assert_kept(setup[fps:] + launch, e)
+                self.assert_kept([replace(p, height=1.5) for p in setup] + launch, e)
+                self.assert_kept([replace(p, depth=4) for p in setup] + launch, e)
+                self.assert_kept(setup[:4] + setup[-4:] + launch, e)
+                self.assert_kept(rows + [Bearing(2, -side, 0, 1, 3, 0, 1)], e)
+                self.assert_kept(rows, dict(e, availableAt=2))
+                self.assert_kept(rows, dict(e, confirmed=True))
+                self.assert_kept(rows, dict(e, impact="net"))
+                self.assert_kept(rows, dict(e, method="stereo"))

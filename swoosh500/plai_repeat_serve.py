@@ -113,10 +113,49 @@ def _same_box(arcs, after):
     )
 
 
+def _backcourt_setup(arc, after):
+    """Low handling behind the service line followed by a launch to the net.
+
+    A long low ball on the same half can be a reset or a delayed serve.
+    A projected net crossing cannot decide which ball is live. Preserve
+    actual returns, including a later stereo flight on the opposite half.
+    """
+    support = _stereo(arc)
+    if len(support) < 10:
+        return False
+    side = support[-1].side
+    if any(p.side != side and math.isfinite(p.depth) for p in after):
+        return False
+    # Walk back from the launch. Never bridge a gap or a higher bounce.
+    i = len(support)
+    while i and support[i - 1].depth < 6.5:
+        i -= 1
+    approach = support[i:]
+    if not (
+        len(approach) >= 4
+        and approach[-1].depth < 4
+        and approach[0].depth - approach[-1].depth > 1.5
+        and approach[-1].t - approach[0].t < 0.45
+    ):
+        return False
+    end = i
+    while i:
+        a, b = support[i - 1], support[i]
+        if a.depth < 6.5 or a.height > 0.9 or b.t - a.t > 0.35:
+            break
+        i -= 1
+    setup = support[i:end]
+    return (
+        len(setup) >= 6
+        and setup[-1].t - setup[0].t >= 1.0
+        and min(p.height for p in setup) < 0.5
+    )
+
+
 def _check(tape, event):
     evidence = event["evidence"]
     if (
-        evidence not in ("low_after_return", "lost_flight")
+        evidence not in ("low_after_return", "lost_flight", "uncleared_net")
         or event.get("confirmed")
         or event.get("scoreEligible")
         or event.get("start") is None
@@ -130,6 +169,13 @@ def _check(tape, event):
     if not arcs or t - arcs[-1][-1].t > 0.1:
         return None
     after = tape.through(math.nextafter(t, math.inf), tape.times[i - 1])
+    if (
+        evidence == "uncleared_net"
+        and event.get("method") == "below_tape_projection"
+        and not event.get("impact")
+        and _backcourt_setup(arcs[-1], [p for p in after if p.t <= t + 1.5])
+    ):
+        return "backcourt_setup"
     if evidence == "low_after_return" and _broken_cross(arcs, after):
         return "unresolved_net_cross"
     if evidence == "lost_flight" and _same_box(arcs, after):
