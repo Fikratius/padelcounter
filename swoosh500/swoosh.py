@@ -337,6 +337,12 @@ def run(
             from .plai_causal_depth import write_journal
 
             report["temporalDepth"] = write_journal(optical, dest / "depth.jsonl")
+            if experimental_endings:
+                from .plai_lens_depth import write_journal as lens_journal
+
+                report["lensDepth"] = lens_journal(raw, dest / "lens-depth.jsonl")
+                if sha(raw) != raw_sha:
+                    raise ValueError("Raw input changed during lens reconstruction")
             if sha(optical) != report["opticalSha256"]:
                 raise ValueError("Optical input changed during depth reconstruction")
         report["inputs"] = fingerprints

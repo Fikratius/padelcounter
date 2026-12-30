@@ -327,6 +327,8 @@ def refine(
             plai_flank,
             plai_high_return,
             plai_mesh_cutoff,
+            plai_mono_reply,
+            plai_mono_skip,
             plai_near_stop,
             plai_oblique,
             plai_rear_flight,
@@ -345,6 +347,8 @@ def refine(
         extra_ends.extend(plai_rear_flight.recover(tape, optical))
         extra_ends.extend(plai_side_turn.recover(tape))
         extra_ends.extend(plai_high_return.recover(tape, optical))
+        extra_ends.extend(plai_mono_reply.recover(tape, optical))
+        extra_ends.extend(plai_mono_skip.recover(tape, optical))
     proposals = sorted(
         [
             *wide(tape),
