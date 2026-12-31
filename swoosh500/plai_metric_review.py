@@ -435,7 +435,7 @@ def apply(optical, area, prior, dest, log, *, continuity=False):
     )
     with optical.open() as f:
         h = json.loads(next(f))
-        mode, latched = startup(map(json.loads, f), h["fps"])
+        mode, latched = startup(map(json.loads, f), h["fps"], wait_for_players=continuity)
     tape = Tape(optical)
     # Match plai_reception.judge: a low cross-court ball before the
     # athletes appear may be a spare. Keep the original latch time.

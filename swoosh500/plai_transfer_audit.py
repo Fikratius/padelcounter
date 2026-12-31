@@ -148,6 +148,16 @@ def _journals(
                    for e in items)
         ):
             raise ValueError("Unexpected contact stream or timing")
+    tracking = run / "racket-rays.jsonl"
+    peaks = meta.get("racketRefinement", {})
+    if tracking.exists() or "trackedSha256" in peaks or "modeLatchedAt" in meta:
+        if (
+            peaks.get("scoringInput") is not False
+            or peaks.get("scoreEligible") is not False
+            or not tracking.is_file()
+            or sha(tracking) != peaks.get("trackedSha256")
+        ):
+            raise ValueError("Missing or inconsistent non-scoring ball track")
     _verify_identity(run, meta)
     if [p["at"] for p in phases if p["phase"] == "point"] != [
         e["availableAt"] for e in calls

@@ -128,10 +128,13 @@ def detect(root, assets, stage, *, fast_arcs=False, continuity=False):
     if fps == 50:
         return base / "optical.jsonl"
     plai_luma.predict(local, patches, extra)
-    plai_luma.merge(
-        base, extra, sensors, fast_arcs=fast_arcs,
-        racket_pixels=local if continuity else None,
-    )
+    # The peak tracker can follow another ball through a crossing. Keep an
+    # independent sensor stream for the referee. Both read the same quartet.
+    plai_luma.merge(base, extra, sensors, fast_arcs=fast_arcs)
+    if continuity:
+        plai_luma.merge(
+            base, extra, stage / "tracking", fast_arcs=fast_arcs, racket_pixels=local
+        )
     return sensors / "optical.jsonl"
 
 
@@ -303,7 +306,10 @@ def run(
             if sha(raw) != raw_sha:
                 raise ValueError("Optical input changed during identity check")
         judge = plai_phases.judge if phase_only else plai_reception.judge
-        first = judge(optical, training, root)
+        if ball_continuity:
+            first = judge(optical, training, root, wait_for_players=True)
+        else:
+            first = judge(optical, training, root)
         if not phase_only:
             startup = json.loads((root / "candidates/startup.json").read_bytes())
             revised = stage / "reviewed"
@@ -357,8 +363,17 @@ def run(
         if pixels:
             info = json.loads((stage / "pixels" / "video.json").read_bytes())
             if ball_continuity:
+                report["modeLatchedAt"] = startup["latchedAt"]
                 report["racketRefinement"] = json.loads(
                     (stage / "base" / "racket.json").read_bytes()
+                )
+                tracked = dest / "racket-rays.jsonl"
+                tracking_raw = stage / "tracking" / "optical.jsonl"
+                clean(tracking_raw, tracked)
+                report["racketRefinement"].update(
+                    scoringInput=False,
+                    rawSha256=sha(tracking_raw),
+                    trackedSha256=sha(tracked),
                 )
             report["cameraFps"] = info["fps"]
             report["lumaUsed"] = info["fps"] == 30
@@ -368,7 +383,8 @@ def run(
             from .plai_score_view import embed
 
             movie = stage / "quartet.mp4"
-            encode(stage / "pixels", optical, movie)
+            preview = dest / "racket-rays.jsonl" if ball_continuity else optical
+            encode(stage / "pixels", preview, movie)
             html = dest / "index.html"
             html.write_text(
                 embed(html.read_text(encoding="utf-8"), movie.read_bytes()),
@@ -457,7 +473,7 @@ if __name__ == "__main__":
     cli.add_argument(
         "--ball-continuity",
         action="store_true",
-        help="Refine racket overlaps, rear turns and service resets (implies --metric-contacts)",
+        help="Track racket peaks separately, review glass turns and gate service resets (implies --metric-contacts)",
     )
     cli.add_argument(
         "--metric-contacts",

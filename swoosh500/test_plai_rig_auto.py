@@ -24,3 +24,27 @@ class StartupTests(unittest.TestCase):
             yield from rows([[1],[-1]]*6)
             raise AssertionError('read past first two-sided flight')
         self.assertEqual(startup(packets(),30)[0],'flight')
+
+    def test_wait_one_player_packet_before_committing_to_flight(self):
+        def packets():
+            yield from rows([[1], [-1]] * 6)
+            yield dict(readyAt=.43, candidates=[])
+            yield dict(readyAt=.5, candidates=[], players=dict(
+                readyAt=.5, players=[dict(observed=True)]))
+            raise AssertionError('read past the first released player observation')
+        self.assertEqual(startup(packets(), 30, wait_for_players=True), ('exchange', .5))
+
+    def test_pending_vote_expires_and_cannot_use_a_late_pose(self):
+        def packets():
+            yield from rows([[1], [-1]] * 6)
+            yield dict(readyAt=.6, candidates=[], players=dict(
+                readyAt=.61, players=[dict(observed=True)]))
+            raise AssertionError('read past the single player period')
+        self.assertEqual(startup(packets(), 30, wait_for_players=True), ('flight', .6))
+        short = rows([[1], [-1]] * 6)
+        self.assertEqual(startup(short, 30, wait_for_players=True), (None, None))
+
+    def test_absent_player_channel_keeps_the_original_clock(self):
+        stream = [dict(readyAt=q['readyAt'], candidates=q['candidates'])
+                  for q in rows([[1], [-1]] * 6)]
+        self.assertEqual(startup(stream, 30, wait_for_players=True), ('flight', .4))

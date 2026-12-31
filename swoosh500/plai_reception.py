@@ -23,14 +23,18 @@ def elevated(tape, ready):
     return smaller_half([p for p in recent if p.pitch > 8]) >= 3
 
 
-def judge(optical, training, root):
+def judge(optical, training, root, *, wait_for_players=False):
     with optical.open() as f:
         header = json.loads(next(f))
         if header.get("fps") not in (30, 50):
             raise ValueError("Expected a quartet clock")
-        mode, ready = plai_rig_auto.startup(map(json.loads, f), header["fps"])
+        mode, ready = plai_rig_auto.startup(
+            map(json.loads, f), header["fps"], wait_for_players=wait_for_players
+        )
     if mode != "flight" or elevated(Tape(optical), ready):
-        return plai_phases.judge(optical, training, root)
+        return plai_phases.judge(
+            optical, training, root, wait_for_players=wait_for_players
+        )
     root.mkdir(parents=True, exist_ok=False)
     base = root / "candidates"
     report = plai_rig_exchange.judge(optical, training, base)

@@ -291,11 +291,11 @@ def publish(optical, baseline, output):
     return result
 
 
-def judge(optical, training, output):
+def judge(optical, training, output, *, wait_for_players=False):
     from .plai_rig_auto import judge as provisional
 
     output.mkdir(parents=True, exist_ok=False)
-    provisional(optical, training, output / "candidates")
+    provisional(optical, training, output / "candidates", wait_for_players=wait_for_players)
     return publish(optical, output / "candidates", output)
 
 
