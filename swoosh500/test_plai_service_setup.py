@@ -208,5 +208,88 @@ class BallHandlingTest(unittest.TestCase):
         )
 
 
+class PassingShotTest(unittest.TestCase):
+    @staticmethod
+    def example(s):
+        def arc(i, n, half, d, v, z, dz):
+            run = _track(i, n, half, d, v)
+            for k, point in run.items():
+                point["height"] = z + dz * (k - i)
+            return run
+
+        play = (
+            arc(124, 8, s, 2, 12, 1.3, -0.01)
+            | arc(154, 8, -s, 1.2, 12, 1.6, -0.02)
+            | arc(178, 9, -s, 4.2, -12, 1.7, -0.04)
+            | arc(192, 8, s, 1.2, 12, 1.2, -0.14)
+            | arc(216, 16, s, 6, 7, 1.3, -0.07)
+            | arc(292, 9, s, 8, 1, 0.5, -0.04)
+        )
+        q = {
+            "half": s,
+            "side": "near" if s == 1 else "far",
+            "t": 10.0,
+            "start": 4.0,
+            "availableAt": 12.0,
+            "halves": 4,
+            "scoreEligible": False,
+            "evidence": "low_after_return",
+        }
+        return q, {"a": play}
+
+    def test_collection_time_does_not_replace_the_point(self):
+        from .plai_metric_review import review
+
+        for sign in (-1, 1):
+            q, tr = self.example(sign)
+            kept, removed = review(
+                None, tr, [], [q], [], poses=[pose(t) for t in (10.2, 10.4, 10.6)]
+            )
+            self.assertFalse(removed)
+            (item,) = kept
+            self.assertEqual(item["evidence"], "pass_before_collection")
+            self.assertEqual(item["t"], 231 / 30)
+            self.assertEqual(item["side"], q["side"])
+            self.assertEqual(item["availableAt"], q["availableAt"])
+            self.assertEqual(item["collectionAt"], q["t"])
+            self.assertFalse(item["confirmed"] or item["scoreEligible"])
+
+    def test_late_crossing_service_and_reply(self):
+        from .plai_metric_review import _before_collection
+
+        q, tr = self.example(1)
+        for override in (
+            {"weakServe": True},
+            {"serve": True},
+            {"confirmed": True},
+            {"side": "far"},
+            {"start": 8.0},
+            {"manual": True},
+        ):
+            self.assertIsNone(_before_collection(dict(q, **override), tr))
+        self.assertIsNone(_before_collection(q, dict(tr, b=_track(261, 3, -1))))
+        self.assertIsNone(_before_collection(q, dict(tr, b=_track(261, 3, 1, depth=1))))
+        for i in range(178, 187):
+            tr["a"][i]["readyAt"] = 12.01
+        self.assertIsNone(_before_collection(q, tr))
+
+    def test_competing_trajectory_is_filtered_by_release(self):
+        from .plai_metric_review import _before_collection
+
+        q, tr = self.example(1)
+        tr["b"] = _track(212, 6, -1)
+        self.assertIsNone(_before_collection(q, tr))
+        for row in tr["b"].values():
+            row["readyAt"] = 12.01
+        self.assertEqual(_before_collection(q, tr)["t"], 231 / 30)
+
+    def test_front_pair_switch_is_not_a_held_setup(self):
+        from .plai_metric_review import _waiting_for_serve
+
+        rows = [pose(10.2), pose(10.4, -1), pose(10.6)]
+        self.assertFalse(_waiting_for_serve(rows, 10, 12))
+        self.assertTrue(_waiting_for_serve(rows + [pose(10.8), pose(11.0)], 10, 12))
+
+
 if __name__ == "__main__":
     unittest.main()

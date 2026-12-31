@@ -243,6 +243,8 @@ def _veto(event, tracks, contacts):
     t = event["t"]
     at = event["availableAt"]
     kind = event["evidence"]
+    if kind == "pass_before_collection":
+        kind = "low_after_return"
     if kind == "outbound_after_pause":
         kind = "lost_flight"
     if kind not in WEAK | {
@@ -372,6 +374,7 @@ def _waiting_for_serve(poses, t, at):
 
     first = bisect_left(poses, t, key=lambda p: p["t"])
     held = []
+    front = None
     for i in range(first, len(poses)):
         row = poses[i]
         if row["t"] > t + 2.5:
@@ -389,8 +392,9 @@ def _waiting_for_serve(poses, t, at):
         if pose is None or pose[2] < 5.5:
             held.clear()
             continue
-        if held and stamp - held[-1] > 0.21:
+        if held and (stamp - held[-1] > 0.21 or pose[0] != front):
             held.clear()
+        front = pose[0]
         held.append(stamp)
         if len(held) >= 3 and stamp - held[0] >= 0.39:
             return True
@@ -450,6 +454,100 @@ def _handling_reason(event, tracks, poses):
         return "deep_ball_collection"
 
 
+def _before_collection(q, tracks):
+    """Separate an earlier passing shot from a subsequent pickup.
+
+    Only used to retime an existing vetoed weak decision. An isolated lob,
+    pass, or service bounce is insufficient. Require alternating measured
+    flights, a descending drive from the net and a second deep descent on
+    that half. This is a timing estimate, not two observed floor contacts.
+    """
+    from .plai_terminal import _legs
+
+    t, at, side = q["t"], q["availableAt"], q.get("half")
+    if (
+        q.get("evidence") != "low_after_return"
+        or q.get("scoreEligible") is not False
+        or q.get("halves", 0) < 3
+        or side not in (-1, 1)
+        or q.get("side") != winner(side)
+        or any(
+            q.get(k) for k in ("serve", "weakServe", "impact", "confirmed", "manual")
+        )
+        or "start" not in q
+    ):
+        return
+    lo = max(t - 5, q["start"])
+    fragment = {
+        lens: {
+            i: tr[i]
+            for i in range(math.ceil(lo * FPS), round(t * FPS) + 1)
+            if i in tr and tr[i]["readyAt"] <= at
+        }
+        for lens, tr in tracks.items()
+    }
+    legs = [r for r in _legs(fragment) if len(r) >= 3]
+    for inc, leg in reversed(list(itertools.pairwise(legs))):
+        a, b = leg[0], leg[-1]
+        entry = a["t"] - inc[-1]["t"]
+        if (
+            a["side"] != side
+            or a["depth"] > 2.5
+            or a["height"] < 0.9
+            or b["height"] > 0.55
+            or b["depth"] - a["depth"] < 1.5
+            or len(leg) < 5
+            or not 4.5 <= (b["depth"] - a["depth"]) / (b["t"] - a["t"]) <= 32
+            or inc[-1]["side"] == side
+            or inc[-1]["depth"] > 3
+            or inc[-1]["height"] < 0.9
+            or inc[0]["depth"] <= inc[-1]["depth"]
+            or not 0 < entry <= 0.45
+            or not 4.5 <= (inc[-1]["depth"] + a["depth"]) / entry <= 36
+            or abs(inc[-1]["lateral"] - a["lateral"]) > 10 * entry + 0.4
+            or _armed(tracks, b["t"], at) is None
+        ):
+            continue
+        # A reply on the other half or a new approach to the net breaks
+        # the link between the run-down and the pickup, even in one lens.
+        if any(
+            x["side"] != side or x["depth"] < 2 or x["height"] > 2.5
+            for tr in fragment.values()
+            for x in tr.values()
+            if x["t"] > b["t"]
+        ):
+            return
+        for deep in legs:
+            if deep[0]["t"] <= b["t"] or len(deep) < 5:
+                continue
+            p = min(deep, key=lambda x: x["height"])
+            dt = p["t"] - b["t"]
+            if (
+                0.25 <= dt <= 1.25
+                and t - p["t"] >= 0.4
+                and 7 <= p["depth"] <= 10
+                and 0 <= p["height"] <= 0.8
+                and deep[0]["height"] - p["height"] >= 0.35
+                and p["depth"] > deep[0]["depth"]
+                and 2 <= (p["depth"] - b["depth"]) / dt <= 20
+                and abs(p["lateral"] - b["lateral"]) <= 5 * dt + 0.4
+            ):
+                return {
+                    "t": p["t"],
+                    "availableAt": at,
+                    "start": q["start"],
+                    "side": q["side"],
+                    "half": side,
+                    "halves": q["halves"],
+                    "evidence": "pass_before_collection",
+                    "collectionAt": t,
+                    "metricEnding": True,
+                    "scoreEligible": False,
+                    "confirmed": False,
+                    "confidence": "review",
+                }
+
+
 def review(tape, tracks, contacts, calls, extras, *, poses=None):
     rejected = []
     result = []
@@ -471,6 +569,12 @@ def review(tape, tracks, contacts, calls, extras, *, poses=None):
         cause = _veto(q, tracks, contacts)
         if not cause and poses is not None and "metricContact" not in q:
             setup = setup_reason(q, poses) or _handling_reason(q, tracks, poses)
+            if setup == "deep_ball_collection":
+                earlier = _before_collection(q, tracks)
+                if earlier and not setup_reason(earlier, poses):
+                    q = earlier
+                    cause = _veto(q, tracks, contacts)
+                    setup = None
             if setup:
                 rejected.append(dict(q, reason="service_setup", metricReason=setup))
                 continue
