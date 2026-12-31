@@ -74,10 +74,6 @@ class ServiceVetoTest(unittest.TestCase):
         self.assertEqual(reason(loft, rows), "loft_during_service_setup")
         self.assertIsNone(reason(loft, rows[-10:]))
 
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_only_weak_calls_are_vetoed_before_the_score(self):
         from .plai_metric_review import review
 
@@ -104,3 +100,113 @@ if __name__ == "__main__":
         ):
             with self.assertRaisesRegex(ValueError, "filtered virtual"):
                 run(None, None, ball_continuity=True, **fields)
+
+
+def _track(start, count, side=1, depth=3.0, speed=1.0):
+    return {
+        start + i: {
+            "t": (start + i) / 30,
+            "readyAt": (start + i) / 30 + 0.3,
+            "side": side,
+            "lateral": 0.0,
+            "height": 0.5,
+            "depth": depth + speed * i / 30,
+        }
+        for i in range(count)
+    }
+
+
+class BallHandlingTest(unittest.TestCase):
+    def setUp(self):
+        self.event = {
+            "t": 10.0,
+            "availableAt": 12.0,
+            "evidence": "lost_flight",
+            "half": 1,
+        }
+        self.slow = {"a": _track(246, 8), "b": _track(294, 7, -1)}
+        self.rows = [pose(t) for t in (10.2, 10.4, 10.6)]
+        self.deep = {
+            "a": {**_track(230, 8, depth=6.9, speed=9), **_track(294, 7, depth=8)}
+        }
+        self.low = dict(self.event, evidence="low_after_return")
+
+    def test_slow_only_and_only_in_continuity_mode(self):
+        from .plai_metric_review import review
+
+        q = self.event
+        self.assertEqual(review(None, self.slow, [], [q], []), ([q], []))
+        kept, blocked = review(None, self.slow, [], [q], [], poses=[])
+        self.assertEqual(kept, [])
+        self.assertEqual(blocked[0]["metricReason"], "slow_ball_handling")
+        self.assertEqual(blocked[0]["availableAt"], 12.0)
+        for update in (
+            {"confirmed": True},
+            {"manual": True},
+            {"metricContact": 10.0},
+            {"impact": "floor"},
+            {"scoreEligible": True},
+            {"evidence": "metric_net_turn"},
+        ):
+            item = dict(q, **update)
+            self.assertEqual(
+                review(None, self.slow, [], [item], [], poses=[]), ([item], [])
+            )
+
+    def test_no_invention_from_duplicate_or_sparse_ranges(self):
+        from .plai_metric_review import _handling_reason
+
+        one = _track(286, 14)
+        for sparse in ({"a": one, "b": one}, {"a": _track(281, 20)}, {}):
+            self.assertIsNone(_handling_reason(self.event, sparse, []))
+        self.slow["b"][300]["readyAt"] = 12.01
+        self.assertIsNone(_handling_reason(self.event, self.slow, []))
+
+    def test_fast_leg_in_either_view_protects_live_exchange(self):
+        from .plai_metric_review import _handling_reason
+
+        self.slow["c"] = _track(267, 9, speed=13)
+        self.assertIsNone(_handling_reason(self.event, self.slow, []))
+
+    def test_deep_collection_needs_one_end_and_real_setup(self):
+        from .plai_metric_review import _handling_reason
+
+        for side in (-1, 1):
+            for point in self.deep["a"].values():
+                point["side"] = side
+            q = dict(self.low, half=side)
+            self.assertEqual(
+                _handling_reason(q, self.deep, self.rows), "deep_ball_collection"
+            )
+            for rival in (_track(279, 1, -side), _track(279, 1, side, depth=1)):
+                self.assertIsNone(
+                    _handling_reason(q, dict(self.deep, b=rival), self.rows)
+                )
+            self.assertIsNone(
+                _handling_reason(q, self.deep, self.rows[:-1] + [self.rows[1]])
+            )
+            self.assertIsNone(
+                _handling_reason(q, self.deep, self.rows[:-1] + [pose(11.0)])
+            )
+            self.assertIsNone(_handling_reason(q, self.deep, []))
+
+    def test_release_time_and_missing_players(self):
+        from .plai_metric_review import _handling_reason
+
+        for key in ("optical", "pose", "unobserved"):
+            rows = deepcopy(self.rows)
+            if key == "unobserved":
+                rows[-1]["players"]["players"][2]["observed"] = False
+            elif key == "optical":
+                rows[-1]["readyAt"] = 12.1
+            else:
+                rows[-1]["players"]["readyAt"] = 12.1
+            self.assertIsNone(_handling_reason(self.low, self.deep, rows))
+        extended = self.rows + [pose(13.0)]
+        self.assertEqual(
+            _handling_reason(self.low, self.deep, extended), "deep_ball_collection"
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

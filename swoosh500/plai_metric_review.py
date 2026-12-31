@@ -18,6 +18,7 @@ from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
 from .plai_service_setup import reason as setup_reason
+from .plai_terminal import end_proposals
 
 
 def _runs(tracks, start, end, deadline):
@@ -361,6 +362,88 @@ def _defer(tape, q, tracks, contacts):
     return dict(q, previousDeadline=q["availableAt"], availableAt=deadline)
 
 
+def _waiting_for_serve(poses, t, at):
+    """Three distinct 5 Hz packets with four observed players, three deep."""
+    from bisect import bisect_left
+
+    from .plai_service_setup import _formation
+
+    first = bisect_left(poses, t, key=lambda p: p["t"])
+    held = []
+    for i in range(first, len(poses)):
+        row = poses[i]
+        if row["t"] > t + 2.5:
+            break
+        packet = row["players"]
+        stamp = packet["t"]
+        if (
+            not t < stamp <= min(t + 2.5, at)
+            or max(row["readyAt"], packet["readyAt"]) > at
+        ):
+            continue
+        if held and stamp <= held[-1]:
+            continue
+        pose = _formation(packet)
+        if pose is None or pose[2] < 5.5:
+            held.clear()
+            continue
+        if held and stamp - held[-1] > 0.21:
+            held.clear()
+        held.append(stamp)
+        if len(held) >= 3 and stamp - held[0] >= 0.39:
+            return True
+    return False
+
+
+def _handling_reason(event, tracks, poses):
+    """Hold weak stops that may be ball collection after the actual point.
+
+    A slow exchange cannot identify a spare with certainty. Withhold the
+    provisional result only with sustained range support. Never infer slow
+    motion from a gap or duplicate frames from two lenses.
+    """
+    if event.get("evidence") not in {"low_after_return", "lost_flight"}:
+        return
+    if "metricContact" in event or any(
+        event.get(key) for key in ("confirmed", "scoreEligible", "impact", "manual")
+    ):
+        return
+    t, at = event["t"], event["availableAt"]
+    if at < t + 0.3:
+        return
+    runs = [r for r in _runs(tracks, t - 4, t, at) if len(r) >= 5]
+    stamps = {q["t"] for r in runs for q in r}
+    if len(stamps) < 15 or max(stamps) < t - 1:
+        return
+    # Compare overlapping windows within a lens, not just the two ends of
+    # a returning flight. A fast leg in any view protects a possible rally.
+    if max(stamps) - min(stamps) >= 0.8 and all(
+        math.dist(xyz(a), xyz(b)) <= 5 * (b["t"] - a["t"])
+        for r in runs
+        for a, b in zip(r, r[4:])
+    ):
+        return "slow_ball_handling"
+
+    # A deep, extended same-side tail can already be the receiver collecting
+    # a dead ball. Require a sustained reset and reject even brief contrary
+    # range evidence close to the net or on the opposite half.
+    if event["evidence"] != "low_after_return":
+        return
+    tail = list(_runs(tracks, t - 2.5, t, at))
+    if any(q["side"] != event.get("half") or q["depth"] < 2 for r in tail for q in r):
+        return
+    points = [q for r in tail if len(r) >= 5 for q in r]
+    times = {q["t"] for q in points}
+    if (
+        len(times) >= 15
+        and max(times) - min(times) >= 2
+        and max(times) >= t - 0.2
+        and len({q["t"] for q in points if q["depth"] >= 8}) >= 3
+        and _waiting_for_serve(poses, t, at)
+    ):
+        return "deep_ball_collection"
+
+
 def review(tape, tracks, contacts, calls, extras, *, poses=None):
     rejected = []
     result = []
@@ -381,7 +464,7 @@ def review(tape, tracks, contacts, calls, extras, *, poses=None):
     for q in sorted([*updates, *extras], key=lambda q: q["availableAt"]):
         cause = _veto(q, tracks, contacts)
         if not cause and poses is not None and "metricContact" not in q:
-            setup = setup_reason(q, poses)
+            setup = setup_reason(q, poses) or _handling_reason(q, tracks, poses)
             if setup:
                 rejected.append(dict(q, reason="service_setup", metricReason=setup))
                 continue
@@ -398,7 +481,10 @@ def review(tape, tracks, contacts, calls, extras, *, poses=None):
         elif result and (
             (
                 q["t"] - result[-1]["t"] < 4
-                and ("metricContact" in q or "metricContact" in result[-1])
+                and any(
+                    "metricContact" in item or item.get("metricEnding")
+                    for item in (q, result[-1])
+                )
             )
             or q["t"] <= result[-1]["t"]
             or q["availableAt"] <= result[-1]["availableAt"]
@@ -435,7 +521,9 @@ def apply(optical, area, prior, dest, log, *, continuity=False):
     )
     with optical.open() as f:
         h = json.loads(next(f))
-        mode, latched = startup(map(json.loads, f), h["fps"], wait_for_players=continuity)
+        mode, latched = startup(
+            map(json.loads, f), h["fps"], wait_for_players=continuity
+        )
     tape = Tape(optical)
     # Match plai_reception.judge: a low cross-court ball before the
     # athletes appear may be a spare. Keep the original latch time.
@@ -446,7 +534,11 @@ def apply(optical, area, prior, dest, log, *, continuity=False):
     extras, _, _ = gate(
         optical,
         sorted(
-            _proposals(tape, tracks, contacts, latched), key=lambda q: q["availableAt"]
+            itertools.chain(
+                _proposals(tape, tracks, contacts, latched),
+                end_proposals(tape, tracks, contacts, latched) if continuity else (),
+            ),
+            key=lambda q: q["availableAt"],
         )
         if mode == "exchange"
         else [],
@@ -458,7 +550,9 @@ def apply(optical, area, prior, dest, log, *, continuity=False):
         beforeSha256=info["forecastSha256"],
         rangeSha256=sha(area),
         checks=Counter(r["metricReason"] for r in removed),
-        recovered=Counter(e["evidence"] for e in kept if "metricContact" in e),
+        recovered=Counter(
+            e["evidence"] for e in kept if "metricContact" in e or e.get("metricEnding")
+        ),
     )
     dest.mkdir()
     info.update(
