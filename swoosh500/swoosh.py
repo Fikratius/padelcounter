@@ -233,6 +233,7 @@ def run(
     fixed_ends=False,
     watch_ends=None,
     temporal_depth=False,
+    apparent_range=False,
     phase_only=False,
     with_video=False,
     wait_for_reply=False,
@@ -251,6 +252,8 @@ def run(
         raise ValueError("Choose a single end-change policy")
     if phase_only and wait_for_reply:
         raise ValueError("Extra reply check requires the full judge")
+    if apparent_range and (not pixels or not rig_input.simulated()):
+        raise ValueError("Apparent range requires simulated 30 Hz pixels")
     if with_video and not pixels:
         raise ValueError("The preview requires camera pixels")
     if output.exists() or output.is_symlink():
@@ -260,6 +263,8 @@ def run(
     training = assets / "trainset"
     _check_training(training)
     fingerprints = isolated(pixels) if pixels else {"optical.jsonl": sha(optical)}
+    if apparent_range and json.loads((pixels / "video.json").read_bytes())["fps"] != 30:
+        raise ValueError("Apparent range requires simulated 30 Hz pixels")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".swoosh-") as tmp:
         stage = Path(tmp)
@@ -345,6 +350,16 @@ def run(
                     raise ValueError("Raw input changed during lens reconstruction")
             if sha(optical) != report["opticalSha256"]:
                 raise ValueError("Optical input changed during depth reconstruction")
+        if apparent_range:
+            from .plai_apparent import write_journal as apparent_journal
+
+            report["apparentRange"] = apparent_journal(
+                stage / "pixels", raw, dest / "apparent-range.jsonl"
+            )
+            if sha(raw) != raw_sha or fingerprints != {
+                name: sha(stage / "pixels" / name) for name in fingerprints
+            }:
+                raise ValueError("Input changed during apparent range measurement")
         report["inputs"] = fingerprints
         report["replyGuard"] = (
             report["mode"] == "exchange" and "phaseOnlySha256" in report
@@ -409,6 +424,11 @@ if __name__ == "__main__":
         "--wait-for-reply",
         action="store_true",
         help="Experimental: wait an extra second on sparse endings in exchange mode",
+    )
+    cli.add_argument(
+        "--apparent-range",
+        action="store_true",
+        help="Log single-lens ranges from moving ball area (30 Hz virtual pixels only)",
     )
     cli.add_argument(
         "--temporal-depth",
