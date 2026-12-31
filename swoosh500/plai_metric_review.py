@@ -243,6 +243,8 @@ def _veto(event, tracks, contacts):
     t = event["t"]
     at = event["availableAt"]
     kind = event["evidence"]
+    if kind == "outbound_after_pause":
+        kind = "lost_flight"
     if kind not in WEAK | {
         "quiet_after_exchange",
         "projected_net_stop",
@@ -402,7 +404,11 @@ def _handling_reason(event, tracks, poses):
     provisional result only with sustained range support. Never infer slow
     motion from a gap or duplicate frames from two lenses.
     """
-    if event.get("evidence") not in {"low_after_return", "lost_flight"}:
+    if event.get("evidence") not in {
+        "low_after_return",
+        "lost_flight",
+        "outbound_after_pause",
+    }:
         return
     if "metricContact" in event or any(
         event.get(key) for key in ("confirmed", "scoreEligible", "impact", "manual")
@@ -531,12 +537,18 @@ def apply(optical, area, prior, dest, log, *, continuity=False):
         mode = "exchange"
     if mode != info["mode"] or latched is None:
         raise ValueError("Startup policy changed")
+    appeals = ()
+    if continuity and mode == "exchange":
+        from .plai_pause import recheck
+
+        appeals = recheck(optical, tape, tracks, excluded, latched)
     extras, _, _ = gate(
         optical,
         sorted(
             itertools.chain(
                 _proposals(tape, tracks, contacts, latched),
                 end_proposals(tape, tracks, contacts, latched) if continuity else (),
+                appeals,
             ),
             key=lambda q: q["availableAt"],
         )
