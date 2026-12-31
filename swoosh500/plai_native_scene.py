@@ -126,7 +126,11 @@ def run(
     guard_identity=False,
     net_plane=False,
     measured_flights=False,
+    observed_continuity=False,
 ):
+    if observed_continuity:
+        measured_flights = True
+        net_plane = True
     marks_pin = digest(marks)
     config = json.loads(marks.read_bytes())
     if set(config) != {"marks", "videoSha256", "appearanceSha256"}:
@@ -153,6 +157,12 @@ def run(
         from .plai_measured_gap import refine as fill_measured
 
         fill_measured(cam, scene, spots)
+    if observed_continuity:
+        from .plai_observed_bridge import refine as bridge
+        from .plai_observed_tail import refine as extend
+
+        bridge(cam, scene, spots)
+        extend(cam, scene, spots)
     scene.update(
         people=people,
         audioUsed=False,
@@ -191,5 +201,11 @@ if __name__ == "__main__":
         "--measured-flights",
         action="store_true",
         help="Fit court-height turns and confirm short flight extensions on observed pixels",
+    )
+    cli.add_argument(
+        "--observed-continuity",
+        action="store_true",
+        help="Require additional observed source rays around short occlusions "
+        "(enables --net-plane and --measured-flights)",
     )
     print(json.dumps(run(**vars(cli.parse_args()))))
