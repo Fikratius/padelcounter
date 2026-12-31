@@ -1,0 +1,449 @@
+"""Adjudicate metric evidence before the provisional scoreboard is updated.
+
+Inputs come exclusively from the four isolated lens streams. The photometric
+measurements have a separate delay. A glass turn after a floor contact is
+live play. A predicted intersection with the net is never proof on its own.
+"""
+
+import itertools
+import json
+import math
+from collections import Counter
+
+from .plai_metric_contacts import FPS, journal, xyz
+from .plai_phases import WEAK, timeline
+from .plai_rig_auto import startup
+from .plai_rig_exchange import Tape, winner
+from .plai_rig_judge import write
+from .plai_rig_opening import gate
+
+
+def _runs(tracks, start, end, deadline):
+    """Separate lenses and cut on gaps or implausible displacement."""
+    for track in tracks.values():
+        run = []
+        for i in range(
+            max(0, math.ceil(start * FPS - 1.0e-7)), math.floor(end * FPS + 1.0e-7) + 1
+        ):
+            r = track.get(i)
+            if not r or r["readyAt"] > deadline + 1.0e-8:
+                continue
+            if run:
+                last = run[-1]
+                gap = r["t"] - last["t"]
+                if gap > 0.075 or math.dist(xyz(r), xyz(last)) > 36 * gap + 0.16:
+                    yield run
+                    run = []
+            run.append(r)
+        if run:
+            yield run
+
+
+def _flight(run):
+    if len(run) < 5 or max(q["height"] for q in run) < 1.05:
+        return False
+    a, b = run[0], run[-1]
+    delta = math.dist(xyz(a), xyz(b))
+    return max(1.35, 4.5 * (b["t"] - a["t"])) < delta < 32 * (b["t"] - a["t"])
+
+
+def _armed(tracks, t, at):
+    # Collapse multiple views of the same leg. Require a measured reply
+    # and a further transfer to avoid treating two service tries as a rally.
+    legs = sorted(
+        (r[0]["t"], r[0]["side"]) for r in _runs(tracks, t - 7, t, at) if _flight(r)
+    )
+    seq = []
+    for stamp, half in legs:
+        if seq and stamp - seq[-1][0] > 2.4:
+            seq.clear()
+        if seq and seq[-1][1] == half:
+            seq.pop()
+        seq.append((stamp, half))
+    if len(seq) >= 3 and t - seq[-1][0] <= 1.9:
+        return seq[0][0]
+
+
+def floor_pair(a, b, tracks, contacts):
+    """Two separate low turns on one side with a continuous measured arc."""
+    if a["surface"] != "floor" or b["surface"] != "floor" or a["side"] != b["side"]:
+        return False
+    t, u = a["t"], b["t"]
+    if not 0.22 < u - t < 1.6 or b["availableAt"] < a["availableAt"]:
+        return False
+    side = a["side"]
+    if any(
+        t < e["t"] < u
+        and e["availableAt"] <= b["availableAt"]
+        and (e["side"] != side or e["surface"] not in ("rear_glass", "side_wall"))
+        for e in contacts
+    ):
+        return False
+    # Distinct balls, a hidden racket return and unsupported gaps all
+    # invalidate a second bounce. Horizontal changes at glass are allowed.
+    if (
+        a.get("gapFrames")
+        or b.get("gapFrames")
+        or a["camera"] != b["camera"]
+        or a["camera"] not in tracks
+    ):
+        return False
+    track = tracks[a["camera"]]
+    arc = [
+        track[i]
+        for i in range(round(t * FPS), round(u * FPS) + 1)
+        if i in track and track[i]["readyAt"] <= b["availableAt"]
+    ]
+    if len(arc) < 5 or arc[0]["side"] != side:
+        return False
+    if abs(arc[0]["t"] - t) > 0.04 or abs(arc[-1]["t"] - u) > 0.04:
+        return False
+    if any(
+        q["side"] != side and t < q["t"] < u and q["readyAt"] <= b["availableAt"]
+        for other in tracks.values()
+        for i in range(round(t * FPS), round(u * FPS) + 1)
+        if (q := other.get(i))
+    ):
+        return False
+    if any(
+        q["t"] - p["t"] > 0.105
+        or math.dist(xyz(q), xyz(p)) > 30 * (q["t"] - p["t"]) + 0.18
+        for p, q in itertools.pairwise(arc)
+    ):
+        return False
+    if max(p["height"] for p in arc) < 0.14:
+        return False
+    return bool(
+        all(
+            abs(p["height"] - (0.033 + 4.905 * (p["t"] - t) * (u - p["t"]))) < 0.24
+            for p in arc
+        )
+    )
+
+
+def _ending(e, earlier, tracks):
+    kind = e["surface"]
+    if kind == "net":
+        return (
+            "metric_net_return"
+            if e.get("method") == "same_side_return"
+            else "metric_net_turn"
+        )
+    if kind == "floor":
+        prior = [p for p in earlier if p["surface"] == "floor" and p["t"] < e["t"]]
+        if prior and floor_pair(prior[-1], e, tracks, earlier):
+            return "metric_second_floor"
+    return None
+
+
+def _settled(e, tracks, contacts, at):
+    """A diminishing sequence can support a stop across a short occlusion.
+
+    This is weaker than a continuous two-bounce proof. Require two observed
+    turns and matching horizontal direction before and after the missing frames.
+    """
+    if e["surface"] != "floor" or e.get("gapFrames"):
+        return
+    priors = [
+        p for p in contacts if p["availableAt"] <= at and e["t"] - 1.2 < p["t"] < e["t"]
+    ]
+    if not priors:
+        return
+    a = priors[-1]
+    if a["surface"] != "floor" or a["side"] != e["side"] or a.get("gapFrames"):
+        return
+    u, t = a["t"], e["t"]
+    dt = t - u
+    if not 0.28 < dt < 1 or e["after"][2] > a["after"][2] + 0.6:
+        return
+    if max(a["after"][2], e["after"][2]) > 3.8:
+        return
+    displacement = [(x - y) / dt for x, y in zip(e["position"][:2], a["position"][:2])]
+    if not 0.8 < math.hypot(*displacement) < 8:
+        return
+    for vel in (a["after"][:2], e["before"][:2]):
+        if (
+            math.dist(displacement, vel) > 2.5
+            or sum(i * j for i, j in zip(vel, displacement)) <= 0
+        ):
+            return
+    samples = sorted(
+        (q for r in _runs(tracks, u, t, at) for q in r), key=lambda q: q["t"]
+    )
+    # Refuse another ball, a high return or a large gap between cameras.
+    if not samples or samples[0]["t"] > u + 0.01 or samples[-1]["t"] < t - 0.01:
+        return
+    if any(r["t"] - q["t"] > 0.20 + 1.0e-7 for q, r in itertools.pairwise(samples)):
+        return
+    for p, q in itertools.pairwise(samples):
+        interval = q["t"] - p["t"]
+        if (
+            interval > 0.04
+            and math.dist(
+                xyz(q)[:2], [x + v * interval for x, v in zip(xyz(p), displacement)]
+            )
+            > 0.46
+        ):
+            return
+    for q in samples:
+        dtq = q["t"] - u
+        if (
+            q["side"] != a["side"]
+            or abs(q["height"] - (0.033 + 4.905 * dtq * (t - q["t"]))) > 0.34
+        ):
+            return
+        if (
+            math.dist(
+                xyz(q)[:2], [p + v * dtq for p, v in zip(a["position"], displacement)]
+            )
+            > 0.85
+        ):
+            return
+    return u
+
+
+def _proposals(tape, tracks, contacts, latched):
+    for j, e in enumerate(contacts):
+        evidence = _ending(e, contacts[:j], tracks)
+        first = _settled(e, tracks, contacts[:j], e["availableAt"])
+        if not evidence and first is not None:
+            evidence = "metric_settling_floor"
+        if not evidence:
+            continue
+        t = e["t"]
+        at = tape.release(t + 2.2)
+        if at is None or at < max(e["availableAt"], latched):
+            continue
+        start = _armed(tracks, t if first is None else first, at)
+        if start is None:
+            continue
+        if any(_flight(r) for r in _runs(tracks, t + 0.15, t + 1.95, at)):
+            continue
+        if any(p.side != e["side"] for p in tape.through(t + 0.05, t + 1.4)):
+            continue
+        yield {
+            "start": start,
+            "t": t,
+            "availableAt": at,
+            "evidence": evidence,
+            "metricContact": t,
+            "side": winner(e["side"]),
+            "scoreEligible": False,
+            "confirmed": False,
+            "confidence": "review",
+        }
+
+
+def _veto(event, tracks, contacts):
+    if any(event.get(k) for k in ("confirmed", "scoreEligible", "impact", "manual")):
+        return
+    t = event["t"]
+    at = event["availableAt"]
+    kind = event["evidence"]
+    if kind not in WEAK | {
+        "quiet_after_exchange",
+        "projected_net_stop",
+        "delayed_peak",
+        "angular_floor_tail",
+        "side_before_floor",
+        "diagonal_no_return",
+    }:
+        return
+    known = [
+        e for e in contacts if e["availableAt"] <= at and t - 1.1 <= e["t"] <= t + 0.45
+    ]
+    # A first bounce followed by a wall return does not terminate play.
+    for e in known:
+        if e["surface"] not in ("rear_glass", "side_wall"):
+            continue
+        if any(
+            a["surface"] == "floor" and a["side"] == e["side"] and a["t"] < e["t"]
+            for a in known
+        ) and any(_flight(r) for r in _runs(tracks, e["t"] + 0.05, at - 0.3, at)):
+            return "live_wall_return"
+    # Reject supposed net stops when the terminal flight was deep instead.
+    if kind == "projected_net_stop":
+        end = [p for r in _runs(tracks, t - 0.18, t + 0.15, at) for p in r]
+        if len(end) >= 4 and min(p["depth"] for p in end) > 4:
+            return "deep_not_net"
+    # The previous flight is still being exchanged above tape height.
+    if kind in WEAK | {"quiet_after_exchange", "delayed_peak", "side_before_floor"}:
+        tail = [
+            r
+            for r in _runs(tracks, t + 0.16, min(t + 1.55, at - 0.30), at)
+            if _flight(r)
+        ]
+        if any(
+            len(r) >= 7
+            and min(p["height"] for p in r) > 0.8
+            and max(p["height"] for p in r) > 1.45
+            and max(p["depth"] for p in r) - min(p["depth"] for p in r) > 1.55
+            for r in tail
+        ):
+            return "metric_flight_continues"
+    if kind in ("angular_double_bounce", "angular_floor_tail"):
+        # A perspective reversal in midair is not a floor turn.
+        rows = [p for r in _runs(tracks, t - 0.30, t + 0.12, at) for p in r]
+        if (
+            len({q["t"] for q in rows}) >= 7
+            and min(p["height"] for p in rows) > 0.40
+            and not any(e["surface"] == "floor" for e in known)
+        ):
+            return "elevated_turn"
+
+
+def _defer(tape, q, tracks, contacts):
+    """Allow a high ball hidden at a possible hit to reappear.
+
+    Hold only weak low-return decisions contradicted by metric height.
+    A low terminal bounce and a new wait for a reply are both required
+    before replacing the old timestamp. A floor turn alone is insufficient.
+    """
+    if (
+        q["evidence"] != "low_after_return"
+        or q.get("serve")
+        or q.get("halves", 0) < 3
+        or any(q.get(k) for k in ("confirmed", "scoreEligible", "impact", "manual"))
+    ):
+        return q
+    t = q["t"]
+    high = [
+        r
+        for r in _runs(tracks, t - 0.40, t + 0.10, q["availableAt"])
+        if len(r) >= 6 and r[-1]["t"] >= t - 0.15
+    ]
+    if not high or min(p["height"] for r in high for p in r) < 1.35:
+        return q
+    # Once the hold starts the original publication time is no longer
+    # possible, even if the clip ends or no qualifying return is found.
+    at = tape.release(t + 4.3)
+    if at is None:
+        return None
+    at = max(at, q["availableAt"])
+    deadline = at
+    for e in contacts:
+        if not (
+            t + 0.2 < e["t"] < t + 3.9
+            and e["availableAt"] <= at
+            and e["surface"] == "floor"
+        ):
+            continue
+        if winner(e["side"]) != q["side"]:
+            continue
+        if not any(
+            _flight(r) and r[0]["side"] == e["side"]
+            for r in _runs(tracks, max(t + 0.1, e["t"] - 1), e["t"], at)
+        ):
+            continue
+        end = tape.release(e["t"] + 2.2)
+        if end is None:
+            return None
+        deadline = end = max(deadline, end)
+        if any(_flight(r) for r in _runs(tracks, e["t"] + 0.15, end - 0.30, end)):
+            continue
+        if (
+            sum(p.side != e["side"] for p in tape.through(e["t"] + 0.05, end - 0.30))
+            >= 2
+        ):
+            continue
+        return dict(
+            q,
+            previousT=t,
+            previousDeadline=q["availableAt"],
+            t=e["t"],
+            end=e["t"],
+            evidence="metric_terminal_floor",
+            metricContact=e["t"],
+            availableAt=end,
+        )
+    return dict(q, previousDeadline=q["availableAt"], availableAt=deadline)
+
+
+def review(tape, tracks, contacts, calls, extras):
+    rejected = []
+    result = []
+    updates = []
+    for event in calls:
+        q = _defer(tape, event, tracks, contacts)
+        if q is None:
+            rejected.append(
+                dict(
+                    event,
+                    reason="unresolved_contact",
+                    metricReason="truncated_hold",
+                    availableAt=tape.ready[-1],
+                )
+            )
+        else:
+            updates.append(q)
+    for q in sorted([*updates, *extras], key=lambda q: q["availableAt"]):
+        cause = _veto(q, tracks, contacts)
+        if cause:
+            rejected.append(
+                dict(
+                    q,
+                    reason="rally_continues"
+                    if cause != "elevated_turn"
+                    else "unresolved_contact",
+                    metricReason=cause,
+                )
+            )
+        elif result and (
+            (
+                q["t"] - result[-1]["t"] < 4
+                and ("metricContact" in q or "metricContact" in result[-1])
+            )
+            or q["t"] <= result[-1]["t"]
+            or q["availableAt"] <= result[-1]["availableAt"]
+        ):
+            rejected.append(
+                dict(q, reason="same_exchange", metricReason="already_scored")
+            )
+        else:
+            result.append(q)
+    return result, rejected
+
+
+def apply(optical, area, prior, dest, log):
+    """Rebuild phases on the release clock. No change to the scoring rules."""
+    from .swoosh import checked, sha
+
+    info = json.loads((prior / "summary.json").read_bytes())
+    if info["opticalSha256"] != sha(optical) or info["scoreEligible"] is not False:
+        raise ValueError("Metric review requires corresponding simulated observations")
+    calls = checked(prior / "events.jsonl", info["forecastSha256"])
+    excluded = checked(prior / "excluded.jsonl", info["excludedSha256"])
+    tracks, contacts, stats = journal(area, optical, log)
+    with optical.open() as f:
+        h = json.loads(next(f))
+        mode, latched = startup(map(json.loads, f), h["fps"])
+    if mode != info["mode"] or latched is None:
+        raise ValueError("Startup policy changed")
+    tape = Tape(optical)
+    extras, _, _ = gate(
+        optical,
+        sorted(
+            _proposals(tape, tracks, contacts, latched), key=lambda q: q["availableAt"]
+        )
+        if mode == "exchange"
+        else [],
+    )
+    kept, removed = review(tape, tracks, contacts, calls, extras)
+    excluded = sorted(excluded + removed, key=lambda q: q["availableAt"])
+    states = list(timeline(tape, kept, excluded))
+    stats.update(
+        beforeSha256=info["forecastSha256"],
+        rangeSha256=sha(area),
+        checks=Counter(r["metricReason"] for r in removed),
+        recovered=Counter(e["evidence"] for e in kept if "metricContact" in e),
+    )
+    dest.mkdir()
+    info.update(
+        metricContacts=stats,
+        events=len(kept),
+        reasons=Counter(e["reason"] for e in excluded),
+        forecastSha256=write(dest / "events.jsonl", kept),
+        phaseSha256=write(dest / "phases.jsonl", states),
+        excludedSha256=write(dest / "excluded.jsonl", excluded),
+    )
+    (dest / "summary.json").write_text(json.dumps(info, indent=2))

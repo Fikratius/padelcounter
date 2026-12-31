@@ -234,12 +234,17 @@ def run(
     watch_ends=None,
     temporal_depth=False,
     apparent_range=False,
+    metric_contacts=False,
     phase_only=False,
     with_video=False,
     wait_for_reply=False,
     keep_raw_rays=False,
     experimental_endings=False,
 ):
+    if metric_contacts:
+        if keep_raw_rays or phase_only or not pixels or not rig_input.simulated():
+            raise ValueError("Metric contacts require filtered virtual camera pixels")
+        experimental_endings = apparent_range = True
     if experimental_endings and (phase_only or not rig_input.simulated()):
         raise ValueError("Experimental endings require the virtual rally judge")
     if (pixels is None) == (optical is None):
@@ -305,6 +310,25 @@ def run(
             )
             shutil.copyfile(root / "events.jsonl", dest / "phase-only.jsonl")
             root = revised
+        if apparent_range:
+            from .plai_apparent import write_journal as apparent_journal
+
+            area_summary = apparent_journal(
+                stage / "pixels", raw, dest / "apparent-range.jsonl"
+            )
+            if sha(raw) != raw_sha or fingerprints != {
+                name: sha(stage / "pixels" / name) for name in fingerprints
+            }:
+                raise ValueError("Input changed during apparent range measurement")
+        if metric_contacts:
+            from .plai_metric_review import apply
+
+            shutil.copyfile(root / "events.jsonl", dest / "before.jsonl")
+            apply(
+                optical, dest / "apparent-range.jsonl", root,
+                stage / "metric", dest / "contacts.jsonl",
+            )
+            root = stage / "metric"
         swaps = observed_ends.detect(optical) if watch_ends else None
         report = finish(optical, root, dest, not (fixed_ends or watch_ends), swaps)
         if not pixels and (watch_ends or filtering):
@@ -351,15 +375,7 @@ def run(
             if sha(optical) != report["opticalSha256"]:
                 raise ValueError("Optical input changed during depth reconstruction")
         if apparent_range:
-            from .plai_apparent import write_journal as apparent_journal
-
-            report["apparentRange"] = apparent_journal(
-                stage / "pixels", raw, dest / "apparent-range.jsonl"
-            )
-            if sha(raw) != raw_sha or fingerprints != {
-                name: sha(stage / "pixels" / name) for name in fingerprints
-            }:
-                raise ValueError("Input changed during apparent range measurement")
+            report["apparentRange"] = area_summary
         report["inputs"] = fingerprints
         report["replyGuard"] = (
             report["mode"] == "exchange" and "phaseOnlySha256" in report
@@ -424,6 +440,11 @@ if __name__ == "__main__":
         "--wait-for-reply",
         action="store_true",
         help="Experimental: wait an extra second on sparse endings in exchange mode",
+    )
+    cli.add_argument(
+        "--metric-contacts",
+        action="store_true",
+        help="Review experimental endings using per-lens range (30 Hz virtual pixels)",
     )
     cli.add_argument(
         "--apparent-range",

@@ -111,6 +111,26 @@ def _journals(
             Counter(json.loads(row)["method"] for row in lines)
         ) != info.get("methods"):
             raise ValueError("Inconsistent depth statistics")
+    if "metricContacts" in meta or (run / "contacts.jsonl").exists():
+        metric = meta.get("metricContacts")
+        if (
+            not isinstance(metric, dict)
+            or metric.get("schema") != "metric-contacts-v1"
+            or metric.get("scoreEligible") is not False
+            or metric.get("rangeSha256") != meta.get("apparentRange", {}).get("sha256")
+        ):
+            raise ValueError("Inconsistent metric contact metadata")
+        _checked(run / "before.jsonl", metric.get("beforeSha256"))
+        _checked(run / "apparent-range.jsonl", metric.get("rangeSha256"))
+        contacts = _checked(run / "contacts.jsonl", metric.get("sha256"))
+        items = list(map(json.loads, contacts.splitlines()))
+        if (
+            Counter(e["surface"] for e in items) != metric.get("counts")
+            or any(e["scoreEligible"] is not False or e["observed"] is not False
+                   or not meta["start"] <= e["t"] <= e["availableAt"] <= meta["end"] + 1e-8
+                   for e in items)
+        ):
+            raise ValueError("Unexpected contact stream or timing")
     _verify_identity(run, meta)
     if [p["at"] for p in phases if p["phase"] == "point"] != [
         e["availableAt"] for e in calls
