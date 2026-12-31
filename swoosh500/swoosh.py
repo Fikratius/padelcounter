@@ -106,7 +106,7 @@ def isolated(root):
     return hashes
 
 
-def detect(root, assets, stage, *, fast_arcs=False):
+def detect(root, assets, stage, *, fast_arcs=False, continuity=False):
     from . import plai_luma, plai_rig_pixels
 
     patches = assets / "patches.npz"
@@ -128,7 +128,10 @@ def detect(root, assets, stage, *, fast_arcs=False):
     if fps == 50:
         return base / "optical.jsonl"
     plai_luma.predict(local, patches, extra)
-    plai_luma.merge(base, extra, sensors, fast_arcs=fast_arcs)
+    plai_luma.merge(
+        base, extra, sensors, fast_arcs=fast_arcs,
+        racket_pixels=local if continuity else None,
+    )
     return sensors / "optical.jsonl"
 
 
@@ -235,12 +238,15 @@ def run(
     temporal_depth=False,
     apparent_range=False,
     metric_contacts=False,
+    ball_continuity=False,
     phase_only=False,
     with_video=False,
     wait_for_reply=False,
     keep_raw_rays=False,
     experimental_endings=False,
 ):
+    if ball_continuity:
+        metric_contacts = True
     if metric_contacts:
         if keep_raw_rays or phase_only or not pixels or not rig_input.simulated():
             raise ValueError("Metric contacts require filtered virtual camera pixels")
@@ -277,7 +283,10 @@ def run(
         dest = stage / "publish"
         dest.mkdir()
         if pixels:
-            optical = detect(pixels, assets, stage, fast_arcs=experimental_endings)
+            optical = detect(
+                pixels, assets, stage, fast_arcs=experimental_endings,
+                continuity=ball_continuity,
+            )
             if fingerprints != {
                 name: sha(stage / "pixels" / name) for name in fingerprints
             }:
@@ -326,7 +335,7 @@ def run(
             shutil.copyfile(root / "events.jsonl", dest / "before.jsonl")
             apply(
                 optical, dest / "apparent-range.jsonl", root,
-                stage / "metric", dest / "contacts.jsonl",
+                stage / "metric", dest / "contacts.jsonl", continuity=ball_continuity,
             )
             root = stage / "metric"
         swaps = observed_ends.detect(optical) if watch_ends else None
@@ -347,6 +356,10 @@ def run(
             raise ValueError("Optical input changed")
         if pixels:
             info = json.loads((stage / "pixels" / "video.json").read_bytes())
+            if ball_continuity:
+                report["racketRefinement"] = json.loads(
+                    (stage / "base" / "racket.json").read_bytes()
+                )
             report["cameraFps"] = info["fps"]
             report["lumaUsed"] = info["fps"] == 30
             shutil.copyfile(optical, dest / "optical.jsonl")
@@ -440,6 +453,11 @@ if __name__ == "__main__":
         "--wait-for-reply",
         action="store_true",
         help="Experimental: wait an extra second on sparse endings in exchange mode",
+    )
+    cli.add_argument(
+        "--ball-continuity",
+        action="store_true",
+        help="Refine racket overlaps, rear turns and service resets (implies --metric-contacts)",
     )
     cli.add_argument(
         "--metric-contacts",

@@ -12,10 +12,12 @@ from collections import Counter
 
 from .plai_metric_contacts import FPS, journal, xyz
 from .plai_phases import WEAK, timeline
+from .plai_reception import elevated
 from .plai_rig_auto import startup
 from .plai_rig_exchange import Tape, winner
 from .plai_rig_judge import write
 from .plai_rig_opening import gate
+from .plai_service_setup import reason as setup_reason
 
 
 def _runs(tracks, start, end, deadline):
@@ -359,7 +361,7 @@ def _defer(tape, q, tracks, contacts):
     return dict(q, previousDeadline=q["availableAt"], availableAt=deadline)
 
 
-def review(tape, tracks, contacts, calls, extras):
+def review(tape, tracks, contacts, calls, extras, *, poses=None):
     rejected = []
     result = []
     updates = []
@@ -378,6 +380,11 @@ def review(tape, tracks, contacts, calls, extras):
             updates.append(q)
     for q in sorted([*updates, *extras], key=lambda q: q["availableAt"]):
         cause = _veto(q, tracks, contacts)
+        if not cause and poses is not None and "metricContact" not in q:
+            setup = setup_reason(q, poses)
+            if setup:
+                rejected.append(dict(q, reason="service_setup", metricReason=setup))
+                continue
         if cause:
             rejected.append(
                 dict(
@@ -404,7 +411,7 @@ def review(tape, tracks, contacts, calls, extras):
     return result, rejected
 
 
-def apply(optical, area, prior, dest, log):
+def apply(optical, area, prior, dest, log, *, continuity=False):
     """Rebuild phases on the release clock. No change to the scoring rules."""
     from .swoosh import checked, sha
 
@@ -413,13 +420,29 @@ def apply(optical, area, prior, dest, log):
         raise ValueError("Metric review requires corresponding simulated observations")
     calls = checked(prior / "events.jsonl", info["forecastSha256"])
     excluded = checked(prior / "excluded.jsonl", info["excludedSha256"])
-    tracks, contacts, stats = journal(area, optical, log)
+    poses = [] if continuity else None
+
+    def packets():
+        with optical.open() as f:
+            next(f)
+            for packet in map(json.loads, f):
+                if packet.get("players"):
+                    poses.append(packet)
+                yield packet
+
+    tracks, contacts, stats = journal(
+        area, optical, log, rows=packets() if continuity else None
+    )
     with optical.open() as f:
         h = json.loads(next(f))
         mode, latched = startup(map(json.loads, f), h["fps"])
+    tape = Tape(optical)
+    # Match plai_reception.judge: a low cross-court ball before the
+    # athletes appear may be a spare. Keep the original latch time.
+    if mode == "flight" and not elevated(tape, latched):
+        mode = "exchange"
     if mode != info["mode"] or latched is None:
         raise ValueError("Startup policy changed")
-    tape = Tape(optical)
     extras, _, _ = gate(
         optical,
         sorted(
@@ -428,7 +451,7 @@ def apply(optical, area, prior, dest, log):
         if mode == "exchange"
         else [],
     )
-    kept, removed = review(tape, tracks, contacts, calls, extras)
+    kept, removed = review(tape, tracks, contacts, calls, extras, poses=poses)
     excluded = sorted(excluded + removed, key=lambda q: q["availableAt"])
     states = list(timeline(tape, kept, excluded))
     stats.update(

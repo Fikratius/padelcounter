@@ -124,6 +124,23 @@ def _journals(
         _checked(run / "apparent-range.jsonl", metric.get("rangeSha256"))
         contacts = _checked(run / "contacts.jsonl", metric.get("sha256"))
         items = list(map(json.loads, contacts.splitlines()))
+        rear = run / "rear-candidates.jsonl"
+        if rear.exists() or "rearSha256" in metric or "racketRefinement" in meta:
+            raw = _checked(rear, metric.get("rearSha256"))
+            candidates = list(map(json.loads, raw.splitlines()))
+            if (
+                len(candidates) != metric.get("rearCandidates")
+                or sum(c.get("method") == "rear_tangent" for c in candidates)
+                != metric.get("rearTangent")
+                or any(
+                    c["surface"] != "rear_glass"
+                    or c["scoreEligible"] is not False
+                    or c["observed"] is not False
+                    or not meta["start"] <= c["t"] <= c["availableAt"] <= meta["end"] + 1e-8
+                    for c in candidates
+                )
+            ):
+                raise ValueError("Invalid rear-glass candidate journal")
         if (
             Counter(e["surface"] for e in items) != metric.get("counts")
             or any(e["scoreEligible"] is not False or e["observed"] is not False

@@ -170,7 +170,7 @@ def timeline(tape, calls, rejections):
                     q["t"],
                 )
                 for q in rejections
-                if q["reason"] in ("rally_continues", "one_side_handling")
+                if q["reason"] in ("rally_continues", "one_side_handling", "service_setup")
             ],
             key=lambda x: x[0],
         )

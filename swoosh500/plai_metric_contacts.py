@@ -171,13 +171,17 @@ def extract(area, optical):
     return tracks, deadline
 
 
-def contacts(tracks, deadline):
+def contacts(tracks, deadline, rows=None):
     last = {}
     events = list(low_return(tracks, deadline))
     for tr in tracks.values():
         events.extend(turns(tr))
         events.extend(occluded(tr))
         events.extend(approaches(tr))
+    if rows is not None:
+        from .plai_rear_glass import merge
+
+        events = merge(events, tracks, deadline, rows)
     for row in sorted(events, key=lambda q: q["availableAt"]):
         key = row["side"], row["surface"]
         if (
@@ -189,15 +193,28 @@ def contacts(tracks, deadline):
         yield row
 
 
-def journal(area, optical, out):
+def journal(area, optical, out, *, rows=None):
     tracks, end = extract(area, optical)
     items = list(contacts(tracks, end))
+    review = {}
+    if rows is not None:
+        # Sparse turns often span a complete loss of the ball. Do not let
+        # an extrapolated contact replace evidence used to award points.
+        proposed = [
+            q for q in contacts(tracks, end, rows) if q["surface"] == "rear_glass"
+        ]
+        review = {
+            "rearCandidates": len(proposed),
+            "rearTangent": sum(q.get("method") == "rear_tangent" for q in proposed),
+            "rearSha256": write(out.with_name("rear-candidates.jsonl"), proposed),
+        }
     digest = write(out, items)
     return (
         tracks,
         items,
         {
             "schema": "metric-contacts-v1",
+            **review,
             "sha256": digest,
             "counts": Counter(x["surface"] for x in items),
             "scoreEligible": False,

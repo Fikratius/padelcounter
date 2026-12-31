@@ -12,6 +12,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+
 from benchmark.twin.proposals import decode
 
 FIRST = 117600
@@ -187,7 +188,7 @@ def supplement(record, meta, extra):
     return dict(record, frames=merged.tolist(), lumaAdditions=int(additions.sum()))
 
 
-def merge(sensors, detections, output, *, fast_arcs=False):
+def merge(sensors, detections, output, *, fast_arcs=False, racket_pixels=None):
     import shutil
     import subprocess
 
@@ -195,6 +196,11 @@ def merge(sensors, detections, output, *, fast_arcs=False):
     meta = json.loads((sensors/'pixels'/'video.json').read_bytes())
     record = json.loads((sensors/'tracks.jsonl').read_bytes())
     result = supplement(record, meta, np.load(detections, allow_pickle=False))
+    if racket_pixels is not None:
+        from .plai_racket import refine_quartet
+
+        result, changes = refine_quartet(racket_pixels, meta, result)
+        (sensors/'racket.json').write_text(json.dumps(changes))
     if fast_arcs:
         result['fastArcSupport'] = True
     with (sensors/'optical.jsonl').open() as src:
