@@ -97,4 +97,80 @@ def reason(event, rows):
                 and max(held) - min(held) >= 3
             ):
                 return "loft_during_service_setup"
-    return None
+    return _restart(event, before, after)
+
+
+def _sustained(samples, count, span):
+    return len(samples) >= count and max(samples) - min(samples) >= span - 1e-6
+
+
+def _restart(event, before, after):
+    """Review two weak stops which can also occur between service attempts.
+
+    All packets have four measured players and have cleared the deadline.
+    Missing players, a late pose or the absence of a reply alone never vote.
+    """
+    if (
+        event.get("manual")
+        or event.get("scoreEligible") is not False
+        or "metricContact" in event
+        or event.get("side") not in ("near", "far")
+    ):
+        return
+    t = event["t"]
+    start = event.get("start", t)
+    if start >= t:
+        return
+    winner = 1 if event["side"] == "far" else -1
+    if event.get("evidence") == "quiet_after_exchange":
+        # The receiver may step inside the line briefly and step back.
+        # Require the *same* net partner throughout, and several separate
+        # deep resets after the apparent finish, not a single still image.
+        entry = [r for r in before if r[0] >= max(t - 2, start)]
+        reset = [r for r in after if r[0] <= t + 2.5]
+        if not all(
+            h == winner and front <= 4.5 and deep >= 5.5
+            for _, h, front, deep in entry + reset
+        ):
+            return
+        a = [s for s, _, _, deep in entry if deep >= 6.5]
+        b = [s for s, _, _, deep in reset if deep >= 6.5]
+        if (
+            _sustained(a, 5, 1)
+            and max(a) >= t - 0.5
+            and _sustained(b, 5, 1)
+            and max(b) >= t + 1.5
+        ):
+            return "held_service_formation"
+    if event.get("evidence") == "diagonal_no_return":
+        low = event.get("lowAt")
+        if low is None or not start < low < t or t - start > 3.5:
+            return
+        # In a cross-court hand-off both sending players stay deep while
+        # the receiving pair is already setting up to serve. Do not vote
+        # for a true diagonal serve from a team with a net partner.
+        active = [r for r in before if start - 0.5 <= r[0] <= low]
+        if not all(
+            h == -winner and 5.5 <= front <= 6.5 and deep >= 6.9
+            for _, h, front, deep in active
+        ):
+            return
+        held = [s for s, *_ in active]
+        if not _sustained(held, 5, 0.75) or min(held) > start or max(held) < low - 0.65:
+            return
+        later = [r for r in before if r[0] > low]
+        stable = [
+            s
+            for s, h, front, deep in later
+            if h == -winner and front >= 5 and deep >= 6
+        ]
+        if (
+            _sustained(stable, 3, 0.4)
+            and len(stable) >= 0.75 * len(later)
+            and all(
+                h == -winner and front >= 4.5 and deep >= 6
+                for _, h, front, deep in later
+            )
+            and max(stable) >= t - 0.5
+        ):
+            return "deep_cross_court_handoff"

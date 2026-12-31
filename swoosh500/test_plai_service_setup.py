@@ -291,5 +291,90 @@ class PassingShotTest(unittest.TestCase):
         self.assertTrue(_waiting_for_serve(rows + [pose(10.8), pose(11.0)], 10, 12))
 
 
+class RestartTest(unittest.TestCase):
+    def quiet(self, h):
+        event = {
+            "t": 10.0,
+            "start": 7.0,
+            "availableAt": 12.8,
+            "side": "far" if h == 1 else "near",
+            "evidence": "quiet_after_exchange",
+            "scoreEligible": False,
+        }
+        rows = [
+            pose(i / 5, h, (3.0, 7.5, 7.8, 5.8 if i in (52, 53, 54, 55) else 7.0))
+            for i in range(40, 63)
+        ]
+        return event, rows
+
+    def handoff(self, h):
+        event = {
+            "t": 10.0,
+            "start": 7.8,
+            "lowAt": 8.9,
+            "availableAt": 12.0,
+            "side": "near" if h == 1 else "far",
+            "evidence": "diagonal_no_return",
+            "scoreEligible": False,
+        }
+        rows = [pose(i / 5, h, (5.8, 7.6, 7.3, 7.3)) for i in range(37, 43)]
+        rows.extend(
+            pose(i / 5, h, (4.9 if i == 47 else 5.7, 7.1, 7.3, 6.6))
+            for i in range(46, 50)
+        )
+        return event, rows
+
+    def test_sustained_setup_either_direction(self):
+        for h in (-1, 1):
+            e, rows = self.quiet(h)
+            self.assertEqual(reason(e, rows), "held_service_formation")
+            self.assertIsNone(reason(dict(e, side="near" if h == 1 else "far"), rows))
+            self.assertIsNone(reason(e, rows[:16]))
+            self.assertIsNone(reason(e, rows[:6] + [pose(9.2, -h)] + rows[7:]))
+            self.assertIsNone(
+                reason(e, rows[:6] + [pose(9.2, h, (2.0, 5.0, 8.0, 8.0))] + rows[7:])
+            )
+
+    def test_diagonal_both_senders_deep_and_receiver_stays_ahead(self):
+        for h in (-1, 1):
+            e, rows = self.handoff(h)
+            self.assertEqual(reason(e, rows), "deep_cross_court_handoff")
+            self.assertIsNone(reason(dict(e, side="far" if h == 1 else "near"), rows))
+            self.assertIsNone(reason(e, rows[:-1]))
+            self.assertIsNone(reason(dict(e, lowAt=7.0), rows))
+            self.assertIsNone(reason(dict(e, lowAt=None), rows))
+            for bad in [pose(9.6, -h), pose(9.6, h, (2.0, 8.0, 7.0, 8.0))]:
+                self.assertIsNone(reason(e, rows[:-2] + [bad, rows[-1]]))
+            # The serving side already has a partner at the net.
+            self.assertIsNone(reason(e, [pose(i / 5, -h) for i in range(37, 50)]))
+
+    def test_no_veto_on_protected_events(self):
+        for e, rows in [self.quiet(1), self.handoff(1)]:
+            for change in (
+                {"confirmed": True},
+                {"scoreEligible": True},
+                {"impact": "net"},
+                {"halves": 6},
+                {"manual": True},
+                {"metricContact": 9.9},
+                {"evidence": "lost_flight"},
+                {"start": 10.0},
+            ):
+                self.assertIsNone(reason(dict(e, **change), rows))
+
+    def test_no_delayed_or_synthetic_or_repeated_packets(self):
+        for k in ("row", "players", "prediction", "duplicate"):
+            e, rows = self.handoff(1)
+            if k == "row":
+                rows[-1]["readyAt"] = 12.3
+            if k == "players":
+                rows[-1]["players"]["readyAt"] = 12.3
+            if k == "prediction":
+                rows[-1]["players"]["players"][0]["observed"] = False
+            if k == "duplicate":
+                rows[-1]["players"] = rows[-2]["players"]
+            self.assertIsNone(reason(e, rows))
+
+
 if __name__ == "__main__":
     unittest.main()
