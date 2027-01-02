@@ -42,7 +42,7 @@ def reason(event, rows):
     deadline = event["availableAt"]
     first = bisect_left(rows, t - 4, key=lambda r: r["t"])
     seen = set()
-    before, after = [], []
+    before, after, poses = [], [], []
     for i in range(first, len(rows)):
         row = rows[i]
         if row["t"] > t + 3:
@@ -56,6 +56,7 @@ def reason(event, rows):
         pose = _formation(packet)
         if pose is not None:
             seen.add(stamp)
+            poses.append(packet)
             (before if stamp <= t else after).append((stamp, *pose))
 
     for side in (-1, 1):
@@ -97,14 +98,52 @@ def reason(event, rows):
                 and max(held) - min(held) >= 3
             ):
                 return "loft_during_service_setup"
-    return _restart(event, before, after)
+    return _restart(event, before, after, poses)
 
 
 def _sustained(samples, count, span):
     return len(samples) >= count and max(samples) - min(samples) >= span - 1e-6
 
 
-def _restart(event, before, after):
+def _waiting_midcourt(poses, side, start, t):
+    """Weak quiet ending with both pairs still arranged for the serve.
+
+    A partner can wait halfway between the net and the service line. Check
+    their lateral position too, so active movement at a fixed depth cannot
+    look like a motionless formation. Only full observed packets are passed.
+    """
+    before, after, lateral, depth = [], [], [], []
+    for packet in poses:
+        stamp = packet["t"]
+        if not start <= stamp <= t + 2.5:
+            continue
+        people = [p for p in packet["players"] if p["observed"]]
+        pair = sorted(
+            ((p["xy"][1] - 10) * side, p["xy"][0]) for p in people if p["side"] == side
+        )
+        receiving = [p["xy"] for p in people if p["side"] == -side]
+        (front, x), (server, _) = pair
+        if not (
+            4 <= front <= 6
+            and server >= 6.95
+            and all((10 - y) * side >= 6 for _, y in receiving)
+            and min(v[0] for v in receiving) < 5 < max(v[0] for v in receiving)
+        ):
+            return False
+        (before if stamp <= t else after).append(stamp)
+        lateral.append(x)
+        depth.append(front)
+    return (
+        _sustained(before, 10, 2)
+        and max(before) >= t - 0.4
+        and _sustained(after, 10, 2)
+        and min(after) <= t + 0.4
+        and max(lateral) - min(lateral) < 1
+        and max(depth) - min(depth) < 1
+    )
+
+
+def _restart(event, before, after, poses):
     """Review two weak stops which can also occur between service attempts.
 
     All packets have four measured players and have cleared the deadline.
@@ -123,6 +162,8 @@ def _restart(event, before, after):
         return
     winner = 1 if event["side"] == "far" else -1
     if event.get("evidence") == "quiet_after_exchange":
+        if not event.get("serve") and _waiting_midcourt(poses, winner, start, t):
+            return "waiting_midcourt"
         # The receiver may step inside the line briefly and step back.
         # Require the *same* net partner throughout, and several separate
         # deep resets after the apparent finish, not a single still image.

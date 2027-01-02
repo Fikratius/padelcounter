@@ -243,6 +243,8 @@ def _veto(event, tracks, contacts):
     t = event["t"]
     at = event["availableAt"]
     kind = event["evidence"]
+    if event.get("metricEnding") and "previousEvidence" in event:
+        kind = event["previousEvidence"]
     if kind == "pass_before_collection":
         kind = "low_after_return"
     if kind == "outbound_after_pause":
@@ -862,9 +864,13 @@ def apply(optical, area, prior, dest, log, *, continuity=False):
         raise ValueError("Startup policy changed")
     appeals = ()
     if continuity and mode == "exchange":
+        from .plai_metric_recheck import recheck as metric_recheck
         from .plai_pause import recheck
 
-        appeals = recheck(optical, tape, tracks, excluded, latched)
+        appeals = itertools.chain(
+            recheck(optical, tape, tracks, excluded, latched),
+            metric_recheck(tape, tracks, contacts, poses, excluded, latched),
+        )
     extras, _, _ = gate(
         optical,
         sorted(

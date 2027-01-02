@@ -106,6 +106,21 @@ def _source(cam, spots, model, radius):
     return q, (x, y, float(c), float(err))
 
 
+def _anchor_pixels(cam, p, spots, anchors):
+    """Require each anchor to project onto an actual detection."""
+    if np.any((p[anchors] - cam.center) @ cam.rotation[2] <= 0):
+        return None
+    uv = project(cam, p[anchors])
+    if any(
+        not any(
+            0.115 <= c <= 1 and math.hypot(x - u, y - v) < 0.1 for x, y, c in spots[k]
+        )
+        for k, (u, v) in zip(anchors, uv)
+    ):
+        return None
+    return uv
+
+
 def _edge(cam, p, spots, start, sign, span):
     fit = fit_edge(p, start, sign)
     if fit is None:
@@ -114,15 +129,8 @@ def _edge(cam, p, spots, start, sign, span):
     if np.linalg.norm(velocity - short) > 0.7:
         return {}
     anchors = start - sign * np.arange(n)
-    if np.any((p[anchors] - cam.center) @ cam.rotation[2] <= 0):
-        return {}
-    uv = project(cam, p[anchors])
-    if any(
-        not any(
-            0.115 <= c <= 1 and math.hypot(x - u, y - v) < 0.1 for x, y, c in spots[k]
-        )
-        for k, (u, v) in zip(anchors, uv)
-    ):
+    uv = _anchor_pixels(cam, p, spots, anchors)
+    if uv is None:
         return {}
     movement = (uv[0] - uv[2]) / 2
     if not 2.5 <= np.linalg.norm(movement) <= 62:
@@ -169,6 +177,70 @@ def _edge(cam, p, spots, start, sign, span):
     return found
 
 
+def _short(cam, p, spots, start, sign, span):
+    """Continue a broken edge only with two to four consecutive fresh rays.
+
+    Fit three anchors up to two ticks apart. A short gap in those anchors
+    can arise at a racket or against a wall. Do not extrapolate a turn or
+    reuse any points from this candidate to predict the next one.
+    """
+    ids = start - sign * np.arange(5)
+    valid = ids[(ids >= 0) & (ids < len(p))]
+    anchors = valid[np.isfinite(p[valid]).all(axis=1)][:3]
+    if len(anchors) < 3 or max(abs(np.diff(anchors))) > 2:
+        return {}
+    uv = _anchor_pixels(cam, p, spots, anchors)
+    if uv is None:
+        return {}
+    h = (anchors - start) / FPS
+    compensated = p[anchors] - p[start] + FALL * h[:, None] ** 2
+    short = h @ compensated / (h @ h)
+    if np.linalg.norm(compensated - short * h[:, None], axis=1).max() > 0.022 or not (
+        np.linalg.norm(short[:2]) > 1.25 and np.linalg.norm(short) < 30
+    ):
+        return {}
+    delta = (uv[0] - uv[2]) / abs(anchors[0] - anchors[2])
+    if not 1.5 <= np.linalg.norm(delta) <= 55:
+        return {}
+    # A shifted duplicate or a stationary feature can stay inside the
+    # search radius. Bound motion along the image track on every tick.
+    speed2 = delta @ delta
+    found = {}
+    prev = uv[0]
+    for step, q, surface in _path(p[start], short, sign, min(span, 4)):
+        if surface or q[2] < 0.25:
+            break
+        i = start + sign * step
+        hit = _source(cam, spots[i], q, 4.5)
+        if hit is None:
+            break
+        pos, detail = hit
+        xy = np.array(detail[:2])
+        if (
+            detail[2] < 0.25
+            or not 0.55 * speed2 <= (xy - prev) @ delta <= 1.5 * speed2
+            or np.linalg.norm(xy - uv[0] - step * delta) > 2.0
+        ):
+            break
+        if not physical(np.stack([p[start], pos])):
+            break
+        found[int(i)] = (pos, "short", detail)
+        prev = xy
+    if len(found) < 2 or max(x[2][2] for x in found.values()) < 0.4:
+        return {}
+    # Test the entire path against a single free flight in metres.
+    t = np.r_[h[::-1], sign * np.arange(1, len(found) + 1) / FPS]
+    xyz = np.vstack([p[anchors[::-1]], *[r[0] for r in found.values()]])
+    flat = xyz + FALL * t[:, None] ** 2
+    mean = flat.mean(axis=0)
+    dt = t - t.mean()
+    slope = dt @ flat / (dt @ dt)
+    error = np.linalg.norm(flat - mean - slope * dt[:, None], axis=1)
+    if error.max() > 0.035 or np.linalg.norm(slope - short) > 0.85:
+        return {}
+    return found
+
+
 def collect(cam, p, spots):
     ids = np.flatnonzero(np.isfinite(p).all(axis=1))
     groups = []
@@ -177,6 +249,11 @@ def collect(cam, p, spots):
             continue
         f = _edge(cam, p, spots, a, 1, b - a - 1)
         r = _edge(cam, p, spots, b, -1, b - a - 1)
+        # Sparse support must not override a measured turn or resolve
+        # conflicting proposals from the two original edges.
+        if not f and not r and _anchor_pixels(cam, p, spots, [a, b]) is not None:
+            f = _short(cam, p, spots, a, 1, b - a - 1)
+            r = _short(cam, p, spots, b, -1, b - a - 1)
         # Reject the entire incompatible track, even its unopposed part.
         if any(np.linalg.norm(f[i][0] - r[i][0]) > 0.2 for i in f.keys() & r.keys()):
             continue
