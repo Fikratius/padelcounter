@@ -167,10 +167,17 @@ def main(root, catalog):
         json.dump(report,f,allow_nan=False)
 
 
-def notebook(*, native_review=None, unseen=None, review_seconds=None):
+def notebook(*, native_review=None, unseen=None, review_seconds=None, refresh_queue=False, resume=None):
     # Build a self-contained private CPU notebook without any credentials.
     root = Path(__file__).resolve().parents[1]
     catalog = json.loads((root/'swoosh500/kaggle/plai-ten-v2/catalog.json').read_text())
+    continuing = resume is not None
+    if continuing:
+        if unseen is not None or native_review is not None:
+            raise ValueError('Resume determines the next recording')
+        from .plai_refresh import advance
+        unseen, catalog = advance(*resume, catalog)
+        refresh_queue = True
     selected(catalog,0)
     files = ['swoosh500/plai_screening.py','swoosh500/plai_intake_probe.py',
              'benchmark/source_vision/plai_visual.py']
@@ -183,6 +190,8 @@ subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--no-
 """
     runner = "from swoosh500.plai_intake_probe import main, Path;main(Path('/kaggle/working'),"
     ending = ")"
+    if refresh_queue and unseen is None:
+        raise ValueError('Refresh requires a review queue')
     if unseen is None and review_seconds is not None:
         raise ValueError("Duration requires a review queue")
     if unseen is not None:
@@ -191,8 +200,14 @@ subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--no-
         from .plai_unseen_review import SECONDS, candidates, check_window
         duration = check_window(SECONDS if review_seconds is None else review_seconds)
         after, seen = unseen
-        candidates(catalog, after, seen)
-        runner = f"from swoosh500.plai_unseen_review import run, Path;run(Path('/kaggle/working'),{after!r},{list(seen)!r},"
+        remaining = candidates(catalog, after, seen)
+        module = 'plai_unseen_review'
+        if refresh_queue:
+            if remaining and not continuing:
+                raise ValueError('Finish the current queue before refreshing')
+            files.append('swoosh500/plai_refresh.py')
+            module = 'plai_refresh'
+        runner = f"from swoosh500.{module} import run, Path;run(Path('/kaggle/working'),{after!r},{list(seen)!r},"
         ending = f",window_seconds={duration})"
         files.extend(['swoosh500/plai_native_review.py', 'swoosh500/plai_unseen_review.py'])
         code = code.replace("One masked sample per Dubai day.", f"One new masked {duration} s window at 30 Hz.")

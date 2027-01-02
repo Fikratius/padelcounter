@@ -186,6 +186,93 @@ class Trial(TestCase):
             with self.assertRaises(FileExistsError):
                 trial.run(*args, out)
 
+            def observed(
+                video,
+                model,
+                marks,
+                dest,
+                *,
+                net_plane,
+                measured_flights,
+                observed_continuity,
+            ):
+                self.assertTrue(net_plane and measured_flights and observed_continuity)
+                return dict(
+                    reconstruct(video, model, marks, dest, net_plane=True),
+                    floorArcRays=4,
+                    measuredGapRays=5,
+                    observedBridgeRays=6,
+                    observedTailRays=7,
+                )
+
+            def quartet(scene, dest):
+                render(scene, dest)
+                manifest = dest / "render.json"
+                data = json.loads(manifest.read_bytes())
+                data["outputs"] = {k: "sample" for k in trial.plai_quartet.FILES}
+                manifest.write_text(json.dumps(data))
+
+            def continuity(
+                assets,
+                dest,
+                *,
+                pixels,
+                temporal_depth,
+                experimental_endings,
+                ball_continuity,
+            ):
+                self.assertTrue(ball_continuity and experimental_endings)
+                data = evaluate(
+                    assets,
+                    dest,
+                    pixels=pixels,
+                    temporal_depth=temporal_depth,
+                    experimental_endings=experimental_endings,
+                )
+                data["inputs"] = {k: "sample" for k in trial.plai_quartet.FILES}
+                data["cameraFps"] = 30
+
+                def log(name):
+                    f = dest / (name + ".jsonl")
+                    f.write_text(name)
+                    return trial.swoosh.sha(f)
+
+                data["metricContacts"] = {
+                    "beforeSha256": log("before"),
+                    "sha256": log("contacts"),
+                    "rangeSha256": log("apparent-range"),
+                    "rearSha256": log("rear-candidates"),
+                }
+                data["apparentRange"] = {
+                    "sha256": data["metricContacts"]["rangeSha256"]
+                }
+                data["racketRefinement"] = {"trackedSha256": log("racket-rays")}
+                data["excludedSha256"] = log("excluded")
+                data["phaseSha256"] = log("phases")
+                return data
+
+            def corrupt(*a, **kw):
+                result = continuity(*a, **kw)
+                (a[1] / "contacts.jsonl").write_text("changed")
+                return result
+
+            with (
+                patch.object(trial.plai_native_scene, "run", observed),
+                patch.object(trial.plai_quartet, "render", quartet),
+                patch.object(trial.swoosh, "run", continuity),
+            ):
+                checked = trial.run(*args, root / "continuous", ball_continuity=True)
+                self.assertTrue(checked["ballContinuity"])
+                self.assertEqual(checked["observedBridgeRays"], 6)
+                self.assertEqual(checked["observedTailRays"], 7)
+                self.assertIn("contacts.jsonl", checked["forecast"])
+                with (
+                    patch.object(trial.swoosh, "run", corrupt),
+                    self.assertRaisesRegex(ValueError, "continuity journal"),
+                ):
+                    trial.run(*args, root / "changed", ball_continuity=True)
+                self.assertFalse((root / "changed").exists())
+
             def broken(*args, target, **kwargs):
                 data = evaluate(*args, **kwargs)
                 (args[1] / target).write_text("changed")

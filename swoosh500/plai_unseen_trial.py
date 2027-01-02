@@ -84,6 +84,33 @@ def validate(report, catalog, earlier, masked, *, window_seconds=SECONDS):
             raise ValueError("Previously reviewed recording")
 
 
+def _seal_continuity(result, summary, journals):
+    """Check all four feeds and bind evidence to the same decision log."""
+    if (
+        set(summary["inputs"]) != set(plai_quartet.FILES)
+        or summary.get("experimentalEndings") is not True
+        or summary.get("cameraFps") != 30
+        or not summary.get("rayIdentity")
+    ):
+        raise ValueError("Incomplete quartet continuity forecast")
+    metric = summary["metricContacts"]
+    evidence = {
+        "before.jsonl": metric["beforeSha256"],
+        "contacts.jsonl": metric["sha256"],
+        "apparent-range.jsonl": metric["rangeSha256"],
+        "rear-candidates.jsonl": metric["rearSha256"],
+        "racket-rays.jsonl": summary["racketRefinement"]["trackedSha256"],
+        "excluded.jsonl": summary["excludedSha256"],
+        "phases.jsonl": summary["phaseSha256"],
+    }
+    if summary["apparentRange"]["sha256"] != evidence["apparent-range.jsonl"]:
+        raise ValueError("Mismatched apparent range journal")
+    for name, pin in evidence.items():
+        if swoosh.sha(result / name) != pin:
+            raise ValueError(f"Changed continuity journal {name}")
+    journals.update(evidence)
+
+
 def run(
     intake,
     video,
@@ -93,19 +120,32 @@ def run(
     output,
     *,
     previous=(),
+    queue=None,
     experimental_endings=False,
     net_plane=False,
     measured_flights=False,
+    ball_continuity=False,
     window_seconds=SECONDS,
 ):
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
+    # Enable the matched reconstruction and judging path as one option.
+    # Preserve the old call signature and receipts for archived runs.
+    if ball_continuity:
+        net_plane = measured_flights = experimental_endings = True
     sources = [intake, video, marks, model, *previous]
+    if queue is not None:
+        sources.append(queue)
     pins = [swoosh.sha(path) for path in sources]
     info = json.loads(intake.read_bytes())
+    catalog = json.loads(CATALOG.read_bytes())
+    if queue is not None:
+        from .plai_refresh import pinned_queue
+
+        catalog = pinned_queue(queue, catalog, info)
     validate(
         info,
-        json.loads(CATALOG.read_bytes()),
+        catalog,
         [json.loads(p.read_bytes()) for p in previous],
         pins[1],
         window_seconds=window_seconds,
@@ -126,6 +166,7 @@ def run(
             scene,
             net_plane=net_plane,
             **({"measured_flights": True} if measured_flights else {}),
+            **({"observed_continuity": True} if ball_continuity else {}),
         )
         if coverage["frames"] != info["frames"]:
             raise ValueError("Reconstruction does not cover the planned window")
@@ -143,6 +184,7 @@ def run(
             pixels=render / "pixels",
             temporal_depth=True,
             experimental_endings=experimental_endings,
+            **({"ball_continuity": True} if ball_continuity else {}),
         )
         if (
             summary["inputs"] != lens["outputs"]
@@ -183,7 +225,7 @@ def run(
             "masked": pins[1],
             "marks": pins[2],
             "appearance": pins[3],
-            "previous": pins[4:],
+            "previous": pins[4 : 4 + len(previous)],
             "render": lens,
             "forecast": journals,
             "netPlaneRequested": net_plane,
@@ -191,11 +233,20 @@ def run(
             "experimentalEndingsRequested": experimental_endings,
             "experimentalEndingsActive": summary.get("experimentalEndings", False),
         }
+        if queue is not None:
+            seal["queue"] = pins[-1]
         if measured_flights:
             seal.update(
                 measuredFlights=True,
                 floorArcRays=coverage["floorArcRays"],
                 measuredGapRays=coverage["measuredGapRays"],
+            )
+        if ball_continuity:
+            _seal_continuity(result, summary, journals)
+            seal.update(
+                ballContinuity=True,
+                observedBridgeRays=coverage["observedBridgeRays"],
+                observedTailRays=coverage["observedTailRays"],
             )
         (stage / "seal.json").write_text(json.dumps(seal, indent=2))
         if output.exists() or output.is_symlink():
@@ -209,6 +260,9 @@ if __name__ == "__main__":
     for argument in ("intake", "video", "model", "marks", "assets", "output"):
         cli.add_argument(argument, type=Path)
     cli.add_argument("--window-seconds", type=int, choices=WINDOWS, default=SECONDS)
+    cli.add_argument(
+        "--queue", type=Path, help="Pinned queue.json for a refreshed catalogue"
+    )
     cli.add_argument("--previous", action="append", default=[], type=Path)
     cli.add_argument(
         "--experimental-endings",
@@ -224,5 +278,10 @@ if __name__ == "__main__":
         "--measured-flights",
         action="store_true",
         help="Fit court-height turns and confirm short flight extensions on observed pixels",
+    )
+    cli.add_argument(
+        "--ball-continuity",
+        action="store_true",
+        help="Use observed source rays, metric contacts and the four-camera continuity judge",
     )
     print(json.dumps(run(**vars(cli.parse_args()))))

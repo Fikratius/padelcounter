@@ -186,7 +186,16 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--seen", action="append", default=[])
     p.add_argument("--window-seconds", type=int, choices=WINDOWS, default=SECONDS)
+    p.add_argument(
+        "--refresh-queue",
+        action="store_true",
+        help="Refresh the public channel after exhausting the pinned catalogue",
+    )
     args = p.parse_args()
-    book = notebook(unseen=(args.after, args.seen), review_seconds=args.window_seconds)
+    book = notebook(
+        unseen=(args.after, args.seen),
+        review_seconds=args.window_seconds,
+        refresh_queue=args.refresh_queue,
+    )
     with args.output.open("x") as stream:
         json.dump(book, stream)
