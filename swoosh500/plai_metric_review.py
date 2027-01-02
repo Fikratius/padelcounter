@@ -548,6 +548,218 @@ def _before_collection(q, tracks):
                 }
 
 
+def _outgoing_clearance(run):
+    """Short ballistic projection only from a sustained approach to the net."""
+    if len(run) < 7:
+        return False
+    a, b = run[0], run[-1]
+    dt = b["t"] - a["t"]
+    advance = a["depth"] - b["depth"]
+    if not (b["depth"] <= 1 and advance >= 1.8 and 4 < advance / dt < 30):
+        return False
+    if any(p["depth"] <= q["depth"] for p, q in itertools.pairwise(run)):
+        return False
+    ahead = b["depth"] * dt / advance
+    if ahead > 0.15:
+        return False
+    vy = (b["lateral"] - a["lateral"]) / dt
+    vz = (b["height"] - a["height"]) / dt - 4.905 * dt
+    # Reject merged tracks and a possible stroke inside the fitted arc.
+    for p in run:
+        u = p["t"] - b["t"]
+        predicted = (
+            b["depth"] - advance * u / dt,
+            b["lateral"] + vy * u,
+            b["height"] + vz * u - 4.905 * u * u,
+        )
+        if math.dist(predicted, (p["depth"], p["lateral"], p["height"])) > 0.30:
+            return False
+    return (
+        abs(b["lateral"] + vy * ahead) < 4.6
+        and b["height"] + vz * ahead - 4.905 * ahead**2 > 1.10
+    )
+
+
+def _wide_exit(run, earlier, later):
+    """Check a descending wide shot against its approach from across the net."""
+    if len(run) < 3 or len(later) < 2:
+        return False
+    a, b = run[0], run[-1]
+    if not (
+        abs(b["lateral"]) >= 4.9
+        and b["height"] >= 0.35
+        and abs(a["lateral"]) < 4.65
+        and a["height"] > b["height"]
+        and b["depth"] > a["depth"] + 0.5
+    ):
+        return False
+    # The boundary can be clipped. Require subsequent rays turning inwards
+    # and a compatible incoming shot across the blind zone of the net rig.
+    az = math.degrees(math.atan2(b["lateral"], b["depth"]))
+    if (
+        sum(p.side == b["side"] and 0 < p.az / az < 0.85 and p.pitch < 0 for p in later)
+        < 2
+    ):
+        return False
+    for leg in earlier:
+        if len(leg) < 5 or leg[-1]["side"] == a["side"]:
+            continue
+        x, y = leg[0], leg[-1]
+        dt = a["t"] - y["t"]
+        if not (0 < dt <= 0.35 and y["depth"] < 1.5 and x["depth"] > y["depth"] + 1):
+            continue
+        speed = (a["depth"] + y["depth"]) / dt
+        if not 5 < speed < 30:
+            continue
+
+        def arc(u, speed=speed, y=y, dt=dt):
+            return (
+                a["side"] * (speed * u - y["depth"]),
+                y["lateral"] + (a["lateral"] - y["lateral"]) * u / dt,
+                y["height"]
+                + (a["height"] - y["height"]) * u / dt
+                + 4.905 * u * (dt - u),
+            )
+
+        if arc(y["depth"] / speed)[2] > 1 and all(
+            math.dist(arc(p["t"] - y["t"]), xyz(p)) < 0.4 for p in [*leg, *run]
+        ):
+            return True
+    return False
+
+
+def _terminal_side(q, tape, tracks, contacts):
+    """Reconsider tentative last-half votes, never certify an inferred impact."""
+    if any(
+        q.get(k)
+        for k in (
+            "confirmed",
+            "manual",
+            "impact",
+            "scoreEligible",
+            "serve",
+            "metricContact",
+        )
+    ):
+        return q
+    kind = q["evidence"]
+    if kind not in {"quiet_after_exchange", "stranded_wide_sweep", "low_after_return"}:
+        return q
+    t, at = q["t"], q["availableAt"]
+    if at < t + 1.6 or any(
+        t - 0.45 <= e["t"] <= t + 1.2 and e["availableAt"] <= at for e in contacts
+    ):
+        return q
+    later = [p for p in tape.through(t + 0.06, t + 1.2) if tape.release(p.t) <= at]
+    if len(later) > 5 or any(len(r) >= 3 for r in _runs(tracks, t + 0.06, t + 1.2, at)):
+        return q
+    for run in _runs(tracks, t - 0.45, t + 0.04, at):
+        b = run[-1]
+        if b["t"] < t - 0.05 or winner(b["side"]) != q["side"]:
+            continue
+        if kind == "low_after_return":
+            if q.get("halves", 0) < 3 or not _wide_exit(
+                run, _runs(tracks, t - 0.8, run[0]["t"] - 0.01, at), later
+            ):
+                continue
+            basis = "wide_before_floor"
+        elif len(later) <= 2 and _outgoing_clearance(run):
+            basis = "outgoing_clearance"
+        else:
+            continue
+        return dict(
+            q,
+            side=winner(-b["side"]),
+            previousSide=q["side"],
+            sideReview=basis,
+            sideCamera=b["camera"],
+        )
+    return q
+
+
+def _slow_feed(event, tracks):
+    """Withhold a possible hand-off. Vertical bounce speed is not shot pace."""
+    if event.get("evidence") not in {"deep_reception", "angular_double_bounce"}:
+        return
+    if any(
+        event.get(k)
+        for k in ("confirmed", "manual", "serve", "impact", "scoreEligible")
+    ):
+        return
+    t, at = event["t"], event["availableAt"]
+    receiving = -1 if event["side"] == "far" else 1
+    stamps = set()
+    for leg in _runs(tracks, t - 3, t + 0.1, at):
+        for a, b in zip(leg, leg[5:]):
+            if math.hypot(a["depth"] - b["depth"], a["lateral"] - b["lateral"]) > 6 * (
+                b["t"] - a["t"]
+            ):
+                return
+            if a["side"] == receiving and b["depth"] > a["depth"]:
+                stamps.add((a["t"], a["depth"]))
+                stamps.add((b["t"], b["depth"]))
+    times = {s for s, _ in stamps}
+    if (
+        len(times) >= 24
+        and max(times) >= t - 0.15
+        and max(times) - min(times) >= 1
+        and any(d < 3.5 and s < t - 0.8 for s, d in stamps)
+        and any(d > 6 and s >= t - 0.2 for s, d in stamps)
+    ):
+        return "slow_deep_feed"
+
+
+def _possible_service_fault(event, tape, poses):
+    """A wide sweep can be a first serve into the net. Count neither try here."""
+    from bisect import bisect_left
+
+    from .plai_service_setup import _formation
+
+    if event.get("evidence") != "stranded_wide_sweep" or any(
+        event.get(k) for k in ("confirmed", "manual", "impact", "scoreEligible")
+    ):
+        return
+    t, at = event["t"], event["availableAt"]
+    server = -1 if event["side"] == "far" else 1
+    if at < t + 2:
+        return
+    rays = tape.through(t - 1.6, t + 0.6)
+    if len(rays) < 10 or any(p.side != server or tape.release(p.t) > at for p in rays):
+        return
+    if rays[-1].pitch >= 0 or max(p.pitch for p in rays) < 5:
+        return
+    # Observe the same pair serving, stepping forward, then resetting.
+    start = bisect_left(poses, t - 2, key=lambda r: r["t"])
+    ready, step, reset = set(), set(), set()
+    for i in range(start, len(poses)):
+        row = poses[i]
+        if row["t"] > t + 2.5:
+            break
+        packet = row["players"]
+        if max(row["readyAt"], packet["readyAt"]) > at:
+            continue
+        pose = _formation(packet)
+        if pose is None:
+            continue
+        s = packet["t"] - t
+        side, front, deep = pose
+        if side != server or front > 5:
+            return
+        if -2 <= s <= -0.5 and deep >= 6.95:
+            ready.add(s)
+        if -0.5 < s < 1 and deep < 6:
+            step.add(s)
+        if 1 <= s <= 2.5 and deep >= 6:
+            reset.add(s)
+    if (
+        len(ready) >= 3
+        and len(step) >= 2
+        and len(reset) >= 3
+        and max(reset) - min(reset) >= 0.39
+    ):
+        return "possible_service_fault"
+
+
 def review(tape, tracks, contacts, calls, extras, *, poses=None):
     rejected = []
     result = []
@@ -568,7 +780,12 @@ def review(tape, tracks, contacts, calls, extras, *, poses=None):
     for q in sorted([*updates, *extras], key=lambda q: q["availableAt"]):
         cause = _veto(q, tracks, contacts)
         if not cause and poses is not None and "metricContact" not in q:
-            setup = setup_reason(q, poses) or _handling_reason(q, tracks, poses)
+            setup = (
+                setup_reason(q, poses)
+                or _handling_reason(q, tracks, poses)
+                or _slow_feed(q, tracks)
+                or _possible_service_fault(q, tape, poses)
+            )
             if setup == "deep_ball_collection":
                 earlier = _before_collection(q, tracks)
                 if earlier and not setup_reason(earlier, poses):
@@ -603,6 +820,8 @@ def review(tape, tracks, contacts, calls, extras, *, poses=None):
                 dict(q, reason="same_exchange", metricReason="already_scored")
             )
         else:
+            if poses is not None:
+                q = _terminal_side(q, tape, tracks, contacts)
             result.append(q)
     return result, rejected
 
